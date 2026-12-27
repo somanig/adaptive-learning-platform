@@ -417,7 +417,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         const nowMs = Date.now();
         const index = findClaimableBulkTaskIndex(tasks as unknown as LeasedBulkTask[], nowMs);
         if (index < 0) return null;
-        const claimed = {
+        const claimed: Record<string, unknown> = {
           ...tasks[index], status: 'processing', leaseOwner: workerId,
           leaseExpiresAt: new Date(nowMs + BULK_GENERATION_WORKER_LIMITS.leaseDurationMs).toISOString(),
           attempts: Number(tasks[index].attempts ?? 0) + 1,
