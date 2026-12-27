@@ -133,6 +133,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
   const [reviewQueueError, setReviewQueueError] = useState<string | null>(null);
   const [reviewQueueBusy, setReviewQueueBusy] = useState(false);
   const [generationJobs, setGenerationJobs] = useState<Array<Record<string, unknown>>>([]);
+  const [generationDailyUsage, setGenerationDailyUsage] = useState<{ utcDate?: string; usedRequests?: number; remainingRequests?: number } | null>(null);
   const [generationBusy, setGenerationBusy] = useState(false);
   const [generationNotice, setGenerationNotice] = useState<string | null>(null);
 
@@ -284,7 +285,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
       const response = await fetch('/api/question-bank/drafts?status=pending_review', {
         headers: { Authorization: `Bearer ${token}` },
       });
-      const body = await response.json() as { items?: Array<Record<string, unknown>>; error?: { message?: string } };
+      const body = await response.json() as { items?: Array<Record<string, unknown>>; dailyUsage?: { utcDate?: string; usedRequests?: number; remainingRequests?: number }; error?: { message?: string } };
       if (!response.ok) throw new Error(body.error?.message ?? `Unable to load queue (HTTP ${response.status}).`);
       setDraftQueue(body.items ?? []);
     } catch (error) {
@@ -307,6 +308,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
       const body = await response.json() as { items?: Array<Record<string, unknown>>; error?: { message?: string } };
       if (!response.ok) throw new Error(body.error?.message ?? 'Unable to load generation jobs.');
       setGenerationJobs(body.items ?? []);
+      setGenerationDailyUsage(body.dailyUsage ?? null);
     } catch (error) {
       setReviewQueueError(error instanceof Error ? error.message : 'Unable to load generation jobs.');
     } finally {
@@ -1065,7 +1067,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
                   <StatusLabel tone="sunny" icon="sparkle" label="Controlled generation" />
                 </div>
                 <div className="rounded-xl border border-[#F0DFA8] bg-[#FFFCF1] p-3 text-xs text-[#66521A]">
-                  Usage controls: maximum 10 items per job, 25 reserved AI requests per UTC day, 2 drafts per objective and purpose, and 2 items per processing request. Failed attempts still consume the reserved daily allowance.
+                  Usage controls: maximum 10 items per job, 25 reserved AI requests per UTC day, 2 drafts per objective and purpose, and 2 items per processing request. Failed attempts still consume the reserved daily allowance.{generationDailyUsage && ' Today (' + String(generationDailyUsage.utcDate ?? '') + ' UTC): ' + String(generationDailyUsage.usedRequests ?? 0) + '/25 reserved; ' + String(generationDailyUsage.remainingRequests ?? 0) + ' remaining.'}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <WorkspaceButton size="sm" variant="primary" disabled={generationBusy} onClick={() => void handlePlanGenerationBatch()}>
