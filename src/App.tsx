@@ -9,7 +9,7 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
-import { onAuthStateChanged, signInWithRedirect, signOut, type User } from 'firebase/auth';
+import { getRedirectResult, onAuthStateChanged, signInWithRedirect, signOut, type User } from 'firebase/auth';
 import {
   DEFAULT_ADAPTIVE_CONFIG,
   INITIAL_AI_PROVENANCE_LOGS,
@@ -76,6 +76,24 @@ import type { LessonAttemptPayload } from './components/LessonPlayer';
 import { BrandLogo, NoticeBanner, WorkspaceButton } from './components/ui/DesignSystem';
 
 const STORAGE_KEY = 'mwa_sg_math_demo_state_v2';
+
+function firebaseSignInErrorMessage(error: unknown): string {
+  const code =
+    error && typeof error === 'object' && 'code' in error && typeof error.code === 'string'
+      ? error.code
+      : '';
+  const messages: Record<string, string> = {
+    'auth/unauthorized-domain':
+      'This website address is not authorised for Firebase sign-in. Add the current domain in Firebase Console → Authentication → Settings → Authorized domains.',
+    'auth/operation-not-allowed':
+      'Google sign-in is not enabled for this Firebase project. Enable the Google provider in Firebase Console → Authentication → Sign-in method.',
+    'auth/network-request-failed':
+      'Firebase could not be reached. Check your internet connection and Firebase project configuration.',
+    'auth/too-many-requests':
+      'Firebase has temporarily limited sign-in attempts. Please try again later.',
+  };
+  return messages[code] ?? (error instanceof Error ? error.message : 'Unable to complete Google sign-in.');
+}
 
 interface LocalDemoState {
   learners: SyntheticLearner[];
@@ -234,6 +252,9 @@ export default function App() {
     isPrivilegedAdmin || (Boolean(user?.emailVerified) && assignedRole === 'reviewer');
 
   useEffect(() => {
+    void getRedirectResult(auth).catch((error) => {
+      setAuthError(firebaseSignInErrorMessage(error));
+    });
     void testConnection();
     const unsub = onAuthStateChanged(auth, async (nextUser) => {
       setUser(nextUser);
@@ -343,24 +364,7 @@ export default function App() {
       // Redirect avoids browsers silently blocking the sign-in popup.
       await signInWithRedirect(auth, googleProvider);
     } catch (error) {
-      const code =
-        error && typeof error === 'object' && 'code' in error && typeof error.code === 'string'
-          ? error.code
-          : '';
-      const messages: Record<string, string> = {
-        'auth/unauthorized-domain':
-          'This website address is not authorised for Firebase sign-in. Add the current domain in Firebase Console → Authentication → Settings → Authorized domains.',
-        'auth/operation-not-allowed':
-          'Google sign-in is not enabled for this Firebase project. Enable the Google provider in Firebase Console → Authentication → Sign-in method.',
-        'auth/network-request-failed':
-          'Firebase could not be reached. Check your internet connection and Firebase project configuration.',
-        'auth/too-many-requests':
-          'Firebase has temporarily limited sign-in attempts. Please try again later.',
-      };
-      setAuthError(
-        messages[code] ??
-          (error instanceof Error ? error.message : 'Unable to start Google sign-in.'),
-      );
+      setAuthError(firebaseSignInErrorMessage(error));
     }
   };
 
