@@ -1,9 +1,9 @@
 import type { LearningObjective, TaskPurpose } from '../../src/types/domain';
 
 export const BULK_GENERATION_LIMITS = {
-  maxItemsPerJob: 10,
-  maxItemsPerUtcDay: 25,
-  maxItemsPerObjective: 2,
+  maxItemsPerJob: 50,
+  maxItemsPerUtcDay: 100,
+  maxItemsPerObjective: 10,
   supportedPurposes: ['guided_practice', 'independent_check', 'transfer', 'retention_check'] as const,
 } as const;
 
@@ -12,6 +12,7 @@ export type BulkGenerationPurpose = (typeof BULK_GENERATION_LIMITS.supportedPurp
 export interface GenerationCoverageCount {
   objectiveId: string;
   purpose: TaskPurpose;
+  difficultyLevel: number;
   existingDrafts: number;
   existingPublished: number;
   existingReserved: number;
@@ -23,6 +24,7 @@ export interface BulkGenerationTask {
   taskId: string;
   objectiveId: string;
   purpose: BulkGenerationPurpose;
+  difficultyLevel: number;
   sequence: number;
 }
 
@@ -85,21 +87,24 @@ export function buildBulkGenerationPlan(params: {
   });
 
   for (const objective of eligible) {
-    for (const purpose of BULK_GENERATION_LIMITS.supportedPurposes) {
-      const key = `${objective.id}:${purpose}`;
+    for (let difficultyLevel = 1; difficultyLevel <= 10; difficultyLevel += 1) {
+      for (const purpose of BULK_GENERATION_LIMITS.supportedPurposes) {
+      const key = `${objective.id}:${purpose}:d${difficultyLevel}`;
       const existingDrafts = Math.max(0, Math.floor(params.existingDraftCounts[key] ?? 0));
       const existingPublished = Math.max(0, Math.floor(params.existingPublishedCounts?.[key] ?? 0));
       const existingReserved = Math.max(0, Math.floor(params.existingReservedCounts?.[key] ?? 0));
       const existingItems = existingDrafts + existingPublished + existingReserved;
-      coverage.push({ objectiveId: objective.id, purpose, existingDrafts, existingPublished, existingReserved, existingItems, targetDrafts: target });
+      coverage.push({ objectiveId: objective.id, purpose, difficultyLevel, existingDrafts, existingPublished, existingReserved, existingItems, targetDrafts: target });
       const deficit = Math.max(0, target - existingItems);
       for (let i = 0; i < deficit && tasks.length < capacity; i += 1) {
         tasks.push({
-          taskId: `${objective.id}:${purpose}:${existingItems + i + 1}`,
+          taskId: `${objective.id}:${purpose}:d${difficultyLevel}:${existingItems + i + 1}`,
           objectiveId: objective.id,
           purpose,
+          difficultyLevel,
           sequence: tasks.length + 1,
         });
+      }
       }
     }
   }
