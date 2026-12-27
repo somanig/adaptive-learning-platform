@@ -13,7 +13,8 @@ import { getObjectiveById } from '../data/curriculum';
 import { generateQuestionDraft, QuestionDraftGenerationError } from '../services/questionDraftGenerator';
 import { QuestionBlueprintError } from '../services/questionBlueprint';
 import { validateGeneratedDraft } from '../services/questionDraftQuality';
-import { FirebaseAdminNotConfiguredError } from '../lib/firebaseAdmin';
+import { FirebaseAdminNotConfiguredError, getAdminFirestore } from '../lib/firebaseAdmin';
+import { applyDraftReviewDecision } from '../services/questionDraftReview';
 import {
   HINT_LEAK_AUDIT_DECISIONS,
   NEAR_DUPLICATE_AUDIT_DECISIONS,
@@ -165,11 +166,33 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         });
 
         const qualityReport = validateGeneratedDraft({ objective, draft: result.draft });
+        const db = getAdminFirestore(env);
+        let draftId: string | null = null;
+        let reviewStatus: 'pending_review' | 'quality_failed' | 'not_persisted' = 'not_persisted';
+        if (db) {
+          const draftRef = db.collection('questionBankDrafts').doc();
+          draftId = draftRef.id;
+          reviewStatus = qualityReport.isValid ? 'pending_review' : 'quality_failed';
+          await draftRef.create({
+            draftId,
+            objectiveId: objective.id,
+            purpose: result.draft.purpose,
+            draft: result.draft,
+            qualityReport,
+            status: reviewStatus,
+            createdBy: (req as AuthenticatedRequest).serverAuth?.uid ?? 'unknown',
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+          });
+        }
         res.status(200).json({
           ok: true,
           requestId: (req as RequestWithMeta).requestId,
           ...result,
           qualityReport,
+          draftId,
+          reviewStatus,
+          persistence: draftId ? 'firestore' : 'unavailable',
         });
       } catch (err) {
         if (err instanceof QuestionBlueprintError) {
@@ -186,6 +209,95 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
     },
   );
 
+
+  // Reviewer queue for persisted AI drafts. Quality-failed drafts remain blocked from approval.
+  router.get(
+    '/drafts',
+    authMiddleware,
+    requireVerifiedEmail,
+    requireReviewer,
+    async (req, res, next) => {
+      try {
+        const db = getAdminFirestore(env);
+        if (!db) {
+          next(new ApiError(503, 'FIREBASE_ADMIN_NOT_CONFIGURED', 'Persistent reviewer drafts require configured Firebase Admin Firestore.'));
+          return;
+        }
+        const status = readStringQuery(req, 'status');
+        const allowed = new Set(['pending_review', 'quality_failed', 'changes_requested', 'approved']);
+        if (status && !allowed.has(status)) {
+          next(new ApiError(400, 'INVALID_DRAFT_STATUS', 'Unsupported draft status.'));
+          return;
+        }
+        let query: FirebaseFirestore.Query = db.collection('questionBankDrafts').orderBy('createdAt', 'desc').limit(readBoundedLimit(req));
+        if (status) query = query.where('status', '==', status);
+        const snap = await query.get();
+        res.status(200).json({
+          ok: true,
+          requestId: (req as RequestWithMeta).requestId,
+          items: snap.docs.map((doc) => doc.data()),
+        });
+      } catch (err) { next(err); }
+    },
+  );
+
+  // Independent reviewer decision. Approval does not publish or expose a student question.
+  router.post(
+    '/drafts/:draftId/review',
+    authMiddleware,
+    requireVerifiedEmail,
+    requireReviewer,
+    async (req, res, next) => {
+      try {
+        const draftId = req.params.draftId;
+        if (!VALID_ID_RE.test(draftId)) {
+          next(new ApiError(400, 'INVALID_DRAFT_ID', 'Malformed draftId.'));
+          return;
+        }
+        const body = (req.body ?? {}) as Record<string, unknown>;
+        const decision = body.decision === 'approve' || body.decision === 'request_changes' ? body.decision : null;
+        const notes = typeof body.notes === 'string' ? body.notes.trim() : '';
+        if (!decision || notes.length < 5 || notes.length > 2000) {
+          next(new ApiError(400, 'INVALID_REVIEW_DECISION', 'A supported decision and 5–2000 characters of reviewer notes are required.'));
+          return;
+        }
+        const db = getAdminFirestore(env);
+        if (!db) {
+          next(new ApiError(503, 'FIREBASE_ADMIN_NOT_CONFIGURED', 'Persistent reviewer decisions require configured Firebase Admin Firestore.'));
+          return;
+        }
+        const auth = (req as AuthenticatedRequest).serverAuth!;
+        const draftRef = db.collection('questionBankDrafts').doc(draftId);
+        const eventRef = draftRef.collection('reviewEvents').doc();
+        const transition = await db.runTransaction(async (tx) => {
+          const snap = await tx.get(draftRef);
+          if (!snap.exists) throw new ApiError(404, 'DRAFT_NOT_FOUND', 'Draft was not found.');
+          const data = snap.data()!;
+          if (data.qualityReport?.isValid !== true) {
+            throw new ApiError(409, 'QUALITY_GATE_FAILED', 'Draft must pass deterministic quality validation before review.');
+          }
+          let next;
+          try {
+            next = applyDraftReviewDecision({
+              decision,
+              reviewerUid: auth.uid,
+              reviewerRole: auth.role,
+              notes,
+              createdBy: String(data.createdBy ?? ''),
+              currentStatus: data.status,
+            });
+          } catch (error) {
+            const code = error instanceof Error ? error.message : 'DRAFT_NOT_REVIEWABLE';
+            throw new ApiError(409, code, 'This draft cannot transition to the requested review state.');
+          }
+          tx.update(draftRef, { status: next.status, review: next, updatedAt: next.reviewedAt });
+          tx.create(eventRef, { ...next, decision, draftId, reviewerUid: auth.uid });
+          return next;
+        });
+        res.status(200).json({ ok: true, requestId: (req as RequestWithMeta).requestId, draftId, review: transition, publicationStatus: 'unpublished_draft' });
+      } catch (err) { next(err); }
+    },
+  );
 
   // Student-safe paginated public questions query.
   router.get('/public', authMiddleware, async (req, res, next) => {
