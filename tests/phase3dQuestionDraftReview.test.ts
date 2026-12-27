@@ -34,3 +34,17 @@ test('request changes records notes and remains unpublished', () => {
   const result = applyDraftReviewDecision({ ...base, decision: 'request_changes' }, '2026-12-28T00:00:00Z');
   assert.equal(result.status, 'changes_requested');
 });
+
+
+test('explicit rejection is terminal and records rationale', () => {
+  const result = applyDraftReviewDecision({ ...base, decision: 'reject' }, '2026-12-28T00:00:00Z');
+  assert.equal(result.status, 'rejected');
+  assert.equal(result.notes, base.notes);
+});
+
+test('rejection requires a substantive rationale', () => {
+  assert.throws(
+    () => applyDraftReviewDecision({ ...base, decision: 'reject', notes: 'no' }),
+    /REJECTION_RATIONALE_REQUIRED/,
+  );
+});
