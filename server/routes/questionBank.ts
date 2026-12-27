@@ -379,10 +379,14 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
       const db = getAdminFirestore(env);
       if (!db) { next(new ApiError(503, 'FIREBASE_ADMIN_NOT_CONFIGURED', 'Bulk generation job history requires configured Firebase Admin Firestore.')); return; }
       const snapshot = await db.collection('questionGenerationJobs').orderBy('createdAt', 'desc').limit(20).get();
+      const utcDate = new Date().toISOString().slice(0, 10);
+      const usage = await db.collection('questionGenerationUsage').doc(utcDate).get();
+      const usedRequests = Number(usage.data()?.usedRequests ?? 0);
       res.status(200).json({
         ok: true, requestId: (req as RequestWithMeta).requestId,
         items: snapshot.docs.map((doc) => doc.data()),
         dailyLimit: BULK_GENERATION_LIMITS.maxItemsPerUtcDay,
+        dailyUsage: { utcDate, usedRequests, remainingRequests: Math.max(0, BULK_GENERATION_LIMITS.maxItemsPerUtcDay - usedRequests) },
       });
     } catch (err) { next(err); }
   });
