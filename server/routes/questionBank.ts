@@ -282,7 +282,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
             next = applyDraftReviewDecision({
               decision,
               reviewerUid: auth.uid,
-              reviewerRole: auth.role,
+              reviewerRole: auth.role === 'admin' ? 'admin' : 'reviewer',
               notes,
               createdBy: String(data.createdBy ?? ''),
               currentStatus: data.status,
