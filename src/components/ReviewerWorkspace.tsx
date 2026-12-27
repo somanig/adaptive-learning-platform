@@ -133,6 +133,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
   const [reviewQueueError, setReviewQueueError] = useState<string | null>(null);
   const [reviewQueueBusy, setReviewQueueBusy] = useState(false);
   const [generationJobs, setGenerationJobs] = useState<Array<Record<string, unknown>>>([]);
+  const [generationCoverage, setGenerationCoverage] = useState<Array<{ objectiveId: string; purpose: string; existingDrafts: number; existingPublished: number; existingItems: number; targetDrafts: number }>>([]);
   const [generationDailyUsage, setGenerationDailyUsage] = useState<{ utcDate?: string; usedRequests?: number; remainingRequests?: number } | null>(null);
   const [generationBusy, setGenerationBusy] = useState(false);
   const [generationNotice, setGenerationNotice] = useState<string | null>(null);
@@ -330,11 +331,12 @@ export const ReviewerWorkspace: React.FC<Props> = ({
       });
       const body = await response.json() as {
         jobId?: string | null;
-        plan?: { tasks?: unknown[] };
+        plan?: { tasks?: unknown[]; coverage?: Array<{ objectiveId: string; purpose: string; existingDrafts: number; existingPublished: number; existingItems: number; targetDrafts: number }> };
         error?: { message?: string };
       };
       if (!response.ok) throw new Error(body.error?.message ?? 'Unable to plan a generation batch.');
       const count = body.plan?.tasks?.length ?? 0;
+      setGenerationCoverage(body.plan?.coverage ?? []);
       setGenerationNotice(count > 0 ? 'Queued ' + count + ' draft-generation tasks.' : 'No coverage gaps found within the current daily limit.');
       await handleLoadGenerationJobs();
     } catch (error) {
@@ -371,7 +373,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
     }
   };
 
-  const handleDraftReview = async (draftId: string, decision: 'approve' | 'request_changes') => {
+  const handleDraftReview = async (draftId: string, decision: 'approve' | 'request_changes' | 'reject') => {
     setReviewQueueBusy(true);
     setReviewQueueError(null);
     try {
@@ -1042,10 +1044,11 @@ export const ReviewerWorkspace: React.FC<Props> = ({
                         </div>
                         <p className="text-sm font-semibold text-[#182230]">{String(draft.prompt ?? '')}</p>
                         <p className="text-xs text-[#64748B]">Draft ID: {id}</p>
-                        <textarea value={reviewNotes} onChange={(e) => setReviewNotes(e.target.value)} rows={2} maxLength={2000} placeholder="Record review rationale or requested changes (minimum 5 characters)." className="w-full rounded-lg border border-[#DDD5C7] bg-white p-2 text-xs" />
+                        <textarea value={reviewNotes} onChange={(e) => setReviewNotes(e.target.value)} rows={2} maxLength={2000} placeholder="Record approval, requested changes, or rejection rationale (minimum 5 characters)." className="w-full rounded-lg border border-[#DDD5C7] bg-white p-2 text-xs" />
                         <div className="flex flex-wrap gap-2">
                           <WorkspaceButton size="sm" variant="primary" disabled={reviewQueueBusy || reviewNotes.trim().length < 5} onClick={() => void handleDraftReview(id, 'approve')}>Approve draft</WorkspaceButton>
                           <WorkspaceButton size="sm" variant="secondary" disabled={reviewQueueBusy || reviewNotes.trim().length < 5} onClick={() => void handleDraftReview(id, 'request_changes')}>Request changes</WorkspaceButton>
+                          <WorkspaceButton size="sm" variant="secondary" disabled={reviewQueueBusy || reviewNotes.trim().length < 5} onClick={() => void handleDraftReview(id, 'reject')}>Reject draft</WorkspaceButton>
                         </div>
                       </div>
                     );
@@ -1078,6 +1081,32 @@ export const ReviewerWorkspace: React.FC<Props> = ({
                   </WorkspaceButton>
                 </div>
                 {generationNotice && <p role="status" className="text-xs font-semibold text-[#087B62]">{generationNotice}</p>}
+                {generationCoverage.length > 0 && (
+                  <div className="rounded-xl border border-[#D4C7FA] bg-white p-3 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-xs font-bold text-[#182230]">Question-bank coverage snapshot</p>
+                      <span className="text-[11px] text-[#64748B]">
+                        {generationCoverage.filter((row) => row.existingItems >= row.targetDrafts).length}/{generationCoverage.length} objective-purpose targets met
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-[#64748B]">
+                      Counts include active published questions, reviewable drafts and already-reserved generation tasks. This is a replenishment planning snapshot, not a publication approval.
+                    </p>
+                    <div className="space-y-1.5">
+                      {generationCoverage.filter((row) => row.existingItems < row.targetDrafts).slice(0, 10).map((row) => (
+                        <div key={row.objectiveId + ':' + row.purpose} className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                          <span className="text-[#334155]">{row.objectiveId} · {row.purpose.replaceAll('_', ' ')}</span>
+                          <span className="font-mono tabular-nums text-[#64748B]">
+                            {row.existingPublished} published + {row.existingDrafts} drafts / {row.targetDrafts} target
+                          </span>
+                        </div>
+                      ))}
+                      {generationCoverage.every((row) => row.existingItems >= row.targetDrafts) && (
+                        <p className="text-xs font-semibold text-[#087B62]">All tracked objective-purpose targets are met.</p>
+                      )}
+                    </div>
+                  </div>
+                )}
                 {generationJobs.map((job) => {
                   const id = String(job.jobId ?? '');
                   const status = String(job.status ?? 'unknown');
