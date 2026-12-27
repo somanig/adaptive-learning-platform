@@ -1,4 +1,5 @@
 import express, { type Request, type RequestHandler, type Router } from 'express';
+import type { Query } from 'firebase-admin/firestore';
 import type { CohortKey, GradeLevel, Pathway } from '../../src/types/domain';
 import type {
   DifficultyBand,
@@ -229,7 +230,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
           next(new ApiError(400, 'INVALID_DRAFT_STATUS', 'Unsupported draft status.'));
           return;
         }
-        let query: FirebaseFirestore.Query = db.collection('questionBankDrafts').orderBy('createdAt', 'desc').limit(readBoundedLimit(req));
+        let query: Query = db.collection('questionBankDrafts').orderBy('createdAt', 'desc').limit(readBoundedLimit(req));
         if (status) query = query.where('status', '==', status);
         const snap = await query.get();
         res.status(200).json({
