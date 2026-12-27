@@ -325,12 +325,11 @@ test('4. server static fallback evaluates deterministically when Firestore is un
   );
 
   // HTTP /api/question-bank/evaluate without Firestore store (uses server static fallback cleanly)
-  const studentToken = 'hdr_stu.pay_stu.sig_stu';
   const app = createServerApp({
     env: TEST_ENV,
     apiOptions: {
-      authMiddleware: makeStudentAuthMiddleware(studentToken),
-      // No questionBankStore -> simulates Firestore unavailable / unpopulated
+      // No questionBankStore -> simulates Firestore unavailable / unpopulated.
+      // Student evaluation is intentionally public for published items only.
     },
   });
 
