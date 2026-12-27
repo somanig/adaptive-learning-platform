@@ -3,7 +3,7 @@ import type { BulkGenerationTask } from './questionGenerationBatch';
 export const BULK_GENERATION_WORKER_LIMITS = {
   maxItemsPerRequest: 5,
   leaseDurationMs: 120_000,
-  maxBrowserChunksPerClick: 5,
+  maxBrowserChunksPerClick: 10,
 } as const;
 
 export interface LeasedBulkTask extends BulkGenerationTask {
