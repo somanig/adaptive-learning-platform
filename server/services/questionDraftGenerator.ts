@@ -114,7 +114,9 @@ export async function generateQuestionDraft(params: {
   const validDimensions = new Set(params.objective.slpDimensions);
   const validMisconceptions = new Set(params.objective.commonMisconceptions.map((m) => m.code));
   const difficulty = item.difficulty;
-  const hintLadder = isRecord(item.hintLadder) ? item.hintLadder : null;
+  const hintLadder: Record<string, unknown> | null = isRecord(item.hintLadder)
+    ? (item.hintLadder as Record<string, unknown>)
+    : null;
 
   if (
     item.purpose !== params.purpose ||
