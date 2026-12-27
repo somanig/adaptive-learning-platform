@@ -44,17 +44,22 @@ test('respects per-job, per-day and per-objective target caps', () => {
   assert.equal(plan.limits.dailyRemaining, 2);
 });
 
-test('does not replenish purposes already at target', () => {
+test('published questions count toward coverage and prevent duplicate replenishment', () => {
   const counts = Object.fromEntries(
     ['guided_practice', 'independent_check', 'transfer', 'retention_check']
       .map((purpose) => [`one:${purpose}`, 1]),
   );
   const plan = buildBulkGenerationPlan({
     objectives: [objective('one')],
-    existingDraftCounts: counts,
+    existingDraftCounts: {},
+    existingPublishedCounts: counts,
+    existingReservedCounts: { 'one:guided_practice': 1 },
     dailyRemaining: 25,
   });
   assert.equal(plan.tasks.length, 0);
+  assert.equal(plan.coverage[0].existingPublished, 1);
+  assert.equal(plan.coverage[0].existingItems, 2);
+  assert.equal(plan.coverage[0].existingReserved, 1);
 });
 
 test('enforces legal job lifecycle transitions', () => {

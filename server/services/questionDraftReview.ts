@@ -1,7 +1,7 @@
-export type DraftReviewStatus = 'pending_review' | 'quality_failed' | 'changes_requested' | 'approved';
+export type DraftReviewStatus = 'pending_review' | 'quality_failed' | 'changes_requested' | 'approved' | 'rejected';
 
 export interface DraftReviewDecision {
-  decision: 'approve' | 'request_changes';
+  decision: 'approve' | 'request_changes' | 'reject';
   reviewerUid: string;
   reviewerRole: 'reviewer' | 'admin';
   notes: string;
@@ -10,7 +10,7 @@ export interface DraftReviewDecision {
 }
 
 export interface DraftReviewTransition {
-  status: 'approved' | 'changes_requested';
+  status: 'approved' | 'changes_requested' | 'rejected';
   reviewedBy: string;
   reviewedAt: string;
   notes: string;
@@ -34,8 +34,11 @@ export function applyDraftReviewDecision(
   if (input.decision === 'request_changes' && input.notes.trim().length < 5) {
     throw new Error('CHANGE_REQUEST_NOTES_REQUIRED');
   }
+  if (input.decision === 'reject' && input.notes.trim().length < 5) {
+    throw new Error('REJECTION_RATIONALE_REQUIRED');
+  }
   return {
-    status: input.decision === 'approve' ? 'approved' : 'changes_requested',
+    status: input.decision === 'approve' ? 'approved' : input.decision === 'reject' ? 'rejected' : 'changes_requested',
     reviewedBy: input.reviewerUid,
     reviewedAt,
     notes: input.notes.trim(),

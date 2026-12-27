@@ -13,6 +13,9 @@ export interface GenerationCoverageCount {
   objectiveId: string;
   purpose: TaskPurpose;
   existingDrafts: number;
+  existingPublished: number;
+  existingReserved: number;
+  existingItems: number;
   targetDrafts: number;
 }
 
@@ -42,6 +45,8 @@ export interface BulkGenerationPlan {
 export function buildBulkGenerationPlan(params: {
   objectives: LearningObjective[];
   existingDraftCounts: Record<string, number>;
+  existingPublishedCounts?: Record<string, number>;
+  existingReservedCounts?: Record<string, number>;
   targetPerObjectivePurpose?: number;
   requestedMaxItems?: number;
   dailyRemaining: number;
@@ -83,11 +88,14 @@ export function buildBulkGenerationPlan(params: {
     for (const purpose of BULK_GENERATION_LIMITS.supportedPurposes) {
       const key = `${objective.id}:${purpose}`;
       const existingDrafts = Math.max(0, Math.floor(params.existingDraftCounts[key] ?? 0));
-      coverage.push({ objectiveId: objective.id, purpose, existingDrafts, targetDrafts: target });
-      const deficit = Math.max(0, target - existingDrafts);
+      const existingPublished = Math.max(0, Math.floor(params.existingPublishedCounts?.[key] ?? 0));
+      const existingReserved = Math.max(0, Math.floor(params.existingReservedCounts?.[key] ?? 0));
+      const existingItems = existingDrafts + existingPublished + existingReserved;
+      coverage.push({ objectiveId: objective.id, purpose, existingDrafts, existingPublished, existingReserved, existingItems, targetDrafts: target });
+      const deficit = Math.max(0, target - existingItems);
       for (let i = 0; i < deficit && tasks.length < capacity; i += 1) {
         tasks.push({
-          taskId: `${objective.id}:${purpose}:${existingDrafts + i + 1}`,
+          taskId: `${objective.id}:${purpose}:${existingItems + i + 1}`,
           objectiveId: objective.id,
           purpose,
           sequence: tasks.length + 1,
