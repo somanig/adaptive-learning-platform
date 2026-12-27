@@ -132,6 +132,10 @@ export const ReviewerWorkspace: React.FC<Props> = ({
   const [reviewNotes, setReviewNotes] = useState('');
   const [reviewQueueError, setReviewQueueError] = useState<string | null>(null);
   const [reviewQueueBusy, setReviewQueueBusy] = useState(false);
+  const [generationJobs, setGenerationJobs] = useState<Array<Record<string, unknown>>>([]);
+  const [generationBusy, setGenerationBusy] = useState(false);
+  const [generationNotice, setGenerationNotice] = useState<string | null>(null);
+
 
   const cycleResult = useMemo(() => checkPrerequisiteCycles(CURRICULUM_OBJECTIVES), []);
 
@@ -287,6 +291,81 @@ export const ReviewerWorkspace: React.FC<Props> = ({
       setReviewQueueError(error instanceof Error ? error.message : 'Unable to load reviewer queue.');
     } finally {
       setReviewQueueBusy(false);
+    }
+  };
+
+
+  const handleLoadGenerationJobs = async () => {
+    setGenerationBusy(true);
+    setReviewQueueError(null);
+    try {
+      const token = await getAuthToken();
+      if (!token) throw new Error('Sign in with a verified reviewer account.');
+      const response = await fetch('/api/question-bank/generation-jobs', {
+        headers: { Authorization: 'Bearer ' + token },
+      });
+      const body = await response.json() as { items?: Array<Record<string, unknown>>; error?: { message?: string } };
+      if (!response.ok) throw new Error(body.error?.message ?? 'Unable to load generation jobs.');
+      setGenerationJobs(body.items ?? []);
+    } catch (error) {
+      setReviewQueueError(error instanceof Error ? error.message : 'Unable to load generation jobs.');
+    } finally {
+      setGenerationBusy(false);
+    }
+  };
+
+  const handlePlanGenerationBatch = async () => {
+    setGenerationBusy(true);
+    setGenerationNotice(null);
+    setReviewQueueError(null);
+    try {
+      const token = await getAuthToken();
+      if (!token) throw new Error('Sign in with a verified reviewer account.');
+      const response = await fetch('/api/question-bank/generation-jobs/plan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({ maxItems: 10, targetPerObjectivePurpose: 1 }),
+      });
+      const body = await response.json() as {
+        jobId?: string | null;
+        plan?: { tasks?: unknown[] };
+        error?: { message?: string };
+      };
+      if (!response.ok) throw new Error(body.error?.message ?? 'Unable to plan a generation batch.');
+      const count = body.plan?.tasks?.length ?? 0;
+      setGenerationNotice(count > 0 ? 'Queued ' + count + ' draft-generation tasks.' : 'No coverage gaps found within the current daily limit.');
+      await handleLoadGenerationJobs();
+    } catch (error) {
+      setReviewQueueError(error instanceof Error ? error.message : 'Unable to plan a generation batch.');
+    } finally {
+      setGenerationBusy(false);
+    }
+  };
+
+  const handleRunGenerationJob = async (jobId: string) => {
+    setGenerationBusy(true);
+    setReviewQueueError(null);
+    try {
+      const token = await getAuthToken();
+      if (!token) throw new Error('Sign in with a verified reviewer account.');
+      // Each server call is limited to two items; at most five bounded chunks per click.
+      for (let chunk = 0; chunk < 5; chunk += 1) {
+        const response = await fetch('/api/question-bank/generation-jobs/' + encodeURIComponent(jobId) + '/process', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({ maxItems: 2 }),
+        });
+        const body = await response.json() as { job?: Record<string, unknown>; error?: { message?: string } };
+        if (!response.ok) throw new Error(body.error?.message ?? 'Batch processing failed.');
+        const status = String(body.job?.status ?? '');
+        if (['completed', 'completed_with_errors', 'failed', 'cancelled'].includes(status) || !body.job) break;
+      }
+      await handleLoadGenerationJobs();
+      await handleLoadDraftQueue();
+    } catch (error) {
+      setReviewQueueError(error instanceof Error ? error.message : 'Unable to process generation job.');
+    } finally {
+      setGenerationBusy(false);
     }
   };
 
@@ -971,6 +1050,58 @@ export const ReviewerWorkspace: React.FC<Props> = ({
                   })}
                   {draftQueue.length === 0 && <p className="text-xs text-[#64748B]">Load the queue to see pending quality-passed drafts.</p>}
                 </div>
+              </SurfaceCard>
+
+
+              {/* Phase 4D: controlled batch generation, usage limits and reviewer queue integration */}
+              <SurfaceCard tone="sunny" padding="lg" className="space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="space-y-1">
+                    <h3 className="text-base font-bold text-[#182230]">Bulk question generation</h3>
+                    <p className="max-w-2xl text-xs leading-relaxed text-[#4B5B70]">
+                      Plan replenishment from validated, curriculum-mapped objectives. Every result is quality-checked and placed in the independent reviewer queue; nothing is published automatically.
+                    </p>
+                  </div>
+                  <StatusLabel tone="sunny" icon="sparkle" label="Controlled generation" />
+                </div>
+                <div className="rounded-xl border border-[#F0DFA8] bg-[#FFFCF1] p-3 text-xs text-[#66521A]">
+                  Usage controls: maximum 10 items per job, 25 reserved AI requests per UTC day, 2 drafts per objective and purpose, and 2 items per processing request. Failed attempts still consume the reserved daily allowance.
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <WorkspaceButton size="sm" variant="primary" disabled={generationBusy} onClick={() => void handlePlanGenerationBatch()}>
+                    {generationBusy ? 'Working…' : 'Plan next batch'}
+                  </WorkspaceButton>
+                  <WorkspaceButton size="sm" variant="secondary" disabled={generationBusy} onClick={() => void handleLoadGenerationJobs()}>
+                    Refresh job status
+                  </WorkspaceButton>
+                </div>
+                {generationNotice && <p role="status" className="text-xs font-semibold text-[#087B62]">{generationNotice}</p>}
+                {generationJobs.map((job) => {
+                  const id = String(job.jobId ?? '');
+                  const status = String(job.status ?? 'unknown');
+                  const tasks = Array.isArray(job.tasks) ? job.tasks as Array<Record<string, unknown>> : [];
+                  return (
+                    <div key={id} className="rounded-xl border border-[#DDD5C7] bg-white p-3 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <p className="text-xs font-bold text-[#182230]">Job {id}</p>
+                          <p className="text-[11px] text-[#64748B]">{String(job.completedItems ?? 0)} completed · {String(job.failedItems ?? 0)} failed · {String(job.totalItems ?? tasks.length)} total</p>
+                        </div>
+                        <StatusLabel tone={status === 'completed' ? 'fresh' : status === 'completed_with_errors' || status === 'failed' ? 'coral' : 'sky'} icon={status === 'completed' ? 'check' : 'clock'} label={status.replaceAll('_', ' ')} />
+                      </div>
+                      <div className="h-2 overflow-hidden rounded-full bg-[#F1EEE8]">
+                        <div className="h-full rounded-full bg-[#40CDB5]" style={{ width: Math.min(100, ((Number(job.completedItems ?? 0) + Number(job.failedItems ?? 0)) / Math.max(1, Number(job.totalItems ?? tasks.length))) * 100) + '%' }} />
+                      </div>
+                      {['queued', 'processing'].includes(status) && (
+                        <WorkspaceButton size="sm" variant="lavender" disabled={generationBusy} onClick={() => void handleRunGenerationJob(id)}>
+                          {generationBusy ? 'Processing…' : 'Run next batch'}
+                        </WorkspaceButton>
+                      )}
+                      <p className="text-[11px] text-[#64748B]">Quality-passed drafts enter the reviewer queue. Failed quality checks remain blocked.</p>
+                    </div>
+                  );
+                })}
+                {generationJobs.length === 0 && <p className="text-xs text-[#64748B]">No jobs loaded yet. Plan a batch to identify current coverage gaps.</p>}
               </SurfaceCard>
 
               {/* Draft Content Authoring Panel */}
