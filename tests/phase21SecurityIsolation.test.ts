@@ -449,6 +449,17 @@ test('5. Firestore-backed questionBankConfidential evaluates accurately and hide
   });
 
   await withServer(app, async (baseUrl) => {
+    // Anonymous students can read only sanitised published records.
+    const anonymousList = await fetch(`${baseUrl}/api/question-bank/public?objectiveId=p1_number_bonds_10`);
+    assert.equal(anonymousList.status, 200);
+    const anonymousListText = await anonymousList.text();
+    assert.equal(anonymousListText.includes(sentinelEq), false);
+    assert.equal(anonymousListText.includes('canonicalAnswer'), false);
+    assert.equal(anonymousListText.includes('isCorrect'), false);
+
+    const unpublishedRequest = await fetch(`${baseUrl}/api/question-bank/public?includeUnpublished=true`);
+    assert.equal(unpublishedRequest.status, 403);
+
     // Public endpoints must NEVER contain sentinel
     const pubListText = await (
       await fetch(`${baseUrl}/api/question-bank/public?objectiveId=p1_number_bonds_10`, {
