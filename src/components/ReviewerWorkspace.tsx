@@ -133,7 +133,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
   const [reviewQueueError, setReviewQueueError] = useState<string | null>(null);
   const [reviewQueueBusy, setReviewQueueBusy] = useState(false);
   const [generationJobs, setGenerationJobs] = useState<Array<Record<string, unknown>>>([]);
-  const [generationCoverage, setGenerationCoverage] = useState<Array<{ objectiveId: string; purpose: string; existingDrafts: number; existingPublished: number; existingItems: number; targetDrafts: number }>>([]);
+  const [generationCoverage, setGenerationCoverage] = useState<Array<{ objectiveId: string; purpose: string; existingDrafts: number; existingPublished: number; existingReserved: number; existingItems: number; targetDrafts: number }>>([]);
   const [generationDailyUsage, setGenerationDailyUsage] = useState<{ utcDate?: string; usedRequests?: number; remainingRequests?: number } | null>(null);
   const [generationBusy, setGenerationBusy] = useState(false);
   const [generationNotice, setGenerationNotice] = useState<string | null>(null);
@@ -331,7 +331,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
       });
       const body = await response.json() as {
         jobId?: string | null;
-        plan?: { tasks?: unknown[]; coverage?: Array<{ objectiveId: string; purpose: string; existingDrafts: number; existingPublished: number; existingItems: number; targetDrafts: number }> };
+        plan?: { tasks?: unknown[]; coverage?: Array<{ objectiveId: string; purpose: string; existingDrafts: number; existingPublished: number; existingReserved: number; existingItems: number; targetDrafts: number }> };
         error?: { message?: string };
       };
       if (!response.ok) throw new Error(body.error?.message ?? 'Unable to plan a generation batch.');
@@ -1097,7 +1097,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
                         <div key={row.objectiveId + ':' + row.purpose} className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                           <span className="text-[#334155]">{row.objectiveId} · {row.purpose.replaceAll('_', ' ')}</span>
                           <span className="font-mono tabular-nums text-[#64748B]">
-                            {row.existingPublished} published + {row.existingDrafts} drafts / {row.targetDrafts} target
+                            {row.existingPublished} published + {row.existingDrafts} drafts + {row.existingReserved} reserved / {row.targetDrafts} target
                           </span>
                         </div>
                       ))}
