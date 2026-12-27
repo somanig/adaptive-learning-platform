@@ -45,6 +45,7 @@ export interface QuestionBlueprint {
     commonMisconceptions: Array<{ code: string; title: string; remediation: string }>;
   };
   purpose: TaskPurpose;
+  difficultyLevel: number;
   requirements: {
     itemCount: 1;
     supportedInteractionTypes: Array<'single_choice' | 'numeric_input' | 'fraction_input'>;
@@ -139,12 +140,13 @@ const RESPONSE_SCHEMA: Record<string, unknown> = {
         type: 'object',
         additionalProperties: false,
         required: [
-          'purpose', 'interactionType', 'prompt', 'contextLabel', 'options',
+          'purpose', 'difficultyLevel', 'interactionType', 'prompt', 'contextLabel', 'options',
           'hints', 'hintLadder', 'evaluatorDraft', 'difficulty',
           'slpDimensions', 'solutionSummary', 'keyTakeaway', 'misconceptionCodes',
         ],
         properties: {
           purpose: { type: 'string' },
+          difficultyLevel: { type: 'integer', minimum: 1, maximum: 10 },
           interactionType: { type: 'string', enum: ['single_choice', 'numeric_input', 'fraction_input'] },
           prompt: { type: 'string' },
           contextLabel: { type: 'string' },
@@ -232,8 +234,13 @@ function assertDifficultyVector(vector: DifficultyVector): void {
 export function createQuestionBlueprint(params: {
   objective: LearningObjective;
   purpose: TaskPurpose;
+  difficultyLevel?: number;
 }): QuestionBlueprint {
   const { objective, purpose } = params;
+  const difficultyLevel = params.difficultyLevel ?? 5;
+  if (!Number.isInteger(difficultyLevel) || difficultyLevel < 1 || difficultyLevel > 10) {
+    throw new QuestionBlueprintError('OBJECTIVE_INCOMPLETE', 'Question difficulty level must be an integer from 1 to 10.');
+  }
 
   if (!Object.prototype.hasOwnProperty.call(PURPOSE_INSTRUCTIONS, purpose)) {
     throw new QuestionBlueprintError('INVALID_PURPOSE', 'Unsupported question purpose.');
@@ -311,11 +318,14 @@ export function createQuestionBlueprint(params: {
     JSON.stringify(snapshot, null, 2),
     '',
     `TASK PURPOSE: ${purpose}`,
+    `TARGET QUESTION DIFFICULTY: ${difficultyLevel}/10 (within this exact grade, pathway and objective; 1 is the most accessible entry task and 10 is an age-appropriate extension of the same objective).`,
+    'Calibrate the nine supplied difficulty attributes coherently to the requested 1–10 level. Do not change the objective or exceed its curriculum scope. A higher level should increase mathematical demand, not irrelevant reading load.'
     ...purposeInstructions.map((instruction) => `- ${instruction}`),
     '',
     'OUTPUT RULES:',
     '- Return JSON matching the supplied response schema and nothing else.',
     '- Return exactly one item in the items array.',
+    `- Set difficultyLevel to exactly ${difficultyLevel}; this is the requested overall 1–10 question difficulty, distinct from the nine 1–4 difficulty attributes.`,
     '- Do not invent question IDs, task-version IDs, variant-family IDs, or publication metadata; the application assigns these.',
     '- Use only supplied SLP dimension identifiers and misconception codes. If no supplied misconception code applies, return an empty misconceptionCodes array.',
     '- evaluatorDraft is untrusted candidate content and must be independently tested by deterministic server-side code.',
@@ -328,6 +338,7 @@ export function createQuestionBlueprint(params: {
     promptVersion: 'question-generation-v1',
     objective: snapshot,
     purpose,
+    difficultyLevel,
     requirements: {
       itemCount: 1,
       supportedInteractionTypes: ['single_choice', 'numeric_input', 'fraction_input'],
