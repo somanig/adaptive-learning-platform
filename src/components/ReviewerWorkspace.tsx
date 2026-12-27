@@ -285,7 +285,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
       const response = await fetch('/api/question-bank/drafts?status=pending_review', {
         headers: { Authorization: `Bearer ${token}` },
       });
-      const body = await response.json() as { items?: Array<Record<string, unknown>>; dailyUsage?: { utcDate?: string; usedRequests?: number; remainingRequests?: number }; error?: { message?: string } };
+      const body = await response.json() as { items?: Array<Record<string, unknown>>; error?: { message?: string } };
       if (!response.ok) throw new Error(body.error?.message ?? `Unable to load queue (HTTP ${response.status}).`);
       setDraftQueue(body.items ?? []);
     } catch (error) {
@@ -305,7 +305,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
       const response = await fetch('/api/question-bank/generation-jobs', {
         headers: { Authorization: 'Bearer ' + token },
       });
-      const body = await response.json() as { items?: Array<Record<string, unknown>>; error?: { message?: string } };
+      const body = await response.json() as { items?: Array<Record<string, unknown>>; dailyUsage?: { utcDate?: string; usedRequests?: number; remainingRequests?: number }; error?: { message?: string } };
       if (!response.ok) throw new Error(body.error?.message ?? 'Unable to load generation jobs.');
       setGenerationJobs(body.items ?? []);
       setGenerationDailyUsage(body.dailyUsage ?? null);
