@@ -199,6 +199,8 @@ export interface StudentDeliveredQuestion {
   difficulty: DifficultyVector;
   difficultyVersion: typeof DIFFICULTY_VECTOR_VERSION;
   difficultyBand: DifficultyBand;
+  /** Learner-facing band only; the internal 1–10 calibration is never sent to the student. */
+  studentDifficultyBand: 'Basic' | 'Medium' | 'Expert';
   difficultyMean: number;
   purpose: QuestionPurpose;
   instructionalApproaches: InstructionalApproachTag[];
