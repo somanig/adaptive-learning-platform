@@ -1,0 +1,23 @@
+name: Phase 3C Draft Quality Validation
+
+on:
+  push:
+    branches: ['phase-3a/question-blueprint']
+  pull_request:
+    paths:
+      - 'server/services/questionDraftQuality.ts'
+      - 'tests/phase3cDraftQuality.test.ts'
+      - 'src/lib/aiTutor.ts'
+      - 'src/lib/mathEvaluator.ts'
+      - 'src/types/domain.ts'
+      - '.github/workflows/phase3c-validation.yml'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bunx tsx --test tests/phase3cDraftQuality.test.ts
