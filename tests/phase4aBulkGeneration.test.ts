@@ -41,6 +41,7 @@ test('respects per-job, per-day and per-objective target caps', () => {
     dailyRemaining: 2,
   });
   assert.equal(plan.tasks.length, 2);
+  assert.equal(new Set(plan.tasks.map((task) => task.objectiveId)).size, 2, 'early batches spread across objectives before deeper variants');
   assert.equal(plan.limits.maxItemsPerJob, 50);
   assert.equal(plan.limits.dailyRemaining, 2);
 });
