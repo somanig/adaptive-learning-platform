@@ -93,9 +93,7 @@ export function buildBulkGenerationPlan(params: {
           sequence: tasks.length + 1,
         });
       }
-      if (tasks.length >= capacity) break;
     }
-    if (tasks.length >= capacity) break;
   }
 
   return {
