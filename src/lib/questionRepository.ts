@@ -556,11 +556,6 @@ export function createHttpQuestionBankAdapter(
       if (!fetchFn) {
         throw new Error('HTTP_ADAPTER_FETCH_UNAVAILABLE');
       }
-      const token = options.getAuthToken ? await options.getAuthToken() : null;
-      if (!token) {
-        throw new Error('AUTH_TOKEN_UNAVAILABLE');
-      }
-
       const params = new URLSearchParams();
       if (filter.cohort) params.set('cohort', filter.cohort);
       if (filter.level) params.set('level', filter.level);
@@ -578,9 +573,6 @@ export function createHttpQuestionBankAdapter(
 
       const res = await fetchFn(`${baseUrl}/public?${params.toString()}`, {
         method: 'GET',
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
       });
       if (!res.ok) {
         throw new Error(`HTTP_QBANK_${res.status}`);
