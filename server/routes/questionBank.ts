@@ -12,6 +12,7 @@ import { createServerAIProvider } from '../lib/geminiClient';
 import { getObjectiveById } from '../data/curriculum';
 import { generateQuestionDraft, QuestionDraftGenerationError } from '../services/questionDraftGenerator';
 import { QuestionBlueprintError } from '../services/questionBlueprint';
+import { validateGeneratedDraft } from '../services/questionDraftQuality';
 import { FirebaseAdminNotConfiguredError } from '../lib/firebaseAdmin';
 import {
   HINT_LEAK_AUDIT_DECISIONS,
@@ -163,10 +164,12 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
           correlationId: (req as RequestWithMeta).requestId ?? 'question-draft',
         });
 
+        const qualityReport = validateGeneratedDraft({ objective, draft: result.draft });
         res.status(200).json({
           ok: true,
           requestId: (req as RequestWithMeta).requestId,
           ...result,
+          qualityReport,
         });
       } catch (err) {
         if (err instanceof QuestionBlueprintError) {
