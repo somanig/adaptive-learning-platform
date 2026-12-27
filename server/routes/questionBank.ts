@@ -248,7 +248,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
           return;
         }
         const status = readStringQuery(req, 'status');
-        const allowed = new Set(['pending_review', 'quality_failed', 'changes_requested', 'approved']);
+        const allowed = new Set(['pending_review', 'quality_failed', 'changes_requested', 'approved', 'rejected']);
         if (status && !allowed.has(status)) {
           next(new ApiError(400, 'INVALID_DRAFT_STATUS', 'Unsupported draft status.'));
           return;
@@ -283,7 +283,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
           return;
         }
         const body = (req.body ?? {}) as Record<string, unknown>;
-        const decision = body.decision === 'approve' || body.decision === 'request_changes' ? body.decision : null;
+        const decision = body.decision === 'approve' || body.decision === 'request_changes' || body.decision === 'reject' ? body.decision : null;
         const notes = typeof body.notes === 'string' ? body.notes.trim() : '';
         if (!decision || notes.length < 5 || notes.length > 2000) {
           next(new ApiError(400, 'INVALID_REVIEW_DECISION', 'A supported decision and 5–2000 characters of reviewer notes are required.'));
@@ -340,8 +340,19 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
           !Number.isInteger(targetPerObjectivePurpose) || targetPerObjectivePurpose < 1 || targetPerObjectivePurpose > BULK_GENERATION_LIMITS.maxItemsPerObjective) {
         next(new ApiError(400, 'INVALID_GENERATION_LIMIT', 'maxItems must be 1–10 and targetPerObjectivePurpose must be 1–2.')); return;
       }
-      const draftSnapshot = await db.collection('questionBankDrafts').get();
+      const [draftSnapshot, publishedSnapshot] = await Promise.all([
+        db.collection('questionBankDrafts').get(),
+        db.collection('questionBankPublic').where('publicationStatus', '==', 'published').get(),
+      ]);
       const existingDraftCounts: Record<string, number> = {};
+      const existingPublishedCounts: Record<string, number> = {};
+      for (const doc of publishedSnapshot.docs) {
+        const item = doc.data();
+        if (item.isActive !== true || item.quarantineStatus !== 'none') continue;
+        if (typeof item.objectiveId !== 'string' || typeof item.purpose !== 'string') continue;
+        const key = item.objectiveId + ':' + item.purpose;
+        existingPublishedCounts[key] = (existingPublishedCounts[key] ?? 0) + 1;
+      }
       for (const doc of draftSnapshot.docs) {
         const item = doc.data();
         if (!['pending_review', 'changes_requested', 'approved'].includes(String(item.status))) continue;
@@ -369,7 +380,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         const budget = calculateGenerationBudget(usedRequests, requestedMaxItems);
         const dailyRemaining = budget.remainingRequests;
         const built = buildBulkGenerationPlan({
-          objectives: CURRICULUM_OBJECTIVES, existingDraftCounts, targetPerObjectivePurpose,
+          objectives: CURRICULUM_OBJECTIVES, existingDraftCounts, existingPublishedCounts, targetPerObjectivePurpose,
           requestedMaxItems, dailyRemaining, createdAt,
         });
         if (built.tasks.length === 0) return built;
@@ -539,7 +550,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
   });
 
   // Student-safe paginated public questions query.
-  router.get('/public', authMiddleware, async (req, res, next) => {
+  router.get('/public', async (req, res, next) => {
     try {
       const reviewerAllowed = isVerifiedReviewer(req);
       const requestedIncludeUnpublished = readBooleanQuery(req, 'includeUnpublished') ?? false;
@@ -593,7 +604,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
   });
 
   // Student-safe single public question lookup.
-  router.get('/public/:questionId', authMiddleware, async (req, res, next) => {
+  router.get('/public/:questionId', async (req, res, next) => {
     try {
       const questionId = req.params.questionId;
       if (!VALID_ID_RE.test(questionId)) {
