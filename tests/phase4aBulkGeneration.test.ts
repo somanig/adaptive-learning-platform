@@ -28,7 +28,7 @@ test('plans bounded generation only for validated and curriculum-mapped objectiv
   assert.ok(plan.tasks.every((task) => task.objectiveId === 'ready'));
   assert.equal(plan.skippedObjectives.length, 2);
   assert.equal(plan.limits.plannedItems, 3);
-  assert.equal(plan.coverage.length, 40, 'coverage reports all ten difficulty levels across all four purposes even when the batch cap is reached');
+  assert.equal(plan.coverage.length, 70, 'coverage reports all ten difficulty levels across all seven purposes even when the batch cap is reached');
   assert.deepEqual([...new Set(plan.coverage.map((item) => item.difficultyLevel))], [1,2,3,4,5,6,7,8,9,10]);
 });
 
@@ -48,7 +48,7 @@ test('respects per-job, per-day and per-objective target caps', () => {
 test('published questions count toward coverage and prevent duplicate replenishment', () => {
   const counts = Object.fromEntries(
     Array.from({ length: 10 }, (_, index) => index + 1).flatMap((difficultyLevel) =>
-      ['guided_practice', 'independent_check', 'transfer', 'retention_check']
+      ['diagnostic_broad', 'diagnostic_targeted', 'teaching', 'guided_practice', 'independent_check', 'transfer', 'retention_check']
         .map((purpose) => [`one:${purpose}:d${difficultyLevel}`, 1]),
     ),
   );
