@@ -232,6 +232,7 @@ export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [assignedRole, setAssignedRole] = useState<UserRole>('student');
   const [authError, setAuthError] = useState<string | null>(null);
+  const [authBusy, setAuthBusy] = useState(false);
 
   const questionRepository = useMemo(
     () =>
@@ -253,11 +254,13 @@ export default function App() {
 
   useEffect(() => {
     void getRedirectResult(auth).catch((error) => {
+      setAuthBusy(false);
       setAuthError(firebaseSignInErrorMessage(error));
     });
     void testConnection();
     const unsub = onAuthStateChanged(auth, async (nextUser) => {
       setUser(nextUser);
+      setAuthBusy(false);
       setAuthReady(true);
       if (!nextUser) {
         setAssignedRole('student');
@@ -359,11 +362,17 @@ export default function App() {
   ]);
 
   const handleSignIn = async () => {
+    if (authBusy) return;
+    setAuthBusy(true);
     setAuthError(null);
     try {
       // Redirect avoids browsers silently blocking the sign-in popup.
       await signInWithRedirect(auth, googleProvider);
+      // If the browser remains on this page, show a visible next step instead of a dead button.
+      setAuthBusy(false);
+      setAuthError('Google sign-in did not redirect this page. Check that Google is enabled in Firebase Authentication and that localhost is listed under Authorized domains, then refresh and try again.');
     } catch (error) {
+      setAuthBusy(false);
       setAuthError(firebaseSignInErrorMessage(error));
     }
   };
@@ -928,9 +937,11 @@ export default function App() {
                   variant="primary"
                   size="sm"
                   onClick={() => void handleSignIn()}
+                  disabled={authBusy}
+                  aria-busy={authBusy}
                 >
                   <LogIn className="h-4 w-4" aria-hidden="true" />
-                  <span>Sign in</span>
+                  <span>{authBusy ? 'Connecting…' : 'Sign in'}</span>
                 </WorkspaceButton>
               )}
 
