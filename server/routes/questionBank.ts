@@ -162,6 +162,27 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
           return;
         }
 
+        const db = getAdminFirestore(env);
+        // Live one-off generation shares the same daily request ledger as bulk jobs.
+        // Mock/local generation remains usable without Firebase because it consumes no provider quota.
+        if (!db && env.geminiApiKey && !env.geminiUseMock) {
+          next(new ApiError(503, 'FIREBASE_ADMIN_NOT_CONFIGURED', 'Live AI generation requires Firestore-backed daily usage controls.'));
+          return;
+        }
+        if (db) {
+          const utcDate = new Date().toISOString().slice(0, 10);
+          const usageRef = db.collection('questionGenerationUsage').doc(utcDate);
+          await db.runTransaction(async (tx) => {
+            const usageSnap = await tx.get(usageRef);
+            const usedRequests = Number(usageSnap.data()?.usedRequests ?? 0);
+            const budget = calculateGenerationBudget(usedRequests, 1);
+            if (budget.reservableRequests < 1) {
+              throw new ApiError(429, 'DAILY_GENERATION_LIMIT_REACHED', 'The daily AI question-generation request limit has been reached. Try again after the UTC reset.');
+            }
+            tx.set(usageRef, { utcDate, usedRequests: usedRequests + 1, updatedAt: new Date().toISOString() }, { merge: true });
+          });
+        }
+
         const result = await generateQuestionDraft({
           objective,
           purpose: purpose as QuestionPurpose,
@@ -170,7 +191,6 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         });
 
         const qualityReport = validateGeneratedDraft({ objective, draft: result.draft });
-        const db = getAdminFirestore(env);
         let draftId: string | null = null;
         let reviewStatus: 'pending_review' | 'quality_failed' | 'not_persisted' = 'not_persisted';
         if (db) {
