@@ -16,7 +16,7 @@ test('plans bounded generation only for validated and curriculum-mapped objectiv
   const plan = buildBulkGenerationPlan({
     objectives: [objective('ready'), objective('draft', 'draft'), {
       ...objective('legacy'),
-      officialTopicId: null,
+      officialTopicId: undefined,
       contentOrigin: 'legacy_demo_needs_remapping',
     }],
     existingDraftCounts: {},
