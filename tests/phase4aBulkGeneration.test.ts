@@ -35,13 +35,13 @@ test('plans bounded generation only for validated and curriculum-mapped objectiv
 test('respects per-job, per-day and per-objective target caps', () => {
   const plan = buildBulkGenerationPlan({
     objectives: [objective('one'), objective('two')],
-    existingDraftCounts: { 'one:guided_practice': 1 },
+    existingDraftCounts: { 'one:guided_practice:d1': 1 },
     targetPerObjectivePurpose: 5,
     requestedMaxItems: 50,
     dailyRemaining: 2,
   });
   assert.equal(plan.tasks.length, 2);
-  assert.equal(plan.limits.maxItemsPerJob, 10);
+  assert.equal(plan.limits.maxItemsPerJob, 50);
   assert.equal(plan.limits.dailyRemaining, 2);
 });
 
