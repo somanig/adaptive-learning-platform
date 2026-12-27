@@ -53,3 +53,12 @@ This is a persisted, authenticated, bounded worker endpoint—not yet an autonom
 - Quality failures are blocked from approval.
 - No automatic publication or student delivery is introduced.
 - Existing curriculum, adaptive delivery, and main branch are not changed.
+
+
+## Expanded question coverage (2026-12)
+
+- Generation planning now tracks coverage separately for each validated learning objective, each of four supported practice purposes, and each overall question difficulty level from 1 to 10.
+- The nine existing WS02 difficulty attributes remain on their approved 1–4 scales; the new 1–10 score is a separate overall question-difficulty target within the same grade, pathway and objective.
+- The planner fills broad curriculum coverage before deeper replenishment, rather than exhausting the first objective first.
+- Bounded capacity is 50 items per job and 100 reserved provider requests per UTC day. Each processing request handles at most five items; the reviewer UI can process up to 50 items per click.
+- Generated content remains unpublished and requires deterministic quality checks and human review. These limits are operational safeguards, not a guarantee that the full bank is already generated.
