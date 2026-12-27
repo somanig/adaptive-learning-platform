@@ -65,7 +65,7 @@ export function buildBulkGenerationPlan(params: {
   const tasks: BulkGenerationTask[] = [];
 
   const eligible = params.objectives.filter((objective) => {
-    const status = String(objective.status);
+    const status = String((objective as LearningObjective & { status?: string }).status ?? objective.initialReviewStatus);
     const mapped = Boolean(objective.officialTopicId) &&
       objective.contentOrigin !== 'legacy_demo_needs_remapping';
     if (!mapped) {
