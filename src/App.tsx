@@ -1035,6 +1035,7 @@ export default function App() {
                 customDraftTasks={customDraftTasks}
                 onSaveReview={handleSaveReview}
                 onCreateDraftTask={handleCreateDraftTask}
+                getAuthToken={async () => (auth.currentUser ? auth.currentUser.getIdToken() : null)}
               />
             )}
 
