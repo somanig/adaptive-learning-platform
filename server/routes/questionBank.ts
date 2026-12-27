@@ -491,7 +491,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
             const data = jobSnap.data()!;
             const tasks = Array.isArray(data.tasks) ? [...data.tasks] as Array<Record<string, unknown>> : [];
             const index = tasks.findIndex((item) => item.taskId === taskId);
-            if (index < 0 || !mayFinalizeBulkTask(tasks[index] as unknown as LeasedBulkTask, workerId)) return;
+            if (index < 0 || tasks[index].status !== 'processing' || tasks[index].leaseOwner !== workerId) return;
             tasks[index] = { ...tasks[index], status: 'failed', errorCode, leaseOwner: null, leaseExpiresAt: null };
             const progress = summarizeBulkTaskProgress(tasks as Array<{ status?: string }>);
             const completedItems = progress.completedItems;
