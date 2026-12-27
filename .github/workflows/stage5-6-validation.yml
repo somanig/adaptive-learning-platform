@@ -12,6 +12,7 @@ on:
       - 'server/services/questionDraftReview.ts'
       - 'tests/phase*.test.ts'
       - '.github/workflows/stage5-6-validation.yml'
+      - 'docs/**'
       - 'package.json'
       - 'bun.lock'
 
