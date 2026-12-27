@@ -160,7 +160,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
           objective,
           purpose: purpose as QuestionPurpose,
           provider: createServerAIProvider(env),
-          correlationId: (req as RequestWithMeta).requestId,
+          correlationId: (req as RequestWithMeta).requestId ?? 'question-draft',
         });
 
         res.status(200).json({
