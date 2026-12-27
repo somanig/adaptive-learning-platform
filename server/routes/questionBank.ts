@@ -468,7 +468,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
               qualityStatus: qualityReport.isValid ? 'passed' : 'failed',
               leaseOwner: null, leaseExpiresAt: null,
             };
-            const progress = summarizeBulkTaskProgress(tasks);
+            const progress = summarizeBulkTaskProgress(tasks as Array<{ status?: string }>);
             const completedItems = progress.completedItems;
             const failedItems = progress.failedItems;
             const allTerminal = progress.allTerminal;
@@ -491,7 +491,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
             const index = tasks.findIndex((item) => item.taskId === taskId);
             if (index < 0 || !mayFinalizeBulkTask(tasks[index] as unknown as LeasedBulkTask, workerId)) return;
             tasks[index] = { ...tasks[index], status: 'failed', errorCode, leaseOwner: null, leaseExpiresAt: null };
-            const progress = summarizeBulkTaskProgress(tasks);
+            const progress = summarizeBulkTaskProgress(tasks as Array<{ status?: string }>);
             const completedItems = progress.completedItems;
             const failedItems = progress.failedItems;
             const allTerminal = progress.allTerminal;
