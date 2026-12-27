@@ -1,0 +1,39 @@
+name: Phase 3A Blueprint Validation
+
+on:
+  push:
+    branches:
+      - phase-3a/question-blueprint
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "server/services/questionBlueprint.ts"
+      - "tests/phase3aQuestionBlueprint.test.ts"
+      - "src/types/domain.ts"
+      - ".github/workflows/phase3a-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: TypeScript check
+        run: npm run lint
+
+      - name: Phase 3A regression tests
+        run: npx tsx --test tests/phase3aQuestionBlueprint.test.ts
