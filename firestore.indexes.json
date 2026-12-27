@@ -4,112 +4,388 @@
       "collectionGroup": "questionBankPublic",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "publicationStatus", "order": "ASCENDING" },
-        { "fieldPath": "isActive", "order": "ASCENDING" },
-        { "fieldPath": "questionId", "order": "ASCENDING" }
+        {
+          "fieldPath": "publicationStatus",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "isActive",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "questionId",
+          "order": "ASCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "questionBankPublic",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "publicationStatus", "order": "ASCENDING" },
-        { "fieldPath": "cohort", "order": "ASCENDING" },
-        { "fieldPath": "questionId", "order": "ASCENDING" }
+        {
+          "fieldPath": "publicationStatus",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "cohort",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "questionId",
+          "order": "ASCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "questionBankPublic",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "publicationStatus", "order": "ASCENDING" },
-        { "fieldPath": "objectiveId", "order": "ASCENDING" },
-        { "fieldPath": "questionId", "order": "ASCENDING" }
+        {
+          "fieldPath": "publicationStatus",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "objectiveId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "questionId",
+          "order": "ASCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "questionBankPublic",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "publicationStatus", "order": "ASCENDING" },
-        { "fieldPath": "officialTopicId", "order": "ASCENDING" },
-        { "fieldPath": "questionId", "order": "ASCENDING" }
+        {
+          "fieldPath": "publicationStatus",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "officialTopicId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "questionId",
+          "order": "ASCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "questionBankPublic",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "publicationStatus", "order": "ASCENDING" },
-        { "fieldPath": "topic", "order": "ASCENDING" },
-        { "fieldPath": "questionId", "order": "ASCENDING" }
+        {
+          "fieldPath": "publicationStatus",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "topic",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "questionId",
+          "order": "ASCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "questionBankPublic",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "publicationStatus", "order": "ASCENDING" },
-        { "fieldPath": "purpose", "order": "ASCENDING" },
-        { "fieldPath": "questionId", "order": "ASCENDING" }
+        {
+          "fieldPath": "publicationStatus",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "purpose",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "questionId",
+          "order": "ASCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "questionBankPublic",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "publicationStatus", "order": "ASCENDING" },
-        { "fieldPath": "format", "order": "ASCENDING" },
-        { "fieldPath": "questionId", "order": "ASCENDING" }
+        {
+          "fieldPath": "publicationStatus",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "format",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "questionId",
+          "order": "ASCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "questionBankPublic",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "publicationStatus", "order": "ASCENDING" },
-        { "fieldPath": "difficultyBand", "order": "ASCENDING" },
-        { "fieldPath": "questionId", "order": "ASCENDING" }
+        {
+          "fieldPath": "publicationStatus",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "difficultyBand",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "questionId",
+          "order": "ASCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "questionBankPublic",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "cohort", "order": "ASCENDING" },
-        { "fieldPath": "officialTopicId", "order": "ASCENDING" },
-        { "fieldPath": "purpose", "order": "ASCENDING" },
-        { "fieldPath": "questionId", "order": "ASCENDING" }
+        {
+          "fieldPath": "cohort",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "officialTopicId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "purpose",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "questionId",
+          "order": "ASCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "questionBankPublic",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "cohort", "order": "ASCENDING" },
-        { "fieldPath": "purpose", "order": "ASCENDING" },
-        { "fieldPath": "format", "order": "ASCENDING" },
-        { "fieldPath": "questionId", "order": "ASCENDING" }
+        {
+          "fieldPath": "cohort",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "purpose",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "format",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "questionId",
+          "order": "ASCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "questionBankPublic",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "cohort", "order": "ASCENDING" },
-        { "fieldPath": "difficultyBand", "order": "ASCENDING" },
-        { "fieldPath": "questionId", "order": "ASCENDING" }
+        {
+          "fieldPath": "cohort",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "difficultyBand",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "questionId",
+          "order": "ASCENDING"
+        }
       ]
     },
     {
       "collectionGroup": "questionBankPublic",
       "queryScope": "COLLECTION",
       "fields": [
-        { "fieldPath": "objectiveId", "order": "ASCENDING" },
-        { "fieldPath": "purpose", "order": "ASCENDING" },
-        { "fieldPath": "questionId", "order": "ASCENDING" }
+        {
+          "fieldPath": "objectiveId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "purpose",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "questionId",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "questionBankPublic",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "publicationStatus",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "officialTopicId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "difficultyLevel",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "questionId",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "questionBankPublic",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "cohort",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "officialTopicId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "difficultyLevel",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "questionId",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "questionBankPublic",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "publicationStatus",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "objectiveId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "difficultyLevel",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "questionId",
+          "order": "ASCENDING"
+        }
       ]
     }
   ],
-  "fieldOverrides": []
+  "fieldOverrides": [
+    {
+      "collectionGroup": "questionBankPublic",
+      "fieldPath": "stem",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "questionBankPublic",
+      "fieldPath": "optionsPublic",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "questionBankPublic",
+      "fieldPath": "hintsSafe",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "questionBankPublic",
+      "fieldPath": "contextLabel",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "questionBankPublic",
+      "fieldPath": "transferContext",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "questionBankPublic",
+      "fieldPath": "retentionRelevance",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "questionBankPublic",
+      "fieldPath": "scopeNote",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "questionBankConfidential",
+      "fieldPath": "canonicalAnswer",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "questionBankConfidential",
+      "fieldPath": "acceptedEquivalents",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "questionBankConfidential",
+      "fieldPath": "optionsConfidential",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "questionBankConfidential",
+      "fieldPath": "rawHintsArray",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "questionBankConfidential",
+      "fieldPath": "hintLadder",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "questionBankConfidential",
+      "fieldPath": "workedSolution",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "questionBankConfidential",
+      "fieldPath": "explanation",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "questionBankConfidential",
+      "fieldPath": "misconceptionHintsByCode",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "questionBankConfidential",
+      "fieldPath": "reviewerNotes",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "questionBankConfidential",
+      "fieldPath": "duplicateMetadata",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "questionBankVersions",
+      "fieldPath": "publicSnapshot",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "questionBankVersions",
+      "fieldPath": "confidentialSnapshot",
+      "indexes": []
+    }
+  ]
 }
