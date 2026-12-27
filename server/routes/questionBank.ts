@@ -12,6 +12,7 @@ import { loadServerEnv, type ServerEnvConfig } from '../lib/env';
 import { createServerAIProvider } from '../lib/geminiClient';
 import { CURRICULUM_OBJECTIVES, getObjectiveById } from '../data/curriculum';
 import { BULK_GENERATION_LIMITS, buildBulkGenerationPlan, transitionBulkGenerationJob } from '../services/questionGenerationBatch';
+import { calculateGenerationBudget } from '../services/questionGenerationCostPolicy';
 import { BULK_GENERATION_WORKER_LIMITS, findClaimableBulkTaskIndex, mayFinalizeBulkTask, summarizeBulkTaskProgress, type LeasedBulkTask } from '../services/questionGenerationWorker';
 import { generateQuestionDraft, QuestionDraftGenerationError } from '../services/questionDraftGenerator';
 import { QuestionBlueprintError } from '../services/questionBlueprint';
@@ -345,7 +346,8 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
       const plan = await db.runTransaction(async (tx) => {
         const usageSnap = await tx.get(usageRef);
         const usedRequests = Number(usageSnap.data()?.usedRequests ?? 0);
-        const dailyRemaining = Math.max(0, BULK_GENERATION_LIMITS.maxItemsPerUtcDay - usedRequests);
+        const budget = calculateGenerationBudget(usedRequests, requestedMaxItems);
+        const dailyRemaining = budget.remainingRequests;
         const built = buildBulkGenerationPlan({
           objectives: CURRICULUM_OBJECTIVES, existingDraftCounts, targetPerObjectivePurpose,
           requestedMaxItems, dailyRemaining, createdAt,
@@ -387,7 +389,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         ok: true, requestId: (req as RequestWithMeta).requestId,
         items: snapshot.docs.map((doc) => doc.data()),
         dailyLimit: BULK_GENERATION_LIMITS.maxItemsPerUtcDay,
-        dailyUsage: { utcDate, usedRequests, remainingRequests: Math.max(0, BULK_GENERATION_LIMITS.maxItemsPerUtcDay - usedRequests) },
+        dailyUsage: { utcDate, ...calculateGenerationBudget(usedRequests, 0) },
       });
     } catch (err) { next(err); }
   });
