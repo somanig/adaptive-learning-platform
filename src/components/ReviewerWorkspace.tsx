@@ -893,7 +893,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
                         ? `Saved to reviewer queue · ${String(aiDraft.__reviewStatus)} · ID ${String(aiDraft.__draftId)}`
                         : 'Not persisted: Firebase Admin Firestore is not configured. This candidate cannot enter the approval workflow yet.'}
                     </p>
-                    {aiDraft.__qualityReport && (
+                    {Boolean(aiDraft.__qualityReport) && (
                       <div className="rounded-xl bg-[#F7F4FF] p-3 text-xs text-[#46329B]">
                         Deterministic quality checks: {String((aiDraft.__qualityReport as Record<string, unknown>).errorCount ?? 0)} errors · {String((aiDraft.__qualityReport as Record<string, unknown>).warningCount ?? 0)} warnings.
                         {Array.isArray((aiDraft.__qualityReport as Record<string, unknown>).issues) && (
