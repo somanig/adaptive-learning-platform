@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, BookOpenCheck, ChevronDown, ChevronRight, ClipboardList, Eye, History, RefreshCw, Search } from 'lucide-react';
+import { AlertTriangle, ChevronDown, ClipboardList, Eye, History, RefreshCw, Search } from 'lucide-react';
 import { buildQuestionBankAdminQuery, filterQuestionBankAdminRecords, type QuestionBankAdminFilters } from '../lib/questionBankAdmin';
 
 type QuestionRecord = Record<string, any> & {
