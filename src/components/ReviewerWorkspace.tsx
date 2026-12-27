@@ -134,7 +134,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
   const [reviewQueueError, setReviewQueueError] = useState<string | null>(null);
   const [reviewQueueBusy, setReviewQueueBusy] = useState(false);
   const [generationJobs, setGenerationJobs] = useState<Array<Record<string, unknown>>>([]);
-  const [generationCoverage, setGenerationCoverage] = useState<Array<{ objectiveId: string; purpose: string; existingDrafts: number; existingPublished: number; existingReserved: number; existingItems: number; targetDrafts: number }>>([]);
+  const [generationCoverage, setGenerationCoverage] = useState<Array<{ objectiveId: string; purpose: string; difficultyLevel: number; existingDrafts: number; existingPublished: number; existingReserved: number; existingItems: number; targetDrafts: number }>>([]);
   const [generationDailyUsage, setGenerationDailyUsage] = useState<{ utcDate?: string; usedRequests?: number; remainingRequests?: number } | null>(null);
   const [generationBusy, setGenerationBusy] = useState(false);
   const [generationNotice, setGenerationNotice] = useState<string | null>(null);
@@ -358,7 +358,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
         const response = await fetch('/api/question-bank/generation-jobs/' + encodeURIComponent(jobId) + '/process', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-          body: JSON.stringify({ maxItems: 2 }),
+          body: JSON.stringify({ maxItems: 5 }),
         });
         const body = await response.json() as { job?: Record<string, unknown>; error?: { message?: string } };
         if (!response.ok) throw new Error(body.error?.message ?? 'Batch processing failed.');
