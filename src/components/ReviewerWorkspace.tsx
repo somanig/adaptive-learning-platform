@@ -249,12 +249,16 @@ export const ReviewerWorkspace: React.FC<Props> = ({
       });
       const body = (await response.json()) as {
         draft?: Record<string, unknown>;
+        draftId?: string | null;
+        reviewStatus?: string;
+        persistence?: string;
+        qualityReport?: Record<string, unknown>;
         error?: { message?: string };
       };
       if (!response.ok || !body.draft) {
         throw new Error(body.error?.message ?? `Draft generation failed (HTTP ${response.status}).`);
       }
-      setAiDraft(body.draft);
+      setAiDraft({ ...body.draft, __draftId: body.draftId ?? null, __reviewStatus: body.reviewStatus ?? 'not_persisted', __persistence: body.persistence ?? 'unavailable', __qualityReport: body.qualityReport ?? null });
     } catch (error) {
       setAiError(error instanceof Error ? error.message : 'Unable to generate a draft.');
     } finally {
@@ -797,7 +801,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
                   <h3 className="text-base font-bold text-[#182230]">AI-assisted question draft</h3>
                   <p className="text-xs leading-relaxed text-[#4B5B70]">
                     Generate one original candidate for the selected, curriculum-mapped objective.
-                    It is returned for review only; it is not saved to the question bank or available to students.
+                    Passing drafts are saved to the reviewer queue. They remain unpublished and unavailable to students until a separate publication step.
                   </p>
                 </div>
                 <div className="flex flex-wrap items-end gap-3">
@@ -838,6 +842,23 @@ export const ReviewerWorkspace: React.FC<Props> = ({
                       <p className="text-sm font-bold text-[#182230]">Generated candidate · human review required</p>
                       <StatusLabel tone="sunny" icon="sparkle" label="Unpublished draft" />
                     </div>
+                    <p className="text-xs text-[#64748B]">
+                      {aiDraft.__persistence === 'firestore'
+                        ? `Saved to reviewer queue · ${String(aiDraft.__reviewStatus)} · ID ${String(aiDraft.__draftId)}`
+                        : 'Not persisted: Firebase Admin Firestore is not configured. This candidate cannot enter the approval workflow yet.'}
+                    </p>
+                    {aiDraft.__qualityReport && (
+                      <div className="rounded-xl bg-[#F7F4FF] p-3 text-xs text-[#46329B]">
+                        Deterministic quality checks: {String((aiDraft.__qualityReport as Record<string, unknown>).errorCount ?? 0)} errors · {String((aiDraft.__qualityReport as Record<string, unknown>).warningCount ?? 0)} warnings.
+                        {Array.isArray((aiDraft.__qualityReport as Record<string, unknown>).issues) && (
+                          <ul className="mt-2 list-disc pl-4">
+                            {((aiDraft.__qualityReport as Record<string, unknown>).issues as Array<{code?: string; message?: string}>).map((issue, index) => (
+                              <li key={index}>{issue.code}: {issue.message}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    )}
                     <p className="text-xs text-[#64748B]">{String(aiDraft.contextLabel ?? '')}</p>
                     <p className="text-sm font-semibold leading-relaxed text-[#182230]">{String(aiDraft.prompt ?? '')}</p>
                     {Array.isArray(aiDraft.options) && aiDraft.options.length > 0 && (
