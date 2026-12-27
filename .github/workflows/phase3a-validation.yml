@@ -23,16 +23,14 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: bun install --frozen-lockfile
 
       - name: TypeScript check
-        run: npm run lint
+        run: bun run lint
 
       - name: Phase 3A regression tests
-        run: npx tsx --test tests/phase3aQuestionBlueprint.test.ts
+        run: bunx tsx --test tests/phase3aQuestionBlueprint.test.ts
