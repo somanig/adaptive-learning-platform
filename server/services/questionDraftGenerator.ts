@@ -4,6 +4,7 @@ import type { ServerAIProviderPort } from '../lib/geminiClient';
 
 export interface GeneratedQuestionDraft {
   purpose: TaskPurpose;
+  difficultyLevel: number;
   interactionType: 'single_choice' | 'numeric_input' | 'fraction_input';
   prompt: string;
   contextLabel: string;
@@ -59,12 +60,14 @@ function nonBlank(value: unknown): value is string {
 export async function generateQuestionDraft(params: {
   objective: LearningObjective;
   purpose: TaskPurpose;
+  difficultyLevel?: number;
   provider: ServerAIProviderPort;
   correlationId: string;
 }): Promise<QuestionDraftGenerationResult> {
   const blueprint = createQuestionBlueprint({
     objective: params.objective,
     purpose: params.purpose,
+    difficultyLevel: params.difficultyLevel,
   });
 
   const response = await params.provider.generate({
@@ -120,6 +123,7 @@ export async function generateQuestionDraft(params: {
 
   if (
     item.purpose !== params.purpose ||
+    item.difficultyLevel !== blueprint.difficultyLevel ||
     !interactions.has(String(item.interactionType)) ||
     !nonBlank(item.prompt) ||
     !nonBlank(item.contextLabel) ||
@@ -164,6 +168,7 @@ export async function generateQuestionDraft(params: {
 
   const draft: GeneratedQuestionDraft = {
     purpose: params.purpose,
+    difficultyLevel: blueprint.difficultyLevel,
     interactionType: item.interactionType as GeneratedQuestionDraft['interactionType'],
     prompt: item.prompt,
     contextLabel: item.contextLabel,
