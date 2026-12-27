@@ -69,7 +69,7 @@ export function buildBulkGenerationPlan(params: {
   const capacity = Math.min(requested, dailyRemaining);
   const skippedObjectives: BulkGenerationPlan['skippedObjectives'] = [];
   const coverage: GenerationCoverageCount[] = [];
-  const tasks: BulkGenerationTask[] = [];
+  const candidates: Array<Omit<BulkGenerationTask, 'sequence'>> = [];
 
   const eligible = params.objectives.filter((objective) => {
     const status = String((objective as LearningObjective & { status?: string }).status ?? objective.initialReviewStatus);
@@ -96,18 +96,25 @@ export function buildBulkGenerationPlan(params: {
       const existingItems = existingDrafts + existingPublished + existingReserved;
       coverage.push({ objectiveId: objective.id, purpose, difficultyLevel, existingDrafts, existingPublished, existingReserved, existingItems, targetDrafts: target });
       const deficit = Math.max(0, target - existingItems);
-      for (let i = 0; i < deficit && tasks.length < capacity; i += 1) {
-        tasks.push({
+      for (let i = 0; i < deficit; i += 1) {
+        candidates.push({
           taskId: `${objective.id}:${purpose}:d${difficultyLevel}:${existingItems + i + 1}`,
           objectiveId: objective.id,
           purpose,
           difficultyLevel,
-          sequence: tasks.length + 1,
         });
       }
       }
     }
   }
+
+  const purposeOrder = new Map(BULK_GENERATION_LIMITS.supportedPurposes.map((purpose, index) => [purpose, index]));
+  candidates.sort((left, right) =>
+    left.difficultyLevel - right.difficultyLevel ||
+    (purposeOrder.get(left.purpose) ?? 0) - (purposeOrder.get(right.purpose) ?? 0) ||
+    left.objectiveId.localeCompare(right.objectiveId),
+  );
+  const tasks: BulkGenerationTask[] = candidates.slice(0, capacity).map((task, index) => ({ ...task, sequence: index + 1 }));
 
   return {
     createdAt: params.createdAt ?? new Date().toISOString(),
