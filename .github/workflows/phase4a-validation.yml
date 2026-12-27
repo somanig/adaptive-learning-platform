@@ -1,0 +1,19 @@
+name: Phase 4A Bulk Generation Planning
+on:
+  push:
+    branches: ['phase-3a/question-blueprint']
+  pull_request:
+    paths:
+      - 'server/services/questionGenerationBatch.ts'
+      - 'tests/phase4aBulkGeneration.test.ts'
+      - 'src/types/domain.ts'
+      - '.github/workflows/phase4a-validation.yml'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bunx tsx --test tests/phase4aBulkGeneration.test.ts
