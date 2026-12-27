@@ -1,0 +1,29 @@
+name: Stage 5–6 Adaptive Delivery and Reviewer Workflow Validation
+
+on:
+  push:
+    branches: [stage-5-6-adaptive-delivery-admin]
+    paths:
+      - 'src/App.tsx'
+      - 'src/lib/questionRepository.ts'
+      - 'src/components/ReviewerWorkspace.tsx'
+      - 'server/routes/questionBank.ts'
+      - 'server/services/questionGenerationBatch.ts'
+      - 'server/services/questionDraftReview.ts'
+      - 'tests/phase*.test.ts'
+      - '.github/workflows/stage5-6-validation.yml'
+      - 'package.json'
+      - 'bun.lock'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run build
+      - run: bunx tsx --test tests/phase5StudentAccessAndAdaptiveSelection.test.ts tests/phase3dQuestionDraftReview.test.ts tests/phase4aBulkGeneration.test.ts tests/phase21SecurityIsolation.test.ts
