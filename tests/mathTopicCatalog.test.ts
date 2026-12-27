@@ -4,6 +4,7 @@ import {
   SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG,
 } from '../src/data/mathTopicCatalog';
 import { toStudentFacingDifficulty } from '../src/lib/studentFacingDifficulty';
+import { CURRICULUM_OBJECTIVES } from '../src/data/curriculum';
 
 describe('Singapore primary mathematics topic catalogue', () => {
   it('contains granular official topics across all primary grades and pathways', () => {
@@ -20,6 +21,8 @@ describe('Singapore primary mathematics topic catalogue', () => {
     expect(MATH_TOPIC_CATALOG_COUNTS.textbookSupportedExtensions).toBeGreaterThan(0);
     expect(MATH_TOPIC_CATALOG_COUNTS.enrichmentCandidates).toBeGreaterThan(0);
     expect(SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.filter((topic) => topic.scope === 'moe_official').every((topic) => Boolean(topic.officialSyllabusRef && topic.officialTopicId))).toBe(true);
+    const canonicalAnchors = new Set(CURRICULUM_OBJECTIVES.map((objective) => objective.officialTopicId).filter((id): id is string => Boolean(id)));
+    expect(SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.filter((topic) => topic.scope === 'moe_official').every((topic) => canonicalAnchors.has(topic.officialTopicId ?? ''))).toBe(true);
   });
 });
 
