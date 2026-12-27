@@ -319,7 +319,7 @@ export function createQuestionBlueprint(params: {
     '',
     `TASK PURPOSE: ${purpose}`,
     `TARGET QUESTION DIFFICULTY: ${difficultyLevel}/10 (within this exact grade, pathway and objective; 1 is the most accessible entry task and 10 is an age-appropriate extension of the same objective).`,
-    'Calibrate the nine supplied difficulty attributes coherently to the requested 1–10 level. Do not change the objective or exceed its curriculum scope. A higher level should increase mathematical demand, not irrelevant reading load.'
+    'Calibrate the nine supplied difficulty attributes coherently to the requested 1–10 level. Do not change the objective or exceed its curriculum scope. A higher level should increase mathematical demand, not irrelevant reading load.',
     ...purposeInstructions.map((instruction) => `- ${instruction}`),
     '',
     'OUTPUT RULES:',
