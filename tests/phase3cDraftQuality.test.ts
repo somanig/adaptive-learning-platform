@@ -81,3 +81,8 @@ test('independent-check answer leakage is a blocking issue', () => {
   });
   assert.ok(report.issues.some((issue) => issue.code === 'INDEPENDENT_HINT_LEAK'));
 });
+
+test('overall question difficulty outside 1–10 is rejected', () => {
+  const report = validateGeneratedDraft({ objective, draft: { ...draft, difficultyLevel: 11 } as never });
+  assert.ok(report.issues.some((issue) => issue.code === 'INVALID_DIFFICULTY_LEVEL'));
+});
