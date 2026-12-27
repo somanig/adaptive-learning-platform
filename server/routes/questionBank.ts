@@ -448,7 +448,11 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         tx.create(jobRef, {
           jobId: jobRef.id, status: 'queued', createdBy: auth.uid, createdAt, updatedAt: createdAt,
           totalItems: built.tasks.length, completedItems: 0, failedItems: 0,
-          reservedRequests: built.tasks.length, limits: built.limits, coverage: built.coverage,
+          reservedRequests: built.tasks.length, limits: built.limits, coverageSummary: {
+            cells: built.coverage.length,
+            met: built.coverage.filter((cell) => cell.existingItems >= cell.targetDrafts).length,
+            gaps: built.coverage.filter((cell) => cell.existingItems < cell.targetDrafts).length,
+          },
           skippedObjectives: built.skippedObjectives,
           tasks: built.tasks.map((task) => ({ ...task, status: 'pending', attempts: 0 })),
           publicationStatus: 'unpublished_draft',
@@ -462,7 +466,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         costControls: {
           maxItemsPerJob: BULK_GENERATION_LIMITS.maxItemsPerJob,
           maxItemsPerUtcDay: BULK_GENERATION_LIMITS.maxItemsPerUtcDay,
-          maxItemsPerObjectivePurpose: BULK_GENERATION_LIMITS.maxItemsPerObjective,
+          maxItemsPerObjectivePurposeDifficulty: BULK_GENERATION_LIMITS.maxItemsPerObjective,
           reservedRequests: plan.tasks.length, utcDate,
         },
       });
@@ -606,7 +610,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         ok: true, requestId: (req as RequestWithMeta).requestId, processed,
         job: finalJob.exists ? finalJob.data() : null,
         workerMode: 'authenticated_bounded_worker',
-        note: 'At most two items are processed per request. Scheduled Cloud Tasks/worker deployment remains a separate infrastructure step.',
+        note: 'At most five items are processed per request. Scheduled Cloud Tasks/worker deployment remains a separate infrastructure step.',
       });
     } catch (err) { next(err); }
   });
