@@ -69,7 +69,7 @@ export function buildBulkGenerationPlan(params: {
   const capacity = Math.min(requested, dailyRemaining);
   const skippedObjectives: BulkGenerationPlan['skippedObjectives'] = [];
   const coverage: GenerationCoverageCount[] = [];
-  const candidates: Array<Omit<BulkGenerationTask, 'sequence'>> = [];
+  const candidates: Array<Omit<BulkGenerationTask, 'sequence'> & { coverageSlot: number }> = [];
 
   const eligible = params.objectives.filter((objective) => {
     const status = String((objective as LearningObjective & { status?: string }).status ?? objective.initialReviewStatus);
@@ -102,6 +102,7 @@ export function buildBulkGenerationPlan(params: {
           objectiveId: objective.id,
           purpose,
           difficultyLevel,
+          coverageSlot: i + 1,
         });
       }
       }
@@ -112,9 +113,10 @@ export function buildBulkGenerationPlan(params: {
   candidates.sort((left, right) =>
     left.difficultyLevel - right.difficultyLevel ||
     (purposeOrder.get(left.purpose) ?? 0) - (purposeOrder.get(right.purpose) ?? 0) ||
+    left.coverageSlot - right.coverageSlot ||
     left.objectiveId.localeCompare(right.objectiveId),
   );
-  const tasks: BulkGenerationTask[] = candidates.slice(0, capacity).map((task, index) => ({ ...task, sequence: index + 1 }));
+  const tasks: BulkGenerationTask[] = candidates.slice(0, capacity).map(({ coverageSlot: _coverageSlot, ...task }, index) => ({ ...task, sequence: index + 1 }));
 
   return {
     createdAt: params.createdAt ?? new Date().toISOString(),
