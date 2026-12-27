@@ -6,7 +6,7 @@ import type { LearningObjective } from '../src/types/domain';
 function objective(id: string, status = 'validated'): LearningObjective {
   return {
     id,
-    status,
+    initialReviewStatus: status,
     officialTopicId: 'topic-1',
     contentOrigin: 'syllabus_2025_curated',
   } as unknown as LearningObjective;
