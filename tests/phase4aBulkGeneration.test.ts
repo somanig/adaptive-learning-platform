@@ -28,6 +28,7 @@ test('plans bounded generation only for validated and curriculum-mapped objectiv
   assert.ok(plan.tasks.every((task) => task.objectiveId === 'ready'));
   assert.equal(plan.skippedObjectives.length, 2);
   assert.equal(plan.limits.plannedItems, 3);
+  assert.equal(plan.coverage.length, 4, 'coverage reports every supported purpose even when the batch cap is reached');
 });
 
 test('respects per-job, per-day and per-objective target caps', () => {
