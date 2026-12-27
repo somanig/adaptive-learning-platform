@@ -10,7 +10,7 @@ import {
 test('worker processes bounded chunks and uses a finite lease', () => {
   assert.equal(BULK_GENERATION_WORKER_LIMITS.maxItemsPerRequest, 5);
   assert.equal(BULK_GENERATION_WORKER_LIMITS.leaseDurationMs, 120_000);
-  assert.equal(BULK_GENERATION_WORKER_LIMITS.maxBrowserChunksPerClick, 5);
+  assert.equal(BULK_GENERATION_WORKER_LIMITS.maxBrowserChunksPerClick, 10);
 });
 
 test('worker claims pending tasks and reclaims expired leases only', () => {
