@@ -1,6 +1,6 @@
 import express, { type Request, type RequestHandler, type Router } from 'express';
 import type { Query } from 'firebase-admin/firestore';
-import type { CohortKey, GradeLevel, Pathway } from '../../src/types/domain';
+import type { CohortKey, ContentLifecycleStatus, GradeLevel, Pathway } from '../../src/types/domain';
 import type {
   DifficultyBand,
   PublicationStatus,
@@ -54,6 +54,10 @@ const VALID_COHORTS = new Set<CohortKey>([
 ]);
 const VALID_LEVELS = new Set<GradeLevel>(['P1', 'P2', 'P3', 'P4', 'P5', 'P6']);
 const VALID_PATHWAYS = new Set<Pathway>(['Core', 'Standard', 'Foundation']);
+const VALID_APPROVAL_STATUSES = new Set<ContentLifecycleStatus>([
+  'unmapped', 'candidate', 'draft', 'in_review', 'validated', 'approved_published',
+  'changes_requested', 'superseded', 'retired',
+]);
 const VALID_PURPOSES = new Set<QuestionPurpose>([
   'diagnostic_broad',
   'diagnostic_targeted',
@@ -594,6 +598,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         format: readEnumQuery(req, 'format', VALID_FORMATS),
         difficultyBand: readEnumQuery(req, 'difficultyBand', VALID_DIFFICULTY_BANDS),
         publicationStatus: requestedPubStatus,
+        approvalStatus: readEnumQuery(req, 'approvalStatus', VALID_APPROVAL_STATUSES),
         includeUnpublished: requestedIncludeUnpublished,
         limit: readBoundedLimit(req),
         cursor: readStringQuery(req, 'cursor') ?? null,
