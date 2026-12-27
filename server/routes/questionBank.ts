@@ -1,4 +1,5 @@
 import express, { type Request, type RequestHandler, type Router } from 'express';
+import type { Query } from 'firebase-admin/firestore';
 import type { CohortKey, GradeLevel, Pathway } from '../../src/types/domain';
 import type {
   DifficultyBand,
@@ -8,7 +9,16 @@ import type {
   QuestionPurpose,
 } from '../../src/types/questionBank';
 import { loadServerEnv, type ServerEnvConfig } from '../lib/env';
-import { FirebaseAdminNotConfiguredError } from '../lib/firebaseAdmin';
+import { createServerAIProvider } from '../lib/geminiClient';
+import { CURRICULUM_OBJECTIVES, getObjectiveById } from '../data/curriculum';
+import { BULK_GENERATION_LIMITS, buildBulkGenerationPlan, transitionBulkGenerationJob } from '../services/questionGenerationBatch';
+import { calculateGenerationBudget } from '../services/questionGenerationCostPolicy';
+import { BULK_GENERATION_WORKER_LIMITS, findClaimableBulkTaskIndex, mayFinalizeBulkTask, summarizeBulkTaskProgress, type LeasedBulkTask } from '../services/questionGenerationWorker';
+import { generateQuestionDraft, QuestionDraftGenerationError } from '../services/questionDraftGenerator';
+import { QuestionBlueprintError } from '../services/questionBlueprint';
+import { validateGeneratedDraft } from '../services/questionDraftQuality';
+import { FirebaseAdminNotConfiguredError, getAdminFirestore } from '../lib/firebaseAdmin';
+import { applyDraftReviewDecision } from '../services/questionDraftReview';
 import {
   HINT_LEAK_AUDIT_DECISIONS,
   NEAR_DUPLICATE_AUDIT_DECISIONS,
@@ -124,6 +134,409 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
   const env = options.env ?? loadServerEnv();
   const authMiddleware = options.authMiddleware ?? defaultRequireAuth;
   const repository = new QuestionBankRepository({ env, store: options.store });
+
+  // AI-assisted content drafting — verified reviewers only; generated items remain unpersisted drafts.
+  router.post(
+    '/draft/generate',
+    authMiddleware,
+    requireVerifiedEmail,
+    requireReviewer,
+    async (req, res, next) => {
+      try {
+        const body = (req.body ?? {}) as Record<string, unknown>;
+        const objectiveId = typeof body.objectiveId === 'string' ? body.objectiveId.trim() : '';
+        const purpose = typeof body.purpose === 'string' ? body.purpose : '';
+
+        if (!VALID_ID_RE.test(objectiveId)) {
+          next(new ApiError(400, 'INVALID_OBJECTIVE_ID', 'A valid objectiveId is required.'));
+          return;
+        }
+        if (!VALID_PURPOSES.has(purpose as QuestionPurpose)) {
+          next(new ApiError(400, 'INVALID_PURPOSE', 'A supported task purpose is required.'));
+          return;
+        }
+
+        const objective = getObjectiveById(objectiveId);
+        if (!objective) {
+          next(new ApiError(404, 'OBJECTIVE_NOT_FOUND', 'The requested curriculum objective was not found.'));
+          return;
+        }
+
+        const db = getAdminFirestore(env);
+        // Live one-off generation shares the same daily request ledger as bulk jobs.
+        // Mock/local generation remains usable without Firebase because it consumes no provider quota.
+        if (!db && env.geminiApiKey && !env.geminiUseMock) {
+          next(new ApiError(503, 'FIREBASE_ADMIN_NOT_CONFIGURED', 'Live AI generation requires Firestore-backed daily usage controls.'));
+          return;
+        }
+        if (db) {
+          const utcDate = new Date().toISOString().slice(0, 10);
+          const usageRef = db.collection('questionGenerationUsage').doc(utcDate);
+          await db.runTransaction(async (tx) => {
+            const usageSnap = await tx.get(usageRef);
+            const usedRequests = Number(usageSnap.data()?.usedRequests ?? 0);
+            const budget = calculateGenerationBudget(usedRequests, 1);
+            if (budget.reservableRequests < 1) {
+              throw new ApiError(429, 'DAILY_GENERATION_LIMIT_REACHED', 'The daily AI question-generation request limit has been reached. Try again after the UTC reset.');
+            }
+            tx.set(usageRef, { utcDate, usedRequests: usedRequests + 1, updatedAt: new Date().toISOString() }, { merge: true });
+          });
+        }
+
+        const result = await generateQuestionDraft({
+          objective,
+          purpose: purpose as QuestionPurpose,
+          provider: createServerAIProvider(env),
+          correlationId: (req as RequestWithMeta).requestId ?? 'question-draft',
+        });
+
+        const qualityReport = validateGeneratedDraft({ objective, draft: result.draft });
+        let draftId: string | null = null;
+        let reviewStatus: 'pending_review' | 'quality_failed' | 'not_persisted' = 'not_persisted';
+        if (db) {
+          const draftRef = db.collection('questionBankDrafts').doc();
+          draftId = draftRef.id;
+          reviewStatus = qualityReport.isValid ? 'pending_review' : 'quality_failed';
+          await draftRef.create({
+            draftId,
+            objectiveId: objective.id,
+            purpose: result.draft.purpose,
+            draft: result.draft,
+            qualityReport,
+            status: reviewStatus,
+            createdBy: (req as AuthenticatedRequest).serverAuth?.uid ?? 'unknown',
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+          });
+        }
+        res.status(200).json({
+          ok: true,
+          requestId: (req as RequestWithMeta).requestId,
+          ...result,
+          qualityReport,
+          draftId,
+          reviewStatus,
+          persistence: draftId ? 'firestore' : 'unavailable',
+        });
+      } catch (err) {
+        if (err instanceof QuestionBlueprintError) {
+          next(new ApiError(422, err.code, err.message));
+          return;
+        }
+        if (err instanceof QuestionDraftGenerationError) {
+          const status = err.code === 'AI_UNAVAILABLE' ? 503 : 502;
+          next(new ApiError(status, err.code, err.message));
+          return;
+        }
+        next(err);
+      }
+    },
+  );
+
+
+  // Reviewer queue for persisted AI drafts. Quality-failed drafts remain blocked from approval.
+  router.get(
+    '/drafts',
+    authMiddleware,
+    requireVerifiedEmail,
+    requireReviewer,
+    async (req, res, next) => {
+      try {
+        const db = getAdminFirestore(env);
+        if (!db) {
+          next(new ApiError(503, 'FIREBASE_ADMIN_NOT_CONFIGURED', 'Persistent reviewer drafts require configured Firebase Admin Firestore.'));
+          return;
+        }
+        const status = readStringQuery(req, 'status');
+        const allowed = new Set(['pending_review', 'quality_failed', 'changes_requested', 'approved']);
+        if (status && !allowed.has(status)) {
+          next(new ApiError(400, 'INVALID_DRAFT_STATUS', 'Unsupported draft status.'));
+          return;
+        }
+        const base = db.collection('questionBankDrafts');
+        const query: Query = status
+          ? base.where('status', '==', status).limit(readBoundedLimit(req))
+          : base.orderBy('createdAt', 'desc').limit(readBoundedLimit(req));
+        const snap = await query.get();
+        const items = snap.docs.map((doc) => doc.data())
+          .sort((left, right) => String(right.createdAt ?? '').localeCompare(String(left.createdAt ?? '')));
+        res.status(200).json({
+          ok: true,
+          requestId: (req as RequestWithMeta).requestId,
+          items,
+        });
+      } catch (err) { next(err); }
+    },
+  );
+
+  // Independent reviewer decision. Approval does not publish or expose a student question.
+  router.post(
+    '/drafts/:draftId/review',
+    authMiddleware,
+    requireVerifiedEmail,
+    requireReviewer,
+    async (req, res, next) => {
+      try {
+        const draftId = req.params.draftId;
+        if (!VALID_ID_RE.test(draftId)) {
+          next(new ApiError(400, 'INVALID_DRAFT_ID', 'Malformed draftId.'));
+          return;
+        }
+        const body = (req.body ?? {}) as Record<string, unknown>;
+        const decision = body.decision === 'approve' || body.decision === 'request_changes' ? body.decision : null;
+        const notes = typeof body.notes === 'string' ? body.notes.trim() : '';
+        if (!decision || notes.length < 5 || notes.length > 2000) {
+          next(new ApiError(400, 'INVALID_REVIEW_DECISION', 'A supported decision and 5–2000 characters of reviewer notes are required.'));
+          return;
+        }
+        const db = getAdminFirestore(env);
+        if (!db) {
+          next(new ApiError(503, 'FIREBASE_ADMIN_NOT_CONFIGURED', 'Persistent reviewer decisions require configured Firebase Admin Firestore.'));
+          return;
+        }
+        const auth = (req as AuthenticatedRequest).serverAuth!;
+        const draftRef = db.collection('questionBankDrafts').doc(draftId);
+        const eventRef = draftRef.collection('reviewEvents').doc();
+        const transition = await db.runTransaction(async (tx) => {
+          const snap = await tx.get(draftRef);
+          if (!snap.exists) throw new ApiError(404, 'DRAFT_NOT_FOUND', 'Draft was not found.');
+          const data = snap.data()!;
+          if (data.qualityReport?.isValid !== true) {
+            throw new ApiError(409, 'QUALITY_GATE_FAILED', 'Draft must pass deterministic quality validation before review.');
+          }
+          let next;
+          try {
+            next = applyDraftReviewDecision({
+              decision,
+              reviewerUid: auth.uid,
+              reviewerRole: auth.role === 'admin' ? 'admin' : 'reviewer',
+              notes,
+              createdBy: String(data.createdBy ?? ''),
+              currentStatus: data.status,
+            });
+          } catch (error) {
+            const code = error instanceof Error ? error.message : 'DRAFT_NOT_REVIEWABLE';
+            throw new ApiError(409, code, 'This draft cannot transition to the requested review state.');
+          }
+          tx.update(draftRef, { status: next.status, review: next, updatedAt: next.reviewedAt });
+          tx.create(eventRef, { ...next, decision, draftId, reviewerUid: auth.uid });
+          return next;
+        });
+        res.status(200).json({ ok: true, requestId: (req as RequestWithMeta).requestId, draftId, review: transition, publicationStatus: 'unpublished_draft' });
+      } catch (err) { next(err); }
+    },
+  );
+
+
+  // Phase 4B–4D: bounded bulk generation jobs. All generated records remain unpublished.
+  router.post('/generation-jobs/plan', authMiddleware, requireVerifiedEmail, requireReviewer, async (req, res, next) => {
+    try {
+      const db = getAdminFirestore(env);
+      if (!db) { next(new ApiError(503, 'FIREBASE_ADMIN_NOT_CONFIGURED', 'Bulk generation requires configured Firebase Admin Firestore.')); return; }
+      const body = (req.body ?? {}) as Record<string, unknown>;
+      const requestedMaxItems = body.maxItems === undefined ? BULK_GENERATION_LIMITS.maxItemsPerJob : Number(body.maxItems);
+      const targetPerObjectivePurpose = body.targetPerObjectivePurpose === undefined ? 1 : Number(body.targetPerObjectivePurpose);
+      if (!Number.isInteger(requestedMaxItems) || requestedMaxItems < 1 || requestedMaxItems > BULK_GENERATION_LIMITS.maxItemsPerJob ||
+          !Number.isInteger(targetPerObjectivePurpose) || targetPerObjectivePurpose < 1 || targetPerObjectivePurpose > BULK_GENERATION_LIMITS.maxItemsPerObjective) {
+        next(new ApiError(400, 'INVALID_GENERATION_LIMIT', 'maxItems must be 1–10 and targetPerObjectivePurpose must be 1–2.')); return;
+      }
+      const draftSnapshot = await db.collection('questionBankDrafts').get();
+      const existingDraftCounts: Record<string, number> = {};
+      for (const doc of draftSnapshot.docs) {
+        const item = doc.data();
+        if (!['pending_review', 'changes_requested', 'approved'].includes(String(item.status))) continue;
+        if (typeof item.objectiveId !== 'string' || typeof item.purpose !== 'string') continue;
+        const key = item.objectiveId + ':' + item.purpose;
+        existingDraftCounts[key] = (existingDraftCounts[key] ?? 0) + 1;
+      }
+      const activeJobs = await db.collection('questionGenerationJobs').where('status', 'in', ['queued', 'processing']).get();
+      for (const doc of activeJobs.docs) {
+        const tasks = Array.isArray(doc.data().tasks) ? doc.data().tasks as Array<Record<string, unknown>> : [];
+        for (const task of tasks) {
+          if (!['pending', 'processing'].includes(String(task.status))) continue;
+          const key = String(task.objectiveId) + ':' + String(task.purpose);
+          existingDraftCounts[key] = (existingDraftCounts[key] ?? 0) + 1;
+        }
+      }
+      const utcDate = new Date().toISOString().slice(0, 10);
+      const usageRef = db.collection('questionGenerationUsage').doc(utcDate);
+      const jobRef = db.collection('questionGenerationJobs').doc();
+      const auth = (req as AuthenticatedRequest).serverAuth!;
+      const createdAt = new Date().toISOString();
+      const plan = await db.runTransaction(async (tx) => {
+        const usageSnap = await tx.get(usageRef);
+        const usedRequests = Number(usageSnap.data()?.usedRequests ?? 0);
+        const budget = calculateGenerationBudget(usedRequests, requestedMaxItems);
+        const dailyRemaining = budget.remainingRequests;
+        const built = buildBulkGenerationPlan({
+          objectives: CURRICULUM_OBJECTIVES, existingDraftCounts, targetPerObjectivePurpose,
+          requestedMaxItems, dailyRemaining, createdAt,
+        });
+        if (built.tasks.length === 0) return built;
+        tx.create(jobRef, {
+          jobId: jobRef.id, status: 'queued', createdBy: auth.uid, createdAt, updatedAt: createdAt,
+          totalItems: built.tasks.length, completedItems: 0, failedItems: 0,
+          reservedRequests: built.tasks.length, limits: built.limits, coverage: built.coverage,
+          skippedObjectives: built.skippedObjectives,
+          tasks: built.tasks.map((task) => ({ ...task, status: 'pending', attempts: 0 })),
+          publicationStatus: 'unpublished_draft',
+        });
+        tx.set(usageRef, { utcDate, usedRequests: usedRequests + built.tasks.length, updatedAt: createdAt }, { merge: true });
+        return built;
+      });
+      res.status(200).json({
+        ok: true, requestId: (req as RequestWithMeta).requestId,
+        jobId: plan.tasks.length ? jobRef.id : null, plan,
+        costControls: {
+          maxItemsPerJob: BULK_GENERATION_LIMITS.maxItemsPerJob,
+          maxItemsPerUtcDay: BULK_GENERATION_LIMITS.maxItemsPerUtcDay,
+          maxItemsPerObjectivePurpose: BULK_GENERATION_LIMITS.maxItemsPerObjective,
+          reservedRequests: plan.tasks.length, utcDate,
+        },
+      });
+    } catch (err) { next(err); }
+  });
+
+  router.get('/generation-jobs', authMiddleware, requireVerifiedEmail, requireReviewer, async (req, res, next) => {
+    try {
+      const db = getAdminFirestore(env);
+      if (!db) { next(new ApiError(503, 'FIREBASE_ADMIN_NOT_CONFIGURED', 'Bulk generation job history requires configured Firebase Admin Firestore.')); return; }
+      const snapshot = await db.collection('questionGenerationJobs').orderBy('createdAt', 'desc').limit(20).get();
+      const utcDate = new Date().toISOString().slice(0, 10);
+      const usage = await db.collection('questionGenerationUsage').doc(utcDate).get();
+      const usedRequests = Number(usage.data()?.usedRequests ?? 0);
+      res.status(200).json({
+        ok: true, requestId: (req as RequestWithMeta).requestId,
+        items: snapshot.docs.map((doc) => doc.data()),
+        dailyLimit: BULK_GENERATION_LIMITS.maxItemsPerUtcDay,
+        dailyUsage: { utcDate, ...calculateGenerationBudget(usedRequests, 0) },
+      });
+    } catch (err) { next(err); }
+  });
+
+  router.post('/generation-jobs/:jobId/process', authMiddleware, requireVerifiedEmail, requireReviewer, async (req, res, next) => {
+    try {
+      const db = getAdminFirestore(env);
+      if (!db) { next(new ApiError(503, 'FIREBASE_ADMIN_NOT_CONFIGURED', 'Bulk generation execution requires configured Firebase Admin Firestore.')); return; }
+      const jobId = req.params.jobId;
+      if (!VALID_ID_RE.test(jobId)) { next(new ApiError(400, 'INVALID_JOB_ID', 'Malformed generation job ID.')); return; }
+      const body = (req.body ?? {}) as Record<string, unknown>;
+      const maxItems = body.maxItems === undefined ? BULK_GENERATION_WORKER_LIMITS.maxItemsPerRequest : Number(body.maxItems);
+      if (!Number.isInteger(maxItems) || maxItems < 1 || maxItems > BULK_GENERATION_WORKER_LIMITS.maxItemsPerRequest) {
+        next(new ApiError(400, 'INVALID_PROCESS_LIMIT', 'Each processing request is limited to 1–' + BULK_GENERATION_WORKER_LIMITS.maxItemsPerRequest + ' items.')); return;
+      }
+      const jobRef = db.collection('questionGenerationJobs').doc(jobId);
+      const workerId = (req as AuthenticatedRequest).serverAuth!.uid;
+      const processed: Array<{ taskId: string; status: string; draftId?: string; errorCode?: string }> = [];
+      const claimTask = async () => db.runTransaction(async (tx) => {
+        const snap = await tx.get(jobRef);
+        if (!snap.exists) throw new ApiError(404, 'GENERATION_JOB_NOT_FOUND', 'Generation job was not found.');
+        const data = snap.data()!;
+        if (!['queued', 'processing'].includes(String(data.status))) return null;
+        const tasks = Array.isArray(data.tasks) ? [...data.tasks] as Array<Record<string, unknown>> : [];
+        const nowMs = Date.now();
+        const index = findClaimableBulkTaskIndex(tasks as unknown as LeasedBulkTask[], nowMs);
+        if (index < 0) return null;
+        const claimed: Record<string, unknown> = {
+          ...tasks[index], status: 'processing', leaseOwner: workerId,
+          leaseExpiresAt: new Date(nowMs + BULK_GENERATION_WORKER_LIMITS.leaseDurationMs).toISOString(),
+          attempts: Number(tasks[index].attempts ?? 0) + 1,
+        };
+        tasks[index] = claimed;
+        tx.update(jobRef, { status: 'processing', tasks, startedAt: data.startedAt ?? new Date().toISOString(), updatedAt: new Date().toISOString() });
+        return claimed;
+      });
+
+      for (let count = 0; count < maxItems; count += 1) {
+        const task = await claimTask();
+        if (!task) break;
+        const taskId = String(task.taskId);
+        const objectiveId = String(task.objectiveId);
+        const purpose = String(task.purpose) as QuestionPurpose;
+        const objective = getObjectiveById(objectiveId);
+        const draftId = 'bulk_' + jobId + '_' + taskId;
+        const draftRef = db.collection('questionBankDrafts').doc(draftId);
+        try {
+          if (!objective) throw new Error('OBJECTIVE_NOT_FOUND');
+          const result = await generateQuestionDraft({
+            objective, purpose, provider: createServerAIProvider(env),
+            correlationId: 'bulk:' + jobId + ':' + taskId,
+          });
+          const qualityReport = validateGeneratedDraft({ objective, draft: result.draft });
+          await db.runTransaction(async (tx) => {
+            const jobSnap = await tx.get(jobRef);
+            const existingDraftSnap = await tx.get(draftRef);
+            if (!jobSnap.exists) throw new ApiError(404, 'GENERATION_JOB_NOT_FOUND', 'Generation job was not found.');
+            const data = jobSnap.data()!;
+            const tasks = Array.isArray(data.tasks) ? [...data.tasks] as Array<Record<string, unknown>> : [];
+            const index = tasks.findIndex((item) => item.taskId === taskId);
+            if (index < 0) throw new ApiError(409, 'GENERATION_TASK_MISSING', 'Generation task is no longer present.');
+            if (!mayFinalizeBulkTask(tasks[index] as unknown as LeasedBulkTask, workerId)) return;
+            if (!existingDraftSnap.exists) {
+              tx.create(draftRef, {
+                draftId, objectiveId, purpose, draft: result.draft, qualityReport,
+                status: qualityReport.isValid ? 'pending_review' : 'quality_failed',
+                createdBy: String(data.createdBy ?? workerId), generatedBy: workerId,
+                generationJobId: jobId, generationTaskId: taskId,
+                generation: {
+                  providerId: result.providerId, model: result.model,
+                  latencyMs: result.latencyMs, blueprintVersion: result.blueprintVersion,
+                },
+                createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
+              });
+            }
+            tasks[index] = {
+              ...tasks[index], status: 'completed', draftId,
+              qualityStatus: qualityReport.isValid ? 'passed' : 'failed',
+              leaseOwner: null, leaseExpiresAt: null,
+            };
+            const progress = summarizeBulkTaskProgress(tasks as Array<{ status?: string }>);
+            const completedItems = progress.completedItems;
+            const failedItems = progress.failedItems;
+            const allTerminal = progress.allTerminal;
+            const status = allTerminal
+              ? transitionBulkGenerationJob({ currentStatus: 'processing', action: 'complete', completedItems, failedItems, totalItems: tasks.length })
+              : 'processing';
+            tx.update(jobRef, {
+              tasks, completedItems, failedItems, status, updatedAt: new Date().toISOString(),
+              ...(allTerminal ? { completedAt: new Date().toISOString() } : {}),
+            });
+          });
+          processed.push({ taskId, status: 'completed', draftId });
+        } catch (error) {
+          const errorCode = error instanceof QuestionDraftGenerationError ? error.code : 'GENERATION_FAILED';
+          await db.runTransaction(async (tx) => {
+            const jobSnap = await tx.get(jobRef);
+            if (!jobSnap.exists) return;
+            const data = jobSnap.data()!;
+            const tasks = Array.isArray(data.tasks) ? [...data.tasks] as Array<Record<string, unknown>> : [];
+            const index = tasks.findIndex((item) => item.taskId === taskId);
+            if (index < 0 || tasks[index].status !== 'processing' || tasks[index].leaseOwner !== workerId) return;
+            tasks[index] = { ...tasks[index], status: 'failed', errorCode, leaseOwner: null, leaseExpiresAt: null };
+            const progress = summarizeBulkTaskProgress(tasks as Array<{ status?: string }>);
+            const completedItems = progress.completedItems;
+            const failedItems = progress.failedItems;
+            const allTerminal = progress.allTerminal;
+            const status = allTerminal
+              ? transitionBulkGenerationJob({ currentStatus: 'processing', action: 'complete', completedItems, failedItems, totalItems: tasks.length })
+              : 'processing';
+            tx.update(jobRef, {
+              tasks, completedItems, failedItems, status, updatedAt: new Date().toISOString(),
+              ...(allTerminal ? { completedAt: new Date().toISOString() } : {}),
+            });
+          });
+          processed.push({ taskId, status: 'failed', errorCode });
+        }
+      }
+      const finalJob = await jobRef.get();
+      res.status(200).json({
+        ok: true, requestId: (req as RequestWithMeta).requestId, processed,
+        job: finalJob.exists ? finalJob.data() : null,
+        workerMode: 'authenticated_bounded_worker',
+        note: 'At most two items are processed per request. Scheduled Cloud Tasks/worker deployment remains a separate infrastructure step.',
+      });
+    } catch (err) { next(err); }
+  });
 
   // Student-safe paginated public questions query.
   router.get('/public', authMiddleware, async (req, res, next) => {

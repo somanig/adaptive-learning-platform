@@ -32,6 +32,7 @@ import {
   type GradeLevel,
   type InteractionType,
 } from '../types/domain';
+import type { QuestionPurpose } from '../types/questionBank';
 import { MathVisualStudio } from './MathVisualStudio';
 import { CurriculumCompletenessDashboard } from './CurriculumCompletenessDashboard';
 import {
@@ -60,6 +61,7 @@ interface Props {
     noMoeClaimVerified: boolean;
   }) => void;
   onCreateDraftTask: (task: CustomDraftTask) => void;
+  getAuthToken: () => Promise<string | null>;
 }
 
 const FILTER_OPTIONS: ('all' | ContentLifecycleStatus)[] = [
@@ -113,6 +115,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
   customDraftTasks,
   onSaveReview,
   onCreateDraftTask,
+  getAuthToken,
 }) => {
   const [reviewerView, setReviewerView] = useState<'queue' | 'completeness'>('queue');
   const [filterStatus, setFilterStatus] = useState<'all' | ContentLifecycleStatus>('all');
@@ -121,6 +124,19 @@ export const ReviewerWorkspace: React.FC<Props> = ({
   const [selectedObjectiveId, setSelectedObjectiveId] = useState(CURRICULUM_OBJECTIVES[0].id);
   const [savedNotice, setSavedNotice] = useState(false);
   const [showAuthorForm, setShowAuthorForm] = useState(false);
+  const [aiPurpose, setAiPurpose] = useState<QuestionPurpose>('guided_practice');
+  const [aiDraft, setAiDraft] = useState<Record<string, unknown> | null>(null);
+  const [aiBusy, setAiBusy] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
+  const [draftQueue, setDraftQueue] = useState<Array<Record<string, unknown>>>([]);
+  const [reviewNotes, setReviewNotes] = useState('');
+  const [reviewQueueError, setReviewQueueError] = useState<string | null>(null);
+  const [reviewQueueBusy, setReviewQueueBusy] = useState(false);
+  const [generationJobs, setGenerationJobs] = useState<Array<Record<string, unknown>>>([]);
+  const [generationDailyUsage, setGenerationDailyUsage] = useState<{ utcDate?: string; usedRequests?: number; remainingRequests?: number } | null>(null);
+  const [generationBusy, setGenerationBusy] = useState(false);
+  const [generationNotice, setGenerationNotice] = useState<string | null>(null);
+
 
   const cycleResult = useMemo(() => checkPrerequisiteCycles(CURRICULUM_OBJECTIVES), []);
 
@@ -222,6 +238,159 @@ export const ReviewerWorkspace: React.FC<Props> = ({
     setNewL2('');
     setAuthorNotice(true);
     setTimeout(() => setAuthorNotice(false), 3000);
+  };
+
+
+  const handleGenerateAiDraft = async () => {
+    setAiBusy(true);
+    setAiError(null);
+    setAiDraft(null);
+    try {
+      const token = await getAuthToken();
+      if (!token) throw new Error('Sign in with a verified reviewer account to generate drafts.');
+      const response = await fetch('/api/question-bank/draft/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ objectiveId: selectedObj.id, purpose: aiPurpose }),
+      });
+      const body = (await response.json()) as {
+        draft?: Record<string, unknown>;
+        draftId?: string | null;
+        reviewStatus?: string;
+        persistence?: string;
+        qualityReport?: Record<string, unknown>;
+        error?: { message?: string };
+      };
+      if (!response.ok || !body.draft) {
+        throw new Error(body.error?.message ?? `Draft generation failed (HTTP ${response.status}).`);
+      }
+      setAiDraft({ ...body.draft, __draftId: body.draftId ?? null, __reviewStatus: body.reviewStatus ?? 'not_persisted', __persistence: body.persistence ?? 'unavailable', __qualityReport: body.qualityReport ?? null });
+    } catch (error) {
+      setAiError(error instanceof Error ? error.message : 'Unable to generate a draft.');
+    } finally {
+      setAiBusy(false);
+    }
+  };
+
+
+  const handleLoadDraftQueue = async () => {
+    setReviewQueueBusy(true);
+    setReviewQueueError(null);
+    try {
+      const token = await getAuthToken();
+      if (!token) throw new Error('Sign in with a verified reviewer account to access the draft queue.');
+      const response = await fetch('/api/question-bank/drafts?status=pending_review', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const body = await response.json() as { items?: Array<Record<string, unknown>>; error?: { message?: string } };
+      if (!response.ok) throw new Error(body.error?.message ?? `Unable to load queue (HTTP ${response.status}).`);
+      setDraftQueue(body.items ?? []);
+    } catch (error) {
+      setReviewQueueError(error instanceof Error ? error.message : 'Unable to load reviewer queue.');
+    } finally {
+      setReviewQueueBusy(false);
+    }
+  };
+
+
+  const handleLoadGenerationJobs = async () => {
+    setGenerationBusy(true);
+    setReviewQueueError(null);
+    try {
+      const token = await getAuthToken();
+      if (!token) throw new Error('Sign in with a verified reviewer account.');
+      const response = await fetch('/api/question-bank/generation-jobs', {
+        headers: { Authorization: 'Bearer ' + token },
+      });
+      const body = await response.json() as { items?: Array<Record<string, unknown>>; dailyUsage?: { utcDate?: string; usedRequests?: number; remainingRequests?: number }; error?: { message?: string } };
+      if (!response.ok) throw new Error(body.error?.message ?? 'Unable to load generation jobs.');
+      setGenerationJobs(body.items ?? []);
+      setGenerationDailyUsage(body.dailyUsage ?? null);
+    } catch (error) {
+      setReviewQueueError(error instanceof Error ? error.message : 'Unable to load generation jobs.');
+    } finally {
+      setGenerationBusy(false);
+    }
+  };
+
+  const handlePlanGenerationBatch = async () => {
+    setGenerationBusy(true);
+    setGenerationNotice(null);
+    setReviewQueueError(null);
+    try {
+      const token = await getAuthToken();
+      if (!token) throw new Error('Sign in with a verified reviewer account.');
+      const response = await fetch('/api/question-bank/generation-jobs/plan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({ maxItems: 10, targetPerObjectivePurpose: 1 }),
+      });
+      const body = await response.json() as {
+        jobId?: string | null;
+        plan?: { tasks?: unknown[] };
+        error?: { message?: string };
+      };
+      if (!response.ok) throw new Error(body.error?.message ?? 'Unable to plan a generation batch.');
+      const count = body.plan?.tasks?.length ?? 0;
+      setGenerationNotice(count > 0 ? 'Queued ' + count + ' draft-generation tasks.' : 'No coverage gaps found within the current daily limit.');
+      await handleLoadGenerationJobs();
+    } catch (error) {
+      setReviewQueueError(error instanceof Error ? error.message : 'Unable to plan a generation batch.');
+    } finally {
+      setGenerationBusy(false);
+    }
+  };
+
+  const handleRunGenerationJob = async (jobId: string) => {
+    setGenerationBusy(true);
+    setReviewQueueError(null);
+    try {
+      const token = await getAuthToken();
+      if (!token) throw new Error('Sign in with a verified reviewer account.');
+      // Each server call is limited to two items; at most five bounded chunks per click.
+      for (let chunk = 0; chunk < 5; chunk += 1) {
+        const response = await fetch('/api/question-bank/generation-jobs/' + encodeURIComponent(jobId) + '/process', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({ maxItems: 2 }),
+        });
+        const body = await response.json() as { job?: Record<string, unknown>; error?: { message?: string } };
+        if (!response.ok) throw new Error(body.error?.message ?? 'Batch processing failed.');
+        const status = String(body.job?.status ?? '');
+        if (['completed', 'completed_with_errors', 'failed', 'cancelled'].includes(status) || !body.job) break;
+      }
+      await handleLoadGenerationJobs();
+      await handleLoadDraftQueue();
+    } catch (error) {
+      setReviewQueueError(error instanceof Error ? error.message : 'Unable to process generation job.');
+    } finally {
+      setGenerationBusy(false);
+    }
+  };
+
+  const handleDraftReview = async (draftId: string, decision: 'approve' | 'request_changes') => {
+    setReviewQueueBusy(true);
+    setReviewQueueError(null);
+    try {
+      const token = await getAuthToken();
+      if (!token) throw new Error('Sign in with a verified reviewer account.');
+      const response = await fetch(`/api/question-bank/drafts/${encodeURIComponent(draftId)}/review`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ decision, notes: reviewNotes }),
+      });
+      const body = await response.json() as { error?: { message?: string } };
+      if (!response.ok) throw new Error(body.error?.message ?? `Review action failed (HTTP ${response.status}).`);
+      setReviewNotes('');
+      await handleLoadDraftQueue();
+    } catch (error) {
+      setReviewQueueError(error instanceof Error ? error.message : 'Unable to save review decision.');
+    } finally {
+      setReviewQueueBusy(false);
+    }
   };
 
   const objDrafts = customDraftTasks.filter((t) => t.objectiveId === selectedObj.id);
@@ -750,6 +919,191 @@ export const ReviewerWorkspace: React.FC<Props> = ({
                     )}
                   </div>
                 </form>
+              </SurfaceCard>
+
+
+              {/* AI-assisted draft generation — reviewer only; never persisted or published */}
+              <SurfaceCard tone="lilac" padding="lg" className="space-y-4">
+                <div className="space-y-1">
+                  <h3 className="text-base font-bold text-[#182230]">AI-assisted question draft</h3>
+                  <p className="text-xs leading-relaxed text-[#4B5B70]">
+                    Generate one original candidate for the selected, curriculum-mapped objective.
+                    Passing drafts are saved to the reviewer queue. They remain unpublished and unavailable to students until a separate publication step.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-end gap-3">
+                  <label className="min-w-[220px] flex-1 space-y-1.5 text-xs">
+                    <span className="font-semibold text-[#182230]">Question purpose</span>
+                    <select
+                      value={aiPurpose}
+                      onChange={(e) => setAiPurpose(e.target.value as QuestionPurpose)}
+                      className="w-full min-h-[42px] rounded-xl border border-[#DDD5C7] bg-white px-3.5 text-sm text-[#182230]"
+                    >
+                      <option value="diagnostic_broad">Broad diagnostic</option>
+                      <option value="diagnostic_targeted">Targeted diagnostic</option>
+                      <option value="teaching">Teaching</option>
+                      <option value="guided_practice">Guided practice</option>
+                      <option value="independent_check">Independent check</option>
+                      <option value="transfer">Transfer</option>
+                      <option value="retention_check">Retention check</option>
+                    </select>
+                  </label>
+                  <WorkspaceButton
+                    type="button"
+                    variant="lavender"
+                    disabled={aiBusy}
+                    onClick={() => void handleGenerateAiDraft()}
+                  >
+                    <Sparkles className="h-4 w-4" aria-hidden="true" />
+                    {aiBusy ? 'Generating…' : 'Generate one draft'}
+                  </WorkspaceButton>
+                </div>
+                {aiError && (
+                  <div role="alert" className="rounded-xl border border-[#F2B8AE] bg-[#FFF1ED] p-3 text-xs text-[#8B2F25]">
+                    {aiError}
+                  </div>
+                )}
+                {aiDraft && (
+                  <div className="space-y-3 rounded-2xl border border-[#C9B8F7] bg-white p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-sm font-bold text-[#182230]">Generated candidate · human review required</p>
+                      <StatusLabel tone="sunny" icon="sparkle" label="Unpublished draft" />
+                    </div>
+                    <p className="text-xs text-[#64748B]">
+                      {aiDraft.__persistence === 'firestore'
+                        ? `Saved to reviewer queue · ${String(aiDraft.__reviewStatus)} · ID ${String(aiDraft.__draftId)}`
+                        : 'Not persisted: Firebase Admin Firestore is not configured. This candidate cannot enter the approval workflow yet.'}
+                    </p>
+                    {Boolean(aiDraft.__qualityReport) && (
+                      <div className="rounded-xl bg-[#F7F4FF] p-3 text-xs text-[#46329B]">
+                        Deterministic quality checks: {String((aiDraft.__qualityReport as Record<string, unknown>).errorCount ?? 0)} errors · {String((aiDraft.__qualityReport as Record<string, unknown>).warningCount ?? 0)} warnings.
+                        {Array.isArray((aiDraft.__qualityReport as Record<string, unknown>).issues) && (
+                          <ul className="mt-2 list-disc pl-4">
+                            {((aiDraft.__qualityReport as Record<string, unknown>).issues as Array<{code?: string; message?: string}>).map((issue, index) => (
+                              <li key={index}>{issue.code}: {issue.message}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    )}
+                    <p className="text-xs text-[#64748B]">{String(aiDraft.contextLabel ?? '')}</p>
+                    <p className="text-sm font-semibold leading-relaxed text-[#182230]">{String(aiDraft.prompt ?? '')}</p>
+                    {Array.isArray(aiDraft.options) && aiDraft.options.length > 0 && (
+                      <div className="space-y-2">
+                        {(aiDraft.options as Array<{label?: string; isCorrect?: boolean; misconceptionCode?: string}>).map((option, index) => (
+                          <div key={index} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#FFFCF6] px-3 py-2 text-xs">
+                            <span>{option.label}</span>
+                            <span className={option.isCorrect ? 'font-semibold text-[#087B62]' : 'text-[#64748B]'}>
+                              {option.isCorrect ? 'Answer key' : 'Distractor'}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div className="rounded-lg bg-[#F7F4FF] p-3 text-xs">
+                        <p className="font-bold text-[#46329B]">Evaluator draft (review only)</p>
+                        <p className="mt-1 font-mono break-all">{String((aiDraft.evaluatorDraft as Record<string, unknown> | undefined)?.canonicalAnswer ?? '')}</p>
+                        <p className="mt-1 text-[#64748B]">{String((aiDraft.evaluatorDraft as Record<string, unknown> | undefined)?.evaluatorType ?? '')}</p>
+                      </div>
+                      <div className="rounded-lg bg-[#EAF8F5] p-3 text-xs">
+                        <p className="font-bold text-[#0A6355]">Solution summary</p>
+                        <p className="mt-1 text-[#334155]">{String(aiDraft.solutionSummary ?? '')}</p>
+                      </div>
+                    </div>
+                    <div className="space-y-1 text-xs">
+                      <p className="font-bold text-[#182230]">Hints L0–L3</p>
+                      {Object.entries((aiDraft.hintLadder ?? {}) as Record<string, string>).map(([level, hint]) => (
+                        <p key={level} className="text-[#4B5B70]"><span className="font-semibold">{level}:</span> {hint}</p>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="space-y-3 border-t border-[#EFEAE0] pt-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h4 className="text-sm font-bold text-[#182230]">Independent reviewer queue</h4>
+                      <p className="text-xs text-[#64748B]">Approval requires a different reviewer from the draft author. Approval does not publish to students.</p>
+                    </div>
+                    <WorkspaceButton size="sm" variant="secondary" onClick={() => void handleLoadDraftQueue()} disabled={reviewQueueBusy}>
+                      {reviewQueueBusy ? 'Loading…' : 'Load pending drafts'}
+                    </WorkspaceButton>
+                  </div>
+                  {reviewQueueError && <p role="alert" className="text-xs text-[#8B2F25]">{reviewQueueError}</p>}
+                  {draftQueue.map((record) => {
+                    const draft = (record.draft ?? {}) as Record<string, unknown>;
+                    const id = String(record.draftId ?? '');
+                    return (
+                      <div key={id} className="rounded-xl border border-[#DDD5C7] bg-[#FFFCF6] p-3 space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-xs font-semibold text-[#182230]">{String(record.objectiveId ?? '')} · {String(record.status ?? '')}</span>
+                          <span className="text-[11px] text-[#64748B]">Author: {String(record.createdBy ?? '')}</span>
+                        </div>
+                        <p className="text-sm font-semibold text-[#182230]">{String(draft.prompt ?? '')}</p>
+                        <p className="text-xs text-[#64748B]">Draft ID: {id}</p>
+                        <textarea value={reviewNotes} onChange={(e) => setReviewNotes(e.target.value)} rows={2} maxLength={2000} placeholder="Record review rationale or requested changes (minimum 5 characters)." className="w-full rounded-lg border border-[#DDD5C7] bg-white p-2 text-xs" />
+                        <div className="flex flex-wrap gap-2">
+                          <WorkspaceButton size="sm" variant="primary" disabled={reviewQueueBusy || reviewNotes.trim().length < 5} onClick={() => void handleDraftReview(id, 'approve')}>Approve draft</WorkspaceButton>
+                          <WorkspaceButton size="sm" variant="secondary" disabled={reviewQueueBusy || reviewNotes.trim().length < 5} onClick={() => void handleDraftReview(id, 'request_changes')}>Request changes</WorkspaceButton>
+                        </div>
+                      </div>
+                    );
+                  })}
+                  {draftQueue.length === 0 && <p className="text-xs text-[#64748B]">Load the queue to see pending quality-passed drafts.</p>}
+                </div>
+              </SurfaceCard>
+
+
+              {/* Phase 4D: controlled batch generation, usage limits and reviewer queue integration */}
+              <SurfaceCard tone="sunny" padding="lg" className="space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="space-y-1">
+                    <h3 className="text-base font-bold text-[#182230]">Bulk question generation</h3>
+                    <p className="max-w-2xl text-xs leading-relaxed text-[#4B5B70]">
+                      Plan replenishment from validated, curriculum-mapped objectives. Every result is quality-checked and placed in the independent reviewer queue; nothing is published automatically.
+                    </p>
+                  </div>
+                  <StatusLabel tone="sunny" icon="sparkle" label="Controlled generation" />
+                </div>
+                <div className="rounded-xl border border-[#F0DFA8] bg-[#FFFCF1] p-3 text-xs text-[#66521A]">
+                  Usage controls: maximum 10 items per job, 25 reserved AI requests per UTC day, 2 drafts per objective and purpose, and 2 items per processing request. Failed attempts still consume the reserved daily allowance.{generationDailyUsage && ' Today (' + String(generationDailyUsage.utcDate ?? '') + ' UTC): ' + String(generationDailyUsage.usedRequests ?? 0) + '/25 reserved; ' + String(generationDailyUsage.remainingRequests ?? 0) + ' remaining.'}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <WorkspaceButton size="sm" variant="primary" disabled={generationBusy} onClick={() => void handlePlanGenerationBatch()}>
+                    {generationBusy ? 'Working…' : 'Plan next batch'}
+                  </WorkspaceButton>
+                  <WorkspaceButton size="sm" variant="secondary" disabled={generationBusy} onClick={() => void handleLoadGenerationJobs()}>
+                    Refresh job status
+                  </WorkspaceButton>
+                </div>
+                {generationNotice && <p role="status" className="text-xs font-semibold text-[#087B62]">{generationNotice}</p>}
+                {generationJobs.map((job) => {
+                  const id = String(job.jobId ?? '');
+                  const status = String(job.status ?? 'unknown');
+                  const tasks = Array.isArray(job.tasks) ? job.tasks as Array<Record<string, unknown>> : [];
+                  return (
+                    <div key={id} className="rounded-xl border border-[#DDD5C7] bg-white p-3 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <p className="text-xs font-bold text-[#182230]">Job {id}</p>
+                          <p className="text-[11px] text-[#64748B]">{String(job.completedItems ?? 0)} completed · {String(job.failedItems ?? 0)} failed · {String(job.totalItems ?? tasks.length)} total</p>
+                        </div>
+                        <StatusLabel tone={status === 'completed' ? 'fresh' : status === 'completed_with_errors' || status === 'failed' ? 'coral' : 'sky'} icon={status === 'completed' ? 'check' : 'clock'} label={status.replaceAll('_', ' ')} />
+                      </div>
+                      <div className="h-2 overflow-hidden rounded-full bg-[#F1EEE8]">
+                        <div className="h-full rounded-full bg-[#40CDB5]" style={{ width: Math.min(100, ((Number(job.completedItems ?? 0) + Number(job.failedItems ?? 0)) / Math.max(1, Number(job.totalItems ?? tasks.length))) * 100) + '%' }} />
+                      </div>
+                      {['queued', 'processing'].includes(status) && (
+                        <WorkspaceButton size="sm" variant="lavender" disabled={generationBusy} onClick={() => void handleRunGenerationJob(id)}>
+                          {generationBusy ? 'Processing…' : 'Run next batch'}
+                        </WorkspaceButton>
+                      )}
+                      <p className="text-[11px] text-[#64748B]">Quality-passed drafts enter the reviewer queue. Failed quality checks remain blocked.</p>
+                    </div>
+                  );
+                })}
+                {generationJobs.length === 0 && <p className="text-xs text-[#64748B]">No jobs loaded yet. Plan a batch to identify current coverage gaps.</p>}
               </SurfaceCard>
 
               {/* Draft Content Authoring Panel */}
