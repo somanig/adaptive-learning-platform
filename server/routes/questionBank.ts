@@ -339,6 +339,44 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
   );
 
 
+  // Immutable reviewer decision history for one persisted draft.
+  router.get(
+    '/drafts/:draftId/review-events',
+    authMiddleware,
+    requireVerifiedEmail,
+    requireReviewer,
+    async (req, res, next) => {
+      try {
+        const draftId = req.params.draftId;
+        if (!VALID_ID_RE.test(draftId)) {
+          next(new ApiError(400, 'INVALID_DRAFT_ID', 'Malformed draftId.'));
+          return;
+        }
+        const db = getAdminFirestore(env);
+        if (!db) {
+          next(new ApiError(503, 'FIREBASE_ADMIN_NOT_CONFIGURED', 'Review history requires configured Firebase Admin Firestore.'));
+          return;
+        }
+        const draftRef = db.collection('questionBankDrafts').doc(draftId);
+        const draftSnap = await draftRef.get();
+        if (!draftSnap.exists) {
+          next(new ApiError(404, 'DRAFT_NOT_FOUND', 'Draft was not found.'));
+          return;
+        }
+        const eventSnap = await draftRef.collection('reviewEvents')
+          .orderBy('reviewedAt', 'desc')
+          .limit(50)
+          .get();
+        res.status(200).json({
+          ok: true,
+          requestId: (req as RequestWithMeta).requestId,
+          draftId,
+          items: eventSnap.docs.map((doc) => ({ eventId: doc.id, ...doc.data() })),
+        });
+      } catch (err) { next(err); }
+    },
+  );
+
   // Phase 4B–4D: bounded bulk generation jobs. All generated records remain unpublished.
   router.post('/generation-jobs/plan', authMiddleware, requireVerifiedEmail, requireReviewer, async (req, res, next) => {
     try {
