@@ -114,6 +114,7 @@ export async function generateQuestionDraft(params: {
   const validDimensions = new Set(params.objective.slpDimensions);
   const validMisconceptions = new Set(params.objective.commonMisconceptions.map((m) => m.code));
   const difficulty = item.difficulty;
+  const hintLadder = isRecord(item.hintLadder) ? item.hintLadder : null;
 
   if (
     item.purpose !== params.purpose ||
@@ -121,8 +122,8 @@ export async function generateQuestionDraft(params: {
     !nonBlank(item.prompt) ||
     !nonBlank(item.contextLabel) ||
     !Array.isArray(item.hints) || item.hints.length !== 3 || !item.hints.every(nonBlank) ||
-    !isRecord(item.hintLadder) ||
-    !['L0', 'L1', 'L2', 'L3'].every((key) => nonBlank(item.hintLadder?.[key])) ||
+    !hintLadder ||
+    !['L0', 'L1', 'L2', 'L3'].every((key) => nonBlank(hintLadder[key])) ||
     !isRecord(item.evaluatorDraft) ||
     !evaluatorTypes.has(String(item.evaluatorDraft.evaluatorType)) ||
     !nonBlank(item.evaluatorDraft.canonicalAnswer) ||
@@ -173,10 +174,10 @@ export async function generateQuestionDraft(params: {
     })),
     hints: item.hints as [string, string, string],
     hintLadder: {
-      L0: String(item.hintLadder.L0),
-      L1: String(item.hintLadder.L1),
-      L2: String(item.hintLadder.L2),
-      L3: String(item.hintLadder.L3),
+      L0: String(hintLadder.L0),
+      L1: String(hintLadder.L1),
+      L2: String(hintLadder.L2),
+      L3: String(hintLadder.L3),
     },
     evaluatorDraft: {
       evaluatorType: item.evaluatorDraft.evaluatorType as GeneratedQuestionDraft['evaluatorDraft']['evaluatorType'],
