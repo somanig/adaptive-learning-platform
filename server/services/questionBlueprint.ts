@@ -5,7 +5,7 @@ import type {
   TaskPurpose,
 } from '../../src/types/domain';
 
-export const QUESTION_BLUEPRINT_VERSION = '1.0.0' as const;
+export const QUESTION_BLUEPRINT_VERSION = '2.0.0' as const;
 
 export class QuestionBlueprintError extends Error {
   readonly code:
@@ -23,7 +23,7 @@ export class QuestionBlueprintError extends Error {
 
 export interface QuestionBlueprint {
   blueprintVersion: typeof QUESTION_BLUEPRINT_VERSION;
-  promptVersion: 'question-generation-v1';
+  promptVersion: 'question-generation-v2';
   objective: {
     id: string;
     code: string;
