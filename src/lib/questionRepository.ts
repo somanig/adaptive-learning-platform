@@ -1,4 +1,5 @@
 import { CURRICULUM_OBJECTIVES, getObjectiveById } from '../data/curriculum';
+import { toStudentFacingDifficulty } from './studentFacingDifficulty';
 import type {
   AIProvenanceRecord,
   CohortKey,
@@ -180,6 +181,7 @@ export function toStudentDeliveredQuestion(
     difficulty: { ...record.difficulty },
     difficultyVersion: record.difficultyVersion,
     difficultyBand: record.difficultyBand,
+    studentDifficultyBand: toStudentFacingDifficulty(record.difficultyLevel ?? Math.max(1, Math.min(10, Math.round(((record.difficultyMean - 1) / 3) * 9) + 1))),
     difficultyMean: record.difficultyMean,
     purpose: record.purpose,
     instructionalApproaches: [...record.instructionalApproaches],
