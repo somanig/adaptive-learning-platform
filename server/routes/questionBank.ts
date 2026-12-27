@@ -8,6 +8,10 @@ import type {
   QuestionPurpose,
 } from '../../src/types/questionBank';
 import { loadServerEnv, type ServerEnvConfig } from '../lib/env';
+import { createServerAIProvider } from '../lib/geminiClient';
+import { getObjectiveById } from '../data/curriculum';
+import { generateQuestionDraft, QuestionDraftGenerationError } from '../services/questionDraftGenerator';
+import { QuestionBlueprintError } from '../services/questionBlueprint';
 import { FirebaseAdminNotConfiguredError } from '../lib/firebaseAdmin';
 import {
   HINT_LEAK_AUDIT_DECISIONS,
@@ -124,6 +128,61 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
   const env = options.env ?? loadServerEnv();
   const authMiddleware = options.authMiddleware ?? defaultRequireAuth;
   const repository = new QuestionBankRepository({ env, store: options.store });
+
+  // AI-assisted content drafting — verified reviewers only; generated items remain unpersisted drafts.
+  router.post(
+    '/draft/generate',
+    authMiddleware,
+    requireVerifiedEmail,
+    requireReviewer,
+    async (req, res, next) => {
+      try {
+        const body = (req.body ?? {}) as Record<string, unknown>;
+        const objectiveId = typeof body.objectiveId === 'string' ? body.objectiveId.trim() : '';
+        const purpose = typeof body.purpose === 'string' ? body.purpose : '';
+
+        if (!VALID_ID_RE.test(objectiveId)) {
+          next(new ApiError(400, 'INVALID_OBJECTIVE_ID', 'A valid objectiveId is required.'));
+          return;
+        }
+        if (!VALID_PURPOSES.has(purpose as QuestionPurpose)) {
+          next(new ApiError(400, 'INVALID_PURPOSE', 'A supported task purpose is required.'));
+          return;
+        }
+
+        const objective = getObjectiveById(objectiveId);
+        if (!objective) {
+          next(new ApiError(404, 'OBJECTIVE_NOT_FOUND', 'The requested curriculum objective was not found.'));
+          return;
+        }
+
+        const result = await generateQuestionDraft({
+          objective,
+          purpose: purpose as QuestionPurpose,
+          provider: createServerAIProvider(env),
+          correlationId: (req as RequestWithMeta).requestId,
+        });
+
+        res.status(200).json({
+          ok: true,
+          requestId: (req as RequestWithMeta).requestId,
+          ...result,
+        });
+      } catch (err) {
+        if (err instanceof QuestionBlueprintError) {
+          next(new ApiError(422, err.code, err.message));
+          return;
+        }
+        if (err instanceof QuestionDraftGenerationError) {
+          const status = err.code === 'AI_UNAVAILABLE' ? 503 : 502;
+          next(new ApiError(status, err.code, err.message));
+          return;
+        }
+        next(err);
+      }
+    },
+  );
+
 
   // Student-safe paginated public questions query.
   router.get('/public', authMiddleware, async (req, res, next) => {
