@@ -335,7 +335,7 @@ export function createQuestionBlueprint(params: {
 
   return {
     blueprintVersion: QUESTION_BLUEPRINT_VERSION,
-    promptVersion: 'question-generation-v1',
+    promptVersion: 'question-generation-v2',
     objective: snapshot,
     purpose,
     difficultyLevel,
