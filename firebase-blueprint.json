@@ -1,0 +1,314 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user account metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "activePersona": { "type": "string", "enum": ["student", "parent", "reviewer", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "activePersona", "createdAt", "updatedAt"]
+    },
+    "UserRole": {
+      "title": "UserRole",
+      "description": "Server-authoritative RBAC role assignment managed strictly by administrators.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["student", "parent", "reviewer", "admin"] },
+        "assignedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "assignedBy", "updatedAt"]
+    },
+    "LearnerProfile": {
+      "title": "LearnerProfile",
+      "description": "Provisional evidence-based synthetic student learning profile.",
+      "type": "object",
+      "properties": {
+        "profileId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "alias": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "level": { "type": "string", "enum": ["P1", "P2", "P3", "P4", "P5", "P6"] },
+        "pathway": { "type": "string", "enum": ["Core", "Standard", "Foundation"] },
+        "isSynthetic": { "type": "boolean" },
+        "dailyTargetMinutes": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["profileId", "ownerId", "alias", "level", "pathway", "isSynthetic", "dailyTargetMinutes", "createdAt", "updatedAt"]
+    },
+    "ObjectiveProgress": {
+      "title": "ObjectiveProgress",
+      "description": "Adaptive learning evidence summary using the 8 WS02 objective-level learning states.",
+      "type": "object",
+      "properties": {
+        "objectiveId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_assessed",
+            "evidence_gathering",
+            "in_progress",
+            "developing_with_support",
+            "approaching_independent",
+            "demonstrated_independently",
+            "retention_check_due",
+            "refresh_needed"
+          ]
+        },
+        "evidenceScore": { "type": "number" },
+        "attempts": { "type": "number" },
+        "guidedCorrect": { "type": "number" },
+        "guidedTotal": { "type": "number" },
+        "independentCorrect": { "type": "number" },
+        "independentTotal": { "type": "number" },
+        "hintsUsed": { "type": "number" },
+        "confidence": { "type": "string", "enum": ["low", "moderate", "strong"] },
+        "misconceptionTags": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["objectiveId", "ownerId", "status", "evidenceScore", "attempts", "guidedCorrect", "guidedTotal", "independentCorrect", "independentTotal", "hintsUsed", "confidence", "misconceptionTags", "updatedAt"]
+    },
+    "LearningAttempt": {
+      "title": "LearningAttempt",
+      "description": "Append-only practice, diagnostic, transfer, or retention observation.",
+      "type": "object",
+      "properties": {
+        "attemptId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "objectiveId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mode": { "type": "string", "enum": ["guided", "independent", "diagnostic", "transfer", "retention"] },
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "correct": { "type": "boolean" },
+        "hintsUsed": { "type": "number" },
+        "misconceptionCode": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["attemptId", "ownerId", "objectiveId", "mode", "itemId", "correct", "hintsUsed", "misconceptionCode", "createdAt"]
+    },
+    "ParentPreference": {
+      "title": "ParentPreference",
+      "description": "Guardian study preferences and reinforcement notes for a linked synthetic learner.",
+      "type": "object",
+      "properties": {
+        "profileId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dailyTargetMinutes": { "type": "number" },
+        "priorityStrand": { "type": "string", "maxLength": 80 },
+        "guardianNote": { "type": "string", "maxLength": 600 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["profileId", "ownerId", "dailyTargetMinutes", "priorityStrand", "guardianNote", "updatedAt"]
+    },
+    "LearningSession": {
+      "title": "LearningSession",
+      "description": "Resumable diagnostic or lesson session state decoupled from long-term evidence.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "learnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionType": { "type": "string", "enum": ["diagnostic", "lesson"] },
+        "objectiveId": { "type": "string", "maxLength": 80 },
+        "stage": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["active", "paused", "completed"] },
+        "currentIndex": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "ownerId", "learnerId", "sessionType", "objectiveId", "stage", "status", "currentIndex", "updatedAt"]
+    },
+    "ConsentRecord": {
+      "title": "ConsentRecord",
+      "description": "Minimal guardian consent and context confirmation status for synthetic learner profiles.",
+      "type": "object",
+      "properties": {
+        "consentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "learnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "coreLearningConsent": { "type": "boolean" },
+        "aiSimulationNoticeAccepted": { "type": "boolean" },
+        "contextStatus": { "type": "string", "enum": ["confirmed", "provisional_unconfirmed"] },
+        "policyVersion": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["active", "revoked"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["consentId", "ownerId", "learnerId", "coreLearningConsent", "aiSimulationNoticeAccepted", "contextStatus", "policyVersion", "status", "updatedAt"]
+    },
+    "AIProvenanceLog": {
+      "title": "AIProvenanceLog",
+      "description": "Append-only WS06 v2.0.0 AI provenance record containing zero PII or raw chat transcripts.",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schemaVersion": { "type": "string", "enum": ["2.0.0"] },
+        "correlationId": { "type": "string", "maxLength": 80 },
+        "taskVersionId": { "type": "string", "maxLength": 80 },
+        "hintLevel": { "type": "number" },
+        "providerId": { "type": "string", "enum": ["mock_adapter", "static_ws03"] },
+        "status": { "type": "string", "enum": ["DELIVERED", "FALLBACK_USED", "BLOCKED_SAFETY", "BLOCKED_ANSWER_LEAK"] },
+        "fallbackUsed": { "type": "boolean" },
+        "validationOutcome": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestId", "ownerId", "schemaVersion", "correlationId", "taskVersionId", "hintLevel", "providerId", "status", "fallbackUsed", "validationOutcome", "createdAt"]
+    },
+    "CustomDraftTask": {
+      "title": "CustomDraftTask",
+      "description": "Reviewer-authored practice task draft (unpublished).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "objectiveId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "interactionType": { "type": "string", "enum": ["single_choice", "numeric_input", "fraction_input"] },
+        "canonicalAnswer": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "status": { "type": "string", "enum": ["draft", "in_review", "validated", "changes_requested", "retired"] },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "objectiveId", "title", "prompt", "interactionType", "canonicalAnswer", "status", "authorId", "createdAt"]
+    },
+    "ContentReview": {
+      "title": "ContentReview",
+      "description": "Curriculum content reviewer lifecycle decision using the 9 WS03 lifecycle stages.",
+      "type": "object",
+      "properties": {
+        "reviewId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "objectiveId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "unmapped",
+            "candidate",
+            "draft",
+            "in_review",
+            "validated",
+            "approved_published",
+            "changes_requested",
+            "superseded",
+            "retired"
+          ]
+        },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "misconceptionFlag": { "type": "boolean" },
+        "noMoeClaimVerified": { "type": "boolean" },
+        "reviewerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reviewerEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reviewId", "objectiveId", "status", "notes", "misconceptionFlag", "noMoeClaimVerified", "reviewerId", "reviewerEmail", "createdAt", "updatedAt"]
+    },
+    "AdaptiveConfig": {
+      "title": "AdaptiveConfig",
+      "description": "Administrator-controlled parameters for the deterministic adaptive learning engine.",
+      "type": "object",
+      "properties": {
+        "independentWeight": { "type": "number" },
+        "hintPenalty": { "type": "number" },
+        "consolidatingThreshold": { "type": "number" },
+        "demonstratedThreshold": { "type": "number" },
+        "spacedReviewDays": { "type": "number" },
+        "enforceNoSelfRating": { "type": "boolean" },
+        "showSimulatedAiLabel": { "type": "boolean" },
+        "showNoMoeDisclaimer": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["independentWeight", "hintPenalty", "consolidatingThreshold", "demonstratedThreshold", "spacedReviewDays", "enforceNoSelfRating", "showSimulatedAiLabel", "showNoMoeDisclaimer", "updatedBy", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Append-only governance and review audit trail.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorRole": { "type": "string", "enum": ["student", "parent", "reviewer", "admin"] },
+        "action": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["logId", "actorId", "actorRole", "action", "targetId", "summary", "createdAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Privileged administrator marker document.",
+      "type": "object",
+      "properties": {
+        "grantedAt": { "type": "string", "format": "date-time" },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["grantedAt", "grantedBy"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Server-trusted admin UID lookup documents."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account records isolated to the owning user or administrators."
+    },
+    "/userRoles/{userId}": {
+      "schema": { "$ref": "#/entities/UserRole" },
+      "description": "Role assignments writable exclusively by administrators."
+    },
+    "/learnerProfiles/{profileId}": {
+      "schema": { "$ref": "#/entities/LearnerProfile" },
+      "description": "Synthetic student learning profiles scoped to owner or administrators."
+    },
+    "/learnerProfiles/{profileId}/progress/{objectiveId}": {
+      "schema": { "$ref": "#/entities/ObjectiveProgress" },
+      "description": "Per-objective adaptive evidence summaries using the 8 WS02 states."
+    },
+    "/learnerProfiles/{profileId}/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/LearningAttempt" },
+      "description": "Append-only practice, diagnostic, transfer, and retention evidence events."
+    },
+    "/parentPreferences/{profileId}": {
+      "schema": { "$ref": "#/entities/ParentPreference" },
+      "description": "Guardian study goals and notes scoped to owner or administrators."
+    },
+    "/learningSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/LearningSession" },
+      "description": "Resumable session state isolated to owning user or administrators."
+    },
+    "/consentRecords/{consentId}": {
+      "schema": { "$ref": "#/entities/ConsentRecord" },
+      "description": "Guardian consent and context status records (audit-preserved, no client delete)."
+    },
+    "/aiProvenanceLogs/{requestId}": {
+      "schema": { "$ref": "#/entities/AIProvenanceLog" },
+      "description": "Append-only zero-PII AI tutor provenance log."
+    },
+    "/customDraftTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/CustomDraftTask" },
+      "description": "Unpublished draft tasks authored by reviewers or administrators."
+    },
+    "/contentReviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ContentReview" },
+      "description": "Curriculum content reviewer decisions accessible to reviewers and administrators."
+    },
+    "/platformSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AdaptiveConfig" },
+      "description": "Platform adaptive configuration readable by signed-in users and writable only by administrators."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only audit trail for reviewer and administrator governance actions."
+    }
+  }
+}

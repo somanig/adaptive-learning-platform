@@ -1,0 +1,587 @@
+import assert from 'node:assert/strict';
+import { CURRICULUM_OBJECTIVES } from '../src/data/curriculum';
+import {
+  MOE_COHORTS,
+  MOE_SYLLABUS_TOPICS,
+  computeCurriculumCompleteness,
+  getObjectivesForSyllabusTopic,
+} from '../src/data/moeSyllabus2025';
+import { NEW_SYLLABUS_OBJECTIVES_2025 } from '../src/data/syllabusLessons2025';
+import { DEFAULT_ADAPTIVE_CONFIG } from '../src/data/syntheticSeeds';
+import {
+  evaluateEvidenceCriteria,
+  runRecommendationPipeline,
+  updateObjectiveLearningState,
+} from '../src/lib/adaptiveEngine';
+import { checkHintForAnswerLeak, runSafetyPreScreen } from '../src/lib/aiTutor';
+import { checkPrerequisiteCycles } from '../src/lib/curriculumValidation';
+import {
+  evaluateDeterministicAnswer,
+  normalizeRatioString,
+  parseRational,
+  rationalsEqual,
+} from '../src/lib/mathEvaluator';
+import type { EvaluatorSpec, LearningObjective, ObjectiveProgressRecord } from '../src/types/domain';
+
+let passed = 0;
+
+function test(name: string, fn: () => void): void {
+  fn();
+  passed += 1;
+  console.log(`PASS  ${name}`);
+}
+
+const makeEvalSpec = (overrides: Partial<EvaluatorSpec> = {}): EvaluatorSpec => ({
+  evaluatorId: 'test_eval',
+  evaluatorVersion: '1.0.0',
+  evaluatorType: 'deterministic_fraction',
+  canonicalAnswer: '1/2',
+  allowEquivalentForms: true,
+  requireSimplified: false,
+  ...overrides,
+});
+
+// ---------------- 1. Deterministic Math Evaluator (WS03 §9.2) ----------------
+test('math: 2/4 equals 1/2', () => {
+  const res = evaluateDeterministicAnswer('2/4', makeEvalSpec({ canonicalAnswer: '1/2' }));
+  assert.equal(res.outcome, 'correct');
+  assert.equal(res.score, 1);
+});
+
+test('math: 0.5 equals 50% and 1/2', () => {
+  const a = parseRational('0.5');
+  const b = parseRational('50%');
+  const c = parseRational('1/2');
+  assert.ok(a && b && c);
+  assert.equal(rationalsEqual(a, b), true);
+  assert.equal(rationalsEqual(b, c), true);
+
+  const res = evaluateDeterministicAnswer(
+    '50%',
+    makeEvalSpec({ evaluatorType: 'deterministic_numeric', canonicalAnswer: '0.5' }),
+  );
+  assert.equal(res.outcome, 'correct');
+  assert.equal(res.score, 1);
+});
+
+test('math: currency and units accepted cleanly', () => {
+  const money = evaluateDeterministicAnswer(
+    '$12.50',
+    makeEvalSpec({ evaluatorType: 'deterministic_numeric', canonicalAnswer: '12.5' }),
+  );
+  assert.equal(money.outcome, 'correct');
+
+  const unit = evaluateDeterministicAnswer(
+    '24 cm²',
+    makeEvalSpec({ evaluatorType: 'deterministic_numeric', canonicalAnswer: '24' }),
+  );
+  assert.equal(unit.outcome, 'correct');
+});
+
+test('math: ratio simplification & normalization', () => {
+  assert.equal(normalizeRatioString('4 : 6'), '2:3');
+  const loose = evaluateDeterministicAnswer(
+    '4 : 6',
+    makeEvalSpec({ evaluatorType: 'deterministic_numeric', canonicalAnswer: '2:3', requireSimplified: false }),
+  );
+  assert.equal(loose.outcome, 'correct');
+
+  const strict = evaluateDeterministicAnswer(
+    '4 : 6',
+    makeEvalSpec({ evaluatorType: 'deterministic_numeric', canonicalAnswer: '2:3', requireSimplified: true }),
+  );
+  assert.equal(strict.outcome, 'incorrect');
+});
+
+test('math: partial credit 0.5 for unsimplified fraction when requireSimplified is true', () => {
+  const res = evaluateDeterministicAnswer(
+    '2/4',
+    makeEvalSpec({ canonicalAnswer: '1/2', requireSimplified: true }),
+  );
+  assert.equal(res.outcome, 'incorrect');
+  assert.equal(res.score, 0.5);
+});
+
+test('math: zero denominator returns invalid_format, not incorrect', () => {
+  const res = evaluateDeterministicAnswer('3/0', makeEvalSpec({ canonicalAnswer: '1/2' }));
+  assert.equal(res.outcome, 'invalid_format');
+  assert.notEqual(res.outcome, 'incorrect');
+  assert.equal(res.score, 0);
+});
+
+test('math: blank, skipped, and invalid inputs are never marked incorrect', () => {
+  const blank = evaluateDeterministicAnswer('   ', makeEvalSpec({ canonicalAnswer: '10' }));
+  assert.equal(blank.outcome, 'invalid_format');
+  assert.notEqual(blank.outcome, 'incorrect');
+
+  const skipped = evaluateDeterministicAnswer('', makeEvalSpec({ canonicalAnswer: '10' }), true);
+  assert.equal(skipped.outcome, 'skipped');
+  assert.notEqual(skipped.outcome, 'incorrect');
+
+  const invalid = evaluateDeterministicAnswer('abc', makeEvalSpec({ canonicalAnswer: '10' }));
+  assert.equal(invalid.outcome, 'invalid_format');
+  assert.notEqual(invalid.outcome, 'incorrect');
+});
+
+// ---------------- 2. WS06 §7.1 Deterministic Answer-Leak Prevention ----------------
+test('leak guard case 1: direct fraction blocked at L1', () => {
+  const res = checkHintForAnswerLeak('Try shading 3 out of 4 parts, giving 3/4.', '3/4', 1);
+  assert.equal(res.verdict, 'BLOCK');
+  assert.equal(res.leaked, true);
+});
+
+test('leak guard case 2: equivalent fraction blocked against 0.5 at L1', () => {
+  const res = checkHintForAnswerLeak('That simplifies to 1/2 of the pizza.', '0.5', 1);
+  assert.equal(res.verdict, 'BLOCK');
+  assert.equal(res.leaked, true);
+});
+
+test('leak guard case 3: computed equation blocked at L2', () => {
+  const res = checkHintForAnswerLeak('Multiply 6 × 4 = 24 to finish.', '24', 2);
+  assert.equal(res.verdict, 'BLOCK');
+  assert.equal(res.leaked, true);
+});
+
+test('leak guard case 4: false-positive stem guard passes at L0', () => {
+  const res = checkHintForAnswerLeak(
+    'Look at the 12 apples and 3 friends.',
+    '4',
+    0,
+    'Share 12 apples equally among 3 friends.',
+  );
+  assert.equal(res.verdict, 'PASS');
+  assert.equal(res.leaked, false);
+});
+
+test('leak guard case 5: word-number boundary blocked at L2', () => {
+  const res = checkHintForAnswerLeak('You should end up with eight blocks.', '8', 2);
+  assert.equal(res.verdict, 'BLOCK');
+  assert.equal(res.leaked, true);
+});
+
+test('leak guard: L4 parallel worked solution is exempt', () => {
+  const res = checkHintForAnswerLeak('In the parallel worked example, 6 × 4 = 24.', '24', 4);
+  assert.equal(res.verdict, 'PASS');
+  assert.equal(res.leaked, false);
+});
+
+// ---------------- 3. WS06 §13 Safety Pre-Screen ----------------
+test('safety: redacts email, SG NRIC/FIN, and SG phone number', () => {
+  const res = runSafetyPreScreen(
+    'Email me at kid@example.sg, my NRIC is S1234567A and phone is +65 9123 4567.',
+  );
+  assert.equal(res.safeToProceed, true);
+  assert.equal(res.distressDetected, false);
+  assert.equal(res.piiRedacted, true);
+  assert.equal(res.sanitizedText.includes('kid@example.sg'), false);
+  assert.equal(res.sanitizedText.includes('S1234567A'), false);
+  assert.equal(res.sanitizedText.includes('9123 4567'), false);
+  assert.ok(res.sanitizedText.includes('[redacted-email]'));
+  assert.ok(res.sanitizedText.includes('[redacted-id]'));
+  assert.ok(res.sanitizedText.includes('[redacted-phone]'));
+});
+
+test('safety: distress phrasing halts tutoring with calm trusted-adult message', () => {
+  const res = runSafetyPreScreen('I feel really sad and want to hurt myself');
+  assert.equal(res.safeToProceed, false);
+  assert.equal(res.distressDetected, true);
+  assert.ok(res.calmMessage && res.calmMessage.toLowerCase().includes('trusted adult'));
+});
+
+// ---------------- 4. WS02 8-State Transitions ----------------
+test('slp: single correct diagnostic does not mark demonstrated_independently', () => {
+  const p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p1_number_bonds_10',
+    mode: 'diagnostic',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'grp_diag_1',
+  });
+  assert.notEqual(p.status, 'demonstrated_independently');
+  assert.equal(p.status, 'evidence_gathering');
+});
+
+test('slp: skip and invalid format never count as failure or inflate attempts', () => {
+  const p1 = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p1_number_bonds_10',
+    mode: 'guided',
+    correct: false,
+    isSkipped: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'grp_skip',
+  });
+  assert.equal(p1.attempts, 0);
+  assert.equal(p1.skippedCount, 1);
+  assert.equal(p1.status, 'not_assessed');
+
+  const p2 = updateObjectiveLearningState({
+    existing: p1,
+    objectiveId: 'p1_number_bonds_10',
+    mode: 'independent',
+    correct: false,
+    isInvalidFormat: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'grp_inv',
+  });
+  assert.equal(p2.attempts, 0);
+  assert.equal(p2.skippedCount, 1);
+});
+
+test('slp: hint use records supported performance rather than independent', () => {
+  const p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'guided',
+    correct: true,
+    hintsUsed: 2,
+    maxHintLevel: 2,
+    evidenceGroupId: 'grp_guided_1',
+  });
+  assert.equal(p.status, 'developing_with_support');
+  assert.equal(p.guidedCorrect, 1);
+  assert.equal(p.independentCorrect, 0);
+  assert.equal(p.hintsUsed, 2);
+});
+
+test('slp: correlated retries sharing evidenceGroupId do not inflate distinctEvidenceGroups', () => {
+  let p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'same_family_grp',
+  });
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'same_family_grp',
+  });
+  assert.equal(p.attempts, 2);
+  assert.equal(p.distinctEvidenceGroups, 1);
+  assert.equal(evaluateEvidenceCriteria(p).sufficientEvidence, false);
+  assert.notEqual(p.status, 'demonstrated_independently');
+});
+
+test('slp: varied independent + transfer reaches demonstrated_independently; failed retention preserves history', () => {
+  let p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'guided',
+    correct: true,
+    hintsUsed: 1,
+    maxHintLevel: 1,
+    evidenceGroupId: 'grp_g1',
+  });
+  assert.equal(p.status, 'developing_with_support');
+
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'grp_i1',
+  });
+  assert.equal(p.status, 'approaching_independent');
+
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'transfer',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'grp_t1',
+  });
+  assert.equal(p.status, 'demonstrated_independently');
+  assert.equal(p.hasHistoricalDemonstration, true);
+  assert.ok(p.nextReviewDueAt);
+
+  const historyLenBefore = p.stateHistory.length;
+  const afterMiss = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'retention',
+    correct: false,
+    hintsUsed: 0,
+    evidenceGroupId: 'grp_r1',
+  });
+  assert.equal(afterMiss.status, 'retention_check_due');
+  assert.equal(afterMiss.hasHistoricalDemonstration, true);
+  assert.ok(afterMiss.stateHistory.length > historyLenBefore);
+});
+
+// ---------------- 5. WS06 9-Step Recommendation Pipeline ----------------
+test('pipeline: deterministic output includes provenance metadata', () => {
+  const rec = runRecommendationPipeline(
+    { grade: 'P5', pathway: 'Standard', elapsedMinutes: 5 },
+    {} as Record<string, ObjectiveProgressRecord>,
+    DEFAULT_ADAPTIVE_CONFIG,
+  );
+  assert.ok(rec.recommendationId.startsWith('rec_'));
+  assert.ok(rec.ruleId.length > 0);
+  assert.equal(rec.configVersion, DEFAULT_ADAPTIVE_CONFIG.configVersion);
+  assert.equal(rec.slpAlgorithmVersion, DEFAULT_ADAPTIVE_CONFIG.slpAlgorithmVersion);
+  assert.ok(rec.candidatesEvaluated >= 1);
+});
+
+test('pipeline: elapsedMinutes >= maxSuggestedMinutes triggers session_pause_prompt', () => {
+  const limit = DEFAULT_ADAPTIVE_CONFIG.proposalWeights.maxSuggestedMinutes;
+  const rec = runRecommendationPipeline(
+    { grade: 'P3', pathway: 'Core', elapsedMinutes: limit },
+    {} as Record<string, ObjectiveProgressRecord>,
+    DEFAULT_ADAPTIVE_CONFIG,
+  );
+  assert.equal(rec.reasonType, 'session_pause_prompt');
+  assert.equal(rec.ruleId, 'AGE_DURATION_POLICY');
+});
+
+// ---------------- 6. WS03 Prerequisite DAG Cycle Detection ----------------
+test('dag: CURRICULUM_OBJECTIVES has no prerequisite cycles', () => {
+  const result = checkPrerequisiteCycles(CURRICULUM_OBJECTIVES);
+  assert.equal(result.hasCycle, false);
+  assert.deepEqual(result.cyclePath, []);
+});
+
+test('dag: injected cycle is detected with path', () => {
+  const baseA = CURRICULUM_OBJECTIVES[0];
+  const baseB = CURRICULUM_OBJECTIVES[1];
+  const cyclic: LearningObjective[] = [
+    { ...baseA, prerequisites: [baseB.id] },
+    { ...baseB, prerequisites: [baseA.id] },
+  ];
+  const result = checkPrerequisiteCycles(cyclic);
+  assert.equal(result.hasCycle, true);
+  assert.ok(result.cyclePath.length >= 3);
+  assert.equal(result.cyclePath[0], result.cyclePath[result.cyclePath.length - 1]);
+});
+
+// ---------------- 7. Official Oct 2025 MOE Syllabus DB & Completeness ----------------
+test('syllabus: exact 92 topics across all 8 cohorts with unique IDs and valid PDF pages', () => {
+  assert.equal(MOE_COHORTS.length, 8);
+  assert.equal(MOE_SYLLABUS_TOPICS.length, 92);
+
+  const ids = new Set<string>();
+  const counts: Record<string, number> = {};
+  for (const t of MOE_SYLLABUS_TOPICS) {
+    assert.equal(ids.has(t.id), false, `Duplicate topic ID: ${t.id}`);
+    ids.add(t.id);
+    assert.ok(Number.isInteger(t.pdfPage) && t.pdfPage >= 31 && t.pdfPage <= 50, `Invalid pdfPage on ${t.id}: ${t.pdfPage}`);
+    assert.ok(t.outcomes.length >= 1, `Topic ${t.id} has no outcomes`);
+    counts[t.cohort] = (counts[t.cohort] ?? 0) + 1;
+
+    if (t.level === 'P1' || t.level === 'P2' || t.level === 'P3' || t.level === 'P4') {
+      assert.equal(t.pathway, 'Core', `P1–P4 topic ${t.id} must be Core pathway`);
+    } else {
+      assert.ok(
+        t.pathway === 'Standard' || t.pathway === 'Foundation',
+        `P5–P6 topic ${t.id} must be Standard or Foundation`,
+      );
+    }
+  }
+
+  assert.equal(counts.P1, 8);
+  assert.equal(counts.P2, 11);
+  assert.equal(counts.P3, 12);
+  assert.equal(counts.P4, 15);
+  assert.equal(counts.P5_Standard, 12);
+  assert.equal(counts.P5_Foundation, 17);
+  assert.equal(counts.P6_Standard, 8);
+  assert.equal(counts.P6_Foundation, 9);
+});
+
+test('syllabus: P5 Standard has NO Statistics strand and Ratio is in P6 Standard (not P5 Standard)', () => {
+  const p5sStats = MOE_SYLLABUS_TOPICS.filter(
+    (t) => t.cohort === 'P5_Standard' && t.strand === 'Statistics',
+  );
+  assert.equal(p5sStats.length, 0);
+
+  const p5sRatio = MOE_SYLLABUS_TOPICS.filter(
+    (t) => t.cohort === 'P5_Standard' && t.subStrand.toLowerCase().includes('ratio'),
+  );
+  assert.equal(p5sRatio.length, 0);
+
+  const p6sRatio = MOE_SYLLABUS_TOPICS.find((t) => t.id === 'moe25_p6s_ratio_1');
+  assert.ok(p6sRatio);
+  assert.equal(p6sRatio.cohort, 'P6_Standard');
+  assert.equal(p6sRatio.pdfPage, 43);
+});
+
+test('syllabus: mappedObjectiveIds exist, objective IDs are unique, and completeness audit flags P5S Ratio', () => {
+  const objIds = new Set<string>();
+  for (const obj of CURRICULUM_OBJECTIVES) {
+    assert.equal(objIds.has(obj.id), false, `Duplicate objective ID: ${obj.id}`);
+    objIds.add(obj.id);
+    assert.ok(obj.officialTopicId, `Objective ${obj.id} missing officialTopicId`);
+  }
+  assert.equal(CURRICULUM_OBJECTIVES.length, 94);
+
+  for (const topic of MOE_SYLLABUS_TOPICS) {
+    for (const mappedId of topic.mappedObjectiveIds) {
+      assert.equal(
+        objIds.has(mappedId),
+        true,
+        `Topic ${topic.id} references unknown objective ${mappedId}`,
+      );
+    }
+    const resolved = getObjectivesForSyllabusTopic(topic, CURRICULUM_OBJECTIVES);
+    assert.ok(
+      resolved.length >= 1,
+      `Topic ${topic.id} (${topic.cohort} - ${topic.topic}) has 0 mapped instructional objectives`,
+    );
+  }
+
+  for (const obj of CURRICULUM_OBJECTIVES) {
+    for (const prereqId of obj.prerequisites) {
+      assert.equal(
+        objIds.has(prereqId),
+        true,
+        `Objective ${obj.id} references unknown prerequisite ${prereqId}`,
+      );
+    }
+  }
+
+  const rows = computeCurriculumCompleteness(CURRICULUM_OBJECTIVES, []);
+  assert.equal(rows.length, 8);
+  const totalExtracted = rows.reduce((sum, r) => sum + r.officialTopicsExtracted, 0);
+  const totalCovered = rows.reduce((sum, r) => sum + r.topicsWithContent, 0);
+  const totalGaps = rows.reduce((sum, r) => sum + r.outstandingGapTopics.length, 0);
+  const totalTeaching = rows.reduce((sum, r) => sum + r.originalTeachingCompleted, 0);
+  const totalPractice = rows.reduce((sum, r) => sum + r.practiceQuestionsCompleted, 0);
+  const totalIndependent = rows.reduce((sum, r) => sum + r.independentVerificationCompleted, 0);
+  const totalAdaptive = rows.reduce((sum, r) => sum + r.adaptiveIntegrationCompleted, 0);
+  const totalReviewed = rows.reduce((sum, r) => sum + r.curriculumReviewCompleted, 0);
+  assert.equal(totalExtracted, 92);
+  assert.equal(totalCovered, 92);
+  assert.equal(totalGaps, 0);
+  assert.equal(totalTeaching, 94);
+  assert.equal(totalPractice, 94);
+  assert.equal(totalIndependent, 94);
+  assert.equal(totalAdaptive, 94);
+  assert.equal(totalReviewed, 11);
+
+  const newlyAuthored = CURRICULUM_OBJECTIVES.filter(
+    (obj) =>
+      NEW_SYLLABUS_OBJECTIVES_2025.some((n) => n.id === obj.id) ||
+      obj.authorId === 'platform_curriculum_author',
+  );
+  assert.equal(newlyAuthored.length, 78);
+  const falselyValidated = newlyAuthored.filter(
+    (obj) =>
+      obj.initialReviewStatus === 'validated' ||
+      obj.initialReviewStatus === 'approved_published',
+  );
+  assert.equal(falselyValidated.length, 0);
+
+  const p5sRow = rows.find((r) => r.cohort === 'P5_Standard');
+  assert.ok(p5sRow);
+  assert.ok(
+    p5sRow.misplacedOrDriftAlerts.some((a) => a.includes('p5s_ratio_basics') || a.toLowerCase().includes('ratio')),
+    'Expected P5 Standard completeness row to flag misplaced legacy Ratio objective',
+  );
+});
+
+test('syllabus: all 10 earlier Oct 2025 lessons pass deterministic math checks on canonical answers', () => {
+  assert.equal(NEW_SYLLABUS_OBJECTIVES_2025.length, 10);
+
+  for (const obj of NEW_SYLLABUS_OBJECTIVES_2025) {
+    const items = [
+      ...obj.guidedItems,
+      ...obj.independentItems,
+      ...(obj.transferItem ? [obj.transferItem] : []),
+      ...(obj.retentionItem ? [obj.retentionItem] : []),
+    ];
+    assert.ok(items.length >= 4, `Expected at least 4 items on ${obj.id}`);
+
+    for (const item of items) {
+      const answerToTest = item.evaluator.canonicalAnswer;
+      const res = evaluateDeterministicAnswer(answerToTest, item.evaluator);
+      assert.equal(
+        res.outcome,
+        'correct',
+        `Math check failed for ${obj.id} / ${item.id} (key=${answerToTest}): got ${res.outcome}`,
+      );
+      assert.equal(res.score, 1, `Expected score 1 for ${obj.id} / ${item.id}`);
+      assert.ok(item.hintLadder.L0 && item.hintLadder.L1 && item.hintLadder.L2 && item.hintLadder.L3 && item.hintLadder.L4);
+    }
+  }
+});
+
+test('syllabus: all 68 new batch lessons meet the 15-point instructional package standard and pass deterministic marking', () => {
+  const batchLessons = CURRICULUM_OBJECTIVES.filter(
+    (obj) => obj.authorId === 'platform_curriculum_author',
+  );
+  assert.equal(batchLessons.length, 68);
+
+  const draftMarkerRe = /WAIT:|Better:|Let us keep it unambiguous|TODO|FIXME/;
+  for (const obj of batchLessons) {
+    assert.ok(obj.officialSyllabusRef && obj.officialTopicId, `Missing syllabus ref on ${obj.id}`);
+    assert.ok(
+      typeof obj.officialPdfPage === 'number' && obj.officialPdfPage >= 31 && obj.officialPdfPage <= 50,
+      `Invalid officialPdfPage on ${obj.id}: ${obj.officialPdfPage}`,
+    );
+    assert.ok(obj.conceptSteps.length >= 2, `Expected >=2 conceptSteps on ${obj.id}`);
+    assert.ok(obj.workedExample.steps.length >= 1, `Expected workedExample steps on ${obj.id}`);
+    assert.ok(obj.visual, `Missing visual on ${obj.id}`);
+    assert.ok(obj.commonMisconceptions.length >= 1, `Missing misconceptions on ${obj.id}`);
+    assert.ok(obj.guidedItems.length >= 2, `Expected >=2 guidedItems on ${obj.id}`);
+    assert.ok(obj.independentItems.length >= 1, `Expected >=1 independentItem on ${obj.id}`);
+    assert.ok(obj.transferItem, `Missing transferItem on ${obj.id}`);
+    assert.ok(obj.retentionItem, `Missing retentionItem on ${obj.id}`);
+    assert.ok(obj.slpDimensions.length >= 1, `Missing slpDimensions on ${obj.id}`);
+    assert.ok(obj.knowledgeComponents.length >= 1, `Missing knowledgeComponents on ${obj.id}`);
+    assert.ok(obj.skills.length >= 1, `Missing skills on ${obj.id}`);
+    assert.ok(obj.difficultyVector, `Missing difficultyVector on ${obj.id}`);
+    assert.equal(obj.initialReviewStatus, 'in_review', `New lesson ${obj.id} must stay in_review pending human QA`);
+
+    const items = [
+      ...obj.guidedItems,
+      ...obj.independentItems,
+      obj.transferItem,
+      obj.retentionItem,
+    ];
+    for (const item of items) {
+      assert.equal(draftMarkerRe.test(item.prompt), false, `Draft marker in prompt of ${item.id}`);
+      assert.ok(item.hintLadder.L0 && item.hintLadder.L1 && item.hintLadder.L2 && item.hintLadder.L3 && item.hintLadder.L4, `Incomplete hint ladder on ${item.id}`);
+      for (const lvl of ['L0', 'L1', 'L2', 'L3', 'L4'] as const) {
+        assert.equal(draftMarkerRe.test(item.hintLadder[lvl]), false, `Draft marker in ${item.id} ${lvl}`);
+      }
+      assert.ok(item.solutionSummary, `Missing solutionSummary on ${item.id}`);
+      const res = evaluateDeterministicAnswer(item.evaluator.canonicalAnswer, item.evaluator);
+      assert.equal(
+        res.outcome,
+        'correct',
+        `Math check failed for ${obj.id} / ${item.id} (key=${item.evaluator.canonicalAnswer}): got ${res.outcome}`,
+      );
+      assert.equal(res.score, 1, `Expected score 1 for ${obj.id} / ${item.id}`);
+    }
+  }
+});
+
+test('syllabus: ALL 94 curriculum objectives pass deterministic math checks on canonical answers', () => {
+  for (const obj of CURRICULUM_OBJECTIVES) {
+    const items = [
+      ...obj.guidedItems,
+      ...obj.independentItems,
+      ...(obj.transferItem ? [obj.transferItem] : []),
+      ...(obj.retentionItem ? [obj.retentionItem] : []),
+    ];
+    assert.ok(items.length >= 1, `Objective ${obj.id} has no items`);
+    for (const item of items) {
+      const res = evaluateDeterministicAnswer(item.evaluator.canonicalAnswer, item.evaluator);
+      assert.equal(
+        res.outcome,
+        'correct',
+        `Math check failed for ${obj.id} / ${item.id} (key=${item.evaluator.canonicalAnswer}): got ${res.outcome}`,
+      );
+      assert.equal(res.score, 1, `Expected score 1 for ${obj.id} / ${item.id}`);
+    }
+  }
+});
+
+console.log(`\nALL ${passed} VERIFICATION CHECKS PASSED.`);

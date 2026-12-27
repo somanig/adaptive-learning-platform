@@ -1,0 +1,549 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Global Hardened Helpers ----
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidObjId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 80 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'gksomani@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isReviewer() {
+      return isAdmin() || (
+        isVerified() &&
+        exists(/databases/$(database)/documents/userRoles/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.role == 'reviewer'
+      );
+    }
+
+    function isValidEmail(val) {
+      return val is string && val.size() >= 3 && val.size() <= 200;
+    }
+
+    function isValidRole(val) {
+      return val in ['student', 'parent', 'reviewer', 'admin'];
+    }
+
+    function isValidLevel(val) {
+      return val in ['P1', 'P2', 'P3', 'P4', 'P5', 'P6'];
+    }
+
+    function isValidPathway(val) {
+      return val in ['Core', 'Standard', 'Foundation'];
+    }
+
+    // WS02 v0.7: 8 official objective-level learning states
+    function isValidMasteryStatus(val) {
+      return val in [
+        'not_assessed',
+        'evidence_gathering',
+        'in_progress',
+        'developing_with_support',
+        'approaching_independent',
+        'demonstrated_independently',
+        'retention_check_due',
+        'refresh_needed'
+      ];
+    }
+
+    function isValidConfidence(val) {
+      return val in ['low', 'moderate', 'strong'];
+    }
+
+    // WS03 v0.1: 9-stage content lifecycle
+    function isValidReviewStatus(val) {
+      return val in [
+        'unmapped',
+        'candidate',
+        'draft',
+        'in_review',
+        'validated',
+        'approved_published',
+        'changes_requested',
+        'superseded',
+        'retired'
+      ];
+    }
+
+    function isBoundedStringList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 80));
+    }
+
+    // ---- Validation Blueprints ----
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'activePersona', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'activePersona', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && isValidEmail(data.email)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && isValidRole(data.activePersona)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserRole(data) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'assignedBy', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'role', 'assignedBy', 'updatedAt'])
+        && isValidId(data.uid)
+        && isValidEmail(data.email)
+        && isValidRole(data.role)
+        && isValidId(data.assignedBy)
+        && data.assignedBy == request.auth.uid
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLearnerProfile(data) {
+      return data.keys().hasAll(['profileId', 'ownerId', 'alias', 'level', 'pathway', 'isSynthetic', 'dailyTargetMinutes', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['profileId', 'ownerId', 'alias', 'level', 'pathway', 'isSynthetic', 'dailyTargetMinutes', 'createdAt', 'updatedAt'])
+        && isValidId(data.profileId)
+        && isValidId(data.ownerId)
+        && data.alias is string && data.alias.size() >= 1 && data.alias.size() <= 80
+        && isValidLevel(data.level)
+        && isValidPathway(data.pathway)
+        && data.isSynthetic is bool && data.isSynthetic == true
+        && data.dailyTargetMinutes is number && data.dailyTargetMinutes >= 5 && data.dailyTargetMinutes <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidObjectiveProgress(data) {
+      return data.keys().hasAll(['objectiveId', 'ownerId', 'status', 'evidenceScore', 'attempts', 'guidedCorrect', 'guidedTotal', 'independentCorrect', 'independentTotal', 'hintsUsed', 'confidence', 'misconceptionTags', 'updatedAt'])
+        && data.keys().hasOnly(['objectiveId', 'ownerId', 'status', 'evidenceScore', 'attempts', 'guidedCorrect', 'guidedTotal', 'independentCorrect', 'independentTotal', 'hintsUsed', 'confidence', 'misconceptionTags', 'updatedAt'])
+        && isValidObjId(data.objectiveId)
+        && isValidId(data.ownerId)
+        && isValidMasteryStatus(data.status)
+        && data.evidenceScore is number && data.evidenceScore >= 0 && data.evidenceScore <= 1
+        && data.attempts is number && data.attempts >= 0 && data.attempts <= 5000
+        && data.guidedCorrect is number && data.guidedCorrect >= 0 && data.guidedCorrect <= 5000
+        && data.guidedTotal is number && data.guidedTotal >= 0 && data.guidedTotal <= 5000
+        && data.independentCorrect is number && data.independentCorrect >= 0 && data.independentCorrect <= 5000
+        && data.independentTotal is number && data.independentTotal >= 0 && data.independentTotal <= 5000
+        && data.hintsUsed is number && data.hintsUsed >= 0 && data.hintsUsed <= 10000
+        && isValidConfidence(data.confidence)
+        && isBoundedStringList(data.misconceptionTags, 12)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLearningAttempt(data) {
+      return data.keys().hasAll(['attemptId', 'ownerId', 'objectiveId', 'mode', 'itemId', 'correct', 'hintsUsed', 'misconceptionCode', 'createdAt'])
+        && data.keys().hasOnly(['attemptId', 'ownerId', 'objectiveId', 'mode', 'itemId', 'correct', 'hintsUsed', 'misconceptionCode', 'createdAt'])
+        && isValidId(data.attemptId)
+        && isValidId(data.ownerId)
+        && isValidObjId(data.objectiveId)
+        && data.mode in ['guided', 'independent', 'diagnostic', 'transfer', 'retention']
+        && isValidObjId(data.itemId)
+        && data.correct is bool
+        && data.hintsUsed is number && data.hintsUsed >= 0 && data.hintsUsed <= 10
+        && data.misconceptionCode is string && data.misconceptionCode.size() <= 80
+        && data.createdAt is timestamp;
+    }
+
+    function isValidParentPreference(data) {
+      return data.keys().hasAll(['profileId', 'ownerId', 'dailyTargetMinutes', 'priorityStrand', 'guardianNote', 'updatedAt'])
+        && data.keys().hasOnly(['profileId', 'ownerId', 'dailyTargetMinutes', 'priorityStrand', 'guardianNote', 'updatedAt'])
+        && isValidId(data.profileId)
+        && isValidId(data.ownerId)
+        && data.dailyTargetMinutes is number && data.dailyTargetMinutes >= 5 && data.dailyTargetMinutes <= 120
+        && data.priorityStrand is string && data.priorityStrand.size() <= 80
+        && data.guardianNote is string && data.guardianNote.size() <= 600
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLearningSession(data) {
+      return data.keys().hasAll(['sessionId', 'ownerId', 'learnerId', 'sessionType', 'objectiveId', 'stage', 'status', 'currentIndex', 'updatedAt'])
+        && data.keys().hasOnly(['sessionId', 'ownerId', 'learnerId', 'sessionType', 'objectiveId', 'stage', 'status', 'currentIndex', 'updatedAt'])
+        && isValidId(data.sessionId)
+        && isValidId(data.ownerId)
+        && isValidId(data.learnerId)
+        && data.sessionType in ['diagnostic', 'lesson']
+        && data.objectiveId is string && data.objectiveId.size() <= 80
+        && data.stage is string && data.stage.size() >= 1 && data.stage.size() <= 40
+        && data.status in ['active', 'paused', 'completed']
+        && data.currentIndex is number && data.currentIndex >= 0 && data.currentIndex <= 200
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidConsentRecord(data) {
+      return data.keys().hasAll(['consentId', 'ownerId', 'learnerId', 'coreLearningConsent', 'aiSimulationNoticeAccepted', 'contextStatus', 'policyVersion', 'status', 'updatedAt'])
+        && data.keys().hasOnly(['consentId', 'ownerId', 'learnerId', 'coreLearningConsent', 'aiSimulationNoticeAccepted', 'contextStatus', 'policyVersion', 'status', 'updatedAt'])
+        && isValidId(data.consentId)
+        && isValidId(data.ownerId)
+        && isValidId(data.learnerId)
+        && data.coreLearningConsent is bool
+        && data.aiSimulationNoticeAccepted is bool
+        && data.contextStatus in ['confirmed', 'provisional_unconfirmed']
+        && data.policyVersion is string && data.policyVersion.size() >= 1 && data.policyVersion.size() <= 40
+        && data.status in ['active', 'revoked']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAIProvenance(data) {
+      return data.keys().hasAll(['requestId', 'ownerId', 'schemaVersion', 'correlationId', 'taskVersionId', 'hintLevel', 'providerId', 'status', 'fallbackUsed', 'validationOutcome', 'createdAt'])
+        && data.keys().hasOnly(['requestId', 'ownerId', 'schemaVersion', 'correlationId', 'taskVersionId', 'hintLevel', 'providerId', 'status', 'fallbackUsed', 'validationOutcome', 'createdAt'])
+        && isValidId(data.requestId)
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.schemaVersion == '2.0.0'
+        && data.correlationId is string && data.correlationId.size() >= 1 && data.correlationId.size() <= 80
+        && data.taskVersionId is string && data.taskVersionId.size() >= 1 && data.taskVersionId.size() <= 80
+        && data.hintLevel is number && data.hintLevel >= 0 && data.hintLevel <= 4
+        && data.providerId in ['mock_adapter', 'static_ws03']
+        && data.status in ['DELIVERED', 'FALLBACK_USED', 'BLOCKED_SAFETY', 'BLOCKED_ANSWER_LEAK']
+        && data.fallbackUsed is bool
+        && data.validationOutcome is string && data.validationOutcome.size() >= 1 && data.validationOutcome.size() <= 60
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCustomDraftTask(data) {
+      return data.keys().hasAll(['id', 'objectiveId', 'title', 'prompt', 'interactionType', 'canonicalAnswer', 'status', 'authorId', 'createdAt'])
+        && data.keys().hasOnly(['id', 'objectiveId', 'title', 'prompt', 'interactionType', 'canonicalAnswer', 'status', 'authorId', 'createdAt'])
+        && isValidId(data.id)
+        && isValidObjId(data.objectiveId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.prompt is string && data.prompt.size() >= 1 && data.prompt.size() <= 500
+        && data.interactionType in ['single_choice', 'numeric_input', 'fraction_input']
+        && data.canonicalAnswer is string && data.canonicalAnswer.size() >= 1 && data.canonicalAnswer.size() <= 60
+        && data.status in ['draft', 'in_review', 'validated', 'changes_requested', 'retired']
+        && isValidId(data.authorId)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidContentReview(data) {
+      return data.keys().hasAll(['reviewId', 'objectiveId', 'status', 'notes', 'misconceptionFlag', 'noMoeClaimVerified', 'reviewerId', 'reviewerEmail', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['reviewId', 'objectiveId', 'status', 'notes', 'misconceptionFlag', 'noMoeClaimVerified', 'reviewerId', 'reviewerEmail', 'createdAt', 'updatedAt'])
+        && isValidId(data.reviewId)
+        && isValidObjId(data.objectiveId)
+        && isValidReviewStatus(data.status)
+        && data.notes is string && data.notes.size() <= 1000
+        && data.misconceptionFlag is bool
+        && data.noMoeClaimVerified is bool
+        && isValidId(data.reviewerId)
+        && isValidEmail(data.reviewerEmail)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdaptiveConfig(data) {
+      return data.keys().hasAll(['independentWeight', 'hintPenalty', 'consolidatingThreshold', 'demonstratedThreshold', 'spacedReviewDays', 'enforceNoSelfRating', 'showSimulatedAiLabel', 'showNoMoeDisclaimer', 'updatedBy', 'updatedAt'])
+        && data.keys().hasOnly(['independentWeight', 'hintPenalty', 'consolidatingThreshold', 'demonstratedThreshold', 'spacedReviewDays', 'enforceNoSelfRating', 'showSimulatedAiLabel', 'showNoMoeDisclaimer', 'updatedBy', 'updatedAt'])
+        && data.independentWeight is number && data.independentWeight >= 0.5 && data.independentWeight <= 1.0
+        && data.hintPenalty is number && data.hintPenalty >= 0 && data.hintPenalty <= 0.5
+        && data.consolidatingThreshold is number && data.consolidatingThreshold >= 0.4 && data.consolidatingThreshold <= 0.9
+        && data.demonstratedThreshold is number && data.demonstratedThreshold >= 0.65 && data.demonstratedThreshold <= 1.0
+        && data.spacedReviewDays is number && data.spacedReviewDays >= 1 && data.spacedReviewDays <= 30
+        && data.enforceNoSelfRating is bool
+        && data.showSimulatedAiLabel is bool
+        && data.showNoMoeDisclaimer is bool
+        && isValidId(data.updatedBy)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['logId', 'actorId', 'actorRole', 'action', 'targetId', 'summary', 'createdAt'])
+        && data.keys().hasOnly(['logId', 'actorId', 'actorRole', 'action', 'targetId', 'summary', 'createdAt'])
+        && isValidId(data.logId)
+        && isValidId(data.actorId)
+        && data.actorId == request.auth.uid
+        && isValidRole(data.actorRole)
+        && data.action is string && data.action.size() >= 1 && data.action.size() <= 100
+        && data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 128
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 400
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAdminMarker(data) {
+      return data.keys().hasAll(['grantedAt', 'grantedBy'])
+        && data.keys().hasOnly(['grantedAt', 'grantedBy'])
+        && data.grantedAt is timestamp
+        && isValidId(data.grantedBy);
+    }
+
+    function ownsParentLearner(profileId) {
+      return exists(/databases/$(database)/documents/learnerProfiles/$(profileId)) &&
+        get(/databases/$(database)/documents/learnerProfiles/$(profileId)).data.ownerId == request.auth.uid;
+    }
+
+    // ---- Collection Rules ----
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(userId) && isValidAdminMarker(incoming()) && incoming().grantedAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(userId) && userId != request.auth.uid;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified() && isValidId(userId) && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(userId) && isValidUserProfile(incoming()) && (
+        (isOwner(userId)
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'activePersona', 'updatedAt'])) ||
+        (isAdmin()
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'activePersona', 'updatedAt']))
+      );
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    match /userRoles/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(userId)
+        && isValidUserRole(incoming())
+        && incoming().uid == userId
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(userId)
+        && isValidUserRole(incoming())
+        && incoming().uid == existing().uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['role', 'assignedBy', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    match /learnerProfiles/{profileId} {
+      allow get: if isValidId(profileId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerId == request.auth.uid);
+      allow create: if isVerified() && isValidId(profileId)
+        && isValidLearnerProfile(incoming())
+        && incoming().profileId == profileId
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(profileId) && isValidLearnerProfile(incoming()) && (
+        (existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().profileId == existing().profileId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['alias', 'level', 'pathway', 'dailyTargetMinutes', 'updatedAt'])) ||
+        (isAdmin()
+          && incoming().profileId == existing().profileId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['alias', 'level', 'pathway', 'dailyTargetMinutes', 'updatedAt']))
+      );
+      allow delete: if isVerified() && isValidId(profileId) && (isAdmin() || existing().ownerId == request.auth.uid);
+
+      match /progress/{objectiveId} {
+        allow get: if isValidId(profileId) && isValidObjId(objectiveId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+        allow list: if isSignedIn() && (isAdmin() || resource.data.ownerId == request.auth.uid);
+        allow create: if isVerified() && isValidId(profileId) && isValidObjId(objectiveId)
+          && isValidObjectiveProgress(incoming())
+          && incoming().objectiveId == objectiveId
+          && incoming().ownerId == request.auth.uid
+          && incoming().updatedAt == request.time
+          && ownsParentLearner(profileId);
+        allow update: if isVerified() && isValidId(profileId) && isValidObjId(objectiveId)
+          && isValidObjectiveProgress(incoming())
+          && (
+            (existing().ownerId == request.auth.uid
+              && incoming().ownerId == existing().ownerId
+              && incoming().objectiveId == existing().objectiveId
+              && incoming().updatedAt == request.time
+              && ownsParentLearner(profileId)
+              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'evidenceScore', 'attempts', 'guidedCorrect', 'guidedTotal', 'independentCorrect', 'independentTotal', 'hintsUsed', 'confidence', 'misconceptionTags', 'updatedAt'])) ||
+            (isAdmin()
+              && incoming().updatedAt == request.time
+              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'evidenceScore', 'attempts', 'guidedCorrect', 'guidedTotal', 'independentCorrect', 'independentTotal', 'hintsUsed', 'confidence', 'misconceptionTags', 'updatedAt']))
+          );
+        allow delete: if isAdmin() && isValidId(profileId) && isValidObjId(objectiveId);
+      }
+
+      match /attempts/{attemptId} {
+        allow get: if isValidId(profileId) && isValidId(attemptId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+        allow list: if isSignedIn() && (isAdmin() || resource.data.ownerId == request.auth.uid);
+        allow create: if isVerified() && isValidId(profileId) && isValidId(attemptId)
+          && isValidLearningAttempt(incoming())
+          && incoming().attemptId == attemptId
+          && incoming().ownerId == request.auth.uid
+          && incoming().createdAt == request.time
+          && ownsParentLearner(profileId);
+        allow update: if false;
+        allow delete: if isAdmin() && isValidId(profileId) && isValidId(attemptId);
+      }
+    }
+
+    match /parentPreferences/{profileId} {
+      allow get: if isValidId(profileId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerId == request.auth.uid);
+      allow create: if isVerified() && isValidId(profileId)
+        && isValidParentPreference(incoming())
+        && incoming().profileId == profileId
+        && incoming().ownerId == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(profileId) && isValidParentPreference(incoming()) && (
+        (existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().profileId == existing().profileId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['dailyTargetMinutes', 'priorityStrand', 'guardianNote', 'updatedAt'])) ||
+        (isAdmin()
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['dailyTargetMinutes', 'priorityStrand', 'guardianNote', 'updatedAt']))
+      );
+      allow delete: if isAdmin() && isValidId(profileId);
+    }
+
+    match /learningSessions/{sessionId} {
+      allow get: if isValidId(sessionId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerId == request.auth.uid);
+      allow create: if isVerified() && isValidId(sessionId)
+        && isValidLearningSession(incoming())
+        && incoming().sessionId == sessionId
+        && incoming().ownerId == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(sessionId) && isValidLearningSession(incoming()) && (
+        (existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().sessionId == existing().sessionId
+          && incoming().learnerId == existing().learnerId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['objectiveId', 'stage', 'status', 'currentIndex', 'updatedAt'])) ||
+        (isAdmin()
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['objectiveId', 'stage', 'status', 'currentIndex', 'updatedAt']))
+      );
+      allow delete: if isVerified() && isValidId(sessionId) && (isAdmin() || existing().ownerId == request.auth.uid);
+    }
+
+    match /consentRecords/{consentId} {
+      allow get: if isValidId(consentId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerId == request.auth.uid);
+      allow create: if isVerified() && isValidId(consentId)
+        && isValidConsentRecord(incoming())
+        && incoming().consentId == consentId
+        && incoming().ownerId == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(consentId) && isValidConsentRecord(incoming()) && (
+        (existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().consentId == existing().consentId
+          && incoming().learnerId == existing().learnerId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['coreLearningConsent', 'aiSimulationNoticeAccepted', 'contextStatus', 'policyVersion', 'status', 'updatedAt'])) ||
+        (isAdmin()
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['coreLearningConsent', 'aiSimulationNoticeAccepted', 'contextStatus', 'policyVersion', 'status', 'updatedAt']))
+      );
+      allow delete: if false;
+    }
+
+    match /aiProvenanceLogs/{requestId} {
+      allow get: if isValidId(requestId) && isReviewer();
+      allow list: if isReviewer();
+      allow create: if isVerified() && isValidId(requestId)
+        && isValidAIProvenance(incoming())
+        && incoming().requestId == requestId
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    match /customDraftTasks/{taskId} {
+      allow get: if isValidId(taskId) && isReviewer();
+      allow list: if isReviewer();
+      allow create: if isReviewer() && isValidId(taskId)
+        && isValidCustomDraftTask(incoming())
+        && incoming().id == taskId
+        && incoming().authorId == request.auth.uid
+        && incoming().status == 'draft'
+        && incoming().createdAt == request.time;
+      allow update: if isReviewer() && isValidId(taskId)
+        && isValidCustomDraftTask(incoming())
+        && incoming().id == existing().id
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'prompt', 'canonicalAnswer', 'status']);
+      allow delete: if isAdmin() && isValidId(taskId);
+    }
+
+    match /contentReviews/{reviewId} {
+      allow get: if isValidId(reviewId) && isReviewer();
+      allow list: if isReviewer();
+      allow create: if isReviewer() && isValidId(reviewId)
+        && isValidContentReview(incoming())
+        && incoming().reviewId == reviewId
+        && incoming().reviewerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isReviewer() && isValidId(reviewId) && isValidContentReview(incoming()) && (
+        (incoming().reviewId == existing().reviewId
+          && incoming().objectiveId == existing().objectiveId
+          && incoming().createdAt == existing().createdAt
+          && incoming().reviewerId == request.auth.uid
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'misconceptionFlag', 'noMoeClaimVerified', 'reviewerId', 'reviewerEmail', 'updatedAt']))
+      );
+      allow delete: if isAdmin() && isValidId(reviewId);
+    }
+
+    match /platformSettings/{settingId} {
+      allow get: if isValidId(settingId) && isSignedIn();
+      allow list: if false;
+      allow create: if isAdmin() && settingId == 'adaptiveConfig'
+        && isValidAdaptiveConfig(incoming())
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && settingId == 'adaptiveConfig'
+        && isValidAdaptiveConfig(incoming())
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['independentWeight', 'hintPenalty', 'consolidatingThreshold', 'demonstratedThreshold', 'spacedReviewDays', 'enforceNoSelfRating', 'showSimulatedAiLabel', 'showNoMoeDisclaimer', 'updatedBy', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /auditLogs/{logId} {
+      allow get: if isValidId(logId) && isReviewer();
+      allow list: if isReviewer();
+      allow create: if isReviewer() && isValidId(logId)
+        && isValidAuditLog(incoming())
+        && incoming().logId == logId
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}
