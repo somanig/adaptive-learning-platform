@@ -12,6 +12,7 @@ import { loadServerEnv, type ServerEnvConfig } from '../lib/env';
 import { createServerAIProvider } from '../lib/geminiClient';
 import { CURRICULUM_OBJECTIVES, getObjectiveById } from '../data/curriculum';
 import { BULK_GENERATION_LIMITS, buildBulkGenerationPlan, transitionBulkGenerationJob } from '../services/questionGenerationBatch';
+import { BULK_GENERATION_WORKER_LIMITS, findClaimableBulkTaskIndex, mayFinalizeBulkTask, summarizeBulkTaskProgress, type LeasedBulkTask } from '../services/questionGenerationWorker';
 import { generateQuestionDraft, QuestionDraftGenerationError } from '../services/questionDraftGenerator';
 import { QuestionBlueprintError } from '../services/questionBlueprint';
 import { validateGeneratedDraft } from '../services/questionDraftQuality';
@@ -398,9 +399,9 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
       const jobId = req.params.jobId;
       if (!VALID_ID_RE.test(jobId)) { next(new ApiError(400, 'INVALID_JOB_ID', 'Malformed generation job ID.')); return; }
       const body = (req.body ?? {}) as Record<string, unknown>;
-      const maxItems = body.maxItems === undefined ? 2 : Number(body.maxItems);
-      if (!Number.isInteger(maxItems) || maxItems < 1 || maxItems > 2) {
-        next(new ApiError(400, 'INVALID_PROCESS_LIMIT', 'Each processing request is limited to 1–2 items.')); return;
+      const maxItems = body.maxItems === undefined ? BULK_GENERATION_WORKER_LIMITS.maxItemsPerRequest : Number(body.maxItems);
+      if (!Number.isInteger(maxItems) || maxItems < 1 || maxItems > BULK_GENERATION_WORKER_LIMITS.maxItemsPerRequest) {
+        next(new ApiError(400, 'INVALID_PROCESS_LIMIT', 'Each processing request is limited to 1–' + BULK_GENERATION_WORKER_LIMITS.maxItemsPerRequest + ' items.')); return;
       }
       const jobRef = db.collection('questionGenerationJobs').doc(jobId);
       const workerId = (req as AuthenticatedRequest).serverAuth!.uid;
@@ -412,14 +413,11 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         if (!['queued', 'processing'].includes(String(data.status))) return null;
         const tasks = Array.isArray(data.tasks) ? [...data.tasks] as Array<Record<string, unknown>> : [];
         const nowMs = Date.now();
-        const index = tasks.findIndex((task) =>
-          task.status === 'pending' ||
-          (task.status === 'processing' && Date.parse(String(task.leaseExpiresAt ?? '')) < nowMs),
-        );
+        const index = findClaimableBulkTaskIndex(tasks as unknown as LeasedBulkTask[], nowMs);
         if (index < 0) return null;
         const claimed = {
           ...tasks[index], status: 'processing', leaseOwner: workerId,
-          leaseExpiresAt: new Date(nowMs + 120_000).toISOString(),
+          leaseExpiresAt: new Date(nowMs + BULK_GENERATION_WORKER_LIMITS.leaseDurationMs).toISOString(),
           attempts: Number(tasks[index].attempts ?? 0) + 1,
         };
         tasks[index] = claimed;
@@ -451,7 +449,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
             const tasks = Array.isArray(data.tasks) ? [...data.tasks] as Array<Record<string, unknown>> : [];
             const index = tasks.findIndex((item) => item.taskId === taskId);
             if (index < 0) throw new ApiError(409, 'GENERATION_TASK_MISSING', 'Generation task is no longer present.');
-            if (tasks[index].leaseOwner !== workerId && tasks[index].status !== 'completed') return;
+            if (!mayFinalizeBulkTask(tasks[index] as unknown as LeasedBulkTask, workerId)) return;
             if (!existingDraftSnap.exists) {
               tx.create(draftRef, {
                 draftId, objectiveId, purpose, draft: result.draft, qualityReport,
@@ -470,9 +468,10 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
               qualityStatus: qualityReport.isValid ? 'passed' : 'failed',
               leaseOwner: null, leaseExpiresAt: null,
             };
-            const completedItems = tasks.filter((item) => item.status === 'completed').length;
-            const failedItems = tasks.filter((item) => item.status === 'failed').length;
-            const allTerminal = tasks.length > 0 && completedItems + failedItems === tasks.length;
+            const progress = summarizeBulkTaskProgress(tasks);
+            const completedItems = progress.completedItems;
+            const failedItems = progress.failedItems;
+            const allTerminal = progress.allTerminal;
             const status = allTerminal
               ? transitionBulkGenerationJob({ currentStatus: 'processing', action: 'complete', completedItems, failedItems, totalItems: tasks.length })
               : 'processing';
@@ -490,11 +489,12 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
             const data = jobSnap.data()!;
             const tasks = Array.isArray(data.tasks) ? [...data.tasks] as Array<Record<string, unknown>> : [];
             const index = tasks.findIndex((item) => item.taskId === taskId);
-            if (index < 0 || tasks[index].leaseOwner !== workerId) return;
+            if (index < 0 || !mayFinalizeBulkTask(tasks[index] as unknown as LeasedBulkTask, workerId)) return;
             tasks[index] = { ...tasks[index], status: 'failed', errorCode, leaseOwner: null, leaseExpiresAt: null };
-            const completedItems = tasks.filter((item) => item.status === 'completed').length;
-            const failedItems = tasks.filter((item) => item.status === 'failed').length;
-            const allTerminal = tasks.length > 0 && completedItems + failedItems === tasks.length;
+            const progress = summarizeBulkTaskProgress(tasks);
+            const completedItems = progress.completedItems;
+            const failedItems = progress.failedItems;
+            const allTerminal = progress.allTerminal;
             const status = allTerminal
               ? transitionBulkGenerationJob({ currentStatus: 'processing', action: 'complete', completedItems, failedItems, totalItems: tasks.length })
               : 'processing';
