@@ -337,7 +337,7 @@ test('4. server static fallback evaluates deterministically when Firestore is un
   await withServer(app, async (baseUrl) => {
     const adapter = createHttpQuestionBankAdapter({
       baseUrl: `${baseUrl}/api/question-bank`,
-      getAuthToken: () => studentToken,
+      getAuthToken: () => null,
     });
     const repo = new QuestionRepository({ adapter });
     const qRes = await repo.retrievePublishedQuestions({ objectiveId: 'p1_number_bonds_10' });
@@ -472,7 +472,6 @@ test('5. Firestore-backed questionBankConfidential evaluates accurately and hide
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${studentToken}`,
       },
       body: JSON.stringify({ questionId: 'p1_nb_i1', rawInput: sentinelEq, isSkipped: false }),
     });
@@ -515,7 +514,7 @@ test('6. offline / unauthenticated / failed evaluation returns unavailable and l
   assert.equal(resA.verified, false);
   assert.equal(resA.correctOptionId, null);
 
-  // Case B: HTTP adapter with missing auth token
+  // Case B: HTTP adapter must attempt server evaluation without a sign-in token
   const noTokenAdapter = createHttpQuestionBankAdapter({
     baseUrl: 'http://127.0.0.1:1/api/question-bank',
     getAuthToken: () => null,
@@ -528,7 +527,7 @@ test('6. offline / unauthenticated / failed evaluation returns unavailable and l
   });
   assert.equal(resB.outcome, 'unavailable');
   assert.equal(resB.verified, false);
-  assert.equal(resB.unavailableReason, 'auth_required');
+  assert.equal(resB.unavailableReason, 'endpoint_unavailable');
 
   // Case C: HTTP adapter receiving 503 Service Unavailable
   const err503Adapter = createHttpQuestionBankAdapter({
