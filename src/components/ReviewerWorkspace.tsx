@@ -128,6 +128,10 @@ export const ReviewerWorkspace: React.FC<Props> = ({
   const [aiDraft, setAiDraft] = useState<Record<string, unknown> | null>(null);
   const [aiBusy, setAiBusy] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
+  const [draftQueue, setDraftQueue] = useState<Array<Record<string, unknown>>>([]);
+  const [reviewNotes, setReviewNotes] = useState('');
+  const [reviewQueueError, setReviewQueueError] = useState<string | null>(null);
+  const [reviewQueueBusy, setReviewQueueBusy] = useState(false);
 
   const cycleResult = useMemo(() => checkPrerequisiteCycles(CURRICULUM_OBJECTIVES), []);
 
@@ -263,6 +267,48 @@ export const ReviewerWorkspace: React.FC<Props> = ({
       setAiError(error instanceof Error ? error.message : 'Unable to generate a draft.');
     } finally {
       setAiBusy(false);
+    }
+  };
+
+
+  const handleLoadDraftQueue = async () => {
+    setReviewQueueBusy(true);
+    setReviewQueueError(null);
+    try {
+      const token = await getAuthToken();
+      if (!token) throw new Error('Sign in with a verified reviewer account to access the draft queue.');
+      const response = await fetch('/api/question-bank/drafts?status=pending_review', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const body = await response.json() as { items?: Array<Record<string, unknown>>; error?: { message?: string } };
+      if (!response.ok) throw new Error(body.error?.message ?? `Unable to load queue (HTTP ${response.status}).`);
+      setDraftQueue(body.items ?? []);
+    } catch (error) {
+      setReviewQueueError(error instanceof Error ? error.message : 'Unable to load reviewer queue.');
+    } finally {
+      setReviewQueueBusy(false);
+    }
+  };
+
+  const handleDraftReview = async (draftId: string, decision: 'approve' | 'request_changes') => {
+    setReviewQueueBusy(true);
+    setReviewQueueError(null);
+    try {
+      const token = await getAuthToken();
+      if (!token) throw new Error('Sign in with a verified reviewer account.');
+      const response = await fetch(`/api/question-bank/drafts/${encodeURIComponent(draftId)}/review`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ decision, notes: reviewNotes }),
+      });
+      const body = await response.json() as { error?: { message?: string } };
+      if (!response.ok) throw new Error(body.error?.message ?? `Review action failed (HTTP ${response.status}).`);
+      setReviewNotes('');
+      await handleLoadDraftQueue();
+    } catch (error) {
+      setReviewQueueError(error instanceof Error ? error.message : 'Unable to save review decision.');
+    } finally {
+      setReviewQueueBusy(false);
     }
   };
 
@@ -890,9 +936,41 @@ export const ReviewerWorkspace: React.FC<Props> = ({
                         <p key={level} className="text-[#4B5B70]"><span className="font-semibold">{level}:</span> {hint}</p>
                       ))}
                     </div>
-                    <p className="text-xs text-[#64748B]">This candidate exists only in this review screen. Close or refresh the page and it will not be retained.</p>
                   </div>
                 )}
+
+                <div className="space-y-3 border-t border-[#EFEAE0] pt-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h4 className="text-sm font-bold text-[#182230]">Independent reviewer queue</h4>
+                      <p className="text-xs text-[#64748B]">Approval requires a different reviewer from the draft author. Approval does not publish to students.</p>
+                    </div>
+                    <WorkspaceButton size="sm" variant="secondary" onClick={() => void handleLoadDraftQueue()} disabled={reviewQueueBusy}>
+                      {reviewQueueBusy ? 'Loading…' : 'Load pending drafts'}
+                    </WorkspaceButton>
+                  </div>
+                  {reviewQueueError && <p role="alert" className="text-xs text-[#8B2F25]">{reviewQueueError}</p>}
+                  {draftQueue.map((record) => {
+                    const draft = (record.draft ?? {}) as Record<string, unknown>;
+                    const id = String(record.draftId ?? '');
+                    return (
+                      <div key={id} className="rounded-xl border border-[#DDD5C7] bg-[#FFFCF6] p-3 space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-xs font-semibold text-[#182230]">{String(record.objectiveId ?? '')} · {String(record.status ?? '')}</span>
+                          <span className="text-[11px] text-[#64748B]">Author: {String(record.createdBy ?? '')}</span>
+                        </div>
+                        <p className="text-sm font-semibold text-[#182230]">{String(draft.prompt ?? '')}</p>
+                        <p className="text-xs text-[#64748B]">Draft ID: {id}</p>
+                        <textarea value={reviewNotes} onChange={(e) => setReviewNotes(e.target.value)} rows={2} maxLength={2000} placeholder="Record review rationale or requested changes (minimum 5 characters)." className="w-full rounded-lg border border-[#DDD5C7] bg-white p-2 text-xs" />
+                        <div className="flex flex-wrap gap-2">
+                          <WorkspaceButton size="sm" variant="primary" disabled={reviewQueueBusy || reviewNotes.trim().length < 5} onClick={() => void handleDraftReview(id, 'approve')}>Approve draft</WorkspaceButton>
+                          <WorkspaceButton size="sm" variant="secondary" disabled={reviewQueueBusy || reviewNotes.trim().length < 5} onClick={() => void handleDraftReview(id, 'request_changes')}>Request changes</WorkspaceButton>
+                        </div>
+                      </div>
+                    );
+                  })}
+                  {draftQueue.length === 0 && <p className="text-xs text-[#64748B]">Load the queue to see pending quality-passed drafts.</p>}
+                </div>
               </SurfaceCard>
 
               {/* Draft Content Authoring Panel */}
