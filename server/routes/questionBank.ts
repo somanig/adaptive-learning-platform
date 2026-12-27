@@ -133,6 +133,13 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
   const router = express.Router();
   const env = options.env ?? loadServerEnv();
   const authMiddleware = options.authMiddleware ?? defaultRequireAuth;
+  const optionalAuthMiddleware: RequestHandler = (req, res, next) => {
+    if (!req.headers.authorization) {
+      next();
+      return;
+    }
+    authMiddleware(req, res, next);
+  };
   const repository = new QuestionBankRepository({ env, store: options.store });
 
   // AI-assisted content drafting — verified reviewers only; generated items remain unpersisted drafts.
@@ -346,6 +353,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
       ]);
       const existingDraftCounts: Record<string, number> = {};
       const existingPublishedCounts: Record<string, number> = {};
+      const existingReservedCounts: Record<string, number> = {};
       for (const doc of publishedSnapshot.docs) {
         const item = doc.data();
         if (item.isActive !== true || item.quarantineStatus !== 'none') continue;
@@ -366,7 +374,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         for (const task of tasks) {
           if (!['pending', 'processing'].includes(String(task.status))) continue;
           const key = String(task.objectiveId) + ':' + String(task.purpose);
-          existingDraftCounts[key] = (existingDraftCounts[key] ?? 0) + 1;
+          existingReservedCounts[key] = (existingReservedCounts[key] ?? 0) + 1;
         }
       }
       const utcDate = new Date().toISOString().slice(0, 10);
@@ -380,7 +388,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         const budget = calculateGenerationBudget(usedRequests, requestedMaxItems);
         const dailyRemaining = budget.remainingRequests;
         const built = buildBulkGenerationPlan({
-          objectives: CURRICULUM_OBJECTIVES, existingDraftCounts, existingPublishedCounts, targetPerObjectivePurpose,
+          objectives: CURRICULUM_OBJECTIVES, existingDraftCounts, existingPublishedCounts, existingReservedCounts, targetPerObjectivePurpose,
           requestedMaxItems, dailyRemaining, createdAt,
         });
         if (built.tasks.length === 0) return built;
@@ -550,7 +558,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
   });
 
   // Student-safe paginated public questions query.
-  router.get('/public', async (req, res, next) => {
+  router.get('/public', optionalAuthMiddleware, async (req, res, next) => {
     try {
       const reviewerAllowed = isVerifiedReviewer(req);
       const requestedIncludeUnpublished = readBooleanQuery(req, 'includeUnpublished') ?? false;
@@ -604,7 +612,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
   });
 
   // Student-safe single public question lookup.
-  router.get('/public/:questionId', async (req, res, next) => {
+  router.get('/public/:questionId', optionalAuthMiddleware, async (req, res, next) => {
     try {
       const questionId = req.params.questionId;
       if (!VALID_ID_RE.test(questionId)) {
