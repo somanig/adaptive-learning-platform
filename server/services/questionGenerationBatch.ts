@@ -1,0 +1,137 @@
+import type { LearningObjective, TaskPurpose } from '../../src/types/domain';
+
+export const BULK_GENERATION_LIMITS = {
+  maxItemsPerJob: 10,
+  maxItemsPerUtcDay: 25,
+  maxItemsPerObjective: 2,
+  supportedPurposes: ['guided_practice', 'independent_check', 'transfer', 'retention_check'] as const,
+} as const;
+
+export type BulkGenerationPurpose = (typeof BULK_GENERATION_LIMITS.supportedPurposes)[number];
+
+export interface GenerationCoverageCount {
+  objectiveId: string;
+  purpose: TaskPurpose;
+  existingDrafts: number;
+  targetDrafts: number;
+}
+
+export interface BulkGenerationTask {
+  taskId: string;
+  objectiveId: string;
+  purpose: BulkGenerationPurpose;
+  sequence: number;
+}
+
+export interface BulkGenerationPlan {
+  createdAt: string;
+  tasks: BulkGenerationTask[];
+  skippedObjectives: Array<{ objectiveId: string; reason: string }>;
+  coverage: GenerationCoverageCount[];
+  limits: {
+    maxItemsPerJob: number;
+    dailyRemaining: number;
+    plannedItems: number;
+  };
+}
+
+/**
+ * Creates a bounded replenishment plan from verified curriculum objectives and
+ * persisted draft counts. It never generates content or changes publication state.
+ */
+export function buildBulkGenerationPlan(params: {
+  objectives: LearningObjective[];
+  existingDraftCounts: Record<string, number>;
+  targetPerObjectivePurpose?: number;
+  requestedMaxItems?: number;
+  dailyRemaining: number;
+  createdAt?: string;
+}): BulkGenerationPlan {
+  const target = Math.max(1, Math.min(
+    BULK_GENERATION_LIMITS.maxItemsPerObjective,
+    Math.floor(params.targetPerObjectivePurpose ?? 1),
+  ));
+  const requested = Math.max(1, Math.min(
+    BULK_GENERATION_LIMITS.maxItemsPerJob,
+    Math.floor(params.requestedMaxItems ?? BULK_GENERATION_LIMITS.maxItemsPerJob),
+  ));
+  const dailyRemaining = Math.max(0, Math.min(
+    BULK_GENERATION_LIMITS.maxItemsPerUtcDay,
+    Math.floor(params.dailyRemaining),
+  ));
+  const capacity = Math.min(requested, dailyRemaining);
+  const skippedObjectives: BulkGenerationPlan['skippedObjectives'] = [];
+  const coverage: GenerationCoverageCount[] = [];
+  const tasks: BulkGenerationTask[] = [];
+
+  const eligible = params.objectives.filter((objective) => {
+    const status = String(objective.status);
+    const mapped = Boolean(objective.officialTopicId) &&
+      objective.contentOrigin !== 'legacy_demo_needs_remapping';
+    if (!mapped) {
+      skippedObjectives.push({ objectiveId: objective.id, reason: 'curriculum_mapping_required' });
+      return false;
+    }
+    if (status !== 'validated' && status !== 'approved_published') {
+      skippedObjectives.push({ objectiveId: objective.id, reason: 'objective_not_validated' });
+      return false;
+    }
+    return true;
+  });
+
+  for (const objective of eligible) {
+    for (const purpose of BULK_GENERATION_LIMITS.supportedPurposes) {
+      const key = `${objective.id}:${purpose}`;
+      const existingDrafts = Math.max(0, Math.floor(params.existingDraftCounts[key] ?? 0));
+      coverage.push({ objectiveId: objective.id, purpose, existingDrafts, targetDrafts: target });
+      const deficit = Math.max(0, target - existingDrafts);
+      for (let i = 0; i < deficit && tasks.length < capacity; i += 1) {
+        tasks.push({
+          taskId: `${objective.id}:${purpose}:${existingDrafts + i + 1}`,
+          objectiveId: objective.id,
+          purpose,
+          sequence: tasks.length + 1,
+        });
+      }
+      if (tasks.length >= capacity) break;
+    }
+    if (tasks.length >= capacity) break;
+  }
+
+  return {
+    createdAt: params.createdAt ?? new Date().toISOString(),
+    tasks,
+    skippedObjectives,
+    coverage,
+    limits: {
+      maxItemsPerJob: BULK_GENERATION_LIMITS.maxItemsPerJob,
+      dailyRemaining,
+      plannedItems: tasks.length,
+    },
+  };
+}
+
+export type BulkGenerationJobStatus = 'queued' | 'processing' | 'completed' | 'completed_with_errors' | 'failed' | 'cancelled';
+
+export function transitionBulkGenerationJob(input: {
+  currentStatus: BulkGenerationJobStatus;
+  action: 'start' | 'complete' | 'fail' | 'cancel';
+  completedItems: number;
+  failedItems: number;
+  totalItems: number;
+}): BulkGenerationJobStatus {
+  if (input.action === 'start') {
+    if (input.currentStatus !== 'queued') throw new Error('JOB_NOT_STARTABLE');
+    return 'processing';
+  }
+  if (input.action === 'cancel') {
+    if (input.currentStatus !== 'queued') throw new Error('JOB_NOT_CANCELLABLE');
+    return 'cancelled';
+  }
+  if (input.currentStatus !== 'processing') throw new Error('JOB_NOT_PROCESSING');
+  if (input.action === 'fail') return 'failed';
+  if (input.completedItems + input.failedItems < input.totalItems) {
+    throw new Error('JOB_ITEMS_REMAINING');
+  }
+  return input.failedItems > 0 ? 'completed_with_errors' : 'completed';
+}
