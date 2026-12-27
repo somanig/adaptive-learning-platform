@@ -24,7 +24,7 @@ test('worker claims pending tasks and reclaims expired leases only', () => {
 });
 
 test('only the lease owner may finalize an active task; completed finalization is idempotent', () => {
-  const task = { taskId: 'a', objectiveId: 'o', purpose: 'guided_practice' as const, sequence: 1, status: 'processing' as const, leaseOwner: 'worker-1' };
+  const task = { taskId: 'a', objectiveId: 'o', purpose: 'guided_practice' as const, difficultyLevel: 1, sequence: 1, status: 'processing' as const, leaseOwner: 'worker-1' };
   assert.equal(mayFinalizeBulkTask(task, 'worker-1'), true);
   assert.equal(mayFinalizeBulkTask(task, 'worker-2'), false);
   assert.equal(mayFinalizeBulkTask({ ...task, status: 'completed' }, 'worker-2'), true);
