@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validateGeneratedDraft } from '../server/services/questionDraftQuality';
+import type { LearningObjective } from '../src/types/domain';
 
 const objective = {
   id: 'obj_demo',
@@ -8,7 +9,7 @@ const objective = {
   commonMisconceptions: [{ code: 'fraction_add_numerator_only' }],
   guidedItems: [],
   independentItems: [],
-} as never;
+} as unknown as LearningObjective;
 
 const draft = {
   purpose: 'guided_practice',
