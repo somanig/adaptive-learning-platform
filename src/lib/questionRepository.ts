@@ -635,20 +635,11 @@ export function createHttpQuestionBankAdapter(
           'Answer checking is temporarily unavailable right now. Expected answers remain hidden and your learning progress has not been changed.',
         );
       }
-      const token = options.getAuthToken ? await options.getAuthToken() : null;
-      if (!token) {
-        return makeUnavailable(
-          'auth_required',
-          'Sign in to check your answer on the server. Expected answers stay hidden while offline or signed out, and your progress has not been changed.',
-        );
-      }
-
       try {
         const res = await fetchFn(`${baseUrl}/evaluate`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify({ questionId, rawInput, isSkipped }),
         });
@@ -679,8 +670,8 @@ export function createHttpQuestionBankAdapter(
           }
           if (res.status === 401 || res.status === 403) {
             return makeUnavailable(
-              'auth_required',
-              'Please sign in again to check your answer. Expected answers remain hidden and your learning progress has not been changed.',
+              'endpoint_unavailable',
+              'Answer checking is temporarily unavailable right now. Expected answers remain hidden and your learning progress has not been changed.',
             );
           }
           if (res.status === 404) {
@@ -1057,9 +1048,7 @@ export class QuestionRepository {
       };
     }
 
-    const unavailableReason: EvaluationUnavailableReason = this.options.adapter?.evaluateAnswer
-      ? 'endpoint_unavailable'
-      : 'auth_required';
+    const unavailableReason: EvaluationUnavailableReason = 'endpoint_unavailable';
 
     return {
       outcome: 'unavailable',

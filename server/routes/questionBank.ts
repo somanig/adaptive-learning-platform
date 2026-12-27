@@ -617,8 +617,9 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
     }
   });
 
-  // Authenticated deterministic evaluation without exposing answer keys on delivery payloads.
-  router.post('/evaluate', authMiddleware, async (req, res, next) => {
+  // Public deterministic evaluation for published, student-safe questions only.
+  // Answer keys remain server-side; unauthenticated callers can never evaluate unpublished drafts.
+  router.post('/evaluate', async (req, res, next) => {
     try {
       const body = (req.body ?? {}) as Record<string, unknown>;
       const questionId = typeof body.questionId === 'string' ? body.questionId.trim() : '';
