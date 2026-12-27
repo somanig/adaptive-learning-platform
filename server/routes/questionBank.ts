@@ -230,13 +230,17 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
           next(new ApiError(400, 'INVALID_DRAFT_STATUS', 'Unsupported draft status.'));
           return;
         }
-        let query: Query = db.collection('questionBankDrafts').orderBy('createdAt', 'desc').limit(readBoundedLimit(req));
-        if (status) query = query.where('status', '==', status);
+        const base = db.collection('questionBankDrafts');
+        const query: Query = status
+          ? base.where('status', '==', status).limit(readBoundedLimit(req))
+          : base.orderBy('createdAt', 'desc').limit(readBoundedLimit(req));
         const snap = await query.get();
+        const items = snap.docs.map((doc) => doc.data())
+          .sort((left, right) => String(right.createdAt ?? '').localeCompare(String(left.createdAt ?? '')));
         res.status(200).json({
           ok: true,
           requestId: (req as RequestWithMeta).requestId,
-          items: snap.docs.map((doc) => doc.data()),
+          items,
         });
       } catch (err) { next(err); }
     },
