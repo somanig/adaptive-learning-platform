@@ -982,11 +982,13 @@ export function computeCurriculumCompleteness(
     const misplacedOrDriftAlerts: string[] = [];
 
     for (const obj of cohortObjectives) {
-      const hasTeaching =
-        obj.conceptSteps.length >= 2 &&
-        obj.workedExample.steps.length >= 2 &&
-        Boolean(obj.visual) &&
-        obj.commonMisconceptions.length >= 1;
+      const flags = obj.completenessFlags;
+      const hasTeaching = flags
+        ? flags.hasConceptSteps && flags.hasWorkedExampleSteps && flags.hasVisual && flags.hasMisconceptions
+        : obj.conceptSteps.length >= 2 &&
+          obj.workedExample.steps.length >= 2 &&
+          Boolean(obj.visual) &&
+          obj.commonMisconceptions.length >= 1;
       if (hasTeaching) originalTeachingCompleted += 1;
 
       const allItems = [
@@ -995,23 +997,30 @@ export function computeCurriculumCompleteness(
         ...(obj.transferItem ? [obj.transferItem] : []),
         ...(obj.retentionItem ? [obj.retentionItem] : []),
       ];
-      const hasPractice =
-        obj.guidedItems.length >= 1 &&
-        allItems.every((item) => Boolean(item.hintLadder?.L0 && item.hintLadder?.L4));
+      const hasPractice = flags
+        ? flags.hasGuidedItems && flags.hasL0ToL4Hints
+        : obj.guidedItems.length >= 1 &&
+          allItems.every((item) => Boolean(item.hintLadder?.L0 && item.hintLadder?.L4));
       if (hasPractice) practiceQuestionsCompleted += 1;
 
-      const hasIndependent =
-        obj.independentItems.length >= 1 &&
-        Boolean(obj.transferItem) &&
-        Boolean(obj.retentionItem);
+      const hasIndependent = flags
+        ? flags.hasIndependentItems && flags.hasTransferItem && flags.hasRetentionItem
+        : obj.independentItems.length >= 1 &&
+          Boolean(obj.transferItem) &&
+          Boolean(obj.retentionItem);
       if (hasIndependent) independentVerificationCompleted += 1;
 
-      const hasAdaptive =
-        obj.slpDimensions.length >= 1 &&
-        obj.knowledgeComponents.length >= 1 &&
-        obj.skills.length >= 1 &&
-        Boolean(obj.difficultyVector) &&
-        allItems.every((item) => Boolean(item.evaluator?.canonicalAnswer));
+      const hasAdaptive = flags
+        ? obj.slpDimensions.length >= 1 &&
+          obj.knowledgeComponents.length >= 1 &&
+          obj.skills.length >= 1 &&
+          Boolean(obj.difficultyVector) &&
+          flags.hasEvaluatorConfigured
+        : obj.slpDimensions.length >= 1 &&
+          obj.knowledgeComponents.length >= 1 &&
+          obj.skills.length >= 1 &&
+          Boolean(obj.difficultyVector) &&
+          allItems.every((item) => Boolean(item.evaluator?.canonicalAnswer));
       if (hasAdaptive) adaptiveIntegrationCompleted += 1;
 
       const rev = reviewByObj.get(obj.id);

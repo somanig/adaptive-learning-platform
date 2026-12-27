@@ -5,7 +5,7 @@ import type {
   MathStrand,
   SlpDimension,
   TaskPurpose,
-} from '../types/domain';
+} from '../../src/types/domain';
 
 export interface ObjectiveEnrichment {
   topic: string;

@@ -1,11 +1,18 @@
 import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  BookOpen,
   CheckCircle2,
+  ClipboardCheck,
   ExternalLink,
   GitBranch,
+  Layers,
   Plus,
+  Search,
+  Sparkles,
+  X,
 } from 'lucide-react';
+import reviewerStudioDeskImg from '../assets/images/reviewer_studio_desk_1798366513700.jpg';
 import { CURRICULUM_OBJECTIVES } from '../data/curriculum';
 import { OFFICIAL_SOURCE_REGISTRY } from '../data/governance';
 import {
@@ -14,14 +21,33 @@ import {
   checkPrerequisiteCycles,
 } from '../lib/curriculumValidation';
 import {
+  HUMAN_REVIEW_FLAGGED_QUESTION_IDS,
+  isQuestionEligibleForStudentDelivery,
+} from '../lib/questionBankPolicy';
+import {
   SLP_DIMENSION_LABELS,
   type ContentLifecycleStatus,
   type ContentReviewRecord,
   type CustomDraftTask,
+  type GradeLevel,
   type InteractionType,
 } from '../types/domain';
 import { MathVisualStudio } from './MathVisualStudio';
 import { CurriculumCompletenessDashboard } from './CurriculumCompletenessDashboard';
+import {
+  EmptyState,
+  IllustrationFrame,
+  MetaLine,
+  NoticeBanner,
+  SegmentedTabs,
+  StatusLabel,
+  StrandTag,
+  SurfaceCard,
+  WorkspaceButton,
+  WorkspaceHeader,
+  getStrandTheme,
+  type SemanticTone,
+} from './ui/DesignSystem';
 
 interface Props {
   reviews: ContentReviewRecord[];
@@ -49,6 +75,39 @@ const FILTER_OPTIONS: ('all' | ContentLifecycleStatus)[] = [
   'retired',
 ];
 
+const LEVEL_FILTERS: ('all' | GradeLevel)[] = ['all', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6'];
+
+function lifecycleTone(status: ContentLifecycleStatus): {
+  tone: SemanticTone;
+  icon: 'check' | 'clock' | 'alert' | 'sparkle' | 'circle' | 'book';
+} {
+  switch (status) {
+    case 'approved_published':
+    case 'validated':
+      return { tone: 'fresh', icon: 'check' };
+    case 'in_review':
+      return { tone: 'sky', icon: 'clock' };
+    case 'changes_requested':
+      return { tone: 'coral', icon: 'alert' };
+    case 'draft':
+    case 'candidate':
+      return { tone: 'sunny', icon: 'sparkle' };
+    case 'superseded':
+    case 'retired':
+      return { tone: 'neutral', icon: 'circle' };
+    case 'unmapped':
+    default:
+      return { tone: 'lavender', icon: 'book' };
+  }
+}
+
+function difficultyColor(val: number): string {
+  if (val >= 4) return 'bg-[#FF887D]';
+  if (val === 3) return 'bg-[#FFD45C]';
+  if (val === 2) return 'bg-[#40CDB5]';
+  return 'bg-[#55B9F5]';
+}
+
 export const ReviewerWorkspace: React.FC<Props> = ({
   reviews,
   customDraftTasks,
@@ -57,14 +116,13 @@ export const ReviewerWorkspace: React.FC<Props> = ({
 }) => {
   const [reviewerView, setReviewerView] = useState<'queue' | 'completeness'>('queue');
   const [filterStatus, setFilterStatus] = useState<'all' | ContentLifecycleStatus>('all');
+  const [levelFilter, setLevelFilter] = useState<'all' | GradeLevel>('all');
+  const [searchQuery, setSearchQuery] = useState('');
   const [selectedObjectiveId, setSelectedObjectiveId] = useState(CURRICULUM_OBJECTIVES[0].id);
   const [savedNotice, setSavedNotice] = useState(false);
   const [showAuthorForm, setShowAuthorForm] = useState(false);
 
-  const cycleResult = useMemo(
-    () => checkPrerequisiteCycles(CURRICULUM_OBJECTIVES),
-    [],
-  );
+  const cycleResult = useMemo(() => checkPrerequisiteCycles(CURRICULUM_OBJECTIVES), []);
 
   const reviewByObj = useMemo(() => {
     const map = new Map<string, ContentReviewRecord>();
@@ -73,14 +131,24 @@ export const ReviewerWorkspace: React.FC<Props> = ({
   }, [reviews]);
 
   const filteredObjectives = useMemo(() => {
-    if (filterStatus === 'all') return CURRICULUM_OBJECTIVES;
-    return CURRICULUM_OBJECTIVES.filter((o) => reviewByObj.get(o.id)?.status === filterStatus);
-  }, [filterStatus, reviewByObj]);
+    const q = searchQuery.trim().toLowerCase();
+    return CURRICULUM_OBJECTIVES.filter((o) => {
+      const st = reviewByObj.get(o.id)?.status ?? o.initialReviewStatus;
+      if (filterStatus !== 'all' && st !== filterStatus) return false;
+      if (levelFilter !== 'all' && o.level !== levelFilter) return false;
+      if (q) {
+        const hay = `${o.code} ${o.title} ${o.topic} ${o.subtopic} ${o.strand} ${o.level} ${o.pathway}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [filterStatus, levelFilter, searchQuery, reviewByObj]);
 
   const selectedObj =
     CURRICULUM_OBJECTIVES.find((o) => o.id === selectedObjectiveId) ?? CURRICULUM_OBJECTIVES[0];
   const currentReview = reviewByObj.get(selectedObj.id);
-  const currentStatus: ContentLifecycleStatus = currentReview?.status ?? selectedObj.initialReviewStatus;
+  const currentStatus: ContentLifecycleStatus =
+    currentReview?.status ?? selectedObj.initialReviewStatus;
   const allowedNext = useMemo(() => {
     const list = ALLOWED_LIFECYCLE_TRANSITIONS[currentStatus] ?? [];
     return Array.from(new Set<ContentLifecycleStatus>([currentStatus, ...list]));
@@ -88,8 +156,12 @@ export const ReviewerWorkspace: React.FC<Props> = ({
 
   const [draftStatus, setDraftStatus] = useState<ContentLifecycleStatus>(currentStatus);
   const [draftNotes, setDraftNotes] = useState(currentReview?.notes ?? '');
-  const [misconceptionFlag, setMisconceptionFlag] = useState(currentReview?.misconceptionFlag ?? false);
-  const [noMoeClaimVerified, setNoMoeClaimVerified] = useState(currentReview?.noMoeClaimVerified ?? true);
+  const [misconceptionFlag, setMisconceptionFlag] = useState(
+    currentReview?.misconceptionFlag ?? false,
+  );
+  const [noMoeClaimVerified, setNoMoeClaimVerified] = useState(
+    currentReview?.noMoeClaimVerified ?? true,
+  );
 
   // Authoring state (always creates status: 'draft')
   const [newTitle, setNewTitle] = useState('');
@@ -154,52 +226,78 @@ export const ReviewerWorkspace: React.FC<Props> = ({
 
   const objDrafts = customDraftTasks.filter((t) => t.objectiveId === selectedObj.id);
   const sampleItem = selectedObj.guidedItems[0];
+  const sampleTaskMeta = selectedObj.sampleTaskMeta ?? {
+    taskVersionId: sampleItem?.taskVersionId ?? 'n/a',
+    variantFamilyId: sampleItem?.variantFamilyId ?? 'n/a',
+    evaluatorVersion: sampleItem?.evaluator.evaluatorVersion ?? 'n/a',
+  };
+  const selectedStatusMeta = lifecycleTone(currentStatus);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 pb-4 border-b border-slate-200">
-        <div className="space-y-1">
-          <p className="text-xs font-medium text-slate-500">
-            Content reviewer workspace (WS03) · 9-stage lifecycle · Author ≠ approver governance
-          </p>
-          <h1 className="text-2xl font-semibold text-slate-900">Curriculum Review & Authoring</h1>
-        </div>
+    <div className="space-y-6 animate-soft-rise">
+      {/* Studio Banner */}
+      <SurfaceCard tone="lilac" padding="lg">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-center">
+          <div className="lg:col-span-8 space-y-3">
+            <WorkspaceHeader
+              kicker="Content reviewer studio · 9-stage lifecycle · Author ≠ approver"
+              kickerIcon={<ClipboardCheck className="h-4 w-4 text-[#46329B]" aria-hidden="true" />}
+              title="Curriculum Review & Authoring"
+              description="Inspect official Oct 2025 syllabus mappings, visual models, difficulty vectors, and misconception notes—or track coverage across all 92 topics."
+            />
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-white/85 px-3 py-1.5 border border-[#D4C7FA]">
+                <GitBranch className="h-4 w-4 text-[#46329B]" aria-hidden="true" />
+                {cycleResult.hasCycle ? (
+                  <StatusLabel
+                    tone="coral"
+                    icon="alert"
+                    label={`Cycle detected: ${cycleResult.cyclePath.join(' → ')}`}
+                  />
+                ) : (
+                  <StatusLabel
+                    tone="fresh"
+                    icon="check"
+                    label={`Prerequisite DAG valid (${cycleResult.edges.length} edges, 0 cycles)`}
+                  />
+                )}
+              </div>
+            </div>
+          </div>
 
-        <div className="flex items-center gap-2 text-xs">
-          <GitBranch className="w-4 h-4 text-[#0F766E]" aria-hidden="true" />
-          <span className={cycleResult.hasCycle ? 'text-red-700 font-medium' : 'text-emerald-700 font-medium'}>
-            {cycleResult.hasCycle
-              ? `Prerequisite cycle detected: ${cycleResult.cyclePath.join(' → ')}`
-              : `Prerequisite DAG valid (${cycleResult.edges.length} edges, 0 cycles)`}
-          </span>
+          <div className="lg:col-span-4">
+            <IllustrationFrame
+              src={reviewerStudioDeskImg}
+              alt="Organised desk with colour-coded curriculum index tabs, magnifying glass, 3D geometry models, and notebook"
+              aspectClass="aspect-[4/3]"
+              fallbackTone="lilac"
+              className="border border-[#D4C7FA] shadow-card"
+            />
+          </div>
         </div>
-      </div>
+      </SurfaceCard>
 
-      {/* Reviewer sub-view switcher */}
-      <div className="inline-flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg">
-        <button
-          type="button"
-          onClick={() => setReviewerView('queue')}
-          className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
-            reviewerView === 'queue'
-              ? 'bg-white text-slate-900 shadow-sm'
-              : 'text-slate-600 hover:text-slate-900'
-          }`}
-        >
-          Review queue ({CURRICULUM_OBJECTIVES.length})
-        </button>
-        <button
-          type="button"
-          onClick={() => setReviewerView('completeness')}
-          className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
-            reviewerView === 'completeness'
-              ? 'bg-white text-slate-900 shadow-sm'
-              : 'text-slate-600 hover:text-slate-900'
-          }`}
-        >
-          Oct 2025 Syllabus & Completeness (92 topics)
-        </button>
-      </div>
+      {/* Sub-view Switcher */}
+      <SegmentedTabs
+        ariaLabel="Reviewer workspace views"
+        accent="lavender"
+        activeId={reviewerView}
+        onChange={setReviewerView}
+        tabs={[
+          {
+            id: 'queue',
+            label: 'Review queue',
+            icon: ClipboardCheck,
+            count: CURRICULUM_OBJECTIVES.length,
+          },
+          {
+            id: 'completeness',
+            label: 'Oct 2025 Syllabus & Completeness',
+            icon: BookOpen,
+            count: 92,
+          },
+        ]}
+      />
 
       {reviewerView === 'completeness' ? (
         <CurriculumCompletenessDashboard
@@ -211,413 +309,606 @@ export const ReviewerWorkspace: React.FC<Props> = ({
         />
       ) : (
         <>
-      {/* Filter bar */}
-      <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-200/70 rounded-lg">
-        {FILTER_OPTIONS.map((st) => (
-          <button
-            key={st}
-            type="button"
-            onClick={() => setFilterStatus(st)}
-            className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
-              filterStatus === st
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            {st === 'all' ? 'All' : CONTENT_LIFECYCLE_LABELS[st]}
-          </button>
-        ))}
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Queue list */}
-        <div className="lg:col-span-4 space-y-6">
-          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden h-fit">
-            <div className="px-4 py-3 border-b border-slate-100 text-xs font-medium text-slate-600">
-              Objectives ({filteredObjectives.length})
-            </div>
-            <div className="divide-y divide-slate-100 max-h-[560px] overflow-y-auto">
-              {filteredObjectives.length === 0 ? (
-                <p className="p-6 text-sm text-slate-500">No objectives match this lifecycle stage.</p>
-              ) : (
-                filteredObjectives.map((obj) => {
-                  const rev = reviewByObj.get(obj.id);
-                  const st = rev?.status ?? obj.initialReviewStatus;
-                  const active = obj.id === selectedObj.id;
-                  return (
-                    <button
-                      key={obj.id}
-                      type="button"
-                      onClick={() => selectItem(obj.id)}
-                      className={`w-full text-left px-4 py-3.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0F766E] ${
-                        active ? 'bg-[#0F766E]/8' : 'hover:bg-slate-50'
-                      }`}
-                    >
-                      <p className="text-xs text-slate-500">
-                        {obj.code} · {obj.level} {obj.pathway} · {CONTENT_LIFECYCLE_LABELS[st]}
-                      </p>
-                      <p className="text-sm font-medium text-slate-900 mt-0.5">{obj.title}</p>
-                    </button>
-                  );
-                })
-              )}
-            </div>
-          </div>
-
-          {/* Official Source Registry */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
-            <h3 className="text-sm font-semibold text-slate-900">Official Source Registry</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Reference documents only. No synthetic lesson claims MOE approval or verified syllabus wording.
-            </p>
-            <div className="divide-y divide-slate-100">
-              {OFFICIAL_SOURCE_REGISTRY.map((src) => (
-                <div key={src.sourceId} className="py-3 first:pt-1 last:pb-0 space-y-1 text-xs">
-                  <p className="font-medium text-slate-900">{src.title}</p>
-                  <p className="text-slate-500">
-                    {src.versionLabel} · {src.status.replace(/_/g, ' ')}
-                  </p>
-                  <a
-                    href={src.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-[#0F766E] hover:underline"
+          {/* Search + Level & Status Filters */}
+          <SurfaceCard tone="white" padding="sm" className="space-y-3">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+              <div className="relative md:col-span-6">
+                <Search
+                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search objective code, title, topic, or strand..."
+                  aria-label="Search curriculum objectives"
+                  className="w-full min-h-[42px] rounded-xl border border-[#DDD5C7] bg-[#FFFCF6] pl-10 pr-9 text-sm text-[#182230]"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-[#64748B] hover:bg-[#EFEAE0] hover:text-[#182230]"
                   >
-                    Reference PDF <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                  </a>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Review inspector */}
-        <div className="lg:col-span-8 space-y-6">
-          <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div>
-                <p className="text-xs text-slate-500">
-                  {selectedObj.code} v{selectedObj.version} · {selectedObj.level} {selectedObj.pathway} ·{' '}
-                  {selectedObj.strand}
-                </p>
-                <h2 className="text-xl font-semibold text-slate-900 mt-0.5">{selectedObj.title}</h2>
-              </div>
-              <span className="text-xs font-medium text-slate-700 inline-flex items-center gap-1">
-                {currentStatus === 'approved_published' ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-700" aria-hidden="true" />
-                ) : currentStatus === 'changes_requested' ? (
-                  <AlertTriangle className="w-4 h-4 text-amber-700" aria-hidden="true" />
-                ) : null}
-                {CONTENT_LIFECYCLE_LABELS[currentStatus]}
-              </span>
-            </div>
-
-            <p className="text-sm text-slate-600">{selectedObj.summary}</p>
-
-            {/* Oct 2025 Official Syllabus Provenance & Alert */}
-            {selectedObj.officialSyllabusRef && (
-              <div
-                className={`p-3.5 rounded-lg border text-xs space-y-1 ${
-                  selectedObj.contentOrigin === 'legacy_demo_needs_remapping' || selectedObj.id === 'p4_angles_turns'
-                    ? 'bg-amber-50/70 border-amber-200 text-amber-900'
-                    : 'bg-[#F8FAFB] border-slate-200 text-slate-700'
-                }`}
-              >
-                <p className="font-medium">
-                  Oct 2025 Syllabus Ref: <span className="font-mono">{selectedObj.officialSyllabusRef}</span>
-                  {selectedObj.officialPdfPage ? ` (PDF p. ${selectedObj.officialPdfPage})` : ''}
-                </p>
-                <p className="text-[11px] opacity-90">
-                  Origin: {selectedObj.contentOrigin?.replace(/_/g, ' ') ?? 'unspecified'} · {selectedObj.moeStrand} → {selectedObj.moeSubStrand}
-                </p>
-                {selectedObj.scopeNote && (
-                  <p className="text-[11px] leading-relaxed pt-0.5">{selectedObj.scopeNote}</p>
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
                 )}
               </div>
-            )}
 
-            {/* 11-Level Curriculum Metadata Inspector */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-slate-100 text-xs">
-              <div className="space-y-1">
-                <p className="font-medium text-slate-800">Topic / Subtopic (L6–L7)</p>
-                <p className="text-slate-600">
-                  {selectedObj.topic} → {selectedObj.subtopic}
-                </p>
-              </div>
-              <div className="space-y-1">
-                <p className="font-medium text-slate-800">Observable Competency (L11)</p>
-                <p className="text-slate-600">{selectedObj.observableCompetency}</p>
-              </div>
-              <div className="space-y-1">
-                <p className="font-medium text-slate-800">Knowledge Components (L9)</p>
-                <p className="text-slate-600">{selectedObj.knowledgeComponents.join(' · ')}</p>
-              </div>
-              <div className="space-y-1">
-                <p className="font-medium text-slate-800">Skills & Procedures (L10)</p>
-                <p className="text-slate-600">{selectedObj.skills.join(' · ')}</p>
-              </div>
-              <div className="space-y-1">
-                <p className="font-medium text-slate-800">Prerequisites</p>
-                <p className="text-slate-600">
-                  {selectedObj.prerequisites.length > 0
-                    ? selectedObj.prerequisites.join(', ')
-                    : 'Entry objective (none)'}
-                </p>
-              </div>
-              <div className="space-y-1">
-                <p className="font-medium text-slate-800">Misconception Hypotheses</p>
-                <p className="text-slate-600">
-                  {selectedObj.commonMisconceptions.map((m) => m.title).join(' · ')}
-                </p>
-              </div>
-              <div className="space-y-1">
-                <p className="font-medium text-slate-800">SLP Dimensions Mapped</p>
-                <p className="text-slate-600">
-                  {selectedObj.slpDimensions.map((d) => SLP_DIMENSION_LABELS[d]).join(' · ')}
-                </p>
-              </div>
-              <div className="space-y-1">
-                <p className="font-medium text-slate-800">Sample Task & Evaluator Version</p>
-                <p className="text-slate-600 font-mono">
-                  {sampleItem?.taskVersionId} · {sampleItem?.variantFamilyId} ·{' '}
-                  {sampleItem?.evaluator.evaluatorVersion}
-                </p>
-              </div>
-            </div>
-
-            {/* 9-Attribute Difficulty Vector */}
-            <div className="pt-4 border-t border-slate-100 space-y-2">
-              <p className="text-xs font-medium text-slate-800">9-Attribute Difficulty Vector (1–4 scale)</p>
-              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 text-[11px]">
-                {Object.entries(selectedObj.difficultyVector).map(([key, val]) => (
-                  <div key={key} className="p-2 rounded-lg bg-[#F8FAFB] border border-slate-200">
-                    <p className="text-slate-500 capitalize truncate">
-                      {key.replace(/([A-Z])/g, ' $1')}
-                    </p>
-                    <p className="font-mono tabular-nums font-semibold text-slate-900 mt-0.5">{val}/4</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <MathVisualStudio key={selectedObj.id} config={selectedObj.visual} />
-
-          {/* 9-Stage Lifecycle Review Form */}
-          <form onSubmit={handleSubmitReview} className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-            <div className="space-y-1">
-              <h3 className="text-base font-semibold text-slate-900">Record Lifecycle Review Decision</h3>
-              <p className="text-xs text-slate-500">
-                Author ({currentReview?.authorId ?? selectedObj.authorId ?? 'demo_author_seed'}) ≠ Approver rule applies in production governance. Only valid next transitions are listed.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <label className="block text-xs space-y-1.5">
-                <span className="font-medium text-slate-700">Target lifecycle status</span>
+              <label className="md:col-span-3 flex items-center gap-2 text-xs font-semibold text-[#4B5B70]">
+                <span className="shrink-0">Level</span>
                 <select
-                  value={draftStatus}
-                  onChange={(e) => setDraftStatus(e.target.value as ContentLifecycleStatus)}
-                  className="w-full min-h-[44px] bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
+                  value={levelFilter}
+                  onChange={(e) => setLevelFilter(e.target.value as 'all' | GradeLevel)}
+                  className="w-full min-h-[42px] rounded-xl border border-[#DDD5C7] bg-white px-3 text-sm font-medium text-[#182230]"
                 >
-                  {allowedNext.map((st) => (
-                    <option key={st} value={st}>
-                      {CONTENT_LIFECYCLE_LABELS[st]}
+                  {LEVEL_FILTERS.map((lv) => (
+                    <option key={lv} value={lv}>
+                      {lv === 'all' ? 'All P1–P6' : lv}
                     </option>
                   ))}
                 </select>
               </label>
 
-              <div className="space-y-2 pt-2 sm:pt-6 text-xs text-slate-700">
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={noMoeClaimVerified}
-                    onChange={(e) => setNoMoeClaimVerified(e.target.checked)}
-                    className="accent-[#0F766E] w-4 h-4"
-                  />
-                  <span>Verified no MOE approval claim</span>
-                </label>
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={misconceptionFlag}
-                    onChange={(e) => setMisconceptionFlag(e.target.checked)}
-                    className="accent-amber-600 w-4 h-4"
-                  />
-                  <span>Flag misconception wording for check</span>
-                </label>
-              </div>
+              <label className="md:col-span-3 flex items-center gap-2 text-xs font-semibold text-[#4B5B70]">
+                <span className="shrink-0">Stage</span>
+                <select
+                  value={filterStatus}
+                  onChange={(e) => setFilterStatus(e.target.value as 'all' | ContentLifecycleStatus)}
+                  className="w-full min-h-[42px] rounded-xl border border-[#DDD5C7] bg-white px-3 text-sm font-medium text-[#182230]"
+                >
+                  {FILTER_OPTIONS.map((st) => (
+                    <option key={st} value={st}>
+                      {st === 'all' ? 'All lifecycle stages' : CONTENT_LIFECYCLE_LABELS[st]}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
+          </SurfaceCard>
 
-            <label className="block text-xs space-y-1.5">
-              <span className="font-medium text-slate-700">Reviewer rationale</span>
-              <textarea
-                rows={3}
-                maxLength={1000}
-                value={draftNotes}
-                onChange={(e) => setDraftNotes(e.target.value)}
-                placeholder="Document hint clarity, evaluator accuracy, and synthetic content safety notes..."
-                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900 resize-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
-              />
-            </label>
-
-            <div className="flex items-center justify-between pt-1">
-              <button
-                type="submit"
-                disabled={cycleResult.hasCycle && draftStatus === 'approved_published'}
-                className="min-h-[44px] px-5 py-2 text-sm font-medium text-white bg-[#0F766E] hover:bg-[#115E59] disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
-              >
-                Save review decision
-              </button>
-              {savedNotice && (
-                <span className="text-xs font-medium text-emerald-700">Decision logged to audit trail</span>
-              )}
-            </div>
-          </form>
-
-          {/* Draft Content Authoring Panel */}
-          <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <h3 className="text-base font-semibold text-slate-900">Draft Practice Tasks</h3>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  New authored items always save with status <span className="font-mono">draft</span> and never publish directly to students.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowAuthorForm((v) => !v)}
-                className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-900 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap"
-              >
-                <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                {showAuthorForm ? 'Close form' : 'New draft task'}
-              </button>
-            </div>
-
-            {showAuthorForm && (
-              <form onSubmit={handleCreateDraft} className="space-y-4 pt-3 border-t border-slate-100 text-xs">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <label className="block space-y-1">
-                    <span className="font-medium text-slate-700">Task title</span>
-                    <input
-                      type="text"
-                      required
-                      maxLength={80}
-                      value={newTitle}
-                      onChange={(e) => setNewTitle(e.target.value)}
-                      placeholder="e.g. Sharing ribbon equally"
-                      className="w-full min-h-[44px] border border-slate-200 rounded-lg px-3 py-2 text-sm"
-                    />
-                  </label>
-                  <label className="block space-y-1">
-                    <span className="font-medium text-slate-700">Interaction format</span>
-                    <select
-                      value={newType}
-                      onChange={(e) => setNewType(e.target.value as InteractionType)}
-                      className="w-full min-h-[44px] border border-slate-200 rounded-lg px-3 py-2 text-sm bg-white"
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+            {/* Queue list */}
+            <div className="lg:col-span-4 space-y-5">
+              <SurfaceCard tone="white" padding="none" className="overflow-hidden">
+                <div className="px-4 py-3 border-b border-[#EFEAE0] flex items-center justify-between bg-[#F6F3FF]">
+                  <span className="text-xs font-bold text-[#46329B]">
+                    Objectives ({filteredObjectives.length})
+                  </span>
+                  {(searchQuery || levelFilter !== 'all' || filterStatus !== 'all') && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearchQuery('');
+                        setLevelFilter('all');
+                        setFilterStatus('all');
+                      }}
+                      className="text-xs font-semibold text-[#0B5582] hover:underline cursor-pointer"
                     >
-                      <option value="numeric_input">Numeric input</option>
-                      <option value="fraction_input">Fraction input</option>
-                      <option value="single_choice">Single choice</option>
-                    </select>
-                  </label>
-                </div>
-
-                <label className="block space-y-1">
-                  <span className="font-medium text-slate-700">Question prompt</span>
-                  <textarea
-                    rows={2}
-                    required
-                    maxLength={400}
-                    value={newPrompt}
-                    onChange={(e) => setNewPrompt(e.target.value)}
-                    placeholder="Write a calm, clear primary-school maths question..."
-                    className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm resize-none"
-                  />
-                </label>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <label className="block space-y-1">
-                    <span className="font-medium text-slate-700">Canonical answer (deterministic key)</span>
-                    <input
-                      type="text"
-                      required
-                      maxLength={40}
-                      value={newAnswer}
-                      onChange={(e) => setNewAnswer(e.target.value)}
-                      placeholder="e.g. 3/4 or 24"
-                      className="w-full min-h-[44px] border border-slate-200 rounded-lg px-3 py-2 text-sm font-mono"
-                    />
-                  </label>
-                  <label className="block space-y-1">
-                    <span className="font-medium text-slate-700">Hint L0 (Gentle focus)</span>
-                    <input
-                      type="text"
-                      maxLength={200}
-                      value={newL0}
-                      onChange={(e) => setNewL0(e.target.value)}
-                      className="w-full min-h-[44px] border border-slate-200 rounded-lg px-3 py-2 text-sm"
-                    />
-                  </label>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <label className="block space-y-1">
-                    <span className="font-medium text-slate-700">Hint L1 (Idea clue)</span>
-                    <input
-                      type="text"
-                      maxLength={200}
-                      value={newL1}
-                      onChange={(e) => setNewL1(e.target.value)}
-                      className="w-full min-h-[44px] border border-slate-200 rounded-lg px-3 py-2 text-sm"
-                    />
-                  </label>
-                  <label className="block space-y-1">
-                    <span className="font-medium text-slate-700">Hint L2 (First step)</span>
-                    <input
-                      type="text"
-                      maxLength={200}
-                      value={newL2}
-                      onChange={(e) => setNewL2(e.target.value)}
-                      className="w-full min-h-[44px] border border-slate-200 rounded-lg px-3 py-2 text-sm"
-                    />
-                  </label>
-                </div>
-
-                <div className="flex items-center justify-between pt-1">
-                  <button
-                    type="submit"
-                    className="min-h-[44px] px-4 py-2 text-xs font-medium text-white bg-[#0F766E] hover:bg-[#115E59] rounded-lg transition-colors"
-                  >
-                    Save as draft
-                  </button>
-                  {authorNotice && (
-                    <span className="text-xs font-medium text-emerald-700">Draft task saved (unpublished)</span>
+                      Reset
+                    </button>
                   )}
                 </div>
-              </form>
-            )}
 
-            {objDrafts.length > 0 && (
-              <div className="divide-y divide-slate-100 pt-2 border-t border-slate-100">
-                {objDrafts.map((t) => (
-                  <div key={t.id} className="py-3 text-xs space-y-1">
-                    <p className="font-medium text-slate-900">
-                      {t.title} · {CONTENT_LIFECYCLE_LABELS[t.status]}
+                <div className="divide-y divide-[#F2ECE0] max-h-[580px] overflow-y-auto">
+                  {filteredObjectives.length === 0 ? (
+                    <div className="p-5">
+                      <EmptyState
+                        tone="lilac"
+                        title="No matching objectives"
+                        description="Try clearing a filter or broadening your search term."
+                      />
+                    </div>
+                  ) : (
+                    filteredObjectives.map((obj) => {
+                      const rev = reviewByObj.get(obj.id);
+                      const st = rev?.status ?? obj.initialReviewStatus;
+                      const active = obj.id === selectedObj.id;
+                      const theme = getStrandTheme(obj.strand);
+                      const stMeta = lifecycleTone(st);
+                      return (
+                        <button
+                          key={obj.id}
+                          type="button"
+                          onClick={() => selectItem(obj.id)}
+                          className={`w-full text-left px-4 py-3.5 transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#EEE8FF] ring-1 ring-inset ring-[#C5B4FA]'
+                              : 'hover:bg-[#FFFCF6]'
+                          }`}
+                        >
+                          <div className="flex items-start gap-2.5">
+                            <span
+                              className={`mt-1.5 h-2.5 w-2.5 rounded-full shrink-0 ${theme.barClass}`}
+                              aria-hidden="true"
+                            />
+                            <div className="min-w-0 flex-1 space-y-1">
+                              <MetaLine items={[obj.code, `${obj.level} ${obj.pathway}`]} />
+                              <p className="text-sm font-semibold text-[#182230] leading-snug">
+                                {obj.title}
+                              </p>
+                              <StatusLabel
+                                tone={stMeta.tone}
+                                icon={stMeta.icon}
+                                label={CONTENT_LIFECYCLE_LABELS[st]}
+                              />
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })
+                  )}
+                </div>
+              </SurfaceCard>
+
+              {/* Official Source Registry */}
+              <SurfaceCard tone="warm" padding="md" className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <Layers className="h-4 w-4 text-[#46329B]" aria-hidden="true" />
+                  <h3 className="text-sm font-bold text-[#182230]">Official Source Registry</h3>
+                </div>
+                <p className="text-xs leading-relaxed text-[#4B5B70]">
+                  Reference documents only. No synthetic lesson claims MOE approval or verified syllabus wording.
+                </p>
+                <div className="divide-y divide-[#EAE4D8]">
+                  {OFFICIAL_SOURCE_REGISTRY.map((src) => (
+                    <div key={src.sourceId} className="py-3 first:pt-1 last:pb-0 space-y-1 text-xs">
+                      <p className="font-semibold text-[#182230]">{src.title}</p>
+                      <MetaLine items={[src.versionLabel, src.status.replace(/_/g, ' ')]} />
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 font-semibold text-[#0B5582] hover:underline pt-0.5"
+                      >
+                        Reference PDF <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              </SurfaceCard>
+            </div>
+
+            {/* Review Inspector */}
+            <div className="lg:col-span-8 space-y-5">
+              <SurfaceCard tone="white" padding="lg" className="space-y-5">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <StrandTag strand={selectedObj.strand} />
+                      <MetaLine
+                        items={[
+                          `${selectedObj.code} v${selectedObj.version}`,
+                          `${selectedObj.level} ${selectedObj.pathway}`,
+                        ]}
+                      />
+                    </div>
+                    <h2 className="text-xl font-bold text-[#182230] sm:text-2xl">
+                      {selectedObj.title}
+                    </h2>
+                  </div>
+
+                  <div className="rounded-xl bg-[#F6F3FF] border border-[#D4C7FA] px-3 py-1.5">
+                    <StatusLabel
+                      tone={selectedStatusMeta.tone}
+                      icon={selectedStatusMeta.icon}
+                      label={CONTENT_LIFECYCLE_LABELS[currentStatus]}
+                    />
+                  </div>
+                </div>
+
+                <p className="text-sm leading-relaxed text-[#334155]">{selectedObj.summary}</p>
+
+                {/* Oct 2025 Official Syllabus Provenance */}
+                {selectedObj.officialSyllabusRef && (
+                  <NoticeBanner
+                    tone={
+                      selectedObj.contentOrigin === 'legacy_demo_needs_remapping' ||
+                      selectedObj.id === 'p4_angles_turns'
+                        ? 'sunny'
+                        : 'sky'
+                    }
+                    icon={
+                      selectedObj.contentOrigin === 'legacy_demo_needs_remapping' ||
+                      selectedObj.id === 'p4_angles_turns' ? (
+                        <AlertTriangle className="h-4 w-4" />
+                      ) : (
+                        <CheckCircle2 className="h-4 w-4" />
+                      )
+                    }
+                    title={`Oct 2025 Syllabus Ref: ${selectedObj.officialSyllabusRef}${selectedObj.officialPdfPage ? ` (PDF p. ${selectedObj.officialPdfPage})` : ''}`}
+                  >
+                    <p className="text-xs">
+                      Origin: {selectedObj.contentOrigin?.replace(/_/g, ' ') ?? 'unspecified'} ·{' '}
+                      {selectedObj.moeStrand} → {selectedObj.moeSubStrand}
                     </p>
-                    <p className="text-slate-600">{t.prompt}</p>
-                    <p className="font-mono text-slate-500">
-                      {t.interactionType} · key: {t.canonicalAnswer}
+                    {selectedObj.scopeNote && (
+                      <p className="mt-1 text-xs leading-relaxed">{selectedObj.scopeNote}</p>
+                    )}
+                  </NoticeBanner>
+                )}
+
+                {/* Phase 1.1 Publication Safety & Human-Review Flags (Reviewer Only) */}
+                {(() => {
+                  const safetySummary = selectedObj.editorialSafetySummary ?? [];
+                  const studentSafeCount = safetySummary.filter((q) =>
+                    isQuestionEligibleForStudentDelivery(q),
+                  ).length;
+                  const quarantinedItems = safetySummary.filter(
+                    (q) => q.quarantineStatus !== 'none',
+                  );
+                  const policyFlaggedItems = safetySummary.filter(
+                    (q) =>
+                      q.quarantineStatus === 'none' &&
+                      (q.requiresHumanReview ||
+                        HUMAN_REVIEW_FLAGGED_QUESTION_IDS.has(q.questionId)),
+                  );
+                  return (
+                    <NoticeBanner
+                      tone={
+                        quarantinedItems.length > 0 || policyFlaggedItems.length > 0
+                          ? 'sunny'
+                          : studentSafeCount > 0
+                            ? 'fresh'
+                            : 'sky'
+                      }
+                      icon={
+                        quarantinedItems.length > 0 || policyFlaggedItems.length > 0 ? (
+                          <AlertTriangle className="h-4 w-4" />
+                        ) : (
+                          <CheckCircle2 className="h-4 w-4" />
+                        )
+                      }
+                      title={`Question Bank Safety Audit · ${studentSafeCount}/${safetySummary.length} student-safe published`}
+                    >
+                      <div className="space-y-1 text-xs">
+                        {quarantinedItems.length > 0 && (
+                          <p>
+                            Quarantined from student delivery ({quarantinedItems.length}):{' '}
+                            <span className="font-mono">
+                              {quarantinedItems
+                                .map((q) => `${q.questionId} (${q.quarantineStatus})`)
+                                .join(', ')}
+                            </span>
+                          </p>
+                        )}
+                        {policyFlaggedItems.length > 0 && (
+                          <p>
+                            Published with human-review policy guard:{' '}
+                            <span className="font-mono">
+                              {policyFlaggedItems.map((q) => q.questionId).join(', ')}
+                            </span>{' '}
+                            — hint-assisted attempts are strictly demoted from independent mastery.
+                          </p>
+                        )}
+                        {quarantinedItems.length === 0 && policyFlaggedItems.length === 0 && (
+                          <p>
+                            {studentSafeCount > 0
+                              ? 'All published items pass L0–L3 hint safety and syllabus mapping checks.'
+                              : 'Objective questions remain in editorial workflow and are not delivered to students.'}
+                          </p>
+                        )}
+                      </div>
+                    </NoticeBanner>
+                  );
+                })()}
+
+                {/* 11-Level Curriculum Metadata Inspector */}
+                <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 pt-4 border-t border-[#EFEAE0] text-xs">
+                  {[
+                    ['Topic / Subtopic (L6–L7)', `${selectedObj.topic} → ${selectedObj.subtopic}`],
+                    ['Observable Competency (L11)', selectedObj.observableCompetency],
+                    ['Knowledge Components (L9)', selectedObj.knowledgeComponents.join(' · ')],
+                    ['Skills & Procedures (L10)', selectedObj.skills.join(' · ')],
+                    [
+                      'Prerequisites',
+                      selectedObj.prerequisites.length > 0
+                        ? selectedObj.prerequisites.join(', ')
+                        : 'Entry objective (none)',
+                    ],
+                    [
+                      'Misconception Hypotheses',
+                      selectedObj.commonMisconceptions.map((m) => m.title).join(' · '),
+                    ],
+                    [
+                      'SLP Dimensions Mapped',
+                      selectedObj.slpDimensions.map((d) => SLP_DIMENSION_LABELS[d]).join(' · '),
+                    ],
+                  ].map(([label, val]) => (
+                    <div
+                      key={label}
+                      className="rounded-xl bg-[#FFFCF6] border border-[#EAE4D8] p-3.5 space-y-1"
+                    >
+                      <p className="font-bold text-[#182230]">{label}</p>
+                      <p className="leading-relaxed text-[#4B5B70]">{val}</p>
+                    </div>
+                  ))}
+                  <div className="rounded-xl bg-[#FFFCF6] border border-[#EAE4D8] p-3.5 space-y-1">
+                    <p className="font-bold text-[#182230]">Sample Task & Evaluator Version</p>
+                    <p className="font-mono text-[#4B5B70] break-all">
+                      {sampleTaskMeta.taskVersionId} · {sampleTaskMeta.variantFamilyId} ·{' '}
+                      {sampleTaskMeta.evaluatorVersion}
                     </p>
                   </div>
-                ))}
-              </div>
-            )}
+                </div>
+
+                {/* 9-Attribute Difficulty Vector — Visual 4-Segment Bars */}
+                <div className="pt-4 border-t border-[#EFEAE0] space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-bold text-[#182230]">
+                      9-attribute difficulty vector (1–4 scale)
+                    </p>
+                    <MetaLine items={['1 Sky', '2 Turquoise', '3 Sunny', '4 Coral']} />
+                  </div>
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                    {Object.entries(selectedObj.difficultyVector).map(([key, val]) => (
+                      <div
+                        key={key}
+                        className="rounded-xl bg-[#FFFCF6] border border-[#EAE4D8] p-3 space-y-2"
+                      >
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="font-semibold text-[#334155] capitalize truncate">
+                            {key.replace(/([A-Z])/g, ' $1')}
+                          </span>
+                          <span className="font-mono font-bold tabular-nums text-[#182230]">
+                            {val}/4
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1" aria-hidden="true">
+                          {[1, 2, 3, 4].map((seg) => (
+                            <span
+                              key={seg}
+                              className={`h-2 flex-1 rounded-full ${
+                                seg <= val ? difficultyColor(val) : 'bg-[#EAE4D8]'
+                              }`}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </SurfaceCard>
+
+              <MathVisualStudio key={selectedObj.id} config={selectedObj.visual} />
+
+              {/* 9-Stage Lifecycle Review Form */}
+              <SurfaceCard tone="white" padding="lg">
+                <form onSubmit={handleSubmitReview} className="space-y-4">
+                  <div className="space-y-1">
+                    <h3 className="text-base font-bold text-[#182230]">
+                      Record lifecycle review decision
+                    </h3>
+                    <p className="text-xs text-[#4B5B70]">
+                      Author ({currentReview?.authorId ?? selectedObj.authorId ?? 'demo_author_seed'}) ≠ Approver rule applies in production governance. Only valid next transitions are listed.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <label className="block space-y-1.5 text-xs">
+                      <span className="font-semibold text-[#182230]">Target lifecycle status</span>
+                      <select
+                        value={draftStatus}
+                        onChange={(e) => setDraftStatus(e.target.value as ContentLifecycleStatus)}
+                        className="w-full min-h-[44px] rounded-xl border border-[#DDD5C7] bg-white px-3.5 text-sm font-medium text-[#182230]"
+                      >
+                        {allowedNext.map((st) => (
+                          <option key={st} value={st}>
+                            {CONTENT_LIFECYCLE_LABELS[st]}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+
+                    <div className="space-y-2.5 pt-2 sm:pt-6 text-xs font-medium text-[#182230]">
+                      <label className="flex items-center gap-2.5 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={noMoeClaimVerified}
+                          onChange={(e) => setNoMoeClaimVerified(e.target.checked)}
+                          className="h-4 w-4 accent-[#0E74B3]"
+                        />
+                        <span>Verified no MOE approval claim</span>
+                      </label>
+                      <label className="flex items-center gap-2.5 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={misconceptionFlag}
+                          onChange={(e) => setMisconceptionFlag(e.target.checked)}
+                          className="h-4 w-4 accent-[#B45309]"
+                        />
+                        <span>Flag misconception wording for check</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <label className="block space-y-1.5 text-xs">
+                    <span className="font-semibold text-[#182230]">Reviewer rationale</span>
+                    <textarea
+                      rows={3}
+                      maxLength={1000}
+                      value={draftNotes}
+                      onChange={(e) => setDraftNotes(e.target.value)}
+                      placeholder="Document hint clarity, evaluator accuracy, and synthetic content safety notes..."
+                      className="w-full rounded-xl border border-[#DDD5C7] bg-white px-3.5 py-2.5 text-sm text-[#182230] resize-none"
+                    />
+                  </label>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <WorkspaceButton
+                      type="submit"
+                      variant="lavender"
+                      disabled={cycleResult.hasCycle && draftStatus === 'approved_published'}
+                    >
+                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                      Save review decision
+                    </WorkspaceButton>
+                    {savedNotice && (
+                      <StatusLabel tone="fresh" icon="check" label="Decision logged to audit trail" />
+                    )}
+                  </div>
+                </form>
+              </SurfaceCard>
+
+              {/* Draft Content Authoring Panel */}
+              <SurfaceCard tone="white" padding="lg" className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-base font-bold text-[#182230]">Draft practice tasks</h3>
+                    <p className="mt-0.5 text-xs text-[#4B5B70]">
+                      New authored items always save as <span className="font-mono font-semibold">draft</span> and never publish directly to students.
+                    </p>
+                  </div>
+                  <WorkspaceButton
+                    size="sm"
+                    variant={showAuthorForm ? 'secondary' : 'sky'}
+                    onClick={() => setShowAuthorForm((v) => !v)}
+                  >
+                    {showAuthorForm ? (
+                      <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                    {showAuthorForm ? 'Close form' : 'New draft task'}
+                  </WorkspaceButton>
+                </div>
+
+                {showAuthorForm && (
+                  <form
+                    onSubmit={handleCreateDraft}
+                    className="space-y-4 pt-4 border-t border-[#EFEAE0] text-xs"
+                  >
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <label className="block space-y-1.5">
+                        <span className="font-semibold text-[#182230]">Task title</span>
+                        <input
+                          type="text"
+                          required
+                          maxLength={80}
+                          value={newTitle}
+                          onChange={(e) => setNewTitle(e.target.value)}
+                          placeholder="e.g. Sharing ribbon equally"
+                          className="w-full min-h-[42px] rounded-xl border border-[#DDD5C7] bg-white px-3.5 text-sm text-[#182230]"
+                        />
+                      </label>
+                      <label className="block space-y-1.5">
+                        <span className="font-semibold text-[#182230]">Interaction format</span>
+                        <select
+                          value={newType}
+                          onChange={(e) => setNewType(e.target.value as InteractionType)}
+                          className="w-full min-h-[42px] rounded-xl border border-[#DDD5C7] bg-white px-3.5 text-sm text-[#182230]"
+                        >
+                          <option value="numeric_input">Numeric input</option>
+                          <option value="fraction_input">Fraction input</option>
+                          <option value="single_choice">Single choice</option>
+                        </select>
+                      </label>
+                    </div>
+
+                    <label className="block space-y-1.5">
+                      <span className="font-semibold text-[#182230]">Question prompt</span>
+                      <textarea
+                        rows={2}
+                        required
+                        maxLength={400}
+                        value={newPrompt}
+                        onChange={(e) => setNewPrompt(e.target.value)}
+                        placeholder="Write a calm, clear primary-school maths question..."
+                        className="w-full rounded-xl border border-[#DDD5C7] bg-white px-3.5 py-2.5 text-sm text-[#182230] resize-none"
+                      />
+                    </label>
+
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <label className="block space-y-1.5">
+                        <span className="font-semibold text-[#182230]">
+                          Canonical answer (deterministic key)
+                        </span>
+                        <input
+                          type="text"
+                          required
+                          maxLength={40}
+                          value={newAnswer}
+                          onChange={(e) => setNewAnswer(e.target.value)}
+                          placeholder="e.g. 3/4 or 24"
+                          className="w-full min-h-[42px] rounded-xl border border-[#DDD5C7] bg-white px-3.5 text-sm font-mono text-[#182230]"
+                        />
+                      </label>
+                      <label className="block space-y-1.5">
+                        <span className="font-semibold text-[#182230]">Hint L0 (Gentle focus)</span>
+                        <input
+                          type="text"
+                          maxLength={200}
+                          value={newL0}
+                          onChange={(e) => setNewL0(e.target.value)}
+                          className="w-full min-h-[42px] rounded-xl border border-[#DDD5C7] bg-white px-3.5 text-sm text-[#182230]"
+                        />
+                      </label>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <label className="block space-y-1.5">
+                        <span className="font-semibold text-[#182230]">Hint L1 (Idea clue)</span>
+                        <input
+                          type="text"
+                          maxLength={200}
+                          value={newL1}
+                          onChange={(e) => setNewL1(e.target.value)}
+                          className="w-full min-h-[42px] rounded-xl border border-[#DDD5C7] bg-white px-3.5 text-sm text-[#182230]"
+                        />
+                      </label>
+                      <label className="block space-y-1.5">
+                        <span className="font-semibold text-[#182230]">Hint L2 (First step)</span>
+                        <input
+                          type="text"
+                          maxLength={200}
+                          value={newL2}
+                          onChange={(e) => setNewL2(e.target.value)}
+                          className="w-full min-h-[42px] rounded-xl border border-[#DDD5C7] bg-white px-3.5 text-sm text-[#182230]"
+                        />
+                      </label>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                      <WorkspaceButton type="submit" variant="primary">
+                        <Sparkles className="h-4 w-4" aria-hidden="true" />
+                        Save as draft
+                      </WorkspaceButton>
+                      {authorNotice && (
+                        <StatusLabel tone="fresh" icon="check" label="Draft saved (unpublished)" />
+                      )}
+                    </div>
+                  </form>
+                )}
+
+                {objDrafts.length > 0 && (
+                  <div className="space-y-2 pt-3 border-t border-[#EFEAE0]">
+                    {objDrafts.map((t) => (
+                      <div
+                        key={t.id}
+                        className="rounded-xl bg-[#FFF7DE] border border-[#F5DB8B] p-3.5 text-xs space-y-1"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <p className="font-bold text-[#182230]">{t.title}</p>
+                          <StatusLabel
+                            tone="sunny"
+                            icon="sparkle"
+                            label={CONTENT_LIFECYCLE_LABELS[t.status]}
+                          />
+                        </div>
+                        <p className="text-[#4B5B70]">{t.prompt}</p>
+                        <p className="font-mono text-[#64748B]">
+                          {t.interactionType} · key: {t.canonicalAnswer}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </SurfaceCard>
+            </div>
           </div>
-        </div>
-      </div>
-      </>
+        </>
       )}
     </div>
   );

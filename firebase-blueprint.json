@@ -251,6 +251,147 @@
         "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
       },
       "required": ["grantedAt", "grantedBy"]
+    },
+    "QuestionBankPublic": {
+      "title": "QuestionBankPublic",
+      "description": "Student-safe canonical question-bank record excluding answer keys, evaluator internals, L4 solutions, validation logs, and reviewer notes.",
+      "type": "object",
+      "properties": {
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "legacyItemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "taskVersionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "variantFamilyId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "schemaVersion": { "type": "string", "enum": ["1.0.0"] },
+        "objectiveId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "officialTopicId": { "type": "string", "maxLength": 80 },
+        "cohort": { "type": "string", "enum": ["P1", "P2", "P3", "P4", "P5_Standard", "P5_Foundation", "P6_Standard", "P6_Foundation"] },
+        "subject": { "type": "string", "enum": ["Mathematics"] },
+        "level": { "type": "string", "enum": ["P1", "P2", "P3", "P4", "P5", "P6"] },
+        "pathway": { "type": "string", "enum": ["Core", "Standard", "Foundation"] },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subtopic": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "stem": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "format": { "type": "string", "enum": ["single_choice", "numeric_input", "fraction_input"] },
+        "purpose": { "type": "string", "enum": ["diagnostic_broad", "diagnostic_targeted", "teaching", "guided_practice", "independent_check", "transfer", "retention_check"] },
+        "difficultyVersion": { "type": "string", "enum": ["ws02-9axis-v1"] },
+        "difficultyBand": { "type": "string", "enum": ["foundational", "standard", "stretch"] },
+        "difficultyMean": { "type": "number" },
+        "approvalStatus": { "type": "string", "enum": ["unmapped", "candidate", "draft", "in_review", "validated", "approved_published", "changes_requested", "superseded", "retired"] },
+        "publicationStatus": { "type": "string", "enum": ["unpublished_draft", "published", "retired", "superseded"] },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["questionId", "legacyItemId", "taskVersionId", "variantFamilyId", "version", "schemaVersion", "objectiveId", "cohort", "subject", "level", "pathway", "topic", "stem", "format", "purpose", "difficultyVersion", "difficultyBand", "approvalStatus", "publicationStatus", "isActive", "createdAt", "updatedAt"]
+    },
+    "QuestionBankConfidential": {
+      "title": "QuestionBankConfidential",
+      "description": "Strictly server/reviewer-only answer keys, accepted equivalents, evaluator specs, L4 worked solutions, misconception maps, and duplicate/validation metadata.",
+      "type": "object",
+      "properties": {
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "legacyItemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "objectiveId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "version": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "schemaVersion": { "type": "string", "enum": ["1.0.0"] },
+        "canonicalAnswer": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "workedSolution": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "reviewerNotes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["questionId", "legacyItemId", "objectiveId", "version", "schemaVersion", "canonicalAnswer", "workedSolution", "createdAt", "updatedAt"]
+    },
+    "QuestionBankVersion": {
+      "title": "QuestionBankVersion",
+      "description": "Immutable versioned snapshot for a canonical question bank item (reviewer/admin/server only).",
+      "type": "object",
+      "properties": {
+        "versionDocId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "objectiveId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "version": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "contentHash": { "type": "string", "minLength": 64, "maxLength": 64 },
+        "publicationStatus": { "type": "string", "enum": ["unpublished_draft", "published", "retired", "superseded"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["versionDocId", "questionId", "objectiveId", "version", "contentHash", "publicationStatus", "createdAt"]
+    },
+    "QuestionBankValidation": {
+      "title": "QuestionBankValidation",
+      "description": "Deterministic schema, evaluator, syllabus mapping, and hint leak-guard validation results.",
+      "type": "object",
+      "properties": {
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "objectiveId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "isValid": { "type": "boolean" },
+        "hasWarnings": { "type": "boolean" },
+        "errorCount": { "type": "number" },
+        "warningCount": { "type": "number" },
+        "evaluatorSmokePassed": { "type": "boolean" },
+        "checkedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["questionId", "objectiveId", "isValid", "hasWarnings", "errorCount", "warningCount", "evaluatorSmokePassed", "checkedAt"]
+    },
+    "QuestionBankWorkedExample": {
+      "title": "QuestionBankWorkedExample",
+      "description": "Instructional worked examples tracked separately from practice/assessment question counts.",
+      "type": "object",
+      "properties": {
+        "workedExampleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "objectiveId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cohort": { "type": "string", "enum": ["P1", "P2", "P3", "P4", "P5_Standard", "P5_Foundation", "P6_Standard", "P6_Foundation"] },
+        "problem": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "finalAnswer": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "publicationStatus": { "type": "string", "enum": ["unpublished_draft", "published", "retired", "superseded"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["workedExampleId", "objectiveId", "cohort", "problem", "finalAnswer", "publicationStatus", "createdAt", "updatedAt"]
+    },
+    "QuestionBankMigration": {
+      "title": "QuestionBankMigration",
+      "description": "Idempotent migration and reconciliation run report.",
+      "type": "object",
+      "properties": {
+        "runId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dryRun": { "type": "boolean" },
+        "executedAt": { "type": "string", "format": "date-time" },
+        "schemaVersion": { "type": "string", "enum": ["1.0.0"] }
+      },
+      "required": ["runId", "dryRun", "executedAt", "schemaVersion"]
+    },
+    "QuestionBankJob": {
+      "title": "QuestionBankJob",
+      "description": "Protected server-side question generation/validation job record (admin/server only).",
+      "type": "object",
+      "properties": {
+        "jobId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["queued", "running", "completed", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["jobId", "status", "createdAt"]
+    },
+    "QuestionBankUsageLedger": {
+      "title": "QuestionBankUsageLedger",
+      "description": "Protected server-side usage and cost ledger entry (admin/server only).",
+      "type": "object",
+      "properties": {
+        "entryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["entryId", "createdAt"]
+    },
+    "QuestionBankEmbedding": {
+      "title": "QuestionBankEmbedding",
+      "description": "Server-only vector embedding storage (explicitly denied to all client SDKs).",
+      "type": "object",
+      "properties": {
+        "embeddingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" }
+      },
+      "required": ["embeddingId", "questionId"]
     }
   },
   "firestore": {
@@ -309,6 +450,42 @@
     "/auditLogs/{logId}": {
       "schema": { "$ref": "#/entities/AuditLog" },
       "description": "Append-only audit trail for reviewer and administrator governance actions."
+    },
+    "/questionBankPublic/{questionId}": {
+      "schema": { "$ref": "#/entities/QuestionBankPublic" },
+      "description": "Student-safe published question bank records (no answer keys, evaluators, or reviewer notes); writable strictly server-side."
+    },
+    "/questionBankConfidential/{questionId}": {
+      "schema": { "$ref": "#/entities/QuestionBankConfidential" },
+      "description": "Confidential answer keys, evaluator specs, worked solutions, and internal governance metadata; readable only by reviewers/admins and writable strictly server-side."
+    },
+    "/questionBankVersions/{versionDocId}": {
+      "schema": { "$ref": "#/entities/QuestionBankVersion" },
+      "description": "Immutable versioned snapshots of canonical question bank entries; readable only by reviewers/admins and writable strictly server-side."
+    },
+    "/questionBankValidation/{questionId}": {
+      "schema": { "$ref": "#/entities/QuestionBankValidation" },
+      "description": "Validation diagnostics and hint leak-guard records; readable only by reviewers/admins and writable strictly server-side."
+    },
+    "/questionBankWorkedExamples/{workedExampleId}": {
+      "schema": { "$ref": "#/entities/QuestionBankWorkedExample" },
+      "description": "Worked examples catalog separated from practice/assessment question counts."
+    },
+    "/questionBankMigrations/{runId}": {
+      "schema": { "$ref": "#/entities/QuestionBankMigration" },
+      "description": "Idempotent migration and reconciliation reports; readable only by reviewers/admins and writable strictly server-side."
+    },
+    "/questionBankJobs/{jobId}": {
+      "schema": { "$ref": "#/entities/QuestionBankJob" },
+      "description": "Protected background question-bank jobs (admin/server only)."
+    },
+    "/questionBankUsageLedger/{entryId}": {
+      "schema": { "$ref": "#/entities/QuestionBankUsageLedger" },
+      "description": "Protected question-bank usage/cost ledger (admin/server only)."
+    },
+    "/questionBankEmbeddings/{embeddingId}": {
+      "schema": { "$ref": "#/entities/QuestionBankEmbedding" },
+      "description": "Server-only vector embeddings (client access completely denied)."
     }
   }
 }

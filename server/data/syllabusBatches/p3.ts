@@ -1,4 +1,4 @@
-import type { LearningObjective } from '../../types/domain';
+import type { LearningObjective } from '../../../src/types/domain';
 import { buildSyllabusLesson } from './lessonFactory';
 
 const D_P3 = {

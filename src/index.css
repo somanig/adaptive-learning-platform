@@ -1,25 +1,121 @@
 @import "tailwindcss";
 
 @theme {
+  /* Typography */
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Brand & Learning Palette */
+  --color-sky: #55B9F5;
+  --color-sky-soft: #E8F6FE;
+  --color-sky-ink: #0B5582;
+
+  --color-turquoise: #40CDB5;
+  --color-turquoise-soft: #E4FAF5;
+  --color-turquoise-ink: #0A6355;
+
+  --color-sunny: #FFD45C;
+  --color-sunny-soft: #FFF7DE;
+  --color-sunny-ink: #7A4F00;
+
+  --color-coral: #FF887D;
+  --color-coral-soft: #FFEFED;
+  --color-coral-ink: #992C22;
+
+  --color-lavender: #A995F5;
+  --color-lavender-soft: #EEE8FF;
+  --color-lavender-ink: #46329B;
+
+  --color-fresh: #7BCF91;
+  --color-fresh-soft: #E9F9EE;
+  --color-fresh-ink: #1B6435;
+
+  --color-peach: #FFE1CC;
+  --color-peach-soft: #FFF1E6;
+  --color-peach-ink: #824016;
+
+  --color-lilac: #EEE8FF;
+  --color-warm-white: #FFFCF6;
+
+  /* Accessible Neutral Text & Surfaces */
+  --color-ink: #182230;
+  --color-ink-muted: #4B5B70;
+  --color-ink-subtle: #64748B;
+  --color-border-soft: #E5E0D5;
+  --color-border-sky: #BFE3FB;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
+    background-color: var(--color-warm-white);
+    color: var(--color-ink);
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     text-wrap: balance;
+    color: var(--color-ink);
+  }
+
+  /* Clear, accessible keyboard focus indicator across all interactive elements */
+  :focus-visible {
+    outline: 2.5px solid #0B6FA8;
+    outline-offset: 2px;
+  }
+
+  /* Friendly accessible range sliders (MathVisualStudio & Admin weights) */
+  input[type="range"] {
+    accent-color: #0E7FB8;
+    height: 0.45rem;
+    border-radius: 9999px;
+    cursor: pointer;
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Soft single-elevation card shadows tuned to warm white surface */
+.shadow-card {
+  box-shadow: 0 2px 10px -2px rgba(24, 34, 48, 0.06), 0 1px 2px 0 rgba(24, 34, 48, 0.04);
+}
+
+.shadow-card-hover {
+  box-shadow: 0 8px 24px -6px rgba(24, 34, 48, 0.09), 0 2px 6px -1px rgba(24, 34, 48, 0.04);
+}
+
+.shadow-hero {
+  box-shadow: 0 12px 32px -12px rgba(11, 85, 130, 0.16), 0 2px 8px -2px rgba(24, 34, 48, 0.05);
+}
+
+/* Gentle, subtle entrance for panel switches */
+@keyframes softRise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-rise {
+  animation: softRise 0.24s ease-out both;
+}
+
+/* Hide scrollbars cleanly on horizontal mobile tab bars while preserving scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

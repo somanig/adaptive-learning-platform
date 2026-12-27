@@ -19,6 +19,17 @@ import type {
   StudentResponse,
   TaskPurpose,
 } from '../types/domain';
+import type {
+  DifficultyBand,
+  QuestionFormat,
+  StudentDeliveredQuestion,
+} from '../types/questionBank';
+import {
+  QuestionRepository,
+  defaultQuestionRepository,
+  inferTargetDifficultyBand,
+  toEvidencePracticeItemShell,
+} from './questionRepository';
 
 export const EMPTY_CRITERIA: EvidenceCriteriaStatus = {
   sufficientEvidence: false,
@@ -159,8 +170,10 @@ export interface StateUpdateInput {
   correct: boolean;
   isSkipped?: boolean;
   isInvalidFormat?: boolean;
+  isUnavailable?: boolean;
   hintsUsed: number;
   maxHintLevel?: HintLevel;
+  retries?: number;
   misconceptionCode?: string;
   evidenceGroupId: string;
   spacedReviewDays?: number;
@@ -173,6 +186,7 @@ export interface StateUpdateInput {
  * Enforces:
  * - Single correct response never sets demonstrated_independently
  * - Skip or invalid format never counts as failure
+ * - Unavailable server evaluation never alters learning state
  * - Hint use records supported performance, never negative verdict
  * - Correlated retries sharing evidenceGroupId do not inflate distinctEvidenceGroups
  * - Failed retention check preserves hasHistoricalDemonstration: true and appends history
@@ -200,6 +214,11 @@ export function updateObjectiveLearningState(input: StateUpdateInput): Objective
       }
     : createEmptyProgress(input.objectiveId, nowIso);
 
+  // Unavailable server evaluator: return prior progress completely untouched
+  if (input.isUnavailable) {
+    return prev;
+  }
+
   // Skip or invalid input: record event count neutrally without degrading learning state
   if (input.isSkipped || input.isInvalidFormat) {
     return {
@@ -211,10 +230,13 @@ export function updateObjectiveLearningState(input: StateUpdateInput): Objective
   }
 
   const supportLevel: HintLevel = input.maxHintLevel ?? (input.hintsUsed > 0 ? Math.min(4, input.hintsUsed) as HintLevel : 0);
+  // Any hint usage (count > 0 or maxHintLevel > 0) demotes the attempt to supported
+  // performance so hint-assisted independent/transfer/retention responses (e.g. p6s_alg_i1)
+  // never count toward independent mastery evidence.
   const isIndependentAttempt =
     (input.mode === 'independent' || input.mode === 'transfer' || input.mode === 'retention') &&
     input.hintsUsed === 0 &&
-    supportLevel <= 1;
+    supportLevel === 0;
 
   // Correlated retry grouping (WS03 §12.3): only add new evidenceGroupId if unseen
   const groupSet = new Set(prev.evidenceGroupIds);
@@ -224,21 +246,26 @@ export function updateObjectiveLearningState(input: StateUpdateInput): Objective
   }
   const evidenceGroupIds = Array.from(groupSet);
 
-  const guidedTotal = prev.guidedTotal + (input.mode === 'guided' || (input.mode === 'diagnostic' && !isIndependentAttempt) ? 1 : 0);
-  const guidedCorrect = prev.guidedCorrect + ((input.mode === 'guided' || (input.mode === 'diagnostic' && !isIndependentAttempt)) && input.correct ? 1 : 0);
+  const isGuidedOrSupported = input.mode === 'guided' || !isIndependentAttempt;
+
+  const guidedTotal = prev.guidedTotal + (isGuidedOrSupported ? 1 : 0);
+  const guidedCorrect = prev.guidedCorrect + (isGuidedOrSupported && input.correct ? 1 : 0);
 
   const independentTotal =
     prev.independentTotal +
-    (input.mode === 'independent' || (input.mode === 'diagnostic' && isIndependentAttempt) ? 1 : 0);
+    ((input.mode === 'independent' || input.mode === 'diagnostic') && isIndependentAttempt ? 1 : 0);
   const independentCorrect =
     prev.independentCorrect +
-    ((input.mode === 'independent' || (input.mode === 'diagnostic' && isIndependentAttempt)) && input.correct ? 1 : 0);
+    ((input.mode === 'independent' || input.mode === 'diagnostic') && isIndependentAttempt && input.correct ? 1 : 0);
 
-  const transferTotal = prev.transferTotal + (input.mode === 'transfer' ? 1 : 0);
-  const transferCorrect = prev.transferCorrect + (input.mode === 'transfer' && input.correct ? 1 : 0);
+  const transferTotal = prev.transferTotal + (input.mode === 'transfer' && isIndependentAttempt ? 1 : 0);
+  const transferCorrect =
+    prev.transferCorrect + (input.mode === 'transfer' && isIndependentAttempt && input.correct ? 1 : 0);
 
-  const retentionTotal = prev.retentionTotal + (input.mode === 'retention' ? 1 : 0);
-  const retentionCorrect = prev.retentionCorrect + (input.mode === 'retention' && input.correct ? 1 : 0);
+  const retentionTotal =
+    prev.retentionTotal + (input.mode === 'retention' && isIndependentAttempt ? 1 : 0);
+  const retentionCorrect =
+    prev.retentionCorrect + (input.mode === 'retention' && isIndependentAttempt && input.correct ? 1 : 0);
 
   const attempts = prev.attempts + 1;
   const hintsUsed = prev.hintsUsed + Math.max(0, input.hintsUsed);
@@ -402,7 +429,14 @@ export function evaluateUpdatedProgress(
 export interface DiagnosticTaskSelection {
   objective: LearningObjective;
   item: PracticeItem;
+  question: StudentDeliveredQuestion;
   stage: 'broad' | 'targeted';
+}
+
+export interface DiagnosticSelectionOptions {
+  repository?: QuestionRepository;
+  exposedQuestionIds?: string[];
+  recentVariantFamilies?: string[];
 }
 
 export function selectDiagnosticItems(
@@ -410,45 +444,47 @@ export function selectDiagnosticItems(
   pathway: Pathway,
   progressMap: Record<string, ObjectiveProgressRecord>,
   maxBroad = 3,
+  options: DiagnosticSelectionOptions = {},
 ): DiagnosticTaskSelection[] {
-  const pool = CURRICULUM_OBJECTIVES.filter((o) => o.level === level && o.pathway === pathway);
-  const selected: DiagnosticTaskSelection[] = [];
-  const usedObjIds = new Set<string>();
+  const repo = options.repository ?? defaultQuestionRepository;
+  const delivered = repo.selectDiagnosticQuestionsSync({
+    level,
+    pathway,
+    progressMap,
+    maxBroad,
+    exposedQuestionIds: options.exposedQuestionIds,
+    recentVariantFamilies: options.recentVariantFamilies,
+  });
+  return delivered.map((entry) => ({
+    objective: entry.objective,
+    item: toEvidencePracticeItemShell(entry.question),
+    question: entry.question,
+    stage: entry.stage,
+  }));
+}
 
-  // Stage A: Broad sampling across distinct strands
-  const seenStrands = new Set<string>();
-  for (const obj of pool) {
-    if (selected.length >= maxBroad) break;
-    if (progressMap[obj.id]?.status === 'demonstrated_independently') continue;
-    if (!seenStrands.has(obj.strand) && obj.guidedItems[0]) {
-      selected.push({ objective: obj, item: obj.guidedItems[0], stage: 'broad' });
-      usedObjIds.add(obj.id);
-      seenStrands.add(obj.strand);
-    }
-  }
-
-  // Fill remaining broad slots from same grade/pathway
-  for (const obj of pool) {
-    if (selected.length >= maxBroad) break;
-    if (usedObjIds.has(obj.id) || !obj.guidedItems[0]) continue;
-    selected.push({ objective: obj, item: obj.guidedItems[0], stage: 'broad' });
-    usedObjIds.add(obj.id);
-  }
-
-  // Stage B: Targeted follow-up on 1 key prerequisite if needed
-  for (const obj of pool) {
-    if (selected.length >= maxBroad + 1) break;
-    for (const preId of obj.prerequisites) {
-      const preObj = getObjectiveById(preId);
-      if (preObj && !usedObjIds.has(preObj.id) && !progressMap[preObj.id] && preObj.guidedItems[0]) {
-        selected.push({ objective: preObj, item: preObj.guidedItems[0], stage: 'targeted' });
-        usedObjIds.add(preObj.id);
-        break;
-      }
-    }
-  }
-
-  return selected;
+export async function selectDiagnosticItemsAsync(
+  level: GradeLevel,
+  pathway: Pathway,
+  progressMap: Record<string, ObjectiveProgressRecord>,
+  maxBroad = 3,
+  options: DiagnosticSelectionOptions = {},
+): Promise<DiagnosticTaskSelection[]> {
+  const repo = options.repository ?? defaultQuestionRepository;
+  const delivered = await repo.selectDiagnosticQuestions({
+    level,
+    pathway,
+    progressMap,
+    maxBroad,
+    exposedQuestionIds: options.exposedQuestionIds,
+    recentVariantFamilies: options.recentVariantFamilies,
+  });
+  return delivered.map((entry) => ({
+    objective: entry.objective,
+    item: toEvidencePracticeItemShell(entry.question),
+    question: entry.question,
+    stage: entry.stage,
+  }));
 }
 
 // ---------- WS06 §8: 9-Step Deterministic Recommendation Pipeline ----------
@@ -457,7 +493,17 @@ export interface SessionContext {
   pathway: Pathway;
   elapsedMinutes?: number;
   recentVariantFamilies?: string[];
+  exposedQuestionIds?: string[];
+  recentFormats?: QuestionFormat[];
+  preferredDifficultyBand?: DifficultyBand;
   priorityStrand?: string;
+  repository?: QuestionRepository;
+}
+
+function toAvailablePurposes(byPurpose: Record<TaskPurpose, number>): TaskPurpose[] {
+  return (Object.entries(byPurpose) as [TaskPurpose, number][])
+    .filter(([, count]) => count > 0)
+    .map(([purpose]) => purpose);
 }
 
 export function runRecommendationPipeline(
@@ -466,6 +512,7 @@ export function runRecommendationPipeline(
   config: AdaptiveConfig,
 ): AdaptiveRecommendation {
   const recId = `rec_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+  const repo = sessionCtx.repository ?? defaultQuestionRepository;
   const weights = config.proposalWeights ?? {
     wMisconception: 100,
     wReviewDue: 70,
@@ -515,9 +562,10 @@ export function runRecommendationPipeline(
     return undefined;
   };
 
-  // Step 4: Score candidates using configurable engineering proposal weights
+  // Step 4: Score candidates using configurable proposal weights + published bank availability
   const scored = effectivePool.map((obj) => {
     const p = progressMap[obj.id];
+    const poolCoverage = repo.getObjectivePoolCoverageSync(obj.id, obj.level, obj.pathway);
     let score = 0;
     let ruleId = 'RULE_NEXT_NEW';
 
@@ -541,7 +589,9 @@ export function runRecommendationPipeline(
       ruleId = 'RULE_SPACED_REVISIT';
     }
 
-    return { obj, prog: p, score, ruleId };
+    // Prioritise objectives that have verified, published student-safe questions ready.
+    const eligibilityBoost = poolCoverage.hasAnyPublished ? 200 : 0;
+    return { obj, prog: p, score: score + eligibilityBoost, ruleId, poolCoverage };
   });
 
   // Step 8 deterministic tie-breaking by score desc, then objective code asc
@@ -550,43 +600,82 @@ export function runRecommendationPipeline(
   // Step 5: Select target objective & pedagogical purpose
   const winner = scored[0];
   const { obj: targetObj, prog: p, ruleId } = winner;
-  const bridgeObj = p && p.misconceptionTags.length > 0 ? missingPrerequisiteFor(targetObj) : undefined;
+  const recentFamilies = (sessionCtx.recentVariantFamilies ?? []).slice(-weights.varietyWindow);
+  const exposedIds = sessionCtx.exposedQuestionIds ?? [];
+  const recentFormats = sessionCtx.recentFormats ?? [];
+  const targetDifficultyBand =
+    sessionCtx.preferredDifficultyBand ?? inferTargetDifficultyBand(p);
 
+  const bridgeObj = p && p.misconceptionTags.length > 0 ? missingPrerequisiteFor(targetObj) : undefined;
   if (bridgeObj) {
-    return {
-      recommendationId: recId,
-      objective: bridgeObj,
-      selectedTask: bridgeObj.guidedItems[0],
-      reasonType: 'prerequisite_bridge',
-      studentPurposeLabel: 'Revisit',
-      ruleId: 'RULE_PREREQ_BRIDGE',
-      configVersion: config.configVersion,
-      slpAlgorithmVersion: config.slpAlgorithmVersion,
-      candidatesEvaluated: scored.length,
-      headline: `Bridge prerequisite: ${bridgeObj.title}`,
-      studentHeadline: `Quick warm-up: ${bridgeObj.title}`,
-      rationale: `WS02 §8.4 bridge-return-verify: targeted check on ${bridgeObj.code} before returning to ${targetObj.code}.`,
-      studentRationale: 'A quick look at this connected idea will make the next activity feel much clearer.',
-      estimatedMinutes: Math.max(6, Math.round(bridgeObj.estimatedMinutes * 0.6)),
-      prerequisiteBridgeId: targetObj.id,
-    };
+    const bridgeSelection = repo.selectQuestionForContextSync({
+      level: bridgeObj.level,
+      pathway: bridgeObj.pathway,
+      objectiveId: bridgeObj.id,
+      desiredPurpose: 'guided_practice',
+      allowPurposeFallback: true,
+      progress: progressMap[bridgeObj.id],
+      preferredDifficultyBand: inferTargetDifficultyBand(progressMap[bridgeObj.id]),
+      exposedQuestionIds: exposedIds,
+      recentVariantFamilies: recentFamilies,
+      recentFormats,
+    });
+    if (bridgeSelection.poolCoverage.hasAnyPublished && bridgeSelection.question) {
+      return {
+        recommendationId: recId,
+        objective: bridgeObj,
+        selectedQuestion: bridgeSelection.question,
+        selectedTask: toEvidencePracticeItemShell(bridgeSelection.question),
+        targetDifficultyBand: inferTargetDifficultyBand(progressMap[bridgeObj.id]),
+        poolAvailability: {
+          hasPublishedTasks: true,
+          availablePurposes: toAvailablePurposes(bridgeSelection.poolCoverage.byPurpose),
+        },
+        reasonType: 'prerequisite_bridge',
+        studentPurposeLabel: 'Revisit',
+        ruleId: 'RULE_PREREQ_BRIDGE',
+        configVersion: config.configVersion,
+        slpAlgorithmVersion: config.slpAlgorithmVersion,
+        candidatesEvaluated: scored.length,
+        headline: `Bridge prerequisite: ${bridgeObj.title}`,
+        studentHeadline: `Quick warm-up: ${bridgeObj.title}`,
+        rationale: `WS02 §8.4 bridge-return-verify: targeted check on ${bridgeObj.code} before returning to ${targetObj.code}.`,
+        studentRationale: 'A quick look at this connected idea will make the next activity feel much clearer.',
+        estimatedMinutes: Math.max(6, Math.round(bridgeObj.estimatedMinutes * 0.6)),
+        prerequisiteBridgeId: targetObj.id,
+      };
+    }
   }
 
-  // Step 6: Task selection avoiding recent variant families where alternatives exist
-  const recentSet = new Set((sessionCtx.recentVariantFamilies ?? []).slice(-weights.varietyWindow));
-  const pickFresh = (candidates: (PracticeItem | undefined)[]): PracticeItem | undefined => {
-    const valid = candidates.filter((c): c is PracticeItem => Boolean(c));
-    return valid.find((c) => !recentSet.has(c.variantFamilyId)) ?? valid[0];
-  };
+  const pickRepoQuestion = (desiredPurpose: TaskPurpose, bandOverride?: DifficultyBand) =>
+    repo.selectQuestionForContextSync({
+      level: targetObj.level,
+      pathway: targetObj.pathway,
+      objectiveId: targetObj.id,
+      desiredPurpose,
+      allowPurposeFallback: true,
+      progress: p,
+      preferredDifficultyBand: bandOverride ?? targetDifficultyBand,
+      exposedQuestionIds: exposedIds,
+      recentVariantFamilies: recentFamilies,
+      recentFormats,
+    });
 
   if (ruleId === 'RULE_MISCONCEPTION_INTERVENTION') {
     const miscCode = p?.misconceptionTags[0];
     const miscObj = targetObj.commonMisconceptions.find((m) => m.code === miscCode);
-    const task = pickFresh([targetObj.guidedItems[0], targetObj.independentItems[0]]);
+    const selection = pickRepoQuestion('guided_practice', 'foundational');
     return {
       recommendationId: recId,
       objective: targetObj,
-      selectedTask: task,
+      selectedQuestion: selection.question ?? undefined,
+      selectedTask: selection.question ? toEvidencePracticeItemShell(selection.question) : undefined,
+      targetDifficultyBand: 'foundational',
+      poolAvailability: {
+        hasPublishedTasks: selection.poolCoverage.hasAnyPublished,
+        availablePurposes: toAvailablePurposes(selection.poolCoverage.byPurpose),
+        insufficientPoolMessage: selection.insufficientPoolReason,
+      },
       reasonType: 'remediation',
       studentPurposeLabel: 'Practise',
       ruleId,
@@ -598,18 +687,27 @@ export function runRecommendationPipeline(
       rationale: miscObj
         ? `Simulated WS06 proposal rule (${ruleId}): provisional hypothesis "${miscObj.title}" observed in adult view. Offer guided visual recap.`
         : `Simulated WS06 proposal rule (${ruleId}): additional guided practice recommended before independent verification.`,
-      studentRationale: 'Let us explore the visual model together and try another example step by step.',
+      studentRationale: selection.poolCoverage.hasAnyPublished
+        ? 'Let us explore the visual model together and try another example step by step.'
+        : 'Explore the interactive visual model and worked example for this topic while practice questions are being prepared.',
       estimatedMinutes: targetObj.estimatedMinutes,
       activeMisconception: miscObj?.title,
     };
   }
 
   if (ruleId === 'RULE_RETENTION_DUE' || ruleId === 'RULE_REFRESH_NEEDED' || ruleId === 'RULE_SPACED_REVISIT') {
-    const task = pickFresh([targetObj.retentionItem, targetObj.transferItem, targetObj.independentItems[0]]);
+    const selection = pickRepoQuestion('retention_check');
     return {
       recommendationId: recId,
       objective: targetObj,
-      selectedTask: task,
+      selectedQuestion: selection.question ?? undefined,
+      selectedTask: selection.question ? toEvidencePracticeItemShell(selection.question) : undefined,
+      targetDifficultyBand,
+      poolAvailability: {
+        hasPublishedTasks: selection.poolCoverage.hasAnyPublished,
+        availablePurposes: toAvailablePurposes(selection.poolCoverage.byPurpose),
+        insufficientPoolMessage: selection.insufficientPoolReason,
+      },
       reasonType: 'retention_check',
       studentPurposeLabel: 'Revisit',
       ruleId,
@@ -619,17 +717,26 @@ export function runRecommendationPipeline(
       headline: `Spaced revisit: ${targetObj.title}`,
       studentHeadline: `Revisit ${targetObj.title}`,
       rationale: `Simulated WS06 proposal rule (${ruleId}): scheduled retrieval keeps earlier demonstrated learning durable.`,
-      studentRationale: 'Let us do a short revisit to keep this idea fresh in memory.',
+      studentRationale: selection.poolCoverage.hasAnyPublished
+        ? 'Let us do a short revisit to keep this idea fresh in memory.'
+        : 'Revisit the visual model and worked example to keep this idea fresh.',
       estimatedMinutes: Math.max(5, Math.round(targetObj.estimatedMinutes * 0.6)),
     };
   }
 
   if (ruleId === 'RULE_INDEPENDENT_CHECK') {
-    const task = pickFresh([targetObj.independentItems[0]]);
+    const selection = pickRepoQuestion('independent_check');
     return {
       recommendationId: recId,
       objective: targetObj,
-      selectedTask: task,
+      selectedQuestion: selection.question ?? undefined,
+      selectedTask: selection.question ? toEvidencePracticeItemShell(selection.question) : undefined,
+      targetDifficultyBand,
+      poolAvailability: {
+        hasPublishedTasks: selection.poolCoverage.hasAnyPublished,
+        availablePurposes: toAvailablePurposes(selection.poolCoverage.byPurpose),
+        insufficientPoolMessage: selection.insufficientPoolReason,
+      },
       reasonType: 'independent_check',
       studentPurposeLabel: 'Try independently',
       ruleId,
@@ -639,17 +746,26 @@ export function runRecommendationPipeline(
       headline: `Independent check: ${targetObj.title}`,
       studentHeadline: `Try ${targetObj.title} on your own`,
       rationale: `Simulated WS06 proposal rule (${ruleId}): guided observations are steady; offer a fresh unassisted task.`,
-      studentRationale: 'You have practised with hints — try a fresh question on your own when ready.',
+      studentRationale: selection.poolCoverage.hasAnyPublished
+        ? 'You have practised with hints — try a fresh question on your own when ready.'
+        : 'Review the visual model and worked example while independent questions are being prepared.',
       estimatedMinutes: Math.max(5, Math.round(targetObj.estimatedMinutes * 0.5)),
     };
   }
 
   if (ruleId === 'RULE_TRANSFER_CHECK') {
-    const task = pickFresh([targetObj.transferItem, targetObj.independentItems[0]]);
+    const selection = pickRepoQuestion('transfer');
     return {
       recommendationId: recId,
       objective: targetObj,
-      selectedTask: task,
+      selectedQuestion: selection.question ?? undefined,
+      selectedTask: selection.question ? toEvidencePracticeItemShell(selection.question) : undefined,
+      targetDifficultyBand,
+      poolAvailability: {
+        hasPublishedTasks: selection.poolCoverage.hasAnyPublished,
+        availablePurposes: toAvailablePurposes(selection.poolCoverage.byPurpose),
+        insufficientPoolMessage: selection.insufficientPoolReason,
+      },
       reasonType: 'transfer_check',
       studentPurposeLabel: 'New challenge',
       ruleId,
@@ -659,17 +775,26 @@ export function runRecommendationPipeline(
       headline: `Transfer check: ${targetObj.title}`,
       studentHeadline: `Try a new story with ${targetObj.title}`,
       rationale: `Simulated WS06 proposal rule (${ruleId}): check application in an unfamiliar context before confirming independent demonstration.`,
-      studentRationale: 'See how this same idea works in a fresh, everyday setting.',
+      studentRationale: selection.poolCoverage.hasAnyPublished
+        ? 'See how this same idea works in a fresh, everyday setting.'
+        : 'Explore the visual concept and worked example while new challenges are being prepared.',
       estimatedMinutes: Math.max(6, Math.round(targetObj.estimatedMinutes * 0.6)),
     };
   }
 
   if (ruleId === 'RULE_ACTIVE_SCAFFOLD') {
-    const task = pickFresh([targetObj.guidedItems[0]]);
+    const selection = pickRepoQuestion('guided_practice');
     return {
       recommendationId: recId,
       objective: targetObj,
-      selectedTask: task,
+      selectedQuestion: selection.question ?? undefined,
+      selectedTask: selection.question ? toEvidencePracticeItemShell(selection.question) : undefined,
+      targetDifficultyBand,
+      poolAvailability: {
+        hasPublishedTasks: selection.poolCoverage.hasAnyPublished,
+        availablePurposes: toAvailablePurposes(selection.poolCoverage.byPurpose),
+        insufficientPoolMessage: selection.insufficientPoolReason,
+      },
       reasonType: 'guided_practice',
       studentPurposeLabel: 'Practise',
       ruleId,
@@ -679,16 +804,25 @@ export function runRecommendationPipeline(
       headline: `Continue guided practice: ${targetObj.title}`,
       studentHeadline: `Continue ${targetObj.title}`,
       rationale: `Simulated WS06 proposal rule (${ruleId}): continue supported learning until ready for an independent check.`,
-      studentRationale: 'Pick up right where you left off with visual steps and optional clues.',
+      studentRationale: selection.poolCoverage.hasAnyPublished
+        ? 'Pick up right where you left off with visual steps and optional clues.'
+        : 'Explore the visual model and step-by-step worked example while practice questions are being prepared.',
       estimatedMinutes: targetObj.estimatedMinutes,
     };
   }
 
-  const task = pickFresh([targetObj.guidedItems[0]]);
+  const selection = pickRepoQuestion('guided_practice');
   return {
     recommendationId: recId,
     objective: targetObj,
-    selectedTask: task,
+    selectedQuestion: selection.question ?? undefined,
+    selectedTask: selection.question ? toEvidencePracticeItemShell(selection.question) : undefined,
+    targetDifficultyBand,
+    poolAvailability: {
+      hasPublishedTasks: selection.poolCoverage.hasAnyPublished,
+      availablePurposes: toAvailablePurposes(selection.poolCoverage.byPurpose),
+      insufficientPoolMessage: selection.insufficientPoolReason,
+    },
     reasonType: 'next_ready',
     studentPurposeLabel: 'Learn',
     ruleId,
@@ -697,10 +831,24 @@ export function runRecommendationPipeline(
     candidatesEvaluated: scored.length,
     headline: `Next ready lesson: ${targetObj.title}`,
     studentHeadline: `Explore ${targetObj.title}`,
-    rationale: `Simulated WS06 proposal rule (${ruleId}): next unassessed objective for ${sessionCtx.grade} ${sessionCtx.pathway}.`,
-    studentRationale: 'A clear next topic with a visual model, worked example, and gentle practice.',
+    rationale: selection.poolCoverage.hasAnyPublished
+      ? `Simulated WS06 proposal rule (${ruleId}): next unassessed objective for ${sessionCtx.grade} ${sessionCtx.pathway}.`
+      : `Simulated WS06 proposal rule (${ruleId}): visual concept & worked example ready for ${sessionCtx.grade} ${sessionCtx.pathway} (interactive practice questions pending review).`,
+    studentRationale: selection.poolCoverage.hasAnyPublished
+      ? 'A clear next topic with a visual model, worked example, and gentle practice.'
+      : 'A clear next topic with an interactive visual model and step-by-step worked example — practice questions are still being prepared.',
     estimatedMinutes: targetObj.estimatedMinutes,
   };
+}
+
+export async function runRecommendationPipelineAsync(
+  sessionCtx: SessionContext,
+  progressMap: Record<string, ObjectiveProgressRecord>,
+  config: AdaptiveConfig,
+): Promise<AdaptiveRecommendation> {
+  const repo = sessionCtx.repository ?? defaultQuestionRepository;
+  await repo.preloadCohortCache(sessionCtx.grade, sessionCtx.pathway);
+  return runRecommendationPipeline({ ...sessionCtx, repository: repo }, progressMap, config);
 }
 
 export function selectNextObjective(
@@ -709,8 +857,26 @@ export function selectNextObjective(
   progressMap: Record<string, ObjectiveProgressRecord>,
   config: AdaptiveConfig,
   priorityStrand?: string,
+  options?: {
+    exposedQuestionIds?: string[];
+    recentVariantFamilies?: string[];
+    recentFormats?: QuestionFormat[];
+    repository?: QuestionRepository;
+  },
 ): AdaptiveRecommendation {
-  return runRecommendationPipeline({ grade: level, pathway, priorityStrand }, progressMap, config);
+  return runRecommendationPipeline(
+    {
+      grade: level,
+      pathway,
+      priorityStrand,
+      exposedQuestionIds: options?.exposedQuestionIds,
+      recentVariantFamilies: options?.recentVariantFamilies,
+      recentFormats: options?.recentFormats,
+      repository: options?.repository,
+    },
+    progressMap,
+    config,
+  );
 }
 
 // ---------- WS05 §8: 6-Layer Immutable Evidence Builder ----------
@@ -719,6 +885,7 @@ export function build6LayerEvidenceBundle(params: {
   idempotencyKey: string;
   objectiveId: string;
   item: PracticeItem;
+  deliveredQuestion?: StudentDeliveredQuestion;
   mode: 'guided' | 'independent' | 'diagnostic' | 'transfer' | 'retention';
   rawInput: string;
   outcome: 'correct' | 'incorrect' | 'skipped' | 'invalid_format' | 'partial';
@@ -727,7 +894,12 @@ export function build6LayerEvidenceBundle(params: {
   feedback: string;
   isSkipped: boolean;
   isInvalidFormat: boolean;
+  hintsUsed?: number;
   hintLevelUsed: HintLevel;
+  retries?: number;
+  deliveredAt?: string;
+  evaluatorVersion?: string;
+  evaluatorId?: string;
   misconceptionCode: string;
   ruleVersion: string;
   nowIso?: string;
@@ -743,18 +915,38 @@ export function build6LayerEvidenceBundle(params: {
   const responseId = `resp_${suffix}`;
   const evaluationId = `eval_${suffix}`;
   const evidenceId = `ev_${suffix}`;
-  const purpose: TaskPurpose = params.item.purpose;
+  const q = params.deliveredQuestion;
+  const purpose: TaskPurpose = q?.purpose ?? params.item.purpose;
+  const evaluatorVersion = params.evaluatorVersion ?? params.item.evaluator.evaluatorVersion;
+  const evaluatorId = params.evaluatorId ?? params.item.evaluator.evaluatorId;
+  const hintsUsedCount = Math.max(0, params.hintsUsed ?? (params.hintLevelUsed > 0 ? 1 : 0));
+  const retriesCount = Math.max(0, params.retries ?? 0);
+  const effectiveDeliveredAt = params.deliveredAt ?? q?.deliveredAt;
+  const questionId = q?.questionId ?? params.item.id;
+  const questionVersion = q?.questionVersion;
+  const officialTopicId = q?.officialTopicId;
+  const cohort = q?.cohort;
+  const difficulty = q?.difficulty ?? params.item.difficulty;
+  const difficultyVersion = q?.difficultyVersion;
 
   const response: StudentResponse = {
     responseId,
     idempotencyKey: params.idempotencyKey,
     sessionId: params.sessionId,
     objectiveId: params.objectiveId,
-    taskId: params.item.id,
-    taskVersionId: params.item.taskVersionId,
-    evaluatorVersion: params.item.evaluator.evaluatorVersion,
+    taskId: questionId,
+    taskVersionId: q?.taskVersionId ?? params.item.taskVersionId,
+    questionId,
+    questionVersion,
+    officialTopicId,
+    cohort,
+    difficulty,
+    difficultyVersion,
+    deliveredAt: effectiveDeliveredAt,
+    retries: retriesCount,
+    evaluatorVersion,
     mode: params.mode,
-    interactionType: params.item.interactionType as InteractionType,
+    interactionType: (q?.format ?? params.item.interactionType) as InteractionType,
     rawInput: params.rawInput,
     isSkipped: params.isSkipped,
     isInvalidFormat: params.isInvalidFormat,
@@ -783,8 +975,8 @@ export function build6LayerEvidenceBundle(params: {
   const evaluation: EvaluationResult = {
     evaluationId,
     responseId,
-    evaluatorId: params.item.evaluator.evaluatorId,
-    evaluatorVersion: params.item.evaluator.evaluatorVersion,
+    evaluatorId,
+    evaluatorVersion,
     outcome: params.outcome,
     score: params.score,
     normalizedValue: params.normalizedValue,
@@ -793,22 +985,38 @@ export function build6LayerEvidenceBundle(params: {
     createdAt: nowIso,
   };
 
+  const variantFamilyId = q?.variantFamilyId ?? params.item.variantFamilyId;
+  const isIndependent =
+    (params.mode === 'independent' || params.mode === 'transfer' || params.mode === 'retention') &&
+    hintsUsedCount === 0 &&
+    params.hintLevelUsed === 0 &&
+    !params.isSkipped;
+
   const evidence: EvidenceRecord = {
     evidenceId,
     responseId,
     evaluationId,
     objectiveId: params.objectiveId,
-    variantFamilyId: params.item.variantFamilyId,
-    evidenceGroupId: `${params.sessionId}:${params.item.variantFamilyId}`,
+    questionId,
+    questionVersion,
+    officialTopicId,
+    cohort,
+    difficulty,
+    difficultyVersion,
+    deliveredAt: effectiveDeliveredAt,
+    retries: retriesCount,
+    hintUsage: {
+      count: hintsUsedCount,
+      maxLevel: params.hintLevelUsed,
+    },
+    variantFamilyId,
+    evidenceGroupId: `${params.sessionId}:${variantFamilyId}`,
     purpose,
-    independenceFlag:
-      (params.mode === 'independent' || params.mode === 'transfer' || params.mode === 'retention') &&
-      params.hintLevelUsed === 0 &&
-      !params.isSkipped,
+    independenceFlag: isIndependent,
     supportLevel: params.hintLevelUsed,
     correct: params.outcome === 'correct',
     isSkipped: params.isSkipped,
-    slpDimensions: params.item.slpDimensions,
+    slpDimensions: q?.slpDimensions ?? params.item.slpDimensions,
     createdAt: nowIso,
   };
 
@@ -816,7 +1024,7 @@ export function build6LayerEvidenceBundle(params: {
     interpretationId: `interp_${suffix}`,
     evidenceId,
     objectiveId: params.objectiveId,
-    slpDimension: params.item.slpDimensions[0] ?? 'conceptual_understanding',
+    slpDimension: (q?.slpDimensions ?? params.item.slpDimensions)[0] ?? 'conceptual_understanding',
     provisionalHypothesis: params.isSkipped
       ? 'Item skipped neutrally — no negative inference recorded.'
       : params.outcome === 'correct'

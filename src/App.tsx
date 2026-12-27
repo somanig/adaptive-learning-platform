@@ -1,5 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import {
+  BookOpen,
+  ClipboardCheck,
+  HeartHandshake,
+  LogIn,
+  LogOut,
+  Menu,
+  ShieldCheck,
+  X,
+} from 'lucide-react';
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
 import {
   DEFAULT_ADAPTIVE_CONFIG,
@@ -20,6 +29,10 @@ import {
   googleProvider,
   testConnection,
 } from './lib/firebase';
+import {
+  QuestionRepository,
+  createHttpQuestionBankAdapter,
+} from './lib/questionRepository';
 import {
   deleteCloudLearningSession,
   ensureCloudLearnerProfile,
@@ -53,12 +66,14 @@ import type {
   SyntheticLearner,
   UserRole,
 } from './types/domain';
+import type { StudentDeliveredQuestion } from './types/questionBank';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { StudentWorkspace } from './components/StudentWorkspace';
 import { ParentWorkspace } from './components/ParentWorkspace';
 import { ReviewerWorkspace } from './components/ReviewerWorkspace';
 import { AdminWorkspace } from './components/AdminWorkspace';
 import type { LessonAttemptPayload } from './components/LessonPlayer';
+import { BrandLogo, NoticeBanner, WorkspaceButton } from './components/ui/DesignSystem';
 
 const STORAGE_KEY = 'mwa_sg_math_demo_state_v2';
 
@@ -142,6 +157,43 @@ function loadInitialState(): LocalDemoState {
   };
 }
 
+const PERSONA_NAV: {
+  id: UserRole;
+  label: string;
+  activeClass: string;
+  mobileActiveClass: string;
+  icon: typeof BookOpen;
+}[] = [
+  {
+    id: 'student',
+    label: 'Student',
+    activeClass: 'text-[#0B5582] bg-[#E8F6FE] border-[#99D2F7]',
+    mobileActiveClass: 'bg-[#E8F6FE] text-[#0B5582] border-[#99D2F7]',
+    icon: BookOpen,
+  },
+  {
+    id: 'parent',
+    label: 'Parent',
+    activeClass: 'text-[#0A6355] bg-[#E4FAF5] border-[#82DCCB]',
+    mobileActiveClass: 'bg-[#E4FAF5] text-[#0A6355] border-[#82DCCB]',
+    icon: HeartHandshake,
+  },
+  {
+    id: 'reviewer',
+    label: 'Reviewer',
+    activeClass: 'text-[#46329B] bg-[#EEE8FF] border-[#C5B4FA]',
+    mobileActiveClass: 'bg-[#EEE8FF] text-[#46329B] border-[#C5B4FA]',
+    icon: ClipboardCheck,
+  },
+  {
+    id: 'admin',
+    label: 'Admin',
+    activeClass: 'text-[#992C22] bg-[#FFEFED] border-[#F6B2AA]',
+    mobileActiveClass: 'bg-[#FFEFED] text-[#992C22] border-[#F6B2AA]',
+    icon: ShieldCheck,
+  },
+];
+
 export default function App() {
   const initial = useMemo(() => loadInitialState(), []);
   const [activePersona, setActivePersona] = useState<UserRole>('student');
@@ -162,6 +214,16 @@ export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [assignedRole, setAssignedRole] = useState<UserRole>('student');
   const [authError, setAuthError] = useState<string | null>(null);
+
+  const questionRepository = useMemo(
+    () =>
+      new QuestionRepository({
+        adapter: createHttpQuestionBankAdapter({
+          getAuthToken: async () => (auth.currentUser ? auth.currentUser.getIdToken() : null),
+        }),
+      }),
+    [],
+  );
 
   const selectedLearner = learners.find((l) => l.profileId === selectedLearnerId) ?? learners[0];
 
@@ -301,6 +363,7 @@ export default function App() {
       idempotencyKey,
       objectiveId: payload.objectiveId,
       item: payload.item,
+      deliveredQuestion: payload.deliveredQuestion,
       mode: payload.mode,
       rawInput: payload.rawInput,
       outcome: payload.outcome,
@@ -309,7 +372,11 @@ export default function App() {
       feedback: payload.feedback,
       isSkipped: payload.isSkipped,
       isInvalidFormat: payload.outcome === 'invalid_format',
+      hintsUsed: payload.hintsUsed,
       hintLevelUsed: payload.hintLevelUsed,
+      retries: payload.retries,
+      deliveredAt: payload.deliveredAt,
+      evaluatorVersion: payload.evaluatorVersion,
       misconceptionCode: payload.misconceptionCode,
       ruleVersion: adaptiveConfig.slpAlgorithmVersion,
       nowIso: createdAt,
@@ -324,6 +391,7 @@ export default function App() {
       isInvalidFormat: payload.outcome === 'invalid_format',
       hintsUsed: payload.hintsUsed,
       maxHintLevel: payload.hintLevelUsed,
+      retries: payload.retries,
       misconceptionCode: payload.misconceptionCode,
       evidenceGroupId: evidenceBundle.evidence.evidenceGroupId,
       spacedReviewDays: adaptiveConfig.spacedReviewDays,
@@ -331,16 +399,30 @@ export default function App() {
       nowIso: createdAt,
     });
 
+    const dq = payload.deliveredQuestion;
     const attempt = {
       attemptId,
       idempotencyKey,
       objectiveId: payload.objectiveId,
       mode: payload.mode,
-      itemId: payload.item.id,
-      taskVersionId: payload.item.taskVersionId,
-      variantFamilyId: payload.item.variantFamilyId,
+      itemId: dq?.questionId ?? payload.item.id,
+      questionId: dq?.questionId ?? payload.item.id,
+      questionVersion: dq?.questionVersion,
+      officialTopicId: dq?.officialTopicId ?? null,
+      cohort: dq?.cohort,
+      purpose: dq?.purpose ?? payload.item.purpose,
+      difficulty: dq?.difficulty ?? payload.item.difficulty,
+      difficultyVersion: dq?.difficultyVersion,
+      deliveredAt: payload.deliveredAt ?? dq?.deliveredAt,
+      retries: payload.retries ?? 0,
+      hintUsage: {
+        count: payload.hintsUsed,
+        maxLevel: payload.hintLevelUsed,
+      },
+      taskVersionId: dq?.taskVersionId ?? payload.item.taskVersionId,
+      variantFamilyId: dq?.variantFamilyId ?? payload.item.variantFamilyId,
       evidenceGroupId: evidenceBundle.evidence.evidenceGroupId,
-      evaluatorVersion: payload.item.evaluator.evaluatorVersion,
+      evaluatorVersion: payload.evaluatorVersion ?? payload.item.evaluator.evaluatorVersion,
       correct: payload.correct,
       isSkipped: payload.isSkipped,
       hintsUsed: payload.hintsUsed,
@@ -387,6 +469,10 @@ export default function App() {
   const handleRecordDiagnostic = (payload: {
     objective: LearningObjective;
     item: PracticeItem;
+    deliveredQuestion?: StudentDeliveredQuestion;
+    evaluatorVersion?: string;
+    deliveredAt?: string;
+    retries?: number;
     rawInput: string;
     outcome: 'correct' | 'incorrect' | 'skipped' | 'invalid_format';
     score: number;
@@ -407,6 +493,7 @@ export default function App() {
       idempotencyKey,
       objectiveId: payload.objective.id,
       item: payload.item,
+      deliveredQuestion: payload.deliveredQuestion,
       mode: 'diagnostic',
       rawInput: payload.rawInput,
       outcome: payload.outcome,
@@ -415,7 +502,11 @@ export default function App() {
       feedback: payload.feedback,
       isSkipped: payload.isSkipped,
       isInvalidFormat: payload.outcome === 'invalid_format',
+      hintsUsed: 0,
       hintLevelUsed: 0,
+      retries: payload.retries,
+      deliveredAt: payload.deliveredAt,
+      evaluatorVersion: payload.evaluatorVersion,
       misconceptionCode: payload.misconceptionCode,
       ruleVersion: adaptiveConfig.slpAlgorithmVersion,
       nowIso: createdAt,
@@ -430,6 +521,7 @@ export default function App() {
       isInvalidFormat: payload.outcome === 'invalid_format',
       hintsUsed: 0,
       maxHintLevel: 0,
+      retries: payload.retries,
       misconceptionCode: payload.misconceptionCode,
       evidenceGroupId: evidenceBundle.evidence.evidenceGroupId,
       spacedReviewDays: adaptiveConfig.spacedReviewDays,
@@ -437,16 +529,27 @@ export default function App() {
       nowIso: createdAt,
     });
 
+    const dq = payload.deliveredQuestion;
     const attempt = {
       attemptId,
       idempotencyKey,
       objectiveId: payload.objective.id,
       mode: 'diagnostic' as const,
-      itemId: payload.item.id,
-      taskVersionId: payload.item.taskVersionId,
-      variantFamilyId: payload.item.variantFamilyId,
+      itemId: dq?.questionId ?? payload.item.id,
+      questionId: dq?.questionId ?? payload.item.id,
+      questionVersion: dq?.questionVersion,
+      officialTopicId: dq?.officialTopicId ?? payload.objective.officialTopicId ?? null,
+      cohort: dq?.cohort,
+      purpose: dq?.purpose ?? payload.item.purpose,
+      difficulty: dq?.difficulty ?? payload.item.difficulty,
+      difficultyVersion: dq?.difficultyVersion,
+      deliveredAt: payload.deliveredAt ?? dq?.deliveredAt,
+      retries: payload.retries ?? 0,
+      hintUsage: { count: 0, maxLevel: 0 as const },
+      taskVersionId: dq?.taskVersionId ?? payload.item.taskVersionId,
+      variantFamilyId: dq?.variantFamilyId ?? payload.item.variantFamilyId,
       evidenceGroupId: evidenceBundle.evidence.evidenceGroupId,
-      evaluatorVersion: payload.item.evaluator.evaluatorVersion,
+      evaluatorVersion: payload.evaluatorVersion ?? payload.item.evaluator.evaluatorVersion,
       correct: payload.outcome === 'correct',
       isSkipped: payload.isSkipped,
       hintsUsed: 0,
@@ -744,183 +847,222 @@ export default function App() {
     ]);
   };
 
-  const navItems: { id: UserRole; label: string }[] = [
-    { id: 'student', label: 'Student' },
-    { id: 'parent', label: 'Parent' },
-    { id: 'reviewer', label: 'Reviewer' },
-    { id: 'admin', label: 'Admin' },
-  ];
-
   return (
     <ErrorBoundary>
-      <div className="min-h-screen flex flex-col bg-[#F6F7F9] text-[#0F172A]">
-        {/* Top Bar Contract: Zone 1 Brand — Zone 2 4 Nav Links — Zone 3 1 Primary Action */}
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="min-h-screen flex flex-col bg-[#FFFCF6] text-[#182230]">
+        {/* Clean 3-Zone Top Bar: Brand — 4 Workspace Links — 1 Auth Action */}
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md shadow-[0_1px_0_0_#EAE4D8]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-8">
             <button
               type="button"
-              onClick={() => setActivePersona('student')}
-              className="text-base sm:text-lg font-bold font-display tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
+              onClick={() => {
+                setActivePersona('student');
+                setMobileMenuOpen(false);
+              }}
+              className="inline-flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer rounded-xl py-1 pr-2 hover:opacity-90 transition-opacity"
             >
-              MAKING WORKING APPS
+              <BrandLogo size="md" />
+              <span className="text-[15px] sm:text-base font-bold font-display tracking-tight text-[#182230]">
+                MAKING WORKING APPS
+              </span>
             </button>
 
-            <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActivePersona(item.id)}
-                  className={`py-1 transition-colors whitespace-nowrap shrink-0 border-b-2 ${
-                    activePersona === item.id
-                      ? 'text-[#0F766E] border-[#0F766E]'
-                      : 'text-slate-600 border-transparent hover:text-slate-900'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
+            <nav aria-label="Workspace selector" className="hidden md:flex items-center gap-2">
+              {PERSONA_NAV.map((item) => {
+                const Icon = item.icon;
+                const isActive = activePersona === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={() => setActivePersona(item.id)}
+                    className={`inline-flex min-h-[38px] items-center gap-2 rounded-xl border px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                      isActive
+                        ? item.activeClass
+                        : 'border-transparent text-[#4B5B70] hover:bg-[#F5F0E6] hover:text-[#182230]'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
             </nav>
 
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-2.5 shrink-0">
               {user ? (
-                <button
-                  type="button"
+                <WorkspaceButton
+                  variant="secondary"
+                  size="sm"
                   onClick={() => void handleSignOut()}
-                  className="px-4 py-2 text-xs font-medium text-slate-900 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  aria-label="Sign out"
                 >
-                  Sign out
-                </button>
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
+                  <span className="hidden sm:inline">Sign out</span>
+                </WorkspaceButton>
               ) : (
-                <button
-                  type="button"
+                <WorkspaceButton
+                  variant="primary"
+                  size="sm"
                   onClick={() => void handleSignIn()}
-                  className="px-4 py-2 text-xs font-medium text-white bg-[#0F766E] hover:bg-[#115E59] rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
-                  Sign in
-                </button>
+                  <LogIn className="h-4 w-4" aria-hidden="true" />
+                  <span>Sign in</span>
+                </WorkspaceButton>
               )}
 
               <button
                 type="button"
-                aria-label="Toggle navigation menu"
+                aria-label="Toggle workspace menu"
+                aria-expanded={mobileMenuOpen}
                 onClick={() => setMobileMenuOpen((v) => !v)}
-                className="md:hidden p-2 text-slate-600 hover:text-slate-900"
+                className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#EAE4D8] bg-white text-[#182230] hover:bg-[#F5F0E6] cursor-pointer"
               >
-                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
             </div>
           </div>
 
+          {/* Subtle multi-colour learning ribbon along header base */}
+          <div
+            className="h-[3px] w-full"
+            style={{
+              background:
+                'linear-gradient(90deg, #55B9F5 0%, #40CDB5 25%, #FFD45C 50%, #FF887D 75%, #A995F5 100%)',
+            }}
+            aria-hidden="true"
+          />
+
           {mobileMenuOpen && (
-            <nav className="md:hidden border-t border-slate-200 bg-white px-4 py-3 flex items-center gap-4 overflow-x-auto">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    setActivePersona(item.id);
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`text-sm font-medium whitespace-nowrap ${
-                    activePersona === item.id ? 'text-[#0F766E]' : 'text-slate-600'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
+            <nav
+              aria-label="Mobile workspace selector"
+              className="md:hidden no-scrollbar flex items-center gap-2 overflow-x-auto bg-[#FFFCF6] border-b border-[#EAE4D8] px-4 py-2.5"
+            >
+              {PERSONA_NAV.map((item) => {
+                const Icon = item.icon;
+                const isActive = activePersona === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={() => {
+                      setActivePersona(item.id);
+                      setMobileMenuOpen(false);
+                    }}
+                    className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                      isActive
+                        ? item.mobileActiveClass
+                        : 'border-[#EAE4D8] bg-white text-[#4B5B70]'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
             </nav>
           )}
         </header>
 
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
           {authError && (
-            <div className="bg-amber-50 border border-amber-200 text-amber-900 text-xs rounded-lg px-4 py-3 flex items-center justify-between gap-4">
-              <span>Sign-in notice: {authError}</span>
-              <button
-                type="button"
-                onClick={() => setAuthError(null)}
-                className="font-medium underline whitespace-nowrap"
-              >
-                Dismiss
-              </button>
-            </div>
+            <NoticeBanner tone="sunny">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span>Sign-in notice: {authError}</span>
+                <button
+                  type="button"
+                  onClick={() => setAuthError(null)}
+                  className="font-semibold underline whitespace-nowrap cursor-pointer"
+                >
+                  Dismiss
+                </button>
+              </div>
+            </NoticeBanner>
           )}
 
           {adaptiveConfig.showNoMoeDisclaimer && (
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pb-2 border-b border-slate-200/70">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#FFF1E6]/85 border border-[#F5D2B8] px-4 py-2.5 text-xs font-medium text-[#6B3815]">
               <span>
-                Synthetic demonstration data only · Simulated AI guidance & curriculum content · Not MOE-approved or officially validated
+                Synthetic demonstration data · Simulated AI guidance and original curriculum content · Not MOE-approved or officially validated
               </span>
-              <span className="font-mono tabular-nums">
+              <span className="font-mono tabular-nums text-[#824016]">
                 {user
                   ? `Cloud connected (${user.email ?? 'verified user'})`
-                  : 'Local synthetic demo mode'}
+                  : 'Local synthetic demo'}
               </span>
             </div>
           )}
 
-          {activePersona === 'student' && (
-            <StudentWorkspace
-              learner={selectedLearner}
-              allLearners={learners}
-              pausedSessions={pausedSessions.filter((s) => s.learnerId === selectedLearner.profileId)}
-              onSelectLearner={setSelectedLearnerId}
-              onChangeLevelPathway={handleChangeLevelPathway}
-              onCompleteOnboarding={handleCompleteOnboarding}
-              onPauseSession={handlePauseSession}
-              onCompleteSession={handleCompleteSession}
-              onCompleteDiagnostic={handleCompleteDiagnostic}
-              adaptiveConfig={adaptiveConfig}
-              onRecordAttempt={handleRecordAttempt}
-              onRecordDiagnostic={handleRecordDiagnostic}
-              onLogProvenance={handleLogProvenance}
-            />
-          )}
+          <div className="animate-soft-rise" key={activePersona}>
+            {activePersona === 'student' && (
+              <StudentWorkspace
+                learner={selectedLearner}
+                allLearners={learners}
+                pausedSessions={pausedSessions.filter((s) => s.learnerId === selectedLearner.profileId)}
+                onSelectLearner={setSelectedLearnerId}
+                onChangeLevelPathway={handleChangeLevelPathway}
+                onCompleteOnboarding={handleCompleteOnboarding}
+                onPauseSession={handlePauseSession}
+                onCompleteSession={handleCompleteSession}
+                onCompleteDiagnostic={handleCompleteDiagnostic}
+                adaptiveConfig={adaptiveConfig}
+                repository={questionRepository}
+                onRecordAttempt={handleRecordAttempt}
+                onRecordDiagnostic={handleRecordDiagnostic}
+                onLogProvenance={handleLogProvenance}
+              />
+            )}
 
-          {activePersona === 'parent' && (
-            <ParentWorkspace
-              learners={learners}
-              selectedLearnerId={selectedLearnerId}
-              consentRecords={consentRecords}
-              adaptiveConfig={adaptiveConfig}
-              onSelectLearner={setSelectedLearnerId}
-              onSavePreferences={handleSavePreferences}
-              onUpdateConsent={handleUpdateConsent}
-              onUpdateContextStatus={handleUpdateContextStatus}
-            />
-          )}
+            {activePersona === 'parent' && (
+              <ParentWorkspace
+                learners={learners}
+                selectedLearnerId={selectedLearnerId}
+                consentRecords={consentRecords}
+                adaptiveConfig={adaptiveConfig}
+                repository={questionRepository}
+                onSelectLearner={setSelectedLearnerId}
+                onSavePreferences={handleSavePreferences}
+                onUpdateConsent={handleUpdateConsent}
+                onUpdateContextStatus={handleUpdateContextStatus}
+              />
+            )}
 
-          {activePersona === 'reviewer' && (
-            <ReviewerWorkspace
-              reviews={reviews}
-              customDraftTasks={customDraftTasks}
-              onSaveReview={handleSaveReview}
-              onCreateDraftTask={handleCreateDraftTask}
-            />
-          )}
+            {activePersona === 'reviewer' && (
+              <ReviewerWorkspace
+                reviews={reviews}
+                customDraftTasks={customDraftTasks}
+                onSaveReview={handleSaveReview}
+                onCreateDraftTask={handleCreateDraftTask}
+              />
+            )}
 
-          {activePersona === 'admin' && (
-            <AdminWorkspace
-              adaptiveConfig={adaptiveConfig}
-              onSaveConfig={handleSaveConfig}
-              learners={learners}
-              reviews={reviews}
-              auditLogs={auditLogs}
-              aiProvenanceLogs={aiProvenanceLogs}
-              roleDirectory={roleDirectory}
-              onChangeRole={handleChangeRole}
-            />
-          )}
+            {activePersona === 'admin' && (
+              <AdminWorkspace
+                adaptiveConfig={adaptiveConfig}
+                onSaveConfig={handleSaveConfig}
+                learners={learners}
+                reviews={reviews}
+                auditLogs={auditLogs}
+                aiProvenanceLogs={aiProvenanceLogs}
+                roleDirectory={roleDirectory}
+                onChangeRole={handleChangeRole}
+              />
+            )}
+          </div>
         </main>
 
-        <footer className="border-t border-slate-200 bg-white mt-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500">
-            <p>
-              MAKING WORKING APPS · Singapore Primary Mathematics (P1–P6 Core, Standard & Foundation)
-            </p>
-            <p>
-              Demo only · No real children’s data · Not MOE-approved
+        <footer className="mt-12 border-t border-[#EAE4D8] bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#4B5B70]">
+            <div className="inline-flex items-center gap-2.5">
+              <BrandLogo size="sm" />
+              <span className="font-semibold text-[#182230]">MAKING WORKING APPS</span>
+              <span aria-hidden="true" className="text-[#94A3B8]">·</span>
+              <span>Singapore Primary Mathematics (P1–P6 Core, Standard &amp; Foundation)</span>
+            </div>
+            <p className="font-medium">
+              Synthetic demonstration · No real children’s data · Not MOE-approved
             </p>
           </div>
         </footer>

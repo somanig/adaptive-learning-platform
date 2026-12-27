@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
@@ -8,23 +8,44 @@ import {
   Lightbulb,
   Pause,
   RotateCcw,
+  Sparkles,
 } from 'lucide-react';
 import { studentFacingStateLabel } from '../lib/adaptiveEngine';
-import { requestSafeHint } from '../lib/aiTutor';
-import { evaluateDeterministicAnswer } from '../lib/mathEvaluator';
+import {
+  defaultQuestionRepository,
+  toEvidencePracticeItemShell,
+  type QuestionRepository,
+} from '../lib/questionRepository';
 import type {
   AIProvenanceRecord,
+  AttemptRecord,
   HintLevel,
   LearningObjective,
   LearningSession,
   ObjectiveProgressRecord,
   PracticeItem,
 } from '../types/domain';
+import type {
+  QuestionFormat,
+  QuestionPurpose,
+  StudentDeliveredQuestion,
+} from '../types/questionBank';
 import { MathVisualStudio } from './MathVisualStudio';
+import {
+  MetaLine,
+  StrandTag,
+  SurfaceCard,
+  WorkspaceButton,
+  getStrandTheme,
+} from './ui/DesignSystem';
 
 export interface LessonAttemptPayload {
   objectiveId: string;
   item: PracticeItem;
+  deliveredQuestion: StudentDeliveredQuestion;
+  evaluatorVersion: string;
+  deliveredAt: string;
+  retries: number;
   mode: 'guided' | 'independent' | 'transfer' | 'retention';
   rawInput: string;
   outcome: 'correct' | 'incorrect' | 'skipped' | 'invalid_format' | 'partial';
@@ -43,6 +64,9 @@ interface Props {
   learnerId: string;
   objective: LearningObjective;
   progress?: ObjectiveProgressRecord;
+  priorAttempts?: AttemptRecord[];
+  repository?: QuestionRepository;
+  initialQuestion?: StudentDeliveredQuestion;
   showSimulatedAiLabel: boolean;
   pausedSession?: LearningSession;
   recommendationId?: string;
@@ -56,13 +80,14 @@ interface Props {
 
 type LessonStage = 'learn' | 'worked' | 'guided' | 'independent' | 'transfer' | 'retention' | 'summary';
 
-const HINT_LEVEL_NAMES: Record<HintLevel, string> = {
+const HINT_LEVEL_NAMES: Record<0 | 1 | 2 | 3, string> = {
   0: 'Gentle focus',
   1: 'Idea clue',
   2: 'First step',
   3: 'Guided setup',
-  4: 'Parallel example',
 };
+
+const IDEA_CARD_TONES = ['sky', 'turquoise', 'sunny'] as const;
 
 function parseInitialDraft(draft?: string): { choice: string; num: string; fracN: string; fracD: string } {
   if (!draft) return { choice: '', num: '', fracN: '', fracD: '' };
@@ -76,10 +101,21 @@ function parseInitialDraft(draft?: string): { choice: string; num: string; fracN
   return { choice: draft, num: draft, fracN: '', fracD: '' };
 }
 
+function stageToPurpose(stage: LessonStage): QuestionPurpose | undefined {
+  if (stage === 'guided') return 'guided_practice';
+  if (stage === 'independent') return 'independent_check';
+  if (stage === 'transfer') return 'transfer';
+  if (stage === 'retention') return 'retention_check';
+  return undefined;
+}
+
 export const LessonPlayer: React.FC<Props> = ({
   learnerId,
   objective,
   progress,
+  priorAttempts = [],
+  repository = defaultQuestionRepository,
+  initialQuestion,
   showSimulatedAiLabel,
   pausedSession,
   recommendationId,
@@ -106,15 +142,11 @@ export const LessonPlayer: React.FC<Props> = ({
     initialStage === 'worked' ? pausedSession?.currentIndex ?? 0 : 0,
   );
 
-  // Per-item input & feedback state
-  const [guidedIndex, setGuidedIndex] = useState(
-    initialStage === 'guided' ? Math.min(pausedSession?.currentIndex ?? 0, objective.guidedItems.length - 1) : 0,
-  );
-  const [indIndex, setIndIndex] = useState(
-    initialStage === 'independent'
-      ? Math.min(pausedSession?.currentIndex ?? 0, objective.independentItems.length - 1)
-      : 0,
-  );
+  const [sessionExposedQuestionIds, setSessionExposedQuestionIds] = useState<string[]>([]);
+  const [sessionVariantFamilies, setSessionVariantFamilies] = useState<string[]>([]);
+  const [sessionFormats, setSessionFormats] = useState<QuestionFormat[]>([]);
+  const [retries, setRetries] = useState(0);
+  const [submitting, setSubmitting] = useState(false);
 
   const [choiceVal, setChoiceVal] = useState(initDraft.choice);
   const [numVal, setNumVal] = useState(initDraft.num);
@@ -122,46 +154,145 @@ export const LessonPlayer: React.FC<Props> = ({
   const [fracDen, setFracDen] = useState(initDraft.fracD);
   const [inlineFormatMsg, setInlineFormatMsg] = useState<string | null>(null);
 
-  // Guided L0–L4 hint ladder state
   const [revealedHints, setRevealedHints] = useState<
     { level: HintLevel; text: string; wasFallback: boolean }[]
   >([]);
   const [hintLoading, setHintLoading] = useState(false);
 
-  // Submission state for current active item
   const [submittedResult, setSubmittedResult] = useState<{
     outcome: 'correct' | 'incorrect' | 'skipped' | 'partial';
     feedback: string;
     detailNote: string;
     summaryLine: string;
+    correctOptionId: string | null;
   } | null>(null);
 
-  // Calm session counters (counts of observed activities, NOT global scores)
   const [practisedCount, setPractisedCount] = useState(0);
   const [independentTriesCount, setIndependentTriesCount] = useState(0);
   const [skippedCount, setSkippedCount] = useState(0);
 
-  const stages: { id: LessonStage; label: string }[] = [
-    { id: 'learn', label: '1. Visual Idea' },
-    { id: 'worked', label: '2. Worked Example' },
-    { id: 'guided', label: '3. Guided Practice' },
-    { id: 'independent', label: '4. Try on Your Own' },
-    ...(objective.transferItem ? [{ id: 'transfer' as const, label: '5. New Challenge' }] : []),
-    ...(objective.retentionItem ? [{ id: 'retention' as const, label: objective.transferItem ? '6. Revisit' : '5. Revisit' }] : []),
-  ];
+  const strandTheme = getStrandTheme(objective.strand);
 
-  const activeItem: PracticeItem | undefined =
-    stage === 'guided'
-      ? objective.guidedItems[guidedIndex]
-      : stage === 'independent'
-      ? objective.independentItems[indIndex]
-      : stage === 'transfer'
-      ? objective.transferItem
-      : stage === 'retention'
-      ? objective.retentionItem
-      : undefined;
+  const [poolCoverage, setPoolCoverage] = useState(() =>
+    repository.getObjectivePoolCoverageSync(objective.id, objective.level, objective.pathway),
+  );
 
-  const isQuestionStage = stage === 'guided' || stage === 'independent' || stage === 'transfer' || stage === 'retention';
+  useEffect(() => {
+    setPoolCoverage(
+      repository.getObjectivePoolCoverageSync(objective.id, objective.level, objective.pathway),
+    );
+    let active = true;
+    void repository
+      .getObjectivePoolCoverage(objective.id, objective.level, objective.pathway)
+      .then((cov) => {
+        if (active && cov.totalPublished > 0) {
+          setPoolCoverage(cov);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [objective.id, objective.level, objective.pathway, repository]);
+
+  const stages: { id: LessonStage; label: string; short: string }[] = useMemo(() => {
+    const base: { id: LessonStage; label: string; short: string }[] = [
+      { id: 'learn', label: 'Visual Idea', short: '1' },
+      { id: 'worked', label: 'Worked Example', short: '2' },
+      { id: 'guided', label: 'Guided Practice', short: '3' },
+      { id: 'independent', label: 'Try on Your Own', short: '4' },
+    ];
+    let stepNum = 5;
+    const hasTransferFlag =
+      poolCoverage.hasTransfer ||
+      Boolean(objective.completenessFlags?.hasTransferItem) ||
+      Boolean(objective.transferItem);
+    const hasRetentionFlag =
+      poolCoverage.hasRetention ||
+      Boolean(objective.completenessFlags?.hasRetentionItem) ||
+      Boolean(objective.retentionItem);
+    if (hasTransferFlag) {
+      base.push({ id: 'transfer', label: 'New Challenge', short: String(stepNum) });
+      stepNum += 1;
+    }
+    if (hasRetentionFlag) {
+      base.push({ id: 'retention', label: 'Revisit', short: String(stepNum) });
+    }
+    return base;
+  }, [
+    poolCoverage.hasTransfer,
+    poolCoverage.hasRetention,
+    objective.completenessFlags,
+    objective.transferItem,
+    objective.retentionItem,
+  ]);
+
+  const activeStagePos = stages.findIndex((s) => s.id === stage);
+
+  const exposedQuestionIds = useMemo(() => {
+    const priorIds = priorAttempts
+      .map((a) => a.questionId ?? a.itemId)
+      .filter((id): id is string => Boolean(id));
+    return Array.from(new Set([...priorIds, ...sessionExposedQuestionIds]));
+  }, [priorAttempts, sessionExposedQuestionIds]);
+
+  const recentVariantFamilies = useMemo(() => {
+    const priorFams = priorAttempts
+      .slice(0, 8)
+      .map((a) => a.variantFamilyId)
+      .filter((id): id is string => Boolean(id));
+    return Array.from(new Set([...priorFams, ...sessionVariantFamilies]));
+  }, [priorAttempts, sessionVariantFamilies]);
+
+  const desiredPurpose = stageToPurpose(stage);
+
+  const activeQuestionSelection = useMemo(() => {
+    if (!desiredPurpose) return null;
+    if (
+      initialQuestion &&
+      initialQuestion.objectiveId === objective.id &&
+      initialQuestion.purpose === desiredPurpose &&
+      !sessionExposedQuestionIds.includes(initialQuestion.questionId)
+    ) {
+      return {
+        question: initialQuestion,
+        poolCoverage,
+        usedFallbackPurpose: false,
+      };
+    }
+    return repository.selectQuestionForContextSync({
+      level: objective.level,
+      pathway: objective.pathway,
+      objectiveId: objective.id,
+      desiredPurpose,
+      allowPurposeFallback: false,
+      progress,
+      exposedQuestionIds,
+      recentVariantFamilies,
+      recentFormats: sessionFormats,
+    });
+  }, [
+    desiredPurpose,
+    initialQuestion,
+    objective.id,
+    objective.level,
+    objective.pathway,
+    sessionExposedQuestionIds,
+    poolCoverage,
+    repository,
+    progress,
+    exposedQuestionIds,
+    recentVariantFamilies,
+    sessionFormats,
+  ]);
+
+  const activeQuestion = activeQuestionSelection?.question ?? null;
+  const activeEvidenceItem: PracticeItem | undefined = useMemo(
+    () => (activeQuestion ? toEvidencePracticeItemShell(activeQuestion) : undefined),
+    [activeQuestion],
+  );
+
+  const isQuestionStage =
+    stage === 'guided' || stage === 'independent' || stage === 'transfer' || stage === 'retention';
   const hintsAllowed = stage === 'guided';
 
   const resetItemState = () => {
@@ -172,6 +303,7 @@ export const LessonPlayer: React.FC<Props> = ({
     setInlineFormatMsg(null);
     setSubmittedResult(null);
     setRevealedHints([]);
+    setRetries(0);
   };
 
   const goToStage = (next: LessonStage) => {
@@ -179,16 +311,14 @@ export const LessonPlayer: React.FC<Props> = ({
     setStage(next);
   };
 
-  const encodeCurrentDraft = (item?: PracticeItem): string => {
-    if (!item) return '';
-    if (item.interactionType === 'fraction_input') return `frac:${fracNum}/${fracDen}`;
-    if (item.interactionType === 'numeric_input') return `num:${numVal}`;
+  const encodeCurrentDraft = (q?: StudentDeliveredQuestion | null): string => {
+    if (!q) return '';
+    if (q.format === 'fraction_input') return `frac:${fracNum}/${fracDen}`;
+    if (q.format === 'numeric_input') return `num:${numVal}`;
     return choiceVal;
   };
 
   const handlePause = () => {
-    const currentIndex =
-      stage === 'worked' ? workedStepIndex : stage === 'guided' ? guidedIndex : stage === 'independent' ? indIndex : 0;
     onPauseSession({
       sessionId,
       learnerId,
@@ -196,8 +326,8 @@ export const LessonPlayer: React.FC<Props> = ({
       objectiveId: objective.id,
       stage,
       status: 'paused',
-      currentIndex,
-      draftInput: encodeCurrentDraft(activeItem),
+      currentIndex: stage === 'worked' ? workedStepIndex : 0,
+      draftInput: encodeCurrentDraft(activeQuestion),
       hintsRevealed: revealedHints.length,
       startedAt,
       updatedAt: new Date().toISOString(),
@@ -205,14 +335,15 @@ export const LessonPlayer: React.FC<Props> = ({
   };
 
   const handleRequestNextHint = async () => {
-    if (!activeItem || !hintsAllowed || submittedResult || hintLoading) return;
-    const nextLevel = Math.min(4, revealedHints.length) as HintLevel;
+    if (!activeQuestion || !hintsAllowed || submittedResult || hintLoading) return;
+    if (revealedHints.length >= 4) return;
+    const nextLevel = Math.min(3, revealedHints.length) as 0 | 1 | 2 | 3;
     if (revealedHints.some((h) => h.level === nextLevel)) return;
 
     setHintLoading(true);
     try {
-      const result = await requestSafeHint({
-        item: activeItem,
+      const result = await repository.requestSafeHintForQuestion({
+        question: activeQuestion,
         hintLevel: nextLevel,
         recommendationId,
         recommendationRuleId,
@@ -231,221 +362,290 @@ export const LessonPlayer: React.FC<Props> = ({
     }
   };
 
-  const handleSkipItem = () => {
-    if (!activeItem || !isQuestionStage || submittedResult) return;
-    const evalRes = evaluateDeterministicAnswer('', activeItem.evaluator, true);
-    setSkippedCount((n) => n + 1);
-    setSubmittedResult({
-      outcome: 'skipped',
-      feedback: 'No problem — skipping is always okay. You can look at the working or come back anytime.',
-      detailNote: activeItem.solutionSummary,
-      summaryLine: activeItem.keyTakeaway,
-    });
-    onRecordAttempt({
-      objectiveId: objective.id,
-      item: activeItem,
-      mode: stage,
-      rawInput: '',
-      outcome: 'skipped',
-      score: 0,
-      normalizedValue: '',
-      feedback: evalRes.feedback,
-      correct: false,
-      isSkipped: true,
-      hintsUsed: hintsAllowed ? revealedHints.length : 0,
-      hintLevelUsed:
-        hintsAllowed && revealedHints.length > 0 ? revealedHints[revealedHints.length - 1].level : 0,
-      misconceptionCode: '',
-      sessionId,
-    });
+  const handleSkipItem = async () => {
+    if (!activeQuestion || !activeEvidenceItem || !isQuestionStage || submittedResult || submitting) {
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const evalRes = await repository.evaluateSubmittedAnswer({
+        question: activeQuestion,
+        rawInput: '',
+        isSkipped: true,
+      });
+      if (evalRes.outcome === 'unavailable') {
+        setInlineFormatMsg(evalRes.feedback);
+        return;
+      }
+      setSkippedCount((n) => n + 1);
+      setSubmittedResult({
+        outcome: 'skipped',
+        feedback: 'No problem — skipping is always okay. You can explore the steps or move ahead anytime.',
+        detailNote: evalRes.tutorNote || 'Take a calm look at the idea whenever you feel ready.',
+        summaryLine: evalRes.workingSummary || objective.summary,
+        correctOptionId: null,
+      });
+      onRecordAttempt({
+        objectiveId: objective.id,
+        item: activeEvidenceItem,
+        deliveredQuestion: activeQuestion,
+        evaluatorVersion: evalRes.evaluatorVersion,
+        deliveredAt: activeQuestion.deliveredAt,
+        retries,
+        mode: stage,
+        rawInput: '',
+        outcome: 'skipped',
+        score: 0,
+        normalizedValue: '',
+        feedback: evalRes.feedback,
+        correct: false,
+        isSkipped: true,
+        hintsUsed: hintsAllowed ? revealedHints.length : 0,
+        hintLevelUsed:
+          hintsAllowed && revealedHints.length > 0 ? revealedHints[revealedHints.length - 1].level : 0,
+        misconceptionCode: '',
+        sessionId,
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const handleSubmitItem = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!activeItem || !isQuestionStage || submittedResult) return;
+  const submitCurrentItem = async () => {
+    if (!activeQuestion || !activeEvidenceItem || !isQuestionStage || submittedResult || submitting) {
+      return;
+    }
 
     let raw = '';
-    if (activeItem.interactionType === 'single_choice') {
+    if (activeQuestion.format === 'single_choice') {
       if (!choiceVal) {
+        setRetries((r) => r + 1);
         setInlineFormatMsg('Choose an answer option first, or skip for now.');
         return;
       }
       raw = choiceVal;
-    } else if (activeItem.interactionType === 'fraction_input') {
+    } else if (activeQuestion.format === 'fraction_input') {
       if (!fracNum.trim() || !fracDen.trim()) {
+        setRetries((r) => r + 1);
         setInlineFormatMsg('Enter both a top number and a bottom number, or skip for now.');
         return;
       }
       raw = `${fracNum.trim()}/${fracDen.trim()}`;
     } else {
       if (!numVal.trim()) {
+        setRetries((r) => r + 1);
         setInlineFormatMsg('Type a number first, or skip for now.');
         return;
       }
       raw = numVal.trim();
     }
 
-    const evalRes = evaluateDeterministicAnswer(raw, activeItem.evaluator, false);
-    if (evalRes.outcome === 'invalid_format') {
-      setInlineFormatMsg(evalRes.feedback);
-      return;
-    }
+    setSubmitting(true);
+    try {
+      const evalRes = await repository.evaluateSubmittedAnswer({
+        question: activeQuestion,
+        rawInput: raw,
+        isSkipped: false,
+      });
+      if (evalRes.outcome === 'unavailable' || !evalRes.verified) {
+        setInlineFormatMsg(evalRes.feedback);
+        return;
+      }
+      if (evalRes.outcome === 'invalid_format') {
+        setRetries((r) => r + 1);
+        setInlineFormatMsg(evalRes.feedback);
+        return;
+      }
 
-    setInlineFormatMsg(null);
-    const matchedOpt = activeItem.options.find((o) => o.label === raw);
-    const isCorrect = evalRes.outcome === 'correct';
-    const maxHintLevel: HintLevel =
-      hintsAllowed && revealedHints.length > 0 ? revealedHints[revealedHints.length - 1].level : 0;
+      setInlineFormatMsg(null);
+      const isCorrect = evalRes.outcome === 'correct';
+      const normalizedOutcome: LessonAttemptPayload['outcome'] = evalRes.outcome;
+      const maxHintLevel: HintLevel =
+        hintsAllowed && revealedHints.length > 0 ? revealedHints[revealedHints.length - 1].level : 0;
 
-    if (stage === 'guided') setPractisedCount((n) => n + 1);
-    else setIndependentTriesCount((n) => n + 1);
+      if (stage === 'guided') setPractisedCount((n) => n + 1);
+      else setIndependentTriesCount((n) => n + 1);
 
-    const calmFeedback =
-      evalRes.outcome === 'correct'
+      const calmFeedback = isCorrect
         ? 'Nice work! Your answer matches the mathematics step.'
         : evalRes.score === 0.5
-        ? evalRes.feedback
-        : 'Not quite yet — let us look at the idea together.';
+          ? evalRes.feedback
+          : 'Not quite yet — let us look at the idea together.';
 
-    const detailNote = matchedOpt?.simulatedTutorNote ?? activeItem.solutionSummary;
+      setSubmittedResult({
+        outcome: evalRes.outcome === 'skipped' ? 'incorrect' : evalRes.outcome,
+        feedback: calmFeedback,
+        detailNote: evalRes.tutorNote || objective.summary,
+        summaryLine:
+          stage === 'guided'
+            ? evalRes.workingSummary || evalRes.keyTakeaway
+            : evalRes.keyTakeaway || evalRes.workingSummary,
+        correctOptionId: evalRes.correctOptionId,
+      });
 
-    setSubmittedResult({
-      outcome: evalRes.outcome,
-      feedback: calmFeedback,
-      detailNote,
-      summaryLine: stage === 'guided' ? activeItem.solutionSummary : activeItem.keyTakeaway,
-    });
-
-    onRecordAttempt({
-      objectiveId: objective.id,
-      item: activeItem,
-      mode: stage,
-      rawInput: raw,
-      outcome: evalRes.outcome,
-      score: evalRes.score,
-      normalizedValue: evalRes.normalizedValue,
-      feedback: evalRes.feedback,
-      correct: isCorrect,
-      isSkipped: false,
-      hintsUsed: hintsAllowed ? revealedHints.length : 0,
-      hintLevelUsed: maxHintLevel,
-      misconceptionCode: isCorrect ? '' : matchedOpt?.misconceptionCode ?? '',
-      sessionId,
-    });
+      onRecordAttempt({
+        objectiveId: objective.id,
+        item: activeEvidenceItem,
+        deliveredQuestion: activeQuestion,
+        evaluatorVersion: evalRes.evaluatorVersion,
+        deliveredAt: activeQuestion.deliveredAt,
+        retries,
+        mode: stage,
+        rawInput: raw,
+        outcome: normalizedOutcome,
+        score: evalRes.score,
+        normalizedValue: evalRes.normalizedValue,
+        feedback: evalRes.feedback,
+        correct: isCorrect,
+        isSkipped: false,
+        hintsUsed: hintsAllowed ? revealedHints.length : 0,
+        hintLevelUsed: maxHintLevel,
+        misconceptionCode: evalRes.misconceptionCode,
+        sessionId,
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
+
+  const handleSubmitItem = (e: React.FormEvent) => {
+    e.preventDefault();
+    void submitCurrentItem();
+  };
+
+  const getNextAvailableStageAfter = (current: LessonStage): LessonStage => {
+    const order: LessonStage[] = ['guided', 'independent', 'transfer', 'retention'];
+    const currentIdx = order.indexOf(current);
+    for (let i = currentIdx + 1; i < order.length; i += 1) {
+      const candidate = order[i];
+      if (candidate === 'independent' && poolCoverage.hasIndependent) return 'independent';
+      if (candidate === 'transfer' && poolCoverage.hasTransfer) return 'transfer';
+      if (candidate === 'retention' && poolCoverage.hasRetention) return 'retention';
+    }
+    return 'summary';
+  };
+
+  const remainingSamePurposeInSession = useMemo(() => {
+    if (!desiredPurpose || !activeQuestion) return 0;
+    const exposedSet = new Set([...sessionExposedQuestionIds, activeQuestion.questionId]);
+    return poolCoverage.questions.filter(
+      (q) => q.purpose === desiredPurpose && !exposedSet.has(q.questionId),
+    ).length;
+  }, [desiredPurpose, activeQuestion, sessionExposedQuestionIds, poolCoverage.questions]);
 
   const handleAdvanceAfterSubmit = () => {
+    if (activeQuestion) {
+      setSessionExposedQuestionIds((prev) =>
+        prev.includes(activeQuestion.questionId) ? prev : [...prev, activeQuestion.questionId],
+      );
+      setSessionVariantFamilies((prev) =>
+        prev.includes(activeQuestion.variantFamilyId) ? prev : [...prev, activeQuestion.variantFamilyId],
+      );
+      setSessionFormats((prev) => [...prev, activeQuestion.format]);
+    }
     resetItemState();
-    if (stage === 'guided') {
-      if (guidedIndex + 1 < objective.guidedItems.length) {
-        setGuidedIndex((i) => i + 1);
-      } else {
-        setStage('independent');
-      }
+
+    if (remainingSamePurposeInSession > 0) {
       return;
     }
-    if (stage === 'independent') {
-      if (indIndex + 1 < objective.independentItems.length) {
-        setIndIndex((i) => i + 1);
-      } else if (objective.transferItem) {
-        setStage('transfer');
-      } else if (objective.retentionItem) {
-        setStage('retention');
-      } else {
-        setStage('summary');
-      }
-      return;
-    }
-    if (stage === 'transfer') {
-      setStage(objective.retentionItem ? 'retention' : 'summary');
-      return;
-    }
-    if (stage === 'retention') {
-      setStage('summary');
-    }
+
+    setStage(getNextAvailableStageAfter(stage));
   };
 
+  const nextStageId = getNextAvailableStageAfter(stage);
   const nextActionLabel =
-    stage === 'guided'
-      ? guidedIndex + 1 < objective.guidedItems.length
-        ? 'Next practice question'
-        : 'Try on your own'
-      : stage === 'independent'
-      ? indIndex + 1 < objective.independentItems.length
-        ? 'Next question'
-        : objective.transferItem
-        ? 'Try a new challenge'
-        : objective.retentionItem
-        ? 'Quick revisit'
-        : 'See session summary'
-      : stage === 'transfer' && objective.retentionItem
-      ? 'Quick revisit'
-      : 'See session summary';
+    remainingSamePurposeInSession > 0
+      ? 'Next practice question'
+      : nextStageId === 'independent'
+        ? 'Try on your own'
+        : nextStageId === 'transfer'
+          ? 'Try a new challenge'
+          : nextStageId === 'retention'
+            ? 'Quick revisit'
+            : 'See session summary';
 
   const currentStagePurpose =
     stage === 'guided'
-      ? 'Guided practice · Hints available without penalty'
+      ? 'Guided practice · Hints available anytime'
       : stage === 'independent'
-      ? 'Try on your own · Hints paused for this step'
-      : stage === 'transfer'
-      ? 'New challenge · Same idea in a fresh story'
-      : 'Quick revisit · Keep this idea fresh';
+        ? 'Try on your own · Hints paused for this step'
+        : stage === 'transfer'
+          ? 'New challenge · Same idea in a fresh story'
+          : 'Quick revisit · Keep this idea fresh';
 
   return (
     <div className="space-y-6">
-      {/* Compact context header with Back + Pause */}
+      {/* Calm Navigation Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={onExit}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
-        >
-          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          Back to home
-        </button>
+        <WorkspaceButton variant="ghost" size="sm" onClick={onExit}>
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>Back to home</span>
+        </WorkspaceButton>
 
         <div className="flex items-center gap-3">
-          <span className="hidden sm:inline text-xs text-slate-500">
-            {objective.level} {objective.pathway} · {objective.strand}
-          </span>
+          <div className="hidden sm:flex items-center gap-2">
+            <StrandTag strand={objective.strand} />
+            <span aria-hidden="true" className="text-[#94A3B8] text-xs">·</span>
+            <MetaLine items={[`${objective.level} ${objective.pathway}`]} />
+          </div>
           {stage !== 'summary' && (
-            <button
-              type="button"
-              onClick={handlePause}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
-            >
-              <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-              Pause &amp; save
-            </button>
+            <WorkspaceButton variant="secondary" size="sm" onClick={handlePause}>
+              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Pause &amp; save</span>
+            </WorkspaceButton>
           )}
         </div>
       </div>
 
-      <div className="space-y-1.5">
-        <h2 className="font-display text-2xl font-bold text-slate-900">{objective.title}</h2>
-        <p className="text-sm text-slate-600 max-w-2xl">{objective.summary}</p>
+      {/* Topic Header Banner tinted with strand colour */}
+      <div className={`rounded-3xl border p-5 sm:p-6 ${strandTheme.softBgClass} ${strandTheme.borderClass}`}>
+        <h2 className="font-display text-2xl sm:text-[26px] font-bold text-[#182230]">
+          {objective.title}
+        </h2>
+        <p className="mt-1.5 text-sm sm:text-[15px] text-[#334155] max-w-2xl leading-relaxed">
+          {objective.summary}
+        </p>
         {showSimulatedAiLabel && (
-          <p className="text-xs text-slate-500">
+          <p className="mt-2 text-xs font-medium text-[#4B5B70]">
             Simulated lesson content &amp; deterministic local hints · Not MOE-approved
           </p>
         )}
       </div>
 
-      {/* Stage selector */}
-      <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg w-fit">
-        {stages.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            onClick={() => goToStage(s.id)}
-            className={`min-h-[40px] px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E] ${
-              stage === s.id ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            {s.label}
-          </button>
-        ))}
-      </div>
+      {/* Colourful Horizontal Learning Stepper */}
+      <nav aria-label="Lesson steps" className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1">
+        {stages.map((s, idx) => {
+          const isCurrent = stage === s.id;
+          const isPast = activeStagePos > idx || stage === 'summary';
+          return (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => goToStage(s.id)}
+              className={`inline-flex min-h-[42px] items-center gap-2 rounded-2xl border px-3.5 py-1.5 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                isCurrent
+                  ? 'bg-[#55B9F5] border-[#2CA1EA] text-[#0E2438] shadow-xs'
+                  : isPast
+                    ? 'bg-[#E9F9EE] border-[#B9E6C5] text-[#1B6435]'
+                    : 'bg-white border-[#EAE4D8] text-[#4B5B70] hover:bg-[#F5F0E6]'
+              }`}
+            >
+              <span
+                className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
+                  isCurrent
+                    ? 'bg-white/90 text-[#0B5582]'
+                    : isPast
+                      ? 'bg-[#7BCF91]/40 text-[#1B6435]'
+                      : 'bg-[#F3EFE6] text-[#64748B]'
+                }`}
+              >
+                {isPast ? <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" /> : s.short}
+              </span>
+              <span>{s.label}</span>
+            </button>
+          );
+        })}
+      </nav>
 
       {/* STAGE 1: VISUAL CONCEPT */}
       {stage === 'learn' && (
@@ -454,46 +654,54 @@ export const LessonPlayer: React.FC<Props> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {objective.conceptSteps.map((step, idx) => (
-              <div key={idx} className="bg-white border border-slate-200 rounded-xl p-5">
-                <p className="text-xs font-mono tabular-nums text-slate-500 mb-2">Idea {idx + 1}</p>
-                <p className="text-sm text-slate-700 leading-relaxed">{step}</p>
-              </div>
+              <SurfaceCard
+                key={idx}
+                tone={IDEA_CARD_TONES[idx % IDEA_CARD_TONES.length]}
+                padding="md"
+              >
+                <p className="text-xs font-bold text-[#182230] mb-1.5">
+                  Idea {idx + 1}
+                </p>
+                <p className="text-sm text-[#1E293B] leading-relaxed">{step}</p>
+              </SurfaceCard>
             ))}
           </div>
 
           <div className="flex justify-end">
-            <button
-              type="button"
-              onClick={() => goToStage('worked')}
-              className="inline-flex min-h-[44px] items-center gap-2 px-5 text-sm font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] rounded-lg transition-colors"
-            >
-              See worked example
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            <WorkspaceButton variant="primary" size="lg" onClick={() => goToStage('worked')}>
+              <span>See worked example</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </WorkspaceButton>
           </div>
         </div>
       )}
 
       {/* STAGE 2: WORKED EXAMPLE */}
       {stage === 'worked' && (
-        <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-6 max-w-3xl">
-          <div>
-            <p className="text-xs font-medium text-slate-500 mb-1">Worked example (explanation only)</p>
-            <p className="text-base font-medium text-slate-900 leading-relaxed">
+        <SurfaceCard tone="white" padding="lg" className="space-y-6 max-w-3xl">
+          <div className="rounded-2xl bg-[#FFF7DE] border border-[#F5DB8B] p-4 sm:p-5">
+            <p className="text-xs font-bold text-[#7A4F00] mb-1">Worked example (explanation only)</p>
+            <p className="text-base sm:text-lg font-semibold text-[#182230] leading-relaxed">
               {objective.workedExample.problem}
             </p>
           </div>
 
-          <div className="divide-y divide-slate-100 border-t border-b border-slate-100">
+          <div className="space-y-3">
             {objective.workedExample.steps.slice(0, workedStepIndex + 1).map((ws, idx) => (
-              <div key={idx} className="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-                <div>
-                  <p className="text-sm font-semibold text-slate-900">
-                    {idx + 1}. {ws.title}
-                  </p>
-                  <p className="text-sm text-slate-600 mt-0.5">{ws.explanation}</p>
+              <div
+                key={idx}
+                className="rounded-2xl bg-[#FFFCF6] border border-[#EAE4D8] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              >
+                <div className="flex items-start gap-3">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#55B9F5]/25 text-[#0B5582] text-xs font-bold">
+                    {idx + 1}
+                  </span>
+                  <div>
+                    <p className="text-sm font-bold text-[#182230]">{ws.title}</p>
+                    <p className="text-sm text-[#4B5B70] mt-0.5 leading-relaxed">{ws.explanation}</p>
+                  </div>
                 </div>
-                <p className="text-sm font-mono tabular-nums text-[#0F766E] font-medium shrink-0">
+                <p className="pl-10 sm:pl-0 text-sm font-mono tabular-nums font-bold text-[#0A6355] shrink-0">
                   {ws.expression}
                 </p>
               </div>
@@ -501,69 +709,122 @@ export const LessonPlayer: React.FC<Props> = ({
           </div>
 
           {workedStepIndex >= objective.workedExample.steps.length - 1 ? (
-            <div className="flex flex-wrap items-center justify-between gap-4 bg-[#F8FAFB] border border-slate-200 rounded-lg px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#E9F9EE] border border-[#B9E6C5] px-5 py-4">
               <div>
-                <p className="text-xs text-slate-500">Worked answer</p>
-                <p className="text-lg font-semibold font-mono tabular-nums text-slate-900">
+                <p className="text-xs font-semibold text-[#1B6435]">Worked answer</p>
+                <p className="text-xl font-bold font-mono tabular-nums text-[#182230]">
                   {objective.workedExample.finalAnswer}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => goToStage('guided')}
-                className="inline-flex min-h-[44px] items-center gap-2 px-5 text-sm font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] rounded-lg transition-colors"
+              <WorkspaceButton
+                variant="turquoise"
+                size="lg"
+                onClick={() =>
+                  goToStage(
+                    poolCoverage.hasGuided
+                      ? 'guided'
+                      : poolCoverage.hasIndependent
+                        ? 'independent'
+                        : 'guided',
+                  )
+                }
               >
-                Try guided practice
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+                <span>
+                  {poolCoverage.hasGuided
+                    ? 'Try guided practice'
+                    : poolCoverage.hasIndependent
+                      ? 'Try on your own'
+                      : 'Continue'}
+                </span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </WorkspaceButton>
             </div>
           ) : (
-            <div className="flex flex-wrap justify-between gap-3">
-              <button
-                type="button"
-                onClick={() => goToStage('learn')}
-                className="min-h-[44px] px-4 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
-              >
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <WorkspaceButton variant="ghost" onClick={() => goToStage('learn')}>
                 Back to visual idea
-              </button>
-              <button
-                type="button"
+              </WorkspaceButton>
+              <WorkspaceButton
+                variant="primary"
                 onClick={() =>
                   setWorkedStepIndex((i) => Math.min(objective.workedExample.steps.length - 1, i + 1))
                 }
-                className="min-h-[44px] px-5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors"
               >
                 Show step {workedStepIndex + 2} of {objective.workedExample.steps.length}
-              </button>
+              </WorkspaceButton>
             </div>
           )}
-        </div>
+        </SurfaceCard>
+      )}
+
+      {/* STAGES 3–6 WHEN NO VERIFIED STUDENT-SAFE QUESTION IS READY FOR THIS STEP */}
+      {isQuestionStage && !activeQuestion && (
+        <SurfaceCard tone="sunny" padding="lg" className="max-w-2xl space-y-4">
+          <div className="flex items-start gap-3.5">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/85 text-[#7A4F00]">
+              <Sparkles className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div className="space-y-1.5">
+              <h3 className="text-lg font-bold text-[#182230]">
+                {poolCoverage.hasAnyPublished
+                  ? 'This step is being refreshed for you'
+                  : 'Practice questions for this topic are being prepared'}
+              </h3>
+              <p className="text-sm leading-relaxed text-[#5D3C00]">
+                {poolCoverage.hasAnyPublished
+                  ? 'Interactive questions for this step are currently being updated. You can move smoothly to the next available practice activity or explore the visual model.'
+                  : 'The visual model and step-by-step worked example for this topic are ready anytime while new practice questions are being prepared.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            {nextStageId !== 'summary' ? (
+              <WorkspaceButton variant="primary" onClick={() => goToStage(nextStageId)}>
+                <span>{nextActionLabel}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </WorkspaceButton>
+            ) : (
+              <WorkspaceButton variant="primary" onClick={() => goToStage('learn')}>
+                <span>Explore visual idea</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </WorkspaceButton>
+            )}
+            <WorkspaceButton variant="secondary" onClick={onExit}>
+              Back to topics
+            </WorkspaceButton>
+          </div>
+        </SurfaceCard>
       )}
 
       {/* STAGES 3–6: GUIDED, INDEPENDENT, TRANSFER, RETENTION */}
-      {isQuestionStage && activeItem && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      {isQuestionStage && activeQuestion && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <form
             onSubmit={handleSubmitItem}
-            className={`${hintsAllowed ? 'lg:col-span-8' : 'lg:col-span-12 max-w-3xl'} bg-white border border-slate-200 rounded-xl p-6 space-y-5`}
+            className={`${
+              hintsAllowed ? 'lg:col-span-8' : 'lg:col-span-12 max-w-3xl'
+            } bg-white border border-[#EAE4D8] rounded-3xl p-5 sm:p-7 shadow-card space-y-5`}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-              <span>{currentStagePurpose}</span>
-              <span>{activeItem.contextLabel}</span>
-            </div>
+            <MetaLine items={[currentStagePurpose, activeQuestion.contextLabel]} />
 
-            <p className="text-lg font-medium text-slate-900 leading-relaxed">{activeItem.prompt}</p>
+            <p className="text-lg sm:text-xl font-semibold text-[#182230] leading-relaxed">
+              {activeQuestion.stem}
+            </p>
 
             {/* Single choice interaction */}
-            {activeItem.interactionType === 'single_choice' && (
-              <div className="space-y-2.5">
-                {activeItem.options.map((opt) => {
+            {activeQuestion.format === 'single_choice' && (
+              <div className="space-y-3">
+                {activeQuestion.optionsPublic.map((opt) => {
                   const chosen = choiceVal === opt.label;
-                  let borderStyle = 'border-slate-200 hover:border-slate-300 bg-white';
-                  if (submittedResult && opt.isCorrect) borderStyle = 'border-emerald-600 bg-emerald-50/70';
-                  else if (submittedResult && chosen && !opt.isCorrect)
-                    borderStyle = 'border-amber-600 bg-amber-50/70';
-                  else if (chosen) borderStyle = 'border-[#0F766E] bg-[#0F766E]/5';
+                  const isCorrectOpt =
+                    Boolean(submittedResult?.correctOptionId) &&
+                    submittedResult?.correctOptionId === opt.id;
+                  let style = 'border-[#E2DCD0] bg-white hover:border-[#55B9F5] hover:bg-[#F3FAFF]';
+                  if (submittedResult && isCorrectOpt) style = 'border-[#5BB974] bg-[#E9F9EE]';
+                  else if (submittedResult && chosen && !isCorrectOpt)
+                    style = 'border-[#F0B483] bg-[#FFF1E6]';
+                  else if (chosen) style = 'border-[#0E74B3] bg-[#E8F6FE]';
 
                   return (
                     <button
@@ -574,23 +835,23 @@ export const LessonPlayer: React.FC<Props> = ({
                         setChoiceVal(opt.label);
                         setInlineFormatMsg(null);
                       }}
-                      className={`w-full min-h-[48px] text-left px-4 py-3 rounded-lg border transition-colors flex items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E] ${borderStyle}`}
+                      className={`w-full min-h-[52px] text-left px-4 py-3.5 rounded-2xl border-2 transition-colors flex items-center justify-between gap-3 cursor-pointer disabled:cursor-default ${style}`}
                     >
-                      <span className="text-base font-medium text-slate-900">{opt.label}</span>
-                      {submittedResult && opt.isCorrect && (
-                        <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 shrink-0">
-                          <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                      <span className="text-base font-semibold text-[#182230]">{opt.label}</span>
+                      {submittedResult && isCorrectOpt && (
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1B6435] shrink-0">
+                          <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                           Correct
                         </span>
                       )}
-                      {submittedResult && chosen && !opt.isCorrect && (
-                        <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-800 shrink-0">
-                          <AlertCircle className="w-4 h-4" aria-hidden="true" />
+                      {submittedResult && chosen && !isCorrectOpt && (
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#824016] shrink-0">
+                          <AlertCircle className="h-4 w-4" aria-hidden="true" />
                           Review step
                         </span>
                       )}
                       {!submittedResult && chosen && (
-                        <span className="text-xs font-semibold text-[#0F766E] shrink-0">Selected</span>
+                        <span className="text-xs font-bold text-[#0B5582] shrink-0">Selected</span>
                       )}
                     </button>
                   );
@@ -599,11 +860,11 @@ export const LessonPlayer: React.FC<Props> = ({
             )}
 
             {/* Fraction input template (WS04 §14) */}
-            {activeItem.interactionType === 'fraction_input' && (
+            {activeQuestion.format === 'fraction_input' && (
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-4">
-                  <div className="flex flex-col items-center rounded-xl border border-slate-200 bg-[#F8FAFB] p-4">
-                    <label htmlFor="lesson-frac-num" className="text-[11px] font-medium text-slate-500 mb-1">
+                  <div className="flex flex-col items-center rounded-2xl border border-[#B2EAE0] bg-[#E4FAF5]/65 p-4">
+                    <label htmlFor="lesson-frac-num" className="text-xs font-semibold text-[#0A6355] mb-1.5">
                       Numerator (top)
                     </label>
                     <input
@@ -617,9 +878,9 @@ export const LessonPlayer: React.FC<Props> = ({
                         setInlineFormatMsg(null);
                       }}
                       placeholder="?"
-                      className="min-h-[44px] w-24 rounded-lg border border-slate-300 bg-white text-center font-mono text-lg font-semibold text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
+                      className="min-h-[48px] w-24 rounded-xl border-2 border-[#B2EAE0] bg-white text-center font-mono text-xl font-bold text-[#182230]"
                     />
-                    <div className="my-2 h-0.5 w-28 bg-slate-800" aria-hidden="true" />
+                    <div className="my-2.5 h-[3px] w-28 rounded-full bg-[#182230]" aria-hidden="true" />
                     <input
                       id="lesson-frac-den"
                       type="text"
@@ -632,36 +893,36 @@ export const LessonPlayer: React.FC<Props> = ({
                         setInlineFormatMsg(null);
                       }}
                       placeholder="?"
-                      className="min-h-[44px] w-24 rounded-lg border border-slate-300 bg-white text-center font-mono text-lg font-semibold text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
+                      className="min-h-[48px] w-24 rounded-xl border-2 border-[#B2EAE0] bg-white text-center font-mono text-xl font-bold text-[#182230]"
                     />
-                    <label htmlFor="lesson-frac-den" className="text-[11px] font-medium text-slate-500 mt-1">
+                    <label htmlFor="lesson-frac-den" className="text-xs font-semibold text-[#0A6355] mt-1.5">
                       Denominator (bottom)
                     </label>
                   </div>
 
                   {!submittedResult && (fracNum || fracDen) && (
-                    <button
-                      type="button"
+                    <WorkspaceButton
+                      variant="secondary"
+                      size="sm"
                       onClick={() => {
                         setFracNum('');
                         setFracDen('');
                         setInlineFormatMsg(null);
                       }}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-200 px-3 text-xs font-medium text-slate-600 hover:bg-slate-50"
                     >
-                      <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                      <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                       Clear
-                    </button>
+                    </WorkspaceButton>
                   )}
                 </div>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#4B5B70]">
                   Equivalent fractions (like 2/4 and 1/2) are accepted unless the question asks for simplest form.
                 </p>
               </div>
             )}
 
             {/* Numeric input field (WS04 §14) */}
-            {activeItem.interactionType === 'numeric_input' && (
+            {activeQuestion.format === 'numeric_input' && (
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-3">
                   <label htmlFor="lesson-num-input" className="sr-only">
@@ -677,34 +938,34 @@ export const LessonPlayer: React.FC<Props> = ({
                       setNumVal(e.target.value);
                       setInlineFormatMsg(null);
                     }}
-                    placeholder={activeItem.inputPlaceholder ?? 'Type your answer'}
-                    className="min-h-[48px] w-48 rounded-lg border border-slate-300 px-3 font-mono text-lg text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
+                    placeholder={activeQuestion.inputPlaceholder ?? 'Type your answer'}
+                    className="min-h-[50px] w-52 rounded-xl border-2 border-[#BFE3FB] bg-[#FFFCF6] px-4 font-mono text-xl font-bold text-[#182230]"
                   />
-                  {activeItem.unitLabel && (
-                    <span className="text-sm font-medium text-slate-600">{activeItem.unitLabel}</span>
+                  {activeQuestion.unitLabel && (
+                    <span className="text-sm font-bold text-[#4B5B70]">{activeQuestion.unitLabel}</span>
                   )}
                   {!submittedResult && numVal && (
-                    <button
-                      type="button"
+                    <WorkspaceButton
+                      variant="secondary"
+                      size="sm"
                       onClick={() => {
                         setNumVal('');
                         setInlineFormatMsg(null);
                       }}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-200 px-3 text-xs font-medium text-slate-600 hover:bg-slate-50"
                     >
-                      <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                      <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                       Clear
-                    </button>
+                    </WorkspaceButton>
                   )}
                 </div>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#4B5B70]">
                   Decimals, fractions, and percentages are understood where mathematically equal.
                 </p>
               </div>
             )}
 
             {inlineFormatMsg && (
-              <p className="text-sm font-medium text-amber-800" role="alert">
+              <p className="text-sm font-semibold text-[#824016]" role="alert">
                 {inlineFormatMsg}
               </p>
             )}
@@ -712,154 +973,161 @@ export const LessonPlayer: React.FC<Props> = ({
             {/* Calm, non-punitive feedback block */}
             {submittedResult && (
               <div
-                className={`p-4 rounded-lg border space-y-1.5 ${
+                className={`p-5 rounded-2xl border space-y-1.5 ${
                   submittedResult.outcome === 'correct'
-                    ? 'bg-emerald-50/60 border-emerald-200'
-                    : 'bg-[#F8FAFB] border-slate-200'
+                    ? 'bg-[#E9F9EE] border-[#B9E6C5]'
+                    : 'bg-[#FFF1E6] border-[#F5CAA8]'
                 }`}
               >
-                <p className="text-sm font-semibold text-slate-900">{submittedResult.feedback}</p>
-                <p className="text-sm text-slate-700 leading-relaxed">{submittedResult.detailNote}</p>
-                <p className="text-xs text-slate-600 pt-1">
-                  <span className="font-medium text-slate-800">Working:</span> {submittedResult.summaryLine}
+                <p className="text-sm sm:text-base font-bold text-[#182230]">
+                  {submittedResult.feedback}
                 </p>
+                <p className="text-sm text-[#334155] leading-relaxed">
+                  {submittedResult.detailNote}
+                </p>
+                {submittedResult.summaryLine && (
+                  <p className="text-xs text-[#4B5B70] pt-1">
+                    <span className="font-bold text-[#182230]">Working:</span> {submittedResult.summaryLine}
+                  </p>
+                )}
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#F0ECE3]">
               {!submittedResult ? (
                 <>
-                  <button
-                    type="button"
-                    onClick={handleSkipItem}
-                    className="min-h-[44px] px-3 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
-                  >
+                  <WorkspaceButton variant="ghost" onClick={() => void handleSkipItem()} disabled={submitting}>
                     Not sure yet — skip for now
-                  </button>
-                  <button
-                    type="submit"
-                    className="min-h-[44px] px-5 text-sm font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] rounded-lg transition-colors whitespace-nowrap"
-                  >
+                  </WorkspaceButton>
+                  <WorkspaceButton type="submit" variant="primary" size="lg" disabled={submitting}>
                     {stage === 'guided' ? 'Check answer' : 'Submit answer'}
-                  </button>
+                  </WorkspaceButton>
                 </>
               ) : (
                 <div className="w-full flex justify-end">
-                  <button
-                    type="button"
-                    onClick={handleAdvanceAfterSubmit}
-                    className="inline-flex min-h-[44px] items-center gap-2 px-5 text-sm font-semibold text-white bg-[#0F766E] hover:bg-[#115E59] rounded-lg transition-colors whitespace-nowrap"
-                  >
-                    {nextActionLabel}
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
+                  <WorkspaceButton variant="turquoise" size="lg" onClick={handleAdvanceAfterSubmit}>
+                    <span>{nextActionLabel}</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </WorkspaceButton>
                 </div>
               )}
             </div>
           </form>
 
-          {/* Progressive 5-level hint ladder (guided practice only) */}
+          {/* Warm Light-Lilac Progressive Hint Panel (Guided Practice Only, Strictly L0–L3) */}
           {hintsAllowed && (
-            <div className="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-5 space-y-4 h-fit">
+            <SurfaceCard tone="lilac" padding="md" className="lg:col-span-4 space-y-4 lg:sticky lg:top-24">
               <div className="flex items-center justify-between">
-                <h4 className="text-sm font-semibold text-slate-900 inline-flex items-center gap-1.5">
-                  <Lightbulb className="w-4 h-4 text-[#0F766E]" aria-hidden="true" />
+                <h4 className="text-sm font-bold text-[#182230] inline-flex items-center gap-2">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#A995F5]/30 text-[#46329B]">
+                    <Lightbulb className="h-4 w-4" aria-hidden="true" />
+                  </span>
                   Progressive hints
                 </h4>
-                <span className="text-xs font-mono tabular-nums text-slate-500">
-                  {revealedHints.length}/5
+                <span className="text-xs font-mono tabular-nums font-bold text-[#46329B]">
+                  {revealedHints.length}/4
                 </span>
               </div>
-              <p className="text-xs text-slate-500 leading-relaxed">
-                Ask for a clue anytime — hints never count as failure. Levels 0–3 pass an automatic check so the final answer stays hidden.
+              <p className="text-xs text-[#3B2A85]/90 leading-relaxed">
+                Ask for a clue anytime — hints never count as failure and always keep the final answer hidden while you think.
               </p>
 
               <div className="space-y-2.5">
                 {revealedHints.map((h) => (
                   <div
                     key={h.level}
-                    className="p-3 bg-[#F8FAFB] border border-slate-200 rounded-lg text-xs text-slate-700 leading-relaxed space-y-1"
+                    className="p-3.5 bg-white border border-[#D4C7FA] rounded-2xl text-xs text-[#182230] leading-relaxed space-y-1 shadow-xs"
                   >
-                    <p className="font-semibold text-slate-900">
-                      Step {h.level + 1} · {HINT_LEVEL_NAMES[h.level]}
+                    <p className="font-bold text-[#46329B]">
+                      Clue {h.level + 1} · {HINT_LEVEL_NAMES[(Math.min(3, h.level) as 0 | 1 | 2 | 3)]}
                     </p>
                     <p>{h.text}</p>
                     {h.wasFallback && (
-                      <p className="text-[11px] text-slate-500">
-                        Safe static clue used to avoid revealing the final answer.
+                      <p className="text-[11px] text-[#64748B]">
+                        Safe static clue used to keep the final answer hidden.
                       </p>
                     )}
                   </div>
                 ))}
               </div>
 
-              {!submittedResult && revealedHints.length < 5 && (
-                <button
-                  type="button"
-                  disabled={hintLoading}
+              {!submittedResult && revealedHints.length < 4 && (
+                <WorkspaceButton
+                  variant="lavender"
                   onClick={() => void handleRequestNextHint()}
-                  className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 text-xs font-semibold text-slate-800 border border-slate-200 hover:bg-slate-50 disabled:opacity-60 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
+                  disabled={hintLoading}
+                  className="w-full"
                 >
-                  <HelpCircle className="w-4 h-4 text-[#0F766E]" aria-hidden="true" />
-                  {hintLoading
-                    ? 'Preparing clue…'
-                    : `Show clue: ${HINT_LEVEL_NAMES[Math.min(4, revealedHints.length) as HintLevel]}`}
-                </button>
+                  <HelpCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>
+                    {hintLoading
+                      ? 'Preparing clue…'
+                      : `Show clue: ${HINT_LEVEL_NAMES[Math.min(3, revealedHints.length) as 0 | 1 | 2 | 3]}`}
+                  </span>
+                </WorkspaceButton>
               )}
-            </div>
+            </SurfaceCard>
           )}
         </div>
       )}
 
-      {/* STAGE 7: CALM SESSION SUMMARY (Student-safe copy only; zero self-rating or raw internal labels) */}
+      {/* STAGE 7: CALM, CELEBRATORY SESSION SUMMARY */}
       {stage === 'summary' && (
-        <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5 max-w-2xl">
-          <p className="text-xs font-semibold text-[#0F766E]">Session saved · Great effort</p>
-          <h3 className="font-display text-xl font-bold text-slate-900">
-            Here is what you explored
-          </h3>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Every activity helps us pick a helpful next step — there is no test grade or rating to pick.
+        <SurfaceCard tone="white" padding="lg" className="space-y-5 max-w-2xl">
+          <div className="flex items-center gap-3">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFD45C]/45 text-[#7A4F00]">
+              <Sparkles className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-xs font-bold text-[#0A6355]">Session saved · Great effort</p>
+              <h3 className="font-display text-2xl font-bold text-[#182230]">
+                Here is what you explored
+              </h3>
+            </div>
+          </div>
+
+          <p className="text-sm text-[#4B5B70] leading-relaxed">
+            Every activity helps pick a helpful next step — there is no test grade or ability score to pick.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-b border-slate-100 py-4">
-            <div>
-              <p className="text-xs text-slate-500">Guided practice</p>
-              <p className="text-lg font-semibold font-mono tabular-nums text-slate-900 mt-0.5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="rounded-2xl bg-[#E8F6FE] border border-[#BFE3FB] p-4">
+              <p className="text-xs font-semibold text-[#0B5582]">Guided practice</p>
+              <p className="text-xl font-bold font-mono tabular-nums text-[#182230] mt-1">
                 {practisedCount} tried
               </p>
             </div>
-            <div>
-              <p className="text-xs text-slate-500">On your own</p>
-              <p className="text-lg font-semibold font-mono tabular-nums text-[#0F766E] mt-0.5">
+            <div className="rounded-2xl bg-[#E4FAF5] border border-[#B2EAE0] p-4">
+              <p className="text-xs font-semibold text-[#0A6355]">On your own</p>
+              <p className="text-xl font-bold font-mono tabular-nums text-[#182230] mt-1">
                 {independentTriesCount} tried
               </p>
             </div>
-            <div>
-              <p className="text-xs text-slate-500">Topic progress</p>
-              <p className="text-sm font-semibold text-slate-900 mt-1">
+            <div className="rounded-2xl bg-[#EEE8FF] border border-[#D4C7FA] p-4">
+              <p className="text-xs font-semibold text-[#46329B]">Topic progress</p>
+              <p className="text-sm font-bold text-[#182230] mt-1.5">
                 {studentFacingStateLabel(progress?.status ?? 'evidence_gathering')}
               </p>
             </div>
           </div>
 
           {skippedCount > 0 && (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#4B5B70]">
               You skipped {skippedCount} {skippedCount === 1 ? 'question' : 'questions'} — that is completely okay and does not count against you.
             </p>
           )}
 
-          <button
-            type="button"
+          <WorkspaceButton
+            variant="primary"
+            size="lg"
             onClick={() => {
               onCompleteSession(sessionId);
               onExit();
             }}
-            className="min-h-[44px] px-5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors"
           >
             Back to my learning plan
-          </button>
-        </div>
+          </WorkspaceButton>
+        </SurfaceCard>
       )}
     </div>
   );

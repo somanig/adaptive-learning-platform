@@ -5,8 +5,8 @@ import type {
   MoeStrand,
   PracticeItem,
   SlpDimension,
-} from '../types/domain';
-import { MOE_SYLLABUS_SOURCE_ID } from './moeSyllabus2025';
+} from '../../src/types/domain';
+import { MOE_SYLLABUS_SOURCE_ID } from '../../src/data/moeSyllabus2025';
 
 export interface SyllabusProvenance {
   moeStrand: MoeStrand;

@@ -27,6 +27,29 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'block-server-imports-in-client',
+        resolveId(source, importer) {
+          if (!importer) return null;
+          const normImporter = importer.replace(/\\/g, '/');
+          if (!normImporter.includes('/src/')) return null;
+          const normSource = source.replace(/\\/g, '/');
+          const resolved = normSource.startsWith('.')
+            ? path.resolve(path.dirname(normImporter), normSource).replace(/\\/g, '/')
+            : normSource;
+          if (
+            resolved.includes('/server/') ||
+            normSource.startsWith('@/server') ||
+            normSource === 'server' ||
+            normSource.startsWith('server/')
+          ) {
+            throw new Error(
+              `Security boundary violation: client module "${normImporter}" cannot import server-only module "${source}".`,
+            );
+          }
+          return null;
+        },
+      },
     ],
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.

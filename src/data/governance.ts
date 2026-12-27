@@ -100,7 +100,7 @@ export const REQUIREMENTS_TRACEABILITY_MATRIX: RtmEntry[] = [
     requirement: '11-level configurable hierarchy, immutable TaskVersion/EvaluatorVersion, prerequisite DAG cycle check',
     status: 'implemented_demo',
     implementationNote: 'P1–P6 Core + P5/P6 Standard & Foundation enriched with knowledge components, skills, competencies, difficulty vectors, variant families, and cycle validator.',
-    evidenceRef: 'src/data/curriculumMeta.ts, src/lib/curriculumValidation.ts',
+    evidenceRef: 'server/data/curriculumMeta.ts, src/lib/curriculumValidation.ts',
   },
   {
     id: 'RTM-WS03-02',

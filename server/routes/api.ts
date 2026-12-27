@@ -1,0 +1,113 @@
+import express, { type RequestHandler, type Router } from 'express';
+import { loadServerEnv, type ServerEnvConfig } from '../lib/env';
+import { getFirebaseAdminStatus, type FirebaseAdminStatus } from '../lib/firebaseAdmin';
+import { getGeminiFoundationStatus, type GeminiFoundationStatus } from '../lib/geminiClient';
+import { type QuestionBankBackingStore } from '../lib/questionBankRepository';
+import {
+  requireAdmin,
+  requireAuth as defaultRequireAuth,
+  requireReviewer,
+  requireVerifiedEmail,
+  type AuthenticatedRequest,
+} from '../middleware/auth';
+import type { RequestWithMeta } from '../middleware/errorHandler';
+import { createQuestionBankRouter } from './questionBank';
+
+export interface ApiRouterOptions {
+  env?: ServerEnvConfig;
+  authMiddleware?: RequestHandler;
+  getAdminStatus?: () => FirebaseAdminStatus;
+  getAiStatus?: () => GeminiFoundationStatus;
+  questionBankStore?: QuestionBankBackingStore;
+}
+
+export function createApiRouter(options: ApiRouterOptions = {}): Router {
+  const router = express.Router();
+  const env = options.env ?? loadServerEnv();
+  const authMiddleware = options.authMiddleware ?? defaultRequireAuth;
+  const getAdminStatus = options.getAdminStatus ?? (() => getFirebaseAdminStatus(env));
+  const getAiStatus = options.getAiStatus ?? (() => getGeminiFoundationStatus(env));
+
+  // Public health endpoint — non-sensitive readiness flags only.
+  router.get('/health', (_req, res) => {
+    const firebaseAdmin = getAdminStatus();
+    const gemini = getAiStatus();
+    res.status(200).json({
+      status: 'ok',
+      service: 'making-working-apps-api',
+      phase: '0A',
+      timestamp: new Date().toISOString(),
+      environment: env.isProduction ? 'production' : 'development',
+      capabilities: {
+        firebaseAdmin: {
+          configured: firebaseAdmin.configured,
+          mode: firebaseAdmin.mode,
+        },
+        geminiServer: {
+          configured: gemini.configured,
+          mode: gemini.mode,
+          sdkVersion: gemini.sdkVersion,
+        },
+      },
+    });
+  });
+
+  // Protected identity check endpoint — verifies Bearer token and server-side role resolution.
+  router.get('/auth/whoami', authMiddleware, (req, res) => {
+    const auth = (req as AuthenticatedRequest).serverAuth!;
+    res.status(200).json({
+      ok: true,
+      requestId: (req as RequestWithMeta).requestId,
+      user: {
+        uid: auth.uid,
+        role: auth.role,
+        emailVerified: auth.emailVerified,
+      },
+    });
+  });
+
+  // Protected reviewer probe endpoint (Phase 0A verification only).
+  router.get('/reviewer/ping', authMiddleware, requireVerifiedEmail, requireReviewer, (req, res) => {
+    const auth = (req as AuthenticatedRequest).serverAuth!;
+    res.status(200).json({
+      ok: true,
+      scope: 'reviewer',
+      role: auth.role,
+      requestId: (req as RequestWithMeta).requestId,
+      timestamp: new Date().toISOString(),
+    });
+  });
+
+  // Protected admin probe endpoint (Phase 0A verification only).
+  router.get('/admin/ping', authMiddleware, requireVerifiedEmail, requireAdmin, (req, res) => {
+    const auth = (req as AuthenticatedRequest).serverAuth!;
+    res.status(200).json({
+      ok: true,
+      scope: 'admin',
+      role: auth.role,
+      requestId: (req as RequestWithMeta).requestId,
+      timestamp: new Date().toISOString(),
+    });
+  });
+
+  // Protected server-side AI readiness metadata (never exposes secrets or keys).
+  router.get('/ai/status', authMiddleware, requireVerifiedEmail, requireAdmin, (req, res) => {
+    res.status(200).json({
+      ok: true,
+      requestId: (req as RequestWithMeta).requestId,
+      ai: getAiStatus(),
+    });
+  });
+
+  // Central Question Bank API (public student-safe queries, confidential reviewer endpoints, and migrations).
+  router.use(
+    '/question-bank',
+    createQuestionBankRouter({
+      env,
+      authMiddleware,
+      store: options.questionBankStore,
+    }),
+  );
+
+  return router;
+}

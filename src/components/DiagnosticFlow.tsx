@@ -1,8 +1,16 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Pause, Sparkles } from 'lucide-react';
-import { selectDiagnosticItems } from '../lib/adaptiveEngine';
-import { evaluateDeterministicAnswer } from '../lib/mathEvaluator';
+import {
+  selectDiagnosticItems,
+  selectDiagnosticItemsAsync,
+  type DiagnosticTaskSelection,
+} from '../lib/adaptiveEngine';
+import {
+  defaultQuestionRepository,
+  type QuestionRepository,
+} from '../lib/questionRepository';
 import type {
+  AttemptRecord,
   GradeLevel,
   LearningObjective,
   LearningSession,
@@ -10,16 +18,24 @@ import type {
   Pathway,
   PracticeItem,
 } from '../types/domain';
+import type { StudentDeliveredQuestion } from '../types/questionBank';
+import { MetaLine, SurfaceCard, WorkspaceButton } from './ui/DesignSystem';
 
 interface DiagnosticFlowProps {
   learnerId: string;
   level: GradeLevel;
   pathway: Pathway;
   progressMap: Record<string, ObjectiveProgressRecord>;
+  priorAttempts?: AttemptRecord[];
+  repository?: QuestionRepository;
   pausedSession?: LearningSession;
   onRecordDiagnostic: (payload: {
     objective: LearningObjective;
     item: PracticeItem;
+    deliveredQuestion: StudentDeliveredQuestion;
+    evaluatorVersion: string;
+    deliveredAt: string;
+    retries: number;
     rawInput: string;
     outcome: 'correct' | 'incorrect' | 'skipped' | 'invalid_format';
     score: number;
@@ -36,23 +52,51 @@ interface DiagnosticFlowProps {
 
 /**
  * WS02 §3 / WS04 STU-05 Low-pressure initial two-stage diagnostic sampling.
+ * - Retrieves only published, active, non-quarantined questions from QuestionRepository
  * - Never displays a diagnostic score, grade, or rank
  * - Offers "Not sure yet — skip for now" without penalty
  * - Offers calm pause/break prompt after repeated uncertainty
- * - Transitions directly into learning after completion
  */
 export const DiagnosticFlow: React.FC<DiagnosticFlowProps> = ({
   learnerId,
   level,
   pathway,
   progressMap,
+  priorAttempts = [],
+  repository = defaultQuestionRepository,
   pausedSession,
   onRecordDiagnostic,
   onPauseSession,
   onComplete,
   onExit,
 }) => {
-  const tasks = useMemo(() => selectDiagnosticItems(level, pathway, progressMap, 3), [level, pathway, progressMap]);
+  const exposedQuestionIds = useMemo(
+    () =>
+      priorAttempts
+        .map((a) => a.questionId ?? a.itemId)
+        .filter((id): id is string => Boolean(id)),
+    [priorAttempts],
+  );
+  const recentVariantFamilies = useMemo(
+    () =>
+      priorAttempts
+        .slice(0, 8)
+        .map((a) => a.variantFamilyId)
+        .filter((id): id is string => Boolean(id)),
+    [priorAttempts],
+  );
+
+  const initialTasks = useMemo(
+    () =>
+      selectDiagnosticItems(level, pathway, progressMap, 3, {
+        repository,
+        exposedQuestionIds,
+        recentVariantFamilies,
+      }),
+    [level, pathway, progressMap, repository, exposedQuestionIds, recentVariantFamilies],
+  );
+
+  const [tasks, setTasks] = useState<DiagnosticTaskSelection[]>(initialTasks);
   const [sessionId] = useState(pausedSession?.sessionId ?? `sess_diag_${Date.now().toString(36)}`);
   const [startedAt] = useState(pausedSession?.startedAt ?? new Date().toISOString());
   const [index, setIndex] = useState(pausedSession?.currentIndex ?? 0);
@@ -62,30 +106,69 @@ export const DiagnosticFlow: React.FC<DiagnosticFlowProps> = ({
   const [fracDen, setFracDen] = useState('');
   const [inlineNotice, setInlineNotice] = useState<string | null>(null);
   const [uncertaintyCount, setUncertaintyCount] = useState(0);
+  const [retries, setRetries] = useState(0);
+  const [submitting, setSubmitting] = useState(false);
   const [showBreakPrompt, setShowBreakPrompt] = useState(false);
+  const [deliveredAt, setDeliveredAt] = useState(() => new Date().toISOString());
+
+  useEffect(() => {
+    setTasks(initialTasks);
+  }, [initialTasks]);
+
+  useEffect(() => {
+    if (index > 0) return;
+    let active = true;
+    void selectDiagnosticItemsAsync(level, pathway, progressMap, 3, {
+      repository,
+      exposedQuestionIds,
+      recentVariantFamilies,
+    }).then((remoteTasks) => {
+      if (active && remoteTasks.length > 0) {
+        setTasks(remoteTasks);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [level, pathway, progressMap, repository, exposedQuestionIds, recentVariantFamilies, index]);
+
+  useEffect(() => {
+    setDeliveredAt(new Date().toISOString());
+    setRetries(0);
+  }, [index]);
 
   const current = tasks[index];
 
   if (!current) {
+    const emptyPool = tasks.length === 0;
     return (
-      <div className="mx-auto max-w-2xl px-4 py-10">
-        <div className="rounded-xl border border-[#DCE1E7] bg-white p-8 text-center">
-          <Sparkles className="mx-auto h-7 w-7 text-[#0F766E]" />
-          <h1 className="mt-3 font-display text-2xl font-bold text-[#18212F]">
-            We have a helpful place to start
+      <div className="mx-auto max-w-2xl py-6">
+        <SurfaceCard tone="turquoise" padding="lg" className="text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/85 text-[#0A6355]">
+            <Sparkles className="h-7 w-7" aria-hidden="true" />
+          </div>
+          <h1 className="mt-4 font-display text-2xl font-bold text-[#182230]">
+            {emptyPool
+              ? `Visual learning is ready for ${level} ${pathway}`
+              : 'We have a helpful place to start'}
           </h1>
-          <p className="mt-2 text-sm text-[#475569]">
-            Thanks for trying those activities. There is no test score — we simply picked a calm first lesson to explore next.
+          <p className="mt-2 text-sm text-[#0B5348] max-w-md mx-auto leading-relaxed">
+            {emptyPool
+              ? `Interactive warm-up questions for ${level} ${pathway} are currently being prepared. You can still explore every visual model and worked example at your own pace.`
+              : 'Thanks for trying those warm-up activities. There is no test score — we simply picked a friendly first lesson to explore next.'}
           </p>
-          <button
-            type="button"
-            onClick={() => onComplete(sessionId)}
-            className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0F766E] px-5 text-sm font-semibold text-white hover:bg-[#0D655E]"
-          >
-            Go to my next activity
-            <ArrowRight className="h-4 w-4" />
-          </button>
-        </div>
+          <div className="mt-6 flex justify-center gap-3">
+            <WorkspaceButton variant="primary" size="lg" onClick={() => onComplete(sessionId)}>
+              <span>Go to my next activity</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </WorkspaceButton>
+            {emptyPool && (
+              <WorkspaceButton variant="secondary" size="lg" onClick={onExit}>
+                Return home
+              </WorkspaceButton>
+            )}
+          </div>
+        </SurfaceCard>
       </div>
     );
   }
@@ -115,59 +198,113 @@ export const DiagnosticFlow: React.FC<DiagnosticFlowProps> = ({
     }
   };
 
-  const handleSkip = () => {
-    const evalRes = evaluateDeterministicAnswer('', current.item.evaluator, true);
-    onRecordDiagnostic({
-      objective: current.objective,
-      item: current.item,
-      rawInput: '',
-      outcome: 'skipped',
-      score: 0,
-      normalizedValue: '',
-      feedback: evalRes.feedback,
-      isSkipped: true,
-      sessionId,
-      misconceptionCode: '',
-    });
-    advanceOrFinish(true);
+  const handleSkip = async () => {
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      const evalRes = await repository.evaluateSubmittedAnswer({
+        question: current.question,
+        rawInput: '',
+        isSkipped: true,
+      });
+      if (evalRes.outcome === 'unavailable') {
+        setInlineNotice(evalRes.feedback);
+        return;
+      }
+      onRecordDiagnostic({
+        objective: current.objective,
+        item: current.item,
+        deliveredQuestion: current.question,
+        evaluatorVersion: evalRes.evaluatorVersion,
+        deliveredAt,
+        retries,
+        rawInput: '',
+        outcome: 'skipped',
+        score: 0,
+        normalizedValue: '',
+        feedback: evalRes.feedback,
+        isSkipped: true,
+        sessionId,
+        misconceptionCode: '',
+      });
+      advanceOrFinish(true);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const { item } = current;
+  const submitDiagnostic = async () => {
+    if (submitting) return;
+    const { question } = current;
     let raw = '';
-    if (item.interactionType === 'single_choice') {
+    if (question.format === 'single_choice') {
+      if (!selectedOption) {
+        setRetries((r) => r + 1);
+        setInlineNotice('Choose an option or skip for now.');
+        return;
+      }
       raw = selectedOption;
-    } else if (item.interactionType === 'fraction_input') {
+    } else if (question.format === 'fraction_input') {
       if (!fracNum.trim() || !fracDen.trim()) {
+        setRetries((r) => r + 1);
         setInlineNotice('Enter both a top number and a bottom number, or skip for now.');
         return;
       }
       raw = `${fracNum.trim()}/${fracDen.trim()}`;
     } else {
+      if (!numInput.trim()) {
+        setRetries((r) => r + 1);
+        setInlineNotice('Type a number first, or skip for now.');
+        return;
+      }
       raw = numInput.trim();
     }
 
-    const evalRes = evaluateDeterministicAnswer(raw, item.evaluator, false);
-    if (evalRes.outcome === 'invalid_format') {
-      setInlineNotice(evalRes.feedback);
-      return;
-    }
+    setSubmitting(true);
+    try {
+      const evalRes = await repository.evaluateSubmittedAnswer({
+        question,
+        rawInput: raw,
+        isSkipped: false,
+      });
+      if (evalRes.outcome === 'unavailable' || !evalRes.verified) {
+        setInlineNotice(evalRes.feedback);
+        return;
+      }
+      if (evalRes.outcome === 'invalid_format') {
+        setRetries((r) => r + 1);
+        setInlineNotice(evalRes.feedback);
+        return;
+      }
 
-    const matchedOpt = item.options.find((o) => o.label === raw);
-    onRecordDiagnostic({
-      objective: current.objective,
-      item,
-      rawInput: raw,
-      outcome: evalRes.outcome,
-      score: evalRes.score,
-      normalizedValue: evalRes.normalizedValue,
-      feedback: evalRes.feedback,
-      isSkipped: false,
-      sessionId,
-      misconceptionCode: evalRes.outcome === 'incorrect' ? matchedOpt?.misconceptionCode ?? '' : '',
-    });
-    advanceOrFinish(evalRes.outcome === 'incorrect');
+      const diagnosticOutcome: 'correct' | 'incorrect' | 'skipped' | 'invalid_format' =
+        evalRes.outcome === 'partial' ? 'incorrect' : evalRes.outcome;
+
+      onRecordDiagnostic({
+        objective: current.objective,
+        item: current.item,
+        deliveredQuestion: question,
+        evaluatorVersion: evalRes.evaluatorVersion,
+        deliveredAt,
+        retries,
+        rawInput: raw,
+        outcome: diagnosticOutcome,
+        score: evalRes.score,
+        normalizedValue: evalRes.normalizedValue,
+        feedback: evalRes.feedback,
+        isSkipped: false,
+        sessionId,
+        misconceptionCode: evalRes.misconceptionCode,
+      });
+      advanceOrFinish(evalRes.outcome === 'incorrect' || evalRes.outcome === 'partial');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    void submitDiagnostic();
   };
 
   const handlePause = () => {
@@ -184,78 +321,85 @@ export const DiagnosticFlow: React.FC<DiagnosticFlowProps> = ({
   };
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
-      <div className="rounded-xl border border-[#DCE1E7] bg-white p-6 shadow-sm sm:p-8">
-        <div className="flex items-start justify-between gap-4 border-b border-[#E6EAF0] pb-4">
+    <div className="mx-auto max-w-2xl py-4 sm:py-6">
+      <SurfaceCard tone="white" padding="lg" className="rounded-3xl">
+        <div className="flex items-start justify-between gap-4 border-b border-[#F0ECE3] pb-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#0F766E]">
+            <p className="text-sm font-semibold text-[#0A6355]">
               {current.stage === 'broad' ? 'Getting started · Exploring topics' : 'Quick follow-up'}
             </p>
-            <h1 className="mt-1 font-display text-xl font-bold text-[#18212F]">
-              Let&apos;s try a few questions so we can choose a good place to start
+            <h1 className="mt-1 font-display text-xl sm:text-2xl font-bold text-[#182230]">
+              Let&apos;s try a few questions to choose a good place to start
             </h1>
-            <p className="mt-1 text-xs text-[#64748B]">
+            <p className="mt-1.5 text-xs text-[#4B5B70]">
               No grades, no timer, and skipping is always okay.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={handlePause}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border border-[#CBD5E1] px-3 text-sm font-medium text-[#334155] hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
-          >
-            <Pause className="h-4 w-4" />
-            Pause
-          </button>
+          <WorkspaceButton variant="secondary" size="sm" onClick={handlePause}>
+            <Pause className="h-4 w-4" aria-hidden="true" />
+            <span>Pause</span>
+          </WorkspaceButton>
+        </div>
+
+        {/* Neutral visual step indicator (non-scoring) */}
+        <div className="mt-5 flex items-center gap-2" aria-label={`Activity ${index + 1} of ${tasks.length}`}>
+          {tasks.map((_, i) => (
+            <div
+              key={i}
+              className={`h-2 flex-1 rounded-full transition-colors ${
+                i < index
+                  ? 'bg-[#40CDB5]'
+                  : i === index
+                    ? 'bg-[#55B9F5]'
+                    : 'bg-[#EFEAE0]'
+              }`}
+            />
+          ))}
         </div>
 
         {showBreakPrompt ? (
-          <div className="mt-6 rounded-xl bg-[#F6F7F9] p-6">
-            <h2 className="font-display text-lg font-bold text-[#18212F]">
+          <SurfaceCard tone="peach" padding="md" className="mt-6 space-y-4">
+            <h2 className="font-display text-lg font-bold text-[#182230]">
               Would you like to jump straight into a guided lesson?
             </h2>
-            <p className="mt-2 text-sm text-[#475569]">
+            <p className="text-sm text-[#5E3011] leading-relaxed">
               We already have enough clues to start gently with visual models and step-by-step hints. You do not need to finish every warm-up question.
             </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => onComplete(sessionId)}
-                className="min-h-[44px] rounded-lg bg-[#0F766E] px-5 text-sm font-semibold text-white hover:bg-[#0D655E]"
-              >
+            <div className="flex flex-wrap gap-3">
+              <WorkspaceButton variant="primary" onClick={() => onComplete(sessionId)}>
                 Start learning now
-              </button>
-              <button
-                type="button"
+              </WorkspaceButton>
+              <WorkspaceButton
+                variant="secondary"
                 onClick={() => {
                   setShowBreakPrompt(false);
                   setIndex((i) => Math.min(tasks.length - 1, i + 1));
                 }}
-                className="min-h-[44px] rounded-lg border border-[#CBD5E1] bg-white px-4 text-sm font-semibold text-[#18212F] hover:bg-[#F8FAFC]"
               >
                 Try one more
-              </button>
-              <button
-                type="button"
-                onClick={onExit}
-                className="min-h-[44px] rounded-lg px-3 text-sm font-medium text-[#64748B] hover:text-[#18212F]"
-              >
+              </WorkspaceButton>
+              <WorkspaceButton variant="ghost" onClick={onExit}>
                 Return home
-              </button>
+              </WorkspaceButton>
             </div>
-          </div>
+          </SurfaceCard>
         ) : (
           <form onSubmit={handleSubmit} className="mt-6">
-            <p className="text-xs font-medium text-[#64748B]">
-              Activity {index + 1} of {tasks.length} · {current.objective.strand}
-            </p>
-            <p className="mt-2 text-lg font-medium leading-relaxed text-[#18212F]">
-              {current.item.prompt}
+            <MetaLine
+              items={[
+                `Activity ${index + 1} of ${tasks.length}`,
+                current.objective.strand,
+                current.question.contextLabel,
+              ]}
+            />
+            <p className="mt-2.5 text-lg sm:text-xl font-semibold leading-relaxed text-[#182230]">
+              {current.question.stem}
             </p>
 
             <div className="mt-5">
-              {current.item.interactionType === 'single_choice' && (
-                <div className="space-y-2.5">
-                  {current.item.options.map((opt) => {
+              {current.question.format === 'single_choice' && (
+                <div className="space-y-3">
+                  {current.question.optionsPublic.map((opt) => {
                     const active = selectedOption === opt.label;
                     return (
                       <button
@@ -265,24 +409,26 @@ export const DiagnosticFlow: React.FC<DiagnosticFlowProps> = ({
                           setSelectedOption(opt.label);
                           setInlineNotice(null);
                         }}
-                        className={`flex min-h-[48px] w-full items-center justify-between rounded-lg border px-4 py-3 text-left text-base font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E] ${
+                        className={`flex min-h-[52px] w-full items-center justify-between rounded-2xl border-2 px-4 py-3 text-left text-base font-semibold transition-colors cursor-pointer ${
                           active
-                            ? 'border-[#0F766E] bg-[#F0FDFA] text-[#0F766E]'
-                            : 'border-[#CBD5E1] bg-white text-[#18212F] hover:border-[#0F766E]'
+                            ? 'border-[#0E74B3] bg-[#E8F6FE] text-[#0B5582]'
+                            : 'border-[#E2DCD0] bg-white text-[#182230] hover:border-[#55B9F5] hover:bg-[#F3FAFF]'
                         }`}
                       >
                         <span>{opt.label}</span>
-                        {active && <span className="text-xs font-semibold">Selected</span>}
+                        {active && <span className="text-xs font-bold">Selected</span>}
                       </button>
                     );
                   })}
                 </div>
               )}
 
-              {current.item.interactionType === 'fraction_input' && (
+              {current.question.format === 'fraction_input' && (
                 <div className="flex flex-col items-start gap-2">
-                  <div className="flex flex-col items-center rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] p-4">
-                    <label htmlFor="diag-num" className="sr-only">Numerator (top number)</label>
+                  <div className="flex flex-col items-center rounded-2xl border border-[#B2EAE0] bg-[#E4FAF5]/60 p-4">
+                    <label htmlFor="diag-num" className="text-xs font-semibold text-[#0A6355] mb-1.5">
+                      Numerator (top)
+                    </label>
                     <input
                       id="diag-num"
                       inputMode="numeric"
@@ -291,27 +437,30 @@ export const DiagnosticFlow: React.FC<DiagnosticFlowProps> = ({
                         setFracNum(e.target.value);
                         setInlineNotice(null);
                       }}
-                      placeholder="Top"
-                      className="min-h-[44px] w-24 rounded-md border border-[#CBD5E1] bg-white text-center font-mono text-lg font-semibold text-[#18212F]"
+                      placeholder="?"
+                      className="min-h-[48px] w-24 rounded-xl border-2 border-[#B2EAE0] bg-white text-center font-mono text-xl font-bold text-[#182230]"
                     />
-                    <div className="my-2 h-0.5 w-28 bg-[#18212F]" aria-hidden="true" />
-                    <label htmlFor="diag-den" className="sr-only">Denominator (bottom number)</label>
+                    <div className="my-2.5 h-[3px] w-28 rounded-full bg-[#182230]" aria-hidden="true" />
                     <input
                       id="diag-den"
                       inputMode="numeric"
+                      aria-label="Denominator (bottom)"
                       value={fracDen}
                       onChange={(e) => {
                         setFracDen(e.target.value);
                         setInlineNotice(null);
                       }}
-                      placeholder="Bottom"
-                      className="min-h-[44px] w-24 rounded-md border border-[#CBD5E1] bg-white text-center font-mono text-lg font-semibold text-[#18212F]"
+                      placeholder="?"
+                      className="min-h-[48px] w-24 rounded-xl border-2 border-[#B2EAE0] bg-white text-center font-mono text-xl font-bold text-[#182230]"
                     />
+                    <label htmlFor="diag-den" className="text-xs font-semibold text-[#0A6355] mt-1.5">
+                      Denominator (bottom)
+                    </label>
                   </div>
                 </div>
               )}
 
-              {current.item.interactionType === 'numeric_input' && (
+              {current.question.format === 'numeric_input' && (
                 <div className="flex items-center gap-3">
                   <label htmlFor="diag-input" className="sr-only">Your answer</label>
                   <input
@@ -323,41 +472,34 @@ export const DiagnosticFlow: React.FC<DiagnosticFlowProps> = ({
                       setNumInput(e.target.value);
                       setInlineNotice(null);
                     }}
-                    placeholder={current.item.inputPlaceholder ?? 'Type your answer'}
-                    className="min-h-[48px] w-48 rounded-lg border border-[#CBD5E1] px-3 font-mono text-lg text-[#18212F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
+                    placeholder={current.question.inputPlaceholder ?? 'Type your answer'}
+                    className="min-h-[50px] w-52 rounded-xl border-2 border-[#BFE3FB] bg-[#FFFCF6] px-4 font-mono text-xl font-bold text-[#182230]"
                   />
-                  {current.item.unitLabel && (
-                    <span className="text-sm font-semibold text-[#475569]">{current.item.unitLabel}</span>
+                  {current.question.unitLabel && (
+                    <span className="text-sm font-bold text-[#4B5B70]">{current.question.unitLabel}</span>
                   )}
                 </div>
               )}
             </div>
 
             {inlineNotice && (
-              <p className="mt-3 text-sm font-medium text-[#B45309]" role="alert">
+              <p className="mt-3 text-sm font-semibold text-[#824016]" role="alert">
                 {inlineNotice}
               </p>
             )}
 
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#E6EAF0] pt-5">
-              <button
-                type="button"
-                onClick={handleSkip}
-                className="min-h-[44px] rounded-lg px-3 text-sm font-medium text-[#475569] hover:bg-[#F1F5F9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
-              >
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#F0ECE3] pt-5">
+              <WorkspaceButton variant="ghost" onClick={() => void handleSkip()} disabled={submitting}>
                 Not sure yet — skip for now
-              </button>
-              <button
-                type="submit"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0F766E] px-5 text-sm font-semibold text-white hover:bg-[#0D655E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E]"
-              >
-                {index + 1 >= tasks.length ? 'Finish & start learning' : 'Continue'}
-                <ArrowRight className="h-4 w-4" />
-              </button>
+              </WorkspaceButton>
+              <WorkspaceButton type="submit" variant="primary" size="lg" disabled={submitting}>
+                <span>{index + 1 >= tasks.length ? 'Finish & start learning' : 'Continue'}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </WorkspaceButton>
             </div>
           </form>
         )}
-      </div>
+      </SurfaceCard>
     </div>
   );
 };

@@ -6,6 +6,8 @@ import {
   ChevronRight,
   ExternalLink,
   FileText,
+  Search,
+  X,
 } from 'lucide-react';
 import { CURRICULUM_OBJECTIVES } from '../data/curriculum';
 import {
@@ -22,6 +24,17 @@ import type {
   ContentReviewRecord,
   MoeStrand,
 } from '../types/domain';
+import {
+  EmptyState,
+  MetaLine,
+  NoticeBanner,
+  ProgressBar,
+  StatusLabel,
+  StrandTag,
+  SurfaceCard,
+  WorkspaceButton,
+  getStrandTheme,
+} from './ui/DesignSystem';
 
 interface Props {
   reviews: ContentReviewRecord[];
@@ -29,10 +42,19 @@ interface Props {
 }
 
 const ORIGIN_LABELS: Record<ContentOrigin, { label: string; tone: string }> = {
-  official_syllabus_mapped: { label: 'Original content · Syllabus mapped', tone: 'text-[#0F766E]' },
-  original_instructional_strategy: { label: 'Original strategy · Syllabus mapped', tone: 'text-slate-700' },
-  legacy_demo_needs_remapping: { label: 'Legacy demo · Remapping needed', tone: 'text-amber-800' },
-  temp_demo: { label: 'Temporary demonstration', tone: 'text-slate-500' },
+  official_syllabus_mapped: {
+    label: 'Original content · Syllabus mapped',
+    tone: 'text-[#0A6355]',
+  },
+  original_instructional_strategy: {
+    label: 'Original strategy · Syllabus mapped',
+    tone: 'text-[#0B5582]',
+  },
+  legacy_demo_needs_remapping: {
+    label: 'Legacy demo · Remapping needed',
+    tone: 'text-[#7A4F00]',
+  },
+  temp_demo: { label: 'Temporary demonstration', tone: 'text-[#4B5B70]' },
 };
 
 const STRAND_OPTIONS: ('all' | MoeStrand)[] = [
@@ -49,6 +71,7 @@ export const CurriculumCompletenessDashboard: React.FC<Props> = ({
   const [selectedCohort, setSelectedCohort] = useState<'all' | CohortKey>('all');
   const [selectedStrand, setSelectedStrand] = useState<'all' | MoeStrand>('all');
   const [showOnlyGaps, setShowOnlyGaps] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const [expandedTopicId, setExpandedTopicId] = useState<string | null>(null);
   const [showFramework, setShowFramework] = useState(false);
 
@@ -88,14 +111,25 @@ export const CurriculumCompletenessDashboard: React.FC<Props> = ({
     );
   }, [cohortStats]);
 
+  const humanReviewsCount = reviews.filter(
+    (r) => r.status === 'validated' || r.status === 'approved_published',
+  ).length;
+
   const visibleTopics = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
     return MOE_SYLLABUS_TOPICS.filter((topic) => {
       if (selectedCohort !== 'all' && topic.cohort !== selectedCohort) return false;
       if (selectedStrand !== 'all' && topic.strand !== selectedStrand) return false;
-      if (showOnlyGaps && getObjectivesForSyllabusTopic(topic, CURRICULUM_OBJECTIVES).length > 0) return false;
+      if (showOnlyGaps && getObjectivesForSyllabusTopic(topic, CURRICULUM_OBJECTIVES).length > 0) {
+        return false;
+      }
+      if (q) {
+        const hay = `${topic.topic} ${topic.subStrand} ${topic.strand} ${topic.level} ${topic.pathway} p.${topic.pdfPage} ${topic.outcomes.map((o) => o.ref).join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
       return true;
     });
-  }, [selectedCohort, selectedStrand, showOnlyGaps]);
+  }, [selectedCohort, selectedStrand, showOnlyGaps, searchQuery]);
 
   const auditAlerts = useMemo(() => {
     return CURRICULUM_OBJECTIVES.filter(
@@ -105,202 +139,200 @@ export const CurriculumCompletenessDashboard: React.FC<Props> = ({
     );
   }, []);
 
-  const activeCohortMeta = selectedCohort === 'all' ? null : MOE_COHORTS.find((c) => c.key === selectedCohort);
+  const activeCohortMeta =
+    selectedCohort === 'all' ? null : MOE_COHORTS.find((c) => c.key === selectedCohort);
+
+  const kpiCards = [
+    {
+      label: '1. Topics mapped',
+      value: `${totals.withContent}/${totals.extracted}`,
+      sub: `${Math.round((totals.withContent / Math.max(1, totals.extracted)) * 100)}% (${totals.outcomes} outcomes)`,
+      bg: 'bg-[#E8F6FE] border-[#BFE3FB]',
+      ink: 'text-[#0B5582]',
+    },
+    {
+      label: '2. Objectives created',
+      value: String(totals.objectivesCreated),
+      sub: `${totals.objectivesMapped} syllabus-mapped`,
+      bg: 'bg-[#E4FAF5] border-[#B2EAE0]',
+      ink: 'text-[#0A6355]',
+    },
+    {
+      label: '3. Teaching packages',
+      value: String(totals.teaching),
+      sub: 'Visual + worked + notes',
+      bg: 'bg-[#FFF7DE] border-[#F5DB8B]',
+      ink: 'text-[#7A4F00]',
+    },
+    {
+      label: '4. Practice complete',
+      value: String(totals.practice),
+      sub: 'Guided + L0–L4 hints',
+      bg: 'bg-[#FFEFED] border-[#F9C6C0]',
+      ink: 'text-[#992C22]',
+    },
+    {
+      label: '5. Indep. verification',
+      value: String(totals.independent),
+      sub: 'Check + transfer + retain',
+      bg: 'bg-[#EEE8FF] border-[#D4C7FA]',
+      ink: 'text-[#46329B]',
+    },
+    {
+      label: '6. Adaptive integrated',
+      value: String(totals.adaptive),
+      sub: 'WS02 SLP + evaluator',
+      bg: 'bg-[#E9F9EE] border-[#B9E6C5]',
+      ink: 'text-[#1B6435]',
+    },
+    {
+      label: '7. Educator reviewed',
+      value: `${totals.reviewed}/${totals.objectivesCreated}`,
+      sub: humanReviewsCount === 0 ? '11 legacy seeds · 0 new QA' : 'Human reviews recorded',
+      bg:
+        humanReviewsCount === 0
+          ? 'bg-[#FFF1E6] border-[#F5C5A3]'
+          : 'bg-[#E9F9EE] border-[#B9E6C5]',
+      ink: humanReviewsCount === 0 ? 'text-[#824016]' : 'text-[#1B6435]',
+    },
+  ];
 
   return (
     <div className="space-y-6">
-      {/* Header & Source Reference */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+      {/* Header & 7-KPI Strip */}
+      <SurfaceCard tone="white" padding="lg" className="space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1 max-w-3xl">
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-xs font-semibold text-[#0B5582]">
               Authoritative source · MOE Primary Mathematics Syllabus (2021 Cohort · Updated Oct 2025)
             </p>
-            <h2 className="text-xl font-semibold text-slate-900">
+            <h2 className="text-xl font-bold text-[#182230] sm:text-2xl">
               Curriculum Completeness Dashboard (P1–P6)
             </h2>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs leading-relaxed text-[#4B5B70]">
               {MOE_SYLLABUS_2025_FRAMEWORK.cohortTransitionNote}{' '}
               {MOE_SYLLABUS_2025_FRAMEWORK.pathwayStructureNote}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
+          <div className="flex flex-wrap items-center gap-2.5">
+            <WorkspaceButton
+              size="sm"
+              variant="secondary"
               onClick={() => setShowFramework((v) => !v)}
-              className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap"
             >
-              <BookOpen className="w-3.5 h-3.5 text-[#0F766E]" aria-hidden="true" />
+              <BookOpen className="h-3.5 w-3.5 text-[#46329B]" aria-hidden="true" />
               {showFramework ? 'Hide framework' : 'Syllabus framework'}
-            </button>
+            </WorkspaceButton>
             <a
               href={MOE_SYLLABUS_PDF_URL}
               target="_blank"
               rel="noreferrer"
-              className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-[#0F766E] hover:bg-[#115E59] rounded-lg transition-colors whitespace-nowrap"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-[#0E74B3] px-3.5 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-[#0B5E92] transition-colors whitespace-nowrap"
             >
-              <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
               Open Oct 2025 PDF
-              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </a>
           </div>
         </div>
 
-        {/* Summary KPI Strip — 7 Separate Completeness Indicators */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 pt-4 border-t border-slate-100 gap-4">
-          <div>
-            <p className="text-[11px] text-slate-500">1. Topics mapped</p>
-            <p className="text-xl font-semibold font-mono tabular-nums text-[#0F766E] mt-0.5">
-              {totals.withContent}/{totals.extracted}
-            </p>
-            <p className="text-[11px] text-slate-500 font-mono tabular-nums">
-              {Math.round((totals.withContent / Math.max(1, totals.extracted)) * 100)}% ({totals.outcomes} outcomes)
-            </p>
-          </div>
-          <div>
-            <p className="text-[11px] text-slate-500">2. Objectives created</p>
-            <p className="text-xl font-semibold font-mono tabular-nums text-slate-900 mt-0.5">
-              {totals.objectivesCreated}
-            </p>
-            <p className="text-[11px] text-slate-500">
-              {totals.objectivesMapped} syllabus-mapped
-            </p>
-          </div>
-          <div>
-            <p className="text-[11px] text-slate-500">3. Teaching packages</p>
-            <p className="text-xl font-semibold font-mono tabular-nums text-slate-900 mt-0.5">
-              {totals.teaching}
-            </p>
-            <p className="text-[11px] text-slate-500">
-              Visual + worked + notes
-            </p>
-          </div>
-          <div>
-            <p className="text-[11px] text-slate-500">4. Practice complete</p>
-            <p className="text-xl font-semibold font-mono tabular-nums text-slate-900 mt-0.5">
-              {totals.practice}
-            </p>
-            <p className="text-[11px] text-slate-500">
-              Guided + L0–L4 hints
-            </p>
-          </div>
-          <div>
-            <p className="text-[11px] text-slate-500">5. Indep. verification</p>
-            <p className="text-xl font-semibold font-mono tabular-nums text-slate-900 mt-0.5">
-              {totals.independent}
-            </p>
-            <p className="text-[11px] text-slate-500">
-              Check + transfer + retain
-            </p>
-          </div>
-          <div>
-            <p className="text-[11px] text-slate-500">6. Adaptive integrated</p>
-            <p className="text-xl font-semibold font-mono tabular-nums text-slate-900 mt-0.5">
-              {totals.adaptive}
-            </p>
-            <p className="text-[11px] text-slate-500">
-              WS02 SLP + evaluator
-            </p>
-          </div>
-          <div>
-            <p className="text-[11px] text-slate-500">7. Educator reviewed</p>
-            <p className={`text-xl font-semibold font-mono tabular-nums mt-0.5 ${reviews.filter((r) => r.status === 'validated' || r.status === 'approved_published').length === 0 ? 'text-amber-700' : 'text-[#0F766E]'}`}>
-              {totals.reviewed}/{totals.objectivesCreated}
-            </p>
-            <p className="text-[11px] text-slate-500">
-              {reviews.filter((r) => r.status === 'validated' || r.status === 'approved_published').length === 0
-                ? '11 legacy seeds · 0 new QA'
-                : 'Human reviews recorded'}
-            </p>
-          </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+          {kpiCards.map((card) => (
+            <div key={card.label} className={`rounded-2xl border p-3.5 ${card.bg}`}>
+              <p className="text-[11px] font-semibold text-[#334155]">{card.label}</p>
+              <p className={`mt-1 font-mono text-xl font-bold tabular-nums ${card.ink}`}>
+                {card.value}
+              </p>
+              <p className="mt-0.5 text-[11px] leading-snug text-[#4B5B70]">{card.sub}</p>
+            </div>
+          ))}
         </div>
 
-        {/* Honesty Disclaimer */}
-        <p className="text-[11px] text-slate-500 pt-3 border-t border-slate-100">
+        <p className="text-[11px] leading-relaxed text-[#64748B] pt-3 border-t border-[#EFEAE0]">
           {MOE_SYLLABUS_2025_FRAMEWORK.disclaimer}
         </p>
-      </div>
+      </SurfaceCard>
 
-      {/* Expandable Curriculum Framework Reference (pp. 5–28) */}
+      {/* Expandable Oct 2025 Framework Reference */}
       {showFramework && (
-        <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5 text-xs">
-          <div className="flex items-baseline justify-between gap-2">
-            <h3 className="text-sm font-semibold text-slate-900">
+        <SurfaceCard tone="white" padding="lg" className="space-y-4 text-xs">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="text-base font-bold text-[#182230]">
               Oct 2025 Syllabus Framework Reference (pp. 5–28)
             </h3>
-            <span className="font-mono text-slate-500">Updated Oct 2025</span>
+            <span className="font-mono text-xs text-[#64748B]">Updated Oct 2025</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-4 rounded-lg bg-[#F8FAFB] border border-slate-200 space-y-2">
-              <p className="font-semibold text-slate-900">4 Recurring Themes (pp. 8–10)</p>
-              <ul className="space-y-1.5 text-slate-600">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-2xl bg-[#E8F6FE] border border-[#BFE3FB] p-4 space-y-2">
+              <p className="font-bold text-[#0B5582]">4 Recurring Themes (pp. 8–10)</p>
+              <ul className="space-y-1.5 text-[#2C4558]">
                 {MOE_SYLLABUS_2025_FRAMEWORK.recurringThemes.map((th) => (
                   <li key={th.name}>
-                    <span className="font-medium text-slate-800">{th.name}</span>{' '}
-                    <span className="font-mono text-[10px] text-slate-400">p.{th.page}</span>
+                    <span className="font-semibold text-[#182230]">{th.name}</span>{' '}
+                    <span className="font-mono text-[10px] text-[#4B5B70]">p.{th.page}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="p-4 rounded-lg bg-[#F8FAFB] border border-slate-200 space-y-2">
-              <p className="font-semibold text-slate-900">6 Big Idea Clusters (pp. 11–12)</p>
-              <ul className="space-y-1.5 text-slate-600">
+            <div className="rounded-2xl bg-[#E4FAF5] border border-[#B2EAE0] p-4 space-y-2">
+              <p className="font-bold text-[#0A6355]">6 Big Idea Clusters (pp. 11–12)</p>
+              <ul className="space-y-1.5 text-[#2D4742]">
                 {MOE_SYLLABUS_2025_FRAMEWORK.bigIdeas.map((bi) => (
                   <li key={bi.name}>
-                    <span className="font-medium text-slate-800">{bi.name}</span>{' '}
-                    <span className="font-mono text-[10px] text-slate-400">p.{bi.page}</span>
+                    <span className="font-semibold text-[#182230]">{bi.name}</span>{' '}
+                    <span className="font-mono text-[10px] text-[#4B5B70]">p.{bi.page}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="p-4 rounded-lg bg-[#F8FAFB] border border-slate-200 space-y-2">
-              <p className="font-semibold text-slate-900">Pentagon Framework (pp. 13–14)</p>
-              <ul className="space-y-1.5 text-slate-600">
+            <div className="rounded-2xl bg-[#FFF7DE] border border-[#F5DB8B] p-4 space-y-2">
+              <p className="font-bold text-[#7A4F00]">Pentagon Framework (pp. 13–14)</p>
+              <ul className="space-y-1.5 text-[#4D3600]">
                 {MOE_SYLLABUS_2025_FRAMEWORK.pentagonComponents.map((pc) => (
                   <li key={pc.name}>
-                    <span className="font-medium text-slate-800">{pc.name}</span> — {pc.summary}
+                    <span className="font-semibold text-[#182230]">{pc.name}</span> — {pc.summary}
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="p-4 rounded-lg bg-[#F8FAFB] border border-slate-200 space-y-2">
-              <p className="font-semibold text-slate-900">Phases of Learning (pp. 19–20)</p>
-              <ul className="space-y-1.5 text-slate-600">
+            <div className="rounded-2xl bg-[#EEE8FF] border border-[#D4C7FA] p-4 space-y-2">
+              <p className="font-bold text-[#46329B]">Phases of Learning (pp. 19–20)</p>
+              <ul className="space-y-1.5 text-[#3B2A85]">
                 {MOE_SYLLABUS_2025_FRAMEWORK.pedagogyPhases.map((pp) => (
                   <li key={pp.phase}>
-                    <span className="font-medium text-slate-800">{pp.phase}:</span>{' '}
+                    <span className="font-semibold text-[#182230]">{pp.phase}:</span>{' '}
                     {pp.approaches.join(', ')}
                   </li>
                 ))}
               </ul>
             </div>
           </div>
-        </div>
+        </SurfaceCard>
       )}
 
       {/* Placement & Scope Audit Banner */}
       {auditAlerts.length > 0 && (
-        <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-5 space-y-2.5">
-          <div className="flex items-center gap-2 text-amber-900 text-sm font-semibold">
-            <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-            Syllabus Audit Findings (Legacy Demonstration Content)
-          </div>
-          <div className="space-y-2 text-xs text-amber-900/90">
+        <NoticeBanner
+          tone="peach"
+          icon={<AlertTriangle className="h-4 w-4" />}
+          title="Syllabus audit findings (legacy demonstration content)"
+        >
+          <div className="mt-2 space-y-2 text-xs">
             {auditAlerts.map((obj) => (
               <div key={obj.id} className="flex flex-wrap items-start justify-between gap-2">
                 <p className="leading-relaxed">
-                  <span className="font-mono font-semibold">{obj.code}</span> ({obj.level} {obj.pathway} — {obj.title}):{' '}
-                  {obj.scopeNote}
+                  <span className="font-mono font-bold text-[#182230]">{obj.code}</span> ({obj.level}{' '}
+                  {obj.pathway} — {obj.title}): {obj.scopeNote}
                 </p>
                 {onInspectObjective && (
                   <button
                     type="button"
                     onClick={() => onInspectObjective(obj.id)}
-                    className="text-xs font-medium text-[#0F766E] hover:underline shrink-0"
+                    className="font-semibold text-[#0B5582] hover:underline shrink-0 cursor-pointer"
                   >
                     Inspect record
                   </button>
@@ -308,25 +340,25 @@ export const CurriculumCompletenessDashboard: React.FC<Props> = ({
               </div>
             ))}
           </div>
-        </div>
+        </NoticeBanner>
       )}
 
       {/* 8-Cohort Completeness Table */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+      <SurfaceCard tone="white" padding="none" className="overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#EFEAE0] flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-base font-semibold text-slate-900">
-              Completeness Across All 8 Level / Pathway Cohorts
+            <h3 className="text-base font-bold text-[#182230]">
+              Completeness across all 8 level / pathway cohorts
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Select any cohort row to filter its official topics, numbered outcomes, and outstanding gaps below.
+            <p className="mt-0.5 text-xs text-[#4B5B70]">
+              Click any cohort row to filter its official topics, numbered outcomes, and gaps below.
             </p>
           </div>
           {selectedCohort !== 'all' && (
             <button
               type="button"
               onClick={() => setSelectedCohort('all')}
-              className="text-xs font-medium text-[#0F766E] hover:underline"
+              className="text-xs font-semibold text-[#0B5582] hover:underline cursor-pointer"
             >
               Show all cohorts
             </button>
@@ -335,79 +367,94 @@ export const CurriculumCompletenessDashboard: React.FC<Props> = ({
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#F8FAFB] text-slate-600 border-b border-slate-200">
+            <thead className="bg-[#FFFCF6] text-[#4B5B70] border-b border-[#EAE4D8]">
               <tr>
-                <th className="px-4 py-3 font-medium">Level / Pathway</th>
-                <th className="px-3 py-3 font-medium text-right">PDF pp.</th>
-                <th className="px-3 py-3 font-medium text-right">Topics</th>
-                <th className="px-3 py-3 font-medium text-right">Obj.</th>
-                <th className="px-3 py-3 font-medium text-right">Teaching</th>
-                <th className="px-3 py-3 font-medium text-right">Practice</th>
-                <th className="px-3 py-3 font-medium text-right">Indep.</th>
-                <th className="px-3 py-3 font-medium text-right">Adaptive</th>
-                <th className="px-3 py-3 font-medium text-right">Educator Rev.</th>
-                <th className="px-4 py-3 font-medium w-44">Topic Coverage & Gaps</th>
+                <th className="px-4 py-3 font-semibold">Level / Pathway</th>
+                <th className="px-3 py-3 font-semibold text-right">PDF pp.</th>
+                <th className="px-3 py-3 font-semibold text-right">Topics</th>
+                <th className="px-3 py-3 font-semibold text-right">Obj.</th>
+                <th className="px-3 py-3 font-semibold text-right">Teaching</th>
+                <th className="px-3 py-3 font-semibold text-right">Practice</th>
+                <th className="px-3 py-3 font-semibold text-right">Indep.</th>
+                <th className="px-3 py-3 font-semibold text-right">Adaptive</th>
+                <th className="px-3 py-3 font-semibold text-right">Educator Rev.</th>
+                <th className="px-4 py-3 font-semibold w-48">Topic coverage & gaps</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#F2ECE0]">
               {cohortStats.map((row) => {
                 const isSelected = selectedCohort === row.cohort;
                 const gapCount = row.outstandingGapTopics.length;
+                const barTone =
+                  row.percentTopicsWithContent >= 100
+                    ? 'bg-[#7BCF91]'
+                    : row.percentTopicsWithContent >= 50
+                      ? 'bg-[#40CDB5]'
+                      : 'bg-[#FFD45C]';
                 return (
                   <tr
                     key={row.cohort}
                     onClick={() => setSelectedCohort(isSelected ? 'all' : row.cohort)}
                     className={`cursor-pointer transition-colors ${
-                      isSelected ? 'bg-[#0F766E]/8' : 'hover:bg-slate-50'
+                      isSelected ? 'bg-[#EEE8FF]/70' : 'hover:bg-[#FFFCF6]'
                     }`}
                   >
-                    <td className="px-4 py-3 font-medium text-slate-900 whitespace-nowrap">
+                    <td className="px-4 py-3 font-semibold text-[#182230] whitespace-nowrap">
                       {row.label}
                       {row.misplacedOrDriftAlerts.length > 0 && (
                         <AlertTriangle
-                          className="w-3.5 h-3.5 text-amber-600 inline-block ml-1.5"
+                          className="ml-1.5 inline-block h-3.5 w-3.5 text-[#B45309]"
                           aria-label="Scope or placement alert"
                         />
                       )}
                     </td>
-                    <td className="px-3 py-3 text-right font-mono tabular-nums text-slate-500 whitespace-nowrap">
+                    <td className="px-3 py-3 text-right font-mono tabular-nums text-[#64748B] whitespace-nowrap">
                       {row.pdfPages}
                     </td>
-                    <td className="px-3 py-3 text-right font-mono tabular-nums text-slate-900">
+                    <td className="px-3 py-3 text-right font-mono tabular-nums text-[#182230]">
                       {row.topicsWithContent}/{row.officialTopicsExtracted}
                     </td>
-                    <td className="px-3 py-3 text-right font-mono tabular-nums text-[#0F766E] font-medium">
+                    <td className="px-3 py-3 text-right font-mono font-bold tabular-nums text-[#0B5582]">
                       {row.objectivesCreated}
                     </td>
-                    <td className="px-3 py-3 text-right font-mono tabular-nums text-slate-700">
+                    <td className="px-3 py-3 text-right font-mono tabular-nums text-[#334155]">
                       {row.originalTeachingCompleted}
                     </td>
-                    <td className="px-3 py-3 text-right font-mono tabular-nums text-slate-700">
+                    <td className="px-3 py-3 text-right font-mono tabular-nums text-[#334155]">
                       {row.practiceQuestionsCompleted}
                     </td>
-                    <td className="px-3 py-3 text-right font-mono tabular-nums text-slate-700">
+                    <td className="px-3 py-3 text-right font-mono tabular-nums text-[#334155]">
                       {row.independentVerificationCompleted}
                     </td>
-                    <td className="px-3 py-3 text-right font-mono tabular-nums text-slate-700">
+                    <td className="px-3 py-3 text-right font-mono tabular-nums text-[#334155]">
                       {row.adaptiveIntegrationCompleted}
                     </td>
-                    <td className={`px-3 py-3 text-right font-mono tabular-nums ${row.curriculumReviewCompleted === 0 ? 'text-amber-700' : 'text-[#0F766E]'}`}>
+                    <td
+                      className={`px-3 py-3 text-right font-mono font-semibold tabular-nums ${
+                        row.curriculumReviewCompleted === 0 ? 'text-[#824016]' : 'text-[#1B6435]'
+                      }`}
+                    >
                       {row.curriculumReviewCompleted}
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
-                          <div
-                            className="h-full bg-[#0F766E] rounded-full transition-all"
-                            style={{ width: `${row.percentTopicsWithContent}%` }}
+                        <div className="flex-1">
+                          <ProgressBar
+                            value={row.percentTopicsWithContent}
+                            max={100}
+                            label={`${row.label} topic coverage`}
+                            barColorClass={barTone}
+                            heightClass="h-2.5"
                           />
                         </div>
-                        <span className="font-mono tabular-nums text-[11px] text-slate-600 w-9 text-right">
+                        <span className="w-9 text-right font-mono text-[11px] font-semibold tabular-nums text-[#182230]">
                           {row.percentTopicsWithContent}%
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-500 mt-0.5">
-                        {gapCount} topic gap{gapCount === 1 ? '' : 's'} remaining
+                      <p className="mt-0.5 text-[11px] text-[#64748B]">
+                        {gapCount === 0
+                          ? 'No remaining gaps'
+                          : `${gapCount} topic gap${gapCount === 1 ? '' : 's'} remaining`}
                       </p>
                     </td>
                   </tr>
@@ -416,38 +463,66 @@ export const CurriculumCompletenessDashboard: React.FC<Props> = ({
             </tbody>
           </table>
         </div>
-      </div>
+      </SurfaceCard>
 
       {/* Topic & Numbered Outcome Explorer */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-100 space-y-3">
+      <SurfaceCard tone="white" padding="none" className="overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#EFEAE0] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="text-base font-semibold text-slate-900">
-                {activeCohortMeta ? `${activeCohortMeta.label} — Official Topics` : 'Official Syllabus Topic Explorer'}
+              <h3 className="text-base font-bold text-[#182230]">
+                {activeCohortMeta
+                  ? `${activeCohortMeta.label} — Official Topics`
+                  : 'Official Syllabus Topic Explorer'}
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="mt-0.5 text-xs text-[#4B5B70]">
                 {activeCohortMeta
                   ? activeCohortMeta.notes
                   : `Showing ${visibleTopics.length} of ${MOE_SYLLABUS_TOPICS.length} extracted topics with PDF page references.`}
               </p>
             </div>
-            <label className="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#334155] cursor-pointer">
               <input
                 type="checkbox"
                 checked={showOnlyGaps}
                 onChange={(e) => setShowOnlyGaps(e.target.checked)}
-                className="accent-[#0F766E] w-4 h-4"
+                className="h-4 w-4 accent-[#0E74B3]"
               />
               <span>Show only uncovered gaps</span>
             </label>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 items-center">
+            <div className="relative lg:col-span-4">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Filter topic, sub-strand, or PDF page..."
+                aria-label="Filter syllabus topics"
+                className="w-full min-h-[40px] rounded-xl border border-[#DDD5C7] bg-[#FFFCF6] pl-9 pr-8 text-xs text-[#182230]"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear topic filter"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-[#64748B] hover:bg-[#EFEAE0]"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+
             <select
               value={selectedCohort}
               onChange={(e) => setSelectedCohort(e.target.value as 'all' | CohortKey)}
-              className="min-h-[38px] bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-800"
+              aria-label="Select cohort"
+              className="lg:col-span-3 min-h-[40px] rounded-xl border border-[#DDD5C7] bg-white px-3 text-xs font-semibold text-[#182230]"
             >
               <option value="all">All 8 cohorts</option>
               {MOE_COHORTS.map((c) => (
@@ -457,16 +532,16 @@ export const CurriculumCompletenessDashboard: React.FC<Props> = ({
               ))}
             </select>
 
-            <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg">
+            <div className="lg:col-span-5 flex flex-wrap items-center gap-1 rounded-xl bg-[#F5F0E6] p-1">
               {STRAND_OPTIONS.map((strand) => (
                 <button
                   key={strand}
                   type="button"
                   onClick={() => setSelectedStrand(strand)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+                  className={`flex-1 min-w-fit rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     selectedStrand === strand
-                      ? 'bg-white text-slate-900 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white text-[#182230] shadow-sm'
+                      : 'text-[#4B5B70] hover:text-[#182230]'
                   }`}
                 >
                   {strand === 'all' ? 'All strands' : strand}
@@ -476,72 +551,97 @@ export const CurriculumCompletenessDashboard: React.FC<Props> = ({
           </div>
         </div>
 
-        <div className="divide-y divide-slate-100 max-h-[580px] overflow-y-auto">
+        <div className="divide-y divide-[#F2ECE0] max-h-[580px] overflow-y-auto">
           {visibleTopics.length === 0 ? (
-            <p className="p-6 text-sm text-slate-500">
-              No syllabus topics match the current filters (note: P5 Standard has no Statistics strand in the Oct 2025 PDF).
-            </p>
+            <div className="p-6">
+              <EmptyState
+                tone="lilac"
+                title="No matching syllabus topics"
+                description="Note: P5 Standard has no Statistics strand in the Oct 2025 PDF. Try adjusting your filters or clearing the search box."
+              />
+            </div>
           ) : (
             visibleTopics.map((topic) => {
               const isExpanded = expandedTopicId === topic.id;
               const mappedObjs = getObjectivesForSyllabusTopic(topic, CURRICULUM_OBJECTIVES);
               const hasContent = mappedObjs.length > 0;
+              const theme = getStrandTheme(topic.strand);
               return (
                 <div key={topic.id} className="bg-white">
                   <button
                     type="button"
                     onClick={() => setExpandedTopicId(isExpanded ? null : topic.id)}
-                    className="w-full text-left px-6 py-3.5 flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors"
+                    className="w-full text-left px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-[#FFFCF6] transition-colors cursor-pointer"
                   >
                     <div className="flex items-start gap-3 min-w-0">
                       {isExpanded ? (
-                        <ChevronDown className="w-4 h-4 text-slate-400 mt-0.5 shrink-0" aria-hidden="true" />
+                        <ChevronDown
+                          className="mt-1 h-4 w-4 shrink-0 text-[#46329B]"
+                          aria-hidden="true"
+                        />
                       ) : (
-                        <ChevronRight className="w-4 h-4 text-slate-400 mt-0.5 shrink-0" aria-hidden="true" />
+                        <ChevronRight
+                          className="mt-1 h-4 w-4 shrink-0 text-[#94A3B8]"
+                          aria-hidden="true"
+                        />
                       )}
-                      <div className="min-w-0">
-                        <p className="text-[11px] text-slate-500">
-                          {topic.level} {topic.pathway} · {topic.strand} · {topic.subStrand} ·{' '}
-                          <span className="font-mono">p. {topic.pdfPage}</span>
-                        </p>
-                        <p className="text-sm font-medium text-slate-900 mt-0.5">
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span
+                            className={`h-2 w-2 rounded-full shrink-0 ${theme.barClass}`}
+                            aria-hidden="true"
+                          />
+                          <StrandTag strand={topic.strand} showIcon={false} />
+                          <MetaLine
+                            items={[
+                              `${topic.level} ${topic.pathway}`,
+                              topic.subStrand,
+                              `p. ${topic.pdfPage}`,
+                            ]}
+                          />
+                        </div>
+                        <p className="text-sm font-semibold text-[#182230]">
                           {topic.topicNumber}. {topic.topic}
                         </p>
                       </div>
                     </div>
 
-                    <div className="text-right shrink-0 text-xs">
+                    <div className="text-right shrink-0 space-y-0.5">
                       {hasContent ? (
-                        <span className="font-medium text-[#0F766E]">
-                          {mappedObjs.length} lesson{mappedObjs.length === 1 ? '' : 's'} mapped
-                        </span>
+                        <StatusLabel
+                          tone="fresh"
+                          icon="check"
+                          label={`${mappedObjs.length} lesson${mappedObjs.length === 1 ? '' : 's'} mapped`}
+                        />
                       ) : (
-                        <span className="text-slate-400">Gap — no lesson yet</span>
+                        <StatusLabel tone="sunny" icon="clock" label="Gap — no lesson yet" />
                       )}
-                      <p className="text-[11px] font-mono tabular-nums text-slate-500">
+                      <p className="font-mono text-[11px] tabular-nums text-[#64748B]">
                         {topic.outcomes.length} outcomes
                       </p>
                     </div>
                   </button>
 
                   {isExpanded && (
-                    <div className="px-12 pb-5 pt-1 bg-[#F8FAFB] border-t border-slate-100 space-y-4 text-xs">
-                      <div className="space-y-1.5">
-                        <p className="font-semibold text-slate-800">
+                    <div className="px-6 sm:px-12 pb-5 pt-3 bg-[#FFFCF6] border-t border-[#EFEAE0] space-y-4 text-xs">
+                      <div className="space-y-2">
+                        <p className="font-bold text-[#182230]">
                           Official Learning Outcomes (Oct 2025 PDF, p. {topic.pdfPage})
                         </p>
-                        <ul className="space-y-1.5 text-slate-700">
+                        <ul className="space-y-1.5 text-[#334155]">
                           {topic.outcomes.map((oc) => (
                             <li key={oc.ref} className="leading-relaxed">
-                              <span className="font-mono font-medium text-slate-900 mr-2">{oc.ref}</span>
+                              <span className="font-mono font-bold text-[#0B5582] mr-2">
+                                {oc.ref}
+                              </span>
                               {oc.statement}
                               {oc.noCalculator && (
-                                <span className="ml-2 text-[10px] font-medium text-amber-800">
+                                <span className="ml-2 text-[11px] font-semibold text-[#824016]">
                                   (without calculator)
                                 </span>
                               )}
                               {oc.subPoints && oc.subPoints.length > 0 && (
-                                <ul className="list-disc pl-8 mt-1 space-y-0.5 text-slate-600">
+                                <ul className="list-disc pl-8 mt-1 space-y-0.5 text-[#4B5B70]">
                                   {oc.subPoints.map((sp) => (
                                     <li key={sp}>{sp}</li>
                                   ))}
@@ -552,49 +652,55 @@ export const CurriculumCompletenessDashboard: React.FC<Props> = ({
                         </ul>
                       </div>
 
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-200/70">
-                        <div>
-                          <p className="font-medium text-slate-800">Related skills & processes</p>
-                          <p className="text-slate-600 mt-0.5">
+                      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 pt-3 border-t border-[#EAE4D8]">
+                        <div className="rounded-xl bg-white border border-[#EAE4D8] p-3">
+                          <p className="font-bold text-[#182230]">Related skills & processes</p>
+                          <p className="mt-1 text-[#4B5B70]">
                             {[...topic.relatedSkills, ...topic.relatedProcesses].join(' · ')}
                           </p>
                         </div>
-                        <div>
-                          <p className="font-medium text-slate-800">Prerequisite official topics</p>
-                          <p className="text-slate-600 mt-0.5 font-mono text-[11px]">
-                            {topic.prerequisites.length > 0 ? topic.prerequisites.join(', ') : 'Entry topic (none)'}
+                        <div className="rounded-xl bg-white border border-[#EAE4D8] p-3">
+                          <p className="font-bold text-[#182230]">Prerequisite official topics</p>
+                          <p className="mt-1 font-mono text-[11px] text-[#4B5B70]">
+                            {topic.prerequisites.length > 0
+                              ? topic.prerequisites.join(', ')
+                              : 'Entry topic (none)'}
                           </p>
                         </div>
                       </div>
 
                       {mappedObjs.length > 0 && (
-                        <div className="pt-2 border-t border-slate-200/70 space-y-2">
-                          <p className="font-semibold text-slate-800">Mapped Platform Lessons</p>
-                          <div className="space-y-1.5">
+                        <div className="pt-2 space-y-2">
+                          <p className="font-bold text-[#182230]">Mapped platform lessons</p>
+                          <div className="space-y-2">
                             {mappedObjs.map((obj) => {
-                              const origin = obj.contentOrigin ? ORIGIN_LABELS[obj.contentOrigin] : ORIGIN_LABELS.temp_demo;
+                              const origin = obj.contentOrigin
+                                ? ORIGIN_LABELS[obj.contentOrigin]
+                                : ORIGIN_LABELS.temp_demo;
                               return (
                                 <div
                                   key={obj.id}
-                                  className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-white border border-slate-200 rounded-lg"
+                                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white border border-[#EAE4D8] p-3"
                                 >
                                   <div>
-                                    <p className="font-medium text-slate-900">
-                                      <span className="font-mono text-slate-500 mr-1.5">{obj.code}</span>
+                                    <p className="font-semibold text-[#182230]">
+                                      <span className="font-mono text-[#64748B] mr-1.5">
+                                        {obj.code}
+                                      </span>
                                       {obj.title}
                                     </p>
-                                    <p className={`text-[11px] ${origin.tone}`}>
+                                    <p className={`text-[11px] font-medium ${origin.tone}`}>
                                       {origin.label} · {obj.officialSyllabusRef}
                                     </p>
                                   </div>
                                   {onInspectObjective && (
-                                    <button
-                                      type="button"
+                                    <WorkspaceButton
+                                      size="sm"
+                                      variant="lavender"
                                       onClick={() => onInspectObjective(obj.id)}
-                                      className="text-xs font-medium text-[#0F766E] hover:underline"
                                     >
                                       Review lesson
-                                    </button>
+                                    </WorkspaceButton>
                                   )}
                                 </div>
                               );
@@ -609,7 +715,7 @@ export const CurriculumCompletenessDashboard: React.FC<Props> = ({
             })
           )}
         </div>
-      </div>
+      </SurfaceCard>
     </div>
   );
 };

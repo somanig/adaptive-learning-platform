@@ -1,3 +1,5 @@
+import type { DifficultyBand, StudentDeliveredQuestion } from './questionBank';
+
 export type UserRole = 'student' | 'parent' | 'reviewer' | 'admin';
 
 export type GradeLevel = 'P1' | 'P2' | 'P3' | 'P4' | 'P5' | 'P6';
@@ -318,6 +320,38 @@ export interface CohortCompletenessStats {
   percentTopicsWithContent: number;
 }
 
+export interface ObjectiveCompletenessFlags {
+  hasConceptSteps: boolean;
+  hasWorkedExampleSteps: boolean;
+  hasVisual: boolean;
+  hasMisconceptions: boolean;
+  hasGuidedItems: boolean;
+  hasIndependentItems: boolean;
+  hasTransferItem: boolean;
+  hasRetentionItem: boolean;
+  hasL0ToL4Hints: boolean;
+  hasEvaluatorConfigured: boolean;
+}
+
+export interface SampleTaskMeta {
+  taskVersionId: string;
+  variantFamilyId: string;
+  evaluatorVersion: string;
+}
+
+export interface ObjectiveEditorialSafetyItem {
+  questionId: string;
+  purpose: TaskPurpose;
+  publicationStatus: 'unpublished_draft' | 'published' | 'retired' | 'superseded';
+  quarantineStatus:
+    | 'none'
+    | 'quarantined_hint_leak'
+    | 'quarantined_legacy_mapping'
+    | 'quarantined_human_review';
+  isActive: boolean;
+  requiresHumanReview: boolean;
+}
+
 export interface LearningObjective {
   id: string;
   code: string;
@@ -357,6 +391,9 @@ export interface LearningObjective {
   independentItems: PracticeItem[];
   transferItem?: PracticeItem;
   retentionItem?: PracticeItem;
+  completenessFlags?: ObjectiveCompletenessFlags;
+  sampleTaskMeta?: SampleTaskMeta;
+  editorialSafetySummary?: ObjectiveEditorialSafetyItem[];
   parentHomeActivity: {
     title: string;
     setting: string;
@@ -379,6 +416,14 @@ export interface StudentResponse {
   objectiveId: string;
   taskId: string;
   taskVersionId: string;
+  questionId?: string;
+  questionVersion?: string;
+  officialTopicId?: string | null;
+  cohort?: CohortKey;
+  difficulty?: DifficultyVector;
+  difficultyVersion?: string;
+  deliveredAt?: string;
+  retries?: number;
   evaluatorVersion: string;
   mode: 'guided' | 'independent' | 'diagnostic' | 'transfer' | 'retention';
   interactionType: InteractionType;
@@ -424,6 +469,15 @@ export interface EvidenceRecord {
   responseId: string;
   evaluationId: string;
   objectiveId: string;
+  questionId?: string;
+  questionVersion?: string;
+  officialTopicId?: string | null;
+  cohort?: CohortKey;
+  difficulty?: DifficultyVector;
+  difficultyVersion?: string;
+  deliveredAt?: string;
+  retries?: number;
+  hintUsage?: { count: number; maxLevel: HintLevel };
   variantFamilyId: string;
   evidenceGroupId: string;
   purpose: TaskPurpose;
@@ -500,6 +554,16 @@ export interface AttemptRecord {
   objectiveId: string;
   mode: 'guided' | 'independent' | 'diagnostic' | 'transfer' | 'retention';
   itemId: string;
+  questionId?: string;
+  questionVersion?: string;
+  officialTopicId?: string | null;
+  cohort?: CohortKey;
+  purpose?: TaskPurpose;
+  difficulty?: DifficultyVector;
+  difficultyVersion?: string;
+  deliveredAt?: string;
+  retries?: number;
+  hintUsage?: { count: number; maxLevel: HintLevel };
   taskVersionId?: string;
   variantFamilyId?: string;
   evidenceGroupId?: string;
@@ -665,6 +729,13 @@ export interface AdaptiveRecommendation {
   recommendationId: string;
   objective: LearningObjective;
   selectedTask?: PracticeItem;
+  selectedQuestion?: StudentDeliveredQuestion;
+  targetDifficultyBand?: DifficultyBand;
+  poolAvailability?: {
+    hasPublishedTasks: boolean;
+    availablePurposes: TaskPurpose[];
+    insufficientPoolMessage?: string;
+  };
   reasonType:
     | 'diagnostic_sampling'
     | 'prerequisite_bridge'

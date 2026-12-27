@@ -13,8 +13,8 @@ import type {
   TaskPurpose,
   VisualModelConfig,
   WorkedStep,
-} from '../../types/domain';
-import { MOE_SYLLABUS_SOURCE_ID } from '../moeSyllabus2025';
+} from '../../../src/types/domain';
+import { MOE_SYLLABUS_SOURCE_ID } from '../../../src/data/moeSyllabus2025';
 
 function extractStemNumbers(prompt: string): string[] {
   const matches = prompt.match(/\d+(?:\.\d+)?(?:\/\d+)?/g);

@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import { CURRICULUM_OBJECTIVES } from '../src/data/curriculum';
+import { CURRICULUM_OBJECTIVES } from '../server/data/curriculum';
 import {
   MOE_COHORTS,
   MOE_SYLLABUS_TOPICS,
   computeCurriculumCompleteness,
   getObjectivesForSyllabusTopic,
 } from '../src/data/moeSyllabus2025';
-import { NEW_SYLLABUS_OBJECTIVES_2025 } from '../src/data/syllabusLessons2025';
+import { NEW_SYLLABUS_OBJECTIVES_2025 } from '../server/data/syllabusLessons2025';
 import { DEFAULT_ADAPTIVE_CONFIG } from '../src/data/syntheticSeeds';
 import {
   evaluateEvidenceCriteria,

@@ -545,5 +545,77 @@ service cloud.firestore {
       allow update: if false;
       allow delete: if false;
     }
+
+    // ---- Central Question Bank Collections (Server-Authoritative Writes) ----
+    // Public records contain zero answer keys, evaluator specs, L4 spoilers, or reviewer notes.
+    match /questionBankPublic/{questionId} {
+      allow get: if isValidId(questionId) && isSignedIn() && (
+        isReviewer() ||
+        (existing().publicationStatus == 'published'
+          && existing().isActive == true
+          && (!('quarantineStatus' in existing()) || existing().quarantineStatus == 'none'))
+      );
+      allow list: if isSignedIn() && (
+        isReviewer() ||
+        (resource.data.publicationStatus == 'published'
+          && resource.data.isActive == true
+          && (!('quarantineStatus' in resource.data) || resource.data.quarantineStatus == 'none'))
+      );
+      allow create, update, delete: if false;
+    }
+
+    // Worked examples separated cleanly from practice/assessment question counts.
+    match /questionBankWorkedExamples/{workedExampleId} {
+      allow get: if isValidId(workedExampleId) && isSignedIn() && (
+        isReviewer() ||
+        existing().publicationStatus == 'published'
+      );
+      allow list: if isSignedIn() && (
+        isReviewer() ||
+        resource.data.publicationStatus == 'published'
+      );
+      allow create, update, delete: if false;
+    }
+
+    // Confidential answers, evaluator specs, L4 solutions, duplicate metadata, and reviewer notes.
+    match /questionBankConfidential/{questionId} {
+      allow get: if isValidId(questionId) && isReviewer();
+      allow list: if isReviewer();
+      allow create, update, delete: if false;
+    }
+
+    match /questionBankVersions/{versionDocId} {
+      allow get: if isValidId(versionDocId) && isReviewer();
+      allow list: if isReviewer();
+      allow create, update, delete: if false;
+    }
+
+    match /questionBankValidation/{questionId} {
+      allow get: if isValidId(questionId) && isReviewer();
+      allow list: if isReviewer();
+      allow create, update, delete: if false;
+    }
+
+    match /questionBankMigrations/{runId} {
+      allow get: if isValidId(runId) && isReviewer();
+      allow list: if isReviewer();
+      allow create, update, delete: if false;
+    }
+
+    match /questionBankJobs/{jobId} {
+      allow get: if isValidId(jobId) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /questionBankUsageLedger/{entryId} {
+      allow get: if isValidId(entryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /questionBankEmbeddings/{embeddingId} {
+      allow read, write: if false;
+    }
   }
 }

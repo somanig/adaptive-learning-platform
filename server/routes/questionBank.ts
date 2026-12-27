@@ -1,0 +1,471 @@
+import express, { type Request, type RequestHandler, type Router } from 'express';
+import type { CohortKey, GradeLevel, Pathway } from '../../src/types/domain';
+import type {
+  DifficultyBand,
+  PublicationStatus,
+  QuestionBankQueryFilter,
+  QuestionFormat,
+  QuestionPurpose,
+} from '../../src/types/questionBank';
+import { loadServerEnv, type ServerEnvConfig } from '../lib/env';
+import { FirebaseAdminNotConfiguredError } from '../lib/firebaseAdmin';
+import {
+  HINT_LEAK_AUDIT_DECISIONS,
+  NEAR_DUPLICATE_AUDIT_DECISIONS,
+  PLACEHOLDER_HINT_AUDIT_ENTRIES,
+} from '../lib/questionBankAudit';
+import { prepareQuestionBankMigrationData, runQuestionBankMigration } from '../lib/questionBankMigration';
+import {
+  DEFAULT_PAGE_LIMIT,
+  MAX_PAGE_LIMIT,
+  QuestionBankRepository,
+  type QuestionBankBackingStore,
+} from '../lib/questionBankRepository';
+import { toPublicQuestion } from '../lib/questionBankValidator';
+import {
+  requireAdmin,
+  requireAuth as defaultRequireAuth,
+  requireReviewer,
+  requireVerifiedEmail,
+  type AuthenticatedRequest,
+} from '../middleware/auth';
+import { ApiError, type RequestWithMeta } from '../middleware/errorHandler';
+
+const VALID_ID_RE = /^[a-zA-Z0-9_-]{1,128}$/;
+const VALID_COHORTS = new Set<CohortKey>([
+  'P1',
+  'P2',
+  'P3',
+  'P4',
+  'P5_Standard',
+  'P5_Foundation',
+  'P6_Standard',
+  'P6_Foundation',
+]);
+const VALID_LEVELS = new Set<GradeLevel>(['P1', 'P2', 'P3', 'P4', 'P5', 'P6']);
+const VALID_PATHWAYS = new Set<Pathway>(['Core', 'Standard', 'Foundation']);
+const VALID_PURPOSES = new Set<QuestionPurpose>([
+  'diagnostic_broad',
+  'diagnostic_targeted',
+  'teaching',
+  'guided_practice',
+  'independent_check',
+  'transfer',
+  'retention_check',
+]);
+const VALID_FORMATS = new Set<QuestionFormat>([
+  'single_choice',
+  'numeric_input',
+  'fraction_input',
+]);
+const VALID_DIFFICULTY_BANDS = new Set<DifficultyBand>(['foundational', 'standard', 'stretch']);
+const VALID_PUBLICATION_STATUSES = new Set<PublicationStatus>([
+  'unpublished_draft',
+  'published',
+  'retired',
+  'superseded',
+]);
+
+function readStringQuery(req: Request, key: string): string | undefined {
+  const val = req.query[key];
+  if (typeof val !== 'string') return undefined;
+  const trimmed = val.trim();
+  return trimmed.length > 0 ? trimmed : undefined;
+}
+
+function readBooleanQuery(req: Request, key: string): boolean | undefined {
+  const raw = readStringQuery(req, key);
+  if (raw === undefined) return undefined;
+  if (raw === 'true') return true;
+  if (raw === 'false') return false;
+  throw new ApiError(400, 'INVALID_QUERY_PARAM', `Query parameter "${key}" must be true or false.`);
+}
+
+function readBoundedLimit(req: Request): number {
+  const raw = readStringQuery(req, 'limit');
+  if (!raw) return DEFAULT_PAGE_LIMIT;
+  const parsed = Number.parseInt(raw, 10);
+  if (!Number.isInteger(parsed) || parsed < 1 || parsed > MAX_PAGE_LIMIT) {
+    throw new ApiError(
+      400,
+      'INVALID_QUERY_PARAM',
+      `Query parameter "limit" must be an integer between 1 and ${MAX_PAGE_LIMIT}.`,
+    );
+  }
+  return parsed;
+}
+
+function readEnumQuery<T extends string>(
+  req: Request,
+  key: string,
+  allowed: Set<T>,
+): T | undefined {
+  const raw = readStringQuery(req, key);
+  if (!raw) return undefined;
+  if (!allowed.has(raw as T)) {
+    throw new ApiError(400, 'INVALID_QUERY_PARAM', `Invalid value for query parameter "${key}".`);
+  }
+  return raw as T;
+}
+
+function isVerifiedReviewer(req: Request): boolean {
+  const auth = (req as AuthenticatedRequest).serverAuth;
+  return Boolean(auth && auth.emailVerified && (auth.role === 'reviewer' || auth.role === 'admin'));
+}
+
+export interface QuestionBankRouterOptions {
+  env?: ServerEnvConfig;
+  authMiddleware?: RequestHandler;
+  store?: QuestionBankBackingStore;
+}
+
+export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}): Router {
+  const router = express.Router();
+  const env = options.env ?? loadServerEnv();
+  const authMiddleware = options.authMiddleware ?? defaultRequireAuth;
+  const repository = new QuestionBankRepository({ env, store: options.store });
+
+  // Student-safe paginated public questions query.
+  router.get('/public', authMiddleware, async (req, res, next) => {
+    try {
+      const reviewerAllowed = isVerifiedReviewer(req);
+      const requestedIncludeUnpublished = readBooleanQuery(req, 'includeUnpublished') ?? false;
+      const requestedPubStatus = readEnumQuery(
+        req,
+        'publicationStatus',
+        VALID_PUBLICATION_STATUSES,
+      );
+
+      if (
+        !reviewerAllowed &&
+        (requestedIncludeUnpublished ||
+          (requestedPubStatus && requestedPubStatus !== 'published'))
+      ) {
+        next(
+          new ApiError(
+            403,
+            'FORBIDDEN',
+            'Unpublished question bank items are restricted to verified reviewers.',
+          ),
+        );
+        return;
+      }
+
+      const filter: QuestionBankQueryFilter = {
+        cohort: readEnumQuery(req, 'cohort', VALID_COHORTS),
+        level: readEnumQuery(req, 'level', VALID_LEVELS),
+        pathway: readEnumQuery(req, 'pathway', VALID_PATHWAYS),
+        officialTopicId: readStringQuery(req, 'officialTopicId'),
+        topic: readStringQuery(req, 'topic'),
+        objectiveId: readStringQuery(req, 'objectiveId'),
+        purpose: readEnumQuery(req, 'purpose', VALID_PURPOSES),
+        format: readEnumQuery(req, 'format', VALID_FORMATS),
+        difficultyBand: readEnumQuery(req, 'difficultyBand', VALID_DIFFICULTY_BANDS),
+        publicationStatus: requestedPubStatus,
+        includeUnpublished: requestedIncludeUnpublished,
+        limit: readBoundedLimit(req),
+        cursor: readStringQuery(req, 'cursor') ?? null,
+      };
+
+      const result = await repository.queryPublicQuestions(filter, reviewerAllowed);
+      res.status(200).json({
+        ok: true,
+        requestId: (req as RequestWithMeta).requestId,
+        ...result,
+        items: result.items.map(toPublicQuestion),
+      });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  // Student-safe single public question lookup.
+  router.get('/public/:questionId', authMiddleware, async (req, res, next) => {
+    try {
+      const questionId = req.params.questionId;
+      if (!VALID_ID_RE.test(questionId)) {
+        next(new ApiError(400, 'INVALID_QUESTION_ID', 'Malformed questionId parameter.'));
+        return;
+      }
+      const reviewerAllowed = isVerifiedReviewer(req);
+      const found = await repository.getPublicQuestionById(questionId, reviewerAllowed);
+      if (!found.item) {
+        next(new ApiError(404, 'QUESTION_NOT_FOUND', 'Public question record was not found.'));
+        return;
+      }
+      res.status(200).json({
+        ok: true,
+        requestId: (req as RequestWithMeta).requestId,
+        source: found.source,
+        question: toPublicQuestion(found.item),
+      });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  // Authenticated deterministic evaluation without exposing answer keys on delivery payloads.
+  router.post('/evaluate', authMiddleware, async (req, res, next) => {
+    try {
+      const body = (req.body ?? {}) as Record<string, unknown>;
+      const questionId = typeof body.questionId === 'string' ? body.questionId.trim() : '';
+      const rawInput = typeof body.rawInput === 'string' ? body.rawInput : '';
+      const isSkipped = Boolean(body.isSkipped);
+
+      if (!VALID_ID_RE.test(questionId)) {
+        next(new ApiError(400, 'INVALID_QUESTION_ID', 'Malformed questionId in evaluation request.'));
+        return;
+      }
+
+      if (rawInput.length > 160) {
+        next(new ApiError(400, 'INVALID_INPUT', 'Answer input exceeds maximum allowed length.'));
+        return;
+      }
+
+      const reviewerAllowed = isVerifiedReviewer(req);
+      const evaluation = await repository.evaluateQuestionSubmission({
+        questionId,
+        rawInput,
+        isSkipped,
+        allowUnpublished: reviewerAllowed,
+      });
+
+      if (!evaluation) {
+        next(new ApiError(404, 'QUESTION_NOT_FOUND', 'Eligible question record was not found.'));
+        return;
+      }
+
+      res.status(200).json({
+        ok: true,
+        requestId: (req as RequestWithMeta).requestId,
+        evaluatedAt: new Date().toISOString(),
+        ...evaluation,
+      });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  // Worked examples catalog kept separate from question counts.
+  router.get('/worked-examples', authMiddleware, async (req, res, next) => {
+    try {
+      const reviewerAllowed = isVerifiedReviewer(req);
+      const requestedIncludeUnpublished = readBooleanQuery(req, 'includeUnpublished') ?? false;
+      if (!reviewerAllowed && requestedIncludeUnpublished) {
+        next(
+          new ApiError(
+            403,
+            'FORBIDDEN',
+            'Unpublished worked examples are restricted to verified reviewers.',
+          ),
+        );
+        return;
+      }
+
+      const result = await repository.queryWorkedExamples(
+        {
+          cohort: readEnumQuery(req, 'cohort', VALID_COHORTS),
+          objectiveId: readStringQuery(req, 'objectiveId'),
+          includeUnpublished: requestedIncludeUnpublished,
+          limit: readBoundedLimit(req),
+          cursor: readStringQuery(req, 'cursor') ?? null,
+        },
+        reviewerAllowed,
+      );
+
+      res.status(200).json({
+        ok: true,
+        requestId: (req as RequestWithMeta).requestId,
+        ...result,
+      });
+    } catch (err) {
+      next(err);
+    }
+  });
+
+  // Confidential question details (answers, evaluator specs, L4, validation, versions) — Reviewer/Admin only.
+  router.get(
+    '/confidential/:questionId',
+    authMiddleware,
+    requireVerifiedEmail,
+    requireReviewer,
+    async (req, res, next) => {
+      try {
+        const questionId = req.params.questionId;
+        if (!VALID_ID_RE.test(questionId)) {
+          next(new ApiError(400, 'INVALID_QUESTION_ID', 'Malformed questionId parameter.'));
+          return;
+        }
+        const detail = await repository.getConfidentialQuestionDetail(questionId);
+        if (detail.source === 'unavailable') {
+          next(
+            new ApiError(
+              503,
+              'FIREBASE_ADMIN_NOT_CONFIGURED',
+              'Confidential question bank requires configured Firebase Admin Firestore.',
+            ),
+          );
+          return;
+        }
+        if (!detail.confidentialRecord) {
+          next(
+            new ApiError(404, 'QUESTION_NOT_FOUND', 'Confidential question record was not found.'),
+          );
+          return;
+        }
+        res.status(200).json({
+          ok: true,
+          requestId: (req as RequestWithMeta).requestId,
+          ...detail,
+        });
+      } catch (err) {
+        next(err);
+      }
+    },
+  );
+
+  // Validation diagnostics — Reviewer/Admin only.
+  router.get(
+    '/validation',
+    authMiddleware,
+    requireVerifiedEmail,
+    requireReviewer,
+    async (req, res, next) => {
+      try {
+        const result = await repository.queryValidationRecords({
+          onlyInvalid: readBooleanQuery(req, 'onlyInvalid'),
+          onlyWarnings: readBooleanQuery(req, 'onlyWarnings'),
+          limit: readBoundedLimit(req),
+          cursor: readStringQuery(req, 'cursor') ?? null,
+        });
+        if (!result) {
+          next(
+            new ApiError(
+              503,
+              'FIREBASE_ADMIN_NOT_CONFIGURED',
+              'Question bank validation store requires configured Firebase Admin Firestore.',
+            ),
+          );
+          return;
+        }
+        res.status(200).json({
+          ok: true,
+          requestId: (req as RequestWithMeta).requestId,
+          ...result,
+        });
+      } catch (err) {
+        next(err);
+      }
+    },
+  );
+
+  // Latest persisted migration reports — Reviewer/Admin only.
+  router.get(
+    '/migrations/latest',
+    authMiddleware,
+    requireVerifiedEmail,
+    requireReviewer,
+    async (req, res, next) => {
+      try {
+        const reports = await repository.listLatestMigrationReports(readBoundedLimit(req));
+        if (!reports) {
+          next(
+            new ApiError(
+              503,
+              'FIREBASE_ADMIN_NOT_CONFIGURED',
+              'Migration reports require configured Firebase Admin Firestore.',
+            ),
+          );
+          return;
+        }
+        res.status(200).json({
+          ok: true,
+          requestId: (req as RequestWithMeta).requestId,
+          reports,
+        });
+      } catch (err) {
+        next(err);
+      }
+    },
+  );
+
+  // Dry-run migration audit — Reviewer/Admin only, writes nothing.
+  router.post(
+    '/migration/dry-run',
+    authMiddleware,
+    requireVerifiedEmail,
+    requireReviewer,
+    async (req, res, next) => {
+      try {
+        const { report } = await runQuestionBankMigration({
+          dryRun: true,
+          env,
+          store: options.store,
+        });
+        res.status(200).json({
+          ok: true,
+          requestId: (req as RequestWithMeta).requestId,
+          report,
+        });
+      } catch (err) {
+        next(err);
+      }
+    },
+  );
+
+  // Execute idempotent migration — Verified Admin only, fails closed if Admin Firestore unavailable.
+  router.post(
+    '/migration/execute',
+    authMiddleware,
+    requireVerifiedEmail,
+    requireAdmin,
+    async (req, res, next) => {
+      try {
+        const { report } = await runQuestionBankMigration({
+          dryRun: false,
+          env,
+          store: options.store,
+        });
+        res.status(200).json({
+          ok: true,
+          requestId: (req as RequestWithMeta).requestId,
+          report,
+        });
+      } catch (err) {
+        if (err instanceof FirebaseAdminNotConfiguredError) {
+          next(new ApiError(503, 'FIREBASE_ADMIN_NOT_CONFIGURED', err.message));
+          return;
+        }
+        next(err);
+      }
+    },
+  );
+
+  // Phase 1.1 publication safety & data quality audit summary — Reviewer/Admin only.
+  router.get(
+    '/audit/summary',
+    authMiddleware,
+    requireVerifiedEmail,
+    requireReviewer,
+    (_req, res) => {
+      const { report } = prepareQuestionBankMigrationData({
+        targetFirebaseProjectId: env.firebaseProjectId,
+        targetFirestoreDatabaseId: env.firebaseDatabaseId,
+      });
+      res.status(200).json({
+        ok: true,
+        auditPhase: '1.1',
+        counts: report.counts,
+        byQuarantineStatus: report.byQuarantineStatus,
+        hintAuditSummary: report.hintAuditSummary,
+        hintLeakDecisions: HINT_LEAK_AUDIT_DECISIONS,
+        placeholderHintReviews: PLACEHOLDER_HINT_AUDIT_ENTRIES,
+        nearDuplicateDecisions: NEAR_DUPLICATE_AUDIT_DECISIONS,
+        flaggedLegacyRecords: report.flaggedLegacyRecords,
+        duplicateSourceItemIds: report.duplicateSourceItemIds,
+      });
+    },
+  );
+
+  return router;
+}
