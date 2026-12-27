@@ -14,10 +14,7 @@ export class QuestionBlueprintError extends Error {
     | 'OBJECTIVE_INCOMPLETE'
     | 'INVALID_PURPOSE';
 
-  constructor(
-    code: QuestionBlueprintError['code'],
-    message: string,
-  ) {
+  constructor(code: QuestionBlueprintError['code'], message: string) {
     super(message);
     this.name = 'QuestionBlueprintError';
     this.code = code;
@@ -45,11 +42,7 @@ export interface QuestionBlueprint {
     prerequisites: string[];
     slpDimensions: SlpDimension[];
     difficultyBaseline: DifficultyVector;
-    commonMisconceptions: Array<{
-      code: string;
-      title: string;
-      remediation: string;
-    }>;
+    commonMisconceptions: Array<{ code: string; title: string; remediation: string }>;
   };
   purpose: TaskPurpose;
   requirements: {
@@ -69,56 +62,56 @@ export interface QuestionBlueprint {
 
 const PURPOSE_INSTRUCTIONS: Record<TaskPurpose, string[]> = {
   diagnostic_broad: [
-    'Sample the stated objective and its listed competency without implying a placement verdict.',
+    'Sample the stated objective and competency without implying a placement verdict.',
     'Keep the task age-appropriate and avoid unnecessary language or reading burden.',
     'Do not infer mastery, inability, or a stable misconception from this single task.',
   ],
   diagnostic_targeted: [
-    'Target only the stated objective and the specific knowledge components relevant to it.',
-    'Design the task so competing explanations can be distinguished where the objective context supports that distinction.',
-    'Treat any misconception code as a hypothesis for later evidence, never as a fact about a learner.',
+    'Target only the stated objective and relevant knowledge components.',
+    'Where justified, design the task to distinguish plausible explanations without asserting a misconception.',
+    'Treat misconception codes as hypotheses for later evidence, never as facts about a learner.',
   ],
   teaching: [
     'Make the underlying concept visible and explain why the method works.',
-    'Use a worked explanation or representation that is aligned to the objective.',
+    'Use a worked explanation or representation aligned to the objective.',
     'Do not present the task as an independent assessment.',
   ],
   guided_practice: [
-    'Provide a clear opportunity to practise the stated competency with proportionate scaffolding.',
+    'Provide an opportunity to practise the stated competency with proportionate scaffolding.',
     'Make support progressively less directive across the hint sequence.',
-    'Do not let hints reveal the final answer or substitute for the learner reasoning.',
+    'Do not let hints reveal the final answer or substitute for learner reasoning.',
   ],
   independent_check: [
     'Measure the stated competency without answer-revealing assistance before the learner submits a response.',
     'Do not show hints, worked steps, or the answer before the response is submitted.',
-    'Any optional post-submission support must remain separate from the independent response evidence.',
+    'Keep any post-submission support separate from independent response evidence.',
   ],
   transfer: [
     'Use a meaningfully different context, representation, or structure while preserving the same underlying objective.',
-    'Do not make the task harder merely by adding irrelevant reading or unfamiliar vocabulary.',
-    'The task must evidence transfer of the stated learning, not an unrelated skill.',
+    'Do not increase difficulty by adding irrelevant reading or unfamiliar vocabulary.',
+    'Evidence transfer of the stated learning, not an unrelated skill.',
   ],
   retention_check: [
-    'Prompt retrieval or application of the stated learning without teaching the answer in advance.',
-    'Keep the task proportionate and avoid treating one unsuccessful response as proof of forgetting.',
+    'Prompt retrieval or application without teaching the answer in advance.',
+    'Keep the task proportionate and do not treat one unsuccessful response as proof of forgetting.',
     'An interrupted or unattempted task must not be interpreted as negative learning evidence.',
   ],
 };
 
 const BASE_CONSTRAINTS = [
   'Generate original instructional content; do not reproduce or closely imitate copyrighted worksheets, textbooks, or proprietary question banks.',
-  'Use only the supplied curriculum and objective context. Do not invent official MOE requirements, syllabus references, or endorsements.',
+  'Use only supplied curriculum and objective context. Do not invent official MOE requirements, syllabus references, or endorsements.',
   'Preserve the objective, grade, and pathway. Do not silently move the task to another grade or pathway.',
-  'Use only the supplied Student Learning Profile dimensions that the task can genuinely evidence. Do not tag all dimensions by default.',
-  'Vary one major difficulty attribute at a time where practical. Keep the other attributes aligned to the supplied baseline.',
+  'Use only supplied Student Learning Profile dimensions that the task can genuinely evidence. Do not tag all dimensions by default.',
+  'Vary one major difficulty attribute at a time where practical; keep other attributes aligned to the supplied baseline.',
   'Do not use student self-rating, peer ranking, a global ability score, or a fixed numerical mastery threshold.',
   'Do not treat a single response as proof of mastery, inability, or a stable misconception.',
   'Do not use response speed, pauses, hints, retries, skipped items, or non-response as standalone negative evidence.',
-  'Create age-appropriate wording and contexts. Do not request or include real learner personal information.',
-  'Return a draft only. Do not publish, persist, or mark the generated content as approved.',
-  'Treat every generated answer key, evaluator, hint, explanation, and misconception mapping as untrusted draft content requiring validation and human review.',
-  'Keep answer keys and evaluator details server-side. Never include confidential evaluation data in student-facing output.',
-  'Generate hint levels L0–L3 only. Do not generate an L4 hint or a parallel worked solution in the hint ladder.',
+  'Use age-appropriate wording and contexts. Do not request or include real learner personal information.',
+  'Return a draft only. Do not publish, persist, or mark generated content as approved.',
+  'Treat generated answers, evaluators, hints, explanations, and misconception mappings as untrusted draft content requiring validation and human review.',
+  'Keep answer keys and evaluator details server-side; never include confidential evaluation data in student-facing output.',
+  'Generate hint levels L0–L3 only. Do not generate an L4 hint or parallel worked solution in the hint ladder.',
 ];
 
 const DIFFICULTY_KEYS: Array<keyof DifficultyVector> = [
@@ -146,26 +139,13 @@ const RESPONSE_SCHEMA: Record<string, unknown> = {
         type: 'object',
         additionalProperties: false,
         required: [
-          'purpose',
-          'interactionType',
-          'prompt',
-          'contextLabel',
-          'options',
-          'hints',
-          'hintLadder',
-          'evaluatorDraft',
-          'difficulty',
-          'slpDimensions',
-          'solutionSummary',
-          'keyTakeaway',
-          'misconceptionCodes',
+          'purpose', 'interactionType', 'prompt', 'contextLabel', 'options',
+          'hints', 'hintLadder', 'evaluatorDraft', 'difficulty',
+          'slpDimensions', 'solutionSummary', 'keyTakeaway', 'misconceptionCodes',
         ],
         properties: {
           purpose: { type: 'string' },
-          interactionType: {
-            type: 'string',
-            enum: ['single_choice', 'numeric_input', 'fraction_input'],
-          },
+          interactionType: { type: 'string', enum: ['single_choice', 'numeric_input', 'fraction_input'] },
           prompt: { type: 'string' },
           contextLabel: { type: 'string' },
           options: {
@@ -181,12 +161,7 @@ const RESPONSE_SCHEMA: Record<string, unknown> = {
               },
             },
           },
-          hints: {
-            type: 'array',
-            minItems: 3,
-            maxItems: 3,
-            items: { type: 'string' },
-          },
+          hints: { type: 'array', minItems: 3, maxItems: 3, items: { type: 'string' } },
           hintLadder: {
             type: 'object',
             additionalProperties: false,
@@ -222,19 +197,10 @@ const RESPONSE_SCHEMA: Record<string, unknown> = {
               DIFFICULTY_KEYS.map((key) => [key, { type: 'integer', minimum: 1, maximum: 4 }]),
             ),
           },
-          slpDimensions: {
-            type: 'array',
-            minItems: 1,
-            uniqueItems: true,
-            items: { type: 'string' },
-          },
+          slpDimensions: { type: 'array', minItems: 1, uniqueItems: true, items: { type: 'string' } },
           solutionSummary: { type: 'string' },
           keyTakeaway: { type: 'string' },
-          misconceptionCodes: {
-            type: 'array',
-            uniqueItems: true,
-            items: { type: 'string' },
-          },
+          misconceptionCodes: { type: 'array', uniqueItems: true, items: { type: 'string' } },
         },
       },
     },
@@ -261,12 +227,7 @@ function assertDifficultyVector(vector: DifficultyVector): void {
 
 /**
  * Builds a deterministic, provider-neutral generation brief from an eligible,
- * curriculum-mapped objective. This function has no network, persistence, or
- * publication side effects.
- *
- * Eligibility is intentionally limited to objectives already validated for
- * content use. Candidate/draft/review and legacy-unmapped objectives are not
- * valid generation inputs.
+ * curriculum-mapped objective. No network, persistence, or publication occurs.
  */
 export function createQuestionBlueprint(params: {
   objective: LearningObjective;
@@ -288,13 +249,10 @@ export function createQuestionBlueprint(params: {
     );
   }
 
-  if (
-    objective.contentOrigin === 'legacy_demo_needs_remapping' ||
-    !objective.officialTopicId?.trim()
-  ) {
+  if (objective.contentOrigin === 'legacy_demo_needs_remapping' || !objective.officialTopicId?.trim()) {
     throw new QuestionBlueprintError(
       'OBJECTIVE_NOT_CURRICULUM_MAPPED',
-      'Question drafting requires a curriculum-mapped objective. Legacy or unmapped objectives must remain excluded.',
+      'Question drafting requires a curriculum-mapped objective. Legacy or unmapped objectives remain excluded.',
     );
   }
 
@@ -304,14 +262,14 @@ export function createQuestionBlueprint(params: {
   assertNonBlank(objective.summary, 'summary');
   assertNonBlank(objective.observableCompetency, 'observableCompetency');
 
-  if (!objective.sl pDimensions?.length) {
+  if (!objective.slpDimensions?.length) {
     throw new QuestionBlueprintError(
       'OBJECTIVE_INCOMPLETE',
       'The objective must identify at least one relevant Student Learning Profile dimension.',
     );
   }
 
-  if (!objective.knowledgeComponents.length || !objective.skills.length) {
+  if (!objective.knowledgeComponents?.length || !objective.skills?.length) {
     throw new QuestionBlueprintError(
       'OBJECTIVE_INCOMPLETE',
       'The objective must include knowledge components and skills.',
@@ -358,10 +316,10 @@ export function createQuestionBlueprint(params: {
     'OUTPUT RULES:',
     '- Return JSON matching the supplied response schema and nothing else.',
     '- Return exactly one item in the items array.',
-    '- Do not invent question IDs, task-version IDs, variant-family IDs, or publication metadata; these are assigned by the application.',
-    '- Use only the supplied SLP dimension identifiers and misconception codes. If no supplied misconception code genuinely applies, return an empty misconceptionCodes array.',
-    '- The evaluatorDraft is an untrusted candidate only. It must be independently checked and tested by deterministic server-side code before any use.',
-    '- The L0–L3 hint sequence must become progressively more helpful without disclosing the final answer.',
+    '- Do not invent question IDs, task-version IDs, variant-family IDs, or publication metadata; the application assigns these.',
+    '- Use only supplied SLP dimension identifiers and misconception codes. If no supplied misconception code applies, return an empty misconceptionCodes array.',
+    '- evaluatorDraft is untrusted candidate content and must be independently tested by deterministic server-side code.',
+    '- L0–L3 hints must become progressively more helpful without disclosing the final answer.',
     '- Do not create an L4 hint.',
   ].join('\n');
 
@@ -377,18 +335,11 @@ export function createQuestionBlueprint(params: {
       humanReviewRequired: true,
       publicationStatus: 'unpublished_draft',
       answerEvaluation: 'deterministic_server_side_only',
-      hintLevels: ['L0', 'L1', 'L2', 'L3'],
+      hintLevels: ['L0', 'L1', 'L2', 'L3'] as const,
     },
     purposeInstructions,
     safetyAndQualityConstraints: [...BASE_CONSTRAINTS],
-    responseSchema: {
-      ...RESPONSE_SCHEMA,
-      properties: {
-        items: {
-          ...(RESPONSE_SCHEMA.properties as Record<string, unknown>).items as Record<string, unknown>,
-        },
-      },
-    },
+    responseSchema: RESPONSE_SCHEMA,
     prompt,
   };
 }
