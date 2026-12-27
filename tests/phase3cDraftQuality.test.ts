@@ -13,6 +13,7 @@ const objective = {
 
 const draft = {
   purpose: 'guided_practice',
+  difficultyLevel: 5,
   interactionType: 'single_choice',
   prompt: 'A ribbon is divided into 4 equal parts. What fraction is shaded?',
   contextLabel: 'Fractions',
