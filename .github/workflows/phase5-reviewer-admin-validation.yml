@@ -1,0 +1,35 @@
+name: Phase 5 Reviewer and Admin Workspace Validation
+
+on:
+  pull_request:
+    paths:
+      - 'src/components/QuestionBankAdminPanel.tsx'
+      - 'src/components/ReviewerWorkspace.tsx'
+      - 'src/lib/questionBankAdmin.ts'
+      - 'server/routes/questionBank.ts'
+      - 'tests/phase5ReviewerWorkspace.test.ts'
+      - '.github/workflows/phase5-reviewer-admin-validation.yml'
+  push:
+    branches: [phase-5-reviewer-admin-workspace]
+    paths:
+      - 'src/components/QuestionBankAdminPanel.tsx'
+      - 'src/components/ReviewerWorkspace.tsx'
+      - 'src/lib/questionBankAdmin.ts'
+      - 'server/routes/questionBank.ts'
+      - 'tests/phase5ReviewerWorkspace.test.ts'
+      - '.github/workflows/phase5-reviewer-admin-validation.yml'
+      - 'package.json'
+      - 'bun.lock'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run build
+      - run: bunx tsx --test tests/phase5ReviewerWorkspace.test.ts tests/phase3dQuestionDraftReview.test.ts tests/phase21SecurityIsolation.test.ts

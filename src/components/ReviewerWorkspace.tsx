@@ -35,6 +35,7 @@ import {
 import type { QuestionPurpose } from '../types/questionBank';
 import { MathVisualStudio } from './MathVisualStudio';
 import { CurriculumCompletenessDashboard } from './CurriculumCompletenessDashboard';
+import { QuestionBankAdminPanel } from './QuestionBankAdminPanel';
 import {
   EmptyState,
   IllustrationFrame,
@@ -117,7 +118,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
   onCreateDraftTask,
   getAuthToken,
 }) => {
-  const [reviewerView, setReviewerView] = useState<'queue' | 'completeness'>('queue');
+  const [reviewerView, setReviewerView] = useState<'queue' | 'completeness' | 'question-bank'>('queue');
   const [filterStatus, setFilterStatus] = useState<'all' | ContentLifecycleStatus>('all');
   const [levelFilter, setLevelFilter] = useState<'all' | GradeLevel>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -467,6 +468,12 @@ export const ReviewerWorkspace: React.FC<Props> = ({
             icon: BookOpen,
             count: 92,
           },
+          {
+            id: 'question-bank',
+            label: 'Question bank admin',
+            icon: Layers,
+            count: undefined,
+          },
         ]}
       />
 
@@ -478,6 +485,8 @@ export const ReviewerWorkspace: React.FC<Props> = ({
             setReviewerView('queue');
           }}
         />
+      ) : reviewerView === 'question-bank' ? (
+        <QuestionBankAdminPanel getAuthToken={getAuthToken} />
       ) : (
         <>
           {/* Search + Level & Status Filters */}
