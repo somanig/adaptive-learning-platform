@@ -199,7 +199,6 @@ export interface StudentDeliveredQuestion {
   difficulty: DifficultyVector;
   difficultyVersion: typeof DIFFICULTY_VECTOR_VERSION;
   difficultyBand: DifficultyBand;
-  difficultyLevel?: number;
   difficultyMean: number;
   purpose: QuestionPurpose;
   instructionalApproaches: InstructionalApproachTag[];
