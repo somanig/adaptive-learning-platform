@@ -32,6 +32,7 @@ import {
   type GradeLevel,
   type InteractionType,
 } from '../types/domain';
+import type { QuestionPurpose } from '../types/questionBank';
 import { MathVisualStudio } from './MathVisualStudio';
 import { CurriculumCompletenessDashboard } from './CurriculumCompletenessDashboard';
 import {
@@ -60,6 +61,7 @@ interface Props {
     noMoeClaimVerified: boolean;
   }) => void;
   onCreateDraftTask: (task: CustomDraftTask) => void;
+  getAuthToken: () => Promise<string | null>;
 }
 
 const FILTER_OPTIONS: ('all' | ContentLifecycleStatus)[] = [
@@ -113,6 +115,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
   customDraftTasks,
   onSaveReview,
   onCreateDraftTask,
+  getAuthToken,
 }) => {
   const [reviewerView, setReviewerView] = useState<'queue' | 'completeness'>('queue');
   const [filterStatus, setFilterStatus] = useState<'all' | ContentLifecycleStatus>('all');
@@ -121,6 +124,10 @@ export const ReviewerWorkspace: React.FC<Props> = ({
   const [selectedObjectiveId, setSelectedObjectiveId] = useState(CURRICULUM_OBJECTIVES[0].id);
   const [savedNotice, setSavedNotice] = useState(false);
   const [showAuthorForm, setShowAuthorForm] = useState(false);
+  const [aiPurpose, setAiPurpose] = useState<QuestionPurpose>('guided_practice');
+  const [aiDraft, setAiDraft] = useState<Record<string, unknown> | null>(null);
+  const [aiBusy, setAiBusy] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
 
   const cycleResult = useMemo(() => checkPrerequisiteCycles(CURRICULUM_OBJECTIVES), []);
 
@@ -222,6 +229,37 @@ export const ReviewerWorkspace: React.FC<Props> = ({
     setNewL2('');
     setAuthorNotice(true);
     setTimeout(() => setAuthorNotice(false), 3000);
+  };
+
+
+  const handleGenerateAiDraft = async () => {
+    setAiBusy(true);
+    setAiError(null);
+    setAiDraft(null);
+    try {
+      const token = await getAuthToken();
+      if (!token) throw new Error('Sign in with a verified reviewer account to generate drafts.');
+      const response = await fetch('/api/question-bank/draft/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ objectiveId: selectedObj.id, purpose: aiPurpose }),
+      });
+      const body = (await response.json()) as {
+        draft?: Record<string, unknown>;
+        error?: { message?: string };
+      };
+      if (!response.ok || !body.draft) {
+        throw new Error(body.error?.message ?? `Draft generation failed (HTTP ${response.status}).`);
+      }
+      setAiDraft(body.draft);
+    } catch (error) {
+      setAiError(error instanceof Error ? error.message : 'Unable to generate a draft.');
+    } finally {
+      setAiBusy(false);
+    }
   };
 
   const objDrafts = customDraftTasks.filter((t) => t.objectiveId === selectedObj.id);
@@ -750,6 +788,90 @@ export const ReviewerWorkspace: React.FC<Props> = ({
                     )}
                   </div>
                 </form>
+              </SurfaceCard>
+
+
+              {/* AI-assisted draft generation — reviewer only; never persisted or published */}
+              <SurfaceCard tone="lilac" padding="lg" className="space-y-4">
+                <div className="space-y-1">
+                  <h3 className="text-base font-bold text-[#182230]">AI-assisted question draft</h3>
+                  <p className="text-xs leading-relaxed text-[#4B5B70]">
+                    Generate one original candidate for the selected, curriculum-mapped objective.
+                    It is returned for review only; it is not saved to the question bank or available to students.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-end gap-3">
+                  <label className="min-w-[220px] flex-1 space-y-1.5 text-xs">
+                    <span className="font-semibold text-[#182230]">Question purpose</span>
+                    <select
+                      value={aiPurpose}
+                      onChange={(e) => setAiPurpose(e.target.value as QuestionPurpose)}
+                      className="w-full min-h-[42px] rounded-xl border border-[#DDD5C7] bg-white px-3.5 text-sm text-[#182230]"
+                    >
+                      <option value="diagnostic_broad">Broad diagnostic</option>
+                      <option value="diagnostic_targeted">Targeted diagnostic</option>
+                      <option value="teaching">Teaching</option>
+                      <option value="guided_practice">Guided practice</option>
+                      <option value="independent_check">Independent check</option>
+                      <option value="transfer">Transfer</option>
+                      <option value="retention_check">Retention check</option>
+                    </select>
+                  </label>
+                  <WorkspaceButton
+                    type="button"
+                    variant="lavender"
+                    disabled={aiBusy}
+                    onClick={() => void handleGenerateAiDraft()}
+                  >
+                    <Sparkles className="h-4 w-4" aria-hidden="true" />
+                    {aiBusy ? 'Generating…' : 'Generate one draft'}
+                  </WorkspaceButton>
+                </div>
+                {aiError && (
+                  <div role="alert" className="rounded-xl border border-[#F2B8AE] bg-[#FFF1ED] p-3 text-xs text-[#8B2F25]">
+                    {aiError}
+                  </div>
+                )}
+                {aiDraft && (
+                  <div className="space-y-3 rounded-2xl border border-[#C9B8F7] bg-white p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-sm font-bold text-[#182230]">Generated candidate · human review required</p>
+                      <StatusLabel tone="sunny" icon="sparkle" label="Unpublished draft" />
+                    </div>
+                    <p className="text-xs text-[#64748B]">{String(aiDraft.contextLabel ?? '')}</p>
+                    <p className="text-sm font-semibold leading-relaxed text-[#182230]">{String(aiDraft.prompt ?? '')}</p>
+                    {Array.isArray(aiDraft.options) && aiDraft.options.length > 0 && (
+                      <div className="space-y-2">
+                        {(aiDraft.options as Array<{label?: string; isCorrect?: boolean; misconceptionCode?: string}>).map((option, index) => (
+                          <div key={index} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[#FFFCF6] px-3 py-2 text-xs">
+                            <span>{option.label}</span>
+                            <span className={option.isCorrect ? 'font-semibold text-[#087B62]' : 'text-[#64748B]'}>
+                              {option.isCorrect ? 'Answer key' : 'Distractor'}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div className="rounded-lg bg-[#F7F4FF] p-3 text-xs">
+                        <p className="font-bold text-[#46329B]">Evaluator draft (review only)</p>
+                        <p className="mt-1 font-mono break-all">{String((aiDraft.evaluatorDraft as Record<string, unknown> | undefined)?.canonicalAnswer ?? '')}</p>
+                        <p className="mt-1 text-[#64748B]">{String((aiDraft.evaluatorDraft as Record<string, unknown> | undefined)?.evaluatorType ?? '')}</p>
+                      </div>
+                      <div className="rounded-lg bg-[#EAF8F5] p-3 text-xs">
+                        <p className="font-bold text-[#0A6355]">Solution summary</p>
+                        <p className="mt-1 text-[#334155]">{String(aiDraft.solutionSummary ?? '')}</p>
+                      </div>
+                    </div>
+                    <div className="space-y-1 text-xs">
+                      <p className="font-bold text-[#182230]">Hints L0–L3</p>
+                      {Object.entries((aiDraft.hintLadder ?? {}) as Record<string, string>).map(([level, hint]) => (
+                        <p key={level} className="text-[#4B5B70]"><span className="font-semibold">{level}:</span> {hint}</p>
+                      ))}
+                    </div>
+                    <p className="text-xs text-[#64748B]">This candidate exists only in this review screen. Close or refresh the page and it will not be retained.</p>
+                  </div>
+                )}
               </SurfaceCard>
 
               {/* Draft Content Authoring Panel */}
