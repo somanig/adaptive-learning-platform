@@ -35,7 +35,7 @@ test('plans bounded generation only for validated and curriculum-mapped objectiv
 test('respects per-job, per-day and per-objective target caps', () => {
   const plan = buildBulkGenerationPlan({
     objectives: [objective('one'), objective('two')],
-    existingDraftCounts: { 'one:guided_practice:d1': 1 },
+    existingDraftCounts: {},
     targetPerObjectivePurpose: 5,
     requestedMaxItems: 50,
     dailyRemaining: 2,
@@ -61,9 +61,10 @@ test('published questions count toward coverage and prevent duplicate replenishm
     dailyRemaining: 25,
   });
   assert.equal(plan.tasks.length, 0);
-  assert.equal(plan.coverage[0].existingPublished, 1);
-  assert.equal(plan.coverage[0].existingItems, 2);
-  assert.equal(plan.coverage[0].existingReserved, 1);
+  const guidedLevelOne = plan.coverage.find((row) => row.purpose === 'guided_practice' && row.difficultyLevel === 1)!;
+  assert.equal(guidedLevelOne.existingPublished, 1);
+  assert.equal(guidedLevelOne.existingItems, 2);
+  assert.equal(guidedLevelOne.existingReserved, 1);
 });
 
 test('enforces legal job lifecycle transitions', () => {
