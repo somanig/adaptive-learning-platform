@@ -53,11 +53,13 @@ test('published questions count toward coverage and prevent duplicate replenishm
     objectives: [objective('one')],
     existingDraftCounts: {},
     existingPublishedCounts: counts,
+    existingReservedCounts: { 'one:guided_practice': 1 },
     dailyRemaining: 25,
   });
   assert.equal(plan.tasks.length, 0);
   assert.equal(plan.coverage[0].existingPublished, 1);
-  assert.equal(plan.coverage[0].existingItems, 1);
+  assert.equal(plan.coverage[0].existingItems, 2);
+  assert.equal(plan.coverage[0].existingReserved, 1);
 });
 
 test('enforces legal job lifecycle transitions', () => {
