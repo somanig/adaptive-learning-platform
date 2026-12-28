@@ -930,10 +930,10 @@
       "answer": "5",
       "workedSolution": "1 + 3 + 5 = 9.",
       "hintLadder": {
-        "L0": "Identify the whole and known parts.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -974,10 +974,10 @@
       "answer": "3",
       "workedSolution": "2 + 5 + 3 = 10.",
       "hintLadder": {
-        "L0": "Combine the known parts.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1013,19 +1013,19 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before the learner submits.",
       "format": "numeric_input",
-      "prompt": "Complete: 9 − 4 = □ + 2.",
+      "prompt": "Complete: 10 − 3 = □ + 2.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "9 − 4 = 5, and 3 + 2 = 5.",
+      "answer": "5",
+      "workedSolution": "10 − 3 = 7, and 5 + 2 = 7.",
       "hintLadder": {
-        "L0": "Find the value on the left.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1062,10 +1062,10 @@
       "answer": "5",
       "workedSolution": "2 + 7 = 9, so 4 + 5 = 9.",
       "hintLadder": {
-        "L0": "Find the total on the right.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1106,10 +1106,10 @@
       "answer": "5",
       "workedSolution": "8 − 2 − 1 = 5.",
       "hintLadder": {
-        "L0": "Use the whole and known parts.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1150,10 +1150,10 @@
       "answer": "4",
       "workedSolution": "3 + 3 = 6, so 10 − 4 = 6.",
       "hintLadder": {
-        "L0": "Find the total on the right.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1194,10 +1194,10 @@
       "answer": "9",
       "workedSolution": "2 + 4 + 3 = 9.",
       "hintLadder": {
-        "L0": "Join all three parts.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1238,10 +1238,10 @@
       "answer": "3",
       "workedSolution": "4 + 4 = 8, so 5 + 3 = 8.",
       "hintLadder": {
-        "L0": "Find the total on the right.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1282,10 +1282,10 @@
       "answer": "4",
       "workedSolution": "3 + 2 + 4 = 9.",
       "hintLadder": {
-        "L0": "Combine the known parts.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1326,10 +1326,10 @@
       "answer": "4",
       "workedSolution": "10 − 2 − 4 = 4.",
       "hintLadder": {
-        "L0": "Start with the whole and remove 2.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1370,10 +1370,10 @@
       "answer": "3",
       "workedSolution": "5 = 2 + 3.",
       "hintLadder": {
-        "L0": "Focus on the part 5.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1414,10 +1414,10 @@
       "answer": "4",
       "workedSolution": "2 + 8 = 10, so 6 + 4 = 10.",
       "hintLadder": {
-        "L0": "Find the total on the right.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1458,10 +1458,10 @@
       "answer": "3",
       "workedSolution": "10 − 3 − 4 = 3.",
       "hintLadder": {
-        "L0": "Use the whole and both known groups.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1502,10 +1502,10 @@
       "answer": "5",
       "workedSolution": "9 − 3 = 6, and 5 + 1 = 6.",
       "hintLadder": {
-        "L0": "Find the left-hand result.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1546,10 +1546,10 @@
       "answer": "6",
       "workedSolution": "2 + 2 + 6 = 10.",
       "hintLadder": {
-        "L0": "Join the equal known parts.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1590,10 +1590,10 @@
       "answer": "3",
       "workedSolution": "3 + 4 + 3 = 10.",
       "hintLadder": {
-        "L0": "Find the amount needed after the known parts.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1634,10 +1634,10 @@
       "answer": "3",
       "workedSolution": "10 − 5 − 2 = 3.",
       "hintLadder": {
-        "L0": "Count the counters first.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1678,10 +1678,10 @@
       "answer": "3",
       "workedSolution": "3 + 2 = 5, so 8 − 3 = 5.",
       "hintLadder": {
-        "L0": "Find the value on the right.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1722,10 +1722,10 @@
       "answer": "9",
       "workedSolution": "1 + 4 + 4 = 9.",
       "hintLadder": {
-        "L0": "Join all three parts.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1766,10 +1766,10 @@
       "answer": "4",
       "workedSolution": "5 + 4 + 1 = 10.",
       "hintLadder": {
-        "L0": "Combine the known parts.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2685,15 +2685,15 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "After a break, complete: 2 + 3 + □ = 10.",
+      "prompt": "A set of 9 is split into 1, 3 and □. Find the missing part.",
       "options": [],
       "answer": "5",
-      "workedSolution": "2 + 3 + 5 = 10.",
+      "workedSolution": "1 + 3 + 5 = 9.",
       "hintLadder": {
         "L0": "Identify the whole and known parts.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2703,8 +2703,8 @@
       "misconceptionTags": [
         "retrieval_three_part"
       ],
-      "representation": "equation",
-      "distinctnessNote": "Spaced three-part retrieval.",
+      "representation": "number bond",
+      "distinctnessNote": "Delayed three-part completion.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -2729,26 +2729,26 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "A whole of 9 has parts 4, 2 and □. Find the missing part.",
+      "prompt": "Complete: 8 − 2 = □ + 1.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "4 + 2 + 3 = 9.",
+      "answer": "5",
+      "workedSolution": "8 − 2 = 6, so 5 + 1 = 6.",
       "hintLadder": {
-        "L0": "Join the known parts first.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Find the value on the left.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_part_whole"
+        "retrieval_equivalence"
       ],
-      "representation": "number bond",
-      "distinctnessNote": "Delayed missing part.",
+      "representation": "equation balance",
+      "distinctnessNote": "Equivalent expressions.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -2773,26 +2773,26 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "Complete: 10 − 3 − 4 = □.",
+      "prompt": "A basket has 10 pieces. 4 are red, 1 is blue and the rest are green. How many are green?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "10 − 3 − 4 = 3.",
+      "answer": "5",
+      "workedSolution": "10 − 4 − 1 = 5.",
       "hintLadder": {
-        "L0": "Start with the whole and remove both parts.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "All pieces make 10.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_subtraction"
+        "retrieval_categories"
       ],
-      "representation": "equation",
-      "distinctnessNote": "Delayed two-step subtraction.",
+      "representation": "basket context",
+      "distinctnessNote": "Three-category retrieval.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -2817,19 +2817,19 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "The parts are 2, 5 and 3. What is the whole?",
+      "prompt": "The parts are 4, 2 and 2. What is the whole?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "2 + 5 + 3 = 10.",
+      "answer": "8",
+      "workedSolution": "4 + 2 + 2 = 8.",
       "hintLadder": {
         "L0": "Join all three parts.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2861,15 +2861,15 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "A set of 10 has 6 red counters, 2 blue counters and the rest green. How many are green?",
+      "prompt": "Complete: 9 = 6 + □ + 1.",
       "options": [],
       "answer": "2",
-      "workedSolution": "10 − 6 − 2 = 2.",
+      "workedSolution": "6 + 2 + 1 = 9.",
       "hintLadder": {
-        "L0": "Find the remaining colour group.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Combine the known parts.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2877,10 +2877,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_categories"
+        "retrieval_missing_middle"
       ],
-      "representation": "counter groups",
-      "distinctnessNote": "Delayed three-category split.",
+      "representation": "equation",
+      "distinctnessNote": "Missing middle part.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -2905,26 +2905,26 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "Complete: 4 + □ + 1 = 9.",
+      "prompt": "There are 8 pupils. 3 choose art, 2 choose music and the rest choose reading. How many choose reading?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "4 + 4 + 1 = 9.",
+      "answer": "3",
+      "workedSolution": "8 − 3 − 2 = 3.",
       "hintLadder": {
-        "L0": "Find what completes the whole after the known parts.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "All pupils make 8.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_missing_part"
+        "retrieval_grouping"
       ],
-      "representation": "equation",
-      "distinctnessNote": "Middle missing part.",
+      "representation": "classroom groups",
+      "distinctnessNote": "Three-grouping retrieval.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -2949,26 +2949,26 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "A tray has 8 pieces: 3 are apples, 2 are pears and the rest are plums. How many are plums?",
+      "prompt": "Complete: 10 − 4 − □ = 2.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "8 − 3 − 2 = 3.",
+      "answer": "4",
+      "workedSolution": "10 − 4 − 4 = 2.",
       "hintLadder": {
-        "L0": "All fruit pieces make 8.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Start with 10 and remove 4.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_fruit_groups"
+        "retrieval_missing_part"
       ],
-      "representation": "food context",
-      "distinctnessNote": "Delayed three-category story.",
+      "representation": "equation",
+      "distinctnessNote": "Missing second subtraction.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -2993,26 +2993,26 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "Complete: 9 − □ − 2 = 4.",
+      "prompt": "A number bond has whole 9 and parts 2, 3 and □. Find the last part.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "9 − 3 − 2 = 4.",
+      "answer": "4",
+      "workedSolution": "2 + 3 + 4 = 9.",
       "hintLadder": {
-        "L0": "Use the whole and remaining part to find the missing group.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Join the known parts.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_missing_subtrahend"
+        "retrieval_three_part"
       ],
-      "representation": "equation",
-      "distinctnessNote": "Reconstruct missing part.",
+      "representation": "number bond",
+      "distinctnessNote": "Three-part bond.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -3037,15 +3037,15 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "A whole of 10 is split into 3, 3 and □. Find the missing part.",
+      "prompt": "Complete: 5 + □ = 3 + 6.",
       "options": [],
       "answer": "4",
-      "workedSolution": "3 + 3 + 4 = 10.",
+      "workedSolution": "3 + 6 = 9, so 5 + 4 = 9.",
       "hintLadder": {
-        "L0": "Join the two known parts.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Find the total on the right.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3053,10 +3053,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_equal_parts"
+        "retrieval_equivalent_sum"
       ],
-      "representation": "number bond",
-      "distinctnessNote": "Equal known parts.",
+      "representation": "equivalent equations",
+      "distinctnessNote": "Balances two sums.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -3081,195 +3081,19 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "There are 8 buttons. 3 are in a bag. How many are outside the bag?",
+      "prompt": "A ten-frame has 3 red counters, 4 blue counters and the rest are blank spaces. How many spaces are blank?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "8 − 3 = 5.",
+      "answer": "3",
+      "workedSolution": "10 − 3 − 4 = 3.",
       "hintLadder": {
-        "L0": "Identify the whole and the known part.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "All ten spaces make the whole.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "retrieval_location"
-      ],
-      "representation": "button story",
-      "distinctnessNote": "Delayed part-whole context.",
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-number-bonds",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Number bonds and part-whole relationships",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "difficultyLevel": 5,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "Flexible use of number bonds, fact-family relationships and equivalent decompositions; multi-representation reasoning within P1 number range.",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "questionId": "draft_p1_nb_l05_rc_11",
-      "variantFamilyId": "vf_p1_nb_l05_rc_11",
-      "purpose": "retention_check",
-      "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
-      "format": "numeric_input",
-      "prompt": "Complete: 3 + □ = 2 + 6.",
-      "options": [],
-      "answer": "5",
-      "workedSolution": "2 + 6 = 8, so 3 + 5 = 8.",
-      "hintLadder": {
-        "L0": "Find the total on the right first.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "retrieval_equivalent_sum"
-      ],
-      "representation": "equivalent equations",
-      "distinctnessNote": "Equivalent total.",
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-number-bonds",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Number bonds and part-whole relationships",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "difficultyLevel": 5,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "Flexible use of number bonds, fact-family relationships and equivalent decompositions; multi-representation reasoning within P1 number range.",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "questionId": "draft_p1_nb_l05_rc_12",
-      "variantFamilyId": "vf_p1_nb_l05_rc_12",
-      "purpose": "retention_check",
-      "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
-      "format": "numeric_input",
-      "prompt": "The parts are 1, 4 and 4. What is their total?",
-      "options": [],
-      "answer": "9",
-      "workedSolution": "1 + 4 + 4 = 9.",
-      "hintLadder": {
-        "L0": "Join the three parts.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "9",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "retrieval_whole"
-      ],
-      "representation": "number bond",
-      "distinctnessNote": "Whole from three parts.",
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-number-bonds",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Number bonds and part-whole relationships",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "difficultyLevel": 5,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "Flexible use of number bonds, fact-family relationships and equivalent decompositions; multi-representation reasoning within P1 number range.",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "questionId": "draft_p1_nb_l05_rc_13",
-      "variantFamilyId": "vf_p1_nb_l05_rc_13",
-      "purpose": "retention_check",
-      "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
-      "format": "numeric_input",
-      "prompt": "Complete: 10 − 2 − □ = 3.",
-      "options": [],
-      "answer": "5",
-      "workedSolution": "10 − 2 − 5 = 3.",
-      "hintLadder": {
-        "L0": "Start with 10 and remove 2.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "retrieval_subtraction"
-      ],
-      "representation": "equation",
-      "distinctnessNote": "Missing second subtraction.",
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-number-bonds",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Number bonds and part-whole relationships",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "difficultyLevel": 5,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "Flexible use of number bonds, fact-family relationships and equivalent decompositions; multi-representation reasoning within P1 number range.",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "questionId": "draft_p1_nb_l05_rc_14",
-      "variantFamilyId": "vf_p1_nb_l05_rc_14",
-      "purpose": "retention_check",
-      "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
-      "format": "numeric_input",
-      "prompt": "A ten-frame has 2 blank spaces in one row and 3 in the other. How many are blank?",
-      "options": [],
-      "answer": "5",
-      "workedSolution": "2 + 3 = 5.",
-      "hintLadder": {
-        "L0": "Count the blanks in both rows.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3296,31 +3120,207 @@
       "publicationStatus": "unpublished_draft",
       "sourceProvenance": "ai_generated",
       "requiresHumanReview": true,
+      "questionId": "draft_p1_nb_l05_rc_11",
+      "variantFamilyId": "vf_p1_nb_l05_rc_11",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
+      "format": "numeric_input",
+      "prompt": "Complete: 8 − 3 = 2 + □.",
+      "options": [],
+      "answer": "3",
+      "workedSolution": "8 − 3 = 5, so 2 + 3 = 5.",
+      "hintLadder": {
+        "L0": "Find the value on the left.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_equation_balance"
+      ],
+      "representation": "equation",
+      "distinctnessNote": "Balances subtraction and addition.",
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-bonds",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Number bonds and part-whole relationships",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "difficultyLevel": 5,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Flexible use of number bonds, fact-family relationships and equivalent decompositions; multi-representation reasoning within P1 number range.",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "questionId": "draft_p1_nb_l05_rc_12",
+      "variantFamilyId": "vf_p1_nb_l05_rc_12",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
+      "format": "numeric_input",
+      "prompt": "A collection has 9 toy animals. 4 are farm animals, 3 are wild animals and the rest are sea animals. How many are sea animals?",
+      "options": [],
+      "answer": "2",
+      "workedSolution": "9 − 4 − 3 = 2.",
+      "hintLadder": {
+        "L0": "All toy animals make 9.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_animal_groups"
+      ],
+      "representation": "toy animals",
+      "distinctnessNote": "Three animal categories.",
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-bonds",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Number bonds and part-whole relationships",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "difficultyLevel": 5,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Flexible use of number bonds, fact-family relationships and equivalent decompositions; multi-representation reasoning within P1 number range.",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "questionId": "draft_p1_nb_l05_rc_13",
+      "variantFamilyId": "vf_p1_nb_l05_rc_13",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
+      "format": "numeric_input",
+      "prompt": "A whole of 10 has parts 1, 5 and □. Find the missing part.",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "1 + 5 + 4 = 10.",
+      "hintLadder": {
+        "L0": "Combine the known parts.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_part_whole"
+      ],
+      "representation": "number bond",
+      "distinctnessNote": "Three-part whole.",
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-bonds",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Number bonds and part-whole relationships",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "difficultyLevel": 5,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Flexible use of number bonds, fact-family relationships and equivalent decompositions; multi-representation reasoning within P1 number range.",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "questionId": "draft_p1_nb_l05_rc_14",
+      "variantFamilyId": "vf_p1_nb_l05_rc_14",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
+      "format": "numeric_input",
+      "prompt": "Complete: 9 − □ = 2 + 3.",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "2 + 3 = 5, so 9 − 4 = 5.",
+      "hintLadder": {
+        "L0": "Find the total on the right.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_missing_subtrahend"
+      ],
+      "representation": "equation",
+      "distinctnessNote": "Missing subtrahend.",
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-bonds",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Number bonds and part-whole relationships",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "difficultyLevel": 5,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Flexible use of number bonds, fact-family relationships and equivalent decompositions; multi-representation reasoning within P1 number range.",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
       "questionId": "draft_p1_nb_l05_rc_15",
       "variantFamilyId": "vf_p1_nb_l05_rc_15",
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "Complete: 8 = 2 + □ + 1.",
+      "prompt": "A set has 10 cards. 2 are stars, 4 are circles and the rest are squares. How many are squares?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "2 + 5 + 1 = 8.",
+      "answer": "4",
+      "workedSolution": "10 − 2 − 4 = 4.",
       "hintLadder": {
-        "L0": "Find the part that completes the whole.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "All cards make 10.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_three_part"
+        "retrieval_card_groups"
       ],
-      "representation": "equation",
-      "distinctnessNote": "Missing middle part.",
+      "representation": "card sorting",
+      "distinctnessNote": "Three-category retrieval.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -3345,26 +3345,26 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "A box has 10 pieces. 4 are red, 4 are blue and the rest are yellow. How many are yellow?",
+      "prompt": "The parts are 3, 3 and 2. What is their total?",
       "options": [],
-      "answer": "2",
-      "workedSolution": "10 − 4 − 4 = 2.",
+      "answer": "8",
+      "workedSolution": "3 + 3 + 2 = 8.",
       "hintLadder": {
-        "L0": "The three colours make the whole.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Join the three parts.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_colour_groups"
+        "retrieval_total"
       ],
-      "representation": "colour groups",
-      "distinctnessNote": "Delayed category split.",
+      "representation": "number bond",
+      "distinctnessNote": "Whole from parts.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -3389,15 +3389,15 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "Complete: 9 − 5 = □ + 1.",
+      "prompt": "Complete: 7 + □ = 2 + 8.",
       "options": [],
       "answer": "3",
-      "workedSolution": "9 − 5 = 4, and 3 + 1 = 4.",
+      "workedSolution": "2 + 8 = 10, so 7 + 3 = 10.",
       "hintLadder": {
-        "L0": "Find the result on the left.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Find the total on the right.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3405,10 +3405,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_equation_balance"
+        "retrieval_equivalent_total"
       ],
-      "representation": "equation balance",
-      "distinctnessNote": "Equivalent expressions.",
+      "representation": "equivalent equations",
+      "distinctnessNote": "Equivalent sum.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -3433,26 +3433,26 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "The whole is 8. The parts are 2, 2 and □. Find the missing part.",
+      "prompt": "A ten-frame has 6 counters in the top row and 2 in the bottom row. How many spaces are empty?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "2 + 2 + 4 = 8.",
+      "answer": "2",
+      "workedSolution": "10 − 6 − 2 = 2.",
       "hintLadder": {
-        "L0": "Join the two known parts.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Count the counters in both rows.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_three_part"
+        "retrieval_frame_remaining"
       ],
-      "representation": "number bond",
-      "distinctnessNote": "Three-part recall.",
+      "representation": "ten-frame",
+      "distinctnessNote": "Empty-space retrieval.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -3477,26 +3477,26 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "A class has 10 pupils. 3 draw, 4 read and the rest build. How many build?",
+      "prompt": "A class has 9 pupils. 2 are in the red team, 5 are in the blue team and the rest are in the yellow team. How many are in the yellow team?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "10 − 3 − 4 = 3.",
+      "answer": "2",
+      "workedSolution": "9 − 2 − 5 = 2.",
       "hintLadder": {
-        "L0": "All pupils belong to one of the three groups.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "All pupils make 9.",
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_grouping"
+        "retrieval_team_groups"
       ],
-      "representation": "class context",
-      "distinctnessNote": "Delayed three-grouping.",
+      "representation": "team context",
+      "distinctnessNote": "Three-team partition.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -3521,26 +3521,26 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "Complete: 10 = 5 + □ + 2.",
+      "prompt": "Complete: 10 = 4 + 2 + □.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "5 + 3 + 2 = 10.",
+      "answer": "4",
+      "workedSolution": "4 + 2 + 4 = 10.",
       "hintLadder": {
         "L0": "Combine the known parts.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L1": "Look for the total and the parts that are already known.",
+        "L2": "Combine the known parts, then find what is still needed.",
+        "L3": "Write a number sentence showing the known parts and the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
         "retrieval_missing_part"
       ],
       "representation": "equation",
-      "distinctnessNote": "Missing middle part.",
+      "distinctnessNote": "Missing final part.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
