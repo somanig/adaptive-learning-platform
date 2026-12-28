@@ -662,7 +662,15 @@ export function runRecommendationPipeline(
   const targetDifficultyBand =
     sessionCtx.preferredDifficultyBand ?? inferTargetDifficultyBand(p);
 
-  const bridgeObj = p && p.misconceptionTags.length > 0 ? missingPrerequisiteFor(targetObj) : undefined;
+  const shouldCheckPrerequisites =
+    Boolean(p) &&
+    (
+      p!.misconceptionTags.length > 0 ||
+      p!.status === 'evidence_gathering' ||
+      p!.status === 'developing_with_support' ||
+      p!.status === 'approaching_independent'
+    );
+  const bridgeObj = shouldCheckPrerequisites ? missingPrerequisiteFor(targetObj) : undefined;
   if (bridgeObj) {
     const bridgeSelection = repo.selectQuestionForContextSync({
       level: bridgeObj.level,
