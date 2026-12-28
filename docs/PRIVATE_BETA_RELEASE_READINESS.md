@@ -175,3 +175,28 @@ Cloud CI installs the emulator test tooling temporarily, starts only the local F
 
 
 **CI build isolation:** CI now uses a clearly named dummy staging Firebase configuration for production-mode Vite builds. It does not connect to or create a Firebase project. This keeps automated build/browser verification separate from the development project and any future real staging project.
+
+
+---
+
+## 9. GitHub status refresh — 28 December 2026
+
+This section updates earlier sequencing references to PRs #45/#46, which are no longer the current open work items.
+
+### Current open PRs relevant to release gates
+
+- **PR #69 — Firebase staging/production configuration hardening:** open. Adds explicit isolated environment configuration and fail-closed server startup checks. Not yet treated as merged or release evidence.
+- **PR #66 — verified sign-in for answer evaluation:** open. Requires Firebase authentication for the evaluation endpoint and carries the ID token to the server. Review the CI-only browser-fixture bypass and ensure it cannot be enabled for staging/production.
+- **PR #40 — question publication contract tests:** open. Strengthens regression coverage for publication, active state, quarantine and lifecycle mapping.
+
+The observed combined status responses for these PR heads contained no status entries. Exact-head CI is therefore **not verified by this checkpoint**. Refresh Actions runs/checks and record the actual result before merging.
+
+### Merged evidence to retain with limitations
+
+- PR #61 added Firestore Emulator security regression tests. This is automated checked-in-rules evidence, not production Firebase certification.
+- PR #67 added question-bank coverage and adaptive recommendation proof for friend testing. This is synthetic coverage evidence, not proof of complete Singapore MOE curriculum coverage or validated learning outcomes.
+- PR #69's intended configuration isolation and PR #66's intended authentication boundary remain pending until merged and verified.
+
+### Release decision
+
+The application is **not yet approved for friend testing** solely on the basis of these PRs. Friend testing requires an approved isolated staging environment, verified account/role boundaries, reviewed synthetic content, reliable session handling, privacy/safeguarding controls, usable feedback capture and explicit release-owner approval. Until then, tester guidance remains preparatory only. Do not invite children or collect real learner information.
