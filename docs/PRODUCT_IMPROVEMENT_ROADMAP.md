@@ -110,6 +110,28 @@ Independent workstreams may proceed in parallel where they do not create depende
 - All tests use synthetic learners and deterministic fixtures unless separately approved.
 - CI success is not evidence of live Firebase, production security, learning effectiveness or pilot readiness.
 
-## 6. Reporting format
+## 6. Execution status — 28 December 2026
+
+| Slice | Status | Verified result / limitation |
+|---|---|---|
+| Adaptive SLP re-check propagation | Merged PR #35 | Exact-head CI passed; synthetic browser fixture verifies guided guard and matched independent SLP update. Engine test verifies next purpose changes to transfer. Full browser assertion of post-update recommendation remains open. |
+| Parent learning summary and consent controls | Merged PR #37 | Exact-head CI passed including desktop/mobile browser suite. Synthetic UI only; no live guardian identity or consent persistence claim. |
+| Reviewer and Admin governance journeys | PR #41 in progress | Typecheck, application verification and build passed; browser suite running. |
+| Question publication fail-closed policy | PR #42 in progress | Requires explicit `quarantineStatus: none`; missing metadata now fails closed. Deterministic tests and exact-head CI pending. |
+| Session recovery and cloud persistence | Open | Existing synthetic browser recovery coverage is not a live Firestore round-trip or cross-device proof. |
+| Server-authoritative SLP and access policy | Open / security-critical | Evaluation endpoint candidate inputs and client-side learner state remain security boundaries. |
+
+### Updated next work order
+
+1. Finish and merge PR #41 and PR #42 only after exact-head CI passes.
+2. Add an end-to-end browser assertion that recommendation rationale and next activity change after the SLP re-check, not merely the engine output.
+3. Add longitudinal synthetic scenarios for recency, retention decay/review scheduling, confidence calibration and contradictory evidence.
+4. Audit question-bank coverage by objective, pathway and pedagogical purpose; surface content gaps without changing objective priority.
+5. Strengthen authenticated server-authoritative learner-state updates, evaluator input validation and role enforcement.
+6. Complete exact session restoration, Firestore emulator/rules coverage and cross-device synthetic persistence when laptop access is available.
+
+This status supersedes the earlier work-order sequence below; it does not change the product quality gates.
+
+## 7. Reporting format
 
 Each milestone update must state: shipped change, product outcome, PR/commit, exact-head CI result, tests and coverage, remaining risks, and the next highest-value slice. Keep verified, implemented-but-unverified and proposed capabilities clearly separated.
