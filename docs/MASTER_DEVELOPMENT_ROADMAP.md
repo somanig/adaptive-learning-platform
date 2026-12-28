@@ -492,3 +492,8 @@ Current 5,600 P6 authoring records remain source batches; published eligible cou
 - **Cloud browser boundary:** Playwright config and browser journey tests already exist. The workflow installs a pinned temporary Playwright runner and Chromium on an Ubuntu GitHub Actions runner. ChatGPT and Google AI Studio do not share a locally installed browser; GitHub Actions is the shared cloud execution environment and source of browser-test evidence.
 - **Status:** validator fix committed to the branch; full workflow rerun and browser execution are still pending. Do not mark Chromium/cloud browser tests verified until the Actions run shows the install and test steps succeeded and the test results are inspected.
 - **Next:** run the full Cloud CI workflow, address any newly exposed validator/content or browser journey failures, retain Playwright traces/results as artifacts, and only then merge.
+
+
+### Follow-up CI correction — 29 December 2026
+
+The first PR workflow run (#885, head `d74cf951`) exposed a second issue in the attempted validator correction: `MathMicroTopic` has an `id` field, not a `key` field. The source taxonomy rows use short keys, and the exported catalog transforms these into IDs prefixed with `sg-math-`. The validator now maps each exported topic by removing that prefix, so draft `microTopicId` values resolve to the canonical catalog record. This correction is committed as `c71a1456c8ada7bb5ddb515f42846c2b15ce3fb9` on the same PR branch. The corrected head has not yet produced a new Actions run; typecheck, draft validation, Chromium installation and browser tests remain unverified.
