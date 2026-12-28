@@ -71,7 +71,7 @@ test('question policy: only active published non-quarantined records reach stude
     publicationStatus: 'published',
     isActive: true,
   }), false);
-  assert.equal(isQuestionEligibleForStudentDelivery({ ...safeRecord, quarantineStatus: 'quarantined' }), false);
+  assert.equal(isQuestionEligibleForStudentDelivery({ ...safeRecord, quarantineStatus: 'quarantined_hint_leak' }), false);
   assert.equal(
     isQuestionEligibleForStudentDelivery({ ...safeRecord, questionId: [...QUARANTINED_QUESTION_IDS][0] }),
     false,
