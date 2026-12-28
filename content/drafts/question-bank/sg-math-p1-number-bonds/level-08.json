@@ -353,26 +353,26 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; each hint must preserve the answer.",
       "format": "numeric_input",
-      "prompt": "A whole of 10 is split into three parts. One part is 1 and the other two parts are equal. Find each equal part.",
+      "prompt": "A whole of 8 is split into three parts. One part is 2 and the other two parts are equal. Find each equal part.",
       "options": [],
-      "answer": "4",
-      "workedSolution": "10 − 1 = 9, and 9 split equally is 4 and 5; this is not equal, so no whole-number solution.",
+      "answer": "3",
+      "workedSolution": "8 − 2 = 6, and 6 split equally is 3 and 3.",
       "hintLadder": {
-        "L0": "The two unknown parts must be equal.",
-        "L1": "Remove the known part first.",
-        "L2": "Check whether the remaining amount can be split into two equal whole-number parts.",
-        "L3": "1 + □ + □ = 10."
+        "L0": "The three parts make the whole.",
+        "L1": "One part is already known.",
+        "L2": "Find what remains, then split it equally.",
+        "L3": "2 + □ + □ = 8."
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "even_split_constraint"
+        "equal_parts_constraint"
       ],
       "representation": "part-whole puzzle",
-      "distinctnessNote": "No-solution recognition; answer 0 means no solution.",
+      "distinctnessNote": "Equal unknown parts with a known part.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -490,10 +490,10 @@
       "answer": "4",
       "workedSolution": "The other two parts total 6; they are 2 and 4.",
       "hintLadder": {
-        "L0": "First find the total of the two unknown parts.",
-        "L1": "The two parts differ by 1.",
-        "L2": "Find two whole numbers with that total and difference.",
-        "L3": "3 + 2 + 4 = 9."
+        "L0": "Find the amount left after the known part.",
+        "L1": "The two remaining parts differ by one.",
+        "L2": "Find two whole numbers with the remaining total and that difference.",
+        "L3": "Use the remaining total and the one-step difference to identify the larger part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -504,7 +504,7 @@
         "difference_and_total"
       ],
       "representation": "part-whole puzzle",
-      "distinctnessNote": "Combines remaining total and difference.",
+      "distinctnessNote": "Remaining total and difference.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -710,10 +710,10 @@
       "answer": "3",
       "workedSolution": "The unknown parts total 5; they are 2 and 3.",
       "hintLadder": {
-        "L0": "Find the total left for the two unknown parts.",
-        "L1": "The two unknown parts differ by 1.",
-        "L2": "Choose two whole numbers with that total and difference.",
-        "L3": "4 + 2 + 3 = 9."
+        "L0": "Find the amount left after the known part.",
+        "L1": "The two remaining parts differ by one.",
+        "L2": "Find two whole numbers with that total and difference.",
+        "L3": "Use the remaining total and the one-step difference to identify the larger part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -724,7 +724,7 @@
         "difference_and_total"
       ],
       "representation": "part-whole puzzle",
-      "distinctnessNote": "Remaining total with difference.",
+      "distinctnessNote": "Remaining total and difference.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -843,9 +843,9 @@
       "workedSolution": "The other parts total 9; they are 4 and 5.",
       "hintLadder": {
         "L0": "Find the amount left after the known part.",
-        "L1": "The two unknown parts differ by 1.",
-        "L2": "Find a pair with that total and difference.",
-        "L3": "1 + 4 + 5 = 10."
+        "L1": "The two remaining parts differ by one.",
+        "L2": "Find two whole numbers with that total and difference.",
+        "L3": "The two unknown parts must add to the amount remaining after the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -856,7 +856,7 @@
         "difference_and_total"
       ],
       "representation": "part-whole puzzle",
-      "distinctnessNote": "Combines remaining total and difference.",
+      "distinctnessNote": "Remaining total and difference.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -930,10 +930,10 @@
       "answer": "4",
       "workedSolution": "4 + 6 = 10; the difference is 2.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "difference_constraint"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -973,10 +973,10 @@
       "answer": "3",
       "workedSolution": "8 − 2 = 6, split into 3 and 3.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "equal_parts"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1016,10 +1016,10 @@
       "answer": "5",
       "workedSolution": "0+8, 1+7, 2+6, 3+5 and 4+4.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "enumeration"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1054,28 +1054,29 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before the learner submits.",
       "format": "numeric_input",
-      "prompt": "A whole of 9 is split into three parts. One part is 2 and the other two parts are equal. Find each equal part.",
+      "prompt": "A whole of 10 is split into three parts. One part is 2 and the other two parts are equal. Find each equal part.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "9 − 2 = 7; 7 cannot be split into two equal whole numbers, so there is no solution.",
+      "answer": "4",
+      "workedSolution": "10 − 2 = 8, and 8 split equally is 4 and 4.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "no_solution"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "constraint puzzle"
+        "equal_parts"
       ],
       "representation": "Recognises no whole-number solution.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
+      "hintLeakReviewStatus": "pending",
+      "distinctnessNote": "Equal remaining parts."
     },
     {
       "microTopicId": "sg-math-p1-number-bonds",
@@ -1102,10 +1103,10 @@
       "answer": "3",
       "workedSolution": "3 + 6 = 9.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "difference_constraint"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1140,15 +1141,15 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before the learner submits.",
       "format": "numeric_input",
-      "prompt": "A whole of 10 is split into three consecutive whole numbers. Find the middle part.",
+      "prompt": "A whole of 9 is split into three consecutive whole numbers. Find the middle part.",
       "options": [],
       "answer": "3",
-      "workedSolution": "2 + 3 + 4 = 9, not 10; 3 + 4 + 5 = 12, so no consecutive triple totals 10.",
+      "workedSolution": "2 + 3 + 4 = 9.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "consecutive_parts"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1156,12 +1157,13 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "number pattern"
+        "consecutive_parts"
       ],
       "representation": "Checks consecutive triples.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
+      "hintLeakReviewStatus": "pending",
+      "distinctnessNote": "Middle of a consecutive triple."
     },
     {
       "microTopicId": "sg-math-p1-number-bonds",
@@ -1188,10 +1190,10 @@
       "answer": "5",
       "workedSolution": "1+9, 2+8, 3+7, 4+6 and 5+5.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "enumeration"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1231,10 +1233,10 @@
       "answer": "4",
       "workedSolution": "2 + 3 + 4 = 9.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "distinct_parts"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1274,10 +1276,10 @@
       "answer": "2",
       "workedSolution": "2 + 6 = 8.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "difference_constraint"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1317,10 +1319,10 @@
       "answer": "3",
       "workedSolution": "10 − 4 = 6; each equal part is 3.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "equal_parts"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1360,10 +1362,10 @@
       "answer": "3",
       "workedSolution": "1+6, 2+5 and 3+4.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "enumeration"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1403,10 +1405,10 @@
       "answer": "5",
       "workedSolution": "1 + 2 + 5 = 8.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "distinct_parts"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1446,10 +1448,10 @@
       "answer": "4",
       "workedSolution": "4 + 6 = 10.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "difference_constraint"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1489,10 +1491,10 @@
       "answer": "4",
       "workedSolution": "9 − 1 = 8, split into 4 and 4.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "equal_parts"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1532,10 +1534,10 @@
       "answer": "4",
       "workedSolution": "0+6, 1+5, 2+4 and 3+3.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "enumeration"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1575,10 +1577,10 @@
       "answer": "5",
       "workedSolution": "The unknown parts total 8; they are 3 and 5.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "difference_and_total"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1618,10 +1620,10 @@
       "answer": "3",
       "workedSolution": "3 + 5 = 8.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "difference_constraint"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1661,10 +1663,10 @@
       "answer": "2",
       "workedSolution": "2 + 3 + 4 = 9.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "consecutive_parts"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1704,10 +1706,10 @@
       "answer": "5",
       "workedSolution": "1 + 4 + 5 = 10.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "distinct_parts"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1747,10 +1749,10 @@
       "answer": "3",
       "workedSolution": "2+6, 3+5 and 4+4.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "restricted_pairs"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2670,10 +2672,10 @@
       "answer": "4",
       "workedSolution": "4 + 6 = 10.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_difference"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2713,10 +2715,10 @@
       "answer": "6",
       "workedSolution": "1 + 2 + 6 = 9.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_three_part"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2756,10 +2758,10 @@
       "answer": "3",
       "workedSolution": "8 − 2 = 6; each part is 3.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_equal_parts"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2799,10 +2801,10 @@
       "answer": "4",
       "workedSolution": "1+8, 2+7, 3+6 and 4+5.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_enumeration"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2842,10 +2844,10 @@
       "answer": "3",
       "workedSolution": "3 + 7 = 10.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_difference"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2885,10 +2887,10 @@
       "answer": "4",
       "workedSolution": "2 + 3 + 4 = 9.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_consecutive"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2928,10 +2930,10 @@
       "answer": "2",
       "workedSolution": "3+5 and 4+4.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_restricted_pairs"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2971,10 +2973,10 @@
       "answer": "5",
       "workedSolution": "2 + 3 + 5 = 10.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_three_part"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3014,10 +3016,10 @@
       "answer": "3",
       "workedSolution": "3 + 5 = 8.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_difference"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3057,10 +3059,10 @@
       "answer": "4",
       "workedSolution": "0+6, 1+5, 2+4 and 3+3.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_enumeration"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3100,10 +3102,10 @@
       "answer": "4",
       "workedSolution": "2 + 4 + 4 = 10.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_part_whole"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3143,10 +3145,10 @@
       "answer": "3",
       "workedSolution": "3 + 6 = 9.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_difference"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3186,10 +3188,10 @@
       "answer": "5",
       "workedSolution": "1 + 2 + 5 = 8.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_three_part"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3229,10 +3231,10 @@
       "answer": "3",
       "workedSolution": "1+6, 2+5 and 3+4.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_enumeration"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3272,10 +3274,10 @@
       "answer": "4",
       "workedSolution": "9 − 1 = 8; each equal part is 4.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_equal_parts"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3315,10 +3317,10 @@
       "answer": "5",
       "workedSolution": "The unknown parts total 8; they are 3 and 5.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_difference_and_total"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3358,10 +3360,10 @@
       "answer": "5",
       "workedSolution": "1 + 2 + 5 = 8.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_distinct_parts"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3401,10 +3403,10 @@
       "answer": "5",
       "workedSolution": "0+8, 1+7, 2+6, 3+5 and 4+4.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_enumeration"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3444,10 +3446,10 @@
       "answer": "3",
       "workedSolution": "9 − 3 = 6; each equal part is 3.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_equal_parts"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3487,10 +3489,10 @@
       "answer": "4",
       "workedSolution": "4 + 6 = 10.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": "retrieval_difference"
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the conditions on the parts.",
+        "L2": "Use the known parts and conditions to narrow the possible splits.",
+        "L3": "Check that the parts satisfy every condition and make the whole."
       },
       "evaluator": {
         "type": "deterministic_numeric",
