@@ -108,7 +108,7 @@ for (const file of collectJsonFiles(ROOT)) {
       }
     }
     if ((question.purpose === 'independent_check' || question.purpose === 'retention_check') &&
-        !String(question.studentHintPolicy).toLowerCase().includes('unassisted')) {
+        !/\b(unassisted|no hints|without hints)\b/i.test(String(question.studentHintPolicy))) {
       fail(file, `Question ${question.questionId} must start unassisted.`);
     }
   }
