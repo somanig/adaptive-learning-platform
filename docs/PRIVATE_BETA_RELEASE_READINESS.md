@@ -2,7 +2,7 @@
 
 **Product:** Adaptive Learning Platform  
 **Date:** 28 December 2026  
-**Status:** Active release work plan  
+**Status:** Active release work plan — family MVP readiness assessment added 28 December 2026  
 **Target:** Invite-only friend testing with synthetic learner data  
 **Release owner:** Product owner  
 **Authority:** Complements `docs/PRODUCT_IMPROVEMENT_ROADMAP.md` and `docs/MASTER_DEVELOPMENT_ROADMAP.md`. It does not authorise production deployment, live data, or changes to Firebase.
@@ -200,3 +200,48 @@ The observed combined status responses for these PR heads contained no status en
 ### Release decision
 
 The application is **not yet approved for friend testing** solely on the basis of these PRs. Friend testing requires an approved isolated staging environment, verified account/role boundaries, reviewed synthetic content, reliable session handling, privacy/safeguarding controls, usable feedback capture and explicit release-owner approval. Until then, tester guidance remains preparatory only. Do not invite children or collect real learner information.
+
+
+---
+
+## 10. Family MVP readiness decision — 28 December 2026
+
+### Intended first use
+
+The immediate target is a single known learner (family use), with a preference for an isolated hosted environment from day one. A local laptop deployment is a fallback for owner-only testing, not the preferred learner environment. This is a limited family MVP, not a public launch or a general friend beta.
+
+### Current repository evidence
+
+- The current `main` head has a successful Cloud CI run for the latest documentation-only commit. This confirms that the documentation change passed the configured CI pipeline; it is not a fresh end-to-end application release certification.
+- PR #66 (verified sign-in for answer evaluation) is still open. Its Cloud CI run passed, while a separate Phase 5 Reviewer/Admin validation workflow failed. The failure must be triaged before relying on the branch.
+- PR #69 (staging/production Firebase configuration hardening) is still open and its Cloud CI run failed. Do not merge or deploy it until the failure is diagnosed and exact-head checks pass.
+- PR #40 (question-publication contract tests) is still open and its Cloud CI run failed. Diagnose and fix before merge.
+- PRs #31 and #25 have successful Cloud CI runs but remain open; PR #32 is also open. The adaptive-learning evidence and diagnostic separation work therefore still needs integration/merge reconciliation.
+- The checked-in `firebase.json` currently configures Firestore only; it contains no Firebase Hosting target. The repository has no verified hosted staging URL or deployment evidence in this checkpoint.
+- The checked-in `.env.example` still identifies the existing development Firebase project/database. No separate staging project has been verified. Do not use the development project as the family learner's hosted data environment.
+- The current Firebase configuration and CI evidence do not establish that production hosting, server-side secrets, Admin credentials, account provisioning or backup/recovery are ready.
+
+### Decision
+
+**Not approved yet for daughter-facing use tonight on a hosted URL.** The repository has meaningful product functionality and automated checks, but a safe, isolated, repeatable deployment target has not been demonstrated. A laptop-only local run may be used for owner-controlled synthetic testing after a clean build, but should not be treated as the preferred environment for a child account or real learner record until authentication, access boundaries and data handling are verified.
+
+### Minimum family-MVP go/no-go gates
+
+1. **Isolated environment:** provision a separate Firebase project/database for family MVP; no production or shared development data. Configure an explicit staging/family environment and verify client/server project IDs match.
+2. **Authentication:** verified sign-in required for all learner-specific reads/writes and answer evaluation. No anonymous access to learner data; no client-controlled role escalation.
+3. **Data minimisation:** create one dedicated learner account/profile with only necessary school/grade/subject context. Do not put a child's full name, school identifiers, contact details or other sensitive details in logs, analytics or feedback.
+4. **Content and marking:** run representative question/answer checks for the selected grade and topics; manually review the content the learner will encounter. Quarantined/unreviewed items must not reach the learner.
+5. **Core journey:** prove onboarding/learner selection, diagnostic sampling, instruction, guided practice, independent check, feedback, progress update, pause/resume and recovery on the actual target environment.
+6. **Operational basics:** HTTPS hosting, secrets held server-side, owner-controlled admin access, tested rollback, basic backup/export and an obvious way to disable learner access if something goes wrong.
+7. **Parent oversight:** parent/guardian can inspect the learner's progress and remove/disable the account; the child is not asked to self-rate mastery.
+8. **Release owner check:** explicitly verify the actual URL, account, environment and tested build before first use.
+
+### Fastest route to the preferred hosted MVP
+
+1. Resolve PR #69 CI failure and PR #66's separate Phase 5 workflow failure; resolve PR #40 CI failure. Merge only after exact-head checks pass.
+2. Reconcile and merge the adaptive-learning PRs #25, #31 and #32 after reviewing current main conflicts and tests.
+3. Add a dedicated hosting/deployment configuration and documented one-command staging deploy. Firebase Hosting alone is insufficient if the backend needs a separately hosted server; select a compatible managed runtime and keep secrets server-side.
+4. Provision the isolated family Firebase project/database and server runtime identity; deploy rules only after emulator and environment verification.
+5. Run the full browser journey against the deployed URL, then permit the one learner account.
+
+**Do not shortcut isolation by pointing a hosted child-facing build at the repository's existing development Firebase project.** Local laptop mode remains a fallback for synthetic owner testing, not a reason to skip the same authentication and data-minimisation checks.
