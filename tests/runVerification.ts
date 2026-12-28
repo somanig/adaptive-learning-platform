@@ -205,6 +205,58 @@ test('slp: student-facing progress copy does not expose internal mastery labels'
   assert.notEqual(studentFacingStateLabel('demonstrated_independently'), 'Demonstrated independently');
 });
 
+test('slp: confidence stays low after one independent observation and rises only with consistent grouped evidence', () => {
+  let p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'confidence_single',
+  });
+  assert.equal(p.confidence, 'low');
+
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'guided',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'confidence_guided',
+  });
+  assert.equal(p.confidence, 'moderate');
+});
+
+test('slp: unresolved contradictory evidence prevents moderate or strong confidence', () => {
+  let p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'guided',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'confidence_guided',
+  });
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'confidence_independent_1',
+  });
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'independent',
+    correct: false,
+    hintsUsed: 0,
+    misconceptionCode: 'fraction_denominator_addition',
+    evidenceGroupId: 'confidence_independent_2',
+  });
+  assert.equal(p.criteria.noUnresolvedContradiction, false);
+  assert.equal(p.confidence, 'low');
+});
+
 test('slp: single correct diagnostic does not mark demonstrated_independently', () => {
   const p = updateObjectiveLearningState({
     existing: undefined,
