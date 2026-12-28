@@ -1,4 +1,5 @@
 import { PUBLIC_STUDENT_SAFE_QUESTIONS } from '../data/curriculumCatalog';
+import { P6_STANDARD_GENERATED_PUBLIC_QUESTIONS } from '../data/generatedP6QuestionBank';
 import type {
   CohortKey,
   ContentLifecycleStatus,
@@ -136,7 +137,7 @@ export function deriveBasePublicationStatus(
  * Never returns unpublished drafts, quarantined records, answer keys, or L4 hints.
  */
 export function getStaticFallbackPublicRecords(): PublicQuestionRecord[] {
-  return PUBLIC_STUDENT_SAFE_QUESTIONS.filter((rec) =>
+  return [...PUBLIC_STUDENT_SAFE_QUESTIONS, ...P6_STANDARD_GENERATED_PUBLIC_QUESTIONS].filter((rec) =>
     isQuestionEligibleForStudentDelivery(rec),
   ).map((rec) => ({
     ...rec,
