@@ -2,7 +2,7 @@
 
 **Date:** 28 December 2026  
 **Status:** Implementation baseline and decision register — not a replacement for approved WS01  
-**Related documents:** WS01 Product Architecture & Technology Decisions; Master Development Roadmap v1.3; Product Improvement Roadmap v1.0
+**Related documents:** WS01 Product Architecture & Technology Decisions; Master Development Roadmap v1.4; Product Improvement Roadmap v1.1
 
 ## 1. Purpose
 
