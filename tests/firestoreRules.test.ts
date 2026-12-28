@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import { assertFails, assertSucceeds, initializeTestEnvironment, type RulesTestEnvironment } from '@firebase/rules-unit-testing';
-import { collection, doc, getDoc, getDocs, query, setDoc, Timestamp, where } from 'firebase/firestore';
+import { collection, doc, getDoc, getDocs, query, setDoc, serverTimestamp, Timestamp, where } from 'firebase/firestore';
 
 const projectId = 'demo-adaptive-learning-rules';
 let testEnv: RulesTestEnvironment;
@@ -86,11 +86,10 @@ test('learner, progress and session records are isolated by owner', async () => 
 
 test('verified owner can create only their own synthetic learner profile', async () => {
   const owner = verifiedUser('owner_create');
-  const now = Timestamp.now();
   const record = {
     profileId: 'learner_created', ownerId: 'owner_create', alias: 'Synthetic Learner',
     level: 'P3', pathway: 'Core', isSynthetic: true, dailyTargetMinutes: 15,
-    createdAt: now, updatedAt: now,
+    createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
   };
   await assertSucceeds(setDoc(doc(owner, 'learnerProfiles/learner_created'), record));
   await assertFails(setDoc(doc(owner, 'learnerProfiles/learner_impersonated'), {
