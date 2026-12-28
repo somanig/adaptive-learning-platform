@@ -14789,7 +14789,7 @@ export const PUBLIC_STUDENT_SAFE_QUESTIONS: PublicQuestionRecord[] = [
     "isActive": true,
     "createdAt": "2026-01-01T00:00:00.000Z",
     "updatedAt": "2026-01-01T00:00:00.000Z",
-    "microTopicId": null,
+    "microTopicId": "sg-math-p1-number-bonds",
     "difficultyLevel": 2
   },
   {
@@ -14867,7 +14867,7 @@ export const PUBLIC_STUDENT_SAFE_QUESTIONS: PublicQuestionRecord[] = [
     "isActive": true,
     "createdAt": "2026-01-01T00:00:00.000Z",
     "updatedAt": "2026-01-01T00:00:00.000Z",
-    "microTopicId": null,
+    "microTopicId": "sg-math-p1-number-bonds",
     "difficultyLevel": 3
   },
   {
@@ -15128,7 +15128,7 @@ export const PUBLIC_STUDENT_SAFE_QUESTIONS: PublicQuestionRecord[] = [
     "isActive": true,
     "createdAt": "2026-01-01T00:00:00.000Z",
     "updatedAt": "2026-01-01T00:00:00.000Z",
-    "microTopicId": null,
+    "microTopicId": "sg-math-p2-fraction-whole",
     "difficultyLevel": 3
   },
   {
@@ -15207,7 +15207,7 @@ export const PUBLIC_STUDENT_SAFE_QUESTIONS: PublicQuestionRecord[] = [
     "isActive": true,
     "createdAt": "2026-01-01T00:00:00.000Z",
     "updatedAt": "2026-01-01T00:00:00.000Z",
-    "microTopicId": null,
+    "microTopicId": "sg-math-p2-fraction-whole",
     "difficultyLevel": 4
   },
   {
@@ -17236,7 +17236,7 @@ export const PUBLIC_STUDENT_SAFE_QUESTIONS: PublicQuestionRecord[] = [
     "isActive": true,
     "createdAt": "2026-01-01T00:00:00.000Z",
     "updatedAt": "2026-01-01T00:00:00.000Z",
-    "microTopicId": null,
+    "microTopicId": "sg-math-p5s-fraction-remainder-unitary",
     "difficultyLevel": 6
   },
   {
@@ -17316,7 +17316,7 @@ export const PUBLIC_STUDENT_SAFE_QUESTIONS: PublicQuestionRecord[] = [
     "isActive": true,
     "createdAt": "2026-01-01T00:00:00.000Z",
     "updatedAt": "2026-01-01T00:00:00.000Z",
-    "microTopicId": null,
+    "microTopicId": "sg-math-p5s-fraction-remainder-unitary",
     "difficultyLevel": 7
   },
   {
@@ -17408,7 +17408,7 @@ export const PUBLIC_STUDENT_SAFE_QUESTIONS: PublicQuestionRecord[] = [
     "isActive": true,
     "createdAt": "2026-01-01T00:00:00.000Z",
     "updatedAt": "2026-01-01T00:00:00.000Z",
-    "microTopicId": null,
+    "microTopicId": "sg-math-p5s-fraction-remainder-unitary",
     "difficultyLevel": 6
   },
   {
@@ -17500,7 +17500,7 @@ export const PUBLIC_STUDENT_SAFE_QUESTIONS: PublicQuestionRecord[] = [
     "isActive": true,
     "createdAt": "2026-01-01T00:00:00.000Z",
     "updatedAt": "2026-01-01T00:00:00.000Z",
-    "microTopicId": null,
+    "microTopicId": "sg-math-p5s-fraction-remainder-unitary",
     "difficultyLevel": 6
   },
   {
