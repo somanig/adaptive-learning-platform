@@ -122,3 +122,6 @@ Each milestone update must state: shipped change, product outcome, PR/commit, ex
 
 
 **Private-beta P0 security and session safeguards (PR #51 in progress):** Firestore public question reads require explicit non-quarantine metadata for both get and list. Cloud session reads accept only documented session type/stage/status combinations, rejecting malformed or cross-type state. Static regression tests cover these rules. This is source-level validation only; Firestore Emulator authorization tests and approved deployment remain release gates.
+
+
+**Firebase environment isolation (PR #58 in progress):** the client now requires explicit Firebase settings for staging/production and refuses to fall back to the repository development project. Development retains the existing config. A separate staging project and secure server-side credentials still need to be provisioned and verified; no Firebase environment or deployment has been created by this code change.
