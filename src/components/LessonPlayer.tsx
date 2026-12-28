@@ -223,17 +223,16 @@ export const LessonPlayer: React.FC<Props> = ({
       return;
     }
 
-    let active = true;
     setIsRestoringQuestion(true);
-    void repository.retrievePublishedQuestions({
-      objectiveId: objective.id,
-      level: objective.level,
-      pathway: objective.pathway,
-      purpose,
-      limit: 100,
-    }).then((page) => {
-      if (!active) return;
-      const exactQuestion = page.items.find(
+    try {
+      // Use the same eligible snapshot as initial delivery. A transient empty remote
+      // response must not make a valid static-fallback question appear unavailable.
+      const exactQuestion = repository.listEligibleSync({
+        objectiveId: objective.id,
+        level: objective.level,
+        pathway: objective.pathway,
+        purpose,
+      }).find(
         (question) =>
           question.questionId === pausedSession.activeQuestionId &&
           question.taskVersionId === pausedSession.activeTaskVersionId,
@@ -246,14 +245,12 @@ export const LessonPlayer: React.FC<Props> = ({
         setRestoreError(null);
         setUseRestoredQuestion(true);
       }
-      setIsRestoringQuestion(false);
-    }).catch(() => {
-      if (!active) return;
+    } catch {
       setRestoreError('We could not restore the exact saved question. You can safely start a fresh activity.');
       setUseRestoredQuestion(false);
+    } finally {
       setIsRestoringQuestion(false);
-    });
-    return () => { active = false; };
+    }
   }, [pausedSession?.sessionId, pausedSession?.activeQuestionId, pausedSession?.activeTaskVersionId, initialStage, objective.id, objective.level, objective.pathway, repository]);
 
   const stages: { id: LessonStage; label: string; short: string }[] = useMemo(() => {
