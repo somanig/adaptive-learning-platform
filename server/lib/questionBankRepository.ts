@@ -956,8 +956,11 @@ export class QuestionBankRepository {
       if (found || store.sourceKind === 'injected_store') {
         return { item: found, source: store.sourceKind };
       }
-      if (store instanceof FirestoreQuestionBankStore && (await store.hasAnyPublicDocuments())) {
-        return { item: null, source: 'firestore' };
+      // A Firestore record that exists but is deliberately unpublished must suppress
+      // the static copy; a genuinely absent record may safely use the validated static bank.
+      const unpublishedOrInactive = await store.getPublicById(questionId, true);
+      if (unpublishedOrInactive) {
+        return { item: null, source: store.sourceKind };
       }
     }
 
