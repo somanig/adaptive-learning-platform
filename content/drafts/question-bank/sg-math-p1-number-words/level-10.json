@@ -1,0 +1,4952 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "batch_sg_math_p1_number_words_l10",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-28",
+  "target": {
+    "microTopicId": "sg-math-p1-number-words",
+    "internalDifficultyLevel": 10,
+    "studentFacingDifficulty": "Expert",
+    "questionsPerPurpose": 20,
+    "totalQuestions": 80,
+    "purposeCounts": {
+      "guided_practice": 20,
+      "independent_check": 20,
+      "transfer": 20,
+      "retention_check": 20
+    }
+  },
+  "editorialRules": {
+    "originalContentOnly": true,
+    "withinP1NumbersTo100Scope": true,
+    "useStandardEnglishNumberWordSpelling": true,
+    "useHyphenForCompoundNumberNames": true,
+    "doNotCopyTextbookExercises": true,
+    "distinctQuestionIds": true,
+    "countEachQuestionInOnePurposeOnly": true,
+    "validateAnswersAndHintsBeforePublication": true,
+    "hintsNotShownForIndependentOrRetention": true
+  },
+  "questions": [
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_01",
+      "variantFamilyId": "vf_p1_words_l10_gp_01",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 91?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-one"
+        },
+        {
+          "id": "b",
+          "label": "ninetyone"
+        },
+        {
+          "id": "c",
+          "label": "ninety-two"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-one is written as 91.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_02",
+      "variantFamilyId": "vf_p1_words_l10_gp_02",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 92?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-two"
+        },
+        {
+          "id": "b",
+          "label": "ninetytwo"
+        },
+        {
+          "id": "c",
+          "label": "ninety-three"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-two is written as 92.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_03",
+      "variantFamilyId": "vf_p1_words_l10_gp_03",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 93?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-three"
+        },
+        {
+          "id": "b",
+          "label": "ninetythree"
+        },
+        {
+          "id": "c",
+          "label": "ninety-four"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-three is written as 93.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_04",
+      "variantFamilyId": "vf_p1_words_l10_gp_04",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 94?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-four"
+        },
+        {
+          "id": "b",
+          "label": "ninetyfour"
+        },
+        {
+          "id": "c",
+          "label": "ninety-five"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-four is written as 94.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_05",
+      "variantFamilyId": "vf_p1_words_l10_gp_05",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 95?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-five"
+        },
+        {
+          "id": "b",
+          "label": "ninetyfive"
+        },
+        {
+          "id": "c",
+          "label": "ninety-six"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-five is written as 95.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_06",
+      "variantFamilyId": "vf_p1_words_l10_gp_06",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 96?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-six"
+        },
+        {
+          "id": "b",
+          "label": "ninetysix"
+        },
+        {
+          "id": "c",
+          "label": "ninety-seven"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-six is written as 96.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_07",
+      "variantFamilyId": "vf_p1_words_l10_gp_07",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 97?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-seven"
+        },
+        {
+          "id": "b",
+          "label": "ninetyseven"
+        },
+        {
+          "id": "c",
+          "label": "ninety-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-seven is written as 97.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_08",
+      "variantFamilyId": "vf_p1_words_l10_gp_08",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 98?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-eight"
+        },
+        {
+          "id": "b",
+          "label": "ninetyeight"
+        },
+        {
+          "id": "c",
+          "label": "ninety-nine"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-eight is written as 98.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_09",
+      "variantFamilyId": "vf_p1_words_l10_gp_09",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 99?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-nine"
+        },
+        {
+          "id": "b",
+          "label": "ninetynine"
+        },
+        {
+          "id": "c",
+          "label": "ninety-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-nine is written as 99.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_10",
+      "variantFamilyId": "vf_p1_words_l10_gp_10",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 100?",
+      "options": [
+        {
+          "id": "a",
+          "label": "one hundred"
+        },
+        {
+          "id": "b",
+          "label": "one-hundred"
+        },
+        {
+          "id": "c",
+          "label": "one hundred and zero"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "one hundred is written as 100.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_11",
+      "variantFamilyId": "vf_p1_words_l10_gp_11",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “ninety-one”?",
+      "options": [],
+      "answer": "91",
+      "workedSolution": "ninety-one is written as 91.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "91",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_12",
+      "variantFamilyId": "vf_p1_words_l10_gp_12",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “ninety-two”?",
+      "options": [],
+      "answer": "92",
+      "workedSolution": "ninety-two is written as 92.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "92",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_13",
+      "variantFamilyId": "vf_p1_words_l10_gp_13",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “ninety-three”?",
+      "options": [],
+      "answer": "93",
+      "workedSolution": "ninety-three is written as 93.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "93",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_14",
+      "variantFamilyId": "vf_p1_words_l10_gp_14",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “ninety-four”?",
+      "options": [],
+      "answer": "94",
+      "workedSolution": "ninety-four is written as 94.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "94",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_15",
+      "variantFamilyId": "vf_p1_words_l10_gp_15",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “ninety-five”?",
+      "options": [],
+      "answer": "95",
+      "workedSolution": "ninety-five is written as 95.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "95",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_16",
+      "variantFamilyId": "vf_p1_words_l10_gp_16",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “ninety-six”?",
+      "options": [],
+      "answer": "96",
+      "workedSolution": "ninety-six is written as 96.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "96",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_17",
+      "variantFamilyId": "vf_p1_words_l10_gp_17",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “ninety-seven”?",
+      "options": [],
+      "answer": "97",
+      "workedSolution": "ninety-seven is written as 97.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "97",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_18",
+      "variantFamilyId": "vf_p1_words_l10_gp_18",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “ninety-eight”?",
+      "options": [],
+      "answer": "98",
+      "workedSolution": "ninety-eight is written as 98.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "98",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_19",
+      "variantFamilyId": "vf_p1_words_l10_gp_19",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “ninety-nine”?",
+      "options": [],
+      "answer": "99",
+      "workedSolution": "ninety-nine is written as 99.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "99",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_gp_20",
+      "variantFamilyId": "vf_p1_words_l10_gp_20",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “one hundred”?",
+      "options": [],
+      "answer": "100",
+      "workedSolution": "one hundred is written as 100.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "100",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_01",
+      "variantFamilyId": "vf_p1_words_l10_ic_01",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “ninety-one”.",
+      "options": [],
+      "answer": "91",
+      "workedSolution": "ninety-one is written as 91.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "91",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_02",
+      "variantFamilyId": "vf_p1_words_l10_ic_02",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “ninety-two”.",
+      "options": [],
+      "answer": "92",
+      "workedSolution": "ninety-two is written as 92.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "92",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_03",
+      "variantFamilyId": "vf_p1_words_l10_ic_03",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “ninety-three”.",
+      "options": [],
+      "answer": "93",
+      "workedSolution": "ninety-three is written as 93.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "93",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_04",
+      "variantFamilyId": "vf_p1_words_l10_ic_04",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “ninety-four”.",
+      "options": [],
+      "answer": "94",
+      "workedSolution": "ninety-four is written as 94.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "94",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_05",
+      "variantFamilyId": "vf_p1_words_l10_ic_05",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “ninety-five”.",
+      "options": [],
+      "answer": "95",
+      "workedSolution": "ninety-five is written as 95.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "95",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_06",
+      "variantFamilyId": "vf_p1_words_l10_ic_06",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “ninety-six”.",
+      "options": [],
+      "answer": "96",
+      "workedSolution": "ninety-six is written as 96.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "96",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_07",
+      "variantFamilyId": "vf_p1_words_l10_ic_07",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “ninety-seven”.",
+      "options": [],
+      "answer": "97",
+      "workedSolution": "ninety-seven is written as 97.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "97",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_08",
+      "variantFamilyId": "vf_p1_words_l10_ic_08",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “ninety-eight”.",
+      "options": [],
+      "answer": "98",
+      "workedSolution": "ninety-eight is written as 98.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "98",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_09",
+      "variantFamilyId": "vf_p1_words_l10_ic_09",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “ninety-nine”.",
+      "options": [],
+      "answer": "99",
+      "workedSolution": "ninety-nine is written as 99.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "99",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_10",
+      "variantFamilyId": "vf_p1_words_l10_ic_10",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “one hundred”.",
+      "options": [],
+      "answer": "100",
+      "workedSolution": "one hundred is written as 100.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "100",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_11",
+      "variantFamilyId": "vf_p1_words_l10_ic_11",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 91?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-one"
+        },
+        {
+          "id": "b",
+          "label": "ninetyone"
+        },
+        {
+          "id": "c",
+          "label": "ninety-two"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-one is written as 91.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_12",
+      "variantFamilyId": "vf_p1_words_l10_ic_12",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 92?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-two"
+        },
+        {
+          "id": "b",
+          "label": "ninetytwo"
+        },
+        {
+          "id": "c",
+          "label": "ninety-three"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-two is written as 92.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_13",
+      "variantFamilyId": "vf_p1_words_l10_ic_13",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 93?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-three"
+        },
+        {
+          "id": "b",
+          "label": "ninetythree"
+        },
+        {
+          "id": "c",
+          "label": "ninety-four"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-three is written as 93.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_14",
+      "variantFamilyId": "vf_p1_words_l10_ic_14",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 94?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-four"
+        },
+        {
+          "id": "b",
+          "label": "ninetyfour"
+        },
+        {
+          "id": "c",
+          "label": "ninety-five"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-four is written as 94.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_15",
+      "variantFamilyId": "vf_p1_words_l10_ic_15",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 95?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-five"
+        },
+        {
+          "id": "b",
+          "label": "ninetyfive"
+        },
+        {
+          "id": "c",
+          "label": "ninety-six"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-five is written as 95.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_16",
+      "variantFamilyId": "vf_p1_words_l10_ic_16",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 96?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-six"
+        },
+        {
+          "id": "b",
+          "label": "ninetysix"
+        },
+        {
+          "id": "c",
+          "label": "ninety-seven"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-six is written as 96.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_17",
+      "variantFamilyId": "vf_p1_words_l10_ic_17",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 97?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-seven"
+        },
+        {
+          "id": "b",
+          "label": "ninetyseven"
+        },
+        {
+          "id": "c",
+          "label": "ninety-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-seven is written as 97.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_18",
+      "variantFamilyId": "vf_p1_words_l10_ic_18",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 98?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-eight"
+        },
+        {
+          "id": "b",
+          "label": "ninetyeight"
+        },
+        {
+          "id": "c",
+          "label": "ninety-nine"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-eight is written as 98.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_19",
+      "variantFamilyId": "vf_p1_words_l10_ic_19",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 99?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-nine"
+        },
+        {
+          "id": "b",
+          "label": "ninetynine"
+        },
+        {
+          "id": "c",
+          "label": "ninety-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-nine is written as 99.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_ic_20",
+      "variantFamilyId": "vf_p1_words_l10_ic_20",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 100?",
+      "options": [
+        {
+          "id": "a",
+          "label": "one hundred"
+        },
+        {
+          "id": "b",
+          "label": "one-hundred"
+        },
+        {
+          "id": "c",
+          "label": "one hundred and zero"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "one hundred is written as 100.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_01",
+      "variantFamilyId": "vf_p1_words_l10_tr_01",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A game score card spells the number as “ninety-one”. What numeral should be shown?",
+      "options": [],
+      "answer": "91",
+      "workedSolution": "ninety-one is written as 91.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "91",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "score card",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_02",
+      "variantFamilyId": "vf_p1_words_l10_tr_02",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A library shelf label spells the number as “ninety-two”. What numeral should be shown?",
+      "options": [],
+      "answer": "92",
+      "workedSolution": "ninety-two is written as 92.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "92",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "library label",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_03",
+      "variantFamilyId": "vf_p1_words_l10_tr_03",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A bus ticket prints the number as “ninety-three”. What numeral should be shown?",
+      "options": [],
+      "answer": "93",
+      "workedSolution": "ninety-three is written as 93.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "93",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "bus ticket",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_04",
+      "variantFamilyId": "vf_p1_words_l10_tr_04",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A classroom chart writes the number as “ninety-four”. What numeral should be shown?",
+      "options": [],
+      "answer": "94",
+      "workedSolution": "ninety-four is written as 94.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "94",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "classroom chart",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_05",
+      "variantFamilyId": "vf_p1_words_l10_tr_05",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A toy-box tag spells the number as “ninety-five”. What numeral should be shown?",
+      "options": [],
+      "answer": "95",
+      "workedSolution": "ninety-five is written as 95.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "95",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "toy-box tag",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_06",
+      "variantFamilyId": "vf_p1_words_l10_tr_06",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A book page marker shows the number in words as “ninety-six”. What numeral should be shown?",
+      "options": [],
+      "answer": "96",
+      "workedSolution": "ninety-six is written as 96.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "96",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "page marker",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_07",
+      "variantFamilyId": "vf_p1_words_l10_tr_07",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A team badge writes the number as “ninety-seven”. What numeral should be shown?",
+      "options": [],
+      "answer": "97",
+      "workedSolution": "ninety-seven is written as 97.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "97",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "team badge",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_08",
+      "variantFamilyId": "vf_p1_words_l10_tr_08",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A museum label spells the number as “ninety-eight”. What numeral should be shown?",
+      "options": [],
+      "answer": "98",
+      "workedSolution": "ninety-eight is written as 98.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "98",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "museum label",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_09",
+      "variantFamilyId": "vf_p1_words_l10_tr_09",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A shop sign writes the number as “ninety-nine”. What numeral should be shown?",
+      "options": [],
+      "answer": "99",
+      "workedSolution": "ninety-nine is written as 99.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "99",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "shop sign",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_10",
+      "variantFamilyId": "vf_p1_words_l10_tr_10",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A sports scoreboard spells the number as “one hundred”. What numeral should be shown?",
+      "options": [],
+      "answer": "100",
+      "workedSolution": "one hundred is written as 100.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "100",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "scoreboard",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_11",
+      "variantFamilyId": "vf_p1_words_l10_tr_11",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "classroom chart displays 91. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-one"
+        },
+        {
+          "id": "b",
+          "label": "ninetyone"
+        },
+        {
+          "id": "c",
+          "label": "ninety-two"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-one is written as 91.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "classroom chart",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_12",
+      "variantFamilyId": "vf_p1_words_l10_tr_12",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "toy-box tag displays 92. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-two"
+        },
+        {
+          "id": "b",
+          "label": "ninetytwo"
+        },
+        {
+          "id": "c",
+          "label": "ninety-three"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-two is written as 92.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "toy-box tag",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_13",
+      "variantFamilyId": "vf_p1_words_l10_tr_13",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "page marker displays 93. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-three"
+        },
+        {
+          "id": "b",
+          "label": "ninetythree"
+        },
+        {
+          "id": "c",
+          "label": "ninety-four"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-three is written as 93.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "page marker",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_14",
+      "variantFamilyId": "vf_p1_words_l10_tr_14",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "team badge displays 94. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-four"
+        },
+        {
+          "id": "b",
+          "label": "ninetyfour"
+        },
+        {
+          "id": "c",
+          "label": "ninety-five"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-four is written as 94.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "team badge",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_15",
+      "variantFamilyId": "vf_p1_words_l10_tr_15",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "museum label displays 95. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-five"
+        },
+        {
+          "id": "b",
+          "label": "ninetyfive"
+        },
+        {
+          "id": "c",
+          "label": "ninety-six"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-five is written as 95.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "museum label",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_16",
+      "variantFamilyId": "vf_p1_words_l10_tr_16",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "shop sign displays 96. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-six"
+        },
+        {
+          "id": "b",
+          "label": "ninetysix"
+        },
+        {
+          "id": "c",
+          "label": "ninety-seven"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-six is written as 96.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "shop sign",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_17",
+      "variantFamilyId": "vf_p1_words_l10_tr_17",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "scoreboard displays 97. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-seven"
+        },
+        {
+          "id": "b",
+          "label": "ninetyseven"
+        },
+        {
+          "id": "c",
+          "label": "ninety-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-seven is written as 97.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "scoreboard",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_18",
+      "variantFamilyId": "vf_p1_words_l10_tr_18",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "score card displays 98. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-eight"
+        },
+        {
+          "id": "b",
+          "label": "ninetyeight"
+        },
+        {
+          "id": "c",
+          "label": "ninety-nine"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-eight is written as 98.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "score card",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_19",
+      "variantFamilyId": "vf_p1_words_l10_tr_19",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "library label displays 99. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-nine"
+        },
+        {
+          "id": "b",
+          "label": "ninetynine"
+        },
+        {
+          "id": "c",
+          "label": "ninety-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-nine is written as 99.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "library label",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_tr_20",
+      "variantFamilyId": "vf_p1_words_l10_tr_20",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "bus ticket displays 100. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "one hundred"
+        },
+        {
+          "id": "b",
+          "label": "one-hundred"
+        },
+        {
+          "id": "c",
+          "label": "one hundred and zero"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "one hundred is written as 100.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "bus ticket",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_01",
+      "variantFamilyId": "vf_p1_words_l10_rc_01",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “ninety-one”. Write its numeral.",
+      "options": [],
+      "answer": "91",
+      "workedSolution": "ninety-one is written as 91.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "91",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_02",
+      "variantFamilyId": "vf_p1_words_l10_rc_02",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “ninety-two”. Write its numeral.",
+      "options": [],
+      "answer": "92",
+      "workedSolution": "ninety-two is written as 92.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "92",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_03",
+      "variantFamilyId": "vf_p1_words_l10_rc_03",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “ninety-three”. Write its numeral.",
+      "options": [],
+      "answer": "93",
+      "workedSolution": "ninety-three is written as 93.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "93",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_04",
+      "variantFamilyId": "vf_p1_words_l10_rc_04",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “ninety-four”. Write its numeral.",
+      "options": [],
+      "answer": "94",
+      "workedSolution": "ninety-four is written as 94.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "94",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_05",
+      "variantFamilyId": "vf_p1_words_l10_rc_05",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “ninety-five”. Write its numeral.",
+      "options": [],
+      "answer": "95",
+      "workedSolution": "ninety-five is written as 95.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "95",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_06",
+      "variantFamilyId": "vf_p1_words_l10_rc_06",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “ninety-six”. Write its numeral.",
+      "options": [],
+      "answer": "96",
+      "workedSolution": "ninety-six is written as 96.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "96",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_07",
+      "variantFamilyId": "vf_p1_words_l10_rc_07",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “ninety-seven”. Write its numeral.",
+      "options": [],
+      "answer": "97",
+      "workedSolution": "ninety-seven is written as 97.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "97",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_08",
+      "variantFamilyId": "vf_p1_words_l10_rc_08",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “ninety-eight”. Write its numeral.",
+      "options": [],
+      "answer": "98",
+      "workedSolution": "ninety-eight is written as 98.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "98",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_09",
+      "variantFamilyId": "vf_p1_words_l10_rc_09",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “ninety-nine”. Write its numeral.",
+      "options": [],
+      "answer": "99",
+      "workedSolution": "ninety-nine is written as 99.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "99",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_10",
+      "variantFamilyId": "vf_p1_words_l10_rc_10",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “one hundred”. Write its numeral.",
+      "options": [],
+      "answer": "100",
+      "workedSolution": "one hundred is written as 100.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "100",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_11",
+      "variantFamilyId": "vf_p1_words_l10_rc_11",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 91?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-one"
+        },
+        {
+          "id": "b",
+          "label": "ninetyone"
+        },
+        {
+          "id": "c",
+          "label": "ninety-two"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-one is written as 91.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_12",
+      "variantFamilyId": "vf_p1_words_l10_rc_12",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 92?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-two"
+        },
+        {
+          "id": "b",
+          "label": "ninetytwo"
+        },
+        {
+          "id": "c",
+          "label": "ninety-three"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-two is written as 92.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_13",
+      "variantFamilyId": "vf_p1_words_l10_rc_13",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 93?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-three"
+        },
+        {
+          "id": "b",
+          "label": "ninetythree"
+        },
+        {
+          "id": "c",
+          "label": "ninety-four"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-three is written as 93.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_14",
+      "variantFamilyId": "vf_p1_words_l10_rc_14",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 94?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-four"
+        },
+        {
+          "id": "b",
+          "label": "ninetyfour"
+        },
+        {
+          "id": "c",
+          "label": "ninety-five"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-four is written as 94.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_15",
+      "variantFamilyId": "vf_p1_words_l10_rc_15",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 95?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-five"
+        },
+        {
+          "id": "b",
+          "label": "ninetyfive"
+        },
+        {
+          "id": "c",
+          "label": "ninety-six"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-five is written as 95.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_16",
+      "variantFamilyId": "vf_p1_words_l10_rc_16",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 96?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-six"
+        },
+        {
+          "id": "b",
+          "label": "ninetysix"
+        },
+        {
+          "id": "c",
+          "label": "ninety-seven"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-six is written as 96.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_17",
+      "variantFamilyId": "vf_p1_words_l10_rc_17",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 97?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-seven"
+        },
+        {
+          "id": "b",
+          "label": "ninetyseven"
+        },
+        {
+          "id": "c",
+          "label": "ninety-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-seven is written as 97.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_18",
+      "variantFamilyId": "vf_p1_words_l10_rc_18",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 98?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-eight"
+        },
+        {
+          "id": "b",
+          "label": "ninetyeight"
+        },
+        {
+          "id": "c",
+          "label": "ninety-nine"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-eight is written as 98.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_19",
+      "variantFamilyId": "vf_p1_words_l10_rc_19",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 99?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ninety-nine"
+        },
+        {
+          "id": "b",
+          "label": "ninetynine"
+        },
+        {
+          "id": "c",
+          "label": "ninety-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "ninety-nine is written as 99.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 number words level 10: reads and writes 91 to 100, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l10_rc_20",
+      "variantFamilyId": "vf_p1_words_l10_rc_20",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 100?",
+      "options": [
+        {
+          "id": "a",
+          "label": "one hundred"
+        },
+        {
+          "id": "b",
+          "label": "one-hundred"
+        },
+        {
+          "id": "c",
+          "label": "one hundred and zero"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "one hundred is written as 100.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}
