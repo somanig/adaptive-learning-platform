@@ -2,7 +2,7 @@
 
 **Product:** Adaptive Learning Platform (Singapore primary mathematics)
 **Repository:** `somanig/adaptive-learning-platform`
-**Register version:** 0.2 — active implementation assessment
+**Register version:** 0.3 — active implementation assessment
 **Assessment date:** 28 December 2026
 **Baseline commit:** `10d77088b4a8d85e6d19c2589dc36b7f812a7af6`
 **Status:** Living repository-based assessment; detailed requirement-by-requirement traceability remains in progress.
