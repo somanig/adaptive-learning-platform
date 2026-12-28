@@ -3340,10 +3340,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "How many tens are in 100?",
+      "prompt": "A place-value mat has ten counters in the Tens column and zero in Ones. How many tens does it show?",
       "options": [],
       "answer": "10",
-      "workedSolution": "100 is 10 groups of ten.",
+      "workedSolution": "There are ten counters in the Tens column.",
       "hintLadder": {
         "L0": "Identify the groups of ten and any loose ones.",
         "L1": "Use ten ones as one complete ten.",
@@ -3357,8 +3357,8 @@
       "misconceptionTags": [
         "retrieval_tens_count"
       ],
-      "representation": "numeral",
-      "distinctnessNote": "Delayed tens-count retrieval.",
+      "representation": "place-value mat",
+      "distinctnessNote": "Reads the number of tens in a chart.",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 4,
@@ -3448,10 +3448,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "How many ten-rods can be made from 100 single cubes?",
+      "prompt": "A set has 90 counters. How many more counters are needed to make 100?",
       "options": [],
       "answer": "10",
-      "workedSolution": "100 ones make 10 tens.",
+      "workedSolution": "100 − 90 = 10 more counters.",
       "hintLadder": {
         "L0": "Identify the groups of ten and any loose ones.",
         "L1": "Use ten ones as one complete ten.",
@@ -3463,10 +3463,10 @@
         "canonicalAnswer": "10"
       },
       "misconceptionTags": [
-        "retrieval_unit_exchange"
+        "retrieval_make_100"
       ],
-      "representation": "single cubes",
-      "distinctnessNote": "Delayed unit exchange.",
+      "representation": "counter set",
+      "distinctnessNote": "Finds the remaining amount needed to complete ten tens.",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 4,
@@ -3988,10 +3988,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A model contains 10 groups of ten counters. How many counters are there?",
+      "prompt": "A number bond splits 100 into 80 and 20. How many tens are in the whole?",
       "options": [],
-      "answer": "100",
-      "workedSolution": "10 groups of 10 make 100 counters.",
+      "answer": "10",
+      "workedSolution": "80 is 8 tens and 20 is 2 tens. Together they make 10 tens.",
       "hintLadder": {
         "L0": "Identify the groups of ten and any loose ones.",
         "L1": "Use ten ones as one complete ten.",
@@ -4000,13 +4000,13 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "100"
+        "canonicalAnswer": "10"
       },
       "misconceptionTags": [
-        "retrieval_grouping"
+        "retrieval_tens_composition"
       ],
-      "representation": "counter groups",
-      "distinctnessNote": "Delayed counting of tens groups.",
+      "representation": "number bond",
+      "distinctnessNote": "Combines tens from two parts to make the whole.",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 4,
@@ -4204,10 +4204,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A base-ten model shows 9 ten-rods and 10 single cubes. What is its total value?",
+      "prompt": "Two trays each hold 5 ten-rods. How many ten-rods are there altogether?",
       "options": [],
-      "answer": "100",
-      "workedSolution": "90 + 10 = 100.",
+      "answer": "10",
+      "workedSolution": "5 ten-rods + 5 ten-rods = 10 ten-rods.",
       "hintLadder": {
         "L0": "Identify the groups of ten and any loose ones.",
         "L1": "Use ten ones as one complete ten.",
@@ -4216,13 +4216,13 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "100"
+        "canonicalAnswer": "10"
       },
       "misconceptionTags": [
-        "retrieval_regroup"
+        "retrieval_tens_groups"
       ],
-      "representation": "base-ten blocks",
-      "distinctnessNote": "Delayed total before regrouping.",
+      "representation": "two trays of rods",
+      "distinctnessNote": "Combines two groups of ten-rods.",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 4,
