@@ -1,0 +1,4698 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "batch_sg_math_p1_money_l06",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-28",
+  "target": {
+    "microTopicId": "sg-math-p1-money",
+    "internalDifficultyLevel": 6,
+    "studentFacingDifficulty": "Medium",
+    "questionsPerPurpose": 20,
+    "totalQuestions": 80,
+    "purposeCounts": {
+      "guided_practice": 20,
+      "independent_check": 20,
+      "transfer": 20,
+      "retention_check": 20
+    }
+  },
+  "researchBasis": {
+    "official": "Singapore MOE Primary Mathematics Syllabus, updated October 2025, P1 Money 1.1, page 31: counting cents up to $1 and dollars up to $100.",
+    "secondary": "IXL Singapore Primary 1 money skill map and current Singapore coin/note learning resources used only to identify denomination recognition, equivalence and value-comparison subskills. The official syllabus limit is authoritative. No exercises copied."
+  },
+  "editorialRules": {
+    "originalContentOnly": true,
+    "withinP1MoneyScope": true,
+    "keepCentsAndDollarsSeparate": true,
+    "centsTotalAtMost100": true,
+    "dollarTotalAtMost100": true,
+    "noMixedDollarCentArithmetic": true,
+    "doNotCopyTextbookExercises": true,
+    "distinctQuestionIds": true,
+    "countEachQuestionInOnePurposeOnly": true,
+    "validateAnswersAndHintsBeforePublication": true,
+    "hintsNotShownForIndependentOrRetention": true
+  },
+  "questions": [
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_01",
+      "variantFamilyId": "vf_p1_money_l06_gp_01",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "numeric_input",
+      "prompt": "A Singapore coin at the classroom shop is marked 20¢. What is its value in cents?",
+      "options": [],
+      "answer": "20",
+      "workedSolution": "The denomination shown is 20 cents, so its value is 20 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "20",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "coin denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_02",
+      "variantFamilyId": "vf_p1_money_l06_gp_02",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "numeric_input",
+      "prompt": "A Singapore note at the coin tray is marked $10. What is its value in dollars?",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "The denomination shown is 10 dollars, so its value is 10 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "note denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_03",
+      "variantFamilyId": "vf_p1_money_l06_gp_03",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "numeric_input",
+      "prompt": "A Singapore coin at the book fair is marked 5¢. What is its value in cents?",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "The denomination shown is 5 cents, so its value is 5 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "coin denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_04",
+      "variantFamilyId": "vf_p1_money_l06_gp_04",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "numeric_input",
+      "prompt": "A Singapore note at the game stall is marked $100. What is its value in dollars?",
+      "options": [],
+      "answer": "100",
+      "workedSolution": "The denomination shown is 100 dollars, so its value is 100 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "100",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "note denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_05",
+      "variantFamilyId": "vf_p1_money_l06_gp_05",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "numeric_input",
+      "prompt": "A Singapore coin at the school canteen is marked 20¢. What is its value in cents?",
+      "options": [],
+      "answer": "20",
+      "workedSolution": "The denomination shown is 20 cents, so its value is 20 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "20",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "coin denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_06",
+      "variantFamilyId": "vf_p1_money_l06_gp_06",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "numeric_input",
+      "prompt": "Count the coins at the classroom shop: 20¢, 50¢, 5¢. What is the total in cents?",
+      "options": [],
+      "answer": "75",
+      "workedSolution": "Add the coin values: 20 + 50 + 5 = 75 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "75",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_07",
+      "variantFamilyId": "vf_p1_money_l06_gp_07",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "numeric_input",
+      "prompt": "Count the coins at the coin tray: 50¢, 5¢, 10¢, 20¢. What is the total in cents?",
+      "options": [],
+      "answer": "85",
+      "workedSolution": "Add the coin values: 50 + 5 + 10 + 20 = 85 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "85",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_08",
+      "variantFamilyId": "vf_p1_money_l06_gp_08",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "numeric_input",
+      "prompt": "Count the coins at the book fair: 5¢, 10¢, 20¢, 50¢. What is the total in cents?",
+      "options": [],
+      "answer": "85",
+      "workedSolution": "Add the coin values: 5 + 10 + 20 + 50 = 85 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "85",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_09",
+      "variantFamilyId": "vf_p1_money_l06_gp_09",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "numeric_input",
+      "prompt": "Count the coins at the game stall: 10¢, 20¢, 50¢, 5¢. What is the total in cents?",
+      "options": [],
+      "answer": "85",
+      "workedSolution": "Add the coin values: 10 + 20 + 50 + 5 = 85 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "85",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_10",
+      "variantFamilyId": "vf_p1_money_l06_gp_10",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "numeric_input",
+      "prompt": "Count the coins at the school canteen: 20¢, 50¢, 5¢, 10¢. What is the total in cents?",
+      "options": [],
+      "answer": "85",
+      "workedSolution": "Add the coin values: 20 + 50 + 5 + 10 = 85 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "85",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_11",
+      "variantFamilyId": "vf_p1_money_l06_gp_11",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "numeric_input",
+      "prompt": "Count the dollar notes at the classroom shop: $5, $10, $50. What is the total in dollars?",
+      "options": [],
+      "answer": "65",
+      "workedSolution": "Add the note values: 5 + 10 + 50 = 65 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "65",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_12",
+      "variantFamilyId": "vf_p1_money_l06_gp_12",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "numeric_input",
+      "prompt": "Count the dollar notes at the coin tray: $10, $50. What is the total in dollars?",
+      "options": [],
+      "answer": "60",
+      "workedSolution": "Add the note values: 10 + 50 = 60 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "60",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_13",
+      "variantFamilyId": "vf_p1_money_l06_gp_13",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "numeric_input",
+      "prompt": "Count the dollar notes at the book fair: $50. What is the total in dollars?",
+      "options": [],
+      "answer": "50",
+      "workedSolution": "Add the note values: 50 = 50 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "50",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_14",
+      "variantFamilyId": "vf_p1_money_l06_gp_14",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "numeric_input",
+      "prompt": "Count the dollar notes at the game stall: $100. What is the total in dollars?",
+      "options": [],
+      "answer": "100",
+      "workedSolution": "Add the note values: 100 = 100 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "100",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_15",
+      "variantFamilyId": "vf_p1_money_l06_gp_15",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "numeric_input",
+      "prompt": "Count the dollar notes at the school canteen: $2, $5, $10, $50. What is the total in dollars?",
+      "options": [],
+      "answer": "67",
+      "workedSolution": "Add the note values: 2 + 5 + 10 + 50 = 67 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "67",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_16",
+      "variantFamilyId": "vf_p1_money_l06_gp_16",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "single_choice",
+      "prompt": "Which coin combination at the classroom shop makes 50 cents?",
+      "options": [
+        {
+          "id": "a",
+          "label": "5¢ + 5¢ + 20¢ + 20¢"
+        },
+        {
+          "id": "b",
+          "label": "5¢ + 5¢"
+        },
+        {
+          "id": "c",
+          "label": "5¢ + 20¢"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 50 cents: 5¢ + 5¢ + 20¢ + 20¢.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_17",
+      "variantFamilyId": "vf_p1_money_l06_gp_17",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "single_choice",
+      "prompt": "Which coin combination at the coin tray makes $15?",
+      "options": [
+        {
+          "id": "a",
+          "label": "$1 + $2 + $2 + $10"
+        },
+        {
+          "id": "b",
+          "label": "$1 + $2"
+        },
+        {
+          "id": "c",
+          "label": "$1 + $2"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 15 dollars: $1 + $2 + $2 + $10.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_18",
+      "variantFamilyId": "vf_p1_money_l06_gp_18",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "single_choice",
+      "prompt": "Which coin combination at the book fair makes 60 cents?",
+      "options": [
+        {
+          "id": "a",
+          "label": "10¢ + 10¢ + 20¢ + 20¢"
+        },
+        {
+          "id": "b",
+          "label": "10¢ + 10¢"
+        },
+        {
+          "id": "c",
+          "label": "10¢ + 20¢"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 60 cents: 10¢ + 10¢ + 20¢ + 20¢.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_19",
+      "variantFamilyId": "vf_p1_money_l06_gp_19",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "single_choice",
+      "prompt": "Which coin combination at the game stall makes $25?",
+      "options": [
+        {
+          "id": "a",
+          "label": "$5 + $5 + $5 + $10"
+        },
+        {
+          "id": "b",
+          "label": "$5 + $5"
+        },
+        {
+          "id": "c",
+          "label": "$5 + $5"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 25 dollars: $5 + $5 + $5 + $10.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_20",
+      "variantFamilyId": "vf_p1_money_l06_gp_20",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "single_choice",
+      "prompt": "Which coin combination at the school canteen makes 70 cents?",
+      "options": [
+        {
+          "id": "a",
+          "label": "5¢ + 5¢ + 10¢ + 50¢"
+        },
+        {
+          "id": "b",
+          "label": "5¢ + 5¢"
+        },
+        {
+          "id": "c",
+          "label": "5¢ + 10¢"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 70 cents: 5¢ + 5¢ + 10¢ + 50¢.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_01",
+      "variantFamilyId": "vf_p1_money_l06_ic_01",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Read the denomination 20 cents. Write its value in cents.",
+      "options": [],
+      "answer": "20",
+      "workedSolution": "The denomination shown is 20 cents, so its value is 20 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "20",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "coin denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_02",
+      "variantFamilyId": "vf_p1_money_l06_ic_02",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Read the denomination $10. Write its value in dollars.",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "The denomination shown is 10 dollars, so its value is 10 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "note denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_03",
+      "variantFamilyId": "vf_p1_money_l06_ic_03",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Read the denomination 5 cents. Write its value in cents.",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "The denomination shown is 5 cents, so its value is 5 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "coin denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_04",
+      "variantFamilyId": "vf_p1_money_l06_ic_04",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Read the denomination $100. Write its value in dollars.",
+      "options": [],
+      "answer": "100",
+      "workedSolution": "The denomination shown is 100 dollars, so its value is 100 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "100",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "note denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_05",
+      "variantFamilyId": "vf_p1_money_l06_ic_05",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Read the denomination 20 cents. Write its value in cents.",
+      "options": [],
+      "answer": "20",
+      "workedSolution": "The denomination shown is 20 cents, so its value is 20 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "20",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "coin denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_06",
+      "variantFamilyId": "vf_p1_money_l06_ic_06",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A coin tray contains 20¢, 50¢, 5¢. Find the total amount in cents.",
+      "options": [],
+      "answer": "75",
+      "workedSolution": "Add the coin values: 20 + 50 + 5 = 75 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "75",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_07",
+      "variantFamilyId": "vf_p1_money_l06_ic_07",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A coin tray contains 50¢, 5¢, 10¢, 20¢. Find the total amount in cents.",
+      "options": [],
+      "answer": "85",
+      "workedSolution": "Add the coin values: 50 + 5 + 10 + 20 = 85 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "85",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_08",
+      "variantFamilyId": "vf_p1_money_l06_ic_08",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A coin tray contains 5¢, 10¢, 20¢, 50¢. Find the total amount in cents.",
+      "options": [],
+      "answer": "85",
+      "workedSolution": "Add the coin values: 5 + 10 + 20 + 50 = 85 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "85",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_09",
+      "variantFamilyId": "vf_p1_money_l06_ic_09",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A coin tray contains 10¢, 20¢, 50¢, 5¢. Find the total amount in cents.",
+      "options": [],
+      "answer": "85",
+      "workedSolution": "Add the coin values: 10 + 20 + 50 + 5 = 85 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "85",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_10",
+      "variantFamilyId": "vf_p1_money_l06_ic_10",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A coin tray contains 20¢, 50¢, 5¢, 10¢. Find the total amount in cents.",
+      "options": [],
+      "answer": "85",
+      "workedSolution": "Add the coin values: 20 + 50 + 5 + 10 = 85 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "85",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_11",
+      "variantFamilyId": "vf_p1_money_l06_ic_11",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A note wallet contains $5, $10, $50. Find the total amount in dollars.",
+      "options": [],
+      "answer": "65",
+      "workedSolution": "Add the note values: 5 + 10 + 50 = 65 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "65",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_12",
+      "variantFamilyId": "vf_p1_money_l06_ic_12",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A note wallet contains $10, $50. Find the total amount in dollars.",
+      "options": [],
+      "answer": "60",
+      "workedSolution": "Add the note values: 10 + 50 = 60 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "60",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_13",
+      "variantFamilyId": "vf_p1_money_l06_ic_13",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A note wallet contains $50. Find the total amount in dollars.",
+      "options": [],
+      "answer": "50",
+      "workedSolution": "Add the note values: 50 = 50 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "50",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_14",
+      "variantFamilyId": "vf_p1_money_l06_ic_14",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A note wallet contains $100. Find the total amount in dollars.",
+      "options": [],
+      "answer": "100",
+      "workedSolution": "Add the note values: 100 = 100 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "100",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_15",
+      "variantFamilyId": "vf_p1_money_l06_ic_15",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A note wallet contains $2, $5, $10, $50. Find the total amount in dollars.",
+      "options": [],
+      "answer": "67",
+      "workedSolution": "Add the note values: 2 + 5 + 10 + 50 = 67 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "67",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_16",
+      "variantFamilyId": "vf_p1_money_l06_ic_16",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the set of cents denominations that has a total value of 50.",
+      "options": [
+        {
+          "id": "a",
+          "label": "5¢ + 5¢ + 20¢ + 20¢"
+        },
+        {
+          "id": "b",
+          "label": "5¢ + 5¢"
+        },
+        {
+          "id": "c",
+          "label": "5¢ + 20¢"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 50 cents: 5¢ + 5¢ + 20¢ + 20¢.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_17",
+      "variantFamilyId": "vf_p1_money_l06_ic_17",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the set of dollars denominations that has a total value of 15.",
+      "options": [
+        {
+          "id": "a",
+          "label": "$1 + $2 + $2 + $10"
+        },
+        {
+          "id": "b",
+          "label": "$1 + $2"
+        },
+        {
+          "id": "c",
+          "label": "$1 + $2"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 15 dollars: $1 + $2 + $2 + $10.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_18",
+      "variantFamilyId": "vf_p1_money_l06_ic_18",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the set of cents denominations that has a total value of 60.",
+      "options": [
+        {
+          "id": "a",
+          "label": "10¢ + 10¢ + 20¢ + 20¢"
+        },
+        {
+          "id": "b",
+          "label": "10¢ + 10¢"
+        },
+        {
+          "id": "c",
+          "label": "10¢ + 20¢"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 60 cents: 10¢ + 10¢ + 20¢ + 20¢.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_19",
+      "variantFamilyId": "vf_p1_money_l06_ic_19",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the set of dollars denominations that has a total value of 25.",
+      "options": [
+        {
+          "id": "a",
+          "label": "$5 + $5 + $5 + $10"
+        },
+        {
+          "id": "b",
+          "label": "$5 + $5"
+        },
+        {
+          "id": "c",
+          "label": "$5 + $5"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 25 dollars: $5 + $5 + $5 + $10.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_20",
+      "variantFamilyId": "vf_p1_money_l06_ic_20",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the set of cents denominations that has a total value of 70.",
+      "options": [
+        {
+          "id": "a",
+          "label": "5¢ + 5¢ + 10¢ + 50¢"
+        },
+        {
+          "id": "b",
+          "label": "5¢ + 5¢"
+        },
+        {
+          "id": "c",
+          "label": "5¢ + 10¢"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 70 cents: 5¢ + 5¢ + 10¢ + 50¢.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_01",
+      "variantFamilyId": "vf_p1_money_l06_tr_01",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "numeric_input",
+      "prompt": "At the school fair, a coin is labelled 20¢. What amount does it represent in cents?",
+      "options": [],
+      "answer": "20",
+      "workedSolution": "The denomination shown is 20 cents, so its value is 20 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "20",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "coin denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_02",
+      "variantFamilyId": "vf_p1_money_l06_tr_02",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "numeric_input",
+      "prompt": "At the museum shop, a note is labelled $10. What amount does it represent in dollars?",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "The denomination shown is 10 dollars, so its value is 10 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "note denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_03",
+      "variantFamilyId": "vf_p1_money_l06_tr_03",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "numeric_input",
+      "prompt": "At the garden stall, a coin is labelled 5¢. What amount does it represent in cents?",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "The denomination shown is 5 cents, so its value is 5 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "coin denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_04",
+      "variantFamilyId": "vf_p1_money_l06_tr_04",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "numeric_input",
+      "prompt": "At the sports day, a note is labelled $100. What amount does it represent in dollars?",
+      "options": [],
+      "answer": "100",
+      "workedSolution": "The denomination shown is 100 dollars, so its value is 100 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "100",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "note denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_05",
+      "variantFamilyId": "vf_p1_money_l06_tr_05",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "numeric_input",
+      "prompt": "At the community event, a coin is labelled 20¢. What amount does it represent in cents?",
+      "options": [],
+      "answer": "20",
+      "workedSolution": "The denomination shown is 20 cents, so its value is 20 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "20",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "coin denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_06",
+      "variantFamilyId": "vf_p1_money_l06_tr_06",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "numeric_input",
+      "prompt": "At the school fair, the coins collected are 20¢, 50¢, 5¢. How many cents are there altogether?",
+      "options": [],
+      "answer": "75",
+      "workedSolution": "Add the coin values: 20 + 50 + 5 = 75 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "75",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_07",
+      "variantFamilyId": "vf_p1_money_l06_tr_07",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "numeric_input",
+      "prompt": "At the museum shop, the coins collected are 50¢, 5¢, 10¢, 20¢. How many cents are there altogether?",
+      "options": [],
+      "answer": "85",
+      "workedSolution": "Add the coin values: 50 + 5 + 10 + 20 = 85 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "85",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_08",
+      "variantFamilyId": "vf_p1_money_l06_tr_08",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "numeric_input",
+      "prompt": "At the garden stall, the coins collected are 5¢, 10¢, 20¢, 50¢. How many cents are there altogether?",
+      "options": [],
+      "answer": "85",
+      "workedSolution": "Add the coin values: 5 + 10 + 20 + 50 = 85 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "85",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_09",
+      "variantFamilyId": "vf_p1_money_l06_tr_09",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "numeric_input",
+      "prompt": "At the sports day, the coins collected are 10¢, 20¢, 50¢, 5¢. How many cents are there altogether?",
+      "options": [],
+      "answer": "85",
+      "workedSolution": "Add the coin values: 10 + 20 + 50 + 5 = 85 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "85",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_10",
+      "variantFamilyId": "vf_p1_money_l06_tr_10",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "numeric_input",
+      "prompt": "At the community event, the coins collected are 20¢, 50¢, 5¢, 10¢. How many cents are there altogether?",
+      "options": [],
+      "answer": "85",
+      "workedSolution": "Add the coin values: 20 + 50 + 5 + 10 = 85 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "85",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_11",
+      "variantFamilyId": "vf_p1_money_l06_tr_11",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "numeric_input",
+      "prompt": "At the school fair, these notes are collected: $5, $10, $50. How many dollars are there altogether?",
+      "options": [],
+      "answer": "65",
+      "workedSolution": "Add the note values: 5 + 10 + 50 = 65 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "65",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_12",
+      "variantFamilyId": "vf_p1_money_l06_tr_12",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "numeric_input",
+      "prompt": "At the museum shop, these notes are collected: $10, $50. How many dollars are there altogether?",
+      "options": [],
+      "answer": "60",
+      "workedSolution": "Add the note values: 10 + 50 = 60 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "60",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_13",
+      "variantFamilyId": "vf_p1_money_l06_tr_13",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "numeric_input",
+      "prompt": "At the garden stall, these notes are collected: $50. How many dollars are there altogether?",
+      "options": [],
+      "answer": "50",
+      "workedSolution": "Add the note values: 50 = 50 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "50",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_14",
+      "variantFamilyId": "vf_p1_money_l06_tr_14",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "numeric_input",
+      "prompt": "At the sports day, these notes are collected: $100. How many dollars are there altogether?",
+      "options": [],
+      "answer": "100",
+      "workedSolution": "Add the note values: 100 = 100 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "100",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_15",
+      "variantFamilyId": "vf_p1_money_l06_tr_15",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "numeric_input",
+      "prompt": "At the community event, these notes are collected: $2, $5, $10, $50. How many dollars are there altogether?",
+      "options": [],
+      "answer": "67",
+      "workedSolution": "Add the note values: 2 + 5 + 10 + 50 = 67 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "67",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_16",
+      "variantFamilyId": "vf_p1_money_l06_tr_16",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "single_choice",
+      "prompt": "At the school fair, a customer wants to make 50 cents using the shown denominations. Which set has exactly that value?",
+      "options": [
+        {
+          "id": "a",
+          "label": "5¢ + 5¢ + 20¢ + 20¢"
+        },
+        {
+          "id": "b",
+          "label": "5¢ + 5¢"
+        },
+        {
+          "id": "c",
+          "label": "5¢ + 20¢"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 50 cents: 5¢ + 5¢ + 20¢ + 20¢.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_17",
+      "variantFamilyId": "vf_p1_money_l06_tr_17",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "single_choice",
+      "prompt": "At the museum shop, a customer wants to make $15 using the shown denominations. Which set has exactly that value?",
+      "options": [
+        {
+          "id": "a",
+          "label": "$1 + $2 + $2 + $10"
+        },
+        {
+          "id": "b",
+          "label": "$1 + $2"
+        },
+        {
+          "id": "c",
+          "label": "$1 + $2"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 15 dollars: $1 + $2 + $2 + $10.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_18",
+      "variantFamilyId": "vf_p1_money_l06_tr_18",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "single_choice",
+      "prompt": "At the garden stall, a customer wants to make 60 cents using the shown denominations. Which set has exactly that value?",
+      "options": [
+        {
+          "id": "a",
+          "label": "10¢ + 10¢ + 20¢ + 20¢"
+        },
+        {
+          "id": "b",
+          "label": "10¢ + 10¢"
+        },
+        {
+          "id": "c",
+          "label": "10¢ + 20¢"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 60 cents: 10¢ + 10¢ + 20¢ + 20¢.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_19",
+      "variantFamilyId": "vf_p1_money_l06_tr_19",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "single_choice",
+      "prompt": "At the sports day, a customer wants to make $25 using the shown denominations. Which set has exactly that value?",
+      "options": [
+        {
+          "id": "a",
+          "label": "$5 + $5 + $5 + $10"
+        },
+        {
+          "id": "b",
+          "label": "$5 + $5"
+        },
+        {
+          "id": "c",
+          "label": "$5 + $5"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 25 dollars: $5 + $5 + $5 + $10.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_tr_20",
+      "variantFamilyId": "vf_p1_money_l06_tr_20",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
+      "format": "single_choice",
+      "prompt": "At the community event, a customer wants to make 70 cents using the shown denominations. Which set has exactly that value?",
+      "options": [
+        {
+          "id": "a",
+          "label": "5¢ + 5¢ + 10¢ + 50¢"
+        },
+        {
+          "id": "b",
+          "label": "5¢ + 5¢"
+        },
+        {
+          "id": "c",
+          "label": "5¢ + 10¢"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 70 cents: 5¢ + 5¢ + 10¢ + 50¢.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_01",
+      "variantFamilyId": "vf_p1_money_l06_rc_01",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Recall the value of a coin marked 20¢.",
+      "options": [],
+      "answer": "20",
+      "workedSolution": "The denomination shown is 20 cents, so its value is 20 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "20",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "coin denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_02",
+      "variantFamilyId": "vf_p1_money_l06_rc_02",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Recall the value of a note marked $10.",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "The denomination shown is 10 dollars, so its value is 10 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "note denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_03",
+      "variantFamilyId": "vf_p1_money_l06_rc_03",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Recall the value of a coin marked 5¢.",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "The denomination shown is 5 cents, so its value is 5 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "coin denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_04",
+      "variantFamilyId": "vf_p1_money_l06_rc_04",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Recall the value of a note marked $100.",
+      "options": [],
+      "answer": "100",
+      "workedSolution": "The denomination shown is 100 dollars, so its value is 100 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "100",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "note denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_05",
+      "variantFamilyId": "vf_p1_money_l06_rc_05",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Recall the value of a coin marked 20¢.",
+      "options": [],
+      "answer": "20",
+      "workedSolution": "The denomination shown is 20 cents, so its value is 20 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "20",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "recognise_denomination"
+      ],
+      "representation": "coin denomination",
+      "distinctnessNote": "Recognises the printed value of a Singapore coin or note.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_06",
+      "variantFamilyId": "vf_p1_money_l06_rc_06",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, count this coin set: 20¢, 50¢, 5¢. What is the total in cents?",
+      "options": [],
+      "answer": "75",
+      "workedSolution": "Add the coin values: 20 + 50 + 5 = 75 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "75",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_07",
+      "variantFamilyId": "vf_p1_money_l06_rc_07",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, count this coin set: 50¢, 5¢, 10¢, 20¢. What is the total in cents?",
+      "options": [],
+      "answer": "85",
+      "workedSolution": "Add the coin values: 50 + 5 + 10 + 20 = 85 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "85",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_08",
+      "variantFamilyId": "vf_p1_money_l06_rc_08",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, count this coin set: 5¢, 10¢, 20¢, 50¢. What is the total in cents?",
+      "options": [],
+      "answer": "85",
+      "workedSolution": "Add the coin values: 5 + 10 + 20 + 50 = 85 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "85",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_09",
+      "variantFamilyId": "vf_p1_money_l06_rc_09",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, count this coin set: 10¢, 20¢, 50¢, 5¢. What is the total in cents?",
+      "options": [],
+      "answer": "85",
+      "workedSolution": "Add the coin values: 10 + 20 + 50 + 5 = 85 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "85",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_10",
+      "variantFamilyId": "vf_p1_money_l06_rc_10",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, count this coin set: 20¢, 50¢, 5¢, 10¢. What is the total in cents?",
+      "options": [],
+      "answer": "85",
+      "workedSolution": "Add the coin values: 20 + 50 + 5 + 10 = 85 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "85",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_11",
+      "variantFamilyId": "vf_p1_money_l06_rc_11",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Recall the total value of these notes: $5, $10, $50.",
+      "options": [],
+      "answer": "65",
+      "workedSolution": "Add the note values: 5 + 10 + 50 = 65 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "65",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_12",
+      "variantFamilyId": "vf_p1_money_l06_rc_12",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Recall the total value of these notes: $10, $50.",
+      "options": [],
+      "answer": "60",
+      "workedSolution": "Add the note values: 10 + 50 = 60 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "60",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_13",
+      "variantFamilyId": "vf_p1_money_l06_rc_13",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Recall the total value of these notes: $50.",
+      "options": [],
+      "answer": "50",
+      "workedSolution": "Add the note values: 50 = 50 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "50",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_14",
+      "variantFamilyId": "vf_p1_money_l06_rc_14",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Recall the total value of these notes: $100.",
+      "options": [],
+      "answer": "100",
+      "workedSolution": "Add the note values: 100 = 100 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "100",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_15",
+      "variantFamilyId": "vf_p1_money_l06_rc_15",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Recall the total value of these notes: $2, $5, $10, $50.",
+      "options": [],
+      "answer": "67",
+      "workedSolution": "Add the note values: 2 + 5 + 10 + 50 = 67 dollars.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "67",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_dollars"
+      ],
+      "representation": "note set",
+      "distinctnessNote": "Counts a set of Singapore notes in dollars up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_16",
+      "variantFamilyId": "vf_p1_money_l06_rc_16",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Recall which combination has a value of 50 cents. Choose the equivalent set.",
+      "options": [
+        {
+          "id": "a",
+          "label": "5¢ + 5¢ + 20¢ + 20¢"
+        },
+        {
+          "id": "b",
+          "label": "5¢ + 5¢"
+        },
+        {
+          "id": "c",
+          "label": "5¢ + 20¢"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 50 cents: 5¢ + 5¢ + 20¢ + 20¢.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_17",
+      "variantFamilyId": "vf_p1_money_l06_rc_17",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Recall which combination has a value of 15 dollars. Choose the equivalent set.",
+      "options": [
+        {
+          "id": "a",
+          "label": "$1 + $2 + $2 + $10"
+        },
+        {
+          "id": "b",
+          "label": "$1 + $2"
+        },
+        {
+          "id": "c",
+          "label": "$1 + $2"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 15 dollars: $1 + $2 + $2 + $10.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_18",
+      "variantFamilyId": "vf_p1_money_l06_rc_18",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Recall which combination has a value of 60 cents. Choose the equivalent set.",
+      "options": [
+        {
+          "id": "a",
+          "label": "10¢ + 10¢ + 20¢ + 20¢"
+        },
+        {
+          "id": "b",
+          "label": "10¢ + 10¢"
+        },
+        {
+          "id": "c",
+          "label": "10¢ + 20¢"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 60 cents: 10¢ + 10¢ + 20¢ + 20¢.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_19",
+      "variantFamilyId": "vf_p1_money_l06_rc_19",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Recall which combination has a value of 25 dollars. Choose the equivalent set.",
+      "options": [
+        {
+          "id": "a",
+          "label": "$5 + $5 + $5 + $10"
+        },
+        {
+          "id": "b",
+          "label": "$5 + $5"
+        },
+        {
+          "id": "c",
+          "label": "$5 + $5"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 25 dollars: $5 + $5 + $5 + $10.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_rc_20",
+      "variantFamilyId": "vf_p1_money_l06_rc_20",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Recall which combination has a value of 70 cents. Choose the equivalent set.",
+      "options": [
+        {
+          "id": "a",
+          "label": "5¢ + 5¢ + 10¢ + 50¢"
+        },
+        {
+          "id": "b",
+          "label": "5¢ + 5¢"
+        },
+        {
+          "id": "c",
+          "label": "5¢ + 10¢"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The values in the correct set add to 70 cents: 5¢ + 5¢ + 10¢ + 50¢.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equivalent_money_sets"
+      ],
+      "representation": "equivalent denomination choice",
+      "distinctnessNote": "Selects a combination of denominations with a target value.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}
