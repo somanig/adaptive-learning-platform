@@ -250,3 +250,8 @@ The prioritised execution plan is now maintained in `docs/PRODUCT_IMPROVEMENT_RO
 **Parallel work:** question-bank coverage and quarantine audits, parent/reviewer journeys, and architecture/security documentation can proceed without waiting for laptop access. Firestore emulator/rules and cross-device recovery remain bounded workstreams, not a reason to pause synthetic product development.
 
 **Non-negotiable boundary:** synthetic data and deterministic test fixtures only. No production deployment, rules deployment, live migrations, paid services or real learner data.
+
+
+**Workspace verification work in flight (28 December 2026):** PR #37 adds Parent workspace browser coverage for evidence-aware guardian summaries and synthetic consent controls; PR #38 adds Reviewer lifecycle/source-registry and question-bank navigation coverage; PR #39 adds Admin safe-default, RBAC/audit/provenance and guardrail-tester coverage. All three have passed typecheck, application verification and frontend/server build; browser checks are running. PR #40 adds direct question-publication safety and lifecycle contract tests. These are test improvements only; no production authorization, consent or publication guarantees are implied.
+
+**Next sequence after these checks:** (1) verify reviewer/admin workflows against authenticated service contracts and server-enforced roles; (2) audit question-bank coverage by objective and pedagogical purpose; (3) strengthen session resume identity and cloud persistence; (4) design server-authoritative SLP writes and protect evaluation endpoints; (5) only then prepare emulator-backed Firestore rules and cross-device tests when laptop access is available.
