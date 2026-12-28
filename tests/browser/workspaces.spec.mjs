@@ -148,6 +148,10 @@ test.describe('diagnostic to provisional SLP and next activity', () => {
 
     await expect(page.getByRole('button', { name: 'Try warm-up questions' })).toBeVisible();
 
+    // Force the vetted static question catalogue for this deterministic synthetic journey.
+    // The answer evaluator below is a test fixture; neither service is live.
+    await page.route('**/api/question-bank/public**', (route) => route.abort());
+
     let evaluationCalls = 0;
     await page.route('**/api/question-bank/evaluate', async (route) => {
       const request = route.request().postDataJSON();
