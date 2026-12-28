@@ -472,3 +472,16 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 **PR #34 verification:** Cloud CI run `52228427762` completed successfully on head `51acfd10f6b00c537fca52fa946f57b8a3ca1019`. All job steps passed, including Chromium installation and desktop/mobile browser smoke tests. PR #34 was merged as commit `c42d1525b459b50c1eba71f7a0407e323177f571`.
 
 **Boundary:** all new evidence uses synthetic corpus/fixtures. CI does not establish live Firebase, deployed rules, production security, real learner effectiveness or pilot readiness.
+
+
+## 10.18 Workspace governance and question-publication contract verification (in progress)
+
+**PR #37 — Parent workspace:** browser journey for evidence-aware guardian summary, observed evidence map, topic progress and synthetic consent revoke/restore. Typecheck, verification suite and build passed; browser checks running. No production guardian identity or consent persistence claim.
+
+**PR #38 — Reviewer workspace:** browser journey for official source registry, lifecycle review safeguards, no-MOE-approval-claim check, review acknowledgement and Question Bank Control Centre navigation. Typecheck, verification suite and build passed; browser checks running. UI copy does not prove enforced author/approver separation or immutable audit storage.
+
+**PR #39 — Admin workspace:** browser journey for no-self-rating, simulated-AI and no-MOE-approval safe defaults; RBAC/audit/provenance views; traceability and safety guardrail navigation. Typecheck, verification suite and build passed; browser checks running. Does not prove backend-enforced RBAC or live safety efficacy.
+
+**PR #40 — Question publication contract:** adds direct tests for active/published requirements, quarantine and legacy-ID blocking, human-review distinction and lifecycle-to-publication mapping. CI pending.
+
+All tests use synthetic/demo state. Exact-head CI must pass before merge. No live Firestore writes, real learner data, production deployment or rules deployment.
