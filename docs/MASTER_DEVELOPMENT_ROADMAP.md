@@ -2,7 +2,7 @@
 
 **Project:** Making Working Apps — Adaptive Learning Platform  
 **Document:** Master Development Roadmap  
-**Version:** 1.3  
+**Version:** 1.4  
 **Date:** 28 December 2026  
 **Status:** Working execution baseline — derived from the Workspace 00–10 specifications and current repository evidence  
 **Controlling reference:** Workspace 00 remains the master product authority. Specialist workspaces retain their domain authority. This roadmap coordinates implementation; it does not replace, merge, rename, or supersede any workspace specification.
