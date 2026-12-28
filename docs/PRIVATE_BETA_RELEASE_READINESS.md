@@ -165,3 +165,10 @@ The product is **not production-ready for real children** until independent priv
 ## Feedback build traceability
 
 The local feedback report now includes `VITE_BUILD_ID` when configured and the explicit fallback `not supplied by this build` when absent. The identifier is diagnostic metadata only; it is not a secret and does not transmit feedback. The browser test checks that the field is present in the prepared report. Set a unique build ID in the staging build pipeline before inviting testers.
+
+
+## Firestore Emulator security suite
+
+A dedicated Firestore Emulator test suite exercises the checked-in rules without connecting to the configured Firebase project or changing remote data. It seeds synthetic records with rules disabled inside the emulator, then tests unauthenticated denial, owner isolation for learner/progress/session records, prevention of client-side role escalation, published/active/non-quarantined public question access, constrained public list queries, reviewer-only confidential access and client immutability of question-bank records.
+
+Cloud CI installs the emulator test tooling temporarily, starts only the local Firestore Emulator under a demo project ID, and runs the suite. This is an automated rules regression check; it does not deploy rules, prove production Firebase configuration, or replace a separate review of role assignment and server endpoint authorization.
