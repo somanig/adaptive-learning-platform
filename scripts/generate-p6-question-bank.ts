@@ -118,7 +118,7 @@ function makeItem(q: DraftQuestion, objective: LearningObjective): PracticeItem 
     prompt: cleanPrompt(q.prompt), contextLabel: q.representation ?? objective.subtopic,
     inputPlaceholder: q.format === 'single_choice' ? undefined : 'Enter your answer',
     unitLabel: q.evaluator.unitLabel, options,
-    hints: [hintLadder.L0, hintLadder.L1, hintLadder.L2], hintLadder,
+    hints: [hintLadder.L0, hintLadder.L1, hintLadder.L2] as [string, string, string], hintLadder,
     evaluator: {
       evaluatorId: `eval_${q.questionId}`, evaluatorVersion: 'p6-generated-v1',
       evaluatorType, canonicalAnswer: q.answer,
@@ -170,7 +170,10 @@ for (const [topicId, topicBatches] of batches) {
       bundle.publicRecord.publicationStatus === 'published' && bundle.publicRecord.isActive &&
       bundle.publicRecord.quarantineStatus === 'none' && !bundle.publicRecord.requiresHumanReview;
     if (!eligible) { blocked += 1; continue; }
-    publicRecords.push(toPublicQuestion(bundle.publicRecord));
+    const publicRecord = toPublicQuestion(bundle.publicRecord);
+    // Internal 1–10 difficulty calibration is server-only; student DTO derives Basic/Medium/Expert.
+    delete publicRecord.difficultyLevel;
+    publicRecords.push(publicRecord);
     privateRecords.push(bundle.confidentialRecord);
   }
 }
