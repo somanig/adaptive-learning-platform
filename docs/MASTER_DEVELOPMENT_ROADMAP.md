@@ -361,3 +361,14 @@ PR #31 and PR #69 were merged in the earlier checkpoint. The release-readiness d
 
 
 **Follow-up (28 December 2026, 15:10 SGT):** PR #25's two changed files were reconciled by rebuilding them from current `main` content and reapplying the prerequisite-state guard plus its synthetic regression test. New PR head: `43df677d8ebf17ca7f8fdb40f4f004ce368df381`. The PR still reports mergeable=false and no exact-head workflow run is yet visible. This is not a completed rebase or a passing validation; do not merge. The workflow file is configured for `pull_request` targeting main, `push` to main, and manual dispatch, so investigate why branch updates via the connected GitHub write path have not produced an Actions run. No manual dispatch action is currently exposed in the connected toolset.
+
+
+## 11. Question-bank scale requirement — 28 December 2026
+
+The product owner has set a minimum of 20 distinct student-safe questions per official syllabus topic at each of the three difficulty bands (foundational/Basic, standard/Medium, stretch/Expert). The current `MOE_SYLLABUS_TOPICS` catalogue contains 92 topics, including separately represented P5/P6 Standard and Foundation topics. The minimum target is therefore 5,520 questions (92 × 3 × 20), not approximately 10,000.
+
+The verified catalogue baseline is 43 published, active, non-quarantined records across 11 official topic IDs: 12 foundational, 22 standard and 9 stretch. No topic currently meets 20 questions in every band. The other 81 official topic IDs have no eligible mapped question in the catalogue. See `docs/QUESTION_BANK_COVERAGE_AND_EXPANSION_PLAN.md` for the per-topic baseline, authoring rules and acceptance criteria.
+
+A topic-by-topic gap report is available at `scripts/report-question-bank-topic-coverage.ts`. Content is not complete merely because records exist: every item must be unique, correctly mapped, answer/evaluator validated, hint-leak checked, and reviewed before publication. Keep guided, independent, transfer and retention evidence purposes separate. AI-generated items remain drafts until reviewed.
+
+**Status:** requirement and baseline recorded; coverage-report script added. The 5,520-question target is not yet met, and no claim of full curriculum question coverage is approved.
