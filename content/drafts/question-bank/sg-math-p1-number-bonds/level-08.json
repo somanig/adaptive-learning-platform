@@ -705,10 +705,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; each hint must preserve the answer.",
       "format": "numeric_input",
-      "prompt": "A whole of 9 is split into three consecutive whole numbers. What is the largest part?",
+      "prompt": "A whole of 9 is split into three parts. One part is 5 and the other two parts differ by 2. Find the larger of the two unknown parts.",
       "options": [],
-      "answer": "4",
-      "workedSolution": "2 + 3 + 4 = 9.",
+      "answer": "3",
+      "workedSolution": "The two unknown parts total 4; they are 1 and 3. The larger is 3.",
       "hintLadder": {
         "L0": "The three parts follow one after another.",
         "L1": "Start with three numbers in order.",
@@ -717,14 +717,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "consecutive_parts"
+        "difference_and_total"
       ],
       "representation": "number pattern",
-      "distinctnessNote": "Consecutive three-part split.",
+      "distinctnessNote": "Uses a known part and a difference constraint.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending",
@@ -1416,10 +1416,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before the learner submits.",
       "format": "numeric_input",
-      "prompt": "A whole of 9 is split into three consecutive whole numbers. Find the middle part.",
+      "prompt": "A whole of 8 is split into three parts. One part is 1, and the other two parts differ by 1. Find the larger of the two unknown parts.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "2 + 3 + 4 = 9.",
+      "answer": "4",
+      "workedSolution": "The two unknown parts total 7; they are 3 and 4. The larger is 4.",
       "hintLadder": {
         "L0": "Identify the whole and the parts in the question.",
         "L1": "Look for the total and the conditions on the parts.",
@@ -1428,17 +1428,17 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "consecutive_parts"
+        "difference_and_total"
       ],
       "representation": "Checks consecutive triples.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending",
-      "distinctnessNote": "Middle of a consecutive triple.",
+      "distinctnessNote": "Finds the larger unknown part from a remaining total.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 3,
@@ -2065,10 +2065,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before the learner submits.",
       "format": "numeric_input",
-      "prompt": "A whole of 9 is split into three consecutive whole numbers. Find the smallest part.",
+      "prompt": "How many different ways can 10 be split into three non-zero whole-number parts, with exactly two equal parts? Treat order as the same.",
       "options": [],
-      "answer": "2",
-      "workedSolution": "2 + 3 + 4 = 9.",
+      "answer": "3",
+      "workedSolution": "The different splits are 1+1+8, 2+2+6 and 3+3+4.",
       "hintLadder": {
         "L0": "Identify the whole and the parts in the question.",
         "L1": "Look for the total and the conditions on the parts.",
@@ -2077,11 +2077,11 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "number pattern"
+        "systematic_enumeration"
       ],
       "representation": "Consecutive triple.",
       "curriculumReviewStatus": "pending",
@@ -2097,7 +2097,8 @@
         "languageLoad": 3,
         "scaffolding": 1,
         "transferDemand": 4
-      }
+      },
+      "distinctnessNote": "Systematically counts unordered three-part splits with exactly one repeated pair."
     },
     {
       "microTopicId": "sg-math-p1-number-bonds",
@@ -3598,10 +3599,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "A whole of 9 is split into three consecutive numbers. Find the largest.",
+      "prompt": "A whole of 9 is split into three parts. One part is 2 and the other two parts are equal. How many whole-number splits are possible?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "2 + 3 + 4 = 9.",
+      "answer": "0",
+      "workedSolution": "The two equal parts would need to total 7. An odd total cannot be split into two equal whole numbers, so there are no possible splits.",
       "hintLadder": {
         "L0": "Identify the whole and the parts in the question.",
         "L1": "Look for the total and the conditions on the parts.",
@@ -3610,11 +3611,11 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "0",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "number pattern"
+        "retrieval_no_solution"
       ],
       "representation": "Consecutive triple.",
       "curriculumReviewStatus": "pending",
@@ -3630,7 +3631,8 @@
         "languageLoad": 3,
         "scaffolding": 1,
         "transferDemand": 4
-      }
+      },
+      "distinctnessNote": "Recognises that an odd remainder cannot be split into two equal whole-number parts."
     },
     {
       "microTopicId": "sg-math-p1-number-bonds",
