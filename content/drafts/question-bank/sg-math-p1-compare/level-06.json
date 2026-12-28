@@ -1,0 +1,5081 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "batch_sg_math_p1_compare_l06",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-28",
+  "target": {
+    "microTopicId": "sg-math-p1-compare",
+    "internalDifficultyLevel": 6,
+    "studentFacingDifficulty": "Medium",
+    "questionsPerPurpose": 20,
+    "totalQuestions": 80,
+    "purposeCounts": {
+      "guided_practice": 20,
+      "independent_check": 20,
+      "transfer": 20,
+      "retention_check": 20
+    }
+  },
+  "editorialRules": {
+    "originalContentOnly": true,
+    "withinP1NumbersTo100Scope": true,
+    "includeSetsSymbolsAndOrdering": true,
+    "doNotCopyTextbookExercises": true,
+    "distinctQuestionIds": true,
+    "countEachQuestionInOnePurposeOnly": true,
+    "validateAnswersAndHintsBeforePublication": true,
+    "hintsNotShownForIndependentOrRetention": true
+  },
+  "questions": [
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_01",
+      "variantFamilyId": "vf_p1_compare_l06_gp_01",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "numeric_input",
+      "prompt": "Which number is greater: 52 or 55?",
+      "options": [],
+      "answer": "55",
+      "workedSolution": "55 is greater because it is the larger of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "55",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "greater_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the greater of two numbers.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_02",
+      "variantFamilyId": "vf_p1_compare_l06_gp_02",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "numeric_input",
+      "prompt": "Which number is greater: 55 or 52?",
+      "options": [],
+      "answer": "55",
+      "workedSolution": "55 is greater because it is the larger of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "55",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "greater_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the greater of two numbers.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_03",
+      "variantFamilyId": "vf_p1_compare_l06_gp_03",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "numeric_input",
+      "prompt": "Which number is greater: 58 or 59?",
+      "options": [],
+      "answer": "59",
+      "workedSolution": "59 is greater because it is the larger of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "59",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "greater_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the greater of two numbers.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_04",
+      "variantFamilyId": "vf_p1_compare_l06_gp_04",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "numeric_input",
+      "prompt": "Which number is greater: 51 or 56?",
+      "options": [],
+      "answer": "56",
+      "workedSolution": "56 is greater because it is the larger of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "56",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "greater_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the greater of two numbers.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_05",
+      "variantFamilyId": "vf_p1_compare_l06_gp_05",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "numeric_input",
+      "prompt": "Which number is greater: 54 or 53?",
+      "options": [],
+      "answer": "54",
+      "workedSolution": "54 is greater because it is the larger of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "54",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "greater_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the greater of two numbers.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_06",
+      "variantFamilyId": "vf_p1_compare_l06_gp_06",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Choose the correct symbol: 54 □ 54.",
+      "options": [
+        {
+          "id": "a",
+          "label": "="
+        },
+        {
+          "id": "b",
+          "label": ">"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "54 = 54 because 54 is equal to 54.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the correct comparison symbol.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_07",
+      "variantFamilyId": "vf_p1_compare_l06_gp_07",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Choose the correct symbol: 57 □ 55.",
+      "options": [
+        {
+          "id": "a",
+          "label": ">"
+        },
+        {
+          "id": "b",
+          "label": "<"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "57 > 55 because 57 is greater than 55.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the correct comparison symbol.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_08",
+      "variantFamilyId": "vf_p1_compare_l06_gp_08",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Choose the correct symbol: 60 □ 52.",
+      "options": [
+        {
+          "id": "a",
+          "label": ">"
+        },
+        {
+          "id": "b",
+          "label": "<"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "60 > 52 because 60 is greater than 52.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the correct comparison symbol.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_09",
+      "variantFamilyId": "vf_p1_compare_l06_gp_09",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Choose the correct symbol: 53 □ 59.",
+      "options": [
+        {
+          "id": "a",
+          "label": "<"
+        },
+        {
+          "id": "b",
+          "label": "="
+        },
+        {
+          "id": "c",
+          "label": ">"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "53 < 59 because 53 is less than 59.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the correct comparison symbol.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_10",
+      "variantFamilyId": "vf_p1_compare_l06_gp_10",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Choose the correct symbol: 56 □ 57.",
+      "options": [
+        {
+          "id": "a",
+          "label": "<"
+        },
+        {
+          "id": "b",
+          "label": "="
+        },
+        {
+          "id": "c",
+          "label": ">"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "56 < 57 because 56 is less than 57.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the correct comparison symbol.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_11",
+      "variantFamilyId": "vf_p1_compare_l06_gp_11",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Which list puts 54, 51, 56 in order from smallest to largest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "51, 54, 56"
+        },
+        {
+          "id": "b",
+          "label": "54, 51, 56"
+        },
+        {
+          "id": "c",
+          "label": "56, 54, 51"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From smallest to largest, the numbers are 51, 54, 56.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "ascending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from least to greatest.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_12",
+      "variantFamilyId": "vf_p1_compare_l06_gp_12",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Which list puts 56, 54, 51 in order from smallest to largest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "51, 54, 56"
+        },
+        {
+          "id": "b",
+          "label": "54, 51, 56"
+        },
+        {
+          "id": "c",
+          "label": "56, 54, 51"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From smallest to largest, the numbers are 51, 54, 56.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "ascending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from least to greatest.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_13",
+      "variantFamilyId": "vf_p1_compare_l06_gp_13",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Which list puts 58, 57, 56 in order from smallest to largest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "56, 57, 58"
+        },
+        {
+          "id": "b",
+          "label": "57, 56, 58"
+        },
+        {
+          "id": "c",
+          "label": "58, 57, 56"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From smallest to largest, the numbers are 56, 57, 58.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "ascending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from least to greatest.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_14",
+      "variantFamilyId": "vf_p1_compare_l06_gp_14",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Which list puts 60, 51, 52 in order from smallest to largest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "51, 52, 60"
+        },
+        {
+          "id": "b",
+          "label": "52, 51, 60"
+        },
+        {
+          "id": "c",
+          "label": "60, 52, 51"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From smallest to largest, the numbers are 51, 52, 60.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "ascending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from least to greatest.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_15",
+      "variantFamilyId": "vf_p1_compare_l06_gp_15",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Which list puts 52, 53, 56 in order from smallest to largest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "52, 53, 56"
+        },
+        {
+          "id": "b",
+          "label": "53, 52, 56"
+        },
+        {
+          "id": "c",
+          "label": "56, 53, 52"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From smallest to largest, the numbers are 52, 53, 56.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "ascending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from least to greatest.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_16",
+      "variantFamilyId": "vf_p1_compare_l06_gp_16",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Set A has 58 toy cars; Set B has 54 toy cars. Which set has more?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Set A has more because 58 is greater than 54.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "object sets",
+      "distinctnessNote": "Compares quantities in two sets using more/same language.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_17",
+      "variantFamilyId": "vf_p1_compare_l06_gp_17",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Set A has 51 shells; Set B has 52 shells. Which set has more?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Set B has more because 52 is greater than 51.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "object sets",
+      "distinctnessNote": "Compares quantities in two sets using more/same language.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_18",
+      "variantFamilyId": "vf_p1_compare_l06_gp_18",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Set A has 54 books; Set B has 58 books. Which set has more?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Set B has more because 58 is greater than 54.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "object sets",
+      "distinctnessNote": "Compares quantities in two sets using more/same language.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_19",
+      "variantFamilyId": "vf_p1_compare_l06_gp_19",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Set A has 57 flowers; Set B has 55 flowers. Which set has more?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Set A has more because 57 is greater than 55.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "object sets",
+      "distinctnessNote": "Compares quantities in two sets using more/same language.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_gp_20",
+      "variantFamilyId": "vf_p1_compare_l06_gp_20",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Set A has 60 buttons; Set B has 52 buttons. Which set has more?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Set A has more because 60 is greater than 52.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "object sets",
+      "distinctnessNote": "Compares quantities in two sets using more/same language.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_01",
+      "variantFamilyId": "vf_p1_compare_l06_ic_01",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which number is smaller: 58 or 59?",
+      "options": [],
+      "answer": "58",
+      "workedSolution": "58 is smaller because it is the lesser of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "58",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "less_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the smaller of two numbers without hints.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_02",
+      "variantFamilyId": "vf_p1_compare_l06_ic_02",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which number is smaller: 51 or 56?",
+      "options": [],
+      "answer": "51",
+      "workedSolution": "51 is smaller because it is the lesser of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "51",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "less_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the smaller of two numbers without hints.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_03",
+      "variantFamilyId": "vf_p1_compare_l06_ic_03",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which number is smaller: 54 or 53?",
+      "options": [],
+      "answer": "53",
+      "workedSolution": "53 is smaller because it is the lesser of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "53",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "less_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the smaller of two numbers without hints.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_04",
+      "variantFamilyId": "vf_p1_compare_l06_ic_04",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which number is smaller: 57 or 60?",
+      "options": [],
+      "answer": "57",
+      "workedSolution": "57 is smaller because it is the lesser of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "57",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "less_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the smaller of two numbers without hints.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_05",
+      "variantFamilyId": "vf_p1_compare_l06_ic_05",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which number is smaller: 60 or 57?",
+      "options": [],
+      "answer": "57",
+      "workedSolution": "57 is smaller because it is the lesser of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "57",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "less_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the smaller of two numbers without hints.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_06",
+      "variantFamilyId": "vf_p1_compare_l06_ic_06",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Select the sign that makes this statement true: 60 □ 52.",
+      "options": [
+        {
+          "id": "a",
+          "label": ">"
+        },
+        {
+          "id": "b",
+          "label": "<"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "60 > 52.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the true comparison statement independently.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_07",
+      "variantFamilyId": "vf_p1_compare_l06_ic_07",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Select the sign that makes this statement true: 53 □ 59.",
+      "options": [
+        {
+          "id": "a",
+          "label": "<"
+        },
+        {
+          "id": "b",
+          "label": "="
+        },
+        {
+          "id": "c",
+          "label": ">"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "53 < 59.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the true comparison statement independently.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_08",
+      "variantFamilyId": "vf_p1_compare_l06_ic_08",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Select the sign that makes this statement true: 56 □ 56.",
+      "options": [
+        {
+          "id": "a",
+          "label": "="
+        },
+        {
+          "id": "b",
+          "label": ">"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "56 = 56.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the true comparison statement independently.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_09",
+      "variantFamilyId": "vf_p1_compare_l06_ic_09",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Select the sign that makes this statement true: 59 □ 53.",
+      "options": [
+        {
+          "id": "a",
+          "label": ">"
+        },
+        {
+          "id": "b",
+          "label": "<"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "59 > 53.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the true comparison statement independently.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_10",
+      "variantFamilyId": "vf_p1_compare_l06_ic_10",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Select the sign that makes this statement true: 52 □ 60.",
+      "options": [
+        {
+          "id": "a",
+          "label": "<"
+        },
+        {
+          "id": "b",
+          "label": "="
+        },
+        {
+          "id": "c",
+          "label": ">"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "52 < 60.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the true comparison statement independently.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_11",
+      "variantFamilyId": "vf_p1_compare_l06_ic_11",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which list shows 56, 57, 54 from greatest to smallest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "57, 56, 54"
+        },
+        {
+          "id": "b",
+          "label": "56, 57, 54"
+        },
+        {
+          "id": "c",
+          "label": "54, 56, 57"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From greatest to smallest, the numbers are 57, 56, 54.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "descending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from greatest to least.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_12",
+      "variantFamilyId": "vf_p1_compare_l06_ic_12",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which list shows 58, 60, 59 from greatest to smallest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "60, 59, 58"
+        },
+        {
+          "id": "b",
+          "label": "59, 60, 58"
+        },
+        {
+          "id": "c",
+          "label": "58, 59, 60"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From greatest to smallest, the numbers are 60, 59, 58.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "descending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from greatest to least.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_13",
+      "variantFamilyId": "vf_p1_compare_l06_ic_13",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which list shows 60, 53, 54 from greatest to smallest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "60, 54, 53"
+        },
+        {
+          "id": "b",
+          "label": "54, 60, 53"
+        },
+        {
+          "id": "c",
+          "label": "53, 54, 60"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From greatest to smallest, the numbers are 60, 54, 53.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "descending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from greatest to least.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_14",
+      "variantFamilyId": "vf_p1_compare_l06_ic_14",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which list shows 52, 56, 59 from greatest to smallest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "59, 56, 52"
+        },
+        {
+          "id": "b",
+          "label": "56, 59, 52"
+        },
+        {
+          "id": "c",
+          "label": "52, 56, 59"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From greatest to smallest, the numbers are 59, 56, 52.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "descending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from greatest to least.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_15",
+      "variantFamilyId": "vf_p1_compare_l06_ic_15",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which list shows 54, 59, 55 from greatest to smallest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "59, 55, 54"
+        },
+        {
+          "id": "b",
+          "label": "55, 59, 54"
+        },
+        {
+          "id": "c",
+          "label": "54, 55, 59"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From greatest to smallest, the numbers are 59, 55, 54.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "descending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from greatest to least.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_16",
+      "variantFamilyId": "vf_p1_compare_l06_ic_16",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "On a number line, which of 52 and 60 would be farther to the right?",
+      "options": [],
+      "answer": "60",
+      "workedSolution": "60 is farther to the right because it is the greater number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "60",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_order"
+      ],
+      "representation": "number line",
+      "distinctnessNote": "Uses number-line position to compare numbers.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_17",
+      "variantFamilyId": "vf_p1_compare_l06_ic_17",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "On a number line, which of 55 and 57 would be farther to the right?",
+      "options": [],
+      "answer": "57",
+      "workedSolution": "57 is farther to the right because it is the greater number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "57",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_order"
+      ],
+      "representation": "number line",
+      "distinctnessNote": "Uses number-line position to compare numbers.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_18",
+      "variantFamilyId": "vf_p1_compare_l06_ic_18",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "On a number line, which of 58 and 54 would be farther to the right?",
+      "options": [],
+      "answer": "58",
+      "workedSolution": "58 is farther to the right because it is the greater number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "58",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_order"
+      ],
+      "representation": "number line",
+      "distinctnessNote": "Uses number-line position to compare numbers.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_19",
+      "variantFamilyId": "vf_p1_compare_l06_ic_19",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "On a number line, which of 51 and 52 would be farther to the right?",
+      "options": [],
+      "answer": "52",
+      "workedSolution": "52 is farther to the right because it is the greater number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "52",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_order"
+      ],
+      "representation": "number line",
+      "distinctnessNote": "Uses number-line position to compare numbers.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_ic_20",
+      "variantFamilyId": "vf_p1_compare_l06_ic_20",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "On a number line, which of 54 and 58 would be farther to the right?",
+      "options": [],
+      "answer": "58",
+      "workedSolution": "58 is farther to the right because it is the greater number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "58",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_order"
+      ],
+      "representation": "number line",
+      "distinctnessNote": "Uses number-line position to compare numbers.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_01",
+      "variantFamilyId": "vf_p1_compare_l06_tr_01",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "A shop display has 54 buttons on one shelf and 53 on another. How many are on the shelf with more?",
+      "options": [],
+      "answer": "54",
+      "workedSolution": "The shelf with more has 54 buttons.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "54",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_greater"
+      ],
+      "representation": "shop display",
+      "distinctnessNote": "Transfers greater-than comparison to a familiar context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_02",
+      "variantFamilyId": "vf_p1_compare_l06_tr_02",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "A shop display has 57 picture cards on one shelf and 60 on another. How many are on the shelf with more?",
+      "options": [],
+      "answer": "60",
+      "workedSolution": "The shelf with more has 60 picture cards.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "60",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_greater"
+      ],
+      "representation": "shop display",
+      "distinctnessNote": "Transfers greater-than comparison to a familiar context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_03",
+      "variantFamilyId": "vf_p1_compare_l06_tr_03",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "A shop display has 60 apples on one shelf and 57 on another. How many are on the shelf with more?",
+      "options": [],
+      "answer": "60",
+      "workedSolution": "The shelf with more has 60 apples.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "60",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_greater"
+      ],
+      "representation": "shop display",
+      "distinctnessNote": "Transfers greater-than comparison to a familiar context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_04",
+      "variantFamilyId": "vf_p1_compare_l06_tr_04",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "A shop display has 53 counters on one shelf and 54 on another. How many are on the shelf with more?",
+      "options": [],
+      "answer": "54",
+      "workedSolution": "The shelf with more has 54 counters.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "54",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_greater"
+      ],
+      "representation": "shop display",
+      "distinctnessNote": "Transfers greater-than comparison to a familiar context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_05",
+      "variantFamilyId": "vf_p1_compare_l06_tr_05",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "A shop display has 56 stickers on one shelf and 51 on another. How many are on the shelf with more?",
+      "options": [],
+      "answer": "56",
+      "workedSolution": "The shelf with more has 56 stickers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "56",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_greater"
+      ],
+      "representation": "shop display",
+      "distinctnessNote": "Transfers greater-than comparison to a familiar context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_06",
+      "variantFamilyId": "vf_p1_compare_l06_tr_06",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "Model A has 5 tens and 6 ones. Model B has 5 tens and 7 ones. Which model shows the greater number?",
+      "options": [],
+      "answer": "57",
+      "workedSolution": "56 is 5 tens and 6 ones; 57 is 5 tens and 7 ones. 57 is greater.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "57",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "base_ten_compare"
+      ],
+      "representation": "tens-and-ones models",
+      "distinctnessNote": "Compares two concrete tens-and-ones representations.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_07",
+      "variantFamilyId": "vf_p1_compare_l06_tr_07",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "Model A has 5 tens and 9 ones. Model B has 5 tens and 3 ones. Which model shows the greater number?",
+      "options": [],
+      "answer": "59",
+      "workedSolution": "59 is 5 tens and 9 ones; 53 is 5 tens and 3 ones. 59 is greater.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "59",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "base_ten_compare"
+      ],
+      "representation": "tens-and-ones models",
+      "distinctnessNote": "Compares two concrete tens-and-ones representations.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_08",
+      "variantFamilyId": "vf_p1_compare_l06_tr_08",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "Model A has 5 tens and 2 ones. Model B has 6 tens and 0 ones. Which model shows the greater number?",
+      "options": [],
+      "answer": "60",
+      "workedSolution": "52 is 5 tens and 2 ones; 60 is 6 tens and 0 ones. 60 is greater.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "60",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "base_ten_compare"
+      ],
+      "representation": "tens-and-ones models",
+      "distinctnessNote": "Compares two concrete tens-and-ones representations.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_09",
+      "variantFamilyId": "vf_p1_compare_l06_tr_09",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "Model A has 5 tens and 5 ones. Model B has 5 tens and 7 ones. Which model shows the greater number?",
+      "options": [],
+      "answer": "57",
+      "workedSolution": "55 is 5 tens and 5 ones; 57 is 5 tens and 7 ones. 57 is greater.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "57",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "base_ten_compare"
+      ],
+      "representation": "tens-and-ones models",
+      "distinctnessNote": "Compares two concrete tens-and-ones representations.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_10",
+      "variantFamilyId": "vf_p1_compare_l06_tr_10",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "Model A has 5 tens and 8 ones. Model B has 5 tens and 4 ones. Which model shows the greater number?",
+      "options": [],
+      "answer": "58",
+      "workedSolution": "58 is 5 tens and 8 ones; 54 is 5 tens and 4 ones. 58 is greater.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "58",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "base_ten_compare"
+      ],
+      "representation": "tens-and-ones models",
+      "distinctnessNote": "Compares two concrete tens-and-ones representations.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_11",
+      "variantFamilyId": "vf_p1_compare_l06_tr_11",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "A delivery list has 58, 53, 52 parcels. Which order puts the parcel counts from fewest to most?",
+      "options": [
+        {
+          "id": "a",
+          "label": "52, 53, 58"
+        },
+        {
+          "id": "b",
+          "label": "52, 58, 53"
+        },
+        {
+          "id": "c",
+          "label": "53, 52, 58"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From fewest to most, the counts are 52, 53, 58.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_ordering"
+      ],
+      "representation": "delivery count list",
+      "distinctnessNote": "Transfers ascending order to a delivery context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_12",
+      "variantFamilyId": "vf_p1_compare_l06_tr_12",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "A delivery list has 60, 56, 57 parcels. Which order puts the parcel counts from fewest to most?",
+      "options": [
+        {
+          "id": "a",
+          "label": "56, 57, 60"
+        },
+        {
+          "id": "b",
+          "label": "56, 60, 57"
+        },
+        {
+          "id": "c",
+          "label": "57, 56, 60"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From fewest to most, the counts are 56, 57, 60.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_ordering"
+      ],
+      "representation": "delivery count list",
+      "distinctnessNote": "Transfers ascending order to a delivery context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_13",
+      "variantFamilyId": "vf_p1_compare_l06_tr_13",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "A delivery list has 52, 59, 53 parcels. Which order puts the parcel counts from fewest to most?",
+      "options": [
+        {
+          "id": "a",
+          "label": "52, 53, 59"
+        },
+        {
+          "id": "b",
+          "label": "52, 59, 53"
+        },
+        {
+          "id": "c",
+          "label": "53, 52, 59"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From fewest to most, the counts are 52, 53, 59.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_ordering"
+      ],
+      "representation": "delivery count list",
+      "distinctnessNote": "Transfers ascending order to a delivery context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_14",
+      "variantFamilyId": "vf_p1_compare_l06_tr_14",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "A delivery list has 54, 52, 57 parcels. Which order puts the parcel counts from fewest to most?",
+      "options": [
+        {
+          "id": "a",
+          "label": "52, 54, 57"
+        },
+        {
+          "id": "b",
+          "label": "52, 57, 54"
+        },
+        {
+          "id": "c",
+          "label": "54, 52, 57"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From fewest to most, the counts are 52, 54, 57.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_ordering"
+      ],
+      "representation": "delivery count list",
+      "distinctnessNote": "Transfers ascending order to a delivery context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_15",
+      "variantFamilyId": "vf_p1_compare_l06_tr_15",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "A delivery list has 56, 55, 52 parcels. Which order puts the parcel counts from fewest to most?",
+      "options": [
+        {
+          "id": "a",
+          "label": "52, 55, 56"
+        },
+        {
+          "id": "b",
+          "label": "52, 56, 55"
+        },
+        {
+          "id": "c",
+          "label": "55, 52, 56"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From fewest to most, the counts are 52, 55, 56.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_ordering"
+      ],
+      "representation": "delivery count list",
+      "distinctnessNote": "Transfers ascending order to a delivery context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_16",
+      "variantFamilyId": "vf_p1_compare_l06_tr_16",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "Tray A has 56 books; Tray B has 57 books. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Tray A has more."
+        },
+        {
+          "id": "b",
+          "label": "Tray B has more."
+        },
+        {
+          "id": "c",
+          "label": "Both trays have the same number."
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Tray B has more because 57 is greater than 56.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "two trays",
+      "distinctnessNote": "Transfers quantity comparison to a new context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_17",
+      "variantFamilyId": "vf_p1_compare_l06_tr_17",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "Tray A has 59 flowers; Tray B has 53 flowers. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Tray A has more."
+        },
+        {
+          "id": "b",
+          "label": "Tray B has more."
+        },
+        {
+          "id": "c",
+          "label": "Both trays have the same number."
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Tray A has more because 59 is greater than 53.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "two trays",
+      "distinctnessNote": "Transfers quantity comparison to a new context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_18",
+      "variantFamilyId": "vf_p1_compare_l06_tr_18",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "Tray A has 52 buttons; Tray B has 60 buttons. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Tray A has more."
+        },
+        {
+          "id": "b",
+          "label": "Tray B has more."
+        },
+        {
+          "id": "c",
+          "label": "Both trays have the same number."
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Tray B has more because 60 is greater than 52.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "two trays",
+      "distinctnessNote": "Transfers quantity comparison to a new context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_19",
+      "variantFamilyId": "vf_p1_compare_l06_tr_19",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "Tray A has 55 picture cards; Tray B has 57 picture cards. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Tray A has more."
+        },
+        {
+          "id": "b",
+          "label": "Tray B has more."
+        },
+        {
+          "id": "c",
+          "label": "Both trays have the same number."
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Tray B has more because 57 is greater than 55.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "two trays",
+      "distinctnessNote": "Transfers quantity comparison to a new context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_tr_20",
+      "variantFamilyId": "vf_p1_compare_l06_tr_20",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "Tray A has 58 apples; Tray B has 54 apples. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Tray A has more."
+        },
+        {
+          "id": "b",
+          "label": "Tray B has more."
+        },
+        {
+          "id": "c",
+          "label": "Both trays have the same number."
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Tray A has more because 58 is greater than 54.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "two trays",
+      "distinctnessNote": "Transfers quantity comparison to a new context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_01",
+      "variantFamilyId": "vf_p1_compare_l06_rc_01",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which is the greater number, 59 or 58?",
+      "options": [],
+      "answer": "59",
+      "workedSolution": "59 is greater than the other number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "59",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_greater"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Delayed greater-than retrieval.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_02",
+      "variantFamilyId": "vf_p1_compare_l06_rc_02",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which is the greater number, 52 or 55?",
+      "options": [],
+      "answer": "55",
+      "workedSolution": "55 is greater than the other number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "55",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_greater"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Delayed greater-than retrieval.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_03",
+      "variantFamilyId": "vf_p1_compare_l06_rc_03",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which is the greater number, 55 or 52?",
+      "options": [],
+      "answer": "55",
+      "workedSolution": "55 is greater than the other number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "55",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_greater"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Delayed greater-than retrieval.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_04",
+      "variantFamilyId": "vf_p1_compare_l06_rc_04",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which is the greater number, 58 or 59?",
+      "options": [],
+      "answer": "59",
+      "workedSolution": "59 is greater than the other number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "59",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_greater"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Delayed greater-than retrieval.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_05",
+      "variantFamilyId": "vf_p1_compare_l06_rc_05",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which is the greater number, 51 or 56?",
+      "options": [],
+      "answer": "56",
+      "workedSolution": "56 is greater than the other number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "56",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_greater"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Delayed greater-than retrieval.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_06",
+      "variantFamilyId": "vf_p1_compare_l06_rc_06",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Complete the comparison: 51 □ 52.",
+      "options": [
+        {
+          "id": "a",
+          "label": "<"
+        },
+        {
+          "id": "b",
+          "label": "="
+        },
+        {
+          "id": "c",
+          "label": ">"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "51 < 52.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Delayed comparison-symbol retrieval.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_07",
+      "variantFamilyId": "vf_p1_compare_l06_rc_07",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Complete the comparison: 54 □ 58.",
+      "options": [
+        {
+          "id": "a",
+          "label": "<"
+        },
+        {
+          "id": "b",
+          "label": "="
+        },
+        {
+          "id": "c",
+          "label": ">"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "54 < 58.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Delayed comparison-symbol retrieval.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_08",
+      "variantFamilyId": "vf_p1_compare_l06_rc_08",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Complete the comparison: 57 □ 55.",
+      "options": [
+        {
+          "id": "a",
+          "label": ">"
+        },
+        {
+          "id": "b",
+          "label": "<"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "57 > 55.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Delayed comparison-symbol retrieval.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_09",
+      "variantFamilyId": "vf_p1_compare_l06_rc_09",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Complete the comparison: 60 □ 52.",
+      "options": [
+        {
+          "id": "a",
+          "label": ">"
+        },
+        {
+          "id": "b",
+          "label": "<"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "60 > 52.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Delayed comparison-symbol retrieval.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_10",
+      "variantFamilyId": "vf_p1_compare_l06_rc_10",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Complete the comparison: 53 □ 53.",
+      "options": [
+        {
+          "id": "a",
+          "label": "="
+        },
+        {
+          "id": "b",
+          "label": ">"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "53 = 53.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Delayed comparison-symbol retrieval.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_11",
+      "variantFamilyId": "vf_p1_compare_l06_rc_11",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the correct smallest-to-largest order for 60, 59, 51.",
+      "options": [
+        {
+          "id": "a",
+          "label": "51, 59, 60"
+        },
+        {
+          "id": "b",
+          "label": "59, 51, 60"
+        },
+        {
+          "id": "c",
+          "label": "60, 51, 59"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct order is 51, 59, 60.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_ordering"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Delayed ordering retrieval.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_12",
+      "variantFamilyId": "vf_p1_compare_l06_rc_12",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the correct smallest-to-largest order for 52, 53, 55.",
+      "options": [
+        {
+          "id": "a",
+          "label": "52, 53, 55"
+        },
+        {
+          "id": "b",
+          "label": "53, 52, 55"
+        },
+        {
+          "id": "c",
+          "label": "55, 52, 53"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct order is 52, 53, 55.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_ordering"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Delayed ordering retrieval.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_13",
+      "variantFamilyId": "vf_p1_compare_l06_rc_13",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the correct smallest-to-largest order for 54, 55, 60.",
+      "options": [
+        {
+          "id": "a",
+          "label": "54, 55, 60"
+        },
+        {
+          "id": "b",
+          "label": "55, 54, 60"
+        },
+        {
+          "id": "c",
+          "label": "60, 54, 55"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct order is 54, 55, 60.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_ordering"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Delayed ordering retrieval.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_14",
+      "variantFamilyId": "vf_p1_compare_l06_rc_14",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the correct smallest-to-largest order for 56, 58, 55.",
+      "options": [
+        {
+          "id": "a",
+          "label": "55, 56, 58"
+        },
+        {
+          "id": "b",
+          "label": "56, 55, 58"
+        },
+        {
+          "id": "c",
+          "label": "58, 55, 56"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct order is 55, 56, 58.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_ordering"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Delayed ordering retrieval.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_15",
+      "variantFamilyId": "vf_p1_compare_l06_rc_15",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the correct smallest-to-largest order for 58, 51, 60.",
+      "options": [
+        {
+          "id": "a",
+          "label": "51, 58, 60"
+        },
+        {
+          "id": "b",
+          "label": "58, 51, 60"
+        },
+        {
+          "id": "c",
+          "label": "60, 51, 58"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct order is 51, 58, 60.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_ordering"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Delayed ordering retrieval.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_16",
+      "variantFamilyId": "vf_p1_compare_l06_rc_16",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "A set has 60 counters and B set has 52. Which set has fewer counters?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Set B has fewer counters.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_set_compare"
+      ],
+      "representation": "counter sets",
+      "distinctnessNote": "Delayed fewer-than comparison of sets.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_17",
+      "variantFamilyId": "vf_p1_compare_l06_rc_17",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "A set has 53 counters and B set has 59. Which set has fewer counters?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Set A has fewer counters.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_set_compare"
+      ],
+      "representation": "counter sets",
+      "distinctnessNote": "Delayed fewer-than comparison of sets.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_18",
+      "variantFamilyId": "vf_p1_compare_l06_rc_18",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "A set has 56 counters and B set has 57. Which set has fewer counters?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Set A has fewer counters.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_set_compare"
+      ],
+      "representation": "counter sets",
+      "distinctnessNote": "Delayed fewer-than comparison of sets.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_19",
+      "variantFamilyId": "vf_p1_compare_l06_rc_19",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "A set has 59 counters and B set has 53. Which set has fewer counters?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Set B has fewer counters.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_set_compare"
+      ],
+      "representation": "counter sets",
+      "distinctnessNote": "Delayed fewer-than comparison of sets.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 comparison level 6: compares sets and numbers within 51–60, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l06_rc_20",
+      "variantFamilyId": "vf_p1_compare_l06_rc_20",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "A set has 52 counters and B set has 60. Which set has fewer counters?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Set A has fewer counters.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_set_compare"
+      ],
+      "representation": "counter sets",
+      "distinctnessNote": "Delayed fewer-than comparison of sets.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}
