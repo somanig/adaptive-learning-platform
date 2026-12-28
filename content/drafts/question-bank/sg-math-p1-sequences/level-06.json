@@ -323,10 +323,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 62, 63, __, 65.",
+      "prompt": "Find the missing middle number: 59, 58, __, 56.",
       "options": [],
-      "answer": "64",
-      "workedSolution": "The sequence increases by 1; the missing term is 64.",
+      "answer": "57",
+      "workedSolution": "The sequence decreases by 1; the missing term is 57.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -335,7 +335,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "64",
+        "canonicalAnswer": "57",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -378,10 +378,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 47, 45, __, 41.",
+      "prompt": "Find the missing middle number: 54, 56, __, 60.",
       "options": [],
-      "answer": "43",
-      "workedSolution": "The sequence decreases by 2; the missing term is 43.",
+      "answer": "58",
+      "workedSolution": "The sequence increases by 2; the missing term is 58.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -390,7 +390,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "43",
+        "canonicalAnswer": "58",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -433,10 +433,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 66, 71, __, 81.",
+      "prompt": "Find the missing middle number: 55, 50, __, 40.",
       "options": [],
-      "answer": "76",
-      "workedSolution": "The sequence increases by 5; the missing term is 76.",
+      "answer": "45",
+      "workedSolution": "The sequence decreases by 5; the missing term is 45.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -445,7 +445,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "76",
+        "canonicalAnswer": "45",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -488,10 +488,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 43, 33, __, 13.",
+      "prompt": "Find the missing middle number: 58, 68, __, 88.",
       "options": [],
-      "answer": "23",
-      "workedSolution": "The sequence decreases by 10; the missing term is 23.",
+      "answer": "78",
+      "workedSolution": "The sequence increases by 10; the missing term is 78.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -500,7 +500,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "23",
+        "canonicalAnswer": "78",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -543,10 +543,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 70, 71, __, 73.",
+      "prompt": "Find the missing middle number: 51, 50, __, 48.",
       "options": [],
-      "answer": "72",
-      "workedSolution": "The sequence increases by 1; the missing term is 72.",
+      "answer": "49",
+      "workedSolution": "The sequence decreases by 1; the missing term is 49.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -555,7 +555,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "72",
+        "canonicalAnswer": "49",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -598,7 +598,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 73, 74, 75, 76. Which rule describes it?",
+      "prompt": "A number pattern begins 53, 54, 55, 56. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -666,7 +666,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 36, 34, 32, 30. Which rule describes it?",
+      "prompt": "A number pattern begins 56, 54, 52, 50. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -734,7 +734,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 77, 82, 87, 92. Which rule describes it?",
+      "prompt": "A number pattern begins 57, 62, 67, 72. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -802,7 +802,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 68, 58, 48, 38. Which rule describes it?",
+      "prompt": "A number pattern begins 52, 42, 32, 22. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -870,7 +870,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 81, 82, 83, 84. Which rule describes it?",
+      "prompt": "A number pattern begins 61, 62, 63, 64. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -1488,10 +1488,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the number pattern: 63, __, 65, 66.",
+      "prompt": "Complete the number pattern: 58, __, 56, 55.",
       "options": [],
-      "answer": "64",
-      "workedSolution": "The sequence increases by 1; the missing term is 64.",
+      "answer": "57",
+      "workedSolution": "The sequence decreases by 1; the missing term is 57.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1500,7 +1500,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "64",
+        "canonicalAnswer": "57",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1543,10 +1543,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the number pattern: 46, __, 42, 40.",
+      "prompt": "Complete the number pattern: 55, __, 59, 61.",
       "options": [],
-      "answer": "44",
-      "workedSolution": "The sequence decreases by 2; the missing term is 44.",
+      "answer": "57",
+      "workedSolution": "The sequence increases by 2; the missing term is 57.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1555,7 +1555,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "44",
+        "canonicalAnswer": "57",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1598,10 +1598,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the number pattern: 67, __, 77, 82.",
+      "prompt": "Complete the number pattern: 54, __, 44, 39.",
       "options": [],
-      "answer": "72",
-      "workedSolution": "The sequence increases by 5; the missing term is 72.",
+      "answer": "49",
+      "workedSolution": "The sequence decreases by 5; the missing term is 49.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1610,7 +1610,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "72",
+        "canonicalAnswer": "49",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1653,10 +1653,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the number pattern: 42, __, 22, 12.",
+      "prompt": "Complete the number pattern: 59, __, 79, 89.",
       "options": [],
-      "answer": "32",
-      "workedSolution": "The sequence decreases by 10; the missing term is 32.",
+      "answer": "69",
+      "workedSolution": "The sequence increases by 10; the missing term is 69.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1665,7 +1665,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "32",
+        "canonicalAnswer": "69",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1708,10 +1708,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the number pattern: 71, __, 73, 74.",
+      "prompt": "Complete the number pattern: 50, __, 48, 47.",
       "options": [],
-      "answer": "72",
-      "workedSolution": "The sequence increases by 1; the missing term is 72.",
+      "answer": "49",
+      "workedSolution": "The sequence decreases by 1; the missing term is 49.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1720,7 +1720,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "72",
+        "canonicalAnswer": "49",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1763,7 +1763,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 71, 72, 73, 74?",
+      "prompt": "Which change is repeated in this sequence: 51, 52, 53, 54?",
       "options": [
         {
           "id": "a",
@@ -1831,7 +1831,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 38, 36, 34, 32?",
+      "prompt": "Which change is repeated in this sequence: 58, 56, 54, 52?",
       "options": [
         {
           "id": "a",
@@ -1899,7 +1899,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 75, 80, 85, 90?",
+      "prompt": "Which change is repeated in this sequence: 55, 60, 65, 70?",
       "options": [
         {
           "id": "a",
@@ -1967,7 +1967,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 66, 56, 46, 36?",
+      "prompt": "Which change is repeated in this sequence: 54, 44, 34, 24?",
       "options": [
         {
           "id": "a",
@@ -2035,7 +2035,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 79, 80, 81, 82?",
+      "prompt": "Which change is repeated in this sequence: 59, 60, 61, 62?",
       "options": [
         {
           "id": "a",
@@ -2653,10 +2653,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 61, 62, __, 64. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 60, 59, __, 57. What number belongs in the gap?",
       "options": [],
-      "answer": "63",
-      "workedSolution": "The sequence increases by 1; the missing term is 63.",
+      "answer": "58",
+      "workedSolution": "The sequence decreases by 1; the missing term is 58.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2665,7 +2665,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "63",
+        "canonicalAnswer": "58",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2708,10 +2708,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 48, 46, __, 42. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 53, 55, __, 59. What number belongs in the gap?",
       "options": [],
-      "answer": "44",
-      "workedSolution": "The sequence decreases by 2; the missing term is 44.",
+      "answer": "57",
+      "workedSolution": "The sequence increases by 2; the missing term is 57.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2720,7 +2720,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "44",
+        "canonicalAnswer": "57",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2763,10 +2763,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 65, 70, __, 80. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 56, 51, __, 41. What number belongs in the gap?",
       "options": [],
-      "answer": "75",
-      "workedSolution": "The sequence increases by 5; the missing term is 75.",
+      "answer": "46",
+      "workedSolution": "The sequence decreases by 5; the missing term is 46.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2775,7 +2775,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "75",
+        "canonicalAnswer": "46",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2818,10 +2818,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 44, 34, __, 14. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 57, 67, __, 87. What number belongs in the gap?",
       "options": [],
-      "answer": "24",
-      "workedSolution": "The sequence decreases by 10; the missing term is 24.",
+      "answer": "77",
+      "workedSolution": "The sequence increases by 10; the missing term is 77.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2830,7 +2830,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "24",
+        "canonicalAnswer": "77",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2873,10 +2873,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 69, 70, __, 72. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 52, 51, __, 49. What number belongs in the gap?",
       "options": [],
-      "answer": "71",
-      "workedSolution": "The sequence increases by 1; the missing term is 71.",
+      "answer": "50",
+      "workedSolution": "The sequence decreases by 1; the missing term is 50.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2885,7 +2885,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "71",
+        "canonicalAnswer": "50",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2928,7 +2928,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 72, 73, 74, 75. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 52, 53, 54, 55. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -2996,7 +2996,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 37, 35, 33, 31. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 57, 55, 53, 51. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -3064,7 +3064,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 76, 81, 86, 91. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 56, 61, 66, 71. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -3132,7 +3132,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 67, 57, 47, 37. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 53, 43, 33, 23. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -3200,7 +3200,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 80, 81, 82, 83. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 60, 61, 62, 63. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -3818,10 +3818,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 62, __, 64, 65.",
+      "prompt": "Find the missing number in this sequence: 59, __, 57, 56.",
       "options": [],
-      "answer": "63",
-      "workedSolution": "The sequence increases by 1; the missing term is 63.",
+      "answer": "58",
+      "workedSolution": "The sequence decreases by 1; the missing term is 58.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3830,7 +3830,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "63",
+        "canonicalAnswer": "58",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3873,10 +3873,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 47, __, 43, 41.",
+      "prompt": "Find the missing number in this sequence: 54, __, 58, 60.",
       "options": [],
-      "answer": "45",
-      "workedSolution": "The sequence decreases by 2; the missing term is 45.",
+      "answer": "56",
+      "workedSolution": "The sequence increases by 2; the missing term is 56.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3885,7 +3885,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "45",
+        "canonicalAnswer": "56",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3928,10 +3928,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 66, __, 76, 81.",
+      "prompt": "Find the missing number in this sequence: 55, __, 45, 40.",
       "options": [],
-      "answer": "71",
-      "workedSolution": "The sequence increases by 5; the missing term is 71.",
+      "answer": "50",
+      "workedSolution": "The sequence decreases by 5; the missing term is 50.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3940,7 +3940,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "71",
+        "canonicalAnswer": "50",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3983,10 +3983,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 43, __, 23, 13.",
+      "prompt": "Find the missing number in this sequence: 58, __, 78, 88.",
       "options": [],
-      "answer": "33",
-      "workedSolution": "The sequence decreases by 10; the missing term is 33.",
+      "answer": "68",
+      "workedSolution": "The sequence increases by 10; the missing term is 68.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3995,7 +3995,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "33",
+        "canonicalAnswer": "68",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4038,10 +4038,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 70, __, 72, 73.",
+      "prompt": "Find the missing number in this sequence: 51, __, 49, 48.",
       "options": [],
-      "answer": "71",
-      "workedSolution": "The sequence increases by 1; the missing term is 71.",
+      "answer": "50",
+      "workedSolution": "The sequence decreases by 1; the missing term is 50.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4050,7 +4050,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "71",
+        "canonicalAnswer": "50",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4093,7 +4093,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 73, 74, 75, 76?",
+      "prompt": "Which rule fits the sequence 53, 54, 55, 56?",
       "options": [
         {
           "id": "a",
@@ -4161,7 +4161,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 36, 34, 32, 30?",
+      "prompt": "Which rule fits the sequence 56, 54, 52, 50?",
       "options": [
         {
           "id": "a",
@@ -4229,7 +4229,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 77, 82, 87, 92?",
+      "prompt": "Which rule fits the sequence 57, 62, 67, 72?",
       "options": [
         {
           "id": "a",
@@ -4297,7 +4297,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 68, 58, 48, 38?",
+      "prompt": "Which rule fits the sequence 52, 42, 32, 22?",
       "options": [
         {
           "id": "a",
@@ -4365,7 +4365,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 81, 82, 83, 84?",
+      "prompt": "Which rule fits the sequence 61, 62, 63, 64?",
       "options": [
         {
           "id": "a",
