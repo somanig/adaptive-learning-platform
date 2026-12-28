@@ -553,3 +553,33 @@ test.describe('targeted misconception re-check propagation', () => {
     expect(submittedCandidates[1]).toContain(misconceptionCode);
   });
 });
+
+
+test.describe('administrator governance and guardrail journey', () => {
+  test('admin can inspect safe defaults, RBAC audit surfaces and live guardrail tester', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('navigation', { name: 'Workspace selector' })
+      .getByRole('button', { name: 'Admin', exact: true }).click();
+
+    await expect(page.getByRole('heading', { name: 'Platform Governance & Verification', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Objective coverage by level & pathway', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '9-step recommendation simulator', exact: true })).toBeVisible();
+
+    await expect(page.getByRole('checkbox', { name: 'Disable student self-rating of mastery everywhere' })).toBeChecked();
+    await expect(page.getByRole('checkbox', { name: 'Show clear “Simulated AI / rule-based guidance” labels' })).toBeChecked();
+    await expect(page.getByRole('checkbox', { name: 'Show “Not MOE-approved or officially validated” disclaimer' })).toBeChecked();
+
+    const sections = page.getByRole('tablist', { name: 'Administrator governance sections' });
+    await sections.getByRole('tab', { name: 'RBAC & Audit Logs' }).click();
+    await expect(page.getByRole('heading', { name: 'Role-based access directory', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Governance audit log', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /AI provenance log/ })).toBeVisible();
+
+    await sections.getByRole('tab', { name: 'RTM & Gates (G1–G11)' }).click();
+    await expect(page.getByText(/requirements traceability/i)).toBeVisible();
+
+    await sections.getByRole('tab', { name: 'Live Guardrail Tester' }).click();
+    await expect(page.getByText(/Answer-Leak Guard/)).toBeVisible();
+    await expect(page.getByText(/Safety & PII Pre-Screen/)).toBeVisible();
+  });
+});
