@@ -140,7 +140,7 @@
       "hintLadder": {
         "L0": "The whole is 6.",
         "L1": "Start with 2.",
-        "L2": "Count four more to reach 6.",
+        "L2": "Use the whole and known part to find what is missing.",
         "L3": "2 + □ = 6."
       },
       "evaluator": {
@@ -184,8 +184,8 @@
       "hintLadder": {
         "L0": "7 is the whole.",
         "L1": "3 is one part.",
-        "L2": "The remaining part is 4.",
-        "L3": "3 + 4 = 7."
+        "L2": "Use the whole and known part to find the remaining part.",
+        "L3": "3 + □ = 7."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -316,7 +316,7 @@
       "hintLadder": {
         "L0": "The two parts are equal.",
         "L1": "Put both groups together.",
-        "L2": "3 and 3 make 6.",
+        "L2": "Join the two equal groups.",
         "L3": "3 + 3 = □."
       },
       "evaluator": {
@@ -360,7 +360,7 @@
       "hintLadder": {
         "L0": "The whole contains both parts.",
         "L1": "Join 4 and 2.",
-        "L2": "The total is 6.",
+        "L2": "Put the parts together.",
         "L3": "4 + 2 = □."
       },
       "evaluator": {
@@ -404,7 +404,7 @@
       "hintLadder": {
         "L0": "The whole is 7.",
         "L1": "5 are already in one group.",
-        "L2": "Only 2 more make 7.",
+        "L2": "Use the whole and known part to find what is missing.",
         "L3": "5 + □ = 7."
       },
       "evaluator": {
@@ -448,7 +448,7 @@
       "hintLadder": {
         "L0": "Think of 6 as the whole.",
         "L1": "One part is 1.",
-        "L2": "The other part is 5.",
+        "L2": "Find what completes the whole.",
         "L3": "1 + □ = 6."
       },
       "evaluator": {
@@ -492,8 +492,8 @@
       "hintLadder": {
         "L0": "The total is 7.",
         "L1": "One part is 2.",
-        "L2": "Find the number that is 5 more than 2? Instead count back 2 from 7.",
-        "L3": "7 − 2 = 5."
+        "L2": "Use subtraction to find the part that goes with 2 to make 7.",
+        "L3": "□ + 2 = 7."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -537,7 +537,7 @@
         "L0": "6 is the whole.",
         "L1": "The answer left over is 2.",
         "L2": "Find the part that was taken away.",
-        "L3": "4 + 2 = 6."
+        "L3": "□ + 2 = 6."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -681,8 +681,8 @@
       "hintLadder": {
         "L0": "Look for two parts that make the whole.",
         "L1": "Check the total of each pair.",
-        "L2": "The pair 3 and 4 makes 7.",
-        "L3": "adds_only_one_part"
+        "L2": "Add the two numbers in each pair and compare with 7.",
+        "L3": "Choose the pair that totals 7."
       },
       "evaluator": {
         "type": "exact_choice",
@@ -690,12 +690,13 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "choice"
+        "adds_only_one_part"
       ],
-      "representation": "Discriminates among close totals.",
+      "representation": "choice",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
+      "hintLeakReviewStatus": "pending",
+      "distinctnessNote": "Discriminates between pairs with nearby totals."
     },
     {
       "microTopicId": "sg-math-p1-number-bonds",
@@ -724,8 +725,8 @@
       "hintLadder": {
         "L0": "The whole set has 7 beads.",
         "L1": "None are in the cup.",
-        "L2": "All 7 are outside.",
-        "L3": "0 + 7 = 7."
+        "L2": "The whole is split into cup and outside groups.",
+        "L3": "0 + □ = 7."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -768,7 +769,7 @@
       "hintLadder": {
         "L0": "The whole is on the left.",
         "L1": "One part is 1.",
-        "L2": "The other part is 5.",
+        "L2": "Find the part that completes the whole.",
         "L3": "□ + 1 = 6."
       },
       "evaluator": {
@@ -812,7 +813,7 @@
       "hintLadder": {
         "L0": "The whole is 6.",
         "L1": "One part is 5.",
-        "L2": "Only one more is needed.",
+        "L2": "Look at the gap between 5 and 6.",
         "L3": "5 + □ = 6."
       },
       "evaluator": {
@@ -856,8 +857,8 @@
       "hintLadder": {
         "L0": "The whole is 7.",
         "L1": "The remaining part is 5.",
-        "L2": "The removed part is 2.",
-        "L3": "2 + 5 = 7."
+        "L2": "Use the whole and remaining part to identify what was removed.",
+        "L3": "□ + 5 = 7."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -900,7 +901,7 @@
       "hintLadder": {
         "L0": "Both boxes are parts.",
         "L1": "Join the two parts.",
-        "L2": "The whole is 6.",
+        "L2": "Use addition to find the whole.",
         "L3": "2 + 4 = □."
       },
       "evaluator": {
@@ -942,10 +943,10 @@
       "answer": "4",
       "workedSolution": "3 + 4 = 7.",
       "hintLadder": {
-        "L0": "Find the missing part that completes 7.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -986,10 +987,10 @@
       "answer": "2",
       "workedSolution": "4 + 2 = 6.",
       "hintLadder": {
-        "L0": "Identify the whole and known part.",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1030,10 +1031,10 @@
       "answer": "2",
       "workedSolution": "7 − 5 = 2.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1074,10 +1075,10 @@
       "answer": "5",
       "workedSolution": "3 + 2 = 5.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1131,10 +1132,10 @@
       "answer": "b",
       "workedSolution": "2 + 4 = 6.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "exact_choice",
@@ -1175,10 +1176,10 @@
       "answer": "6",
       "workedSolution": "6 + 1 = 7.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1219,10 +1220,10 @@
       "answer": "4",
       "workedSolution": "6 − 2 = 4.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1263,10 +1264,10 @@
       "answer": "5",
       "workedSolution": "6 − 5 = 1.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1307,10 +1308,10 @@
       "answer": "4",
       "workedSolution": "7 − 3 = 4.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1351,10 +1352,10 @@
       "answer": "3",
       "workedSolution": "4 + 3 = 7.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1395,10 +1396,10 @@
       "answer": "4",
       "workedSolution": "2 + 2 = 4.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1439,10 +1440,10 @@
       "answer": "2",
       "workedSolution": "5 + 2 = 7.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1483,10 +1484,10 @@
       "answer": "5",
       "workedSolution": "6 − 1 = 5.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1527,10 +1528,10 @@
       "answer": "4",
       "workedSolution": "3 + 4 = 7.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1571,10 +1572,10 @@
       "answer": "2",
       "workedSolution": "5 + 2 = 7.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1615,10 +1616,10 @@
       "answer": "2",
       "workedSolution": "6 − 4 = 2.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1659,10 +1660,10 @@
       "answer": "5",
       "workedSolution": "7 − 2 = 5.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1703,10 +1704,10 @@
       "answer": "6",
       "workedSolution": "0 + 6 = 6.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1747,10 +1748,10 @@
       "answer": "3",
       "workedSolution": "7 − 4 = 3.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1791,10 +1792,10 @@
       "answer": "3",
       "workedSolution": "3 + 3 = 6.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -1969,7 +1970,7 @@
       "hintLadder": {
         "L0": "All ducks make 6.",
         "L1": "1 is in the water.",
-        "L2": "The other 5 are on the grass.",
+        "L2": "Find the group in the other location.",
         "L3": "1 + □ = 6."
       },
       "evaluator": {
@@ -2101,8 +2102,8 @@
       "hintLadder": {
         "L0": "The whole set has 7 boxes.",
         "L1": "None are on the floor.",
-        "L2": "All 7 are on the shelf.",
-        "L3": "0 + 7 = 7."
+        "L2": "The whole is split between floor and shelf.",
+        "L3": "0 + □ = 7."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2277,7 +2278,7 @@
       "hintLadder": {
         "L0": "All 7 crayons are the whole.",
         "L1": "1 is broken.",
-        "L2": "The other 6 are unbroken.",
+        "L2": "The unbroken group is the other part.",
         "L3": "1 + □ = 7."
       },
       "evaluator": {
@@ -2365,8 +2366,8 @@
       "hintLadder": {
         "L0": "7 is the starting whole.",
         "L1": "4 leave the basket.",
-        "L2": "The remaining part is 3.",
-        "L3": "4 + 3 = 7."
+        "L2": "Use the starting whole and the part taken out to find what remains.",
+        "L3": "4 + □ = 7."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2453,8 +2454,8 @@
       "hintLadder": {
         "L0": "All shells make 7.",
         "L1": "The plain part is 5.",
-        "L2": "The other part is 2.",
-        "L3": "2 + 5 = 7."
+        "L2": "Identify the striped part as the other group.",
+        "L3": "□ + 5 = 7."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2585,8 +2586,8 @@
       "hintLadder": {
         "L0": "All stars are either on the window or wall.",
         "L1": "None are on the window.",
-        "L2": "All 6 are on the wall.",
-        "L3": "0 + 6 = 6."
+        "L2": "The wall group is the other part.",
+        "L3": "0 + □ = 6."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2629,7 +2630,7 @@
       "hintLadder": {
         "L0": "All 7 carriages make the whole.",
         "L1": "4 are passenger carriages.",
-        "L2": "The other 3 are not passenger carriages.",
+        "L2": "Find the part that is not in the passenger group.",
         "L3": "4 + □ = 7."
       },
       "evaluator": {
@@ -2673,7 +2674,7 @@
       "hintLadder": {
         "L0": "The whole garden group is 6.",
         "L1": "2 are white.",
-        "L2": "The remaining 4 are pink.",
+        "L2": "Find the other colour group.",
         "L3": "2 + □ = 6."
       },
       "evaluator": {
@@ -2715,10 +2716,10 @@
       "answer": "2",
       "workedSolution": "4 + 2 = 6.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2759,10 +2760,10 @@
       "answer": "2",
       "workedSolution": "5 + 2 = 7.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2803,10 +2804,10 @@
       "answer": "2",
       "workedSolution": "6 − 4 = 2.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2847,10 +2848,10 @@
       "answer": "6",
       "workedSolution": "3 + 3 = 6.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2891,10 +2892,10 @@
       "answer": "5",
       "workedSolution": "6 − 1 = 5.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2935,10 +2936,10 @@
       "answer": "5",
       "workedSolution": "5 + 2 = 7.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -2979,10 +2980,10 @@
       "answer": "4",
       "workedSolution": "7 − 3 = 4.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3023,10 +3024,10 @@
       "answer": "5",
       "workedSolution": "1 + 5 = 6.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3067,10 +3068,10 @@
       "answer": "7",
       "workedSolution": "0 + 7 = 7.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3124,10 +3125,10 @@
       "answer": "a",
       "workedSolution": "2 + 4 = 6.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "exact_choice",
@@ -3168,10 +3169,10 @@
       "answer": "4",
       "workedSolution": "6 − 2 = 4.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3212,10 +3213,10 @@
       "answer": "5",
       "workedSolution": "4 + 1 = 5.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3256,10 +3257,10 @@
       "answer": "4",
       "workedSolution": "7 − 4 = 3.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3300,10 +3301,10 @@
       "answer": "2",
       "workedSolution": "7 − 5 = 2.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3344,10 +3345,10 @@
       "answer": "2",
       "workedSolution": "5 + 2 = 7.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3388,10 +3389,10 @@
       "answer": "4",
       "workedSolution": "2 + 4 = 6.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3432,10 +3433,10 @@
       "answer": "6",
       "workedSolution": "7 − 1 = 6.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3476,10 +3477,10 @@
       "answer": "1",
       "workedSolution": "6 − 5 = 1.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3520,10 +3521,10 @@
       "answer": "3",
       "workedSolution": "7 − 4 = 3.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -3564,10 +3565,10 @@
       "answer": "3",
       "workedSolution": "3 + 3 = 6.",
       "hintLadder": {
-        "L0": "",
-        "L1": "",
-        "L2": "",
-        "L3": ""
+        "L0": "Identify the whole and the parts in the question.",
+        "L1": "Look for the total and the part that is already known.",
+        "L2": "Use the relationship between the whole and its two parts.",
+        "L3": "Write a number sentence with the whole and the known part."
       },
       "evaluator": {
         "type": "deterministic_numeric",
