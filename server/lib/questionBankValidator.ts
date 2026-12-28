@@ -101,6 +101,9 @@ export function mapApprovalToPublicationStatus(
 }
 
 export function deriveSourceProvenance(obj: LearningObjective): QuestionProvenanceType {
+  if (obj.authorId === 'ai_generated_question_bank') {
+    return 'ai_generated';
+  }
   if (obj.authorId === 'demo_author_seed') {
     return 'legacy_seed_curated';
   }
