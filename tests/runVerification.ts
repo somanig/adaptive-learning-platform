@@ -101,6 +101,30 @@ test('P6 Standard generated question banks are student-visible and server-evalua
 });
 
 // ---------------- Question publication safety contract ----------------
+test('server evaluation falls back to validated static P6 records when Firestore has no matching ID', async () => {
+  const corpus = getServerStaticFallbackCorpus();
+  const question = corpus.publicRecords.find((record) =>
+    record.objectiveId.startsWith('p6s_bank_') &&
+    record.purpose === 'guided_practice' &&
+    isQuestionEligibleForStudentDelivery(record),
+  );
+  if (!question) throw new Error('No generated P6 question available for fallback test.');
+  const confidential = corpus.confidentialById.get(question.questionId);
+  if (!confidential) throw new Error('Generated P6 confidential record is missing.');
+  const partialFirestore = {
+    sourceKind: 'firestore',
+    getPublicById: async () => null,
+  } as unknown as QuestionBankBackingStore;
+  const repository = new QuestionBankRepository({ store: partialFirestore });
+  const result = await repository.evaluateQuestionSubmission({
+    questionId: question.questionId,
+    rawInput: confidential.canonicalAnswer,
+    isSkipped: false,
+  });
+  assert.equal(result?.outcome, 'correct');
+  assert.equal(result?.source, 'static_fallback');
+});
+
 test('question policy: only active published non-quarantined records reach students', () => {
   const safeRecord = {
     questionId: 'synthetic_safe_question',
