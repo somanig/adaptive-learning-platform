@@ -182,43 +182,35 @@ test.describe('diagnostic to provisional SLP and next activity', () => {
       const form = page.locator('form:visible').first();
       if (await page.locator('form:visible').count() === 0) break;
 
-      const numericInput = form.locator('#diag-input:visible');
-      const fractionNumerator = form.locator('#diag-num:visible');
-      const genericInputs = form.locator('input:visible:not([type="hidden"])');
-      if (await numericInput.isVisible().catch(() => false)) {
-        await numericInput.fill('1');
-      } else if (await fractionNumerator.isVisible().catch(() => false)) {
-        await fractionNumerator.fill('1');
-        await form.locator('#diag-den:visible').fill('2');
-      } else if (await genericInputs.first().isVisible().catch(() => false)) {
-        await genericInputs.first().fill('1');
-      } else {
+      // Use stable locators and retry briefly across React question transitions.
+      // A locator containing :visible can become stale between isVisible() and fill().
+      const numericInput = form.locator('#diag-input');
+      const fractionNumerator = form.locator('#diag-num');
+      const fractionDenominator = form.locator('#diag-den');
+      const genericInputs = form.locator('input:not([type="hidden"])');
+      const tryFill = async (locator, value) => {
+        try {
+          await locator.waitFor({ state: 'visible', timeout: 2000 });
+          await locator.fill(value, { timeout: 2000 });
+          return true;
+        } catch {
+          return false;
+        }
+      };
+
+      let answered = await tryFill(numericInput, '1');
+      if (!answered && await tryFill(fractionNumerator, '1')) {
+        answered = await tryFill(fractionDenominator, '2');
+      }
+      if (!answered) {
+        answered = await tryFill(genericInputs.first(), '1');
+      }
+      if (!answered) {
         const optionButtons = form.getByRole('button').filter({
           hasNotText: /Continue|Finish & start learning|Not sure yet|Pause/,
         });
-        const visibleOption = optionButtons.first();
-        if (await visibleOption.isVisible().catch(() => false)) {
-          await visibleOption.click();
-        } else {
-          await expect.poll(async () => ({
-            numeric: await numericInput.isVisible().catch(() => false),
-            fraction: await fractionNumerator.isVisible().catch(() => false),
-            generic: await genericInputs.first().isVisible().catch(() => false),
-            option: await visibleOption.isVisible().catch(() => false),
-          }), { timeout: 5000 }).not.toEqual({
-            numeric: false, fraction: false, generic: false, option: false,
-          });
-          if (await numericInput.isVisible().catch(() => false)) {
-            await numericInput.fill('1');
-          } else if (await fractionNumerator.isVisible().catch(() => false)) {
-            await fractionNumerator.fill('1');
-            await form.locator('#diag-den:visible').fill('2');
-          } else if (await genericInputs.first().isVisible().catch(() => false)) {
-            await genericInputs.first().fill('1');
-          } else {
-            await visibleOption.click();
-          }
-        }
+        await optionButtons.first().waitFor({ state: 'visible', timeout: 5000 });
+        await optionButtons.first().click();
       }
 
       await form.getByRole('button', { name: /Continue|Finish & start learning/ }).click();
