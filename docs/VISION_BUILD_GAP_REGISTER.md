@@ -347,3 +347,21 @@ A controlling execution roadmap has been added without replacing Workspace 00 or
 **Architecture reconciliation:** The roadmap records Firebase/Firestore as the active working implementation direction following the later Google AI Studio/Firebase implementation and the product owner's 28 December instruction to proceed assuming approval. It does not claim that WS01 v1.0 has already been formally superseded. Hosting and API runtime remain unresolved; no production deployment, paid service, production rules deployment or real-child-data use is authorised.
 
 The roadmap is a working execution baseline, not a claim that any additional capability has been implemented or verified.
+
+
+## 10.10 Exact diagnostic and lesson session snapshot implementation
+
+**Implementation branch:** `fix/exact-session-recovery`  
+**Roadmap sequence:** Master Development Roadmap §7 Sequence 1  
+**Status at documentation update:** Code changes and deterministic tests added in the same pull request; CI verification pending.
+
+| Area | Implementation added | Verification boundary |
+|---|---|---|
+| Diagnostic task identity | Save ordered question ID, immutable task-version ID, objective ID and broad/targeted stage for every selected task. Restore the exact sequence from published questions. | If any exact question/version is unavailable, show a safe fresh-activity path; do not substitute another question. |
+| Diagnostic in-progress state | Save/restore current index, current input draft, retry count, uncertainty count, delivery timestamp, break prompt state and the session's completed-answer summary. | Previously submitted learning evidence continues through the existing attempt/progress persistence path; pause itself creates no evidence. |
+| Lesson question identity | Save/restore the active question ID and task-version ID. Resume only when that exact published version can be retrieved. | Legacy practice-stage sessions without exact identity, or versions no longer available, fail safely instead of silently selecting a new question. |
+| Lesson interaction state | Save/restore input draft, revealed safe hints, retries, submitted feedback state, exposed question IDs, variant-family history, formats and session counters. | Does not claim cross-device/live Firestore behaviour until rules and persistence are tested in an emulator or authorised test environment. |
+| Cloud contract | Extend the shared LearningSession type and Firestore save/load/paused-session mapping with bounded snapshot fields. Extend source Firestore rules to allow and bound the new fields. | Firestore rules remain source-only and have not been deployed. No live writes or real learner data. |
+| Regression tests | Add deterministic tests for ordered exact diagnostic restoration, task-version mismatch rejection and safe handling of legacy snapshots. | Automated CI result on the exact PR head is pending. |
+
+**Remaining work after this implementation slice:** verify CI on the exact PR head; add emulator-based Firestore rule/round-trip tests if the existing test environment supports them without production deployment; inspect all session writers for compatibility; then proceed to the complete synthetic student learning journey (Roadmap Sequence 2).
