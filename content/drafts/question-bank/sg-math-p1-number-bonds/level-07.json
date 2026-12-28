@@ -309,10 +309,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; each hint must preserve the answer.",
       "format": "numeric_input",
-      "prompt": "Complete: 8 − 1 = 2 + □.",
+      "prompt": "Complete: 9 − 2 = 3 + □.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "8 − 1 = 7, and 2 + 5 = 7.",
+      "answer": "4",
+      "workedSolution": "9 − 2 = 7, and 3 + 4 = 7.",
       "hintLadder": {
         "L0": "Identify the whole and the parts in the question.",
         "L1": "Look for the total and the parts that are already known.",
@@ -321,7 +321,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
