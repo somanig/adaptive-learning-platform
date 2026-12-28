@@ -294,3 +294,13 @@ The draft covers (1) sharing a total among a known number of recipients, (2) mak
 All ten level files were retrieved. Each contains 80 questions and exactly 20 per purpose. Each level has 80 unique normalized prompts. Deterministic checks verified share-size/group-count answers, multiplication-check keys, unique option labels, evaluator agreement and unassisted policies. No errors were found in this focused pass. The repository Bun validator, semantic near-duplicate review, independent educator review and publication sign-off remain outstanding. All 800 remain unpublished drafts.
 
 **Cumulative first-pass P1 corpus: 12,000 unpublished drafts across 15 microtopics (150 level files).** The published/eligible catalogue remains 43.
+
+
+## 18. New production priority: P6 first; 800-question level/purpose structure — 28 December 2026, 19:05 SGT
+
+
+The user has redirected the authoring sequence to complete P6 Standard and Foundation before returning to lower primary. This supersedes the earlier 3-band/5,520 planning estimate: the operative production unit is now 10 internal difficulty levels × 20 questions × 4 purposes = 800 drafts per microtopic. P6 has 23 official-syllabus-aligned taxonomy microtopics (14 Standard, 9 Foundation), for an official-scope target of 18,400 drafts. One P6 microtopic is complete (800); 22 remain (17,600). See `docs/P6_QUESTION_BANK_RESEARCH_AND_COVERAGE_MAP.md` for the complete topic order, source hierarchy, scope safeguards and status.
+
+The first P6 bank, `p6s-fraction-division`, contains 800 drafts across ten levels. Focused validation passed for counts, normalized prompt uniqueness, answer/evaluator agreement, reciprocal-option keys, proper-fraction operand scope and denominators ≤12 (the latter is an authoring calibration, not a stated current MOE limit). Full repository validation and independent review remain outstanding. All 800 are unpublished.
+
+Cross-grade draft count at this checkpoint: 13,200 (P1 12,400 including a 400-question partial P1 Money bank; P6 800). Eligible published catalogue remains 43.
