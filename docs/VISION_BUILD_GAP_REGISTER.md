@@ -519,3 +519,10 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Browser test covers report preparation and non-submission disclosure.
 
 **Boundary:** this is a manual feedback handoff, not a hosted ticketing or feedback backend. A build/version identifier and a secure central feedback service remain future work if needed.
+
+
+## 10.24 Synthetic cloud learner identity privacy (PR #48 in progress)
+
+- Cloud demo learner alias is now a fixed non-identifying label rather than the signed-in user's first name.
+- Adds a deterministic regression test.
+- This reduces unnecessary personal data in learner records; it does not remove the need for a privacy review of account metadata, logs, retention and test environment isolation.
