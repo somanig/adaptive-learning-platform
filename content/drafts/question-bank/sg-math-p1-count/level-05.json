@@ -3448,10 +3448,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A garden has 3 rows of 12 plants. How many plants are there?",
+      "prompt": "A set of 45 shells is spread into a spiral on a mat. How many shells are still in the set?",
       "options": [],
-      "answer": "36",
-      "workedSolution": "12 + 12 + 12 = 36 plants.",
+      "answer": "45",
+      "workedSolution": "Spreading the shells into a new arrangement does not change the number. There are still 45 shells.",
       "hintLadder": {
         "L0": "Choose a systematic way to organise the set.",
         "L1": "Count every group and any loose objects.",
@@ -3460,13 +3460,13 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "36"
+        "canonicalAnswer": "45"
       },
       "misconceptionTags": [
-        "retrieval_array"
+        "retrieval_cardinality"
       ],
-      "representation": "three rows",
-      "distinctnessNote": "Delayed row count.",
+      "representation": "spiral shell arrangement",
+      "distinctnessNote": "Tests conservation of quantity.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -4204,10 +4204,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A library has 14 books on one shelf and 14 on another. How many books are there?",
+      "prompt": "A book trolley holds 28 books. The books are moved from two shelves onto the trolley. How many books are still in the collection?",
       "options": [],
       "answer": "28",
-      "workedSolution": "14 + 14 = 28 books.",
+      "workedSolution": "Moving the books does not change the collection size. There are still 28 books.",
       "hintLadder": {
         "L0": "Choose a systematic way to organise the set.",
         "L1": "Count every group and any loose objects.",
@@ -4219,10 +4219,10 @@
         "canonicalAnswer": "28"
       },
       "misconceptionTags": [
-        "retrieval_locations"
+        "retrieval_cardinality"
       ],
-      "representation": "two shelves",
-      "distinctnessNote": "Delayed location count.",
+      "representation": "book trolley",
+      "distinctnessNote": "Tests that moving objects does not change their number.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
