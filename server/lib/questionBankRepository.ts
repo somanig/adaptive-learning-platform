@@ -834,7 +834,10 @@ export class FirestoreQuestionBankStore implements QuestionBankBackingStore {
           this.db.collection(QUESTION_BANK_COLLECTIONS.validation).doc(qId),
           stripUndefinedFirestoreFields(bundle.validationRecord),
         );
-        batch.set(this.db.collection(QUESTION_BANK_COLLECTIONS.versions).doc(versionDocId), nextVersion);
+        batch.set(
+          this.db.collection(QUESTION_BANK_COLLECTIONS.versions).doc(versionDocId),
+          stripUndefinedFirestoreFields(nextVersion),
+        );
         opCount += 4;
         updatedCount += 1;
       }
