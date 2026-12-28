@@ -17,12 +17,12 @@ MOE defines 8 P6 Standard syllabus topics and 9 P6 Foundation syllabus topics. T
 | Order | Pathway | Microtopic key | Official MOE topic ID | Coverage focus | Status |
 |---:|---|---|---|---|---|
 | 1 | Standard | `p6-fraction-divide` | `moe25_p6s_frac_1` | Proper fraction ÷ whole; whole/proper fraction ÷ proper fraction | **800 drafts complete** |
-| 2 | Standard | `p6-ratio-basics` | `moe25_p6s_ratio_1` | (a:b), (a:b:c), interpretation, equivalent ratios, simplest form | Pending |
-| 3 | Standard | `p6-ratio-sharing` | `moe25_p6s_ratio_1` | Total parts, one-part value, sharing quantities in a ratio | Pending |
-| 4 | Standard | `p6-ratio-relations` | `moe25_p6s_ratio_1` | Ratios from quantities, missing equivalent-ratio terms, fraction–ratio relationship | Pending |
-| 5 | Standard | `p6-percentage-reverse` | `moe25_p6s_pct_1` | Find the whole from a part and percentage | Pending |
-| 6 | Standard | `p6-percentage-change` | `moe25_p6s_pct_1` | Percentage increase/decrease and reference-whole selection | Pending |
-| 7 | Standard | `p6-algebra-unknown` | `moe25_p6s_alg_1` | Letters as unknowns; expression notation and interpretation | Pending |
+\| 2 | Standard | `p6-ratio-basics` | `moe25_p6s_ratio_1` | (a:b), (a:b:c), interpretation, equivalent ratios, simplest form | 800 drafts complete\ |
+\| 3 | Standard | `p6-ratio-sharing` | `moe25_p6s_ratio_1` | Total parts, one-part value, sharing quantities in a ratio | 800 drafts complete\ |
+\| 4 | Standard | `p6-ratio-relations` | `moe25_p6s_ratio_1` | Ratios from quantities, missing equivalent-ratio terms, fraction–ratio relationship | 800 drafts complete\ |
+\| 5 | Standard | `p6-percentage-reverse` | `moe25_p6s_pct_1` | Find the whole from a part and percentage | 800 drafts complete\ |
+\| 6 | Standard | `p6-percentage-change` | `moe25_p6s_pct_1` | Percentage increase/decrease and reference-whole selection | 800 drafts complete\ |
+\| 7 | Standard | `p6-algebra-unknown` | `moe25_p6s_alg_1` | Letters as unknowns; expression notation and interpretation | 800 drafts complete\ |
 | 8 | Standard | `p6-algebra-simplify` | `moe25_p6s_alg_1` | Simplify simple linear expressions without brackets; substitution | Pending |
 | 9 | Standard | `p6-algebra-equations` | `moe25_p6s_alg_1` | Simple linear equations with whole-number coefficients; substitution check | Pending |
 | 10 | Standard | `p6-circle` | `moe25_p6s_av_1` | Radius/diameter, circle area and circumference | Pending |
@@ -40,7 +40,7 @@ MOE defines 8 P6 Standard syllabus topics and 9 P6 Foundation syllabus topics. T
 | 22 | Foundation | `p6f-pie` | `moe25_p6f_stat_1` | Reading and interpreting pie-chart data | Pending |
 | 23 | Foundation | `p6f-average` | `moe25_p6f_stat_2` | Mean, total, number of data and missing-value relationships | Pending |
 
-**P6 official-scope target:** 23 × 800 = **18,400 draft questions**. One microtopic is complete (800); 22 microtopics remain (17,600). Two separate P6 textbook-supported extension candidates (financial mathematics extensions and data-representation extensions) are excluded from the official-scope target and must never be labelled MOE outcomes.
+**P6 official-scope target:** 23 × 800 = **18,400 draft questions**. Seven microtopics are complete (5,600); 16 microtopics remain (12,800). Two separate P6 textbook-supported extension candidates (financial mathematics extensions and data-representation extensions) are excluded from the official-scope target and must never be labelled MOE outcomes.
 
 ## Research and source hierarchy
 
@@ -60,7 +60,7 @@ MOE defines 8 P6 Standard syllabus topics and 9 P6 Foundation syllabus topics. T
 
 ## Completed P6 batch
 
-### P6 Standard — Fraction division
+### P6 Standard — Fraction division, ratio, percentage and algebra introduction
 
 Repository path: `content/drafts/question-bank/p6s-fraction-division/level-01.json` through `level-10.json`.
 
@@ -74,8 +74,8 @@ Repository path: `content/drafts/question-bank/p6s-fraction-division/level-01.js
 ## Running progress totals at this checkpoint
 
 - P1: 12,000 drafts across 15 completed microtopics, plus 400 drafts (levels 1–5) in the P1 money microtopic.
-- P6: 800 drafts in one completed P6 Standard microtopic.
-- **All-grade draft total currently recorded: 13,200.**
+- P6: 5,600 drafts across seven completed P6 Standard microtopics.
+- **All-grade draft total currently recorded: 18,000.**
 - Eligible published/student-deliverable baseline remains 43. Draft counts do not change that baseline.
 
 
@@ -120,3 +120,19 @@ The following research map combines the exact MOE outcome statements with second
 - [iSchool Foundation curriculum](https://ischool.com.sg/curriculum), [Mini Mathematics Foundation overview](https://www.minimathematics.com/primary/6-foundation), [SG Study Buddy Foundation overview](https://www.sgstudybuddy.com/p6/syllabus), and [IXL Singapore P6 standards](https://sg.ixl.com/standards/maths/primary-6) — cross-checks for Foundation subskills and task formats.
 
 **Version warning:** IXL's public Singapore P6 standards page contains legacy 2006 alignment material and older topics such as Speed/Nets/Pie Charts in Standard. It is used only as a subskill discovery aid. It must not override the current MOE 2021 syllabus updated October 2025. Similarly, old school notes and exam-paper sites may include 2013-syllabus questions; each item must be screened against the current P6 pathway and official outcome before authoring.
+
+
+### Additional completed P6 Standard banks
+
+All the following banks contain 800 unpublished drafts each (10 levels × 20 per purpose), and all ten level files per bank were retrieved for focused validation.
+
+- **Ratio notation and equivalence** — `p6-ratio-basics`; MOE outcomes 1.1, 1.2 and 1.4. Covers ordered (a:b) and (a:b:c), whole-number interpretation, equivalent scaling, simplest form and equivalence-error reasoning.
+- **Ratio sharing** — `p6-ratio-sharing`; MOE outcome 1.3. Covers total parts, one-part value, two-/three-part shares, recovering totals from known shares and verification that shares sum to the whole.
+- **Ratio relationships** — `p6-ratio-relations`; MOE outcomes 1.5–1.7. Covers ratios from two/three quantities, missing equivalent-ratio terms, ratio-to-part/whole fraction and fraction-to-part/rest ratio.
+- **Reverse percentage** — `p6-percentage-reverse`; MOE outcome 1.1. Covers known part/percentage to unknown whole, context interpretation and reverse-operation reasoning.
+- **Percentage change** — `p6-percentage-change`; MOE outcome 1.2. Covers absolute increase/decrease, percentage increase/decrease and use of the original amount as the reference whole.
+- **Algebra unknowns** — `p6-algebra-unknown`; MOE outcomes 1.1–1.2. Covers letters as unknown numbers, translating simple verbal operations to notation, interpreting expressions, distinguishing expressions from equations and multiplication/division notation misconceptions. No brackets, expansion, negative coefficients or fractional coefficients are introduced.
+
+Focused validation for each of these six banks found 80 items per level, exactly 20 per purpose, 80 unique normalized prompts per level, and correct answer/evaluator keys. For ratio banks, deterministic checks verified ratio order, common-factor simplification, scale factors, equal-part sharing and fraction/ratio conversion. For percentage banks, checks verified reverse-whole calculations, percentage-change arithmetic and original-base selection. For algebra, checks verified all multiple-choice keys and distinct options. These focused checks are not a substitute for repository validation or educator review.
+
+**P6 completion now: 7 of 23 microtopics (5,600 drafts); 16 remain (12,800 drafts).**
