@@ -2886,8 +2886,8 @@
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
-        "L2": "For percentage change, divide the difference by the original amount and multiply by 100.",
-        "L3": "Check that you used the original amount as the reference whole and label the result with %."
+        "L2": "Subtract the new amount from the original amount to find how many units were lost.",
+        "L3": "Check the subtraction by adding the decrease to the new amount. The total should be the original amount."
       },
       "evaluator": {
         "type": "deterministic_numeric",
