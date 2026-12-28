@@ -257,6 +257,32 @@ test('slp: unresolved contradictory evidence prevents moderate or strong confide
   assert.equal(p.confidence, 'low');
 });
 
+test('question evaluation: carries only explicit task-mapped misconception rechecks', async () => {
+  const question = defaultQuestionRepository.listEligibleSync({ level: 'P5', pathway: 'Standard' })[0];
+  assert.ok(question, 'Expected a synthetic eligible question fixture');
+  const adapter = {
+    queryPublic: async () => ({ items: [], totalMatched: 0, pageSize: 0, nextCursor: null, hasMore: false, source: 'injected_store' as const }),
+    evaluateAnswer: async () => ({
+      outcome: 'correct' as const,
+      verified: true,
+      score: 1,
+      normalizedValue: '1',
+      feedback: 'Correct.',
+      misconceptionCode: '',
+      resolvedMisconceptionIndexes: [0, 1, -1, 99],
+      tutorNote: '',
+      workingSummary: '',
+      keyTakeaway: '',
+      correctOptionId: null,
+      evaluatorVersion: 'test-v1',
+      source: 'injected_store' as const,
+    }),
+  } as unknown as QuestionBankClientAdapter;
+  const repository = new QuestionRepository({ adapter });
+  const result = await repository.evaluateSubmittedAnswer({ question, rawInput: '1', isSkipped: false });
+  assert.deepEqual(result.resolvedMisconceptionIndexes, [0, 1]);
+});
+
 test('slp: unrelated independent success does not clear a misconception hypothesis; explicit re-check can', () => {
   let p = updateObjectiveLearningState({
     existing: undefined,

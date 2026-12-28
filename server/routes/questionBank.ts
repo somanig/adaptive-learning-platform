@@ -703,6 +703,11 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
       const questionId = typeof body.questionId === 'string' ? body.questionId.trim() : '';
       const rawInput = typeof body.rawInput === 'string' ? body.rawInput : '';
       const isSkipped = Boolean(body.isSkipped);
+      const misconceptionCodesToRecheck = Array.isArray(body.misconceptionCodesToRecheck)
+        ? body.misconceptionCodesToRecheck
+            .slice(0, 8)
+            .map((code) => typeof code === 'string' && code.length <= 128 ? code : '')
+        : [];
 
       if (!VALID_ID_RE.test(questionId)) {
         next(new ApiError(400, 'INVALID_QUESTION_ID', 'Malformed questionId in evaluation request.'));
@@ -719,6 +724,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         questionId,
         rawInput,
         isSkipped,
+        misconceptionCodesToRecheck,
         allowUnpublished: reviewerAllowed,
       });
 

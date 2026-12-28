@@ -410,7 +410,7 @@ The roadmap is a working execution baseline, not a claim that any additional cap
 
 **Implementation branch:** `fix/slp-contradiction-and-objective-priority`  
 **Roadmap sequence:** Master Development Roadmap §7 Sequence 3  
-**Status:** In development; PR and exact-head CI pending.
+**Status:** Merged in PR #30; exact-head CI passed. PR #30 established the engine contract and objective-first behaviour. The application wiring is implemented in PR #33 using opaque match indexes; no confidential misconception mapping is returned to the client.
 
 | Area | Finding / change | Acceptance test |
 |---|---|---|
@@ -418,3 +418,19 @@ The roadmap is a working execution baseline, not a claim that any additional cap
 | Objective-first adaptation | The recommendation scorer added a large fixed boost for objectives with any published question. That availability boost could outrank a higher-priority learner need and divert the learner to a different objective. | A target with an unresolved misconception remains the selected objective even when its question pool is empty and another objective has published content. The selected objective may return a content-unavailable fallback rather than silently switching objectives. |
 
 **Safety and verification boundary:** Synthetic progress fixtures only. No real learner data, Firestore writes, rules deployment, production hosting or paid services. Passing tests will establish deterministic engine behaviour, not curriculum effectiveness or live question-bank readiness.
+
+
+## 10.14 Wiring task-provenanced misconception re-checks into the learner journey
+
+**Implementation branch:** `feat/wire-targeted-misconception-rechecks`  
+**Roadmap sequence:** Master Development Roadmap §7 Sequence 3  
+**Status:** In development; exact-head CI pending. The API returns only opaque indexes into caller-supplied candidate hypotheses, not confidential misconception identifiers.
+
+| Area | Implementation | Acceptance / boundary |
+|---|---|---|
+| Task-to-misconception provenance | The server compares the learner's existing hypothesis candidates against the confidential question mapping only after a correct, non-skipped independent-check, transfer or retention evaluation. It returns bounded indexes into the submitted candidate list, never the confidential code list itself. | Client does not infer codes from the answer or expose them in student-facing copy. |
+| SLP integration | Lesson attempt payload maps verified indexes back to the learner's existing hypotheses and passes only those matched codes into `updateObjectiveLearningState`; the engine still requires a correct unassisted independent attempt before clearing them. | Guided, hinted, incorrect, skipped, invalid and unavailable responses cannot clear hypotheses. Diagnostic responses cannot clear them. |
+| Fallback behaviour | Static fallback evaluation returns no re-check codes because it has no separately verified confidential mapping. | A fallback task cannot silently clear a stored misconception. |
+| Verification | Added a deterministic verification test for propagation and sanitisation of opaque match indexes; existing engine tests cover exact-code clearing and unrelated-success preservation. | CI must pass on the exact PR head. Server-backed live Firestore evaluation and real learner data remain untested and out of scope. |
+
+**Remaining follow-up:** Validate the server response contract against the question-bank repository using an isolated test store, then run a synthetic longitudinal learner journey in which a misconception is observed, a matching independent task is delivered, and only its correct unassisted response clears the hypothesis. Do not use real learner data or deploy production services.

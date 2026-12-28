@@ -117,6 +117,8 @@ export interface StudentAnswerEvaluationOutput {
   normalizedValue: string;
   feedback: string;
   misconceptionCode: string;
+  /** Opaque indexes into the learner's supplied hypothesis candidates. */
+  resolvedMisconceptionIndexes?: number[];
   tutorNote: string;
   workingSummary: string;
   keyTakeaway: string;
@@ -133,6 +135,7 @@ export interface QuestionBankClientAdapter {
     questionId: string;
     rawInput: string;
     isSkipped: boolean;
+    misconceptionCodesToRecheck?: string[];
   }): Promise<StudentAnswerEvaluationOutput | null>;
 }
 
@@ -603,6 +606,7 @@ export function createHttpQuestionBankAdapter(
       questionId,
       rawInput,
       isSkipped,
+      misconceptionCodesToRecheck = [],
     }): Promise<StudentAnswerEvaluationOutput | null> {
       const makeUnavailable = (
         unavailableReason: EvaluationUnavailableReason,
@@ -615,6 +619,7 @@ export function createHttpQuestionBankAdapter(
         normalizedValue: '',
         feedback,
         misconceptionCode: '',
+        resolvedMisconceptionIndexes: [],
         tutorNote: '',
         workingSummary: '',
         keyTakeaway: '',
@@ -635,7 +640,7 @@ export function createHttpQuestionBankAdapter(
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ questionId, rawInput, isSkipped }),
+          body: JSON.stringify({ questionId, rawInput, isSkipped, misconceptionCodesToRecheck: misconceptionCodesToRecheck.slice(0, 8) }),
         });
 
         if (!res.ok) {
@@ -654,6 +659,7 @@ export function createHttpQuestionBankAdapter(
               normalizedValue: '',
               feedback: msg,
               misconceptionCode: '',
+              resolvedMisconceptionIndexes: [],
               tutorNote: '',
               workingSummary: '',
               keyTakeaway: '',
@@ -688,6 +694,9 @@ export function createHttpQuestionBankAdapter(
           normalizedValue: body.normalizedValue,
           feedback: body.feedback,
           misconceptionCode: body.misconceptionCode,
+          resolvedMisconceptionIndexes: Array.isArray(body.resolvedMisconceptionIndexes)
+            ? body.resolvedMisconceptionIndexes.filter((index): index is number => Number.isInteger(index) && index >= 0 && index < 8).slice(0, 8)
+            : [],
           tutorNote: body.tutorNote,
           workingSummary: body.workingSummary,
           keyTakeaway: body.keyTakeaway,
@@ -983,6 +992,7 @@ export class QuestionRepository {
     question: StudentDeliveredQuestion;
     rawInput: string;
     isSkipped: boolean;
+    misconceptionCodesToRecheck?: string[];
   }): Promise<StudentAnswerEvaluationOutput> {
     // A skip is a neutral learner choice, not an answer-evaluation request.
     // It must remain available even when the remote evaluator is unavailable.
@@ -995,6 +1005,7 @@ export class QuestionRepository {
         feedback:
           'No problem — skipping is always fine. We will keep this idea open for when you are ready.',
         misconceptionCode: '',
+        resolvedMisconceptionIndexes: [],
         tutorNote: '',
         workingSummary: '',
         keyTakeaway: '',
@@ -1016,6 +1027,7 @@ export class QuestionRepository {
         normalizedValue: '',
         feedback: 'This question is currently unavailable.',
         misconceptionCode: '',
+        resolvedMisconceptionIndexes: [],
         tutorNote: '',
         workingSummary: '',
         keyTakeaway: '',
@@ -1031,10 +1043,16 @@ export class QuestionRepository {
           questionId: params.question.questionId,
           rawInput: params.rawInput,
           isSkipped: params.isSkipped,
+          misconceptionCodesToRecheck: (params.misconceptionCodesToRecheck ?? []).slice(0, 8),
         });
         if (remoteEval) {
           return {
             ...remoteEval,
+            resolvedMisconceptionIndexes: Array.isArray(remoteEval.resolvedMisconceptionIndexes)
+              ? remoteEval.resolvedMisconceptionIndexes
+                  .filter((index): index is number => Number.isInteger(index) && index >= 0 && index < 8)
+                  .slice(0, 8)
+              : [],
             verified:
               remoteEval.outcome !== 'unavailable' && (remoteEval.verified ?? true),
           };

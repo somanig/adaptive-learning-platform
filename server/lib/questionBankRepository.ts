@@ -973,6 +973,7 @@ export class QuestionBankRepository {
     questionId: string;
     rawInput: string;
     isSkipped: boolean;
+    misconceptionCodesToRecheck?: string[];
     allowUnpublished?: boolean;
   }): Promise<{
     found: boolean;
@@ -981,6 +982,8 @@ export class QuestionBankRepository {
     normalizedValue: string;
     feedback: string;
     misconceptionCode: string;
+    /** Indexes into caller-supplied candidate codes that this task explicitly re-checks. */
+    resolvedMisconceptionIndexes: number[];
     tutorNote: string;
     workingSummary: string;
     keyTakeaway: string;
@@ -1017,6 +1020,17 @@ export class QuestionBankRepository {
         feedback: evalRes.feedback,
         misconceptionCode:
           evalRes.outcome === 'correct' ? '' : matchedOption?.misconceptionCode ?? '',
+        // Return only indexes into the caller's existing hypotheses, never the
+        // confidential task mapping itself. This avoids disclosing internal codes.
+        resolvedMisconceptionIndexes:
+          evalRes.outcome === 'correct' &&
+          !params.isSkipped &&
+          ['independent_check', 'transfer', 'retention_check'].includes(pubLookup.item.purpose)
+            ? (params.misconceptionCodesToRecheck ?? [])
+                .slice(0, 8)
+                .map((code, index) => code.length > 0 && confidential.misconceptionIds.includes(code) ? index : -1)
+                .filter((index) => index >= 0)
+            : [],
         tutorNote: matchedOption?.simulatedTutorNote ?? confidential.explanation,
         workingSummary: confidential.workedSolution,
         keyTakeaway: confidential.keyTakeaway,
@@ -1042,6 +1056,8 @@ export class QuestionBankRepository {
       normalizedValue: fallbackEval.normalizedValue,
       feedback: fallbackEval.feedback,
       misconceptionCode: fallbackEval.misconceptionCode,
+      // Static fallback records do not carry a separately verified confidential mapping.
+      resolvedMisconceptionIndexes: [],
       tutorNote: fallbackEval.tutorNote,
       workingSummary: fallbackEval.workingSummary,
       keyTakeaway: fallbackEval.keyTakeaway,
