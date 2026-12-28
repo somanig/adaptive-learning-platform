@@ -545,6 +545,8 @@ export function selectDiagnosticFromEligiblePool(
 export interface BrowserHttpAdapterOptions {
   baseUrl?: string;
   getAuthToken?: () => Promise<string | null> | string | null;
+  /** Explicit CI-only switch for browser fixtures that intercept the evaluator endpoint. */
+  allowAnonymousEvaluationForTests?: boolean;
   fetchImpl?: typeof fetch;
 }
 
@@ -634,7 +636,7 @@ export function createHttpQuestionBankAdapter(
       } catch {
         authToken = null;
       }
-      if (!authToken) {
+      if (!authToken && !options.allowAnonymousEvaluationForTests) {
         return makeUnavailable(
           'auth_required',
           'Please sign in with a verified account before checking an answer. Your learning progress has not been changed.',
@@ -652,7 +654,7 @@ export function createHttpQuestionBankAdapter(
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${authToken}`,
+            ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
           },
           body: JSON.stringify({ questionId, rawInput, isSkipped, misconceptionCodesToRecheck: misconceptionCodesToRecheck.slice(0, 8) }),
         });
