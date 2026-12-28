@@ -553,3 +553,32 @@ test.describe('targeted misconception re-check propagation', () => {
     expect(submittedCandidates[1]).toContain(misconceptionCode);
   });
 });
+
+
+test.describe('parent learning-summary journey', () => {
+  test('parent can inspect evidence-aware learning summary and pause or restore synthetic demo consent', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('navigation', { name: 'Workspace selector' })
+      .getByRole('button', { name: 'Parent', exact: true }).click();
+
+    await expect(page.getByRole('heading', { name: 'Guardian Learning Summary', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Observed evidence map', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Consent & context controls', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Observed topic progress', exact: true })).toBeVisible();
+
+    // The parent view must distinguish observed evidence from adaptive suggestions
+    // and must not present a global learner score or peer ranking.
+    await expect(page.getByText(/Separate from observed evidence/)).toBeVisible();
+    await expect(page.getByText(/without grades, rankings, or raw confidence scores/)).toBeVisible();
+
+    const consentPanel = page.locator('section').filter({
+      has: page.getByRole('heading', { name: 'Consent & context controls', exact: true }),
+    }).first();
+    await expect(consentPanel.getByText(/Active/)).toBeVisible();
+    await consentPanel.getByRole('button', { name: 'Revoke', exact: true }).click();
+    await expect(consentPanel.getByText(/Revoked \(paused\)/)).toBeVisible();
+
+    await consentPanel.getByRole('button', { name: 'Restore', exact: true }).click();
+    await expect(consentPanel.getByText(/Active/)).toBeVisible();
+  });
+});
