@@ -37,12 +37,15 @@ test.describe('workspace navigation smoke checks', () => {
     for (const workspace of workspaces) {
       const button = navigation.getByRole('button', { name: workspace, exact: true });
       await button.click();
-      await expect(button).toHaveAttribute('aria-current', 'page');
       await expect(navigation).toBeHidden();
-      if (workspace !== 'Admin') {
-        await menuToggle.click();
-        await expect(navigation).toBeVisible();
-      }
+
+      // The mobile menu unmounts when closed, so reopen it before checking
+      // the selected workspace's aria-current state.
+      await menuToggle.click();
+      await expect(navigation).toBeVisible();
+      await expect(
+        navigation.getByRole('button', { name: workspace, exact: true }),
+      ).toHaveAttribute('aria-current', 'page');
     }
 
     await expect(page.locator('main')).toBeVisible();
