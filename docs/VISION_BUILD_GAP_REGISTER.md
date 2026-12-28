@@ -548,3 +548,32 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Unit tests cover development fallback, separate staging config and invalid/incomplete config.
 
 **Boundary:** no staging Firebase project or credentials have been provisioned, no OAuth domains have been changed, and no rules have been deployed. Emulator authorization tests and isolated staging validation remain release blockers.
+
+
+---
+
+## Current GitHub checkpoint — 28 December 2026
+
+This checkpoint is additive and does not erase earlier gap history.
+
+### Newly evidenced / improved (merged)
+
+- **Question-bank coverage and adaptive recommendation proof — PR #67 merged.** Evidence improves visibility of available question-bank coverage and recommendation behaviour for synthetic friend-testing scenarios. It does not prove full curriculum coverage, content correctness across all grades or real-world learning effectiveness.
+- **Firestore Emulator security regression tests — PR #61 merged.** Checked-in Firestore rules have automated emulator-backed regression coverage. This does not prove production Firebase configuration, server-side role enforcement, guardian relationship correctness or full route-level authorization.
+
+### Still open / not yet accepted as completed
+
+- **PR #69 — Firebase staging/production configuration hardening:** open; exact-head CI not verified in the latest status response.
+- **PR #66 — verified sign-in for answer evaluation:** open; exact-head CI not verified in the latest status response.
+- **PR #40 — question publication contract tests:** open; exact-head CI not verified in the latest status response.
+
+### Priority gaps remain
+
+1. Server-authoritative learner evidence and SLP state transitions, including task provenance and protection against client-asserted misconception resolution.
+2. Complete route-level authentication, role and learner/guardian ownership enforcement with negative cross-user tests.
+3. Exact cloud session restoration, idempotency and recovery under auth expiry/network interruption.
+4. Question-bank coverage and quality by grade, pathway, objective and pedagogical purpose, with human review and quarantine safeguards.
+5. Isolated staging environment and operational release controls; no production deployment or real learner data.
+6. Independent privacy, security, safeguarding and curriculum/content review before real-child use.
+
+**Evidence rule:** PR open ≠ implemented on main; merged ≠ deployed; CI ≠ production assurance; synthetic test pass ≠ learning efficacy. No production readiness claim is made here.
