@@ -198,7 +198,7 @@ service cloud.firestore {
 
     function isValidLearningSession(data) {
       return data.keys().hasAll(['sessionId', 'ownerId', 'learnerId', 'sessionType', 'objectiveId', 'stage', 'status', 'currentIndex', 'updatedAt'])
-        && data.keys().hasOnly(['sessionId', 'ownerId', 'learnerId', 'sessionType', 'objectiveId', 'stage', 'status', 'currentIndex', 'draftInput', 'hintsRevealed', 'diagnosticAnswers', 'startedAt', 'updatedAt'])
+        && data.keys().hasOnly(['sessionId', 'ownerId', 'learnerId', 'sessionType', 'objectiveId', 'stage', 'status', 'currentIndex', 'draftInput', 'hintsRevealed', 'diagnosticAnswers', 'diagnosticTaskRefs', 'activeQuestionId', 'activeTaskVersionId', 'sessionExposedQuestionIds', 'sessionVariantFamilyIds', 'sessionFormats', 'retries', 'uncertaintyCount', 'deliveredAt', 'showBreakPrompt', 'revealedHints', 'practisedCount', 'independentTriesCount', 'skippedCount', 'sessionResult', 'startedAt', 'updatedAt'])
         && isValidId(data.sessionId)
         && isValidId(data.ownerId)
         && isValidId(data.learnerId)
@@ -210,6 +210,21 @@ service cloud.firestore {
         && (!('draftInput' in data) || (data.draftInput is string && data.draftInput.size() <= 2000))
         && (!('hintsRevealed' in data) || (data.hintsRevealed is number && data.hintsRevealed >= 0 && data.hintsRevealed <= 10))
         && (!('diagnosticAnswers' in data) || (data.diagnosticAnswers is map && data.diagnosticAnswers.size() <= 100))
+        && (!('diagnosticTaskRefs' in data) || (data.diagnosticTaskRefs is list && data.diagnosticTaskRefs.size() <= 20))
+        && (!('activeQuestionId' in data) || (data.activeQuestionId is string && data.activeQuestionId.size() <= 120))
+        && (!('activeTaskVersionId' in data) || (data.activeTaskVersionId is string && data.activeTaskVersionId.size() <= 120))
+        && (!('sessionExposedQuestionIds' in data) || (data.sessionExposedQuestionIds is list && data.sessionExposedQuestionIds.size() <= 100))
+        && (!('sessionVariantFamilyIds' in data) || (data.sessionVariantFamilyIds is list && data.sessionVariantFamilyIds.size() <= 100))
+        && (!('sessionFormats' in data) || (data.sessionFormats is list && data.sessionFormats.size() <= 100))
+        && (!('retries' in data) || (data.retries is number && data.retries >= 0 && data.retries <= 100))
+        && (!('uncertaintyCount' in data) || (data.uncertaintyCount is number && data.uncertaintyCount >= 0 && data.uncertaintyCount <= 100))
+        && (!('deliveredAt' in data) || (data.deliveredAt is string && data.deliveredAt.size() <= 40))
+        && (!('showBreakPrompt' in data) || data.showBreakPrompt is bool)
+        && (!('revealedHints' in data) || (data.revealedHints is list && data.revealedHints.size() <= 4))
+        && (!('practisedCount' in data) || (data.practisedCount is number && data.practisedCount >= 0 && data.practisedCount <= 200))
+        && (!('independentTriesCount' in data) || (data.independentTriesCount is number && data.independentTriesCount >= 0 && data.independentTriesCount <= 200))
+        && (!('skippedCount' in data) || (data.skippedCount is number && data.skippedCount >= 0 && data.skippedCount <= 200))
+        && (!('sessionResult' in data) || (data.sessionResult is map && data.sessionResult.size() <= 6))
         && (!('startedAt' in data) || (data.startedAt is string && data.startedAt.size() <= 40))
         && data.updatedAt is timestamp;
     }
@@ -457,10 +472,10 @@ service cloud.firestore {
           && incoming().sessionId == existing().sessionId
           && incoming().learnerId == existing().learnerId
           && incoming().updatedAt == request.time
-          && incoming().diff(existing()).affectedKeys().hasOnly(['objectiveId', 'stage', 'status', 'currentIndex', 'draftInput', 'hintsRevealed', 'diagnosticAnswers', 'startedAt', 'updatedAt'])) ||
+          && incoming().diff(existing()).affectedKeys().hasOnly(['objectiveId', 'stage', 'status', 'currentIndex', 'draftInput', 'hintsRevealed', 'diagnosticAnswers', 'diagnosticTaskRefs', 'activeQuestionId', 'activeTaskVersionId', 'sessionExposedQuestionIds', 'sessionVariantFamilyIds', 'sessionFormats', 'retries', 'uncertaintyCount', 'deliveredAt', 'showBreakPrompt', 'revealedHints', 'practisedCount', 'independentTriesCount', 'skippedCount', 'sessionResult', 'startedAt', 'updatedAt'])) ||
         (isAdmin()
           && incoming().updatedAt == request.time
-          && incoming().diff(existing()).affectedKeys().hasOnly(['objectiveId', 'stage', 'status', 'currentIndex', 'draftInput', 'hintsRevealed', 'diagnosticAnswers', 'startedAt', 'updatedAt']))
+          && incoming().diff(existing()).affectedKeys().hasOnly(['objectiveId', 'stage', 'status', 'currentIndex', 'draftInput', 'hintsRevealed', 'diagnosticAnswers', 'diagnosticTaskRefs', 'activeQuestionId', 'activeTaskVersionId', 'sessionExposedQuestionIds', 'sessionVariantFamilyIds', 'sessionFormats', 'retries', 'uncertaintyCount', 'deliveredAt', 'showBreakPrompt', 'revealedHints', 'practisedCount', 'independentTriesCount', 'skippedCount', 'sessionResult', 'startedAt', 'updatedAt']))
       );
       allow delete: if isVerified() && isValidId(sessionId) && (isAdmin() || existing().ownerId == request.auth.uid);
     }
