@@ -591,7 +591,7 @@ export default function App() {
       isSkipped: payload.isSkipped,
       hintsUsed: 0,
       supportLevel: 0 as const,
-      independenceFlag: !payload.isSkipped,
+      independenceFlag: evidenceBundle.evidence.independenceFlag,
       misconceptionCode: payload.misconceptionCode,
       rawInput: payload.rawInput,
       createdAt,
