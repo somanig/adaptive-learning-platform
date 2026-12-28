@@ -595,7 +595,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "single_choice",
-      "prompt": "Guided practice — choose the correct calculation: A learner says that 20 is 10% of a total. Which number sentence finds the total?",
+      "prompt": "Guided practice — a sports club has 20 junior members, which is 10% of its total membership. Which calculation finds the total membership?",
       "options": [
         {
           "id": "a",
@@ -611,7 +611,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 20 ÷ (10/100) = 20 × 100 ÷ 10 = 200.",
+      "workedSolution": "20 members represent 10% of the club. The whole is 20 ÷ (10/100) = 20 × 100 ÷ 10 = 200 members.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -662,7 +662,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "single_choice",
-      "prompt": "Guided practice — choose the correct calculation: A learner says that 125 is 25% of a total. Which number sentence finds the total?",
+      "prompt": "Guided practice — a sticker collector has 125 animal stickers, which is 25% of the collection. Which calculation finds the total number of stickers?",
       "options": [
         {
           "id": "b",
@@ -678,7 +678,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 125 ÷ (25/100) = 125 × 100 ÷ 25 = 500.",
+      "workedSolution": "125 stickers represent 25% of the collection. The whole is 125 ÷ (25/100) = 125 × 100 ÷ 25 = 500 stickers.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1791,7 +1791,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — choose the correct calculation: A learner says that 20 is 10% of a total. Which number sentence finds the total?",
+      "prompt": "Independent check — a fundraiser has collected $20, equal to 10% of its target. Which number sentence finds the full target amount?",
       "options": [
         {
           "id": "a",
@@ -1807,7 +1807,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 20 ÷ (10/100) = 20 × 100 ÷ 10 = 200.",
+      "workedSolution": "$20 represents 10% of the target. The whole target is 20 ÷ (10/100) = 20 × 100 ÷ 10 = $200.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1858,7 +1858,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — choose the correct calculation: A learner says that 125 is 25% of a total. Which number sentence finds the total?",
+      "prompt": "Independent check — a book has 125 pages in its first section, equal to 25% of its total pages. Which calculation finds the total number of pages?",
       "options": [
         {
           "id": "b",
@@ -1874,7 +1874,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 125 ÷ (25/100) = 125 × 100 ÷ 25 = 500.",
+      "workedSolution": "125 pages represent 25% of the book. The total is 125 ÷ (25/100) = 125 × 100 ÷ 25 = 500 pages.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2987,7 +2987,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — choose the correct calculation: A learner says that 20 is 10% of a total. Which number sentence finds the total?",
+      "prompt": "Transfer challenge — a 20-metre section is 10% of a garden path. Which calculation finds the full path length?",
       "options": [
         {
           "id": "a",
@@ -3003,7 +3003,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 20 ÷ (10/100) = 20 × 100 ÷ 10 = 200.",
+      "workedSolution": "20 metres represents 10% of the path. The whole length is 20 ÷ (10/100) = 20 × 100 ÷ 10 = 200 metres.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3054,7 +3054,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — choose the correct calculation: A learner says that 125 is 25% of a total. Which number sentence finds the total?",
+      "prompt": "Transfer challenge — a water tank currently contains 125 litres, which is 25% of its full capacity. Which calculation finds the full capacity?",
       "options": [
         {
           "id": "b",
@@ -3070,7 +3070,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 125 ÷ (25/100) = 125 × 100 ÷ 25 = 500.",
+      "workedSolution": "125 litres represents 25% of the tank's capacity. The full capacity is 125 ÷ (25/100) = 125 × 100 ÷ 25 = 500 litres.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4183,7 +4183,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — choose the correct calculation: A learner says that 20 is 10% of a total. Which number sentence finds the total?",
+      "prompt": "Retention recall — a quiz team scored 20 points, which is 10% of the maximum score. Which number sentence finds the maximum score?",
       "options": [
         {
           "id": "a",
@@ -4199,7 +4199,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 20 ÷ (10/100) = 20 × 100 ÷ 10 = 200.",
+      "workedSolution": "20 points represents 10% of the maximum. The maximum score is 20 ÷ (10/100) = 20 × 100 ÷ 10 = 200 points.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4250,7 +4250,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — choose the correct calculation: A learner says that 125 is 25% of a total. Which number sentence finds the total?",
+      "prompt": "Retention recall — a school collected 125 cans, which is 25% of its recycling target. Which calculation finds the full target?",
       "options": [
         {
           "id": "b",
@@ -4266,7 +4266,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 125 ÷ (25/100) = 125 × 100 ÷ 25 = 500.",
+      "workedSolution": "125 cans represents 25% of the target. The full target is 125 ÷ (25/100) = 125 × 100 ÷ 25 = 500 cans.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
