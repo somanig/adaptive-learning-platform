@@ -329,3 +329,21 @@ The current evidence establishes Firebase/Firestore as the active implementation
 **Verification boundary:** Passing CI verifies the repository's automated checks, not live Firebase persistence, deployed Firestore rules, real cross-account isolation, or cross-device recovery. The application continues to use synthetic learner data for this work. No rules deployment, hosting deployment, paid service, or real-child-data migration was performed.
 
 **Next implementation priority:** complete the diagnostic and lesson session snapshot contract, including exact question/task identity and in-progress input state; add deterministic save/restore tests; then run Firebase Emulator rules and persistence tests without deploying production rules.
+
+
+## 10.9 Master development roadmap established
+
+**Assessment update:** 28 December 2026  
+**Roadmap:** `docs/MASTER_DEVELOPMENT_ROADMAP.md` — Version 1.0.
+
+A controlling execution roadmap has been added without replacing Workspace 00 or specialist workspace authority. It restores product-outcome-led sequencing and explicitly maps the original 11-level learning hierarchy, 12 SLP dimensions, 8 objective-level states, four workspaces, architecture chronology, guardrails and release gates to implementation work.
+
+**Execution control:**
+- The current active slice is bounded completion of exact diagnostic/lesson session recovery.
+- The next product priority is the complete synthetic student learning journey: learner context → diagnostic → provisional SLP → teaching/guided practice → independent verification → transfer → retention → objective-first next activity.
+- Subsequent work is sequenced around SLP/adaptive assurance, content readiness, identity/persistence/role isolation, parent/reviewer/admin journeys, AI tutor quality, privacy/security/safeguarding, and only then hosting/release/operations and controlled pilot readiness.
+- Every PR must identify its originating requirement, product capability, tests, safeguards and unverified boundaries.
+
+**Architecture reconciliation:** The roadmap records Firebase/Firestore as the active working implementation direction following the later Google AI Studio/Firebase implementation and the product owner's 28 December instruction to proceed assuming approval. It does not claim that WS01 v1.0 has already been formally superseded. Hosting and API runtime remain unresolved; no production deployment, paid service, production rules deployment or real-child-data use is authorised.
+
+The roadmap is a working execution baseline, not a claim that any additional capability has been implemented or verified.
