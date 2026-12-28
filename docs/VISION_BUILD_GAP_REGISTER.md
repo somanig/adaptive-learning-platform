@@ -528,3 +528,11 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Explicitly limits testing to synthetic data and prohibits entering real child or other sensitive information.
 - Explains known simulation, curriculum, SLP and cloud-security limitations.
 - Does not create test accounts, publish a staging link or authorise external access.
+
+
+## 10.28 Feedback report build identification (PR #54 in progress)
+
+- Adds optional `VITE_BUILD_ID` to locally prepared feedback reports.
+- Reports explicitly state when the build identifier is not supplied.
+- Adds browser coverage for the build-identification field.
+- No device fingerprinting or automatic report transmission is introduced.
