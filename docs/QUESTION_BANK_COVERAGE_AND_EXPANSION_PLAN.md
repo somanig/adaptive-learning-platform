@@ -1,82 +1,103 @@
 # Question Bank Coverage and Expansion Plan
 
 **Date:** 28 December 2026  
-**Status:** Approved target; content expansion not yet completed  
-**Scope:** Singapore MOE Primary Mathematics topic catalogue currently represented by `MOE_SYLLABUS_TOPICS` in `src/data/moeSyllabus2025.ts`.
+**Status:** Requirement corrected and approved; content expansion in progress  
+**Subject priority:** Singapore MOE Primary Mathematics, P1–P6  
+**Student-facing difficulty labels:** Basic, Medium, Expert  
+**Internal calibration:** 10 levels (1–10), hidden from students
 
-## 1. Minimum content requirement
+## 1. Non-negotiable minimum
 
-The product owner has set a minimum of **20 distinct, student-safe questions for every topic at each of the three difficulty bands**:
+The product owner clarified that **each of the four required question purposes must independently contain at least 20 questions** at every internal difficulty level for every granular topic/microtopic:
 
-| Internal band | Student-facing label | Minimum per topic |
-|---|---|---:|
-| foundational | Basic | 20 |
-| standard | Medium | 20 |
-| stretch | Expert | 20 |
-| **Total** | | **60 per topic** |
+| Required purpose | Minimum per microtopic × internal difficulty |
+|---|---:|
+| Guided practice | 20 |
+| Independent competency check | 20 |
+| Transfer and application | 20 |
+| Retention check | 20 |
+| **Total** | **80** |
 
-The current MOE syllabus catalogue contains **92 topics** (including separate P5/P6 Standard and Foundation topic sets). The resulting minimum is **5,520 questions**, not 10,000:
+There are 10 internal difficulty levels. The learner sees only three friendly bands; the underlying 1–10 level is never exposed as an ability label:
 
-`92 topics × 3 difficulty bands × 20 questions = 5,520 questions`
+| Internal levels | Student-facing label |
+|---|---|
+| 1–3 | Basic |
+| 4–7 | Medium |
+| 8–10 | Expert |
 
-This is a minimum eligible bank size, not a target for raw drafts or unreviewed AI output.
+The mapping is an initial presentation grouping, not a fixed judgement of a learner's ability. Calibration is based on the nine-axis difficulty vector and reviewed item characteristics. It must not be inferred from numeric size alone.
 
-## 2. Verified current baseline
+**Per microtopic target:** 10 internal levels × 4 purposes × 20 = **800 questions**.
 
-The canonical sanitized client catalogue is `src/data/curriculumCatalog.ts`. At this checkpoint it contains **43 question records**, all 43 marked published, active and non-quarantined. They map to 11 distinct official syllabus topic IDs.
+The previously researched working taxonomy contained 132 granular Mathematics entries: 128 MOE-aligned microtopics, 3 textbook-supported extensions, and 1 enrichment candidate. At that taxonomy size, the full planning target is:
 
-| Official topic ID | Current eligible | Foundational | Standard | Stretch |
-|---|---:|---:|---:|---:|
-| moe25_p1_wn_2 | 4 | 4 | 0 | 0 |
-| moe25_p2_frac_1 | 4 | 2 | 2 | 0 |
-| moe25_p2_wn_1 | 4 | 3 | 1 | 0 |
-| moe25_p3_av_1 | 4 | 0 | 4 | 0 |
-| moe25_p3_frac_1 | 4 | 0 | 4 | 0 |
-| moe25_p4_geo_1 | 3 | 0 | 3 | 0 |
-| moe25_p4_frac_3 | 4 | 0 | 4 | 0 |
-| moe25_p5f_frac_4 | 4 | 3 | 1 | 0 |
-| moe25_p5s_frac_2 | 4 | 0 | 0 | 4 |
-| moe25_p5s_pct_1 | 4 | 0 | 3 | 1 |
-| moe25_p6s_alg_1 | 4 | 0 | 0 | 4 |
-| **Total** | **43** | **12** | **22** | **9** |
+- MOE-aligned: 128 × 800 = **102,400 questions**.
+- Textbook-supported extensions: 3 × 800 = **2,400 questions**.
+- Enrichment candidate: 1 × 800 = **800 questions**.
+- **Full 132-entry working taxonomy: 105,600 questions.**
 
-The remaining 81 official topics currently have no mapped eligible questions in this catalogue. The 43-question count is the current catalogue baseline; it is not evidence that the whole syllabus is covered.
+These are planning targets, not a claim that 132 approved microtopic records are currently stored in the repository. The current source-controlled official MOE catalogue contains 92 topic records with detailed official syllabus outcomes. The 132-entry research taxonomy must be reconstructed as a versioned, source-linked dataset before any 132-topic completion claim is made. Do not confuse official MOE topics, official outcome statements, platform-authored microtopics, textbook-supported extensions and enrichment.
 
-## 3. Topic-by-topic production rule
+## 2. Research and curriculum authority
 
-Work through the authoritative `MOE_SYLLABUS_TOPICS` list one topic at a time. For each topic:
+The authoritative curriculum baseline is the Singapore MOE *Primary Mathematics Syllabus*, updated October 2025. It confirms P1–P4 common Mathematics and separate P5–P6 Standard/Foundation pathways, and organises content into Number and Algebra, Measurement and Geometry, and Statistics. The 2021 syllabus applies to P6 from 2026. See the source register below.
 
-1. Confirm the official syllabus outcomes and prerequisites for that topic.
-2. Inventory existing records by official topic ID, difficulty band, purpose and publication state. Do not count quarantined, inactive, draft or unmapped records toward the minimum.
-3. Create enough genuinely distinct items to reach 20 eligible questions in each difficulty band. Do not pad the bank with number substitutions, cosmetic rewordings or near-duplicate variants.
-4. Vary representation, reasoning demand, context, formats and solution pathways while remaining within the relevant grade/pathway scope.
-5. Keep guided practice, independent checks, transfer and retention as separate evidence purposes. A suggested balanced design is five questions of each purpose per difficulty band; adapt only when the topic's learning outcomes make a purpose unsuitable, and document the reason.
-6. Supply a correct answer, deterministic evaluator where supported, worked solution, safe graduated hints, misconception mapping, difficulty vector, provenance and objective mapping for every item.
-7. Run schema, answer/evaluator, hint-leak, duplicate/variant, syllabus-scope, prerequisite and publication-safety validation.
-8. Keep new material in draft/review until it passes the editorial review process. Do not auto-publish AI-generated questions.
+Publisher table-of-contents material from Marshall Cavendish / Primary Mathematics Standards Edition and My Pals Are Here! may be used to discover additional concept breakdowns, teaching sequences and useful representations. These materials are **secondary research aids**, not MOE authority. A publisher heading may become:
+- an MOE-aligned microtopic only when it elaborates an official outcome without expanding the scope;
+- a textbook-supported extension when it is useful but not explicitly required by the MOE outcome;
+- enrichment when it goes beyond the intended grade/pathway scope.
 
-## 4. Difficulty calibration
+Never copy textbook questions, worked examples, diagrams or proprietary wording. Create original questions and explanations. Record the source title/edition and the exact reason for the classification.
 
-Difficulty must be calibrated using the existing nine-axis difficulty vector and reviewed against the actual cognitive demand of the question. Do not classify questions by larger numbers alone.
+## 3. Topic-by-topic workflow
 
-- **Basic / foundational:** accessible entry tasks that test the core concept with low complexity and appropriate scaffolding.
-- **Medium / standard:** grade-appropriate independent application with a suitable mix of representations and reasoning.
-- **Expert / stretch:** deeper reasoning, non-routine application or transfer while remaining within the topic's intended curriculum scope.
+For every official topic and every proposed microtopic:
 
-Internal band names and difficulty metrics remain hidden from students. Difficulty labels must not be interpreted as fixed ability labels.
+1. Preserve the exact official topic ID, cohort, pathway, strand, PDF page, syllabus version and outcome references.
+2. Split each outcome into assessable knowledge components and observable skills. Capture every listed sub-point, representation, operation, context and constraint (including no-calculator restrictions).
+3. Research relevant publisher contents and other reputable educational references to identify missing concept distinctions, common representations and sequencing. Do not use publisher content to override MOE scope.
+4. Create a microtopic record with stable ID, parent official topic, exact outcome reference(s), classification, source evidence, prerequisite links, concept tags, skill tags and coverage status.
+5. Build questions for each internal difficulty level 1–10 and each of the four purposes, with at least 20 distinct items in every cell.
+6. Vary the mathematical idea being evidenced, representation, response format, reasoning pathway, context, number structure, misconception probe and language demand. Avoid superficial number swaps and near-duplicate templates.
+7. Validate mathematical correctness, accepted equivalent answers, deterministic evaluator, worked solution, hints, misconception tags, grade/pathway scope and accessibility.
+8. Run duplicate and near-duplicate detection across all purposes and difficulty levels. A single question must not be counted in multiple purpose cells merely by relabelling it.
+9. Keep AI-generated material in draft/review. Human curriculum and mathematical review is required before publication.
+10. Complete and report one microtopic before moving to the next.
 
-## 5. Reporting and release gates
+## 4. Purpose-specific design
 
-A topic is complete only when it has at least 20 unique, active, published, non-quarantined questions in **each** band. Report both raw records and eligible records, with explicit reasons for exclusions. A catalogue count alone does not establish curriculum quality.
+- **Guided practice:** scaffolded sequence from recognition and representation to independent execution; hints should progressively reveal a strategy without exposing the answer.
+- **Independent check:** fresh, unassisted evidence of the target skill; not a clone of the guided item.
+- **Transfer:** same underlying learning objective in a meaningfully new representation, context or problem structure. Stay within the grade/pathway's taught prerequisites.
+- **Retention:** delayed retrieval after an interval; use varied items and avoid treating one failed attempt as proof of forgetting.
 
-The coverage report can be generated with:
+Diagnostic sampling, targeted diagnosis and teaching/explanation tasks remain additional task purposes in the platform. They are not substitutes for any of these four minimum pools and are not counted toward the 80-question target.
+
+## 5. Difficulty calibration
+
+Use all nine axes in `DifficultyVector`: number complexity, steps, abstraction, representation, context familiarity, reasoning demand, language load, scaffolding and transfer demand. Each axis currently uses a 1–4 value. The internal difficulty level 1–10 is a reviewed aggregate calibration, not a student self-rating and not a simple alias for the three student-facing labels.
+
+For each microtopic, difficulty must progress in the cognitive demand appropriate to that skill. Keep all 10 levels meaningful; do not create ten artificial versions by merely increasing the numbers. The expert band must remain within the relevant curriculum pathway unless the item is explicitly classified as enrichment.
+
+## 6. Current repository baseline and limitations
+
+The current student-safe static catalogue has 43 published, active, non-quarantined question records across 11 official topic IDs. Purposes: 10 guided-practice, 11 independent-check, 11 transfer, 11 retention-check. All 43 records currently lack the explicit `difficultyLevel` 1–10 field, so **none can be credited to a specific internal difficulty cell** until calibrated and migrated. Existing band labels are not sufficient to infer the missing 1–10 calibration.
+
+The current MOE catalogue in `src/data/moeSyllabus2025.ts` contains 92 official topic records and their official outcome statements. The 132-entry granular research taxonomy is not yet committed as a canonical machine-readable source. These are explicit content gaps, not hidden behind aggregate totals.
+
+## 7. Automated coverage report
+
+Run:
 
 `bun run scripts/report-question-bank-topic-coverage.ts`
 
-The report enumerates all official syllabus topics and calculates each band's remaining gap. It is a coverage check, not an editorial approval or learning-efficacy claim.
+The report enumerates every official MOE topic and its syllabus outcomes, then reports coverage for all ten internal difficulty levels and four required purposes. It does not credit missing difficulty levels, draft records, inactive records or quarantined records. The report is a gap calculation only; it does not certify content quality or educator approval.
 
-## 6. Initial execution order
+## 8. Source register
 
-Use the official syllabus order (P1 through P6; Standard/Foundation remain distinct where the syllabus catalogue separates them). Finish and validate one topic before moving to the next. Existing partial topics should be brought up to the minimum rather than ignored; zero-coverage topics must not be hidden by aggregate totals.
+- Singapore MOE, *Primary Mathematics Syllabus*, updated October 2025: https://www.moe.gov.sg/-/media/files/primary/2021-primary-mathematics-syllabus-p1-to-p6-updated-october-2025.pdf
+- Marshall Cavendish / Primary Mathematics Standards Edition official publisher contents pages, including the 1A/1B, 2A/2B, 3A/3B, 4A/4B, 5A/5B and 6A/6B series. These are used only as supplementary taxonomy research and not as curriculum authority.
+- My Pals Are Here! Primary Mathematics contents and learning materials, where publicly available, to be recorded by edition and level in the taxonomy source register before any extension is accepted.
 
-**Current state:** target approved; baseline measured; automated gap reporting added. No topic has yet been certified as meeting the new 20-per-band minimum.
+**Status:** clarified target recorded. Existing catalogue is far below target; no topic/microtopic is certified complete under the corrected 20-per-purpose × 10-level rule.
