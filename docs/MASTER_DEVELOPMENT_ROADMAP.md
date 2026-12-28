@@ -2,7 +2,7 @@
 
 **Project:** Making Working Apps — Adaptive Learning Platform  
 **Document:** Master Development Roadmap  
-**Version:** 1.4  
+**Version:** 1.5  
 **Date:** 28 December 2026  
 **Status:** Working execution baseline — derived from the Workspace 00–10 specifications and current repository evidence  
 **Controlling reference:** Workspace 00 remains the master product authority. Specialist workspaces retain their domain authority. This roadmap coordinates implementation; it does not replace, merge, rename, or supersede any workspace specification.
@@ -284,3 +284,38 @@ This checkpoint supersedes stale PR sequencing/status statements in earlier sect
 6. Keep private beta blocked until isolated staging, identity/role controls, content review, safeguarding, recovery and release approval gates are evidenced.
 
 **Status discipline:** open PR is not merged; a merged PR is not automatically deployed; CI is not production security certification; synthetic browser success is not real learner effectiveness. No production deployment, production rules deployment, real child data or paid-service commitment is authorised by this checkpoint.
+
+
+---
+
+## 12. Family MVP path — 28 December 2026
+
+The immediate release objective is a **single-learner family MVP**, ideally hosted on an isolated managed environment from day one. A local laptop instance is retained for owner-only synthetic testing and troubleshooting; it is not the preferred child-facing environment.
+
+Current checkpoint:
+- Main's latest documentation-only commit has a successful Cloud CI run; this is not evidence of a fresh hosted application release.
+- PR #66 Cloud CI passed, but its separate Phase 5 Reviewer/Admin validation failed; PR remains open.
+- PR #69 Cloud CI failed; PR #40 Cloud CI failed. Both remain open and require diagnosis.
+- PRs #25 and #31 have successful Cloud CI runs but remain open; PR #32 remains open. Their adaptive evidence changes need integration and reconciliation.
+- `firebase.json` currently defines Firestore only, not Firebase Hosting. No hosted staging URL or successful deployment is evidenced.
+- `.env.example` still references the existing development Firebase project/database. A separate family/staging Firebase project and runtime are not verified.
+
+### MVP go/no-go gates
+
+1. Separate family/staging Firebase project and database; matching client/server configuration.
+2. Verified authentication and learner ownership for all learner-specific operations.
+3. Minimal learner profile and no sensitive child details in logs/feedback.
+4. Reviewed grade/topic content and representative marking checks; quarantine enforced.
+5. End-to-end diagnostic → teach → guided practice → independent check → feedback → progress → resume journey verified against the actual deployment.
+6. HTTPS, server-side secrets, owner-only admin, rollback and basic data recovery.
+7. Parent-visible progress and a working account disable/delete path.
+
+### Execution order
+
+1. Diagnose CI failures for PRs #69, #40 and the separate Phase 5 failure on PR #66.
+2. Reconcile adaptive-learning PRs #25, #31 and #32 with main and merge after exact-head checks pass.
+3. Implement isolated managed hosting and backend runtime; provision a separate Firebase family/staging project.
+4. Deploy and verify all critical journeys on the real hosted URL.
+5. Enable one family learner account only after release-owner verification.
+
+**Release position:** not yet approved for daughter-facing hosted use. Do not equate a green documentation-only CI run with application release readiness.
