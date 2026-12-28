@@ -754,6 +754,84 @@ test('pipeline: objective priority is not overridden by question-bank availabili
   assert.equal(recommendation.poolAvailability?.hasPublishedTasks, false);
 });
 
+test('pipeline: clearing a targeted misconception changes the next purpose from remediation to independent verification', () => {
+  const target = CURRICULUM_OBJECTIVES.find(
+    (obj) => obj.level === 'P5' && obj.pathway === 'Standard' && obj.commonMisconceptions.length > 0,
+  );
+  assert.ok(target, 'Expected a P5 Standard objective with a defined misconception');
+  const misconceptionCode = target.commonMisconceptions[0].code;
+
+  const guidedObservation = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: target.id,
+    mode: 'guided',
+    correct: false,
+    hintsUsed: 0,
+    misconceptionCode,
+    evidenceGroupId: 'recalibration_guided_group',
+  });
+
+  const coverage = {
+    objectiveId: target.id,
+    totalPublished: 0,
+    byPurpose: {
+      diagnostic_broad: 0,
+      diagnostic_targeted: 0,
+      teaching: 0,
+      guided_practice: 0,
+      independent_check: 0,
+      transfer: 0,
+      retention_check: 0,
+    },
+    hasAnyPublished: false,
+    hasGuided: false,
+    hasIndependent: false,
+    hasTransfer: false,
+    hasRetention: false,
+    questions: [],
+  };
+  const repository = {
+    getObjectivePoolCoverageSync: () => coverage,
+    selectQuestionForContextSync: () => ({
+      question: null,
+      poolCoverage: coverage,
+      usedFallbackPurpose: false,
+      insufficientPoolReason: 'Synthetic test: no published question is required to verify objective and purpose selection.',
+    }),
+  } as unknown as QuestionRepository;
+
+  const before = runRecommendationPipeline(
+    { grade: target.level, pathway: target.pathway, repository },
+    { [target.id]: guidedObservation },
+    DEFAULT_ADAPTIVE_CONFIG,
+  );
+  assert.equal(before.objective.id, target.id);
+  assert.equal(before.ruleId, 'RULE_MISCONCEPTION_INTERVENTION');
+  assert.equal(before.reasonType, 'remediation');
+
+  const independentlyRechecked = updateObjectiveLearningState({
+    existing: guidedObservation,
+    objectiveId: target.id,
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    misconceptionCode: '',
+    resolvesMisconceptionCodes: [misconceptionCode],
+    evidenceGroupId: 'recalibration_independent_group',
+  });
+  assert.deepEqual(independentlyRechecked.misconceptionTags, []);
+  assert.equal(independentlyRechecked.status, 'approaching_independent');
+
+  const after = runRecommendationPipeline(
+    { grade: target.level, pathway: target.pathway, repository },
+    { [target.id]: independentlyRechecked },
+    DEFAULT_ADAPTIVE_CONFIG,
+  );
+  assert.equal(after.objective.id, target.id);
+  assert.equal(after.ruleId, 'RULE_INDEPENDENT_CHECK');
+  assert.equal(after.reasonType, 'independent_check');
+});
+
 test('pipeline: elapsedMinutes >= maxSuggestedMinutes triggers session_pause_prompt', () => {
   const limit = DEFAULT_ADAPTIVE_CONFIG.proposalWeights.maxSuggestedMinutes;
   const rec = runRecommendationPipeline(
