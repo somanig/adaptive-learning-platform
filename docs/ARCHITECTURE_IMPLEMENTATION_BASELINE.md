@@ -133,3 +133,21 @@ Typecheck and the 58 application verification checks passed in the last complete
 ### Release-scope clarification
 
 The CI draft validator now runs with `--scope=p5-p6`, so the release gate covers P5/P6 banks rather than unrelated P1 authoring material. The explicit `question-bank:validate-all-drafts` command remains available for the wider repository audit. Existing P1 draft banks are not part of this P6 publication and have not passed the all-drafts audit; they remain unpublished. The current P6 Standard release contains eight topic banks (6,400 questions). P5 question-bank authoring is not yet represented in this branch and remains a separate next phase; P6 totals must not be presented as P5/P6 combined coverage.
+
+ 
+### Integrated implementation and security checkpoint — 29 December 2026
+
+PR #70 now carries the P6 Standard question-bank generator and the following architecture fixes:
+
+- **Question bank:** 6,400 P6 Standard questions across eight microtopics are generated from 80 authoring files. The validator passed the P5/P6 scope on the earlier verified PR head; the generator reported 6,400 eligible public records and 0 blocked. Public records and confidential evaluator records remain separated.
+- **Objective catalog:** the generated eight P6 Standard objective metadata records are now emitted for both client and server. The source syllabus catalog remains 94 baseline objectives; the runtime client/server catalogs contain 102 (94 + 8 generated P6 Standard objectives). This avoids the previous mismatch where the client knew the generated objective IDs but server-side SLP logic did not.
+- **Auth boundary:** answer evaluation is anonymous only in local development. When `env.isProduction` is true, the route requires auth middleware and verified email. The browser adapter sends a Firebase ID token and maps missing/invalid auth to `auth_required`. The CI-only browser fixture flag is explicit and not enabled in production.
+- **Account isolation:** account transitions reset assigned role and active workspace, remove cloud profiles/sessions belonging to other UIDs, and guard asynchronous bootstrap/load work against stale callbacks.
+- **Workspace access:** signed-in accounts see only their assigned workspace; admins retain all workspaces. Anonymous mode remains a synthetic demo preview.
+- **Cloud browser CI:** GitHub Actions installs Chromium, runs desktop/mobile Playwright smoke tests and uploads diagnostics. Firestore Emulator rules tests passed 8/8 on the earlier verified PR #70 head.
+
+**Important limits:** the 6,400 questions are still generated into a static client fallback and server-only build artifact; they have not been written to live Firestore. The client bundle currently emits a large-chunk warning. No production hosting, production Firestore rules, live migration, staging service-account provisioning or real learner data has been verified.
+
+**Remaining architecture risk:** Firestore rules contain a hard-coded bootstrap-admin email while server role resolution is environment-driven. Before staging, replace this with a server-provisioned admin marker or custom claim and add emulator tests proving that only the configured bootstrap admin receives the role. Route-level learner/guardian ownership and reviewer/admin separation also require a complete negative-test matrix.
+
+**Verification freshness:** run #52409631558 passed the full Cloud CI pipeline on an earlier PR #70 head. Later changes are being revalidated on the current PR head; do not treat the earlier green run as approval to merge the newer head.
