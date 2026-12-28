@@ -323,10 +323,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 72, 73, __, 75.",
+      "prompt": "Find the missing middle number: 69, 68, __, 66.",
       "options": [],
-      "answer": "74",
-      "workedSolution": "The sequence increases by 1; the missing term is 74.",
+      "answer": "67",
+      "workedSolution": "The sequence decreases by 1; the missing term is 67.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -335,7 +335,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "74",
+        "canonicalAnswer": "67",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -378,10 +378,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 57, 55, __, 51.",
+      "prompt": "Find the missing middle number: 64, 66, __, 70.",
       "options": [],
-      "answer": "53",
-      "workedSolution": "The sequence decreases by 2; the missing term is 53.",
+      "answer": "68",
+      "workedSolution": "The sequence increases by 2; the missing term is 68.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -390,7 +390,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "53",
+        "canonicalAnswer": "68",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -433,10 +433,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 76, 79, __, 85.",
+      "prompt": "Find the missing middle number: 65, 62, __, 56.",
       "options": [],
-      "answer": "82",
-      "workedSolution": "The sequence increases by 3; the missing term is 82.",
+      "answer": "59",
+      "workedSolution": "The sequence decreases by 3; the missing term is 59.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -445,7 +445,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "82",
+        "canonicalAnswer": "59",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -488,10 +488,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 53, 48, __, 38.",
+      "prompt": "Find the missing middle number: 68, 73, __, 83.",
       "options": [],
-      "answer": "43",
-      "workedSolution": "The sequence decreases by 5; the missing term is 43.",
+      "answer": "78",
+      "workedSolution": "The sequence increases by 5; the missing term is 78.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -500,7 +500,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "43",
+        "canonicalAnswer": "78",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -543,10 +543,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 41, 51, __, 71.",
+      "prompt": "Find the missing middle number: 61, 51, __, 31.",
       "options": [],
-      "answer": "61",
-      "workedSolution": "The sequence increases by 10; the missing term is 61.",
+      "answer": "41",
+      "workedSolution": "The sequence decreases by 10; the missing term is 41.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -555,7 +555,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "61",
+        "canonicalAnswer": "41",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -598,7 +598,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 83, 84, 85, 86. Which rule describes it?",
+      "prompt": "A number pattern begins 63, 64, 65, 66. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -666,7 +666,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 46, 44, 42, 40. Which rule describes it?",
+      "prompt": "A number pattern begins 66, 64, 62, 60. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -734,7 +734,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 87, 90, 93, 96. Which rule describes it?",
+      "prompt": "A number pattern begins 67, 70, 73, 76. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -802,7 +802,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 42, 37, 32, 27. Which rule describes it?",
+      "prompt": "A number pattern begins 62, 57, 52, 47. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -870,7 +870,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 30, 40, 50, 60. Which rule describes it?",
+      "prompt": "A number pattern begins 50, 60, 70, 80. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -1488,10 +1488,175 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the number pattern: 73, __, 75, 76.",
+      "prompt": "Complete the number pattern: 68, __, 66, 65.",
+      "options": [],
+      "answer": "67",
+      "workedSolution": "The sequence decreases by 1; the missing term is 67.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "67",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "missing_term"
+      ],
+      "representation": "incomplete sequence",
+      "distinctnessNote": "Finds a missing second term independently.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 7: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l07_ic_07",
+      "variantFamilyId": "vf_p1_sequences_l07_ic_07",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Complete the number pattern: 65, __, 69, 71.",
+      "options": [],
+      "answer": "67",
+      "workedSolution": "The sequence increases by 2; the missing term is 67.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "67",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "missing_term"
+      ],
+      "representation": "incomplete sequence",
+      "distinctnessNote": "Finds a missing second term independently.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 7: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l07_ic_08",
+      "variantFamilyId": "vf_p1_sequences_l07_ic_08",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Complete the number pattern: 64, __, 58, 55.",
+      "options": [],
+      "answer": "61",
+      "workedSolution": "The sequence decreases by 3; the missing term is 61.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "61",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "missing_term"
+      ],
+      "representation": "incomplete sequence",
+      "distinctnessNote": "Finds a missing second term independently.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 7: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l07_ic_09",
+      "variantFamilyId": "vf_p1_sequences_l07_ic_09",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Complete the number pattern: 69, __, 79, 84.",
       "options": [],
       "answer": "74",
-      "workedSolution": "The sequence increases by 1; the missing term is 74.",
+      "workedSolution": "The sequence increases by 5; the missing term is 74.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1538,180 +1703,15 @@
       "difficultyLevel": 7,
       "studentFacingDifficulty": "Medium",
       "difficultyCalibrationNote": "P1 sequence level 7: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
-      "questionId": "draft_p1_sequences_l07_ic_07",
-      "variantFamilyId": "vf_p1_sequences_l07_ic_07",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Complete the number pattern: 56, __, 52, 50.",
-      "options": [],
-      "answer": "54",
-      "workedSolution": "The sequence decreases by 2; the missing term is 54.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "54",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "missing_term"
-      ],
-      "representation": "incomplete sequence",
-      "distinctnessNote": "Finds a missing second term independently.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 7,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 7: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
-      "questionId": "draft_p1_sequences_l07_ic_08",
-      "variantFamilyId": "vf_p1_sequences_l07_ic_08",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Complete the number pattern: 77, __, 83, 86.",
-      "options": [],
-      "answer": "80",
-      "workedSolution": "The sequence increases by 3; the missing term is 80.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "80",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "missing_term"
-      ],
-      "representation": "incomplete sequence",
-      "distinctnessNote": "Finds a missing second term independently.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 7,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 7: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
-      "questionId": "draft_p1_sequences_l07_ic_09",
-      "variantFamilyId": "vf_p1_sequences_l07_ic_09",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Complete the number pattern: 52, __, 42, 37.",
-      "options": [],
-      "answer": "47",
-      "workedSolution": "The sequence decreases by 5; the missing term is 47.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "47",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "missing_term"
-      ],
-      "representation": "incomplete sequence",
-      "distinctnessNote": "Finds a missing second term independently.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 7,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 7: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l07_ic_10",
       "variantFamilyId": "vf_p1_sequences_l07_ic_10",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the number pattern: 40, __, 60, 70.",
+      "prompt": "Complete the number pattern: 60, __, 40, 30.",
       "options": [],
       "answer": "50",
-      "workedSolution": "The sequence increases by 10; the missing term is 50.",
+      "workedSolution": "The sequence decreases by 10; the missing term is 50.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1763,7 +1763,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 81, 82, 83, 84?",
+      "prompt": "Which change is repeated in this sequence: 61, 62, 63, 64?",
       "options": [
         {
           "id": "a",
@@ -1831,7 +1831,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 48, 46, 44, 42?",
+      "prompt": "Which change is repeated in this sequence: 68, 66, 64, 62?",
       "options": [
         {
           "id": "a",
@@ -1899,7 +1899,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 85, 88, 91, 94?",
+      "prompt": "Which change is repeated in this sequence: 65, 68, 71, 74?",
       "options": [
         {
           "id": "a",
@@ -1967,7 +1967,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 44, 39, 34, 29?",
+      "prompt": "Which change is repeated in this sequence: 64, 59, 54, 49?",
       "options": [
         {
           "id": "a",
@@ -2035,7 +2035,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 32, 42, 52, 62?",
+      "prompt": "Which change is repeated in this sequence: 52, 62, 72, 82?",
       "options": [
         {
           "id": "a",
@@ -2653,10 +2653,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 71, 72, __, 74. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 70, 69, __, 67. What number belongs in the gap?",
       "options": [],
-      "answer": "73",
-      "workedSolution": "The sequence increases by 1; the missing term is 73.",
+      "answer": "68",
+      "workedSolution": "The sequence decreases by 1; the missing term is 68.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2665,7 +2665,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "73",
+        "canonicalAnswer": "68",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2708,10 +2708,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 58, 56, __, 52. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 63, 65, __, 69. What number belongs in the gap?",
       "options": [],
-      "answer": "54",
-      "workedSolution": "The sequence decreases by 2; the missing term is 54.",
+      "answer": "67",
+      "workedSolution": "The sequence increases by 2; the missing term is 67.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2720,7 +2720,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "54",
+        "canonicalAnswer": "67",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2763,10 +2763,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 75, 78, __, 84. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 66, 63, __, 57. What number belongs in the gap?",
       "options": [],
-      "answer": "81",
-      "workedSolution": "The sequence increases by 3; the missing term is 81.",
+      "answer": "60",
+      "workedSolution": "The sequence decreases by 3; the missing term is 60.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2775,7 +2775,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "81",
+        "canonicalAnswer": "60",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2818,10 +2818,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 54, 49, __, 39. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 67, 72, __, 82. What number belongs in the gap?",
       "options": [],
-      "answer": "44",
-      "workedSolution": "The sequence decreases by 5; the missing term is 44.",
+      "answer": "77",
+      "workedSolution": "The sequence increases by 5; the missing term is 77.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2830,7 +2830,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "44",
+        "canonicalAnswer": "77",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2873,10 +2873,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 42, 52, __, 72. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 62, 52, __, 32. What number belongs in the gap?",
       "options": [],
-      "answer": "62",
-      "workedSolution": "The sequence increases by 10; the missing term is 62.",
+      "answer": "42",
+      "workedSolution": "The sequence decreases by 10; the missing term is 42.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2885,7 +2885,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "62",
+        "canonicalAnswer": "42",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2928,7 +2928,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 82, 83, 84, 85. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 62, 63, 64, 65. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -2996,7 +2996,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 47, 45, 43, 41. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 67, 65, 63, 61. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -3064,7 +3064,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 86, 89, 92, 95. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 66, 69, 72, 75. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -3132,7 +3132,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 43, 38, 33, 28. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 63, 58, 53, 48. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -3200,7 +3200,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 31, 41, 51, 61. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 51, 61, 71, 81. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -3818,10 +3818,175 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 72, __, 74, 75.",
+      "prompt": "Find the missing number in this sequence: 69, __, 67, 66.",
+      "options": [],
+      "answer": "68",
+      "workedSolution": "The sequence decreases by 1; the missing term is 68.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "68",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_missing_term"
+      ],
+      "representation": "incomplete sequence",
+      "distinctnessNote": "Delayed retrieval of a missing term.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 7: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l07_rc_07",
+      "variantFamilyId": "vf_p1_sequences_l07_rc_07",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Find the missing number in this sequence: 64, __, 68, 70.",
+      "options": [],
+      "answer": "66",
+      "workedSolution": "The sequence increases by 2; the missing term is 66.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "66",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_missing_term"
+      ],
+      "representation": "incomplete sequence",
+      "distinctnessNote": "Delayed retrieval of a missing term.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 7: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l07_rc_08",
+      "variantFamilyId": "vf_p1_sequences_l07_rc_08",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Find the missing number in this sequence: 65, __, 59, 56.",
+      "options": [],
+      "answer": "62",
+      "workedSolution": "The sequence decreases by 3; the missing term is 62.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "62",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_missing_term"
+      ],
+      "representation": "incomplete sequence",
+      "distinctnessNote": "Delayed retrieval of a missing term.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 7: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l07_rc_09",
+      "variantFamilyId": "vf_p1_sequences_l07_rc_09",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Find the missing number in this sequence: 68, __, 78, 83.",
       "options": [],
       "answer": "73",
-      "workedSolution": "The sequence increases by 1; the missing term is 73.",
+      "workedSolution": "The sequence increases by 5; the missing term is 73.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3868,180 +4033,15 @@
       "difficultyLevel": 7,
       "studentFacingDifficulty": "Medium",
       "difficultyCalibrationNote": "P1 sequence level 7: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
-      "questionId": "draft_p1_sequences_l07_rc_07",
-      "variantFamilyId": "vf_p1_sequences_l07_rc_07",
-      "purpose": "retention_check",
-      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 57, __, 53, 51.",
-      "options": [],
-      "answer": "55",
-      "workedSolution": "The sequence decreases by 2; the missing term is 55.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "55",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "retrieval_missing_term"
-      ],
-      "representation": "incomplete sequence",
-      "distinctnessNote": "Delayed retrieval of a missing term.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 7,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 7: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
-      "questionId": "draft_p1_sequences_l07_rc_08",
-      "variantFamilyId": "vf_p1_sequences_l07_rc_08",
-      "purpose": "retention_check",
-      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 76, __, 82, 85.",
-      "options": [],
-      "answer": "79",
-      "workedSolution": "The sequence increases by 3; the missing term is 79.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "79",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "retrieval_missing_term"
-      ],
-      "representation": "incomplete sequence",
-      "distinctnessNote": "Delayed retrieval of a missing term.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 7,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 7: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
-      "questionId": "draft_p1_sequences_l07_rc_09",
-      "variantFamilyId": "vf_p1_sequences_l07_rc_09",
-      "purpose": "retention_check",
-      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 53, __, 43, 38.",
-      "options": [],
-      "answer": "48",
-      "workedSolution": "The sequence decreases by 5; the missing term is 48.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "48",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "retrieval_missing_term"
-      ],
-      "representation": "incomplete sequence",
-      "distinctnessNote": "Delayed retrieval of a missing term.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 7,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 7: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l07_rc_10",
       "variantFamilyId": "vf_p1_sequences_l07_rc_10",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 41, __, 61, 71.",
+      "prompt": "Find the missing number in this sequence: 61, __, 41, 31.",
       "options": [],
       "answer": "51",
-      "workedSolution": "The sequence increases by 10; the missing term is 51.",
+      "workedSolution": "The sequence decreases by 10; the missing term is 51.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4093,7 +4093,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 83, 84, 85, 86?",
+      "prompt": "Which rule fits the sequence 63, 64, 65, 66?",
       "options": [
         {
           "id": "a",
@@ -4161,7 +4161,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 46, 44, 42, 40?",
+      "prompt": "Which rule fits the sequence 66, 64, 62, 60?",
       "options": [
         {
           "id": "a",
@@ -4229,7 +4229,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 87, 90, 93, 96?",
+      "prompt": "Which rule fits the sequence 67, 70, 73, 76?",
       "options": [
         {
           "id": "a",
@@ -4297,7 +4297,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 42, 37, 32, 27?",
+      "prompt": "Which rule fits the sequence 62, 57, 52, 47?",
       "options": [
         {
           "id": "a",
@@ -4365,7 +4365,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 30, 40, 50, 60?",
+      "prompt": "Which rule fits the sequence 50, 60, 70, 80?",
       "options": [
         {
           "id": "a",
