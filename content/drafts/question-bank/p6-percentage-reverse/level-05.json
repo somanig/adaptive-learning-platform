@@ -1284,10 +1284,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — recover the original whole: 675 is 75% of a quantity. What is the whole quantity?",
+      "prompt": "Independent check — recover the original whole: 678 is 75% of a quantity. What is the whole quantity?",
       "options": [],
-      "answer": "900",
-      "workedSolution": "75% of the whole is 675. One percent is 675 ÷ 75 = 9. The whole is 9 × 100 = 900.",
+      "answer": "904",
+      "workedSolution": "The known part is 678 items, which is 75% of the whole. Divide by the percentage as a fraction: 678 ÷ (75/100) = 678 × 100 ÷ 75 = 904 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1296,7 +1296,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "900",
+        "canonicalAnswer": "904",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -1339,10 +1339,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — recover the original whole: 120 is 10% of a quantity. What is the whole quantity?",
+      "prompt": "Independent check — recover the original whole: 121 is 10% of a quantity. What is the whole quantity?",
       "options": [],
-      "answer": "1200",
-      "workedSolution": "10% of the whole is 120. One percent is 120 ÷ 10 = 12. The whole is 12 × 100 = 1200.",
+      "answer": "1210",
+      "workedSolution": "The known part is 121 items, which is 10% of the whole. Divide by the percentage as a fraction: 121 ÷ (10/100) = 121 × 100 ÷ 10 = 1210 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1351,7 +1351,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1200",
+        "canonicalAnswer": "1210",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -1394,10 +1394,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — recover the original whole: 50 is 25% of a quantity. What is the whole quantity?",
+      "prompt": "Independent check — recover the original whole: 51 is 25% of a quantity. What is the whole quantity?",
       "options": [],
-      "answer": "200",
-      "workedSolution": "25% of the whole is 50. One percent is 50 ÷ 25 = 2. The whole is 2 × 100 = 200.",
+      "answer": "204",
+      "workedSolution": "The known part is 51 items, which is 25% of the whole. Divide by the percentage as a fraction: 51 ÷ (25/100) = 51 × 100 ÷ 25 = 204 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1406,7 +1406,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "200",
+        "canonicalAnswer": "204",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -1449,10 +1449,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — recover the original whole: 250 is 50% of a quantity. What is the whole quantity?",
+      "prompt": "Independent check — recover the original whole: 251 is 50% of a quantity. What is the whole quantity?",
       "options": [],
-      "answer": "500",
-      "workedSolution": "50% of the whole is 250. One percent is 250 ÷ 50 = 5. The whole is 5 × 100 = 500.",
+      "answer": "502",
+      "workedSolution": "The known part is 251 items, which is 50% of the whole. Divide by the percentage as a fraction: 251 ÷ (50/100) = 251 × 100 ÷ 50 = 502 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1461,7 +1461,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "500",
+        "canonicalAnswer": "502",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -1504,10 +1504,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — reverse percentage in context: At a book collection, 100 items represent 25% of all the items collected. How many items were collected altogether?",
+      "prompt": "Independent check — reverse percentage in context: At a book collection, 101 items represent 25% of all the items collected. How many items were collected altogether?",
       "options": [],
-      "answer": "400",
-      "workedSolution": "Let the total be the whole. 25% of it is 100, so total = 100 × 100 ÷ 25 = 400 items.",
+      "answer": "404",
+      "workedSolution": "The known part is 101 items, which is 25% of the whole. Divide by the percentage as a fraction: 101 ÷ (25/100) = 101 × 100 ÷ 25 = 404 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1516,7 +1516,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "400",
+        "canonicalAnswer": "404",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -1559,10 +1559,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — reverse percentage in context: At a sports club, 350 items represent 50% of all the items collected. How many items were collected altogether?",
+      "prompt": "Independent check — reverse percentage in context: At a sports club, 351 items represent 50% of all the items collected. How many items were collected altogether?",
       "options": [],
-      "answer": "700",
-      "workedSolution": "Let the total be the whole. 50% of it is 350, so total = 350 × 100 ÷ 50 = 700 items.",
+      "answer": "702",
+      "workedSolution": "The known part is 351 items, which is 50% of the whole. Divide by the percentage as a fraction: 351 ÷ (50/100) = 351 × 100 ÷ 50 = 702 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1571,7 +1571,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "700",
+        "canonicalAnswer": "702",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -1614,10 +1614,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — reverse percentage in context: At a community garden, 750 items represent 75% of all the items collected. How many items were collected altogether?",
+      "prompt": "Independent check — reverse percentage in context: At a community garden, 753 items represent 75% of all the items collected. How many items were collected altogether?",
       "options": [],
-      "answer": "1000",
-      "workedSolution": "Let the total be the whole. 75% of it is 750, so total = 750 × 100 ÷ 75 = 1000 items.",
+      "answer": "1004",
+      "workedSolution": "The known part is 753 items, which is 75% of the whole. Divide by the percentage as a fraction: 753 ÷ (75/100) = 753 × 100 ÷ 75 = 1004 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1626,7 +1626,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1000",
+        "canonicalAnswer": "1004",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -1669,10 +1669,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — reverse percentage in context: At a school survey, 130 items represent 10% of all the items collected. How many items were collected altogether?",
+      "prompt": "Independent check — reverse percentage in context: At a school survey, 131 items represent 10% of all the items collected. How many items were collected altogether?",
       "options": [],
-      "answer": "1300",
-      "workedSolution": "Let the total be the whole. 10% of it is 130, so total = 130 × 100 ÷ 10 = 1300 items.",
+      "answer": "1310",
+      "workedSolution": "The known part is 131 items, which is 10% of the whole. Divide by the percentage as a fraction: 131 ÷ (10/100) = 131 × 100 ÷ 10 = 1310 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1681,7 +1681,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1300",
+        "canonicalAnswer": "1310",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -1724,23 +1724,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — choose the correct calculation: A learner says that 900 is 75% of a total. Which number sentence finds the total?",
+      "prompt": "Independent check — choose the correct calculation: A learner says that 903 is 75% of a total. Which number sentence finds the total?",
       "options": [
         {
           "id": "c",
-          "label": "900 ÷ 75 = 12"
+          "label": "903 × 75 ÷ 100 = 677.25"
         },
         {
           "id": "a",
-          "label": "900 × 100 ÷ 75 = 1200"
+          "label": "903 × 100 ÷ 75 = 1204"
         },
         {
           "id": "b",
-          "label": "900 × 75 ÷ 100 = 675"
+          "label": "903 ÷ 75 = 12.04"
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 900 ÷ (75/100) = 900 × 100 ÷ 75 = 1200.",
+      "workedSolution": "The known part is 903, which is 75% of the whole. Divide by the percentage as a fraction: 903 ÷ (75/100) = 903 × 100 ÷ 75 = 1204.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1791,23 +1791,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — a fundraiser has collected $20, equal to 10% of its target. Which number sentence finds the full target amount?",
+      "prompt": "Independent check — a fundraiser has collected $21, equal to 10% of its target. Which number sentence finds the full target amount?",
       "options": [
         {
           "id": "a",
-          "label": "20 × 100 ÷ 10 = 200"
+          "label": "21 × 100 ÷ 10 = 210"
         },
         {
           "id": "b",
-          "label": "20 × 10 ÷ 100 = 2"
+          "label": "21 × 10 ÷ 100 = 2.1"
         },
         {
           "id": "c",
-          "label": "20 ÷ 10 = 2"
+          "label": "21 ÷ 10 = 2.1"
         }
       ],
       "answer": "a",
-      "workedSolution": "$20 represents 10% of the target. The whole target is 20 ÷ (10/100) = 20 × 100 ÷ 10 = $200.",
+      "workedSolution": "The known part is 21, which is 10% of the whole. Divide by the percentage as a fraction: 21 ÷ (10/100) = 21 × 100 ÷ 10 = 210.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1858,23 +1858,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — a book has 125 pages in its first section, equal to 25% of its total pages. Which calculation finds the total number of pages?",
+      "prompt": "Independent check — a book has 126 pages in its first section, equal to 25% of its total pages. Which calculation finds the total number of pages?",
       "options": [
         {
           "id": "b",
-          "label": "125 × 25 ÷ 100 = 31.25"
+          "label": "126 × 25 ÷ 100 = 31.5"
         },
         {
           "id": "c",
-          "label": "125 ÷ 25 = 5"
+          "label": "126 ÷ 25 = 5.04"
         },
         {
           "id": "a",
-          "label": "125 × 100 ÷ 25 = 500"
+          "label": "126 × 100 ÷ 25 = 504"
         }
       ],
       "answer": "a",
-      "workedSolution": "125 pages represent 25% of the book. The total is 125 ÷ (25/100) = 125 × 100 ÷ 25 = 500 pages.",
+      "workedSolution": "The known part is 126, which is 25% of the whole. Divide by the percentage as a fraction: 126 ÷ (25/100) = 126 × 100 ÷ 25 = 504.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1925,23 +1925,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — choose the correct calculation: A learner says that 400 is 50% of a total. Which number sentence finds the total?",
+      "prompt": "Independent check — choose the correct calculation: A learner says that 401 is 50% of a total. Which number sentence finds the total?",
       "options": [
         {
           "id": "b",
-          "label": "400 × 50 ÷ 100 = 200"
+          "label": "401 × 50 ÷ 100 = 200.5"
         },
         {
           "id": "c",
-          "label": "400 ÷ 50 = 8"
+          "label": "401 ÷ 50 = 8.02"
         },
         {
           "id": "a",
-          "label": "400 × 100 ÷ 50 = 800"
+          "label": "401 × 100 ÷ 50 = 802"
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 400 ÷ (50/100) = 400 × 100 ÷ 50 = 800.",
+      "workedSolution": "The known part is 401, which is 50% of the whole. Divide by the percentage as a fraction: 401 ÷ (50/100) = 401 × 100 ÷ 50 = 802.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1992,10 +1992,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — interpret a percentage part: In the book collection, 175 seedlings are 25% of the full stock. Find the full stock.",
+      "prompt": "Independent check — interpret a percentage part: In the book collection, 176 seedlings are 25% of the full stock. Find the full stock.",
       "options": [],
-      "answer": "700",
-      "workedSolution": "The known 175 is 25 parts out of each 100 equal percentage parts. Full stock = 175 × 100 ÷ 25 = 700.",
+      "answer": "704",
+      "workedSolution": "The known part is 176 items, which is 25% of the whole. Divide by the percentage as a fraction: 176 ÷ (25/100) = 176 × 100 ÷ 25 = 704 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2004,7 +2004,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "700",
+        "canonicalAnswer": "704",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -2047,10 +2047,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — interpret a percentage part: In the sports club, 500 seedlings are 50% of the full stock. Find the full stock.",
+      "prompt": "Independent check — interpret a percentage part: In the sports club, 501 seedlings are 50% of the full stock. Find the full stock.",
       "options": [],
-      "answer": "1000",
-      "workedSolution": "The known 500 is 50 parts out of each 100 equal percentage parts. Full stock = 500 × 100 ÷ 50 = 1000.",
+      "answer": "1002",
+      "workedSolution": "The known part is 501 items, which is 50% of the whole. Divide by the percentage as a fraction: 501 ÷ (50/100) = 501 × 100 ÷ 50 = 1002 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2059,7 +2059,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1000",
+        "canonicalAnswer": "1002",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -2102,10 +2102,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — interpret a percentage part: In the community garden, 975 seedlings are 75% of the full stock. Find the full stock.",
+      "prompt": "Independent check — interpret a percentage part: In the community garden, 978 seedlings are 75% of the full stock. Find the full stock.",
       "options": [],
-      "answer": "1300",
-      "workedSolution": "The known 975 is 75 parts out of each 100 equal percentage parts. Full stock = 975 × 100 ÷ 75 = 1300.",
+      "answer": "1304",
+      "workedSolution": "The known part is 978 items, which is 75% of the whole. Divide by the percentage as a fraction: 978 ÷ (75/100) = 978 × 100 ÷ 75 = 1304 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2114,7 +2114,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1300",
+        "canonicalAnswer": "1304",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -2157,10 +2157,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — interpret a percentage part: In the school survey, 30 seedlings are 10% of the full stock. Find the full stock.",
+      "prompt": "Independent check — interpret a percentage part: In the school survey, 31 seedlings are 10% of the full stock. Find the full stock.",
       "options": [],
-      "answer": "300",
-      "workedSolution": "The known 30 is 10 parts out of each 100 equal percentage parts. Full stock = 30 × 100 ÷ 10 = 300.",
+      "answer": "310",
+      "workedSolution": "The known part is 31 items, which is 10% of the whole. Divide by the percentage as a fraction: 31 ÷ (10/100) = 31 × 100 ÷ 10 = 310 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2169,7 +2169,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "300",
+        "canonicalAnswer": "310",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -2212,23 +2212,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — identify the correct reverse method: A pupil knows that 150 represents 75% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Independent check — identify the correct reverse method: A pupil knows that 153 represents 75% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "153 × 75 ÷ 100 = 114.75"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "153 ÷ 75 = 2.04"
         },
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "153 × 100 ÷ 75 = 204"
         }
       ],
       "answer": "a",
-      "workedSolution": "75% is 75/100 of the whole. Therefore the whole is 150 ÷ (75/100) = 150 × 100 ÷ 75 = 200.",
+      "workedSolution": "The known part is 153, which is 75% of the whole. Divide by the percentage as a fraction: 153 ÷ (75/100) = 153 × 100 ÷ 75 = 204.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2279,23 +2279,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — identify the correct reverse method: A pupil knows that 50 represents 10% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Independent check — identify the correct reverse method: A pupil knows that 51 represents 10% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "51 × 10 ÷ 100 = 5.1"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "51 ÷ 10 = 5.1"
         },
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "51 × 100 ÷ 10 = 510"
         }
       ],
       "answer": "a",
-      "workedSolution": "10% is 10/100 of the whole. Therefore the whole is 50 ÷ (10/100) = 50 × 100 ÷ 10 = 500.",
+      "workedSolution": "The known part is 51, which is 10% of the whole. Divide by the percentage as a fraction: 51 ÷ (10/100) = 51 × 100 ÷ 10 = 510.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2346,23 +2346,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — identify the correct reverse method: A pupil knows that 200 represents 25% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Independent check — identify the correct reverse method: A pupil knows that 201 represents 25% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "201 × 25 ÷ 100 = 50.25"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "201 ÷ 25 = 8.04"
         },
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "201 × 100 ÷ 25 = 804"
         }
       ],
       "answer": "a",
-      "workedSolution": "25% is 25/100 of the whole. Therefore the whole is 200 ÷ (25/100) = 200 × 100 ÷ 25 = 800.",
+      "workedSolution": "The known part is 201, which is 25% of the whole. Divide by the percentage as a fraction: 201 ÷ (25/100) = 201 × 100 ÷ 25 = 804.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2413,23 +2413,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — identify the correct reverse method: A pupil knows that 550 represents 50% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Independent check — identify the correct reverse method: A pupil knows that 551 represents 50% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "551 × 50 ÷ 100 = 275.5"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "551 ÷ 50 = 11.02"
         },
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "551 × 100 ÷ 50 = 1102"
         }
       ],
       "answer": "a",
-      "workedSolution": "50% is 50/100 of the whole. Therefore the whole is 550 ÷ (50/100) = 550 × 100 ÷ 50 = 1100.",
+      "workedSolution": "The known part is 551, which is 50% of the whole. Divide by the percentage as a fraction: 551 ÷ (50/100) = 551 × 100 ÷ 50 = 1102.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2480,10 +2480,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — recover the original whole: 675 is 75% of a quantity. What is the whole quantity?",
+      "prompt": "Transfer challenge — A school library has borrowed 681 books, which is 75% of the books in its collection. What is the full amount?",
       "options": [],
-      "answer": "900",
-      "workedSolution": "75% of the whole is 675. One percent is 675 ÷ 75 = 9. The whole is 9 × 100 = 900.",
+      "answer": "908",
+      "workedSolution": "The known part is 681 books, which is 75% of the whole. Divide by the percentage as a fraction: 681 ÷ (75/100) = 681 × 100 ÷ 75 = 908 books.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2492,9 +2492,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "900",
+        "canonicalAnswer": "908",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "books"
       },
       "misconceptionTags": [
         "find_whole_from_part_and_percentage"
@@ -2535,10 +2535,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — recover the original whole: 120 is 10% of a quantity. What is the whole quantity?",
+      "prompt": "Transfer challenge — A theatre has sold 122 tickets, which is 10% of the theatre's total seating capacity. What is the full amount?",
       "options": [],
-      "answer": "1200",
-      "workedSolution": "10% of the whole is 120. One percent is 120 ÷ 10 = 12. The whole is 12 × 100 = 1200.",
+      "answer": "1220",
+      "workedSolution": "The known part is 122 tickets, which is 10% of the whole. Divide by the percentage as a fraction: 122 ÷ (10/100) = 122 × 100 ÷ 10 = 1220 tickets.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2547,9 +2547,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1200",
+        "canonicalAnswer": "1220",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "tickets"
       },
       "misconceptionTags": [
         "find_whole_from_part_and_percentage"
@@ -2590,10 +2590,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — recover the original whole: 50 is 25% of a quantity. What is the whole quantity?",
+      "prompt": "Transfer challenge — A garden centre has planted 52 seedlings, which is 25% of its full seedling stock. What is the full amount?",
       "options": [],
-      "answer": "200",
-      "workedSolution": "25% of the whole is 50. One percent is 50 ÷ 25 = 2. The whole is 2 × 100 = 200.",
+      "answer": "208",
+      "workedSolution": "The known part is 52 seedlings, which is 25% of the whole. Divide by the percentage as a fraction: 52 ÷ (25/100) = 52 × 100 ÷ 25 = 208 seedlings.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2602,9 +2602,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "200",
+        "canonicalAnswer": "208",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "seedlings"
       },
       "misconceptionTags": [
         "find_whole_from_part_and_percentage"
@@ -2645,10 +2645,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — recover the original whole: 250 is 50% of a quantity. What is the whole quantity?",
+      "prompt": "Transfer challenge — A school survey has counted 252 pupils, which is 50% of the school's total enrolment. What is the full amount?",
       "options": [],
-      "answer": "500",
-      "workedSolution": "50% of the whole is 250. One percent is 250 ÷ 50 = 5. The whole is 5 × 100 = 500.",
+      "answer": "504",
+      "workedSolution": "The known part is 252 pupils, which is 50% of the whole. Divide by the percentage as a fraction: 252 ÷ (50/100) = 252 × 100 ÷ 50 = 504 pupils.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2657,9 +2657,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "500",
+        "canonicalAnswer": "504",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "pupils"
       },
       "misconceptionTags": [
         "find_whole_from_part_and_percentage"
@@ -2700,10 +2700,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — reverse percentage in context: At a book collection, 100 items represent 25% of all the items collected. How many items were collected altogether?",
+      "prompt": "Transfer challenge — A water tank contains 102 litres, which is 25% of its full capacity. What is the full amount?",
       "options": [],
-      "answer": "400",
-      "workedSolution": "Let the total be the whole. 25% of it is 100, so total = 100 × 100 ÷ 25 = 400 items.",
+      "answer": "408",
+      "workedSolution": "The known part is 102 litres, which is 25% of the whole. Divide by the percentage as a fraction: 102 ÷ (25/100) = 102 × 100 ÷ 25 = 408 litres.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2712,9 +2712,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "400",
+        "canonicalAnswer": "408",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "litres"
       },
       "misconceptionTags": [
         "reverse_percentage_word_problem"
@@ -2755,10 +2755,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — reverse percentage in context: At a sports club, 350 items represent 50% of all the items collected. How many items were collected altogether?",
+      "prompt": "Transfer challenge — A ribbon segment measures 352 centimetres, which is 50% of the ribbon's original length. What is the full amount?",
       "options": [],
-      "answer": "700",
-      "workedSolution": "Let the total be the whole. 50% of it is 350, so total = 350 × 100 ÷ 50 = 700 items.",
+      "answer": "704",
+      "workedSolution": "The known part is 352 centimetres, which is 50% of the whole. Divide by the percentage as a fraction: 352 ÷ (50/100) = 352 × 100 ÷ 50 = 704 centimetres.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2767,9 +2767,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "700",
+        "canonicalAnswer": "704",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "centimetres"
       },
       "misconceptionTags": [
         "reverse_percentage_word_problem"
@@ -2810,10 +2810,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — reverse percentage in context: At a community garden, 750 items represent 75% of all the items collected. How many items were collected altogether?",
+      "prompt": "Transfer challenge — A sports club has registered 756 members, which is 75% of its total membership. What is the full amount?",
       "options": [],
-      "answer": "1000",
-      "workedSolution": "Let the total be the whole. 75% of it is 750, so total = 750 × 100 ÷ 75 = 1000 items.",
+      "answer": "1008",
+      "workedSolution": "The known part is 756 members, which is 75% of the whole. Divide by the percentage as a fraction: 756 ÷ (75/100) = 756 × 100 ÷ 75 = 1008 members.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2822,9 +2822,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1000",
+        "canonicalAnswer": "1008",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "members"
       },
       "misconceptionTags": [
         "reverse_percentage_word_problem"
@@ -2865,10 +2865,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — reverse percentage in context: At a school survey, 130 items represent 10% of all the items collected. How many items were collected altogether?",
+      "prompt": "Transfer challenge — A quiz team has scored 132 points, which is 10% of the maximum score. What is the full amount?",
       "options": [],
-      "answer": "1300",
-      "workedSolution": "Let the total be the whole. 10% of it is 130, so total = 130 × 100 ÷ 10 = 1300 items.",
+      "answer": "1320",
+      "workedSolution": "The known part is 132 points, which is 10% of the whole. Divide by the percentage as a fraction: 132 ÷ (10/100) = 132 × 100 ÷ 10 = 1320 points.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2877,9 +2877,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1300",
+        "canonicalAnswer": "1320",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "reverse_percentage_word_problem"
@@ -2920,23 +2920,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — choose the correct calculation: A learner says that 900 is 75% of a total. Which number sentence finds the total?",
+      "prompt": "Transfer challenge — A charity has raised 906 dollars, which is 75% of its fundraising target. Which calculation finds the full amount?",
       "options": [
         {
           "id": "c",
-          "label": "900 ÷ 75 = 12"
+          "label": "906 × 75 ÷ 100 = 679.5"
         },
         {
           "id": "a",
-          "label": "900 × 100 ÷ 75 = 1200"
+          "label": "906 × 100 ÷ 75 = 1208"
         },
         {
           "id": "b",
-          "label": "900 × 75 ÷ 100 = 675"
+          "label": "906 ÷ 75 = 12.08"
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 900 ÷ (75/100) = 900 × 100 ÷ 75 = 1200.",
+      "workedSolution": "The known part is 906, which is 75% of the whole. Divide by the percentage as a fraction: 906 ÷ (75/100) = 906 × 100 ÷ 75 = 1208.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2987,23 +2987,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — a 20-metre section is 10% of a garden path. Which calculation finds the full path length?",
+      "prompt": "Transfer challenge — A hiking group has walked 22 kilometres, which is 10% of the full route. Which calculation finds the full amount?",
       "options": [
         {
           "id": "a",
-          "label": "20 × 100 ÷ 10 = 200"
+          "label": "22 × 100 ÷ 10 = 220"
         },
         {
           "id": "b",
-          "label": "20 × 10 ÷ 100 = 2"
+          "label": "22 × 10 ÷ 100 = 2.2"
         },
         {
           "id": "c",
-          "label": "20 ÷ 10 = 2"
+          "label": "22 ÷ 10 = 2.2"
         }
       ],
       "answer": "a",
-      "workedSolution": "20 metres represents 10% of the path. The whole length is 20 ÷ (10/100) = 20 × 100 ÷ 10 = 200 metres.",
+      "workedSolution": "The known part is 22, which is 10% of the whole. Divide by the percentage as a fraction: 22 ÷ (10/100) = 22 × 100 ÷ 10 = 220.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3054,23 +3054,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — a water tank currently contains 125 litres, which is 25% of its full capacity. Which calculation finds the full capacity?",
+      "prompt": "Transfer challenge — A shop has sold 127 notebooks, which is 25% of its original stock. Which calculation finds the full amount?",
       "options": [
         {
           "id": "b",
-          "label": "125 × 25 ÷ 100 = 31.25"
+          "label": "127 × 25 ÷ 100 = 31.75"
         },
         {
           "id": "c",
-          "label": "125 ÷ 25 = 5"
+          "label": "127 ÷ 25 = 5.08"
         },
         {
           "id": "a",
-          "label": "125 × 100 ÷ 25 = 500"
+          "label": "127 × 100 ÷ 25 = 508"
         }
       ],
       "answer": "a",
-      "workedSolution": "125 litres represents 25% of the tank's capacity. The full capacity is 125 ÷ (25/100) = 125 × 100 ÷ 25 = 500 litres.",
+      "workedSolution": "The known part is 127, which is 25% of the whole. Divide by the percentage as a fraction: 127 ÷ (25/100) = 127 × 100 ÷ 25 = 508.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3121,23 +3121,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — choose the correct calculation: A learner says that 400 is 50% of a total. Which number sentence finds the total?",
+      "prompt": "Transfer challenge — A concert venue has filled 402 seats, which is 50% of its full capacity. Which calculation finds the full amount?",
       "options": [
         {
           "id": "b",
-          "label": "400 × 50 ÷ 100 = 200"
+          "label": "402 × 50 ÷ 100 = 201"
         },
         {
           "id": "c",
-          "label": "400 ÷ 50 = 8"
+          "label": "402 ÷ 50 = 8.04"
         },
         {
           "id": "a",
-          "label": "400 × 100 ÷ 50 = 800"
+          "label": "402 × 100 ÷ 50 = 804"
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 400 ÷ (50/100) = 400 × 100 ÷ 50 = 800.",
+      "workedSolution": "The known part is 402, which is 50% of the whole. Divide by the percentage as a fraction: 402 ÷ (50/100) = 402 × 100 ÷ 50 = 804.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3188,10 +3188,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — interpret a percentage part: In the book collection, 175 seedlings are 25% of the full stock. Find the full stock.",
+      "prompt": "Transfer challenge — A recipe uses 177 grams, which is 25% of the full bag of flour. What is the full amount?",
       "options": [],
-      "answer": "700",
-      "workedSolution": "The known 175 is 25 parts out of each 100 equal percentage parts. Full stock = 175 × 100 ÷ 25 = 700.",
+      "answer": "708",
+      "workedSolution": "The known part is 177 grams, which is 25% of the whole. Divide by the percentage as a fraction: 177 ÷ (25/100) = 177 × 100 ÷ 25 = 708 grams.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3200,9 +3200,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "700",
+        "canonicalAnswer": "708",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "grams"
       },
       "misconceptionTags": [
         "reverse_percentage_context_transfer"
@@ -3243,10 +3243,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — interpret a percentage part: In the sports club, 500 seedlings are 50% of the full stock. Find the full stock.",
+      "prompt": "Transfer challenge — A sports team has earned 502 points, which is 50% of its maximum possible score. What is the full amount?",
       "options": [],
-      "answer": "1000",
-      "workedSolution": "The known 500 is 50 parts out of each 100 equal percentage parts. Full stock = 500 × 100 ÷ 50 = 1000.",
+      "answer": "1004",
+      "workedSolution": "The known part is 502 points, which is 50% of the whole. Divide by the percentage as a fraction: 502 ÷ (50/100) = 502 × 100 ÷ 50 = 1004 points.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3255,9 +3255,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1000",
+        "canonicalAnswer": "1004",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "reverse_percentage_context_transfer"
@@ -3298,10 +3298,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — interpret a percentage part: In the community garden, 975 seedlings are 75% of the full stock. Find the full stock.",
+      "prompt": "Transfer challenge — A recycling drive has collected 981 cans, which is 75% of its collection target. What is the full amount?",
       "options": [],
-      "answer": "1300",
-      "workedSolution": "The known 975 is 75 parts out of each 100 equal percentage parts. Full stock = 975 × 100 ÷ 75 = 1300.",
+      "answer": "1308",
+      "workedSolution": "The known part is 981 cans, which is 75% of the whole. Divide by the percentage as a fraction: 981 ÷ (75/100) = 981 × 100 ÷ 75 = 1308 cans.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3310,9 +3310,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1300",
+        "canonicalAnswer": "1308",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "cans"
       },
       "misconceptionTags": [
         "reverse_percentage_context_transfer"
@@ -3353,10 +3353,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — interpret a percentage part: In the school survey, 30 seedlings are 10% of the full stock. Find the full stock.",
+      "prompt": "Transfer challenge — A museum has welcomed 32 visitors, which is 10% of its expected total visitors. What is the full amount?",
       "options": [],
-      "answer": "300",
-      "workedSolution": "The known 30 is 10 parts out of each 100 equal percentage parts. Full stock = 30 × 100 ÷ 10 = 300.",
+      "answer": "320",
+      "workedSolution": "The known part is 32 visitors, which is 10% of the whole. Divide by the percentage as a fraction: 32 ÷ (10/100) = 32 × 100 ÷ 10 = 320 visitors.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3365,9 +3365,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "300",
+        "canonicalAnswer": "320",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "visitors"
       },
       "misconceptionTags": [
         "reverse_percentage_context_transfer"
@@ -3408,23 +3408,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — identify the correct reverse method: A pupil knows that 150 represents 75% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Transfer challenge — An art gallery has displayed 156 paintings, which is 75% of its full collection. Which calculation finds the full amount?",
       "options": [
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "156 × 75 ÷ 100 = 117"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "156 ÷ 75 = 2.08"
         },
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "156 × 100 ÷ 75 = 208"
         }
       ],
       "answer": "a",
-      "workedSolution": "75% is 75/100 of the whole. Therefore the whole is 150 ÷ (75/100) = 150 × 100 ÷ 75 = 200.",
+      "workedSolution": "The known part is 156, which is 75% of the whole. Divide by the percentage as a fraction: 156 ÷ (75/100) = 156 × 100 ÷ 75 = 208.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3475,23 +3475,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — identify the correct reverse method: A pupil knows that 50 represents 10% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Transfer challenge — A classroom has used 52 worksheets, which is 10% of its full worksheet pack. Which calculation finds the full amount?",
       "options": [
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "52 × 10 ÷ 100 = 5.2"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "52 ÷ 10 = 5.2"
         },
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "52 × 100 ÷ 10 = 520"
         }
       ],
       "answer": "a",
-      "workedSolution": "10% is 10/100 of the whole. Therefore the whole is 50 ÷ (10/100) = 50 × 100 ÷ 10 = 500.",
+      "workedSolution": "The known part is 52, which is 10% of the whole. Divide by the percentage as a fraction: 52 ÷ (10/100) = 52 × 100 ÷ 10 = 520.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3542,23 +3542,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — identify the correct reverse method: A pupil knows that 200 represents 25% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Transfer challenge — An aquarium has fed 202 fish, which is 25% of the fish in its care. Which calculation finds the full amount?",
       "options": [
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "202 × 25 ÷ 100 = 50.5"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "202 ÷ 25 = 8.08"
         },
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "202 × 100 ÷ 25 = 808"
         }
       ],
       "answer": "a",
-      "workedSolution": "25% is 25/100 of the whole. Therefore the whole is 200 ÷ (25/100) = 200 × 100 ÷ 25 = 800.",
+      "workedSolution": "The known part is 202, which is 25% of the whole. Divide by the percentage as a fraction: 202 ÷ (25/100) = 202 × 100 ÷ 25 = 808.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3609,23 +3609,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — identify the correct reverse method: A pupil knows that 550 represents 50% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Transfer challenge — A train has carried 552 passengers, which is 50% of its full passenger capacity. Which calculation finds the full amount?",
       "options": [
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "552 × 50 ÷ 100 = 276"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "552 ÷ 50 = 11.04"
         },
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "552 × 100 ÷ 50 = 1104"
         }
       ],
       "answer": "a",
-      "workedSolution": "50% is 50/100 of the whole. Therefore the whole is 550 ÷ (50/100) = 550 × 100 ÷ 50 = 1100.",
+      "workedSolution": "The known part is 552, which is 50% of the whole. Divide by the percentage as a fraction: 552 ÷ (50/100) = 552 × 100 ÷ 50 = 1104.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3676,10 +3676,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — recover the original whole: 675 is 75% of a quantity. What is the whole quantity?",
+      "prompt": "Retention recall — recover the original whole: 684 is 75% of a quantity. What is the whole quantity?",
       "options": [],
-      "answer": "900",
-      "workedSolution": "75% of the whole is 675. One percent is 675 ÷ 75 = 9. The whole is 9 × 100 = 900.",
+      "answer": "912",
+      "workedSolution": "The known part is 684 items, which is 75% of the whole. Divide by the percentage as a fraction: 684 ÷ (75/100) = 684 × 100 ÷ 75 = 912 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3688,7 +3688,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "900",
+        "canonicalAnswer": "912",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -3731,10 +3731,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — recover the original whole: 120 is 10% of a quantity. What is the whole quantity?",
+      "prompt": "Retention recall — recover the original whole: 123 is 10% of a quantity. What is the whole quantity?",
       "options": [],
-      "answer": "1200",
-      "workedSolution": "10% of the whole is 120. One percent is 120 ÷ 10 = 12. The whole is 12 × 100 = 1200.",
+      "answer": "1230",
+      "workedSolution": "The known part is 123 items, which is 10% of the whole. Divide by the percentage as a fraction: 123 ÷ (10/100) = 123 × 100 ÷ 10 = 1230 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3743,7 +3743,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1200",
+        "canonicalAnswer": "1230",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -3786,10 +3786,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — recover the original whole: 50 is 25% of a quantity. What is the whole quantity?",
+      "prompt": "Retention recall — recover the original whole: 53 is 25% of a quantity. What is the whole quantity?",
       "options": [],
-      "answer": "200",
-      "workedSolution": "25% of the whole is 50. One percent is 50 ÷ 25 = 2. The whole is 2 × 100 = 200.",
+      "answer": "212",
+      "workedSolution": "The known part is 53 items, which is 25% of the whole. Divide by the percentage as a fraction: 53 ÷ (25/100) = 53 × 100 ÷ 25 = 212 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3798,7 +3798,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "200",
+        "canonicalAnswer": "212",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -3841,10 +3841,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — recover the original whole: 250 is 50% of a quantity. What is the whole quantity?",
+      "prompt": "Retention recall — recover the original whole: 253 is 50% of a quantity. What is the whole quantity?",
       "options": [],
-      "answer": "500",
-      "workedSolution": "50% of the whole is 250. One percent is 250 ÷ 50 = 5. The whole is 5 × 100 = 500.",
+      "answer": "506",
+      "workedSolution": "The known part is 253 items, which is 50% of the whole. Divide by the percentage as a fraction: 253 ÷ (50/100) = 253 × 100 ÷ 50 = 506 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3853,7 +3853,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "500",
+        "canonicalAnswer": "506",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -3896,10 +3896,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — reverse percentage in context: At a book collection, 100 items represent 25% of all the items collected. How many items were collected altogether?",
+      "prompt": "Retention recall — reverse percentage in context: At a book collection, 103 items represent 25% of all the items collected. How many items were collected altogether?",
       "options": [],
-      "answer": "400",
-      "workedSolution": "Let the total be the whole. 25% of it is 100, so total = 100 × 100 ÷ 25 = 400 items.",
+      "answer": "412",
+      "workedSolution": "The known part is 103 items, which is 25% of the whole. Divide by the percentage as a fraction: 103 ÷ (25/100) = 103 × 100 ÷ 25 = 412 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3908,7 +3908,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "400",
+        "canonicalAnswer": "412",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -3951,10 +3951,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — reverse percentage in context: At a sports club, 350 items represent 50% of all the items collected. How many items were collected altogether?",
+      "prompt": "Retention recall — reverse percentage in context: At a sports club, 353 items represent 50% of all the items collected. How many items were collected altogether?",
       "options": [],
-      "answer": "700",
-      "workedSolution": "Let the total be the whole. 50% of it is 350, so total = 350 × 100 ÷ 50 = 700 items.",
+      "answer": "706",
+      "workedSolution": "The known part is 353 items, which is 50% of the whole. Divide by the percentage as a fraction: 353 ÷ (50/100) = 353 × 100 ÷ 50 = 706 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3963,7 +3963,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "700",
+        "canonicalAnswer": "706",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -4006,10 +4006,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — reverse percentage in context: At a community garden, 750 items represent 75% of all the items collected. How many items were collected altogether?",
+      "prompt": "Retention recall — reverse percentage in context: At a community garden, 759 items represent 75% of all the items collected. How many items were collected altogether?",
       "options": [],
-      "answer": "1000",
-      "workedSolution": "Let the total be the whole. 75% of it is 750, so total = 750 × 100 ÷ 75 = 1000 items.",
+      "answer": "1012",
+      "workedSolution": "The known part is 759 items, which is 75% of the whole. Divide by the percentage as a fraction: 759 ÷ (75/100) = 759 × 100 ÷ 75 = 1012 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4018,7 +4018,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1000",
+        "canonicalAnswer": "1012",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -4061,10 +4061,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — reverse percentage in context: At a school survey, 130 items represent 10% of all the items collected. How many items were collected altogether?",
+      "prompt": "Retention recall — reverse percentage in context: At a school survey, 133 items represent 10% of all the items collected. How many items were collected altogether?",
       "options": [],
-      "answer": "1300",
-      "workedSolution": "Let the total be the whole. 10% of it is 130, so total = 130 × 100 ÷ 10 = 1300 items.",
+      "answer": "1330",
+      "workedSolution": "The known part is 133 items, which is 10% of the whole. Divide by the percentage as a fraction: 133 ÷ (10/100) = 133 × 100 ÷ 10 = 1330 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4073,7 +4073,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1300",
+        "canonicalAnswer": "1330",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -4116,23 +4116,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — choose the correct calculation: A learner says that 900 is 75% of a total. Which number sentence finds the total?",
+      "prompt": "Retention recall — choose the correct calculation: A learner says that 909 is 75% of a total. Which number sentence finds the total?",
       "options": [
         {
           "id": "c",
-          "label": "900 ÷ 75 = 12"
+          "label": "909 × 75 ÷ 100 = 681.75"
         },
         {
           "id": "a",
-          "label": "900 × 100 ÷ 75 = 1200"
+          "label": "909 × 100 ÷ 75 = 1212"
         },
         {
           "id": "b",
-          "label": "900 × 75 ÷ 100 = 675"
+          "label": "909 ÷ 75 = 12.12"
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 900 ÷ (75/100) = 900 × 100 ÷ 75 = 1200.",
+      "workedSolution": "The known part is 909, which is 75% of the whole. Divide by the percentage as a fraction: 909 ÷ (75/100) = 909 × 100 ÷ 75 = 1212.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4183,23 +4183,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — a quiz team scored 20 points, which is 10% of the maximum score. Which number sentence finds the maximum score?",
+      "prompt": "Retention recall — a quiz team scored 23 points, which is 10% of the maximum score. Which number sentence finds the maximum score?",
       "options": [
         {
           "id": "a",
-          "label": "20 × 100 ÷ 10 = 200"
+          "label": "23 × 100 ÷ 10 = 230"
         },
         {
           "id": "b",
-          "label": "20 × 10 ÷ 100 = 2"
+          "label": "23 × 10 ÷ 100 = 2.3"
         },
         {
           "id": "c",
-          "label": "20 ÷ 10 = 2"
+          "label": "23 ÷ 10 = 2.3"
         }
       ],
       "answer": "a",
-      "workedSolution": "20 points represents 10% of the maximum. The maximum score is 20 ÷ (10/100) = 20 × 100 ÷ 10 = 200 points.",
+      "workedSolution": "The known part is 23, which is 10% of the whole. Divide by the percentage as a fraction: 23 ÷ (10/100) = 23 × 100 ÷ 10 = 230.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4250,23 +4250,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — a school collected 125 cans, which is 25% of its recycling target. Which calculation finds the full target?",
+      "prompt": "Retention recall — a school collected 128 cans, which is 25% of its recycling target. Which calculation finds the full target?",
       "options": [
         {
           "id": "b",
-          "label": "125 × 25 ÷ 100 = 31.25"
+          "label": "128 × 25 ÷ 100 = 32"
         },
         {
           "id": "c",
-          "label": "125 ÷ 25 = 5"
+          "label": "128 ÷ 25 = 5.12"
         },
         {
           "id": "a",
-          "label": "125 × 100 ÷ 25 = 500"
+          "label": "128 × 100 ÷ 25 = 512"
         }
       ],
       "answer": "a",
-      "workedSolution": "125 cans represents 25% of the target. The full target is 125 ÷ (25/100) = 125 × 100 ÷ 25 = 500 cans.",
+      "workedSolution": "The known part is 128, which is 25% of the whole. Divide by the percentage as a fraction: 128 ÷ (25/100) = 128 × 100 ÷ 25 = 512.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4317,23 +4317,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — choose the correct calculation: A learner says that 400 is 50% of a total. Which number sentence finds the total?",
+      "prompt": "Retention recall — choose the correct calculation: A learner says that 403 is 50% of a total. Which number sentence finds the total?",
       "options": [
         {
           "id": "b",
-          "label": "400 × 50 ÷ 100 = 200"
+          "label": "403 × 50 ÷ 100 = 201.5"
         },
         {
           "id": "c",
-          "label": "400 ÷ 50 = 8"
+          "label": "403 ÷ 50 = 8.06"
         },
         {
           "id": "a",
-          "label": "400 × 100 ÷ 50 = 800"
+          "label": "403 × 100 ÷ 50 = 806"
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 400 ÷ (50/100) = 400 × 100 ÷ 50 = 800.",
+      "workedSolution": "The known part is 403, which is 50% of the whole. Divide by the percentage as a fraction: 403 ÷ (50/100) = 403 × 100 ÷ 50 = 806.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4384,10 +4384,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — interpret a percentage part: In the book collection, 175 seedlings are 25% of the full stock. Find the full stock.",
+      "prompt": "Retention recall — interpret a percentage part: In the book collection, 178 seedlings are 25% of the full stock. Find the full stock.",
       "options": [],
-      "answer": "700",
-      "workedSolution": "The known 175 is 25 parts out of each 100 equal percentage parts. Full stock = 175 × 100 ÷ 25 = 700.",
+      "answer": "712",
+      "workedSolution": "The known part is 178 items, which is 25% of the whole. Divide by the percentage as a fraction: 178 ÷ (25/100) = 178 × 100 ÷ 25 = 712 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4396,7 +4396,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "700",
+        "canonicalAnswer": "712",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -4439,10 +4439,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — interpret a percentage part: In the sports club, 500 seedlings are 50% of the full stock. Find the full stock.",
+      "prompt": "Retention recall — interpret a percentage part: In the sports club, 503 seedlings are 50% of the full stock. Find the full stock.",
       "options": [],
-      "answer": "1000",
-      "workedSolution": "The known 500 is 50 parts out of each 100 equal percentage parts. Full stock = 500 × 100 ÷ 50 = 1000.",
+      "answer": "1006",
+      "workedSolution": "The known part is 503 items, which is 50% of the whole. Divide by the percentage as a fraction: 503 ÷ (50/100) = 503 × 100 ÷ 50 = 1006 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4451,7 +4451,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1000",
+        "canonicalAnswer": "1006",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -4494,10 +4494,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — interpret a percentage part: In the community garden, 975 seedlings are 75% of the full stock. Find the full stock.",
+      "prompt": "Retention recall — interpret a percentage part: In the community garden, 984 seedlings are 75% of the full stock. Find the full stock.",
       "options": [],
-      "answer": "1300",
-      "workedSolution": "The known 975 is 75 parts out of each 100 equal percentage parts. Full stock = 975 × 100 ÷ 75 = 1300.",
+      "answer": "1312",
+      "workedSolution": "The known part is 984 items, which is 75% of the whole. Divide by the percentage as a fraction: 984 ÷ (75/100) = 984 × 100 ÷ 75 = 1312 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4506,7 +4506,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1300",
+        "canonicalAnswer": "1312",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -4549,10 +4549,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — interpret a percentage part: In the school survey, 30 seedlings are 10% of the full stock. Find the full stock.",
+      "prompt": "Retention recall — interpret a percentage part: In the school survey, 33 seedlings are 10% of the full stock. Find the full stock.",
       "options": [],
-      "answer": "300",
-      "workedSolution": "The known 30 is 10 parts out of each 100 equal percentage parts. Full stock = 30 × 100 ÷ 10 = 300.",
+      "answer": "330",
+      "workedSolution": "The known part is 33 items, which is 10% of the whole. Divide by the percentage as a fraction: 33 ÷ (10/100) = 33 × 100 ÷ 10 = 330 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4561,7 +4561,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "300",
+        "canonicalAnswer": "330",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -4604,23 +4604,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — identify the correct reverse method: A pupil knows that 150 represents 75% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Retention recall — identify the correct reverse method: A pupil knows that 159 represents 75% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "159 × 75 ÷ 100 = 119.25"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "159 ÷ 75 = 2.12"
         },
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "159 × 100 ÷ 75 = 212"
         }
       ],
       "answer": "a",
-      "workedSolution": "75% is 75/100 of the whole. Therefore the whole is 150 ÷ (75/100) = 150 × 100 ÷ 75 = 200.",
+      "workedSolution": "The known part is 159, which is 75% of the whole. Divide by the percentage as a fraction: 159 ÷ (75/100) = 159 × 100 ÷ 75 = 212.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4671,23 +4671,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — identify the correct reverse method: A pupil knows that 50 represents 10% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Retention recall — identify the correct reverse method: A pupil knows that 53 represents 10% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "53 × 10 ÷ 100 = 5.3"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "53 ÷ 10 = 5.3"
         },
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "53 × 100 ÷ 10 = 530"
         }
       ],
       "answer": "a",
-      "workedSolution": "10% is 10/100 of the whole. Therefore the whole is 50 ÷ (10/100) = 50 × 100 ÷ 10 = 500.",
+      "workedSolution": "The known part is 53, which is 10% of the whole. Divide by the percentage as a fraction: 53 ÷ (10/100) = 53 × 100 ÷ 10 = 530.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4738,23 +4738,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — identify the correct reverse method: A pupil knows that 200 represents 25% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Retention recall — identify the correct reverse method: A pupil knows that 203 represents 25% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "203 × 25 ÷ 100 = 50.75"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "203 ÷ 25 = 8.12"
         },
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "203 × 100 ÷ 25 = 812"
         }
       ],
       "answer": "a",
-      "workedSolution": "25% is 25/100 of the whole. Therefore the whole is 200 ÷ (25/100) = 200 × 100 ÷ 25 = 800.",
+      "workedSolution": "The known part is 203, which is 25% of the whole. Divide by the percentage as a fraction: 203 ÷ (25/100) = 203 × 100 ÷ 25 = 812.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4805,23 +4805,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — identify the correct reverse method: A pupil knows that 550 represents 50% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Retention recall — identify the correct reverse method: A pupil knows that 553 represents 50% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "553 × 50 ÷ 100 = 276.5"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "553 ÷ 50 = 11.06"
         },
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "553 × 100 ÷ 50 = 1106"
         }
       ],
       "answer": "a",
-      "workedSolution": "50% is 50/100 of the whole. Therefore the whole is 550 ÷ (50/100) = 550 × 100 ÷ 50 = 1100.",
+      "workedSolution": "The known part is 553, which is 50% of the whole. Divide by the percentage as a fraction: 553 ÷ (50/100) = 553 × 100 ÷ 50 = 1106.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
