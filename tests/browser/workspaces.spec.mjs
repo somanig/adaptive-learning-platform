@@ -454,6 +454,7 @@ test.describe('targeted misconception re-check propagation', () => {
       localStorage.setItem(key, JSON.stringify(state));
     }, { learnerId, objectiveId, misconceptionCode });
     await page.reload();
+    await expect(page.getByText('Practise Number Bonds to 10', { exact: true })).toBeVisible();
 
     let evaluationCalls = 0;
     const submittedCandidates = [];
@@ -555,7 +556,8 @@ test.describe('targeted misconception re-check propagation', () => {
     // Return to the student home and verify the refreshed recommendation reflects
     // the resolved hypothesis rather than continuing to offer remediation.
     await page.getByRole('button', { name: 'Back to home', exact: true }).click();
-    await expect(page.getByText('New challenge', { exact: true })).toBeVisible();
+    await expect(page.getByText('Continue Number Bonds to 10', { exact: true })).toBeVisible();
+    await expect(page.getByText('Practise Number Bonds to 10', { exact: true })).toHaveCount(0);
   });
 });
 
