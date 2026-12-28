@@ -39,6 +39,7 @@ import {
   ensureCloudUserRecord,
   fetchUserAssignedRole,
   loadCloudProgressForProfile,
+  loadCloudPausedSessions,
   saveCloudAIProvenance,
   saveCloudAdaptiveConfig,
   saveCloudConsentRecord,
@@ -288,6 +289,11 @@ export default function App() {
           20,
         );
         const cloudProgress = await loadCloudProgressForProfile(nextUser.uid, cloudProfileId);
+        const cloudPausedSessions = await loadCloudPausedSessions(nextUser.uid, cloudProfileId);
+        setPausedSessions((prev) => [
+          ...cloudPausedSessions,
+          ...prev.filter((session) => session.learnerId !== cloudProfileId),
+        ].slice(0, 24));
         setLearners((prev) => {
           const exists = prev.some((l) => l.profileId === cloudProfileId);
           if (exists) {

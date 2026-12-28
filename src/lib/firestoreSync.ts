@@ -383,6 +383,57 @@ export async function loadCloudLearningSession(
   }
 }
 
+export async function loadCloudPausedSessions(
+  uidRaw: string,
+  learnerIdRaw: string,
+): Promise<LearningSession[]> {
+  const uid = sanitizeId(uidRaw, 'user');
+  const learnerId = sanitizeId(learnerIdRaw, 'learner');
+  const path = 'learningSessions';
+  try {
+    // Filter by owner in Firestore so the query is compatible with owner-scoped rules.
+    // Learner/status filtering is done locally to avoid requiring a composite index.
+    const snap = await getDocs(
+      query(collection(db, 'learningSessions'), where('ownerId', '==', uid), limit(100)),
+    );
+    const sessions: LearningSession[] = [];
+    snap.forEach((docSnap) => {
+      const data = docSnap.data();
+      if (
+        data.ownerId !== uid ||
+        data.learnerId !== learnerId ||
+        data.status !== 'paused' ||
+        (data.sessionType !== 'diagnostic' && data.sessionType !== 'lesson') ||
+        typeof data.stage !== 'string'
+      ) return;
+      const updatedAt = data.updatedAt?.toDate
+        ? data.updatedAt.toDate().toISOString()
+        : new Date().toISOString();
+      const diagnosticAnswers =
+        data.diagnosticAnswers && typeof data.diagnosticAnswers === 'object'
+          ? data.diagnosticAnswers as LearningSession['diagnosticAnswers']
+          : {};
+      sessions.push({
+        sessionId: docSnap.id,
+        learnerId,
+        sessionType: data.sessionType,
+        objectiveId: typeof data.objectiveId === 'string' && data.objectiveId ? data.objectiveId : undefined,
+        stage: data.stage as LearningSession['stage'],
+        status: 'paused',
+        currentIndex: clampNumber(data.currentIndex, 0, 200),
+        draftInput: typeof data.draftInput === 'string' ? data.draftInput.slice(0, 2000) : '',
+        hintsRevealed: clampNumber(data.hintsRevealed ?? 0, 0, 10),
+        diagnosticAnswers,
+        startedAt: typeof data.startedAt === 'string' ? data.startedAt : updatedAt,
+        updatedAt,
+      });
+    });
+    return sessions.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 12);
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, path);
+  }
+}
+
 export async function deleteCloudLearningSession(sessionIdRaw: string): Promise<void> {
   const sessionId = sanitizeId(sessionIdRaw, 'sess');
   const path = `learningSessions/${sessionId}`;
