@@ -681,3 +681,9 @@ P1 `sg-math-p1-add-concept` now has 800 unpublished draft questions across ten i
 
 
 P1 `sg-math-p1-sub-concept` now has 800 unpublished drafts across ten internal levels and four purposes. The research-led task taxonomy separates take-away, missing-part, comparison and backward number-line representations under MOE P1 Whole Numbers outcomes 2.1–2.3. Focused deterministic checks found no exact normalized prompt duplicates within each level and no numeric arithmetic, comparison-key, option-label or evaluator errors. Human curriculum/math/hint review and the repository Bun validator remain outstanding. Cumulative first-pass P1 corpus: 7,200 draft questions across nine microtopics; published/eligible count remains 43.
+
+
+## 10.36 P1 mental-calculation content update — 28 December 2026, 17:30 SGT
+
+
+P1 mental addition and mental subtraction each now have 800 unpublished drafts across ten levels and four purposes. The addition pool covers count-on, known facts, make-ten, doubles/near-doubles and three one-digit addends. The subtraction pool covers count-back, count-up, bridge-through-ten, related addition facts and missing-number equations. Focused deterministic checks found 80 unique normalized prompts per level, correct arithmetic/evaluator agreement and correct difficulty bands. The repository Bun validator and human curriculum/math/hint review remain open. Total first-pass P1 draft corpus: 8,800 across 11 microtopics; eligible published count remains 43.
