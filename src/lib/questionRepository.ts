@@ -118,7 +118,7 @@ export interface StudentAnswerEvaluationOutput {
   feedback: string;
   misconceptionCode: string;
   /** Server-derived task mappings; never rendered in student-facing copy. */
-  resolvesMisconceptionCodes: string[];
+  resolvesMisconceptionCodes?: string[];
   tutorNote: string;
   workingSummary: string;
   keyTakeaway: string;
@@ -1002,6 +1002,7 @@ export class QuestionRepository {
         feedback:
           'No problem — skipping is always fine. We will keep this idea open for when you are ready.',
         misconceptionCode: '',
+        resolvesMisconceptionCodes: [],
         tutorNote: '',
         workingSummary: '',
         keyTakeaway: '',
@@ -1023,6 +1024,7 @@ export class QuestionRepository {
         normalizedValue: '',
         feedback: 'This question is currently unavailable.',
         misconceptionCode: '',
+        resolvesMisconceptionCodes: [],
         tutorNote: '',
         workingSummary: '',
         keyTakeaway: '',
