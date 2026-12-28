@@ -2,7 +2,7 @@
 
 **Project:** Making Working Apps — Adaptive Learning Platform  
 **Document:** Master Development Roadmap  
-**Version:** 1.1  
+**Version:** 1.2  
 **Date:** 28 December 2026  
 **Status:** Working execution baseline — derived from the Workspace 00–10 specifications and current repository evidence  
 **Controlling reference:** Workspace 00 remains the master product authority. Specialist workspaces retain their domain authority. This roadmap coordinates implementation; it does not replace, merge, rename, or supersede any workspace specification.
@@ -175,13 +175,13 @@ This is a dependency-led sequence, not a calendar promise. Routine implementatio
 | 9 | Resolve hosting, release and operations | P1 | Architecture decision fixes API runtime and hosting; separate environments, secrets, monitoring, backups, recovery, budget alerts and release approvals are tested. No deployment until separately authorised. | 01, 07, 09, 10 |
 | 10 | Controlled synthetic-data pilot readiness | P0 gate | Full acceptance suite passes; content is approved; security/safeguarding and operating controls are signed off; rollback/support are ready; product owner explicitly authorises any pilot and data use. | 00–10 |
 
-**Sequencing clarification:** Sequence 1 has code-level snapshot/restore implementation and a same-browser lesson resume path verified by PR #22. It remains open for Firestore emulator/rules round-trip, ownership isolation, refresh and cross-device verification. Sequence 2 has its first browser-verified synthetic lesson path, but the complete diagnostic-to-updated-SLP journey remains unverified. Continue product work on Sequence 2 while closing cloud verification as a bounded parallel task; do not expand session infrastructure beyond its acceptance criteria unless a new requirement or defect is evidenced.
+**Sequencing clarification:** Sequence 1 has code-level snapshot/restore implementation and a same-browser lesson resume path verified by PR #22. It remains open for Firestore emulator/rules round-trip, ownership isolation, refresh and cross-device verification. Sequence 2 now has two browser-verified synthetic slices: (a) a lesson pause/resume and learning-purpose stage path (PR #22), and (b) diagnostic evidence → provisional SLP → objective-first next activity (PR #24). The full diagnostic-to-updated-SLP journey still requires positive guided/independent/transfer/retention evidence transitions and subsequent SLP recalibration. Continue Sequence 2 while closing cloud verification as a bounded parallel task; do not expand session infrastructure beyond its acceptance criteria unless a new requirement or defect is evidenced.
 
 ## 8. Immediate execution slice
 
-**Completed code-level slice (PR #20):** exact diagnostic task references and draft state, exact lesson question/version and in-progress state, bounded Firestore fields/rules, and deterministic restoration tests. **Browser evidence (PR #22):** a synthetic P1 lesson pauses and resumes the same guided question and draft, then progresses through the learning-purpose stages. The live Firestore and cross-device boundary remains open.
+**Completed slices:** PR #20 implements exact diagnostic/lesson snapshots and deterministic restore tests; PR #22 verifies same-browser lesson resume and learning-purpose navigation; PR #24 verifies diagnostic evidence is recorded as provisional/non-independent, updates objective progress to `evidence_gathering`, and drives a matching “Continue” recommendation and next activity. The diagnostic task list is now stable while progress updates occur. All browser tests use synthetic data and test fixtures.
 
-**Next implementation slice — complete the synthetic student journey:**
+**Next implementation slice — positive evidence and adaptive progression:**
 
 1. Inspect the current diagnostic and lesson flows and the `LearningSession` persistence contract.
 2. Persist the exact selected task/question IDs and ordering, stage/index, draft input, diagnostic answers and relevant hint state. Preserve timestamps and learner/session ownership.
@@ -220,11 +220,11 @@ A PR is not complete merely because code compiles, a page renders, a mock passes
 
 **Repository evidence:** PRs #12 and #13 established CI verification and desktop/mobile workspace smoke tests. PR #16 improved evidence persistence, consistency gating and student-facing wording. PR #17 added cloud paused-session retrieval. PR #18 recorded progress and limitations in the gap register.
 
-**Code-level session snapshot/resume:** implemented and CI-verified in PR #20. PR #22 verifies same-browser lesson pause/resume, draft restoration and the learning-purpose stage path in a synthetic P1 example; it also verifies that skipping bypasses an unavailable answer evaluator and remains neutral. **Still not established:** Firestore emulator/live save-load and rules round-trip, refresh/cross-device recovery, full diagnostic-to-updated-SLP journey, positive independent/transfer/retention evidence transitions, objective-first adaptation across learner histories, verified 12-dimension SLP behaviour end-to-end, full question-bank readiness, live Firebase write/read and deployed rules, production auth and cross-account isolation, production AI quality, final hosting/API runtime, production deployment, backups, monitoring and cost controls, and independent privacy/security/safeguarding approval.
+**Code-level session snapshot/resume:** implemented and CI-verified in PR #20. PR #22 verifies same-browser lesson pause/resume, draft restoration and the learning-purpose stage path in a synthetic P1 example; PR #24 verifies diagnostic-to-provisional-SLP-to-next-activity wiring with a deterministic evaluator fixture and asserts diagnostic evidence remains non-independent. **Still not established:** positive guided/independent/transfer/retention evidence transitions end-to-end, longitudinal consistency/contradiction scenarios, SLP recalibration after those events, recommendation rationale across learner histories, Firestore emulator/live save-load and rules round-trip, refresh/cross-device recovery, verified 12-dimension SLP behaviour end-to-end, full question-bank readiness, live Firebase write/read and deployed rules, production auth and cross-account isolation, production AI quality, final hosting/API runtime, production deployment, backups, monitoring and cost controls, and independent privacy/security/safeguarding approval.
 
 **Question-bank dry-run snapshot (not live database counts):** 444 extracted questions; 43 marked published/student-safe; 401 unpublished drafts; 35 quarantined; 64 warning-bearing. These figures must be refreshed before any migration/publication decision. No production migration is authorised by this roadmap.
 
 ---
 
 **Roadmap maintenance owner:** Product/technical lead  
-**Next review trigger:** Verify Firestore session save/load and rules in an isolated emulator/test environment; continue Sequence 2 with the complete synthetic diagnostic-to-updated-SLP journey.
+**Next review trigger:** Verify positive guided/independent/transfer/retention evidence and subsequent SLP recalibration in a synthetic longitudinal journey; keep Firestore emulator/rules verification as a bounded parallel task.
