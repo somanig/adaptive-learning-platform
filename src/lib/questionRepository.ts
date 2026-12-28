@@ -984,6 +984,26 @@ export class QuestionRepository {
     rawInput: string;
     isSkipped: boolean;
   }): Promise<StudentAnswerEvaluationOutput> {
+    // A skip is a neutral learner choice, not an answer-evaluation request.
+    // It must remain available even when the remote evaluator is unavailable.
+    if (params.isSkipped) {
+      return {
+        outcome: 'skipped',
+        verified: true,
+        score: 0,
+        normalizedValue: '',
+        feedback:
+          'No problem — skipping is always fine. We will keep this idea open for when you are ready.',
+        misconceptionCode: '',
+        tutorNote: '',
+        workingSummary: '',
+        keyTakeaway: '',
+        correctOptionId: null,
+        evaluatorVersion: 'skip-neutral-v1',
+        source: 'unavailable',
+      };
+    }
+
     if (
       QUARANTINED_QUESTION_IDS.has(params.question.questionId) ||
       QUARANTINED_QUESTION_IDS.has(params.question.legacyItemId)
@@ -1022,24 +1042,6 @@ export class QuestionRepository {
       } catch {
         // Fall through to honest unavailable state — NEVER evaluate answers locally in browser
       }
-    }
-
-    if (params.isSkipped) {
-      return {
-        outcome: 'skipped',
-        verified: true,
-        score: 0,
-        normalizedValue: '',
-        feedback:
-          'No problem — skipping is always fine. We will keep this idea open for when you are ready.',
-        misconceptionCode: '',
-        tutorNote: '',
-        workingSummary: '',
-        keyTakeaway: '',
-        correctOptionId: null,
-        evaluatorVersion: 'skip-neutral-v1',
-        source: 'unavailable',
-      };
     }
 
     const unavailableReason: EvaluationUnavailableReason = 'endpoint_unavailable';
