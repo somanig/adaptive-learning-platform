@@ -204,7 +204,7 @@ service cloud.firestore {
         && isValidId(data.learnerId)
         && data.sessionType in ['diagnostic', 'lesson']
         && data.objectiveId is string && data.objectiveId.size() <= 80
-        && data.stage is string && data.stage.size() >= 1 && data.stage.size() <= 40
+        && data.stage in ['learn', 'worked', 'guided', 'independent', 'transfer', 'retention', 'summary', 'diag_broad', 'diag_targeted', 'diag_done']
         && data.status in ['active', 'paused', 'completed']
         && data.currentIndex is number && data.currentIndex >= 0 && data.currentIndex <= 200
         && (!('draftInput' in data) || (data.draftInput is string && data.draftInput.size() <= 2000))
@@ -584,13 +584,13 @@ service cloud.firestore {
         isReviewer() ||
         (existing().publicationStatus == 'published'
           && existing().isActive == true
-          && (!('quarantineStatus' in existing()) || existing().quarantineStatus == 'none'))
+          && ('quarantineStatus' in existing() && existing().quarantineStatus == 'none'))
       );
       allow list: if isSignedIn() && (
         isReviewer() ||
         (resource.data.publicationStatus == 'published'
           && resource.data.isActive == true
-          && (!('quarantineStatus' in resource.data) || resource.data.quarantineStatus == 'none'))
+          && ('quarantineStatus' in resource.data && resource.data.quarantineStatus == 'none'))
       );
       allow create, update, delete: if false;
     }
