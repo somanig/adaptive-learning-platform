@@ -505,3 +505,10 @@ The first PR workflow run (#885, head `d74cf951`) exposed a second issue in the 
 - Updated the validator to accept explicit equivalent policy phrases (“unassisted”, “no hints”, “without hints”) without weakening the requirement that independent and retention checks begin without hints.
 - Correction commit: `de15107be430878fa6c7ca031d384ff490c2cdd5`.
 - Pending: fresh cloud CI must validate all draft batches, build, install Chromium, execute desktop/mobile Playwright tests, and run Firestore rules tests. No browser verification is claimed until those steps complete.
+
+
+### CI content-quality finding — duplicate prompts across difficulty levels (29 Dec 2026)
+- Run #933 (PR #71 head at that time) passed typecheck and all 56 verification checks, then failed draft validation at P6 Algebra Simplify level 04: `draft_p6s_algsimplify_l04_gp_02` duplicated a prompt already present at level 01.
+- Investigation of all nine P6 Algebra Simplify difficulty batches found repeated prompt text across multiple levels (for example, level 01 vs level 04, level 02 vs level 05, and level 03 vs level 09). This is a real content-quality/calibration defect, not a validator wording problem.
+- Do not weaken or scope away the global duplicate-prompt check just to make CI green. The affected question batches need genuine varied prompts and mathematically correct answers/options/solutions consistent with their target difficulty.
+- Next work: audit all draft batches for cross-level prompt duplication, remediate repeated question variants with mathematically validated content, then rerun the complete cloud pipeline. Browser/Firestore checks remain unexecuted because the draft validation step fails first.
