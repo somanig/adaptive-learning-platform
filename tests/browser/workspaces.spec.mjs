@@ -83,7 +83,7 @@ test.describe('student learning journey and session recovery', () => {
 
     await page.getByRole('tablist', { name: 'Student workspace views' })
       .getByRole('tab', { name: 'Home', exact: true }).click();
-    const continueButton = page.getByRole('button', { name: 'Continue', exact: true });
+    const continueButton = page.getByRole('button', { name: 'Continue', exact: true }).first();
     await expect(continueButton).toBeVisible();
     await continueButton.click();
 
