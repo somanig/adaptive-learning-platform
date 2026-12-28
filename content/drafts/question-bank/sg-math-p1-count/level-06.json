@@ -3394,10 +3394,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A display has 4 groups of 13 shells. How many shells are displayed?",
+      "prompt": "A set of 52 shells is moved into four display trays. How many shells are still in the collection?",
       "options": [],
       "answer": "52",
-      "workedSolution": "13 + 13 + 13 + 13 = 52 shells.",
+      "workedSolution": "Moving the shells into trays does not change the total. There are still 52 shells.",
       "hintLadder": {
         "L0": "Choose a clear counting path through the arrangement.",
         "L1": "Keep track of each completed group.",
@@ -3409,10 +3409,10 @@
         "canonicalAnswer": "52"
       },
       "misconceptionTags": [
-        "retrieval_clusters"
+        "retrieval_cardinality"
       ],
-      "representation": "four groups",
-      "distinctnessNote": "Delayed cluster count.",
+      "representation": "display trays",
+      "distinctnessNote": "Tests conservation of a set across containers.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -3448,10 +3448,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A page shows 5 rows of 11 dots. How many dots are shown?",
+      "prompt": "There are 55 dots on a card. The dots are rearranged from rows into a circle. How many dots remain?",
       "options": [],
       "answer": "55",
-      "workedSolution": "11 + 11 + 11 + 11 + 11 = 55 dots.",
+      "workedSolution": "The dots have only changed arrangement. There are still 55 dots.",
       "hintLadder": {
         "L0": "Choose a clear counting path through the arrangement.",
         "L1": "Keep track of each completed group.",
@@ -3463,10 +3463,10 @@
         "canonicalAnswer": "55"
       },
       "misconceptionTags": [
-        "retrieval_array"
+        "retrieval_cardinality"
       ],
-      "representation": "five rows",
-      "distinctnessNote": "Delayed row count.",
+      "representation": "rearranged dot card",
+      "distinctnessNote": "Tests cardinality after rearrangement.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -3664,10 +3664,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A garden has 5 beds with 12 plants in each bed. How many plants are there?",
+      "prompt": "A gardener has 60 seedlings and moves them from five beds into six trays. How many seedlings remain?",
       "options": [],
       "answer": "60",
-      "workedSolution": "12 + 12 + 12 + 12 + 12 = 60 plants.",
+      "workedSolution": "Moving the seedlings does not change the number. There are still 60 seedlings.",
       "hintLadder": {
         "L0": "Choose a clear counting path through the arrangement.",
         "L1": "Keep track of each completed group.",
@@ -3679,10 +3679,10 @@
         "canonicalAnswer": "60"
       },
       "misconceptionTags": [
-        "retrieval_beds"
+        "retrieval_cardinality"
       ],
-      "representation": "five beds",
-      "distinctnessNote": "Delayed garden count.",
+      "representation": "seedling trays",
+      "distinctnessNote": "Tests conservation across containers.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
