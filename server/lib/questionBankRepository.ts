@@ -1022,8 +1022,12 @@ export class QuestionBankRepository {
         // The confidential task mapping is the provenance for a targeted re-check.
         // Never send resolution codes for an incorrect or skipped response.
         resolvesMisconceptionCodes:
-          evalRes.outcome === 'correct' && !params.isSkipped
-            ? confidential.misconceptionIds.filter((code) => typeof code === 'string' && code.length > 0).slice(0, 8)
+          evalRes.outcome === 'correct' &&
+          !params.isSkipped &&
+          ['independent_check', 'transfer', 'retention_check'].includes(pubLookup.item.purpose)
+            ? confidential.misconceptionIds
+                .filter((code) => typeof code === 'string' && code.length > 0)
+                .slice(0, 8)
             : [],
         tutorNote: matchedOption?.simulatedTutorNote ?? confidential.explanation,
         workingSummary: confidential.workedSolution,
