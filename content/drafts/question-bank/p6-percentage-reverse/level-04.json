@@ -88,7 +88,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the school reading challenge setting, recover the original whole: 480 is 60% of a quantity. What is the whole quantity?",
+      "prompt": "Guided practice — recover the original whole: 480 is 60% of a quantity. What is the whole quantity?",
       "options": [],
       "answer": "800",
       "workedSolution": "60% of the whole is 480. One percent is 480 ÷ 60 = 8. The whole is 8 × 100 = 800.",
@@ -143,7 +143,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the school reading challenge setting, recover the original whole: 880 is 80% of a quantity. What is the whole quantity?",
+      "prompt": "Guided practice — recover the original whole: 880 is 80% of a quantity. What is the whole quantity?",
       "options": [],
       "answer": "1100",
       "workedSolution": "80% of the whole is 880. One percent is 880 ÷ 80 = 11. The whole is 11 × 100 = 1100.",
@@ -198,7 +198,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the school reading challenge setting, recover the original whole: 60 is 20% of a quantity. What is the whole quantity?",
+      "prompt": "Guided practice — recover the original whole: 60 is 20% of a quantity. What is the whole quantity?",
       "options": [],
       "answer": "300",
       "workedSolution": "20% of the whole is 60. One percent is 60 ÷ 20 = 3. The whole is 3 × 100 = 300.",
@@ -253,10 +253,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the school reading challenge setting, recover the original whole: 240 is 40% of a quantity. What is the whole quantity?",
+      "prompt": "Guided practice — a library has lent out 240 books, which is 40% of its collection. How many books are in the full collection?",
       "options": [],
       "answer": "600",
-      "workedSolution": "40% of the whole is 240. One percent is 240 ÷ 40 = 6. The whole is 6 × 100 = 600.",
+      "workedSolution": "The 240 lent books represent 40% of the collection. One percent is 240 ÷ 40 = 6 books, so 100% is 6 × 100 = 600 books.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -267,7 +267,7 @@
         "type": "deterministic_numeric",
         "canonicalAnswer": "600",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "books"
       },
       "misconceptionTags": [
         "find_whole_from_part_and_percentage"
@@ -308,7 +308,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the school reading challenge setting, reverse percentage in context: At a school survey, 100 items represent 20% of all the items collected. How many items were collected altogether?",
+      "prompt": "Guided practice — reverse percentage in context: At a school survey, 100 items represent 20% of all the items collected. How many items were collected altogether?",
       "options": [],
       "answer": "500",
       "workedSolution": "Let the total be the whole. 20% of it is 100, so total = 100 × 100 ÷ 20 = 500 items.",
@@ -363,7 +363,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the school reading challenge setting, reverse percentage in context: At a book collection, 320 items represent 40% of all the items collected. How many items were collected altogether?",
+      "prompt": "Guided practice — reverse percentage in context: At a book collection, 320 items represent 40% of all the items collected. How many items were collected altogether?",
       "options": [],
       "answer": "800",
       "workedSolution": "Let the total be the whole. 40% of it is 320, so total = 320 × 100 ÷ 40 = 800 items.",
@@ -418,7 +418,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the school reading challenge setting, reverse percentage in context: At a sports club, 660 items represent 60% of all the items collected. How many items were collected altogether?",
+      "prompt": "Guided practice — reverse percentage in context: At a sports club, 660 items represent 60% of all the items collected. How many items were collected altogether?",
       "options": [],
       "answer": "1100",
       "workedSolution": "Let the total be the whole. 60% of it is 660, so total = 660 × 100 ÷ 60 = 1100 items.",
@@ -473,7 +473,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the school reading challenge setting, reverse percentage in context: At a community garden, 240 items represent 80% of all the items collected. How many items were collected altogether?",
+      "prompt": "Guided practice — reverse percentage in context: At a community garden, 240 items represent 80% of all the items collected. How many items were collected altogether?",
       "options": [],
       "answer": "300",
       "workedSolution": "Let the total be the whole. 80% of it is 240, so total = 240 × 100 ÷ 80 = 300 items.",
@@ -528,7 +528,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school reading challenge setting, choose the correct calculation: A learner says that 120 is 60% of a total. Which number sentence finds the total?",
+      "prompt": "Guided practice — choose the correct calculation: A learner says that 120 is 60% of a total. Which number sentence finds the total?",
       "options": [
         {
           "id": "a",
@@ -595,7 +595,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school reading challenge setting, choose the correct calculation: A learner says that 400 is 80% of a total. Which number sentence finds the total?",
+      "prompt": "Guided practice — choose the correct calculation: A learner says that 400 is 80% of a total. Which number sentence finds the total?",
       "options": [
         {
           "id": "a",
@@ -662,7 +662,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school reading challenge setting, choose the correct calculation: A learner says that 160 is 20% of a total. Which number sentence finds the total?",
+      "prompt": "Guided practice — choose the correct calculation: A learner says that 160 is 20% of a total. Which number sentence finds the total?",
       "options": [
         {
           "id": "a",
@@ -729,7 +729,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school reading challenge setting, choose the correct calculation: A learner says that 440 is 40% of a total. Which number sentence finds the total?",
+      "prompt": "Guided practice — choose the correct calculation: A learner says that 440 is 40% of a total. Which number sentence finds the total?",
       "options": [
         {
           "id": "b",
@@ -796,7 +796,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the school reading challenge setting, interpret a percentage part: In the school survey, 200 seedlings are 20% of the full stock. Find the full stock.",
+      "prompt": "Guided practice — interpret a percentage part: In the school survey, 200 seedlings are 20% of the full stock. Find the full stock.",
       "options": [],
       "answer": "1000",
       "workedSolution": "The known 200 is 20 parts out of each 100 equal percentage parts. Full stock = 200 × 100 ÷ 20 = 1000.",
@@ -851,7 +851,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the school reading challenge setting, interpret a percentage part: In the book collection, 80 seedlings are 40% of the full stock. Find the full stock.",
+      "prompt": "Guided practice — interpret a percentage part: In the book collection, 80 seedlings are 40% of the full stock. Find the full stock.",
       "options": [],
       "answer": "200",
       "workedSolution": "The known 80 is 40 parts out of each 100 equal percentage parts. Full stock = 80 × 100 ÷ 40 = 200.",
@@ -906,7 +906,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the school reading challenge setting, interpret a percentage part: In the sports club, 300 seedlings are 60% of the full stock. Find the full stock.",
+      "prompt": "Guided practice — interpret a percentage part: In the sports club, 300 seedlings are 60% of the full stock. Find the full stock.",
       "options": [],
       "answer": "500",
       "workedSolution": "The known 300 is 60 parts out of each 100 equal percentage parts. Full stock = 300 × 100 ÷ 60 = 500.",
@@ -961,7 +961,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the school reading challenge setting, interpret a percentage part: In the community garden, 640 seedlings are 80% of the full stock. Find the full stock.",
+      "prompt": "Guided practice — interpret a percentage part: In the community garden, 640 seedlings are 80% of the full stock. Find the full stock.",
       "options": [],
       "answer": "800",
       "workedSolution": "The known 640 is 80 parts out of each 100 equal percentage parts. Full stock = 640 × 100 ÷ 80 = 800.",
@@ -1016,7 +1016,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school reading challenge setting, identify the correct reverse method: A pupil knows that 420 represents 60% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Guided practice — identify the correct reverse method: A pupil knows that 420 represents 60% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "a",
@@ -1083,7 +1083,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school reading challenge setting, identify the correct reverse method: A pupil knows that 800 represents 80% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Guided practice — identify the correct reverse method: A pupil knows that 800 represents 80% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "a",
@@ -1150,7 +1150,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school reading challenge setting, identify the correct reverse method: A pupil knows that 40 represents 20% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Guided practice — identify the correct reverse method: A pupil knows that 40 represents 20% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "a",
@@ -1217,7 +1217,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school reading challenge setting, identify the correct reverse method: A pupil knows that 200 represents 40% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Guided practice — identify the correct reverse method: A pupil knows that 200 represents 40% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "a",
@@ -1284,10 +1284,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the heritage gallery survey setting, recover the original whole: 480 is 60% of a quantity. What is the whole quantity?",
+      "prompt": "Independent check — recover the original whole: 483 is 60% of a quantity. What is the whole quantity?",
       "options": [],
-      "answer": "800",
-      "workedSolution": "60% of the whole is 480. One percent is 480 ÷ 60 = 8. The whole is 8 × 100 = 800.",
+      "answer": "805",
+      "workedSolution": "The known part is 483 items, which is 60% of the whole. Divide by the percentage as a fraction: 483 ÷ (60/100) = 483 × 100 ÷ 60 = 805 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1296,7 +1296,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "800",
+        "canonicalAnswer": "805",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -1339,10 +1339,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the heritage gallery survey setting, recover the original whole: 880 is 80% of a quantity. What is the whole quantity?",
+      "prompt": "Independent check — recover the original whole: 884 is 80% of a quantity. What is the whole quantity?",
       "options": [],
-      "answer": "1100",
-      "workedSolution": "80% of the whole is 880. One percent is 880 ÷ 80 = 11. The whole is 11 × 100 = 1100.",
+      "answer": "1105",
+      "workedSolution": "The known part is 884 items, which is 80% of the whole. Divide by the percentage as a fraction: 884 ÷ (80/100) = 884 × 100 ÷ 80 = 1105 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1351,7 +1351,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1100",
+        "canonicalAnswer": "1105",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -1394,10 +1394,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the heritage gallery survey setting, recover the original whole: 60 is 20% of a quantity. What is the whole quantity?",
+      "prompt": "Independent check — recover the original whole: 61 is 20% of a quantity. What is the whole quantity?",
       "options": [],
-      "answer": "300",
-      "workedSolution": "20% of the whole is 60. One percent is 60 ÷ 20 = 3. The whole is 3 × 100 = 300.",
+      "answer": "305",
+      "workedSolution": "The known part is 61 items, which is 20% of the whole. Divide by the percentage as a fraction: 61 ÷ (20/100) = 61 × 100 ÷ 20 = 305 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1406,7 +1406,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "300",
+        "canonicalAnswer": "305",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -1449,10 +1449,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the heritage gallery survey setting, recover the original whole: 240 is 40% of a quantity. What is the whole quantity?",
+      "prompt": "Independent check — a theatre has sold 242 tickets, which is 40% of its total seating capacity. What is the theatre's full seating capacity in tickets?",
       "options": [],
-      "answer": "600",
-      "workedSolution": "40% of the whole is 240. One percent is 240 ÷ 40 = 6. The whole is 6 × 100 = 600.",
+      "answer": "605",
+      "workedSolution": "The known part is 242 tickets, which is 40% of the whole. Divide by the percentage as a fraction: 242 ÷ (40/100) = 242 × 100 ÷ 40 = 605 tickets.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1461,9 +1461,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "600",
+        "canonicalAnswer": "605",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "tickets"
       },
       "misconceptionTags": [
         "find_whole_from_part_and_percentage"
@@ -1504,10 +1504,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the heritage gallery survey setting, reverse percentage in context: At a school survey, 100 items represent 20% of all the items collected. How many items were collected altogether?",
+      "prompt": "Independent check — reverse percentage in context: At a school survey, 101 items represent 20% of all the items collected. How many items were collected altogether?",
       "options": [],
-      "answer": "500",
-      "workedSolution": "Let the total be the whole. 20% of it is 100, so total = 100 × 100 ÷ 20 = 500 items.",
+      "answer": "505",
+      "workedSolution": "The known part is 101 items, which is 20% of the whole. Divide by the percentage as a fraction: 101 ÷ (20/100) = 101 × 100 ÷ 20 = 505 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1516,7 +1516,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "500",
+        "canonicalAnswer": "505",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -1559,10 +1559,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the heritage gallery survey setting, reverse percentage in context: At a book collection, 320 items represent 40% of all the items collected. How many items were collected altogether?",
+      "prompt": "Independent check — reverse percentage in context: At a book collection, 322 items represent 40% of all the items collected. How many items were collected altogether?",
       "options": [],
-      "answer": "800",
-      "workedSolution": "Let the total be the whole. 40% of it is 320, so total = 320 × 100 ÷ 40 = 800 items.",
+      "answer": "805",
+      "workedSolution": "The known part is 322 items, which is 40% of the whole. Divide by the percentage as a fraction: 322 ÷ (40/100) = 322 × 100 ÷ 40 = 805 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1571,7 +1571,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "800",
+        "canonicalAnswer": "805",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -1614,10 +1614,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the heritage gallery survey setting, reverse percentage in context: At a sports club, 660 items represent 60% of all the items collected. How many items were collected altogether?",
+      "prompt": "Independent check — reverse percentage in context: At a sports club, 663 items represent 60% of all the items collected. How many items were collected altogether?",
       "options": [],
-      "answer": "1100",
-      "workedSolution": "Let the total be the whole. 60% of it is 660, so total = 660 × 100 ÷ 60 = 1100 items.",
+      "answer": "1105",
+      "workedSolution": "The known part is 663 items, which is 60% of the whole. Divide by the percentage as a fraction: 663 ÷ (60/100) = 663 × 100 ÷ 60 = 1105 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1626,7 +1626,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1100",
+        "canonicalAnswer": "1105",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -1669,10 +1669,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the heritage gallery survey setting, reverse percentage in context: At a community garden, 240 items represent 80% of all the items collected. How many items were collected altogether?",
+      "prompt": "Independent check — reverse percentage in context: At a community garden, 244 items represent 80% of all the items collected. How many items were collected altogether?",
       "options": [],
-      "answer": "300",
-      "workedSolution": "Let the total be the whole. 80% of it is 240, so total = 240 × 100 ÷ 80 = 300 items.",
+      "answer": "305",
+      "workedSolution": "The known part is 244 items, which is 80% of the whole. Divide by the percentage as a fraction: 244 ÷ (80/100) = 244 × 100 ÷ 80 = 305 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1681,7 +1681,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "300",
+        "canonicalAnswer": "305",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -1724,23 +1724,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the heritage gallery survey setting, choose the correct calculation: A learner says that 120 is 60% of a total. Which number sentence finds the total?",
+      "prompt": "Independent check — choose the correct calculation: A learner says that 123 is 60% of a total. Which number sentence finds the total?",
       "options": [
         {
           "id": "a",
-          "label": "120 × 100 ÷ 60 = 200"
+          "label": "123 × 100 ÷ 60 = 205"
         },
         {
           "id": "b",
-          "label": "120 × 60 ÷ 100 = 72"
+          "label": "123 × 60 ÷ 100 = 73.8"
         },
         {
           "id": "c",
-          "label": "120 ÷ 60 = 2"
+          "label": "123 ÷ 60 = 2.05"
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 120 ÷ (60/100) = 120 × 100 ÷ 60 = 200.",
+      "workedSolution": "The known part is 123, which is 60% of the whole. Divide by the percentage as a fraction: 123 ÷ (60/100) = 123 × 100 ÷ 60 = 205.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1791,23 +1791,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the heritage gallery survey setting, choose the correct calculation: A learner says that 400 is 80% of a total. Which number sentence finds the total?",
+      "prompt": "Independent check — choose the correct calculation: A learner says that 404 is 80% of a total. Which number sentence finds the total?",
       "options": [
         {
           "id": "a",
-          "label": "400 × 100 ÷ 80 = 500"
+          "label": "404 × 100 ÷ 80 = 505"
         },
         {
           "id": "b",
-          "label": "400 × 80 ÷ 100 = 320"
+          "label": "404 × 80 ÷ 100 = 323.2"
         },
         {
           "id": "c",
-          "label": "400 ÷ 80 = 5"
+          "label": "404 ÷ 80 = 5.05"
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 400 ÷ (80/100) = 400 × 100 ÷ 80 = 500.",
+      "workedSolution": "The known part is 404, which is 80% of the whole. Divide by the percentage as a fraction: 404 ÷ (80/100) = 404 × 100 ÷ 80 = 505.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1858,23 +1858,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the heritage gallery survey setting, choose the correct calculation: A learner says that 160 is 20% of a total. Which number sentence finds the total?",
+      "prompt": "Independent check — choose the correct calculation: A learner says that 161 is 20% of a total. Which number sentence finds the total?",
       "options": [
         {
           "id": "a",
-          "label": "160 × 100 ÷ 20 = 800"
+          "label": "161 × 100 ÷ 20 = 805"
         },
         {
           "id": "b",
-          "label": "160 × 20 ÷ 100 = 32"
+          "label": "161 × 20 ÷ 100 = 32.2"
         },
         {
           "id": "c",
-          "label": "160 ÷ 20 = 8"
+          "label": "161 ÷ 20 = 8.05"
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 160 ÷ (20/100) = 160 × 100 ÷ 20 = 800.",
+      "workedSolution": "The known part is 161, which is 20% of the whole. Divide by the percentage as a fraction: 161 ÷ (20/100) = 161 × 100 ÷ 20 = 805.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1925,23 +1925,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the heritage gallery survey setting, choose the correct calculation: A learner says that 440 is 40% of a total. Which number sentence finds the total?",
+      "prompt": "Independent check — choose the correct calculation: A learner says that 442 is 40% of a total. Which number sentence finds the total?",
       "options": [
         {
           "id": "b",
-          "label": "440 × 40 ÷ 100 = 176"
+          "label": "442 × 40 ÷ 100 = 176.8"
         },
         {
           "id": "c",
-          "label": "440 ÷ 40 = 11"
+          "label": "442 ÷ 40 = 11.05"
         },
         {
           "id": "a",
-          "label": "440 × 100 ÷ 40 = 1100"
+          "label": "442 × 100 ÷ 40 = 1105"
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 440 ÷ (40/100) = 440 × 100 ÷ 40 = 1100.",
+      "workedSolution": "The known part is 442, which is 40% of the whole. Divide by the percentage as a fraction: 442 ÷ (40/100) = 442 × 100 ÷ 40 = 1105.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1992,10 +1992,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the heritage gallery survey setting, interpret a percentage part: In the school survey, 200 seedlings are 20% of the full stock. Find the full stock.",
+      "prompt": "Independent check — interpret a percentage part: In the school survey, 201 seedlings are 20% of the full stock. Find the full stock.",
       "options": [],
-      "answer": "1000",
-      "workedSolution": "The known 200 is 20 parts out of each 100 equal percentage parts. Full stock = 200 × 100 ÷ 20 = 1000.",
+      "answer": "1005",
+      "workedSolution": "The known part is 201 items, which is 20% of the whole. Divide by the percentage as a fraction: 201 ÷ (20/100) = 201 × 100 ÷ 20 = 1005 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2004,7 +2004,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1000",
+        "canonicalAnswer": "1005",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -2047,10 +2047,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the heritage gallery survey setting, interpret a percentage part: In the book collection, 80 seedlings are 40% of the full stock. Find the full stock.",
+      "prompt": "Independent check — interpret a percentage part: In the book collection, 82 seedlings are 40% of the full stock. Find the full stock.",
       "options": [],
-      "answer": "200",
-      "workedSolution": "The known 80 is 40 parts out of each 100 equal percentage parts. Full stock = 80 × 100 ÷ 40 = 200.",
+      "answer": "205",
+      "workedSolution": "The known part is 82 items, which is 40% of the whole. Divide by the percentage as a fraction: 82 ÷ (40/100) = 82 × 100 ÷ 40 = 205 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2059,7 +2059,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "200",
+        "canonicalAnswer": "205",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -2102,10 +2102,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the heritage gallery survey setting, interpret a percentage part: In the sports club, 300 seedlings are 60% of the full stock. Find the full stock.",
+      "prompt": "Independent check — interpret a percentage part: In the sports club, 303 seedlings are 60% of the full stock. Find the full stock.",
       "options": [],
-      "answer": "500",
-      "workedSolution": "The known 300 is 60 parts out of each 100 equal percentage parts. Full stock = 300 × 100 ÷ 60 = 500.",
+      "answer": "505",
+      "workedSolution": "The known part is 303 items, which is 60% of the whole. Divide by the percentage as a fraction: 303 ÷ (60/100) = 303 × 100 ÷ 60 = 505 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2114,7 +2114,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "500",
+        "canonicalAnswer": "505",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -2157,10 +2157,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the heritage gallery survey setting, interpret a percentage part: In the community garden, 640 seedlings are 80% of the full stock. Find the full stock.",
+      "prompt": "Independent check — interpret a percentage part: In the community garden, 644 seedlings are 80% of the full stock. Find the full stock.",
       "options": [],
-      "answer": "800",
-      "workedSolution": "The known 640 is 80 parts out of each 100 equal percentage parts. Full stock = 640 × 100 ÷ 80 = 800.",
+      "answer": "805",
+      "workedSolution": "The known part is 644 items, which is 80% of the whole. Divide by the percentage as a fraction: 644 ÷ (80/100) = 644 × 100 ÷ 80 = 805 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2169,7 +2169,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "800",
+        "canonicalAnswer": "805",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -2212,23 +2212,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the heritage gallery survey setting, identify the correct reverse method: A pupil knows that 420 represents 60% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Independent check — identify the correct reverse method: A pupil knows that 423 represents 60% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "423 × 100 ÷ 60 = 705"
         },
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "423 × 60 ÷ 100 = 253.8"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "423 ÷ 60 = 7.05"
         }
       ],
       "answer": "a",
-      "workedSolution": "60% is 60/100 of the whole. Therefore the whole is 420 ÷ (60/100) = 420 × 100 ÷ 60 = 700.",
+      "workedSolution": "The known part is 423, which is 60% of the whole. Divide by the percentage as a fraction: 423 ÷ (60/100) = 423 × 100 ÷ 60 = 705.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2279,23 +2279,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the heritage gallery survey setting, identify the correct reverse method: A pupil knows that 800 represents 80% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Independent check — identify the correct reverse method: A pupil knows that 804 represents 80% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "804 × 100 ÷ 80 = 1005"
         },
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "804 × 80 ÷ 100 = 643.2"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "804 ÷ 80 = 10.05"
         }
       ],
       "answer": "a",
-      "workedSolution": "80% is 80/100 of the whole. Therefore the whole is 800 ÷ (80/100) = 800 × 100 ÷ 80 = 1000.",
+      "workedSolution": "The known part is 804, which is 80% of the whole. Divide by the percentage as a fraction: 804 ÷ (80/100) = 804 × 100 ÷ 80 = 1005.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2346,23 +2346,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the heritage gallery survey setting, identify the correct reverse method: A pupil knows that 40 represents 20% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Independent check — identify the correct reverse method: A pupil knows that 41 represents 20% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "41 × 100 ÷ 20 = 205"
         },
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "41 × 20 ÷ 100 = 8.2"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "41 ÷ 20 = 2.05"
         }
       ],
       "answer": "a",
-      "workedSolution": "20% is 20/100 of the whole. Therefore the whole is 40 ÷ (20/100) = 40 × 100 ÷ 20 = 200.",
+      "workedSolution": "The known part is 41, which is 20% of the whole. Divide by the percentage as a fraction: 41 ÷ (20/100) = 41 × 100 ÷ 20 = 205.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2413,23 +2413,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the heritage gallery survey setting, identify the correct reverse method: A pupil knows that 200 represents 40% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Independent check — identify the correct reverse method: A pupil knows that 202 represents 40% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "202 × 100 ÷ 40 = 505"
         },
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "202 × 40 ÷ 100 = 80.8"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "202 ÷ 40 = 5.05"
         }
       ],
       "answer": "a",
-      "workedSolution": "40% is 40/100 of the whole. Therefore the whole is 200 ÷ (40/100) = 200 × 100 ÷ 40 = 500.",
+      "workedSolution": "The known part is 202, which is 40% of the whole. Divide by the percentage as a fraction: 202 ÷ (40/100) = 202 × 100 ÷ 40 = 505.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2480,10 +2480,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, recover the original whole: 480 is 60% of a quantity. What is the whole quantity?",
+      "prompt": "Transfer challenge — A school library has borrowed 486 books, which is 60% of the books in its collection. What is the full amount?",
       "options": [],
-      "answer": "800",
-      "workedSolution": "60% of the whole is 480. One percent is 480 ÷ 60 = 8. The whole is 8 × 100 = 800.",
+      "answer": "810",
+      "workedSolution": "The known part is 486 books, which is 60% of the whole. Divide by the percentage as a fraction: 486 ÷ (60/100) = 486 × 100 ÷ 60 = 810 books.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2492,9 +2492,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "800",
+        "canonicalAnswer": "810",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "books"
       },
       "misconceptionTags": [
         "find_whole_from_part_and_percentage"
@@ -2535,10 +2535,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, recover the original whole: 880 is 80% of a quantity. What is the whole quantity?",
+      "prompt": "Transfer challenge — A theatre has sold 888 tickets, which is 80% of the theatre's total seating capacity. What is the full amount?",
       "options": [],
-      "answer": "1100",
-      "workedSolution": "80% of the whole is 880. One percent is 880 ÷ 80 = 11. The whole is 11 × 100 = 1100.",
+      "answer": "1110",
+      "workedSolution": "The known part is 888 tickets, which is 80% of the whole. Divide by the percentage as a fraction: 888 ÷ (80/100) = 888 × 100 ÷ 80 = 1110 tickets.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2547,9 +2547,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1100",
+        "canonicalAnswer": "1110",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "tickets"
       },
       "misconceptionTags": [
         "find_whole_from_part_and_percentage"
@@ -2590,10 +2590,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, recover the original whole: 60 is 20% of a quantity. What is the whole quantity?",
+      "prompt": "Transfer challenge — A garden centre has planted 62 seedlings, which is 20% of its full seedling stock. What is the full amount?",
       "options": [],
-      "answer": "300",
-      "workedSolution": "20% of the whole is 60. One percent is 60 ÷ 20 = 3. The whole is 3 × 100 = 300.",
+      "answer": "310",
+      "workedSolution": "The known part is 62 seedlings, which is 20% of the whole. Divide by the percentage as a fraction: 62 ÷ (20/100) = 62 × 100 ÷ 20 = 310 seedlings.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2602,9 +2602,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "300",
+        "canonicalAnswer": "310",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "seedlings"
       },
       "misconceptionTags": [
         "find_whole_from_part_and_percentage"
@@ -2645,10 +2645,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, recover the original whole: 240 is 40% of a quantity. What is the whole quantity?",
+      "prompt": "Transfer challenge — A school survey has counted 244 pupils, which is 40% of the school's total enrolment. What is the full amount?",
       "options": [],
-      "answer": "600",
-      "workedSolution": "40% of the whole is 240. One percent is 240 ÷ 40 = 6. The whole is 6 × 100 = 600.",
+      "answer": "610",
+      "workedSolution": "The known part is 244 pupils, which is 40% of the whole. Divide by the percentage as a fraction: 244 ÷ (40/100) = 244 × 100 ÷ 40 = 610 pupils.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2657,9 +2657,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "600",
+        "canonicalAnswer": "610",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "pupils"
       },
       "misconceptionTags": [
         "find_whole_from_part_and_percentage"
@@ -2700,10 +2700,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, reverse percentage in context: At a school survey, 100 items represent 20% of all the items collected. How many items were collected altogether?",
+      "prompt": "Transfer challenge — A water tank contains 102 litres, which is 20% of its full capacity. What is the full amount?",
       "options": [],
-      "answer": "500",
-      "workedSolution": "Let the total be the whole. 20% of it is 100, so total = 100 × 100 ÷ 20 = 500 items.",
+      "answer": "510",
+      "workedSolution": "The known part is 102 litres, which is 20% of the whole. Divide by the percentage as a fraction: 102 ÷ (20/100) = 102 × 100 ÷ 20 = 510 litres.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2712,9 +2712,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "500",
+        "canonicalAnswer": "510",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "litres"
       },
       "misconceptionTags": [
         "reverse_percentage_word_problem"
@@ -2755,10 +2755,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, reverse percentage in context: At a book collection, 320 items represent 40% of all the items collected. How many items were collected altogether?",
+      "prompt": "Transfer challenge — A ribbon segment measures 324 centimetres, which is 40% of the ribbon's original length. What is the full amount?",
       "options": [],
-      "answer": "800",
-      "workedSolution": "Let the total be the whole. 40% of it is 320, so total = 320 × 100 ÷ 40 = 800 items.",
+      "answer": "810",
+      "workedSolution": "The known part is 324 centimetres, which is 40% of the whole. Divide by the percentage as a fraction: 324 ÷ (40/100) = 324 × 100 ÷ 40 = 810 centimetres.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2767,9 +2767,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "800",
+        "canonicalAnswer": "810",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "centimetres"
       },
       "misconceptionTags": [
         "reverse_percentage_word_problem"
@@ -2810,10 +2810,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, reverse percentage in context: At a sports club, 660 items represent 60% of all the items collected. How many items were collected altogether?",
+      "prompt": "Transfer challenge — A sports club has registered 666 members, which is 60% of its total membership. What is the full amount?",
       "options": [],
-      "answer": "1100",
-      "workedSolution": "Let the total be the whole. 60% of it is 660, so total = 660 × 100 ÷ 60 = 1100 items.",
+      "answer": "1110",
+      "workedSolution": "The known part is 666 members, which is 60% of the whole. Divide by the percentage as a fraction: 666 ÷ (60/100) = 666 × 100 ÷ 60 = 1110 members.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2822,9 +2822,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1100",
+        "canonicalAnswer": "1110",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "members"
       },
       "misconceptionTags": [
         "reverse_percentage_word_problem"
@@ -2865,10 +2865,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, reverse percentage in context: At a community garden, 240 items represent 80% of all the items collected. How many items were collected altogether?",
+      "prompt": "Transfer challenge — A quiz team has scored 248 points, which is 80% of the maximum score. What is the full amount?",
       "options": [],
-      "answer": "300",
-      "workedSolution": "Let the total be the whole. 80% of it is 240, so total = 240 × 100 ÷ 80 = 300 items.",
+      "answer": "310",
+      "workedSolution": "The known part is 248 points, which is 80% of the whole. Divide by the percentage as a fraction: 248 ÷ (80/100) = 248 × 100 ÷ 80 = 310 points.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2877,9 +2877,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "300",
+        "canonicalAnswer": "310",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "reverse_percentage_word_problem"
@@ -2920,23 +2920,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, choose the correct calculation: A learner says that 120 is 60% of a total. Which number sentence finds the total?",
+      "prompt": "Transfer challenge — A charity has raised 126 dollars, which is 60% of its fundraising target. Which calculation finds the full amount?",
       "options": [
         {
           "id": "a",
-          "label": "120 × 100 ÷ 60 = 200"
+          "label": "126 × 100 ÷ 60 = 210"
         },
         {
           "id": "b",
-          "label": "120 × 60 ÷ 100 = 72"
+          "label": "126 × 60 ÷ 100 = 75.6"
         },
         {
           "id": "c",
-          "label": "120 ÷ 60 = 2"
+          "label": "126 ÷ 60 = 2.1"
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 120 ÷ (60/100) = 120 × 100 ÷ 60 = 200.",
+      "workedSolution": "The known part is 126, which is 60% of the whole. Divide by the percentage as a fraction: 126 ÷ (60/100) = 126 × 100 ÷ 60 = 210.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2987,23 +2987,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, choose the correct calculation: A learner says that 400 is 80% of a total. Which number sentence finds the total?",
+      "prompt": "Transfer challenge — A hiking group has walked 408 kilometres, which is 80% of the full route. Which calculation finds the full amount?",
       "options": [
         {
           "id": "a",
-          "label": "400 × 100 ÷ 80 = 500"
+          "label": "408 × 100 ÷ 80 = 510"
         },
         {
           "id": "b",
-          "label": "400 × 80 ÷ 100 = 320"
+          "label": "408 × 80 ÷ 100 = 326.4"
         },
         {
           "id": "c",
-          "label": "400 ÷ 80 = 5"
+          "label": "408 ÷ 80 = 5.1"
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 400 ÷ (80/100) = 400 × 100 ÷ 80 = 500.",
+      "workedSolution": "The known part is 408, which is 80% of the whole. Divide by the percentage as a fraction: 408 ÷ (80/100) = 408 × 100 ÷ 80 = 510.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3054,23 +3054,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, choose the correct calculation: A learner says that 160 is 20% of a total. Which number sentence finds the total?",
+      "prompt": "Transfer challenge — A shop has sold 162 notebooks, which is 20% of its original stock. Which calculation finds the full amount?",
       "options": [
         {
           "id": "a",
-          "label": "160 × 100 ÷ 20 = 800"
+          "label": "162 × 100 ÷ 20 = 810"
         },
         {
           "id": "b",
-          "label": "160 × 20 ÷ 100 = 32"
+          "label": "162 × 20 ÷ 100 = 32.4"
         },
         {
           "id": "c",
-          "label": "160 ÷ 20 = 8"
+          "label": "162 ÷ 20 = 8.1"
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 160 ÷ (20/100) = 160 × 100 ÷ 20 = 800.",
+      "workedSolution": "The known part is 162, which is 20% of the whole. Divide by the percentage as a fraction: 162 ÷ (20/100) = 162 × 100 ÷ 20 = 810.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3121,23 +3121,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, choose the correct calculation: A learner says that 440 is 40% of a total. Which number sentence finds the total?",
+      "prompt": "Transfer challenge — A concert venue has filled 444 seats, which is 40% of its full capacity. Which calculation finds the full amount?",
       "options": [
         {
           "id": "b",
-          "label": "440 × 40 ÷ 100 = 176"
+          "label": "444 × 40 ÷ 100 = 177.6"
         },
         {
           "id": "c",
-          "label": "440 ÷ 40 = 11"
+          "label": "444 ÷ 40 = 11.1"
         },
         {
           "id": "a",
-          "label": "440 × 100 ÷ 40 = 1100"
+          "label": "444 × 100 ÷ 40 = 1110"
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 440 ÷ (40/100) = 440 × 100 ÷ 40 = 1100.",
+      "workedSolution": "The known part is 444, which is 40% of the whole. Divide by the percentage as a fraction: 444 ÷ (40/100) = 444 × 100 ÷ 40 = 1110.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3188,10 +3188,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, interpret a percentage part: In the school survey, 200 seedlings are 20% of the full stock. Find the full stock.",
+      "prompt": "Transfer challenge — A recipe uses 202 grams, which is 20% of the full bag of flour. What is the full amount?",
       "options": [],
-      "answer": "1000",
-      "workedSolution": "The known 200 is 20 parts out of each 100 equal percentage parts. Full stock = 200 × 100 ÷ 20 = 1000.",
+      "answer": "1010",
+      "workedSolution": "The known part is 202 grams, which is 20% of the whole. Divide by the percentage as a fraction: 202 ÷ (20/100) = 202 × 100 ÷ 20 = 1010 grams.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3200,9 +3200,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1000",
+        "canonicalAnswer": "1010",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "grams"
       },
       "misconceptionTags": [
         "reverse_percentage_context_transfer"
@@ -3243,10 +3243,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, interpret a percentage part: In the book collection, 80 seedlings are 40% of the full stock. Find the full stock.",
+      "prompt": "Transfer challenge — A sports team has earned 84 points, which is 40% of its maximum possible score. What is the full amount?",
       "options": [],
-      "answer": "200",
-      "workedSolution": "The known 80 is 40 parts out of each 100 equal percentage parts. Full stock = 80 × 100 ÷ 40 = 200.",
+      "answer": "210",
+      "workedSolution": "The known part is 84 points, which is 40% of the whole. Divide by the percentage as a fraction: 84 ÷ (40/100) = 84 × 100 ÷ 40 = 210 points.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3255,9 +3255,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "200",
+        "canonicalAnswer": "210",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "reverse_percentage_context_transfer"
@@ -3298,10 +3298,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, interpret a percentage part: In the sports club, 300 seedlings are 60% of the full stock. Find the full stock.",
+      "prompt": "Transfer challenge — A recycling drive has collected 306 cans, which is 60% of its collection target. What is the full amount?",
       "options": [],
-      "answer": "500",
-      "workedSolution": "The known 300 is 60 parts out of each 100 equal percentage parts. Full stock = 300 × 100 ÷ 60 = 500.",
+      "answer": "510",
+      "workedSolution": "The known part is 306 cans, which is 60% of the whole. Divide by the percentage as a fraction: 306 ÷ (60/100) = 306 × 100 ÷ 60 = 510 cans.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3310,9 +3310,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "500",
+        "canonicalAnswer": "510",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "cans"
       },
       "misconceptionTags": [
         "reverse_percentage_context_transfer"
@@ -3353,10 +3353,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, interpret a percentage part: In the community garden, 640 seedlings are 80% of the full stock. Find the full stock.",
+      "prompt": "Transfer challenge — A museum has welcomed 648 visitors, which is 80% of its expected total visitors. What is the full amount?",
       "options": [],
-      "answer": "800",
-      "workedSolution": "The known 640 is 80 parts out of each 100 equal percentage parts. Full stock = 640 × 100 ÷ 80 = 800.",
+      "answer": "810",
+      "workedSolution": "The known part is 648 visitors, which is 80% of the whole. Divide by the percentage as a fraction: 648 ÷ (80/100) = 648 × 100 ÷ 80 = 810 visitors.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3365,9 +3365,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "800",
+        "canonicalAnswer": "810",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "visitors"
       },
       "misconceptionTags": [
         "reverse_percentage_context_transfer"
@@ -3408,23 +3408,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, identify the correct reverse method: A pupil knows that 420 represents 60% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Transfer challenge — An art gallery has displayed 426 paintings, which is 60% of its full collection. Which calculation finds the full amount?",
       "options": [
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "426 × 100 ÷ 60 = 710"
         },
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "426 × 60 ÷ 100 = 255.6"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "426 ÷ 60 = 7.1"
         }
       ],
       "answer": "a",
-      "workedSolution": "60% is 60/100 of the whole. Therefore the whole is 420 ÷ (60/100) = 420 × 100 ÷ 60 = 700.",
+      "workedSolution": "The known part is 426, which is 60% of the whole. Divide by the percentage as a fraction: 426 ÷ (60/100) = 426 × 100 ÷ 60 = 710.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3475,23 +3475,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, identify the correct reverse method: A pupil knows that 800 represents 80% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Transfer challenge — A classroom has used 808 worksheets, which is 80% of its full worksheet pack. Which calculation finds the full amount?",
       "options": [
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "808 × 100 ÷ 80 = 1010"
         },
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "808 × 80 ÷ 100 = 646.4"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "808 ÷ 80 = 10.1"
         }
       ],
       "answer": "a",
-      "workedSolution": "80% is 80/100 of the whole. Therefore the whole is 800 ÷ (80/100) = 800 × 100 ÷ 80 = 1000.",
+      "workedSolution": "The known part is 808, which is 80% of the whole. Divide by the percentage as a fraction: 808 ÷ (80/100) = 808 × 100 ÷ 80 = 1010.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3542,23 +3542,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, identify the correct reverse method: A pupil knows that 40 represents 20% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Transfer challenge — An aquarium has fed 42 fish, which is 20% of the fish in its care. Which calculation finds the full amount?",
       "options": [
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "42 × 100 ÷ 20 = 210"
         },
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "42 × 20 ÷ 100 = 8.4"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "42 ÷ 20 = 2.1"
         }
       ],
       "answer": "a",
-      "workedSolution": "20% is 20/100 of the whole. Therefore the whole is 40 ÷ (20/100) = 40 × 100 ÷ 20 = 200.",
+      "workedSolution": "The known part is 42, which is 20% of the whole. Divide by the percentage as a fraction: 42 ÷ (20/100) = 42 × 100 ÷ 20 = 210.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3609,23 +3609,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the environment club stocktake setting, identify the correct reverse method: A pupil knows that 200 represents 40% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Transfer challenge — A train has carried 204 passengers, which is 40% of its full passenger capacity. Which calculation finds the full amount?",
       "options": [
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "204 × 100 ÷ 40 = 510"
         },
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "204 × 40 ÷ 100 = 81.6"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "204 ÷ 40 = 5.1"
         }
       ],
       "answer": "a",
-      "workedSolution": "40% is 40/100 of the whole. Therefore the whole is 200 ÷ (40/100) = 200 × 100 ÷ 40 = 500.",
+      "workedSolution": "The known part is 204, which is 40% of the whole. Divide by the percentage as a fraction: 204 ÷ (40/100) = 204 × 100 ÷ 40 = 510.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3676,10 +3676,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the music-room equipment count setting, recover the original whole: 480 is 60% of a quantity. What is the whole quantity?",
+      "prompt": "Retention recall — recover the original whole: 489 is 60% of a quantity. What is the whole quantity?",
       "options": [],
-      "answer": "800",
-      "workedSolution": "60% of the whole is 480. One percent is 480 ÷ 60 = 8. The whole is 8 × 100 = 800.",
+      "answer": "815",
+      "workedSolution": "The known part is 489 items, which is 60% of the whole. Divide by the percentage as a fraction: 489 ÷ (60/100) = 489 × 100 ÷ 60 = 815 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3688,7 +3688,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "800",
+        "canonicalAnswer": "815",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -3731,10 +3731,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the music-room equipment count setting, recover the original whole: 880 is 80% of a quantity. What is the whole quantity?",
+      "prompt": "Retention recall — recover the original whole: 892 is 80% of a quantity. What is the whole quantity?",
       "options": [],
-      "answer": "1100",
-      "workedSolution": "80% of the whole is 880. One percent is 880 ÷ 80 = 11. The whole is 11 × 100 = 1100.",
+      "answer": "1115",
+      "workedSolution": "The known part is 892 items, which is 80% of the whole. Divide by the percentage as a fraction: 892 ÷ (80/100) = 892 × 100 ÷ 80 = 1115 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3743,7 +3743,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1100",
+        "canonicalAnswer": "1115",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -3786,10 +3786,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the music-room equipment count setting, recover the original whole: 60 is 20% of a quantity. What is the whole quantity?",
+      "prompt": "Retention recall — recover the original whole: 63 is 20% of a quantity. What is the whole quantity?",
       "options": [],
-      "answer": "300",
-      "workedSolution": "20% of the whole is 60. One percent is 60 ÷ 20 = 3. The whole is 3 × 100 = 300.",
+      "answer": "315",
+      "workedSolution": "The known part is 63 items, which is 20% of the whole. Divide by the percentage as a fraction: 63 ÷ (20/100) = 63 × 100 ÷ 20 = 315 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3798,7 +3798,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "300",
+        "canonicalAnswer": "315",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -3841,10 +3841,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the music-room equipment count setting, recover the original whole: 240 is 40% of a quantity. What is the whole quantity?",
+      "prompt": "Retention recall — a hall has 246 seats in one section, representing 40% of its total seating. Find the total number of seats in the hall.",
       "options": [],
-      "answer": "600",
-      "workedSolution": "40% of the whole is 240. One percent is 240 ÷ 40 = 6. The whole is 6 × 100 = 600.",
+      "answer": "615",
+      "workedSolution": "The known part is 246 seats, which is 40% of the whole. Divide by the percentage as a fraction: 246 ÷ (40/100) = 246 × 100 ÷ 40 = 615 seats.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3853,9 +3853,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "600",
+        "canonicalAnswer": "615",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "seats"
       },
       "misconceptionTags": [
         "find_whole_from_part_and_percentage"
@@ -3896,10 +3896,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the music-room equipment count setting, reverse percentage in context: At a school survey, 100 items represent 20% of all the items collected. How many items were collected altogether?",
+      "prompt": "Retention recall — reverse percentage in context: At a school survey, 103 items represent 20% of all the items collected. How many items were collected altogether?",
       "options": [],
-      "answer": "500",
-      "workedSolution": "Let the total be the whole. 20% of it is 100, so total = 100 × 100 ÷ 20 = 500 items.",
+      "answer": "515",
+      "workedSolution": "The known part is 103 items, which is 20% of the whole. Divide by the percentage as a fraction: 103 ÷ (20/100) = 103 × 100 ÷ 20 = 515 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3908,7 +3908,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "500",
+        "canonicalAnswer": "515",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -3951,10 +3951,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the music-room equipment count setting, reverse percentage in context: At a book collection, 320 items represent 40% of all the items collected. How many items were collected altogether?",
+      "prompt": "Retention recall — reverse percentage in context: At a book collection, 326 items represent 40% of all the items collected. How many items were collected altogether?",
       "options": [],
-      "answer": "800",
-      "workedSolution": "Let the total be the whole. 40% of it is 320, so total = 320 × 100 ÷ 40 = 800 items.",
+      "answer": "815",
+      "workedSolution": "The known part is 326 items, which is 40% of the whole. Divide by the percentage as a fraction: 326 ÷ (40/100) = 326 × 100 ÷ 40 = 815 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3963,7 +3963,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "800",
+        "canonicalAnswer": "815",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -4006,10 +4006,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the music-room equipment count setting, reverse percentage in context: At a sports club, 660 items represent 60% of all the items collected. How many items were collected altogether?",
+      "prompt": "Retention recall — reverse percentage in context: At a sports club, 669 items represent 60% of all the items collected. How many items were collected altogether?",
       "options": [],
-      "answer": "1100",
-      "workedSolution": "Let the total be the whole. 60% of it is 660, so total = 660 × 100 ÷ 60 = 1100 items.",
+      "answer": "1115",
+      "workedSolution": "The known part is 669 items, which is 60% of the whole. Divide by the percentage as a fraction: 669 ÷ (60/100) = 669 × 100 ÷ 60 = 1115 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4018,7 +4018,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1100",
+        "canonicalAnswer": "1115",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -4061,10 +4061,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the music-room equipment count setting, reverse percentage in context: At a community garden, 240 items represent 80% of all the items collected. How many items were collected altogether?",
+      "prompt": "Retention recall — reverse percentage in context: At a community garden, 252 items represent 80% of all the items collected. How many items were collected altogether?",
       "options": [],
-      "answer": "300",
-      "workedSolution": "Let the total be the whole. 80% of it is 240, so total = 240 × 100 ÷ 80 = 300 items.",
+      "answer": "315",
+      "workedSolution": "The known part is 252 items, which is 80% of the whole. Divide by the percentage as a fraction: 252 ÷ (80/100) = 252 × 100 ÷ 80 = 315 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4073,7 +4073,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "300",
+        "canonicalAnswer": "315",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -4116,23 +4116,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the music-room equipment count setting, choose the correct calculation: A learner says that 120 is 60% of a total. Which number sentence finds the total?",
+      "prompt": "Retention recall — choose the correct calculation: A learner says that 129 is 60% of a total. Which number sentence finds the total?",
       "options": [
         {
           "id": "a",
-          "label": "120 × 100 ÷ 60 = 200"
+          "label": "129 × 100 ÷ 60 = 215"
         },
         {
           "id": "b",
-          "label": "120 × 60 ÷ 100 = 72"
+          "label": "129 × 60 ÷ 100 = 77.4"
         },
         {
           "id": "c",
-          "label": "120 ÷ 60 = 2"
+          "label": "129 ÷ 60 = 2.15"
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 120 ÷ (60/100) = 120 × 100 ÷ 60 = 200.",
+      "workedSolution": "The known part is 129, which is 60% of the whole. Divide by the percentage as a fraction: 129 ÷ (60/100) = 129 × 100 ÷ 60 = 215.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4183,23 +4183,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the music-room equipment count setting, choose the correct calculation: A learner says that 400 is 80% of a total. Which number sentence finds the total?",
+      "prompt": "Retention recall — choose the correct calculation: A learner says that 412 is 80% of a total. Which number sentence finds the total?",
       "options": [
         {
           "id": "a",
-          "label": "400 × 100 ÷ 80 = 500"
+          "label": "412 × 100 ÷ 80 = 515"
         },
         {
           "id": "b",
-          "label": "400 × 80 ÷ 100 = 320"
+          "label": "412 × 80 ÷ 100 = 329.6"
         },
         {
           "id": "c",
-          "label": "400 ÷ 80 = 5"
+          "label": "412 ÷ 80 = 5.15"
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 400 ÷ (80/100) = 400 × 100 ÷ 80 = 500.",
+      "workedSolution": "The known part is 412, which is 80% of the whole. Divide by the percentage as a fraction: 412 ÷ (80/100) = 412 × 100 ÷ 80 = 515.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4250,23 +4250,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the music-room equipment count setting, choose the correct calculation: A learner says that 160 is 20% of a total. Which number sentence finds the total?",
+      "prompt": "Retention recall — choose the correct calculation: A learner says that 163 is 20% of a total. Which number sentence finds the total?",
       "options": [
         {
           "id": "a",
-          "label": "160 × 100 ÷ 20 = 800"
+          "label": "163 × 100 ÷ 20 = 815"
         },
         {
           "id": "b",
-          "label": "160 × 20 ÷ 100 = 32"
+          "label": "163 × 20 ÷ 100 = 32.6"
         },
         {
           "id": "c",
-          "label": "160 ÷ 20 = 8"
+          "label": "163 ÷ 20 = 8.15"
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 160 ÷ (20/100) = 160 × 100 ÷ 20 = 800.",
+      "workedSolution": "The known part is 163, which is 20% of the whole. Divide by the percentage as a fraction: 163 ÷ (20/100) = 163 × 100 ÷ 20 = 815.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4317,23 +4317,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the music-room equipment count setting, choose the correct calculation: A learner says that 440 is 40% of a total. Which number sentence finds the total?",
+      "prompt": "Retention recall — choose the correct calculation: A learner says that 446 is 40% of a total. Which number sentence finds the total?",
       "options": [
         {
           "id": "b",
-          "label": "440 × 40 ÷ 100 = 176"
+          "label": "446 × 40 ÷ 100 = 178.4"
         },
         {
           "id": "c",
-          "label": "440 ÷ 40 = 11"
+          "label": "446 ÷ 40 = 11.15"
         },
         {
           "id": "a",
-          "label": "440 × 100 ÷ 40 = 1100"
+          "label": "446 × 100 ÷ 40 = 1115"
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 440 ÷ (40/100) = 440 × 100 ÷ 40 = 1100.",
+      "workedSolution": "The known part is 446, which is 40% of the whole. Divide by the percentage as a fraction: 446 ÷ (40/100) = 446 × 100 ÷ 40 = 1115.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4384,10 +4384,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the music-room equipment count setting, interpret a percentage part: In the school survey, 200 seedlings are 20% of the full stock. Find the full stock.",
+      "prompt": "Retention recall — interpret a percentage part: In the school survey, 203 seedlings are 20% of the full stock. Find the full stock.",
       "options": [],
-      "answer": "1000",
-      "workedSolution": "The known 200 is 20 parts out of each 100 equal percentage parts. Full stock = 200 × 100 ÷ 20 = 1000.",
+      "answer": "1015",
+      "workedSolution": "The known part is 203 items, which is 20% of the whole. Divide by the percentage as a fraction: 203 ÷ (20/100) = 203 × 100 ÷ 20 = 1015 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4396,7 +4396,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1000",
+        "canonicalAnswer": "1015",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -4439,10 +4439,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the music-room equipment count setting, interpret a percentage part: In the book collection, 80 seedlings are 40% of the full stock. Find the full stock.",
+      "prompt": "Retention recall — interpret a percentage part: In the book collection, 86 seedlings are 40% of the full stock. Find the full stock.",
       "options": [],
-      "answer": "200",
-      "workedSolution": "The known 80 is 40 parts out of each 100 equal percentage parts. Full stock = 80 × 100 ÷ 40 = 200.",
+      "answer": "215",
+      "workedSolution": "The known part is 86 items, which is 40% of the whole. Divide by the percentage as a fraction: 86 ÷ (40/100) = 86 × 100 ÷ 40 = 215 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4451,7 +4451,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "200",
+        "canonicalAnswer": "215",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -4494,10 +4494,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the music-room equipment count setting, interpret a percentage part: In the sports club, 300 seedlings are 60% of the full stock. Find the full stock.",
+      "prompt": "Retention recall — interpret a percentage part: In the sports club, 309 seedlings are 60% of the full stock. Find the full stock.",
       "options": [],
-      "answer": "500",
-      "workedSolution": "The known 300 is 60 parts out of each 100 equal percentage parts. Full stock = 300 × 100 ÷ 60 = 500.",
+      "answer": "515",
+      "workedSolution": "The known part is 309 items, which is 60% of the whole. Divide by the percentage as a fraction: 309 ÷ (60/100) = 309 × 100 ÷ 60 = 515 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4506,7 +4506,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "500",
+        "canonicalAnswer": "515",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -4549,10 +4549,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the music-room equipment count setting, interpret a percentage part: In the community garden, 640 seedlings are 80% of the full stock. Find the full stock.",
+      "prompt": "Retention recall — interpret a percentage part: In the community garden, 652 seedlings are 80% of the full stock. Find the full stock.",
       "options": [],
-      "answer": "800",
-      "workedSolution": "The known 640 is 80 parts out of each 100 equal percentage parts. Full stock = 640 × 100 ÷ 80 = 800.",
+      "answer": "815",
+      "workedSolution": "The known part is 652 items, which is 80% of the whole. Divide by the percentage as a fraction: 652 ÷ (80/100) = 652 × 100 ÷ 80 = 815 items.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4561,7 +4561,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "800",
+        "canonicalAnswer": "815",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "items"
       },
@@ -4604,23 +4604,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the music-room equipment count setting, identify the correct reverse method: A pupil knows that 420 represents 60% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Retention recall — identify the correct reverse method: A pupil knows that 429 represents 60% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "429 × 100 ÷ 60 = 715"
         },
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "429 × 60 ÷ 100 = 257.4"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "429 ÷ 60 = 7.15"
         }
       ],
       "answer": "a",
-      "workedSolution": "60% is 60/100 of the whole. Therefore the whole is 420 ÷ (60/100) = 420 × 100 ÷ 60 = 700.",
+      "workedSolution": "The known part is 429, which is 60% of the whole. Divide by the percentage as a fraction: 429 ÷ (60/100) = 429 × 100 ÷ 60 = 715.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4671,23 +4671,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the music-room equipment count setting, identify the correct reverse method: A pupil knows that 800 represents 80% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Retention recall — identify the correct reverse method: A pupil knows that 812 represents 80% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "812 × 100 ÷ 80 = 1015"
         },
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "812 × 80 ÷ 100 = 649.6"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "812 ÷ 80 = 10.15"
         }
       ],
       "answer": "a",
-      "workedSolution": "80% is 80/100 of the whole. Therefore the whole is 800 ÷ (80/100) = 800 × 100 ÷ 80 = 1000.",
+      "workedSolution": "The known part is 812, which is 80% of the whole. Divide by the percentage as a fraction: 812 ÷ (80/100) = 812 × 100 ÷ 80 = 1015.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4738,23 +4738,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the music-room equipment count setting, identify the correct reverse method: A pupil knows that 40 represents 20% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Retention recall — identify the correct reverse method: A pupil knows that 43 represents 20% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "43 × 100 ÷ 20 = 215"
         },
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "43 × 20 ÷ 100 = 8.6"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "43 ÷ 20 = 2.15"
         }
       ],
       "answer": "a",
-      "workedSolution": "20% is 20/100 of the whole. Therefore the whole is 40 ÷ (20/100) = 40 × 100 ÷ 20 = 200.",
+      "workedSolution": "The known part is 43, which is 20% of the whole. Divide by the percentage as a fraction: 43 ÷ (20/100) = 43 × 100 ÷ 20 = 215.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4805,23 +4805,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the music-room equipment count setting, identify the correct reverse method: A pupil knows that 200 represents 40% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Retention recall — identify the correct reverse method: A pupil knows that 206 represents 40% of a whole. Which method correctly recovers the whole?",
       "options": [
         {
           "id": "a",
-          "label": "Use the known part ÷ (percentage ÷ 100), or multiply the part by 100 and divide by the percentage."
+          "label": "206 × 100 ÷ 40 = 515"
         },
         {
           "id": "b",
-          "label": "Multiply the part by the percentage and divide by 100."
+          "label": "206 × 40 ÷ 100 = 82.4"
         },
         {
           "id": "c",
-          "label": "Subtract the percentage number from the part."
+          "label": "206 ÷ 40 = 5.15"
         }
       ],
       "answer": "a",
-      "workedSolution": "40% is 40/100 of the whole. Therefore the whole is 200 ÷ (40/100) = 200 × 100 ÷ 40 = 500.",
+      "workedSolution": "The known part is 206, which is 40% of the whole. Divide by the percentage as a fraction: 206 ÷ (40/100) = 206 × 100 ÷ 40 = 515.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
