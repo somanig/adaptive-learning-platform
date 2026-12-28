@@ -54,6 +54,7 @@ test('production server environment requires explicit isolated Firebase and boot
     VITE_FIREBASE_PROJECT_ID: 'staging-project',
     VITE_FIRESTORE_DATABASE_ID: 'staging-db',
     BOOTSTRAP_ADMIN_EMAIL: 'owner@example.com',
+    VITE_BOOTSTRAP_ADMIN_EMAIL: 'owner@example.com',
     FIREBASE_USE_ADC: 'true',
   };
   const env = loadServerEnv(valid);
@@ -75,6 +76,14 @@ test('production server environment requires explicit isolated Firebase and boot
   assert.throws(
     () => loadServerEnv({ ...valid, FIREBASE_DATABASE_ID: undefined }),
     /FIREBASE_DATABASE_ID must be explicitly configured/,
+  );
+  assert.throws(
+    () => loadServerEnv({ ...valid, VITE_BOOTSTRAP_ADMIN_EMAIL: undefined }),
+    /VITE_BOOTSTRAP_ADMIN_EMAIL must be explicitly configured/,
+  );
+  assert.throws(
+    () => loadServerEnv({ ...valid, VITE_BOOTSTRAP_ADMIN_EMAIL: 'different@example.com' }),
+    /Client and server bootstrap admin emails must match/,
   );
   assert.throws(
     () => loadServerEnv({ ...valid, BOOTSTRAP_ADMIN_EMAIL: undefined }),
