@@ -304,3 +304,13 @@ The user has redirected the authoring sequence to complete P6 Standard and Found
 The first P6 bank, `p6s-fraction-division`, contains 800 drafts across ten levels. Focused validation passed for counts, normalized prompt uniqueness, answer/evaluator agreement, reciprocal-option keys, proper-fraction operand scope and denominators ≤12 (the latter is an authoring calibration, not a stated current MOE limit). Full repository validation and independent review remain outstanding. All 800 are unpublished.
 
 Cross-grade draft count at this checkpoint: 13,200 (P1 12,400 including a 400-question partial P1 Money bank; P6 800). Eligible published catalogue remains 43.
+
+
+## 19. P6 progress checkpoint — 28 December 2026, 20:10 SGT
+
+
+Since the P6-first checkpoint, six further P6 Standard microtopics have each received 800 drafts: ratio notation/equivalence, ratio sharing, ratio relationships, reverse percentage, percentage change and algebra unknowns. Together with P6 Standard fraction division, **7 of 23 P6 microtopics are complete (5,600 drafts)**; 16 remain (12,800). The 23-topic target remains 18,400. Detailed topic-by-topic outcomes, research sources and scope safeguards are in `docs/P6_QUESTION_BANK_RESEARCH_AND_COVERAGE_MAP.md`.
+
+Focused checks were run on all ten files for each completed bank. They verified 80 questions per level, 20 per purpose, unique normalized prompts, and deterministic answer/evaluator consistency. Ratio, percentage and algebra checks included topic-specific arithmetic/option-key tests. All are still unpublished drafts pending repository validation, semantic duplicate analysis, independent curriculum and mathematics review, hint-leak review and approval.
+
+Current draft totals: P1 12,400 (15 complete microtopics plus 400 questions in a partial P1 Money bank); P6 5,600 (7 complete microtopics); all-grade 18,000. Eligible published/student-deliverable catalogue remains 43.
