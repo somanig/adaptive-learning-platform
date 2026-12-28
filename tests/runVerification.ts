@@ -168,7 +168,7 @@ test('Firebase runtime config: staging and production require a separate explici
   );
   assert.throws(
     () => resolveFirebaseClientConfig(base, { MODE: 'production' }),
-    /configuration is incomplete/,
+    /Production Vite builds must explicitly set VITE_APP_ENV/,
   );
   assert.throws(
     () => resolveFirebaseClientConfig(base, { VITE_APP_ENV: 'production' }),
