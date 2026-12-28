@@ -353,7 +353,7 @@ The roadmap is a working execution baseline, not a claim that any additional cap
 
 **Implementation branch:** `fix/exact-session-recovery`  
 **Roadmap sequence:** Master Development Roadmap §7 Sequence 1  
-**Status at documentation update:** Code changes and deterministic tests added in the same pull request; CI verification pending.
+**Status:** Code-level implementation merged in PR #20; exact-head Cloud CI passed on 28 December 2026.
 
 | Area | Implementation added | Verification boundary |
 |---|---|---|
@@ -362,6 +362,6 @@ The roadmap is a working execution baseline, not a claim that any additional cap
 | Lesson question identity | Save/restore the active question ID and task-version ID. Resume only when that exact published version can be retrieved. | Legacy practice-stage sessions without exact identity, or versions no longer available, fail safely instead of silently selecting a new question. |
 | Lesson interaction state | Save/restore input draft, revealed safe hints, retries, submitted feedback state, exposed question IDs, variant-family history, formats and session counters. | Does not claim cross-device/live Firestore behaviour until rules and persistence are tested in an emulator or authorised test environment. |
 | Cloud contract | Extend the shared LearningSession type and Firestore save/load/paused-session mapping with bounded snapshot fields. Extend source Firestore rules to allow and bound the new fields. | Firestore rules remain source-only and have not been deployed. No live writes or real learner data. |
-| Regression tests | Add deterministic tests for ordered exact diagnostic restoration, task-version mismatch rejection and safe handling of legacy snapshots. | Automated CI result on the exact PR head is pending. |
+| Regression tests | Added deterministic tests for ordered exact diagnostic restoration, task-version mismatch rejection and safe handling of legacy snapshots. | Exact-head Cloud CI run #30 passed typecheck, the application verification suite, frontend/server build, Chromium installation, and desktop/mobile workspace smoke tests. |
 
-**Remaining work after this implementation slice:** verify CI on the exact PR head; add emulator-based Firestore rule/round-trip tests if the existing test environment supports them without production deployment; inspect all session writers for compatibility; then proceed to the complete synthetic student learning journey (Roadmap Sequence 2).
+**Remaining work after this implementation slice:** live Firestore/emulator save-load and rules round-trip, refresh/cross-device verification, and compatibility review of all session writers remain outstanding. Source Firestore rules have not been deployed. The next product workstream is the complete synthetic student learning journey (Roadmap Sequence 2).
