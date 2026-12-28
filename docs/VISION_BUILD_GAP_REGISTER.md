@@ -719,3 +719,8 @@ The user has prioritised P6 Standard and Foundation before lower-primary continu
 
 
 Six additional P6 Standard microtopics now each have 800 unpublished drafts: ratio notation/equivalence, ratio sharing, ratio relationships, reverse percentage, percentage change and algebra unknowns. Together with fraction division, 7/23 P6 microtopics are complete (5,600); 16 remain. Focused validation passed for all level files and topic-specific deterministic checks. Full repository validation, cross-topic semantic duplicate review, educator curriculum/mathematics review and hint-leak review remain open. P6 coverage map: `docs/P6_QUESTION_BANK_RESEARCH_AND_COVERAGE_MAP.md`. All-grade draft count is 18,000; eligible published count remains 43.
+
+
+## 10.42 Automated question publication pipeline — 28 December 2026
+
+Product-owner decision: per-question manual review is not feasible. Replace manual approval as a routine publication gate with automatic publication for questions that pass deterministic/canonical automated validation; quarantine failures and ambiguous cases. Implement canonical conversion from question-authoring-draft-v1, objective/syllabus mapping, evaluator smoke tests, hint-leak/safety/scope checks, duplicate detection, public/confidential separation and coverage reconciliation. A status flip is not publication. Existing student delivery remains fail-closed. 5,600 P6 generated items remain authoring sources; published eligible catalogue remains 43. No live Firestore write or public release is authorised.
