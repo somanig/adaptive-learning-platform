@@ -1,0 +1,5081 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "batch_sg_math_p1_compare_l10",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-28",
+  "target": {
+    "microTopicId": "sg-math-p1-compare",
+    "internalDifficultyLevel": 10,
+    "studentFacingDifficulty": "Expert",
+    "questionsPerPurpose": 20,
+    "totalQuestions": 80,
+    "purposeCounts": {
+      "guided_practice": 20,
+      "independent_check": 20,
+      "transfer": 20,
+      "retention_check": 20
+    }
+  },
+  "editorialRules": {
+    "originalContentOnly": true,
+    "withinP1NumbersTo100Scope": true,
+    "includeSetsSymbolsAndOrdering": true,
+    "doNotCopyTextbookExercises": true,
+    "distinctQuestionIds": true,
+    "countEachQuestionInOnePurposeOnly": true,
+    "validateAnswersAndHintsBeforePublication": true,
+    "hintsNotShownForIndependentOrRetention": true
+  },
+  "questions": [
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_01",
+      "variantFamilyId": "vf_p1_compare_l10_gp_01",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "numeric_input",
+      "prompt": "Which number is greater: 92 or 95?",
+      "options": [],
+      "answer": "95",
+      "workedSolution": "95 is greater because it is the larger of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "95",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "greater_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the greater of two numbers.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_02",
+      "variantFamilyId": "vf_p1_compare_l10_gp_02",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "numeric_input",
+      "prompt": "Which number is greater: 95 or 92?",
+      "options": [],
+      "answer": "95",
+      "workedSolution": "95 is greater because it is the larger of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "95",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "greater_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the greater of two numbers.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_03",
+      "variantFamilyId": "vf_p1_compare_l10_gp_03",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "numeric_input",
+      "prompt": "Which number is greater: 98 or 99?",
+      "options": [],
+      "answer": "99",
+      "workedSolution": "99 is greater because it is the larger of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "99",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "greater_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the greater of two numbers.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_04",
+      "variantFamilyId": "vf_p1_compare_l10_gp_04",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "numeric_input",
+      "prompt": "Which number is greater: 91 or 96?",
+      "options": [],
+      "answer": "96",
+      "workedSolution": "96 is greater because it is the larger of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "96",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "greater_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the greater of two numbers.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_05",
+      "variantFamilyId": "vf_p1_compare_l10_gp_05",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "numeric_input",
+      "prompt": "Which number is greater: 94 or 93?",
+      "options": [],
+      "answer": "94",
+      "workedSolution": "94 is greater because it is the larger of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "94",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "greater_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the greater of two numbers.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_06",
+      "variantFamilyId": "vf_p1_compare_l10_gp_06",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Choose the correct symbol: 94 □ 94.",
+      "options": [
+        {
+          "id": "a",
+          "label": "="
+        },
+        {
+          "id": "b",
+          "label": ">"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "94 = 94 because 94 is equal to 94.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the correct comparison symbol.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_07",
+      "variantFamilyId": "vf_p1_compare_l10_gp_07",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Choose the correct symbol: 97 □ 95.",
+      "options": [
+        {
+          "id": "a",
+          "label": ">"
+        },
+        {
+          "id": "b",
+          "label": "<"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "97 > 95 because 97 is greater than 95.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the correct comparison symbol.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_08",
+      "variantFamilyId": "vf_p1_compare_l10_gp_08",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Choose the correct symbol: 100 □ 92.",
+      "options": [
+        {
+          "id": "a",
+          "label": ">"
+        },
+        {
+          "id": "b",
+          "label": "<"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "100 > 92 because 100 is greater than 92.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the correct comparison symbol.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_09",
+      "variantFamilyId": "vf_p1_compare_l10_gp_09",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Choose the correct symbol: 93 □ 99.",
+      "options": [
+        {
+          "id": "a",
+          "label": "<"
+        },
+        {
+          "id": "b",
+          "label": "="
+        },
+        {
+          "id": "c",
+          "label": ">"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "93 < 99 because 93 is less than 99.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the correct comparison symbol.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_10",
+      "variantFamilyId": "vf_p1_compare_l10_gp_10",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Choose the correct symbol: 96 □ 97.",
+      "options": [
+        {
+          "id": "a",
+          "label": "<"
+        },
+        {
+          "id": "b",
+          "label": "="
+        },
+        {
+          "id": "c",
+          "label": ">"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "96 < 97 because 96 is less than 97.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the correct comparison symbol.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_11",
+      "variantFamilyId": "vf_p1_compare_l10_gp_11",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Which list puts 94, 91, 96 in order from smallest to largest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "91, 94, 96"
+        },
+        {
+          "id": "b",
+          "label": "94, 91, 96"
+        },
+        {
+          "id": "c",
+          "label": "96, 94, 91"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From smallest to largest, the numbers are 91, 94, 96.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "ascending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from least to greatest.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_12",
+      "variantFamilyId": "vf_p1_compare_l10_gp_12",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Which list puts 96, 94, 91 in order from smallest to largest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "91, 94, 96"
+        },
+        {
+          "id": "b",
+          "label": "94, 91, 96"
+        },
+        {
+          "id": "c",
+          "label": "96, 94, 91"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From smallest to largest, the numbers are 91, 94, 96.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "ascending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from least to greatest.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_13",
+      "variantFamilyId": "vf_p1_compare_l10_gp_13",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Which list puts 98, 97, 96 in order from smallest to largest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "96, 97, 98"
+        },
+        {
+          "id": "b",
+          "label": "97, 96, 98"
+        },
+        {
+          "id": "c",
+          "label": "98, 97, 96"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From smallest to largest, the numbers are 96, 97, 98.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "ascending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from least to greatest.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_14",
+      "variantFamilyId": "vf_p1_compare_l10_gp_14",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Which list puts 100, 91, 92 in order from smallest to largest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "91, 92, 100"
+        },
+        {
+          "id": "b",
+          "label": "92, 91, 100"
+        },
+        {
+          "id": "c",
+          "label": "100, 92, 91"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From smallest to largest, the numbers are 91, 92, 100.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "ascending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from least to greatest.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_15",
+      "variantFamilyId": "vf_p1_compare_l10_gp_15",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Which list puts 92, 93, 96 in order from smallest to largest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "92, 93, 96"
+        },
+        {
+          "id": "b",
+          "label": "93, 92, 96"
+        },
+        {
+          "id": "c",
+          "label": "96, 93, 92"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From smallest to largest, the numbers are 92, 93, 96.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "ascending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from least to greatest.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_16",
+      "variantFamilyId": "vf_p1_compare_l10_gp_16",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Set A has 98 toy cars; Set B has 94 toy cars. Which set has more?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Set A has more because 98 is greater than 94.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "object sets",
+      "distinctnessNote": "Compares quantities in two sets using more/same language.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_17",
+      "variantFamilyId": "vf_p1_compare_l10_gp_17",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Set A has 91 shells; Set B has 92 shells. Which set has more?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Set B has more because 92 is greater than 91.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "object sets",
+      "distinctnessNote": "Compares quantities in two sets using more/same language.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_18",
+      "variantFamilyId": "vf_p1_compare_l10_gp_18",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Set A has 94 books; Set B has 98 books. Which set has more?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Set B has more because 98 is greater than 94.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "object sets",
+      "distinctnessNote": "Compares quantities in two sets using more/same language.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_19",
+      "variantFamilyId": "vf_p1_compare_l10_gp_19",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Set A has 97 flowers; Set B has 95 flowers. Which set has more?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Set A has more because 97 is greater than 95.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "object sets",
+      "distinctnessNote": "Compares quantities in two sets using more/same language.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_gp_20",
+      "variantFamilyId": "vf_p1_compare_l10_gp_20",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Set A has 100 buttons; Set B has 92 buttons. Which set has more?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Set A has more because 100 is greater than 92.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "object sets",
+      "distinctnessNote": "Compares quantities in two sets using more/same language.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_01",
+      "variantFamilyId": "vf_p1_compare_l10_ic_01",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which number is smaller: 98 or 99?",
+      "options": [],
+      "answer": "98",
+      "workedSolution": "98 is smaller because it is the lesser of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "98",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "less_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the smaller of two numbers without hints.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_02",
+      "variantFamilyId": "vf_p1_compare_l10_ic_02",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which number is smaller: 91 or 96?",
+      "options": [],
+      "answer": "91",
+      "workedSolution": "91 is smaller because it is the lesser of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "91",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "less_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the smaller of two numbers without hints.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_03",
+      "variantFamilyId": "vf_p1_compare_l10_ic_03",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which number is smaller: 94 or 93?",
+      "options": [],
+      "answer": "93",
+      "workedSolution": "93 is smaller because it is the lesser of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "93",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "less_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the smaller of two numbers without hints.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_04",
+      "variantFamilyId": "vf_p1_compare_l10_ic_04",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which number is smaller: 97 or 100?",
+      "options": [],
+      "answer": "97",
+      "workedSolution": "97 is smaller because it is the lesser of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "97",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "less_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the smaller of two numbers without hints.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_05",
+      "variantFamilyId": "vf_p1_compare_l10_ic_05",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which number is smaller: 100 or 97?",
+      "options": [],
+      "answer": "97",
+      "workedSolution": "97 is smaller because it is the lesser of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "97",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "less_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the smaller of two numbers without hints.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_06",
+      "variantFamilyId": "vf_p1_compare_l10_ic_06",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Select the sign that makes this statement true: 100 □ 92.",
+      "options": [
+        {
+          "id": "a",
+          "label": ">"
+        },
+        {
+          "id": "b",
+          "label": "<"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "100 > 92.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the true comparison statement independently.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_07",
+      "variantFamilyId": "vf_p1_compare_l10_ic_07",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Select the sign that makes this statement true: 93 □ 99.",
+      "options": [
+        {
+          "id": "a",
+          "label": "<"
+        },
+        {
+          "id": "b",
+          "label": "="
+        },
+        {
+          "id": "c",
+          "label": ">"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "93 < 99.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the true comparison statement independently.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_08",
+      "variantFamilyId": "vf_p1_compare_l10_ic_08",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Select the sign that makes this statement true: 96 □ 96.",
+      "options": [
+        {
+          "id": "a",
+          "label": "="
+        },
+        {
+          "id": "b",
+          "label": ">"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "96 = 96.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the true comparison statement independently.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_09",
+      "variantFamilyId": "vf_p1_compare_l10_ic_09",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Select the sign that makes this statement true: 99 □ 93.",
+      "options": [
+        {
+          "id": "a",
+          "label": ">"
+        },
+        {
+          "id": "b",
+          "label": "<"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "99 > 93.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the true comparison statement independently.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_10",
+      "variantFamilyId": "vf_p1_compare_l10_ic_10",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Select the sign that makes this statement true: 92 □ 100.",
+      "options": [
+        {
+          "id": "a",
+          "label": "<"
+        },
+        {
+          "id": "b",
+          "label": "="
+        },
+        {
+          "id": "c",
+          "label": ">"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "92 < 100.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the true comparison statement independently.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_11",
+      "variantFamilyId": "vf_p1_compare_l10_ic_11",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which list shows 96, 97, 94 from greatest to smallest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "97, 96, 94"
+        },
+        {
+          "id": "b",
+          "label": "96, 97, 94"
+        },
+        {
+          "id": "c",
+          "label": "94, 96, 97"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From greatest to smallest, the numbers are 97, 96, 94.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "descending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from greatest to least.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_12",
+      "variantFamilyId": "vf_p1_compare_l10_ic_12",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which list shows 98, 100, 99 from greatest to smallest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "100, 99, 98"
+        },
+        {
+          "id": "b",
+          "label": "99, 100, 98"
+        },
+        {
+          "id": "c",
+          "label": "98, 99, 100"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From greatest to smallest, the numbers are 100, 99, 98.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "descending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from greatest to least.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_13",
+      "variantFamilyId": "vf_p1_compare_l10_ic_13",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which list shows 100, 93, 94 from greatest to smallest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "100, 94, 93"
+        },
+        {
+          "id": "b",
+          "label": "94, 100, 93"
+        },
+        {
+          "id": "c",
+          "label": "93, 94, 100"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From greatest to smallest, the numbers are 100, 94, 93.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "descending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from greatest to least.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_14",
+      "variantFamilyId": "vf_p1_compare_l10_ic_14",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which list shows 92, 96, 99 from greatest to smallest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "99, 96, 92"
+        },
+        {
+          "id": "b",
+          "label": "96, 99, 92"
+        },
+        {
+          "id": "c",
+          "label": "92, 96, 99"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From greatest to smallest, the numbers are 99, 96, 92.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "descending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from greatest to least.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_15",
+      "variantFamilyId": "vf_p1_compare_l10_ic_15",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which list shows 94, 99, 95 from greatest to smallest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "99, 95, 94"
+        },
+        {
+          "id": "b",
+          "label": "95, 99, 94"
+        },
+        {
+          "id": "c",
+          "label": "94, 95, 99"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From greatest to smallest, the numbers are 99, 95, 94.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "descending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from greatest to least.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_16",
+      "variantFamilyId": "vf_p1_compare_l10_ic_16",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "On a number line, which of 92 and 100 would be farther to the right?",
+      "options": [],
+      "answer": "100",
+      "workedSolution": "100 is farther to the right because it is the greater number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "100",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_order"
+      ],
+      "representation": "number line",
+      "distinctnessNote": "Uses number-line position to compare numbers.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_17",
+      "variantFamilyId": "vf_p1_compare_l10_ic_17",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "On a number line, which of 95 and 97 would be farther to the right?",
+      "options": [],
+      "answer": "97",
+      "workedSolution": "97 is farther to the right because it is the greater number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "97",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_order"
+      ],
+      "representation": "number line",
+      "distinctnessNote": "Uses number-line position to compare numbers.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_18",
+      "variantFamilyId": "vf_p1_compare_l10_ic_18",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "On a number line, which of 98 and 94 would be farther to the right?",
+      "options": [],
+      "answer": "98",
+      "workedSolution": "98 is farther to the right because it is the greater number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "98",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_order"
+      ],
+      "representation": "number line",
+      "distinctnessNote": "Uses number-line position to compare numbers.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_19",
+      "variantFamilyId": "vf_p1_compare_l10_ic_19",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "On a number line, which of 91 and 92 would be farther to the right?",
+      "options": [],
+      "answer": "92",
+      "workedSolution": "92 is farther to the right because it is the greater number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "92",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_order"
+      ],
+      "representation": "number line",
+      "distinctnessNote": "Uses number-line position to compare numbers.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_ic_20",
+      "variantFamilyId": "vf_p1_compare_l10_ic_20",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "On a number line, which of 94 and 98 would be farther to the right?",
+      "options": [],
+      "answer": "98",
+      "workedSolution": "98 is farther to the right because it is the greater number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "98",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_order"
+      ],
+      "representation": "number line",
+      "distinctnessNote": "Uses number-line position to compare numbers.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_01",
+      "variantFamilyId": "vf_p1_compare_l10_tr_01",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "A shop display has 94 buttons on one shelf and 93 on another. How many are on the shelf with more?",
+      "options": [],
+      "answer": "94",
+      "workedSolution": "The shelf with more has 94 buttons.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "94",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_greater"
+      ],
+      "representation": "shop display",
+      "distinctnessNote": "Transfers greater-than comparison to a familiar context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_02",
+      "variantFamilyId": "vf_p1_compare_l10_tr_02",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "A shop display has 97 picture cards on one shelf and 100 on another. How many are on the shelf with more?",
+      "options": [],
+      "answer": "100",
+      "workedSolution": "The shelf with more has 100 picture cards.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "100",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_greater"
+      ],
+      "representation": "shop display",
+      "distinctnessNote": "Transfers greater-than comparison to a familiar context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_03",
+      "variantFamilyId": "vf_p1_compare_l10_tr_03",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "A shop display has 100 apples on one shelf and 97 on another. How many are on the shelf with more?",
+      "options": [],
+      "answer": "100",
+      "workedSolution": "The shelf with more has 100 apples.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "100",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_greater"
+      ],
+      "representation": "shop display",
+      "distinctnessNote": "Transfers greater-than comparison to a familiar context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_04",
+      "variantFamilyId": "vf_p1_compare_l10_tr_04",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "A shop display has 93 counters on one shelf and 94 on another. How many are on the shelf with more?",
+      "options": [],
+      "answer": "94",
+      "workedSolution": "The shelf with more has 94 counters.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "94",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_greater"
+      ],
+      "representation": "shop display",
+      "distinctnessNote": "Transfers greater-than comparison to a familiar context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_05",
+      "variantFamilyId": "vf_p1_compare_l10_tr_05",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "A shop display has 96 stickers on one shelf and 91 on another. How many are on the shelf with more?",
+      "options": [],
+      "answer": "96",
+      "workedSolution": "The shelf with more has 96 stickers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "96",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_greater"
+      ],
+      "representation": "shop display",
+      "distinctnessNote": "Transfers greater-than comparison to a familiar context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_06",
+      "variantFamilyId": "vf_p1_compare_l10_tr_06",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "Model A has 9 tens and 6 ones. Model B has 9 tens and 7 ones. Which model shows the greater number?",
+      "options": [],
+      "answer": "97",
+      "workedSolution": "96 is 9 tens and 6 ones; 97 is 9 tens and 7 ones. 97 is greater.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "97",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "base_ten_compare"
+      ],
+      "representation": "tens-and-ones models",
+      "distinctnessNote": "Compares two concrete tens-and-ones representations.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_07",
+      "variantFamilyId": "vf_p1_compare_l10_tr_07",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "Model A has 9 tens and 9 ones. Model B has 9 tens and 3 ones. Which model shows the greater number?",
+      "options": [],
+      "answer": "99",
+      "workedSolution": "99 is 9 tens and 9 ones; 93 is 9 tens and 3 ones. 99 is greater.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "99",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "base_ten_compare"
+      ],
+      "representation": "tens-and-ones models",
+      "distinctnessNote": "Compares two concrete tens-and-ones representations.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_08",
+      "variantFamilyId": "vf_p1_compare_l10_tr_08",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "Model A has 9 tens and 2 ones. Model B has 10 tens and 0 ones. Which model shows the greater number?",
+      "options": [],
+      "answer": "100",
+      "workedSolution": "92 is 9 tens and 2 ones; 100 is 10 tens and 0 ones. 100 is greater.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "100",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "base_ten_compare"
+      ],
+      "representation": "tens-and-ones models",
+      "distinctnessNote": "Compares two concrete tens-and-ones representations.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_09",
+      "variantFamilyId": "vf_p1_compare_l10_tr_09",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "Model A has 9 tens and 5 ones. Model B has 9 tens and 7 ones. Which model shows the greater number?",
+      "options": [],
+      "answer": "97",
+      "workedSolution": "95 is 9 tens and 5 ones; 97 is 9 tens and 7 ones. 97 is greater.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "97",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "base_ten_compare"
+      ],
+      "representation": "tens-and-ones models",
+      "distinctnessNote": "Compares two concrete tens-and-ones representations.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_10",
+      "variantFamilyId": "vf_p1_compare_l10_tr_10",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "Model A has 9 tens and 8 ones. Model B has 9 tens and 4 ones. Which model shows the greater number?",
+      "options": [],
+      "answer": "98",
+      "workedSolution": "98 is 9 tens and 8 ones; 94 is 9 tens and 4 ones. 98 is greater.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "98",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "base_ten_compare"
+      ],
+      "representation": "tens-and-ones models",
+      "distinctnessNote": "Compares two concrete tens-and-ones representations.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_11",
+      "variantFamilyId": "vf_p1_compare_l10_tr_11",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "A delivery list has 98, 93, 92 parcels. Which order puts the parcel counts from fewest to most?",
+      "options": [
+        {
+          "id": "a",
+          "label": "92, 93, 98"
+        },
+        {
+          "id": "b",
+          "label": "92, 98, 93"
+        },
+        {
+          "id": "c",
+          "label": "93, 92, 98"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From fewest to most, the counts are 92, 93, 98.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_ordering"
+      ],
+      "representation": "delivery count list",
+      "distinctnessNote": "Transfers ascending order to a delivery context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_12",
+      "variantFamilyId": "vf_p1_compare_l10_tr_12",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "A delivery list has 100, 96, 97 parcels. Which order puts the parcel counts from fewest to most?",
+      "options": [
+        {
+          "id": "a",
+          "label": "96, 97, 100"
+        },
+        {
+          "id": "b",
+          "label": "96, 100, 97"
+        },
+        {
+          "id": "c",
+          "label": "97, 96, 100"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From fewest to most, the counts are 96, 97, 100.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_ordering"
+      ],
+      "representation": "delivery count list",
+      "distinctnessNote": "Transfers ascending order to a delivery context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_13",
+      "variantFamilyId": "vf_p1_compare_l10_tr_13",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "A delivery list has 92, 99, 93 parcels. Which order puts the parcel counts from fewest to most?",
+      "options": [
+        {
+          "id": "a",
+          "label": "92, 93, 99"
+        },
+        {
+          "id": "b",
+          "label": "92, 99, 93"
+        },
+        {
+          "id": "c",
+          "label": "93, 92, 99"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From fewest to most, the counts are 92, 93, 99.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_ordering"
+      ],
+      "representation": "delivery count list",
+      "distinctnessNote": "Transfers ascending order to a delivery context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_14",
+      "variantFamilyId": "vf_p1_compare_l10_tr_14",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "A delivery list has 94, 92, 97 parcels. Which order puts the parcel counts from fewest to most?",
+      "options": [
+        {
+          "id": "a",
+          "label": "92, 94, 97"
+        },
+        {
+          "id": "b",
+          "label": "92, 97, 94"
+        },
+        {
+          "id": "c",
+          "label": "94, 92, 97"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From fewest to most, the counts are 92, 94, 97.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_ordering"
+      ],
+      "representation": "delivery count list",
+      "distinctnessNote": "Transfers ascending order to a delivery context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_15",
+      "variantFamilyId": "vf_p1_compare_l10_tr_15",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "A delivery list has 96, 95, 92 parcels. Which order puts the parcel counts from fewest to most?",
+      "options": [
+        {
+          "id": "a",
+          "label": "92, 95, 96"
+        },
+        {
+          "id": "b",
+          "label": "92, 96, 95"
+        },
+        {
+          "id": "c",
+          "label": "95, 92, 96"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From fewest to most, the counts are 92, 95, 96.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_ordering"
+      ],
+      "representation": "delivery count list",
+      "distinctnessNote": "Transfers ascending order to a delivery context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_16",
+      "variantFamilyId": "vf_p1_compare_l10_tr_16",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "Tray A has 96 books; Tray B has 97 books. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Tray A has more."
+        },
+        {
+          "id": "b",
+          "label": "Tray B has more."
+        },
+        {
+          "id": "c",
+          "label": "Both trays have the same number."
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Tray B has more because 97 is greater than 96.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "two trays",
+      "distinctnessNote": "Transfers quantity comparison to a new context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_17",
+      "variantFamilyId": "vf_p1_compare_l10_tr_17",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "Tray A has 99 flowers; Tray B has 93 flowers. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Tray A has more."
+        },
+        {
+          "id": "b",
+          "label": "Tray B has more."
+        },
+        {
+          "id": "c",
+          "label": "Both trays have the same number."
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Tray A has more because 99 is greater than 93.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "two trays",
+      "distinctnessNote": "Transfers quantity comparison to a new context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_18",
+      "variantFamilyId": "vf_p1_compare_l10_tr_18",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "Tray A has 92 buttons; Tray B has 100 buttons. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Tray A has more."
+        },
+        {
+          "id": "b",
+          "label": "Tray B has more."
+        },
+        {
+          "id": "c",
+          "label": "Both trays have the same number."
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Tray B has more because 100 is greater than 92.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "two trays",
+      "distinctnessNote": "Transfers quantity comparison to a new context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_19",
+      "variantFamilyId": "vf_p1_compare_l10_tr_19",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "Tray A has 95 picture cards; Tray B has 97 picture cards. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Tray A has more."
+        },
+        {
+          "id": "b",
+          "label": "Tray B has more."
+        },
+        {
+          "id": "c",
+          "label": "Both trays have the same number."
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Tray B has more because 97 is greater than 95.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "two trays",
+      "distinctnessNote": "Transfers quantity comparison to a new context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_tr_20",
+      "variantFamilyId": "vf_p1_compare_l10_tr_20",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "Tray A has 98 apples; Tray B has 94 apples. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Tray A has more."
+        },
+        {
+          "id": "b",
+          "label": "Tray B has more."
+        },
+        {
+          "id": "c",
+          "label": "Both trays have the same number."
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Tray A has more because 98 is greater than 94.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "two trays",
+      "distinctnessNote": "Transfers quantity comparison to a new context.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_01",
+      "variantFamilyId": "vf_p1_compare_l10_rc_01",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which is the greater number, 99 or 98?",
+      "options": [],
+      "answer": "99",
+      "workedSolution": "99 is greater than the other number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "99",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_greater"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Delayed greater-than retrieval.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_02",
+      "variantFamilyId": "vf_p1_compare_l10_rc_02",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which is the greater number, 92 or 95?",
+      "options": [],
+      "answer": "95",
+      "workedSolution": "95 is greater than the other number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "95",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_greater"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Delayed greater-than retrieval.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_03",
+      "variantFamilyId": "vf_p1_compare_l10_rc_03",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which is the greater number, 95 or 92?",
+      "options": [],
+      "answer": "95",
+      "workedSolution": "95 is greater than the other number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "95",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_greater"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Delayed greater-than retrieval.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_04",
+      "variantFamilyId": "vf_p1_compare_l10_rc_04",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which is the greater number, 98 or 99?",
+      "options": [],
+      "answer": "99",
+      "workedSolution": "99 is greater than the other number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "99",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_greater"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Delayed greater-than retrieval.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_05",
+      "variantFamilyId": "vf_p1_compare_l10_rc_05",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which is the greater number, 91 or 96?",
+      "options": [],
+      "answer": "96",
+      "workedSolution": "96 is greater than the other number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "96",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_greater"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Delayed greater-than retrieval.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_06",
+      "variantFamilyId": "vf_p1_compare_l10_rc_06",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Complete the comparison: 91 □ 92.",
+      "options": [
+        {
+          "id": "a",
+          "label": "<"
+        },
+        {
+          "id": "b",
+          "label": "="
+        },
+        {
+          "id": "c",
+          "label": ">"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "91 < 92.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Delayed comparison-symbol retrieval.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_07",
+      "variantFamilyId": "vf_p1_compare_l10_rc_07",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Complete the comparison: 94 □ 98.",
+      "options": [
+        {
+          "id": "a",
+          "label": "<"
+        },
+        {
+          "id": "b",
+          "label": "="
+        },
+        {
+          "id": "c",
+          "label": ">"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "94 < 98.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Delayed comparison-symbol retrieval.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_08",
+      "variantFamilyId": "vf_p1_compare_l10_rc_08",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Complete the comparison: 97 □ 95.",
+      "options": [
+        {
+          "id": "a",
+          "label": ">"
+        },
+        {
+          "id": "b",
+          "label": "<"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "97 > 95.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Delayed comparison-symbol retrieval.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_09",
+      "variantFamilyId": "vf_p1_compare_l10_rc_09",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Complete the comparison: 100 □ 92.",
+      "options": [
+        {
+          "id": "a",
+          "label": ">"
+        },
+        {
+          "id": "b",
+          "label": "<"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "100 > 92.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Delayed comparison-symbol retrieval.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_10",
+      "variantFamilyId": "vf_p1_compare_l10_rc_10",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Complete the comparison: 93 □ 93.",
+      "options": [
+        {
+          "id": "a",
+          "label": "="
+        },
+        {
+          "id": "b",
+          "label": ">"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "93 = 93.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Delayed comparison-symbol retrieval.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_11",
+      "variantFamilyId": "vf_p1_compare_l10_rc_11",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the correct smallest-to-largest order for 100, 99, 91.",
+      "options": [
+        {
+          "id": "a",
+          "label": "91, 99, 100"
+        },
+        {
+          "id": "b",
+          "label": "99, 91, 100"
+        },
+        {
+          "id": "c",
+          "label": "100, 91, 99"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct order is 91, 99, 100.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_ordering"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Delayed ordering retrieval.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_12",
+      "variantFamilyId": "vf_p1_compare_l10_rc_12",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the correct smallest-to-largest order for 92, 93, 95.",
+      "options": [
+        {
+          "id": "a",
+          "label": "92, 93, 95"
+        },
+        {
+          "id": "b",
+          "label": "93, 92, 95"
+        },
+        {
+          "id": "c",
+          "label": "95, 92, 93"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct order is 92, 93, 95.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_ordering"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Delayed ordering retrieval.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_13",
+      "variantFamilyId": "vf_p1_compare_l10_rc_13",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the correct smallest-to-largest order for 94, 95, 100.",
+      "options": [
+        {
+          "id": "a",
+          "label": "94, 95, 100"
+        },
+        {
+          "id": "b",
+          "label": "95, 94, 100"
+        },
+        {
+          "id": "c",
+          "label": "100, 94, 95"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct order is 94, 95, 100.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_ordering"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Delayed ordering retrieval.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_14",
+      "variantFamilyId": "vf_p1_compare_l10_rc_14",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the correct smallest-to-largest order for 96, 98, 95.",
+      "options": [
+        {
+          "id": "a",
+          "label": "95, 96, 98"
+        },
+        {
+          "id": "b",
+          "label": "96, 95, 98"
+        },
+        {
+          "id": "c",
+          "label": "98, 95, 96"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct order is 95, 96, 98.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_ordering"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Delayed ordering retrieval.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_15",
+      "variantFamilyId": "vf_p1_compare_l10_rc_15",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the correct smallest-to-largest order for 98, 91, 100.",
+      "options": [
+        {
+          "id": "a",
+          "label": "91, 98, 100"
+        },
+        {
+          "id": "b",
+          "label": "98, 91, 100"
+        },
+        {
+          "id": "c",
+          "label": "100, 91, 98"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct order is 91, 98, 100.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_ordering"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Delayed ordering retrieval.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_16",
+      "variantFamilyId": "vf_p1_compare_l10_rc_16",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "A set has 100 counters and B set has 92. Which set has fewer counters?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Set B has fewer counters.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_set_compare"
+      ],
+      "representation": "counter sets",
+      "distinctnessNote": "Delayed fewer-than comparison of sets.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_17",
+      "variantFamilyId": "vf_p1_compare_l10_rc_17",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "A set has 93 counters and B set has 99. Which set has fewer counters?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Set A has fewer counters.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_set_compare"
+      ],
+      "representation": "counter sets",
+      "distinctnessNote": "Delayed fewer-than comparison of sets.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_18",
+      "variantFamilyId": "vf_p1_compare_l10_rc_18",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "A set has 96 counters and B set has 97. Which set has fewer counters?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Set A has fewer counters.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_set_compare"
+      ],
+      "representation": "counter sets",
+      "distinctnessNote": "Delayed fewer-than comparison of sets.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_19",
+      "variantFamilyId": "vf_p1_compare_l10_rc_19",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "A set has 99 counters and B set has 93. Which set has fewer counters?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Set B has fewer counters.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_set_compare"
+      ],
+      "representation": "counter sets",
+      "distinctnessNote": "Delayed fewer-than comparison of sets.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 comparison level 10: compares sets and numbers within 91–100, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l10_rc_20",
+      "variantFamilyId": "vf_p1_compare_l10_rc_20",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "A set has 92 counters and B set has 100. Which set has fewer counters?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Set A has fewer counters.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_set_compare"
+      ],
+      "representation": "counter sets",
+      "distinctnessNote": "Delayed fewer-than comparison of sets.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 4,
+        "languageLoad": 4,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}
