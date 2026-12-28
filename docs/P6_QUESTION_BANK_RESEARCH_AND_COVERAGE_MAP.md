@@ -179,3 +179,18 @@ Typecheck and the 58 application verification checks passed in the last complete
 ### Release-scope clarification
 
 The CI draft validator now runs with `--scope=p5-p6`, so the release gate covers P5/P6 banks rather than unrelated P1 authoring material. The explicit `question-bank:validate-all-drafts` command remains available for the wider repository audit. Existing P1 draft banks are not part of this P6 publication and have not passed the all-drafts audit; they remain unpublished. The current P6 Standard release contains eight topic banks (6,400 questions). P5 question-bank authoring is not yet represented in this branch and remains a separate next phase; P6 totals must not be presented as P5/P6 combined coverage.
+
+ 
+## P6 Standard authoring and validation checkpoint — 29 December 2026
+
+PR #70 contains eight completed P6 Standard microtopic banks:
+
+- 8 of 14 P6 Standard microtopics complete; 6 remain.
+- 9 P6 Foundation microtopics remain; none are included in this P6 Standard slice.
+- Each completed microtopic has 800 questions: 10 internal levels × 20 questions per purpose × 4 purposes (guided practice, independent check, transfer, retention).
+- Total: 6,400 questions across 80 level files.
+- The earlier verified PR #70 run validated all 80 files / 6,400 questions and reported 6,400 eligible generated public records, 0 blocked, with 1,600 questions per purpose.
+- Learner-visible prompt uniqueness is checked after removing the purpose label. The eight P6 Standard banks have distinct learner-facing stems; the P6 reverse-percentage bank was repaired with fresh variants and cross-level duplicate fixes.
+- Eight generated P6 Standard objective metadata records are included in both client and server catalogs. The 94 baseline source objectives remain distinct; the runtime catalogs contain 102 objectives (94 + 8 generated granular P6 Standard objectives).
+
+The questions are original AI-generated practice mapped to the October 2025 Singapore MOE Primary Mathematics Syllabus; they are not MOE-authored. The generated records are currently included in a static client fallback and server-only evaluator artifact. They have **not** been migrated to live Firestore. The remaining P6 Standard/Foundation and P5 pathway scope is still open.
