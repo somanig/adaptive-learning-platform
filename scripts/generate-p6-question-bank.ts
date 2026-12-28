@@ -6,6 +6,7 @@ import { SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG } from '../src/data/mathTopicCatal
 import type { LearningObjective, PracticeItem, VisualModelType } from '../src/types/domain';
 import type { ConfidentialQuestionRecord, PublicQuestionRecord } from '../src/types/questionBank';
 import { buildCanonicalQuestionBundle, toPublicQuestion } from '../server/lib/questionBankValidator';
+import { normalizeStudentFacingPrompt } from '../src/lib/questionBankPrompt';
 
 type DraftQuestion = {
   questionId: string; variantFamilyId: string; purpose: PracticeItem['purpose'];
@@ -234,6 +235,7 @@ const objectives: LearningObjective[] = [];
 const publicRecords: PublicQuestionRecord[] = [];
 const privateRecords: ConfidentialQuestionRecord[] = [];
 const seenIds = new Set<string>();
+const seenStudentStems = new Map<string, { questionId: string; topicId: string; purpose: string }>();
 let blocked = 0;
 const blockedDetails: Array<{ questionId: string; issueCodes: string[]; quarantineStatus: string; requiresHumanReview: boolean }> = [];
 for (const [topicId, topicBatches] of batches) {
@@ -247,6 +249,15 @@ for (const [topicId, topicBatches] of batches) {
   for (const q of questions) {
     if (seenIds.has(q.questionId)) throw new Error(`Duplicate P6 question ID: ${q.questionId}`);
     seenIds.add(q.questionId);
+    const normalizedStem = normalizeStudentFacingPrompt(q.prompt);
+    const previousStem = seenStudentStems.get(normalizedStem);
+    if (!normalizedStem || previousStem) {
+      throw new Error(
+        'Duplicate or empty learner-facing P6 stem: ' + q.questionId +
+        (previousStem ? ' duplicates ' + previousStem.questionId + ' (' + previousStem.topicId + ', ' + previousStem.purpose + ') after purpose-label removal.' : '.'),
+      );
+    }
+    seenStudentStems.set(normalizedStem, { questionId: q.questionId, topicId, purpose: q.purpose });
     const bundle = buildCanonicalQuestionBundle({
       questionId: q.questionId, objective, item: makeItem(q, objective), topicMap: syllabus,
       collidingSourceItemId: false, collisionGroupQuestionIds: [q.questionId], timestampIso: timestamp,
