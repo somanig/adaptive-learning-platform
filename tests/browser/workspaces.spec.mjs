@@ -225,6 +225,8 @@ test.describe('diagnostic to provisional SLP and next activity', () => {
     }
 
     await expect(page.locator('form:visible')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Go to my next activity' })).toBeVisible();
+    await page.getByRole('button', { name: 'Go to my next activity' }).click();
     await expect(page.getByRole('button', { name: 'Try warm-up questions' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Start activity' })).toBeVisible();
     expect(evaluationCalls).toBeGreaterThan(0);
