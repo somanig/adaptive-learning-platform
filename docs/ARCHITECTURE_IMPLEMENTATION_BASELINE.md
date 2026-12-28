@@ -89,3 +89,25 @@ Before any pilot or production work, Workspace 01 must issue a versioned archite
 - maps impacts to WS05, WS08, WS09 and WS10.
 
 Until that decision is complete, the working architecture is suitable only for continued synthetic-data development and test validation.
+
+## 9. GitHub implementation checkpoint — 28 December 2026
+
+Repository state observed on `main`: `c48e8a3353bd86a4dc65230479da3bd37141b79a`.
+
+Three open pull requests have direct architecture/security implications:
+
+- **PR #69 — staging/production Firebase configuration hardening (open):** explicit client environment selection; required staging/production Firebase settings; client/server project and database identity checks; rejection of the repository development project; fail-closed production server startup when Firebase Admin credentials are not configured and verified. This is proposed code until merged and verified.
+- **PR #66 — verified sign-in for answer evaluation (open):** browser sends Firebase ID token; server authentication middleware validates it; unauthenticated/rejected requests return an auth-required unavailable state. The PR describes an explicit CI-only intercepted-fixture flag; ensure it is disabled outside CI.
+- **PR #40 — question publication contract tests (open):** adds direct tests for published/active/non-quarantined student delivery and safe lifecycle mapping.
+
+The combined status queries observed for these PR heads returned no status entries. Do not record exact-head CI as passed based on this response; refresh GitHub Actions runs/checks before merge.
+
+The merged PR #61 provides Firestore Emulator rules regression coverage. This is useful evidence for checked-in rules but is not a complete authorization audit: server routes, trusted role provisioning, guardian linkage, learner-state writes and production project configuration still require separate verification.
+
+### Updated architecture next steps
+
+1. Confirm PR #69 and #66 exact-head CI, inspect the relevant workflow run details, and merge only when required checks pass.
+2. Verify that no service-account credentials, private keys or secrets are exposed in browser environment variables or committed files.
+3. Ensure learner evidence, misconception resolution and SLP transitions are server-authoritative and task-provenanced.
+4. Complete a route-by-route auth/role/ownership matrix and negative tests for cross-user access.
+5. Retain Firebase/Firestore as the working synthetic-data implementation direction; do not treat it as a final production architecture until the WS01 addendum and WS05/08/09/10 impacts are resolved.
