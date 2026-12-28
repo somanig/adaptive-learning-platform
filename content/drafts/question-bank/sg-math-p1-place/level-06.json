@@ -1450,10 +1450,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "In 66, what is the value of the digit 6 in the ones place?",
+      "prompt": "In 66, what is the value of the left-hand digit 6?",
       "options": [],
-      "answer": "6",
-      "workedSolution": "The right-hand 6 is in the ones place and has value 6.",
+      "answer": "60",
+      "workedSolution": "The left-hand 6 is in the tens place, so its value is 60.",
       "hintLadder": {
         "L0": "Identify the tens and ones information.",
         "L1": "Use the value of each tens group.",
@@ -1462,13 +1462,13 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6"
+        "canonicalAnswer": "60"
       },
       "misconceptionTags": [
         "digit_value"
       ],
       "representation": "numeral",
-      "distinctnessNote": "Distinguishes identical digits by position.",
+      "distinctnessNote": "Distinguishes tens value from ones value.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
