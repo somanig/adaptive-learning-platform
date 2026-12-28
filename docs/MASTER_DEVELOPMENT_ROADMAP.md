@@ -446,3 +446,11 @@ Added 800 draft questions for `sg-math-p1-mental-2digit` and 800 for `sg-math-p1
 Focused deterministic checks passed for 80 unique normalized prompts per level, 20 questions per purpose, arithmetic/evaluator agreement, no-renaming conditions for the mental two-digit bank, multiplication products within 40 and choice-key consistency. Repository Bun validation and human review remain outstanding.
 
 First-pass P1 corpus: 11,200 unpublished drafts across 14 microtopics and 140 level files. Current taxonomy: 134 entries (129 MOE-aligned, 4 extensions, 1 enrichment), dynamic 107,200-slot planning estimate. Published/eligible catalogue remains 43.
+
+
+## 23. P1 division concepts batch — 28 December 2026, 18:45 SGT
+
+
+Added 800 unpublished draft questions for `sg-math-p1-div-share`, covering equal sharing, equal grouping, pictorial situations and multiplication checks within 20. Research follows MOE P1 outcomes 3.1 and 3.4; publisher contents, IXL and an older NIE reference were used only as secondary subtopic aids.
+
+Focused deterministic checks passed for 80 unique normalized prompts per level, 20 questions per purpose, correct share-size/group-count answers, multiplication-check keys, option uniqueness and evaluator agreement. Repository Bun validation and human review remain open. The first-pass P1 corpus is now 12,000 unpublished drafts across 15 microtopics/150 level files; the eligible catalogue remains 43.
