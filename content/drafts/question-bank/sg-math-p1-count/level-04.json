@@ -3448,10 +3448,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A garden has 3 rows of 12 plants. How many plants are there?",
+      "prompt": "A garden plan has 36 plant markers. They are rearranged into 3 rows. How many markers are still on the plan?",
       "options": [],
       "answer": "36",
-      "workedSolution": "12 + 12 + 12 = 36 plants.",
+      "workedSolution": "Rearranging the markers does not change the set size. There are still 36 markers.",
       "hintLadder": {
         "L0": "Identify the rows, groups or locations.",
         "L1": "Count systematically so that no object is missed or counted twice.",
@@ -3463,10 +3463,10 @@
         "canonicalAnswer": "36"
       },
       "misconceptionTags": [
-        "retrieval_array"
+        "retrieval_cardinality"
       ],
-      "representation": "three rows",
-      "distinctnessNote": "Delayed row count.",
+      "representation": "rearranged garden plan",
+      "distinctnessNote": "Tests that rearranging a set does not change its quantity.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
