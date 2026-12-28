@@ -319,3 +319,8 @@ Current checkpoint:
 5. Enable one family learner account only after release-owner verification.
 
 **Release position:** not yet approved for daughter-facing hosted use. Do not equate a green documentation-only CI run with application release readiness.
+
+
+## 13. CI remediation checkpoint — 28 December 2026
+
+Retrieved job logs now identify three concrete blockers: PR #69 has one browser diagnostic journey timeout after 10/11 browser tests passed; PR #66 has stale unauthenticated-evaluation assertions after verified sign-in was introduced; PR #40 has a test fixture using a quarantine enum value that does not exist. Test-only corrections have been committed to PR #69 (536f685418c5f4da27457dbfea202696e7b47e33) and PR #40 (f56a4b47c5e86977b1050389a9c125f66ace2c2e). PR #66 remains open and unapproved pending safe test correction. Exact-head CI must pass before merging. This checkpoint does not change family MVP no-go status.
