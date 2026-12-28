@@ -42,6 +42,9 @@ jobs:
       - name: Run application verification suite
         run: bun run test
 
+      - name: Validate question authoring draft batches
+        run: bun run question-bank:validate-drafts
+
       - name: Build frontend and server
         env:
           VITE_APP_ENV: staging
