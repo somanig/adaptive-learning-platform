@@ -418,3 +418,11 @@ A focused post-revision pass found 80 unique normalized prompts per level, corre
 Added 800 unpublished draft questions for `sg-math-p1-sub-concept` across Levels 1–10, with 20 each for guided practice, independent check, transfer and retention at every level. Research followed MOE P1 Whole Numbers outcomes 2.1–2.3 and used Primary Mathematics 1A contents and an NIE teaching reference only as secondary instructional-granularity aids. Subtopic coverage includes take-away, missing-part, comparison and backward number-line situations.
 
 A focused deterministic pass found 80 unique normalized prompts per level, correct numeric arithmetic, correct comparison keys, unique option labels and evaluator agreement. The repository Bun validator and independent human review remain outstanding. Total first-pass P1 corpus is now 7,200 unpublished drafts across nine microtopics; the published/eligible catalogue remains 43.
+
+
+## 20. P1 mental calculation content — 28 December 2026, 17:30 SGT
+
+
+Completed 800 unpublished draft questions for each of `sg-math-p1-add-within20` and `sg-math-p1-sub-within20`. The first covers count-on, known facts, make-ten, doubles/near-doubles and adding three one-digit numbers; the second covers count-back, count-up, bridge-through-ten, inverse addition facts and missing-number equations. Both are aligned to MOE P1 Whole Numbers outcomes 2.3, 2.4 and 2.7 as applicable. Secondary publisher and IXL sources were used for instructional granularity only.
+
+Focused deterministic checks verified 80 questions per level, 20 per purpose, unique normalized prompts, numeric arithmetic/evaluator agreement and correct difficulty-band mapping. The repository Bun validator and human review remain outstanding. The first-pass P1 corpus now totals 8,800 unpublished drafts across 11 microtopics; the eligible catalogue remains 43.
