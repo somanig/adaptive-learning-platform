@@ -314,6 +314,16 @@ export async function saveCloudLearningSession(
   const uid = sanitizeId(uidRaw, 'user');
   const sessionId = sanitizeId(session.sessionId, 'sess');
   const path = `learningSessions/${sessionId}`;
+  const diagnosticAnswers = Object.fromEntries(
+    Object.entries(session.diagnosticAnswers ?? {}).slice(0, 100).map(([key, answer]) => [
+      sanitizeId(key, 'diag'),
+      {
+        outcome: clampText(answer.outcome, 40),
+        objectiveId: sanitizeId(answer.objectiveId, 'obj'),
+        isSkipped: Boolean(answer.isSkipped),
+      },
+    ]),
+  );
   try {
     await setDoc(doc(db, 'learningSessions', sessionId), {
       sessionId,
@@ -324,10 +334,52 @@ export async function saveCloudLearningSession(
       stage: clampText(session.stage, 40),
       status: session.status,
       currentIndex: clampNumber(session.currentIndex, 0, 200),
+      draftInput: clampText(session.draftInput ?? '', 2000),
+      hintsRevealed: clampNumber(session.hintsRevealed ?? 0, 0, 10),
+      diagnosticAnswers,
+      startedAt: clampText(session.startedAt, 40),
       updatedAt: serverTimestamp(),
     });
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+
+export async function loadCloudLearningSession(
+  uidRaw: string,
+  sessionIdRaw: string,
+): Promise<LearningSession | null> {
+  const uid = sanitizeId(uidRaw, 'user');
+  const sessionId = sanitizeId(sessionIdRaw, 'sess');
+  const path = `learningSessions/${sessionId}`;
+  try {
+    const snapshot = await getDoc(doc(db, 'learningSessions', sessionId));
+    if (!snapshot.exists()) return null;
+    const data = snapshot.data();
+    if (data.ownerId !== uid) return null;
+    const diagnosticAnswers =
+      data.diagnosticAnswers && typeof data.diagnosticAnswers === 'object'
+        ? data.diagnosticAnswers as LearningSession['diagnosticAnswers']
+        : {};
+    const updatedAt = data.updatedAt?.toDate
+      ? data.updatedAt.toDate().toISOString()
+      : new Date().toISOString();
+    return {
+      sessionId,
+      learnerId: String(data.learnerId),
+      sessionType: data.sessionType,
+      objectiveId: typeof data.objectiveId === 'string' && data.objectiveId ? data.objectiveId : undefined,
+      stage: data.stage,
+      status: data.status,
+      currentIndex: clampNumber(data.currentIndex, 0, 200),
+      draftInput: typeof data.draftInput === 'string' ? data.draftInput.slice(0, 2000) : '',
+      hintsRevealed: clampNumber(data.hintsRevealed ?? 0, 0, 10),
+      diagnosticAnswers,
+      startedAt: typeof data.startedAt === 'string' ? data.startedAt : updatedAt,
+      updatedAt,
+    };
+  } catch (error) {
+    handleFirestoreError(error, OperationType.READ, path);
   }
 }
 
