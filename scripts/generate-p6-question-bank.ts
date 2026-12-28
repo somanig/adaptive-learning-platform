@@ -164,6 +164,7 @@ for (const [topicId, topicBatches] of batches) {
   if (questions.length !== 800) throw new Error(`P6 topic ${topicId}: expected 800 questions, found ${questions.length}`);
   const objective = makeObjective(topicId, questions);
   objectives.push(objective);
+  const publishedPurposeCounts = Object.fromEntries(purposes.map((purpose) => [purpose, 0])) as Record<(typeof purposes)[number], number>;
   for (const q of questions) {
     if (seenIds.has(q.questionId)) throw new Error(`Duplicate P6 question ID: ${q.questionId}`);
     seenIds.add(q.questionId);
@@ -180,6 +181,10 @@ for (const [topicId, topicBatches] of batches) {
     delete publicRecord.difficultyLevel;
     publicRecords.push(publicRecord);
     privateRecords.push(bundle.confidentialRecord);
+    publishedPurposeCounts[q.purpose as (typeof purposes)[number]] += 1;
+  }
+  for (const purpose of purposes) {
+    if (publishedPurposeCounts[purpose] === 0) throw new Error(`P6 topic ${topicId} has no eligible ${purpose} questions after validation`);
   }
 }
 if (objectives.length !== 8) throw new Error(`Expected 8 P6 Standard micro-topics; found ${objectives.length}`);
