@@ -389,3 +389,6 @@ Correction to the prior note: the 132-entry researched taxonomy was already comm
 
 
 **Question-bank content progress — 28 December 2026:** The first 80-item draft batch is committed for P1 Number Bonds, internal Level 1, with exactly 20 questions in each required purpose. It remains unpublished and does not count toward student-eligible coverage. Draft validation tooling and a CI step have been added. The full 133-microtopic target remains 106,400 questions.
+
+
+**P1 Number Bonds content milestone — 28 December 2026:** 480 draft questions are authored across internal Levels 1–6, with 20 questions per each of four purposes at each level. Cross-batch duplicate/hint/evaluator checks passed in the authoring review. The content is unpublished; curriculum, mathematical and editorial review remains outstanding. Levels 7–10 remain to complete this microtopic's 800-question target.
