@@ -436,3 +436,13 @@ Added 800 unpublished draft questions for `sg-math-p1-addsub-100` across ten lev
 The taxonomy now also separates `sg-math-p1-mental-2digit` for MOE outcome 2.7 (two-digit number with ones without renaming, and two-digit number with tens) from the 2.5–2.6 within-100 algorithms topic. The taxonomy is now 134 entries (129 MOE-aligned, 4 textbook-supported extensions, 1 enrichment candidate), implying a current planning estimate of 107,200 draft slots at 800 per microtopic. This estimate is dynamic. The new mental-two-digit topic has not yet been authored.
 
 Cumulative first-pass P1 corpus: 9,600 unpublished drafts across 12 microtopics. Published/eligible count remains 43. Repository Bun validation and human content approval remain outstanding.
+
+
+## 22. P1 mental two-digit and multiplication batches — 28 December 2026, 18:20 SGT
+
+
+Added 800 draft questions for `sg-math-p1-mental-2digit` and 800 for `sg-math-p1-mult-groups`. The former covers the P1 mental two-digit number plus/minus ones without renaming and plus/minus tens outcome (2.7); the latter covers equal groups, repeated addition, multiplication notation, arrays and products within 40 (3.1–3.3).
+
+Focused deterministic checks passed for 80 unique normalized prompts per level, 20 questions per purpose, arithmetic/evaluator agreement, no-renaming conditions for the mental two-digit bank, multiplication products within 40 and choice-key consistency. Repository Bun validation and human review remain outstanding.
+
+First-pass P1 corpus: 11,200 unpublished drafts across 14 microtopics and 140 level files. Current taxonomy: 134 entries (129 MOE-aligned, 4 extensions, 1 enrichment), dynamic 107,200-slot planning estimate. Published/eligible catalogue remains 43.
