@@ -327,10 +327,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Use a known addition fact to find the total of 0 and 1 at the counter mat.",
+      "prompt": "Use a known addition fact to find the total of 1 and 1 at the counter mat.",
       "options": [],
-      "answer": "1",
-      "workedSolution": "Combine the two addends: 0 + 1 = 1.",
+      "answer": "2",
+      "workedSolution": "Combine the two addends: 1 + 1 = 2.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -339,14 +339,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -382,10 +382,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Use a known addition fact to find the total of 0 and 2 at the number-card table.",
+      "prompt": "Use a known addition fact to find the total of 1 and 2 at the number-card table.",
       "options": [],
-      "answer": "2",
-      "workedSolution": "Combine the two addends: 0 + 2 = 2.",
+      "answer": "3",
+      "workedSolution": "Combine the two addends: 1 + 2 = 3.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -394,14 +394,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -437,10 +437,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Use a known addition fact to find the total of 0 and 3 at the bead tray.",
+      "prompt": "Use a known addition fact to find the total of 1 and 3 at the bead tray.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Combine the two addends: 0 + 3 = 3.",
+      "answer": "4",
+      "workedSolution": "Combine the two addends: 1 + 3 = 4.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -449,14 +449,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -492,10 +492,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Use a known addition fact to find the total of 0 and 4 at the classroom board.",
+      "prompt": "Use a known addition fact to find the total of 1 and 4 at the classroom board.",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Combine the two addends: 0 + 4 = 4.",
+      "answer": "5",
+      "workedSolution": "Combine the two addends: 1 + 4 = 5.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -504,14 +504,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -547,10 +547,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Use a known addition fact to find the total of 0 and 5 at the game station.",
+      "prompt": "Use a known addition fact to find the total of 2 and 1 at the game station.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Combine the two addends: 0 + 5 = 5.",
+      "answer": "3",
+      "workedSolution": "Combine the two addends: 2 + 1 = 3.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -559,14 +559,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -877,120 +877,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Add these three one-digit numbers: 0 + 0 + 1.",
-      "options": [],
-      "answer": "1",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 1 = 1.",
-      "hintLadder": {
-        "L0": "Look at the addends and decide what is easiest to work with first.",
-        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
-        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
-        "L3": "Check the total by using a different known fact or representation."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "add_three_one_digit_numbers"
-      ],
-      "representation": "three-addend equation",
-      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 1,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental addition within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 1,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
-      "questionId": "draft_p1_add20_l01_gp_17",
-      "variantFamilyId": "vf_p1_add20_l01_gp_17",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
-      "format": "numeric_input",
-      "prompt": "Add these three one-digit numbers: 0 + 0 + 2.",
-      "options": [],
-      "answer": "2",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 2 = 2.",
-      "hintLadder": {
-        "L0": "Look at the addends and decide what is easiest to work with first.",
-        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
-        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
-        "L3": "Check the total by using a different known fact or representation."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "add_three_one_digit_numbers"
-      ],
-      "representation": "three-addend equation",
-      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 1,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental addition within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 1,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
-      "questionId": "draft_p1_add20_l01_gp_18",
-      "variantFamilyId": "vf_p1_add20_l01_gp_18",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
-      "format": "numeric_input",
-      "prompt": "Add these three one-digit numbers: 0 + 0 + 3.",
+      "prompt": "Add these three one-digit numbers: 1 + 1 + 1.",
       "options": [],
       "answer": "3",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 3 = 3.",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 1 = 3.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1037,15 +927,125 @@
       "difficultyLevel": 1,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
+      "questionId": "draft_p1_add20_l01_gp_17",
+      "variantFamilyId": "vf_p1_add20_l01_gp_17",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
+      "format": "numeric_input",
+      "prompt": "Add these three one-digit numbers: 1 + 1 + 2.",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 2 = 4.",
+      "hintLadder": {
+        "L0": "Look at the addends and decide what is easiest to work with first.",
+        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
+        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
+        "L3": "Check the total by using a different known fact or representation."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "add_three_one_digit_numbers"
+      ],
+      "representation": "three-addend equation",
+      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental addition within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
+      "questionId": "draft_p1_add20_l01_gp_18",
+      "variantFamilyId": "vf_p1_add20_l01_gp_18",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
+      "format": "numeric_input",
+      "prompt": "Add these three one-digit numbers: 1 + 1 + 3.",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 3 = 5.",
+      "hintLadder": {
+        "L0": "Look at the addends and decide what is easiest to work with first.",
+        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
+        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
+        "L3": "Check the total by using a different known fact or representation."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "add_three_one_digit_numbers"
+      ],
+      "representation": "three-addend equation",
+      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental addition within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
       "questionId": "draft_p1_add20_l01_gp_19",
       "variantFamilyId": "vf_p1_add20_l01_gp_19",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Add these three one-digit numbers: 0 + 0 + 4.",
+      "prompt": "Add these three one-digit numbers: 1 + 2 + 1.",
       "options": [],
       "answer": "4",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 4 = 4.",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 2 = 3, and 3 + 1 = 4.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1097,10 +1097,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Add these three one-digit numbers: 0 + 0 + 5.",
+      "prompt": "Add these three one-digit numbers: 1 + 2 + 2.",
       "options": [],
       "answer": "5",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 5 = 5.",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 2 = 3, and 3 + 2 = 5.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1427,10 +1427,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Which total is made by combining 0 and 1?",
+      "prompt": "Which total is made by combining 1 and 1?",
       "options": [],
-      "answer": "1",
-      "workedSolution": "Combine the two addends: 0 + 1 = 1.",
+      "answer": "2",
+      "workedSolution": "Combine the two addends: 1 + 1 = 2.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1439,14 +1439,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -1482,10 +1482,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Which total is made by combining 0 and 2?",
+      "prompt": "Which total is made by combining 1 and 2?",
       "options": [],
-      "answer": "2",
-      "workedSolution": "Combine the two addends: 0 + 2 = 2.",
+      "answer": "3",
+      "workedSolution": "Combine the two addends: 1 + 2 = 3.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1494,14 +1494,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -1537,10 +1537,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Which total is made by combining 0 and 3?",
+      "prompt": "Which total is made by combining 1 and 3?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Combine the two addends: 0 + 3 = 3.",
+      "answer": "4",
+      "workedSolution": "Combine the two addends: 1 + 3 = 4.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1549,14 +1549,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -1592,10 +1592,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Which total is made by combining 0 and 4?",
+      "prompt": "Which total is made by combining 1 and 4?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Combine the two addends: 0 + 4 = 4.",
+      "answer": "5",
+      "workedSolution": "Combine the two addends: 1 + 4 = 5.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1604,14 +1604,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -1647,10 +1647,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Which total is made by combining 0 and 5?",
+      "prompt": "Which total is made by combining 2 and 1?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Combine the two addends: 0 + 5 = 5.",
+      "answer": "3",
+      "workedSolution": "Combine the two addends: 2 + 1 = 3.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1659,14 +1659,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -1977,120 +1977,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the total of 0, 0 and 1.",
-      "options": [],
-      "answer": "1",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 1 = 1.",
-      "hintLadder": {
-        "L0": "Look at the addends and decide what is easiest to work with first.",
-        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
-        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
-        "L3": "Check the total by using a different known fact or representation."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "add_three_one_digit_numbers"
-      ],
-      "representation": "three-addend equation",
-      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 1,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental addition within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 1,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
-      "questionId": "draft_p1_add20_l01_ic_17",
-      "variantFamilyId": "vf_p1_add20_l01_ic_17",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Find the total of 0, 0 and 2.",
-      "options": [],
-      "answer": "2",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 2 = 2.",
-      "hintLadder": {
-        "L0": "Look at the addends and decide what is easiest to work with first.",
-        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
-        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
-        "L3": "Check the total by using a different known fact or representation."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "add_three_one_digit_numbers"
-      ],
-      "representation": "three-addend equation",
-      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 1,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental addition within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 1,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
-      "questionId": "draft_p1_add20_l01_ic_18",
-      "variantFamilyId": "vf_p1_add20_l01_ic_18",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Find the total of 0, 0 and 3.",
+      "prompt": "Find the total of 1, 1 and 1.",
       "options": [],
       "answer": "3",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 3 = 3.",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 1 = 3.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2137,15 +2027,125 @@
       "difficultyLevel": 1,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
+      "questionId": "draft_p1_add20_l01_ic_17",
+      "variantFamilyId": "vf_p1_add20_l01_ic_17",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Find the total of 1, 1 and 2.",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 2 = 4.",
+      "hintLadder": {
+        "L0": "Look at the addends and decide what is easiest to work with first.",
+        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
+        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
+        "L3": "Check the total by using a different known fact or representation."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "add_three_one_digit_numbers"
+      ],
+      "representation": "three-addend equation",
+      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental addition within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
+      "questionId": "draft_p1_add20_l01_ic_18",
+      "variantFamilyId": "vf_p1_add20_l01_ic_18",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Find the total of 1, 1 and 3.",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 3 = 5.",
+      "hintLadder": {
+        "L0": "Look at the addends and decide what is easiest to work with first.",
+        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
+        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
+        "L3": "Check the total by using a different known fact or representation."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "add_three_one_digit_numbers"
+      ],
+      "representation": "three-addend equation",
+      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental addition within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
       "questionId": "draft_p1_add20_l01_ic_19",
       "variantFamilyId": "vf_p1_add20_l01_ic_19",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the total of 0, 0 and 4.",
+      "prompt": "Find the total of 1, 2 and 1.",
       "options": [],
       "answer": "4",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 4 = 4.",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 2 = 3, and 3 + 1 = 4.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2197,10 +2197,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the total of 0, 0 and 5.",
+      "prompt": "Find the total of 1, 2 and 2.",
       "options": [],
       "answer": "5",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 5 = 5.",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 2 = 3, and 3 + 2 = 5.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2527,10 +2527,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "At the school fair stall, 0 objects are joined with 1 more. Use a known fact to find the total.",
+      "prompt": "At the school fair stall, 1 objects are joined with 1 more. Use a known fact to find the total.",
       "options": [],
-      "answer": "1",
-      "workedSolution": "Combine the two addends: 0 + 1 = 1.",
+      "answer": "2",
+      "workedSolution": "Combine the two addends: 1 + 1 = 2.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2539,14 +2539,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -2582,10 +2582,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "At the library display, 0 objects are joined with 2 more. Use a known fact to find the total.",
+      "prompt": "At the library display, 1 objects are joined with 2 more. Use a known fact to find the total.",
       "options": [],
-      "answer": "2",
-      "workedSolution": "Combine the two addends: 0 + 2 = 2.",
+      "answer": "3",
+      "workedSolution": "Combine the two addends: 1 + 2 = 3.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2594,14 +2594,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -2637,10 +2637,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "At the sports table, 0 objects are joined with 3 more. Use a known fact to find the total.",
+      "prompt": "At the sports table, 1 objects are joined with 3 more. Use a known fact to find the total.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Combine the two addends: 0 + 3 = 3.",
+      "answer": "4",
+      "workedSolution": "Combine the two addends: 1 + 3 = 4.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2649,14 +2649,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -2692,10 +2692,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "At the garden event, 0 objects are joined with 4 more. Use a known fact to find the total.",
+      "prompt": "At the garden event, 1 objects are joined with 4 more. Use a known fact to find the total.",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Combine the two addends: 0 + 4 = 4.",
+      "answer": "5",
+      "workedSolution": "Combine the two addends: 1 + 4 = 5.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2704,14 +2704,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -2747,10 +2747,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "At the museum activity, 0 objects are joined with 5 more. Use a known fact to find the total.",
+      "prompt": "At the museum activity, 2 objects are joined with 1 more. Use a known fact to find the total.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Combine the two addends: 0 + 5 = 5.",
+      "answer": "3",
+      "workedSolution": "Combine the two addends: 2 + 1 = 3.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2759,14 +2759,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -3077,120 +3077,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "At the school fair stall, three groups have 0, 0 and 1 items. How many items are there altogether?",
-      "options": [],
-      "answer": "1",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 1 = 1.",
-      "hintLadder": {
-        "L0": "Look at the addends and decide what is easiest to work with first.",
-        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
-        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
-        "L3": "Check the total by using a different known fact or representation."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "add_three_one_digit_numbers"
-      ],
-      "representation": "three-addend equation",
-      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 1,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental addition within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 1,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
-      "questionId": "draft_p1_add20_l01_tr_17",
-      "variantFamilyId": "vf_p1_add20_l01_tr_17",
-      "purpose": "transfer",
-      "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
-      "format": "numeric_input",
-      "prompt": "At the library display, three groups have 0, 0 and 2 items. How many items are there altogether?",
-      "options": [],
-      "answer": "2",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 2 = 2.",
-      "hintLadder": {
-        "L0": "Look at the addends and decide what is easiest to work with first.",
-        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
-        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
-        "L3": "Check the total by using a different known fact or representation."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "add_three_one_digit_numbers"
-      ],
-      "representation": "three-addend equation",
-      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 1,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental addition within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 1,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
-      "questionId": "draft_p1_add20_l01_tr_18",
-      "variantFamilyId": "vf_p1_add20_l01_tr_18",
-      "purpose": "transfer",
-      "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
-      "format": "numeric_input",
-      "prompt": "At the sports table, three groups have 0, 0 and 3 items. How many items are there altogether?",
+      "prompt": "At the school fair stall, three groups have 1, 1 and 1 items. How many items are there altogether?",
       "options": [],
       "answer": "3",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 3 = 3.",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 1 = 3.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3237,15 +3127,125 @@
       "difficultyLevel": 1,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
+      "questionId": "draft_p1_add20_l01_tr_17",
+      "variantFamilyId": "vf_p1_add20_l01_tr_17",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
+      "format": "numeric_input",
+      "prompt": "At the library display, three groups have 1, 1 and 2 items. How many items are there altogether?",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 2 = 4.",
+      "hintLadder": {
+        "L0": "Look at the addends and decide what is easiest to work with first.",
+        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
+        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
+        "L3": "Check the total by using a different known fact or representation."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "add_three_one_digit_numbers"
+      ],
+      "representation": "three-addend equation",
+      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental addition within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
+      "questionId": "draft_p1_add20_l01_tr_18",
+      "variantFamilyId": "vf_p1_add20_l01_tr_18",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
+      "format": "numeric_input",
+      "prompt": "At the sports table, three groups have 1, 1 and 3 items. How many items are there altogether?",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 3 = 5.",
+      "hintLadder": {
+        "L0": "Look at the addends and decide what is easiest to work with first.",
+        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
+        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
+        "L3": "Check the total by using a different known fact or representation."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "add_three_one_digit_numbers"
+      ],
+      "representation": "three-addend equation",
+      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental addition within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
       "questionId": "draft_p1_add20_l01_tr_19",
       "variantFamilyId": "vf_p1_add20_l01_tr_19",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "At the garden event, three groups have 0, 0 and 4 items. How many items are there altogether?",
+      "prompt": "At the garden event, three groups have 1, 2 and 1 items. How many items are there altogether?",
       "options": [],
       "answer": "4",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 4 = 4.",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 2 = 3, and 3 + 1 = 4.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3297,10 +3297,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "At the museum activity, three groups have 0, 0 and 5 items. How many items are there altogether?",
+      "prompt": "At the museum activity, three groups have 1, 2 and 2 items. How many items are there altogether?",
       "options": [],
       "answer": "5",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 5 = 5.",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 2 = 3, and 3 + 2 = 5.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3627,10 +3627,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the addition fact: what is 0 + 1?",
+      "prompt": "Recall the addition fact: what is 1 + 1?",
       "options": [],
-      "answer": "1",
-      "workedSolution": "Combine the two addends: 0 + 1 = 1.",
+      "answer": "2",
+      "workedSolution": "Combine the two addends: 1 + 1 = 2.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3639,14 +3639,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -3682,10 +3682,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the addition fact: what is 0 + 2?",
+      "prompt": "Recall the addition fact: what is 1 + 2?",
       "options": [],
-      "answer": "2",
-      "workedSolution": "Combine the two addends: 0 + 2 = 2.",
+      "answer": "3",
+      "workedSolution": "Combine the two addends: 1 + 2 = 3.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3694,14 +3694,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -3737,10 +3737,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the addition fact: what is 0 + 3?",
+      "prompt": "Recall the addition fact: what is 1 + 3?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Combine the two addends: 0 + 3 = 3.",
+      "answer": "4",
+      "workedSolution": "Combine the two addends: 1 + 3 = 4.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3749,14 +3749,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -3792,10 +3792,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the addition fact: what is 0 + 4?",
+      "prompt": "Recall the addition fact: what is 1 + 4?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Combine the two addends: 0 + 4 = 4.",
+      "answer": "5",
+      "workedSolution": "Combine the two addends: 1 + 4 = 5.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3804,14 +3804,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -3847,10 +3847,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the addition fact: what is 0 + 5?",
+      "prompt": "Recall the addition fact: what is 2 + 1?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Combine the two addends: 0 + 5 = 5.",
+      "answer": "3",
+      "workedSolution": "Combine the two addends: 2 + 1 = 3.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3859,14 +3859,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "known_fact_or_make_ten"
+        "known_addition_fact"
       ],
-      "representation": "number-bond strategy",
-      "distinctnessNote": "Uses a known addition fact or bridges through ten.",
+      "representation": "known-fact strategy",
+      "distinctnessNote": "Uses a known addition fact.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
@@ -4177,120 +4177,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the total when 0, 0 and 1 are added together.",
-      "options": [],
-      "answer": "1",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 1 = 1.",
-      "hintLadder": {
-        "L0": "Look at the addends and decide what is easiest to work with first.",
-        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
-        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
-        "L3": "Check the total by using a different known fact or representation."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "add_three_one_digit_numbers"
-      ],
-      "representation": "three-addend equation",
-      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 1,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental addition within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 1,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
-      "questionId": "draft_p1_add20_l01_rc_17",
-      "variantFamilyId": "vf_p1_add20_l01_rc_17",
-      "purpose": "retention_check",
-      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Recall the total when 0, 0 and 2 are added together.",
-      "options": [],
-      "answer": "2",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 2 = 2.",
-      "hintLadder": {
-        "L0": "Look at the addends and decide what is easiest to work with first.",
-        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
-        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
-        "L3": "Check the total by using a different known fact or representation."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "add_three_one_digit_numbers"
-      ],
-      "representation": "three-addend equation",
-      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 1,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental addition within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 1,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
-      "questionId": "draft_p1_add20_l01_rc_18",
-      "variantFamilyId": "vf_p1_add20_l01_rc_18",
-      "purpose": "retention_check",
-      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Recall the total when 0, 0 and 3 are added together.",
+      "prompt": "Recall the total when 1, 1 and 1 are added together.",
       "options": [],
       "answer": "3",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 3 = 3.",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 1 = 3.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -4337,15 +4227,125 @@
       "difficultyLevel": 1,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
+      "questionId": "draft_p1_add20_l01_rc_17",
+      "variantFamilyId": "vf_p1_add20_l01_rc_17",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Recall the total when 1, 1 and 2 are added together.",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 2 = 4.",
+      "hintLadder": {
+        "L0": "Look at the addends and decide what is easiest to work with first.",
+        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
+        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
+        "L3": "Check the total by using a different known fact or representation."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "add_three_one_digit_numbers"
+      ],
+      "representation": "three-addend equation",
+      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental addition within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
+      "questionId": "draft_p1_add20_l01_rc_18",
+      "variantFamilyId": "vf_p1_add20_l01_rc_18",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Recall the total when 1, 1 and 3 are added together.",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 3 = 5.",
+      "hintLadder": {
+        "L0": "Look at the addends and decide what is easiest to work with first.",
+        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
+        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
+        "L3": "Check the total by using a different known fact or representation."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "add_three_one_digit_numbers"
+      ],
+      "representation": "three-addend equation",
+      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental addition within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental addition level 1: Uses small addition facts and counts on to find totals within 5.",
       "questionId": "draft_p1_add20_l01_rc_19",
       "variantFamilyId": "vf_p1_add20_l01_rc_19",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the total when 0, 0 and 4 are added together.",
+      "prompt": "Recall the total when 1, 2 and 1 are added together.",
       "options": [],
       "answer": "4",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 4 = 4.",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 2 = 3, and 3 + 1 = 4.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -4397,10 +4397,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the total when 0, 0 and 5 are added together.",
+      "prompt": "Recall the total when 1, 2 and 2 are added together.",
       "options": [],
       "answer": "5",
-      "workedSolution": "Add two numbers first, then add the third: 0 + 0 = 0, and 0 + 5 = 5.",
+      "workedSolution": "Add two numbers first, then add the third: 1 + 2 = 3, and 3 + 2 = 5.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
