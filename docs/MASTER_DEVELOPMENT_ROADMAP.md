@@ -474,3 +474,12 @@ Added 4,800 unpublished P6 Standard drafts across six microtopics: ratio basics,
 Focused deterministic validation passed for all 60 level files: per-level/purpose counts, unique normalized prompts, answer/evaluator agreement and topic-specific checks (ratio order/scale/share/fraction conversion; reverse-percent and percent-change calculations/reference base; algebra answer-choice keys). Full Bun/schema integration, cross-topic semantic duplicate analysis and educator reviews remain open.
 
 Cross-grade drafts: 18,000 total (P1 12,400; P6 5,600). Published/eligible baseline remains 43.
+
+
+## 26. Automated question publication — product-owner decision, 28 December 2026
+
+Routine manual review of every generated question is not feasible and is no longer a release prerequisite. Build an automated publication pipeline that converts authoring batches into canonical platform records, validates them with the existing question-bank validator and deterministic evaluator, checks answer/hint leakage, curriculum scope, safety, IDs, duplicates, purpose and difficulty coverage, and separates public DTOs from confidential answer/evaluator data. Passing records are automatically published; failing or ambiguous records are quarantined with reason codes and excluded from student delivery. Bounded automated repair/retry is allowed only followed by full revalidation.
+
+Important implementation finding: content/drafts/question-bank/**/level-*.json uses question-authoring-draft-v1, not the runtime PracticeItem / LearningObjective schema. Status flips alone do not integrate the questions. Build and test a deterministic converter/ingestion path before changing publication status. Never weaken isQuestionEligibleForStudentDelivery, expose answer keys, or write to live Firestore without explicit operational approval.
+
+Current 5,600 P6 authoring records remain source batches; published eligible count remains 43 until canonical conversion and execution prove otherwise. The pipeline must be tested locally/CI with synthetic fixtures, then migration dry-run reconciled; no production database write is authorised.
