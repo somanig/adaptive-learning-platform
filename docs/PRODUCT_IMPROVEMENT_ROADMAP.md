@@ -125,3 +125,6 @@ Each milestone update must state: shipped change, product outcome, PR/commit, ex
 
 
 **Firebase environment isolation (PR #58 in progress):** the client now requires explicit Firebase settings for staging/production and refuses to fall back to the repository development project. Development retains the existing config. A separate staging project and secure server-side credentials still need to be provisioned and verified; no Firebase environment or deployment has been created by this code change.
+
+
+**Private-beta product foundation update (PR #63 in progress):** Question Bank Control Centre purpose/safety snapshot, grade-matched P3 recommendation recalibration browser test and non-identifying synthetic learner alias are being added on top of the Firestore Emulator security suite. The feedback dialog, friend-testing guide and build-ID traceability are already merged. Firestore emulator authorization tests remain a separate CI gate.
