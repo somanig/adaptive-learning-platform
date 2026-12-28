@@ -1450,10 +1450,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "In 44, what is the value of the digit 4 in the ones place?",
+      "prompt": "Which digit in 44 is in the ones place?",
       "options": [],
       "answer": "4",
-      "workedSolution": "The right-hand 4 is in the ones place and has value 4.",
+      "workedSolution": "The right-hand 4 is in the ones place.",
       "hintLadder": {
         "L0": "Read the tens and ones information carefully.",
         "L1": "Use ten as the value of each tens group.",
@@ -1465,10 +1465,10 @@
         "canonicalAnswer": "4"
       },
       "misconceptionTags": [
-        "digit_value"
+        "place_identification"
       ],
       "representation": "numeral",
-      "distinctnessNote": "Distinguishes identical digits by position.",
+      "distinctnessNote": "Identifies the position of the right-hand digit.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -3718,10 +3718,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The number is 44. How many ones does it have?",
+      "prompt": "A collection has 44 counters arranged in four groups of eleven. How many counters are in the collection?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "44 has 4 tens and 4 ones.",
+      "answer": "44",
+      "workedSolution": "The groups contain 11 + 11 + 11 + 11 = 44 counters altogether.",
       "hintLadder": {
         "L0": "Read the tens and ones information carefully.",
         "L1": "Use ten as the value of each tens group.",
@@ -3730,13 +3730,13 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4"
+        "canonicalAnswer": "44"
       },
       "misconceptionTags": [
-        "retrieval_decompose"
+        "retrieval_grouping"
       ],
-      "representation": "numeral",
-      "distinctnessNote": "Delayed ones identification.",
+      "representation": "four counter groups",
+      "distinctnessNote": "Counts a set organised into equal groups.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
