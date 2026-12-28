@@ -625,3 +625,6 @@ This additive checkpoint refreshes the current state from GitHub. It supersedes 
 5. Keep isolated hosting, Firebase environment, secrets, backups, privacy and safeguarding as release blockers.
 
 **Evidence boundary:** PR #25/#32 CI success is tied to the recorded heads and does not resolve merge conflicts. Absence of a workflow run for #40/#66 is not a pass. Merged code is not deployed code; synthetic CI does not prove curriculum efficacy or production security.
+
+
+**Follow-up (28 December 2026, 15:10 SGT):** PR #25 was updated with current-main versions of its two touched files plus the prerequisite bridge changes and regression test. Head is now `43df677d8ebf17ca7f8fdb40f4f004ce368df381`; mergeability remains false and no exact-head Cloud CI run is visible. This remains open and unverified. PR #40 and #66 likewise have no exact-head Actions run observed. The Cloud CI workflow declares pull-request and main-push triggers plus workflow_dispatch; no manual-dispatch connector action is available in this session.
