@@ -1,0 +1,156 @@
+# Private Beta Release Readiness Plan
+
+**Product:** Adaptive Learning Platform  
+**Date:** 28 December 2026  
+**Status:** Active release work plan  
+**Target:** Invite-only friend testing with synthetic learner data  
+**Release owner:** Product owner  
+**Authority:** Complements `docs/PRODUCT_IMPROVEMENT_ROADMAP.md` and `docs/MASTER_DEVELOPMENT_ROADMAP.md`. It does not authorise production deployment, live data, or changes to Firebase.
+
+## 1. Release objective
+
+Prepare a dependable, shareable build that a small invited group can use to validate the product's core experience. The first external test is a **controlled private beta**, not a public launch and not a pilot with real children.
+
+Friends must be able to:
+- open the hosted application over HTTPS;
+- create or use an approved test account and sign in;
+- complete a synthetic learner journey;
+- return to a paused journey where recovery is supported;
+- understand what is demo/simulated and what is persisted;
+- report a defect or confusing experience without sending sensitive learner information.
+
+## 2. Non-negotiable release boundaries
+
+- Use synthetic learner profiles and synthetic responses only.
+- Do not collect real children's names, school identifiers, contact details, learning records, photos, voice or other personal information.
+- Do not use real student/parent accounts or invite children as testers in this phase.
+- Do not enable real learner-data ingestion, production analytics or third-party AI processing of personal data.
+- Do not deploy Firestore rules, change Firebase data, migrate records, enable paid services or publish a public URL until the product owner explicitly approves the specific action.
+- Keep test and production environments separate. If a separate Firebase project is not yet available, do not use the current project for friend testing until isolation is demonstrated and approved.
+- Label simulated AI, synthetic content and unverified curriculum references clearly.
+
+## 3. Release gates
+
+### Gate A — Product journey and usability (P0)
+
+**Required**
+- [ ] New test user can sign in and land in the correct workspace.
+- [ ] Student journey works from diagnostic to provisional SLP and next recommendation.
+- [ ] Guided practice, independent verification, transfer and retention remain distinct.
+- [ ] A targeted misconception re-check updates only the matching hypothesis.
+- [ ] The next recommendation and rationale reflect the updated SLP.
+- [ ] Parent workspace shows evidence-aware summaries without exposing internal SLP labels.
+- [ ] Reviewer and Admin journeys are navigable and their controls have clear role boundaries.
+- [ ] Empty, loading, error, retry and unavailable-evaluator states are understandable.
+- [ ] Mobile and desktop layouts pass browser checks.
+- [ ] No student self-rating, peer ranking, unsupported MOE endorsement or misleading mastery verdict.
+
+**Current evidence**
+- Student learning journey and targeted re-check have synthetic browser/engine coverage in merged PRs #24, #27, #28, #30, #33, #34 and #35.
+- Parent workspace browser journey merged in PR #37.
+- Reviewer/Admin workspace browser journeys merged in PR #41.
+- Question-bank coverage snapshot is in PR #45; exact-head CI must pass before merge.
+- Remaining: full browser assertion that a changed SLP leads to a changed visible recommendation/rationale; comprehensive manual usability pass with non-developer testers.
+
+### Gate B — Identity, roles and data isolation (P0)
+
+**Required**
+- [ ] Authentication is configured for the chosen test environment.
+- [ ] Role assignment is server-authoritative; client-supplied roles/personas cannot grant privilege.
+- [ ] Student/parent accounts cannot read another learner's records.
+- [ ] Reviewer/Admin access is denied unless explicitly assigned by an authorised administrator.
+- [ ] Reviewer and author/approver responsibilities are separated where required.
+- [ ] Test-account lifecycle, access revocation and account deletion are documented and tested.
+- [ ] No bootstrap administrator identity or environment secret is accidentally exposed in client bundles.
+- [ ] Server endpoints validate identity, role, ownership, payload size and request rate.
+
+**Current evidence and gaps**
+- Server-side Firebase token verification and role resolution exist in code.
+- Firestore source rules include owner, verified-user, reviewer and admin predicates.
+- The rules still need emulator-backed positive and negative tests, including cross-user reads/writes and role escalation attempts.
+- Source-level rules have not been deployed. CI passing does not establish live access control.
+- The bootstrap admin email and role-provisioning path require an explicit environment/operations review before external access.
+
+### Gate C — Data and publication integrity (P0)
+
+**Required**
+- [ ] Public question records contain no answer keys, evaluator specifications, hidden solutions or reviewer notes.
+- [ ] Student delivery requires published, active and explicitly non-quarantined status.
+- [ ] Missing or unknown publication metadata fails closed.
+- [ ] Reviewer-only and admin-only collections remain inaccessible to ordinary accounts.
+- [ ] Duplicate submissions, retries and interrupted writes do not corrupt learner state.
+- [ ] Backups, restore procedure and retention/deletion policy are defined before any real learner data.
+
+**Current evidence and gaps**
+- PR #43 merged: application publication eligibility fails closed when quarantine metadata is missing.
+- PR #46 in progress: align Firestore public-question get/list rules with the same explicit quarantine requirement.
+- Static rule assertions are a regression guard only. Firestore Emulator authorization tests remain required.
+- No live question-bank migration or rules deployment is authorised.
+
+### Gate D — Reliability and operations (P1)
+
+**Required**
+- [ ] Session restoration preserves learner, objective, exact task identity, stage, answers/drafts, hints and progress.
+- [ ] Network interruption, expired authentication, server timeout and evaluator unavailability have safe recovery paths.
+- [ ] Server health/readiness checks do not reveal secrets or sensitive configuration.
+- [ ] Structured logs use request IDs and redact tokens, personal data and learner answers.
+- [ ] Rate limits and abuse protection cover authentication-dependent and AI/evaluation endpoints.
+- [ ] Environment variables and secrets are stored in the hosting provider's secret manager.
+- [ ] Monitoring, error alerting, backup and rollback are tested.
+- [ ] A staging release can be redeployed reproducibly from a tagged commit.
+
+**Current evidence and gaps**
+- Server has request logging, central error handling, CORS allowlisting and Firebase Admin configuration validation.
+- Cloud session persistence exists but exact cross-device restoration and live round-trip behaviour are not yet verified.
+- Hosting provider, domain, monitoring and backup arrangements have not been selected or approved.
+- No production deployment has occurred.
+
+### Gate E — Friend-testing experience (P1)
+
+**Required**
+- [ ] Invite-only access with a clear test purpose and duration.
+- [ ] A short start guide explains the synthetic demo and known limitations.
+- [ ] Test scenarios cover Student, Parent, Reviewer and Admin without granting friends privileged production roles.
+- [ ] In-app feedback form records category, screen, steps, expected result and actual result; it must warn users not to enter personal data.
+- [ ] Issue reports include app version/build ID and non-sensitive diagnostic context only.
+- [ ] Feedback can be triaged into bug, usability, content, learning-quality and feature-request categories.
+- [ ] A test-data reset path is available.
+
+**Suggested friend test sequence**
+1. Open the invite link and sign in with an assigned test account.
+2. Complete one synthetic student learning journey.
+3. Pause and resume a session where supported.
+4. Review the parent summary using a separate synthetic parent account.
+5. Submit feedback on clarity, navigation, errors and perceived usefulness.
+6. Do not enter personal or real student information.
+
+## 4. Delivery sequence
+
+| Sequence | Work | Exit evidence |
+|---|---|---|
+| 1 | Finish PR #45 and merge only after exact-head CI passes. | Coverage snapshot typecheck, build, unit and browser tests pass. |
+| 2 | Finish PR #46 and add emulator-backed Firestore rule tests. | Positive and negative authorization cases pass in emulator. |
+| 3 | Close remaining adaptive journey gaps. | Browser test proves SLP change affects next visible recommendation and rationale. |
+| 4 | Complete session recovery and API reliability. | Interrupted, expired-auth and duplicate-submit tests pass. |
+| 5 | Complete role/ownership audit and security review. | Role matrix and cross-user denial tests pass. |
+| 6 | Prepare isolated staging environment and deployment runbook. | Reproducible HTTPS staging build, secrets and rollback verified. |
+| 7 | Add friend-testing onboarding and feedback capture. | Invite-only test accounts and synthetic test guide ready. |
+| 8 | Product owner release review. | Explicit approval for a time-boxed private beta. |
+
+## 5. Release decision checklist
+
+The product is **not friend-test ready** until Gates A–C pass and the controlled staging environment is verified. Gates D–E must be sufficiently complete to prevent data loss and make testing useful. The release owner must explicitly approve the test scope, environment and invited cohort.
+
+The product is **not production-ready for real children** until independent privacy, security, safeguarding, content and operational reviews are completed and the required legal/organisational obligations are confirmed.
+
+## 6. Current next engineering actions
+
+1. Fix and merge the Question Bank Control Centre coverage snapshot after exact-head CI passes.
+2. Merge the Firestore quarantine-rule correction only after exact-head CI passes.
+3. Add Firestore Emulator tests for default-deny, owner isolation, role boundaries, public question eligibility, confidential question denial and immutable audit records.
+4. Add an end-to-end visible recommendation recalibration test.
+5. Complete exact session restoration and retry/idempotency behaviour.
+6. Add the friend feedback and test-account onboarding experience.
+7. Prepare a staging deployment runbook, without deploying until the environment and permissions are approved.
+
+**Status discipline:** distinguish implemented, CI-verified, emulator-verified, deployed and independently reviewed. Never describe a feature as production-ready solely because it compiles or passes synthetic tests.
