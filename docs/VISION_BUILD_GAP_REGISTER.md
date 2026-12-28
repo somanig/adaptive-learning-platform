@@ -656,3 +656,6 @@ Correction to the prior note: the 132-entry researched taxonomy was already comm
 
 
 **Question-bank content progress — 28 December 2026:** 80 original P1 Number Bonds Level 1 items are now in draft review (20 per purpose). They are not published and do not count toward the eligible bank. Draft validation tooling is in place; full content coverage remains a major gap.
+
+
+**Content build update — 28 December 2026:** The first microtopic, P1 Number Bonds and Part-Whole Relationships, now has 480 unpublished draft questions across internal Levels 1–6 (20 per purpose per level). Manual batch checks found no exact prompt duplicates, missing hints, evaluator mismatches or direct numeric answer cues in guided/transfer hints. This is not human approval and none of the drafts count as published eligible questions. Levels 7–10 remain open; other 132 microtopics have not yet received equivalent draft coverage.
