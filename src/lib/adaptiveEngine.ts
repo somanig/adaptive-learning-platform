@@ -58,7 +58,7 @@ export function internalStateLabel(state: LearningState): string {
     case 'approaching_independent':
       return 'Approaching independent';
     case 'demonstrated_independently':
-      return 'Great progress';
+      return 'Demonstrated independently';
     case 'retention_check_due':
       return 'Retention check due / uncertain';
     case 'refresh_needed':
@@ -84,7 +84,7 @@ export function studentFacingStateLabel(state: LearningState): string {
     case 'approaching_independent':
       return 'Building confidence';
     case 'demonstrated_independently':
-      return 'Demonstrated independently';
+      return 'Great progress';
     case 'retention_check_due':
     case 'refresh_needed':
       return 'Ready to revisit';
