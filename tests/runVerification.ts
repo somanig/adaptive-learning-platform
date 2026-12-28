@@ -3,6 +3,7 @@ import { CURRICULUM_OBJECTIVES } from '../server/data/curriculum';
 import { QuestionBankRepository, type QuestionBankBackingStore } from '../server/lib/questionBankRepository';
 import { getServerStaticFallbackCorpus } from '../server/lib/questionBankStaticFallback';
 import { deriveBasePublicationStatus, HUMAN_REVIEW_FLAGGED_QUESTION_IDS, isQuestionEligibleForStudentDelivery, QUARANTINED_QUESTION_IDS } from '../src/lib/questionBankPolicy';
+import { summarizeQuestionBankCoverage } from '../src/lib/questionBankAdmin';
 import {
   MOE_COHORTS,
   MOE_SYLLABUS_TOPICS,
@@ -117,6 +118,25 @@ test('question lifecycle: publication status is derived safely from approval sta
     publicationStatus: 'unpublished_draft',
     isActive: false,
   });
+});
+
+test('question bank coverage: purpose counts and student eligibility are separated', () => {
+  const snapshot = summarizeQuestionBankCoverage([
+    { questionId: 'coverage_safe_guided', purpose: 'guided_practice', publicationStatus: 'published', isActive: true, quarantineStatus: 'none' },
+    { questionId: 'coverage_quarantined_independent', purpose: 'independent_check', publicationStatus: 'published', isActive: true, quarantineStatus: 'quarantined_hint_leak' },
+    { questionId: 'coverage_missing_status_transfer', purpose: 'transfer', publicationStatus: 'published', isActive: true },
+    { questionId: 'coverage_draft_guided', purpose: 'guided_practice', publicationStatus: 'unpublished_draft', isActive: false, quarantineStatus: 'none' },
+  ], ['guided_practice', 'independent_check', 'transfer']);
+
+  assert.equal(snapshot.total, 4);
+  assert.equal(snapshot.published, 3);
+  assert.equal(snapshot.studentEligible, 1);
+  assert.equal(snapshot.quarantineHeld, 2);
+  assert.deepEqual(snapshot.purposeCounts, [
+    { purpose: 'guided_practice', count: 2 },
+    { purpose: 'independent_check', count: 1 },
+    { purpose: 'transfer', count: 1 },
+  ]);
 });
 
 // ---------------- 1. Deterministic Math Evaluator (WS03 §9.2) ----------------
