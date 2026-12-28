@@ -201,3 +201,26 @@ The draft pool covers four task structures: take-away (remaining amount), missin
 All ten level files were retrieved and checked. Each contains 80 questions and exactly 20 per purpose. A deterministic check verified 80 unique normalized prompts per level, numeric answer arithmetic against the generated whole/part pairs, comparison answer keys, unique option labels, evaluator canonical answers and unassisted policies for independent/retention items. No errors were found in that focused check. This does not replace the repository Bun validator, semantic near-duplicate review, human curriculum review, or independent mathematical and hint-safety approval. All 800 remain unpublished drafts.
 
 **Cumulative first-pass P1 draft corpus: 7,200 questions across nine microtopics.** The published/eligible catalogue remains 43. Next progress message is due after 10,600 cumulative newly authored drafts (another 3,400 from this checkpoint), while topic-by-topic documentation continues between checkpoints.
+
+
+## 14. P1 mental calculation batches — 28 December 2026, 17:30 SGT
+
+
+Two further P1 microtopics now have complete first-pass draft pools (800 each, Levels 1–10, 20 per purpose per level):
+
+- **Mental addition within 20** (`sg-math-p1-add-within20`): count-on, known addition facts, make-ten, doubles/near-doubles and addition of more than two one-digit numbers, with totals within 20.
+- **Mental subtraction within 20** (`sg-math-p1-sub-within20`): count-back, count-up, bridge-through-ten, related addition facts and missing-number equations, with numbers within 20.
+
+### Research basis
+
+MOE's October 2025 P1 syllabus page 31 is the authority for Whole Numbers 2.3, 2.4 and 2.7: relationship between addition and subtraction, adding more than two one-digit numbers, and mental calculation within 20. https://www.moe.gov.sg/-/media/files/primary/2021-primary-mathematics-syllabus-p1-to-p6-updated-october-2025.pdf
+
+The Primary Mathematics Student Book 1A (2022 Edition) contents separate Addition Within 10, Subtraction Within 10, Addition/Subtraction Within 20, and part-whole/comparison word problems; this was used as secondary subtopic discovery only: https://www.singaporemath.com/products/primary-mathematics-student-book-1a-2022-edition
+
+The IXL Singapore Primary 1 curriculum map was used as a secondary cross-check for count-on, count-back, make-ten and number-line strategy distinctions; it does not override MOE: https://sg.ixl.com/standards/maths/primary-1
+
+### Focused checks
+
+Both 800-question batches were retrieved and checked across all ten level files. Each file contains exactly 80 questions (20 per purpose), 80 unique normalized prompts, correct numeric answers against the deterministic generated fact pairs, matching evaluator canonical answers, correct Basic/Medium/Expert band mapping, and unassisted policies for independent/retention tasks. The focused checks found no errors. They are not a substitute for the repository Bun validator, semantic near-duplicate review, independent curriculum/mathematics review or hint-safety sign-off. All 1,600 remain unpublished drafts.
+
+**Cumulative first-pass P1 draft corpus: 8,800 questions across 11 microtopics.** The published/eligible catalogue remains 43.
