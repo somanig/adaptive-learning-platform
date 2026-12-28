@@ -538,3 +538,12 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Static regression assertions cover Firestore publication and session-stage restrictions.
 
 **Boundary:** these are source and static-test improvements. Firestore Emulator tests, live authorization verification and approved rules deployment remain mandatory before friend testing against shared Firebase resources.
+
+
+## 10.27 Question Bank Control Centre coverage snapshot (PR #55 in progress)
+
+- Adds loaded-page totals for published, student-eligible and quarantined/missing-status records.
+- Shows all seven pedagogical purpose counts.
+- Reuses the student-delivery publication policy for eligibility counts.
+- Clearly distinguishes loaded-page metrics from full-catalogue coverage.
+- Includes synthetic unit and reviewer-workspace browser tests.
