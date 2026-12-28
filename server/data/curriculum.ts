@@ -21,6 +21,7 @@ import { BATCH_P4_LESSONS } from './syllabusBatches/p4';
 import { BATCH_P5_STANDARD_LESSONS } from './syllabusBatches/p5Standard';
 import { BATCH_P5_FOUNDATION_LESSONS } from './syllabusBatches/p5Foundation';
 import { BATCH_P6_LESSONS } from './syllabusBatches/p6';
+import { P6_STANDARD_GENERATED_OBJECTIVES } from './generatedP6Objectives';
 
 interface RawPracticeItem {
   id: string;
@@ -1616,7 +1617,7 @@ const LEGACY_MAPPED_OBJECTIVES: LearningObjective[] = RAW_CURRICULUM_OBJECTIVES.
   };
 });
 
-export const CURRICULUM_OBJECTIVES: LearningObjective[] = [
+const BASE_CURRICULUM_OBJECTIVES: LearningObjective[] = [
   ...LEGACY_MAPPED_OBJECTIVES,
   ...NEW_SYLLABUS_OBJECTIVES_2025,
   ...BATCH_P1_P2_LESSONS,
@@ -1625,6 +1626,11 @@ export const CURRICULUM_OBJECTIVES: LearningObjective[] = [
   ...BATCH_P5_STANDARD_LESSONS,
   ...BATCH_P5_FOUNDATION_LESSONS,
   ...BATCH_P6_LESSONS,
+];
+
+export const CURRICULUM_OBJECTIVES: LearningObjective[] = [
+  ...BASE_CURRICULUM_OBJECTIVES,
+  ...P6_STANDARD_GENERATED_OBJECTIVES,
 ];
 
 export const LEVEL_OPTIONS: GradeLevel[] = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6'];
