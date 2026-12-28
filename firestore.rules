@@ -460,7 +460,7 @@ service cloud.firestore {
           && incoming().diff(existing()).affectedKeys().hasOnly(['objectiveId', 'stage', 'status', 'currentIndex', 'draftInput', 'hintsRevealed', 'diagnosticAnswers', 'startedAt', 'updatedAt'])) ||
         (isAdmin()
           && incoming().updatedAt == request.time
-          && incoming().diff(existing()).affectedKeys().hasOnly(['objectiveId', 'stage', 'status', 'currentIndex', 'updatedAt']))
+          && incoming().diff(existing()).affectedKeys().hasOnly(['objectiveId', 'stage', 'status', 'currentIndex', 'draftInput', 'hintsRevealed', 'diagnosticAnswers', 'startedAt', 'updatedAt']))
       );
       allow delete: if isVerified() && isValidId(sessionId) && (isAdmin() || existing().ownerId == request.auth.uid);
     }
