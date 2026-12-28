@@ -472,3 +472,20 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 **PR #34 verification:** Cloud CI run `52228427762` completed successfully on head `51acfd10f6b00c537fca52fa946f57b8a3ca1019`. All job steps passed, including Chromium installation and desktop/mobile browser smoke tests. PR #34 was merged as commit `c42d1525b459b50c1eba71f7a0407e323177f571`.
 
 **Boundary:** all new evidence uses synthetic corpus/fixtures. CI does not establish live Firebase, deployed rules, production security, real learner effectiveness or pilot readiness.
+
+
+## 10.17 Browser-level misconception-to-SLP propagation and recommendation recalibration
+
+**Implementation:** PR #35 — merged 28 December 2026.  
+**Merge commit:** `c0b7f63f9d2ba7f110584f6604935c187ef625d2`.  
+**Exact-head CI:** run `52230182316` passed all steps.
+
+| Area | Evidence | Assessment |
+|---|---|---|
+| API candidate propagation | Synthetic browser test confirms the current learner hypothesis is included in the evaluation request for guided and independent lesson attempts. | Browser-level client/API-boundary contract verified with a deterministic fixture. |
+| Guided evidence guard | A correct guided response leaves the misconception hypothesis unresolved and does not increment independent evidence. | Browser-level synthetic verification passed. |
+| Independent targeted re-check | A correct independent response with the matching opaque index clears the corresponding hypothesis; SLP contradiction criterion becomes clear. | Browser-level synthetic client-to-SLP propagation verified. The evaluator response is a Playwright fixture, not a live server request. |
+| Recommendation recalibration | Engine test verifies the recommendation changes from misconception remediation to a transfer check after the matched hypothesis is resolved by an independent response. | Deterministic engine-level verification passed. A full browser assertion of the subsequent recommendation is still outstanding. |
+| Architecture and roadmap | Added Product Improvement Roadmap v1.0 and Architecture Implementation Baseline; Master Development Roadmap v1.3 and this register updated. | Documentation baseline established; formal WS01 architecture addendum remains open. |
+
+**Remaining security boundary:** the public deterministic evaluation endpoint still accepts caller-supplied candidate codes, and learner-state updates are not yet fully server-authoritative. Opaque indexes and browser tests do not resolve these issues. No real learner data or production services were used.
