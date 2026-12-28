@@ -258,3 +258,6 @@ The prioritised execution plan is now maintained in `docs/PRODUCT_IMPROVEMENT_RO
 
 
 **Workspace verification update (28 December 2026):** PR #37 Parent journey and PR #41 Reviewer/Admin journeys are merged after exact-head CI passed typecheck, verification suite, frontend/server build and desktop/mobile browser tests. PR #43 adds direct question-publication safety and lifecycle contract tests, including fail-closed handling of missing quarantine metadata; exact-head CI pending. This synthetic verification does not establish production guardian identity, consent persistence, server-enforced roles, immutable audit records or live safety efficacy.
+
+
+**Question-bank safety and coverage update (28 December 2026):** PR #43 merged after exact-head CI passed. Student delivery now requires an explicit `quarantineStatus: none`; missing status is blocked. PR #45 adds a Question Bank Control Centre snapshot for loaded-page purpose counts and publication eligibility, with unit and browser tests. The snapshot explicitly does not claim whole-catalogue completeness. Any future live records missing quarantine metadata must be audited and reviewed before an explicit status is assigned; no automatic backfill or live migration is authorised.
