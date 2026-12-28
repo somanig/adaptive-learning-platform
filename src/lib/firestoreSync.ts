@@ -41,6 +41,7 @@ import type {
   UserRole,
 } from '../types/domain';
 import { EMPTY_CRITERIA } from './adaptiveEngine';
+import { isRestorableLearningSessionRecord } from './learningSessionValidation';
 
 const VALID_LEARNING_STATES: ReadonlySet<string> = new Set([
   'not_assessed',
@@ -481,7 +482,7 @@ export async function loadCloudLearningSession(
     const snapshot = await getDoc(doc(db, 'learningSessions', sessionId));
     if (!snapshot.exists()) return null;
     const data = snapshot.data();
-    if (data.ownerId !== uid) return null;
+    if (data.ownerId !== uid || !isRestorableLearningSessionRecord(data.sessionType, data.stage, data.status)) return null;
     const updatedAt = data.updatedAt?.toDate
       ? data.updatedAt.toDate().toISOString()
       : new Date().toISOString();
@@ -511,8 +512,7 @@ export async function loadCloudPausedSessions(
         data.ownerId !== uid ||
         data.learnerId !== learnerId ||
         data.status !== 'paused' ||
-        (data.sessionType !== 'diagnostic' && data.sessionType !== 'lesson') ||
-        typeof data.stage !== 'string'
+        !isRestorableLearningSessionRecord(data.sessionType, data.stage, data.status)
       ) return;
       const updatedAt = data.updatedAt?.toDate
         ? data.updatedAt.toDate().toISOString()
