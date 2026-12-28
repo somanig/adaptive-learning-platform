@@ -669,3 +669,9 @@ Seven P1 Number and Algebra microtopics now have complete first-pass draft files
 This is not a content-quality pass or a release approval. The published eligible catalogue remains 43 items. The full Bun draft validator has not been executed in a repository runtime; cross-file semantic duplicates, mathematical correctness, distractor quality, curriculum and pathway alignment, meaningful 10-level progression, hint leakage/usefulness and human review remain open. The sequence bank in particular requires a difficulty-progression audit because the initial generator reuses the 0–100 number space across levels. See the exact per-microtopic status and quality gates in `docs/QUESTION_BANK_COVERAGE_AND_EXPANSION_PLAN.md`.
 
 Next action is quality assurance and improvement of these first seven microtopics before broadening the authored scope. Draft count must never be presented as approved or student-safe coverage.
+
+
+## 10.34 P1 addition-concept content update — 28 December 2026, 16:40 SGT
+
+
+P1 `sg-math-p1-add-concept` now has 800 unpublished draft questions across ten internal levels and four separate purposes. The subtopic design was researched against MOE P1 outcomes 2.1–2.2 and cross-checked against publisher contents and an NIE teaching reference; MOE remains the only curriculum authority. A focused structural/arithmetic pass after revising repeated prompt frames found no exact normalized prompt duplicates within any level and no keyed equation arithmetic, numeric evaluator or option-label errors. This does not establish semantic uniqueness or human curriculum approval. Total first-pass draft corpus: 6,400 across eight P1 microtopics. Published/eligible question count remains 43.
