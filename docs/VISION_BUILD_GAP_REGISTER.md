@@ -601,3 +601,27 @@ The immediate path is not to build every Workspace 00–10 capability. It is to 
 ## 6. CI blocker evidence — 28 December 2026
 
 Verified from GitHub Actions job logs: (1) PR #69: browser diagnostic journey cannot locate the skip action for one format; test now attempts the unambiguous single generic input first (commit 536f685418c5f4da27457dbfea202696e7b47e33); (2) PR #66: tests still expect anonymous answer evaluation to succeed despite the new verified-sign-in requirement; tests need alignment, not weaker authentication; (3) PR #40: invalid test fixture value `quarantined` corrected to `quarantined_hint_leak` (commit f56a4b47c5e86977b1050389a9c125f66ace2c2e). Exact-head CI pending. Hosted family MVP remains gated.
+
+
+---
+
+## 10.31 Engineering checkpoint — 28 December 2026, 15:05 SGT
+
+This additive checkpoint refreshes the current state from GitHub. It supersedes older status statements above where they conflict, while retaining the historical record.
+
+| Work item | Current evidence | Remaining gap |
+|---|---|---|
+| PR #25 prerequisite-aware recommendation bridge | Head `4a5dbab754738aae1d16c9a4f6dc73121785585e`; Cloud CI run 52223082578 passed | GitHub reports mergeable=false. Reconcile branch/base conflict and rerun exact-head CI. |
+| PR #32 roadmap/gap-register update | Head `32fbbf5b67c52b7792dcb1b01d3c3fdda84df7db`; Cloud CI run 52226963540 passed | PR reports mergeable=false and its snapshot is stale relative to later main changes. Reconcile or supersede. |
+| PR #40 publication safety contract | Head `14821a079c97efe0d2b2fe83b1d9c3261fdf6c33`; fail-closed policy and deterministic tests are in the PR diff | No Actions run or combined status entry observed for this exact head. CI verification remains pending. |
+| PR #66 authenticated evaluation | Head `242756048ff5f6a162e5320fb1ddfa3ef2da82ea`; server requires verified auth; client sends Bearer token; stale anonymous-test expectations corrected | No Actions run or combined status entry observed for this exact head. CI verification remains pending. |
+
+### Updated priority gaps
+
+1. Reconcile the open PR branches against current main without force-overwriting unrelated work.
+2. Obtain exact-head CI for publication safety and authenticated evaluation before merging.
+3. Verify the CI-only anonymous evaluator fixture flag cannot enter staging or production build configuration.
+4. Continue integrated SLP/recommendation validation, exact cloud session recovery, and server-authoritative learner evidence.
+5. Keep isolated hosting, Firebase environment, secrets, backups, privacy and safeguarding as release blockers.
+
+**Evidence boundary:** PR #25/#32 CI success is tied to the recorded heads and does not resolve merge conflicts. Absence of a workflow run for #40/#66 is not a pass. Merged code is not deployed code; synthetic CI does not prove curriculum efficacy or production security.
