@@ -176,6 +176,8 @@ export interface StateUpdateInput {
   maxHintLevel?: HintLevel;
   retries?: number;
   misconceptionCode?: string;
+  /** Explicitly identified codes this independent response is designed to re-check. */
+  resolvesMisconceptionCodes?: string[];
   evidenceGroupId: string;
   spacedReviewDays?: number;
   ruleVersion?: string;
@@ -272,14 +274,15 @@ export function updateObjectiveLearningState(input: StateUpdateInput): Objective
   const hintsUsed = prev.hintsUsed + Math.max(0, input.hintsUsed);
   const maxHintLevelUsed = Math.max(prev.maxHintLevelUsed, supportLevel) as HintLevel;
 
-  // Provisional misconception tracking (internal/adult only; never permanent)
+  // Misconception hypotheses remain provisional until a task explicitly re-checks
+  // the same code. An unrelated correct response must not silently clear a hypothesis.
   const tagSet = new Set(prev.misconceptionTags);
   if (!input.correct && input.misconceptionCode) {
     tagSet.add(input.misconceptionCode);
-  } else if (input.correct && isIndependentAttempt && tagSet.size > 0) {
-    // Independent success begins resolving prior provisional hypotheses
-    const first = tagSet.values().next().value;
-    if (first) tagSet.delete(first);
+  } else if (input.correct && isIndependentAttempt && input.resolvesMisconceptionCodes?.length) {
+    for (const code of input.resolvesMisconceptionCodes) {
+      if (typeof code === 'string' && code.length > 0) tagSet.delete(code);
+    }
   }
   const misconceptionTags = Array.from(tagSet).slice(0, 8);
 
@@ -625,7 +628,6 @@ export function runRecommendationPipeline(
   // Step 4: Score candidates using configurable proposal weights + published bank availability
   const scored = effectivePool.map((obj) => {
     const p = progressMap[obj.id];
-    const poolCoverage = repo.getObjectivePoolCoverageSync(obj.id, obj.level, obj.pathway);
     let score = 0;
     let ruleId = 'RULE_NEXT_NEW';
 
@@ -649,9 +651,10 @@ export function runRecommendationPipeline(
       ruleId = 'RULE_SPACED_REVISIT';
     }
 
-    // Prioritise objectives that have verified, published student-safe questions ready.
-    const eligibilityBoost = poolCoverage.hasAnyPublished ? 200 : 0;
-    return { obj, prog: p, score: score + eligibilityBoost, ruleId, poolCoverage };
+    // Keep objective priority evidence-led. Question availability is checked only after
+    // the target objective and pedagogical purpose are selected; content gaps must not
+    // cause the learner to be diverted to an easier-to-serve but lower-priority objective.
+    return { obj, prog: p, score, ruleId };
   });
 
   // Step 8 deterministic tie-breaking by score desc, then objective code asc
