@@ -245,3 +245,66 @@ This document does not certify legal compliance, MOE approval, production securi
 
 ---
 **Maintenance rule:** Update this register whenever a requirement changes, code is added, a test passes/fails, an environment is configured, or a decision is approved. Never upgrade a status based only on code presence.
+
+---
+
+## 10. Evidence-led amendment — architecture and learning-evidence findings
+
+**Assessment update:** 28 December 2026  
+**Compared against:** Consolidated Project Specification v1.0 (Workspaces 00–10), repository main at the post-PR-14 baseline.  
+**Purpose:** Record material mismatches and defects discovered after the initial repository-only baseline. These findings take precedence over any broader provisional wording above where they are more specific.
+
+### 10.1 Architecture evolution — later Firebase implementation direction identified; formal reconciliation outstanding
+
+| ID | Source requirement / later evidence | Repository and conversation evidence | Status | Priority | Required action |
+|---|---|---|---|---|---|
+| ARCH-GAP-001 | WS01 v1.0 (27 Dec 2026) records Cloudflare Workers + Hono, Supabase PostgreSQL/Auth/Storage and Cloudflare Pages as the approved baseline. | Subsequent project activity shows a material implementation direction change: on 27 Dec the user confirmed that the Google AI Studio-generated React/TypeScript/Firebase application was synced to the private GitHub repository and ran locally; on 28 Dec the user confirmed Firebase CLI/Google authentication, a Firebase project and Firestore database, and a successful read-only Firestore connectivity check. The current repository uses Firebase client/Admin SDKs, Firestore rules and indexes, and an Express/Node server. | **Implementation direction adopted in practice; architecture documentation not reconciled** | P0 | Treat Firebase as the current implementation target, not as an unapproved accidental substitution. Do not revert the working application to Supabase/Cloudflare on the basis of WS01 v1.0 alone. Prepare a controlled WS01 revision/decision record documenting the later implementation direction, rationale and consequences. Explicitly settle whether Firebase/Firestore replaces Supabase database/auth/storage and what hosting/API runtime is intended. Propagate the decision to WS05, WS08, WS09 and WS10. |
+
+**Chronology and interpretation:** The 26 Dec zero-cost proposal preceded the 27 Dec approved WS01 v1.0 baseline. The 27 Dec Google AI Studio/Firebase application and 28 Dec Firebase project setup and Firestore connectivity are later implementation evidence. The user also directed the team to proceed with the Firestore question-bank migration after its dry-run; that is clear operational authorisation for the migration task, but the available record does not contain a single explicit, version-controlled statement that replaces every ARCH-003 to ARCH-005 choice. Therefore this is a documentation/governance reconciliation gap—not evidence that Firebase adoption was accidental or that the user must choose from scratch.
+
+The current evidence establishes Firebase/Firestore as the active implementation direction. It does not yet establish whether the final hosting and API runtime are Firebase services, Cloudflare, or another arrangement. Do not deploy, migrate production data, or incur paid services until those boundaries, costs and security controls are documented.
+
+### 10.2 Learning-evidence persistence mismatch
+
+| ID | Source requirement | Repository evidence | Status | Priority | Required action |
+|---|---|---|---|---|---|
+| PERSIST-GAP-001 | WS01 §3.3 and WS02 §§4–7: preserve original learning events and objective-level evidence, including separate guided, independent, transfer and retention evidence, evidence groups, confidence and history. | src/lib/adaptiveEngine.ts calculates transfer/retention counters, evidence-group IDs, criteria, historical demonstration and state history. However, saveCloudProgressAndAttempt in src/lib/firestoreSync.ts writes only a subset of those fields. loadCloudProgressForProfile attempts to read several omitted fields and defaults them to zero/empty. The isValidObjectiveProgress schema and progress rules in firestore.rules also allow only a restricted subset. | **Partially implemented — persistence contract incomplete** | P0 | Reconcile the progress document schema, writer, reader and Firestore rules as one versioned contract. Add round-trip tests proving all required evidence survives save, reload and resume. Preserve immutable attempt/event records; do not silently overwrite history. |
+
+**Risk:** If this current write/read path is used, evidence not included in the persisted progress document can be lost from the restored learning profile. In particular, transfer/retention counters and evidence-group metadata are not fully round-tripped by the reviewed implementation.
+
+### 10.3 Mastery consistency criterion is calculated but not enforced
+
+| ID | Source requirement | Repository evidence | Status | Priority | Required action |
+|---|---|---|---|---|---|
+| SLP-GAP-001 | WS02 v0.7 §4.5 requires sufficient evidence, independence, variety, coverage, consistency, appropriate transfer where relevant and no unresolved critical contradiction. | evaluateEvidenceCriteria in src/lib/adaptiveEngine.ts calculates consistencyMet, but the demonstrated_independently transition condition does not include criteria.consistencyMet. | **Partially implemented — acceptance condition missing** | P0 | Add explicit regression cases with mixed independent outcomes and ensure the mastery transition cannot occur while the required consistency criterion is unmet. Confirm any rule change against WS02 and preserve its qualitative, objective-specific approach; do not introduce universal numeric mastery thresholds. |
+
+### 10.4 Student-facing copy exposes an internal learning-state label
+
+| ID | Source requirement | Repository evidence | Status | Priority | Required action |
+|---|---|---|---|---|---|
+| UX-GAP-001 | WS02 and WS04 require internal learning-state labels and diagnostic states to remain separate from student-facing progress language. | studentFacingStateLabel in src/lib/adaptiveEngine.ts returns the exact internal state wording “Demonstrated independently” for that state, despite its comment stating that raw internal states must not be exposed. | **Partially implemented — copy/guardrail mismatch** | P1 | Replace with neutral, encouraging, age-appropriate progress language and add a test that no internal state names or confidence labels appear in student-facing UI. |
+
+### 10.5 What current automated evidence does and does not establish
+
+- The merged CI workflow verifies typecheck, the application verification suite, production build, and desktop/mobile workspace smoke tests.
+- The repository includes Firebase Admin/authentication tests and security-isolation tests. The reviewed tests use injected verifiers, synthetic fixtures and in-memory question-bank adapters in important paths.
+- These tests do not establish that the target Firebase project is connected, that production Firestore rules are deployed, that real cross-account isolation has been tested against the live service, or that cloud persistence is complete.
+- A browser smoke test establishes that a workspace loads and basic browser interaction works; it does not establish the full learning lifecycle, safeguarding approval, production authorization, or durable cloud recovery.
+
+### 10.6 Revised dependency order
+
+1. Resolve the WS01 architecture conflict before any cloud deployment or database migration.
+2. Reconcile the chosen backend/database architecture and define one authoritative persistence contract.
+3. Correct and test evidence persistence, mastery consistency and student-facing state copy.
+4. Complete requirement-to-code-to-test traceability against the controlling WS00–WS04 specifications and the registered WS05–WS10 requirements.
+5. Only then proceed to environment configuration, integration testing and a controlled synthetic-data deployment.
+6. Keep real children's data out of the system until privacy, security and safeguarding reviews and required approvals are complete.
+
+**Decision status:** ARCH-GAP-001 is intentionally left open. No architecture replacement is approved by this amendment.
+### 10.7 Cloud pause/resume does not preserve the complete learning session
+
+| ID | Source requirement | Repository evidence | Status | Priority | Required action |
+|---|---|---|---|---|---|
+| SESSION-GAP-001 | WS04 UX-AC-007 and screen STU-11 require a learner to pause, leave and restore the last saved session state under the WS05 persistence contract. | LearningSession in src/types/domain.ts includes draftInput, hintsRevealed, diagnosticAnswers and startedAt. saveCloudLearningSession in src/lib/firestoreSync.ts persists only session identity, learner, type, objective, stage, status, currentIndex and updatedAt. The reviewed sync module has no corresponding loadCloudLearningSession function. App.tsx keeps paused sessions in local application state and calls the cloud save function for cloud learners. | **Partially implemented — cloud recovery incomplete** | P0 | Define and implement a complete, authorised session save/load contract. Preserve the minimum state needed to resume accurately, including answer draft and diagnostic progress where applicable. Add tests for browser refresh, interrupted connection, sign-in on another device, and ownership isolation. Do not claim cross-device resume until verified. |
+
+**Risk:** A cloud pause record currently cannot, by itself, reconstruct all the state represented by the LearningSession type. Local browser storage may preserve a same-browser demo session, but that is not equivalent to durable cloud recovery or cross-device resume.
