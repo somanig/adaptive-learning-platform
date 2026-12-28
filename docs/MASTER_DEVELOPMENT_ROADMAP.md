@@ -520,3 +520,11 @@ The first PR workflow run (#885, head `d74cf951`) exposed a second issue in the 
 - Re-fetched all nine files from the PR branch and independently normalized their prompt text: **0 duplicate prompts across 720 questions**.
 - This focused audit does not establish repository-wide uniqueness across the other 230 draft files. Continue with the cloud validator, then broaden the content audit and review difficulty progression, answer correctness, distractor quality, and hint leakage before publication.
 - Status: prompt uniqueness verified for P6 Algebra Simplify levels 01–09; mathematical correctness and progression still require automated/content checks. Do not mark these drafts as published or human-reviewed.
+
+
+### P6 Algebra Unknown duplicate-prompt remediation — 29 Dec 2026
+- Cloud CI run #52399383077 passed TypeScript and all 56 application verification checks, then correctly stopped at draft validation: level 02 contained prompts repeated from level 01.
+- Audited all nine P6 Algebra Unknown batches (720 questions). Found 184 repeated prompt instances across levels. Updated the contextual scenarios in levels 02–09, including aligned wording in answer choices and worked solutions, so repeated questions now use distinct concrete contexts rather than merely adding suffixes or relaxing validation.
+- Re-fetched all nine batches and normalized prompts using the validator's normalization rules: **0 duplicate prompts across 720 questions**.
+- This is a prompt/context uniqueness fix only. It does not establish that the nine internal difficulty levels represent a sound progression; mathematical answer correctness, distractor quality, context appropriateness, and calibration remain separate checks before any publication decision.
+- Status: focused prompt uniqueness verified for P6 Algebra Unknown levels 01–09; awaiting full Cloud CI rerun.
