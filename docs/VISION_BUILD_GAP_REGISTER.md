@@ -383,3 +383,24 @@ The roadmap is a working execution baseline, not a claim that any additional cap
 **Roadmap interpretation:** Sequence 1 has code-level session snapshot/restore and a browser-verified same-browser lesson resume path. It remains open for Firestore emulator/rules round-trip, ownership isolation against the test service, refresh and cross-device verification. Sequence 2 has its first browser-verified synthetic lesson path, but the full diagnostic → provisional SLP → objective-first adaptation → independent evidence → transfer → retention → updated SLP journey is not yet verified.
 
 **Next product priority:** extend synthetic end-to-end verification to diagnostic completion, evidence recording, objective-level SLP updates, recommendation reasoning and the next activity. Use correct/incorrect outcomes only when the test can rely on the verified evaluator; use skips only to test neutral handling and navigation. Do not treat this journey test as proof of learning effectiveness.
+
+
+## 10.12 Diagnostic-to-provisional-SLP-to-next-activity browser acceptance
+
+**Implementation:** PR #24 — merged 28 December 2026.  
+**Exact-head verification:** Cloud CI run #59 passed on PR head `d75bfaa812be1078516eb04ad0cf1d617b576247`.
+
+| Area | Implementation / test evidence | Assessment |
+|---|---|---|
+| Diagnostic task sequence stability | DiagnosticFlow no longer replaces the active task list whenever parent progress changes. A diagnostic keeps its selected sequence stable until completion; a new diagnostic selects a fresh sequence on a new component/session. | Code-level fix implemented and browser-tested. |
+| Diagnostic provenance | Diagnostic attempt `independenceFlag` now uses the evidence bundle's derived value, which is false for diagnostic mode. | Code-level fix implemented; browser test asserts every diagnostic attempt remains non-independent. |
+| Diagnostic completion | Synthetic P3 learner completes the initial diagnostic using a deterministic Playwright-only evaluator fixture and the vetted static question catalogue. | Browser path verified; evaluator and question source are test fixtures, not live services. |
+| Provisional SLP update | Test verifies diagnostic attempts are recorded, sampled objectives enter `evidence_gathering`, and `independentTotal` remains zero. | Verifies the app wiring for provisional diagnostic evidence; does not establish mastery. |
+| Next activity | Test verifies the recommendation is “Continue” for an objective with diagnostic evidence and that Start activity opens that same objective. | Objective-first recommendation handoff verified for the synthetic P3 scenario. |
+| CI | Typecheck, application verification, frontend/server build, Chromium setup, and desktop/mobile browser suite passed on the exact PR head. | Repository-level automated verification passed. |
+
+**Additional defect corrected:** progress updates during a diagnostic previously changed the inputs used to recalculate `initialTasks`; an effect then replaced the active task list. The diagnostic now retains its initial sequence, preventing a mid-session reset or premature termination.
+
+**Verification boundary:** This is a synthetic browser test with a deterministic evaluator fixture and static sample content. It does not establish production evaluator correctness, live Firebase persistence, cross-device recovery, or learning effectiveness.
+
+**Next product priority:** verify positive guided, independent, transfer and retention evidence as distinct event types; confirm only sufficient independent evidence can satisfy the consistency/coverage criteria; verify transfer and retention are tracked separately; then verify the SLP and recommendation change after those events. Continue to treat diagnostic evidence as provisional and non-independent.
