@@ -129,3 +129,28 @@ The batch is intentionally `unpublished_draft` and requires curriculum, mathemat
 Six internal difficulty batches are now authored for `sg-math-p1-number-bonds`: Levels 1–3 (Basic) and Levels 4–6 (Medium). Each level has exactly 20 guided-practice, 20 independent-check, 20 transfer and 20 retention-check questions: **480 original draft items total**. The batch files are under `content/drafts/question-bank/sg-math-p1-number-bonds/`.
 
 A cross-batch manual validation pass confirmed 20 items in every purpose pool, no exact duplicate prompts under operator-preserving normalization, complete hint ladders, answer/evaluator consistency, and no direct numeric answer cue in guided/transfer hints under the draft leak heuristic. This is a content-authoring check, not independent mathematical/editorial approval. All 480 remain unpublished and require curriculum, mathematics and hint-leak review. The P1 Number Bonds microtopic still needs Levels 7–10 (320 further drafts) before its 800-item target is reached.
+
+
+## 11. Seven-microtopic P1 draft checkpoint — 28 December 2026, 16:25 SGT
+
+
+A repository inventory pass verified that all 70 expected level files exist for the first seven P1 Mathematics microtopics. Each file contains 80 questions with exactly 20 in each of the four required purpose pools. This is **5,600 draft records**, not 5,600 approved or student-deliverable questions.
+
+| P1 microtopic | Internal levels present | Draft questions | Status |
+|---|---:|---:|---|
+| Counting objects and one-to-one correspondence (`sg-math-p1-count`) | 1–10 | 800 | Draft; review pending |
+| Tens and ones place value (`sg-math-p1-place`) | 1–10 | 800 | Draft; review pending |
+| Reading and writing number names (`sg-math-p1-number-words`) | 1–10 | 800 | Draft; review pending |
+| Comparing and ordering numbers (`sg-math-p1-compare`) | 1–10 | 800 | Draft; review pending |
+| Simple number patterns and sequences (`sg-math-p1-sequences`) | 1–10 | 800 | Draft; review pending |
+| Ordinal numbers and position (`sg-math-p1-ordinal`) | 1–10 | 800 | Draft; review pending |
+| Number bonds and part-whole relationships (`sg-math-p1-number-bonds`) | 1–10 | 800 | Draft; review pending |
+| **Total** | **70 level files** | **5,600** | **Unpublished drafts only** |
+
+For every microtopic and level file, the verified counts are 20 guided-practice, 20 independent-check, 20 transfer and 20 retention-check questions. All seven microtopics are mapped to the official P1 Whole Numbers outcomes in the taxonomy. The question files are stored under `content/drafts/question-bank/<microtopic-id>/level-XX.json`.
+
+**Validation boundary:** this inventory verified file presence, JSON parsing, the 80-item file size and purpose counts. It did not run the repository Bun validator, a full cross-file duplicate/near-duplicate scan, a question-by-question mathematical correctness review, a human curriculum review or publication-safety sign-off. Do not label the 5,600 as validated, approved, published or student-safe. All items remain `unpublished_draft` and require human review.
+
+**Authoring quality follow-up:** the generated items are a first-pass content corpus. Before any topic is considered complete for release, deepen the variation across learning-focus subskills, representations, misconception probes, response formats and worked reasoning. In particular, audit whether the ten internal levels express meaningful cognitive progression rather than relying on changed number ranges or repeated prompt frames. The number-sequence bank needs a focused calibration review because its first-pass generator uses the same 0–100 number space across levels; internal level separation must be evidenced through task complexity and not assumed from the level number. Check distractors for uniqueness and plausibility, verify every answer and worked solution independently, and test hints for both answer leakage and instructional usefulness.
+
+**Cumulative authoring count:** 5,600 new draft questions across seven P1 microtopics. The next user-facing progress update is due after a further 5,000 newly authored questions, with interim progress recorded in this file and the central roadmap. Drafts are counted once only; future approval or publication does not create additional authored questions.
