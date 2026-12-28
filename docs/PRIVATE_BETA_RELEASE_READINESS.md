@@ -310,3 +310,9 @@ An initial batch of 80 original draft questions has been added for P1 Number Bon
 The repository now contains 5,600 first-pass draft questions across seven P1 Mathematics microtopics (70 level files; 80 questions per file; 20 per each of four purposes). Exact microtopic inventory and the QA limitations are recorded in `docs/QUESTION_BANK_COVERAGE_AND_EXPANSION_PLAN.md`.
 
 All 5,600 remain unpublished drafts requiring review. They do not change the published/eligible static catalogue baseline of 43 and must not be served to children. Repository file retrieval confirmed the expected files and purpose counts, but the Bun draft validator has not yet been executed in a repository runtime. Mathematical correctness, duplicate/near-duplicate detection, curriculum fit, difficulty progression, hint safety and human approval are not yet established. The sequence bank needs a specific level-calibration review. This checkpoint does not alter the private-beta no-go decision or the need for a safe isolated hosted environment and full end-to-end release checks.
+
+
+## 18. P1 addition-concept batch update — 28 December 2026, 16:40 SGT
+
+
+An additional 800 unpublished draft questions have been authored for P1 addition concepts (joining, adding-on, story/equation matching and forward number-line movement), bringing the first-pass P1 corpus to 6,400 across eight microtopics. The batch passed a focused deterministic prompt/arithmetic/evaluator/choice/hint-structure check after revision. It has not passed the repository Bun validator, independent mathematical/curriculum review or publication approval. It does not change the 43-question published/eligible baseline and is not cleared for child delivery.
