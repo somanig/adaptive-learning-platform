@@ -403,7 +403,7 @@ service cloud.firestore {
               && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'evidenceScore', 'attempts', 'distinctEvidenceGroups', 'guidedCorrect', 'guidedTotal', 'independentCorrect', 'independentTotal', 'transferCorrect', 'transferTotal', 'retentionCorrect', 'retentionTotal', 'skippedCount', 'hintsUsed', 'maxHintLevelUsed', 'confidence', 'misconceptionTags', 'criteria', 'evidenceGroupIds', 'hasHistoricalDemonstration', 'nextReviewDueAt', 'lastObservedAt', 'stateHistory', 'updatedAt'])) ||
             (isAdmin()
               && incoming().updatedAt == request.time
-              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'evidenceScore', 'attempts', 'guidedCorrect', 'guidedTotal', 'independentCorrect', 'independentTotal', 'hintsUsed', 'confidence', 'misconceptionTags', 'updatedAt']))
+              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'evidenceScore', 'attempts', 'distinctEvidenceGroups', 'guidedCorrect', 'guidedTotal', 'independentCorrect', 'independentTotal', 'transferCorrect', 'transferTotal', 'retentionCorrect', 'retentionTotal', 'skippedCount', 'hintsUsed', 'maxHintLevelUsed', 'confidence', 'misconceptionTags', 'criteria', 'evidenceGroupIds', 'hasHistoricalDemonstration', 'nextReviewDueAt', 'lastObservedAt', 'stateHistory', 'updatedAt']))
           );
         allow delete: if isAdmin() && isValidId(profileId) && isValidObjId(objectiveId);
       }
