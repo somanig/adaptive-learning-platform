@@ -1450,10 +1450,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "In 77, what is the value of the digit 7 in the ones place?",
+      "prompt": "In 77, what is the value of the left-hand digit 7?",
       "options": [],
-      "answer": "7",
-      "workedSolution": "The right-hand 7 is in the ones place and has value 7.",
+      "answer": "70",
+      "workedSolution": "The left-hand 7 is in the tens place, so its value is 70.",
       "hintLadder": {
         "L0": "Read the place-value information carefully.",
         "L1": "Work out the value represented by each place.",
@@ -1462,13 +1462,13 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "7"
+        "canonicalAnswer": "70"
       },
       "misconceptionTags": [
         "digit_value"
       ],
       "representation": "numeral",
-      "distinctnessNote": "Distinguishes identical digits by position.",
+      "distinctnessNote": "Distinguishes tens value from ones value.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 3,
