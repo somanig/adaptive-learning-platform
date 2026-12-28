@@ -16,6 +16,7 @@ export const FeedbackDialog: React.FC<FeedbackDialogProps> = ({ onClose }) => {
   const [actual, setActual] = useState('');
   const [report, setReport] = useState('');
   const [copyStatus, setCopyStatus] = useState('');
+  const buildId = import.meta.env.VITE_BUILD_ID?.trim() || 'not supplied by this build';
 
   const prepareReport = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -27,6 +28,7 @@ export const FeedbackDialog: React.FC<FeedbackDialogProps> = ({ onClose }) => {
       `Steps to reproduce: ${steps.trim() || 'Not provided'}`,
       `Expected result: ${expected.trim() || 'Not provided'}`,
       `Actual result: ${actual.trim() || 'Not provided'}`,
+      `Build ID: ${buildId}`,
       `Page: ${window.location.pathname}`,
       `Reported at: ${new Date().toISOString()}`,
       '',

@@ -160,3 +160,8 @@ The product is **not production-ready for real children** until independent priv
 
 
 **Client restoration guard (PR #46):** the client now ignores cloud sessions whose type, stage and status are not a recognised combination. Diagnostic sessions can restore only diagnostic stages; lesson sessions can restore only lesson stages. Pure validation tests cover valid and invalid combinations. This is a defensive guard, not proof of cross-device Firestore persistence.
+
+
+## Feedback build traceability
+
+The local feedback report now includes `VITE_BUILD_ID` when configured and the explicit fallback `not supplied by this build` when absent. The identifier is diagnostic metadata only; it is not a secret and does not transmit feedback. The browser test checks that the field is present in the prepared report. Set a unique build ID in the staging build pipeline before inviting testers.
