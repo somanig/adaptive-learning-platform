@@ -273,3 +273,24 @@ Scope is MOE P1 outcomes 3.1–3.3: multiplication concepts, use of × and multi
 All 20 new level files were retrieved and checked. Each has 80 questions and exactly 20 per purpose. Each level has 80 unique normalized prompts. Mental two-digit calculations were checked for arithmetic, evaluator agreement and the no-renaming condition for ones. Multiplication items were checked for products within 40, answer/evaluator agreement, correct multiplication option keys and unique choice labels. No errors were found in these focused checks. This is not the repository Bun validator, semantic near-duplicate review, independent educator review or publication sign-off.
 
 **Cumulative first-pass P1 corpus: 11,200 unpublished drafts across 14 microtopics (140 level files).** The taxonomy currently has 134 entries (129 MOE-aligned, 4 textbook-supported extensions, 1 enrichment candidate), implying a dynamic 107,200-slot estimate at 800 questions per microtopic. This is an estimate, not a ceiling. The published/eligible catalogue remains 43.
+
+
+## 17. P1 division sharing/grouping batch — 28 December 2026, 18:45 SGT
+
+
+The P1 microtopic **Division as equal sharing and grouping** (`sg-math-p1-div-share`) now has 800 unpublished draft questions across ten levels, with 20 in each purpose pool per level.
+
+### Research and subtopic map
+
+- **MOE authority:** October 2025 Primary Mathematics Syllabus, P1 Whole Numbers 3.1 and 3.4, page 31: multiplication/division concepts and dividing within 20. https://www.moe.gov.sg/-/media/files/primary/2021-primary-mathematics-syllabus-p1-to-p6-updated-october-2025.pdf
+- **Secondary publisher taxonomy:** Primary Mathematics Standards Edition Textbook 1B and Home Instructor's Guide 1B, Unit 15 Sharing and Grouping. https://www.singaporemath.com/collections/primary-mathematics-standards-edition/products/primary-mathematics-standards-edition-textbook-1b and https://www.singaporemath.com/collections/primary-mathematics-standards-edition/products/primary-mathematics-standards-edition-home-instructors-guide-1b
+- **Secondary curriculum cross-check:** IXL Singapore Primary 1 skill map distinguishes sharing a set equally and dividing a set into equal groups. https://sg.ixl.com/standards/maths/primary-1
+- **Professional reference:** NIE teaching note distinguishes sharing (partition) from grouping (measurement) and recommends concrete models. It is an older professional reference, not the current MOE authority. https://math.nie.edu.sg/wlng/teaching/ecm101/LN1.pdf
+
+The draft covers (1) sharing a total among a known number of recipients, (2) making groups of a known size, (3) interpreting pictorial sharing/grouping situations, and (4) checking equal groups through multiplication. Totals do not exceed 20; this introductory bank does not introduce remainders or require division-symbol fluency beyond the stated P1 scope.
+
+### Focused checks
+
+All ten level files were retrieved. Each contains 80 questions and exactly 20 per purpose. Each level has 80 unique normalized prompts. Deterministic checks verified share-size/group-count answers, multiplication-check keys, unique option labels, evaluator agreement and unassisted policies. No errors were found in this focused pass. The repository Bun validator, semantic near-duplicate review, independent educator review and publication sign-off remain outstanding. All 800 remain unpublished drafts.
+
+**Cumulative first-pass P1 corpus: 12,000 unpublished drafts across 15 microtopics (150 level files).** The published/eligible catalogue remains 43.
