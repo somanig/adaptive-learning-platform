@@ -5,6 +5,7 @@ import { getServerStaticFallbackCorpus } from '../server/lib/questionBankStaticF
 import { deriveBasePublicationStatus, HUMAN_REVIEW_FLAGGED_QUESTION_IDS, isQuestionEligibleForStudentDelivery, QUARANTINED_QUESTION_IDS } from '../src/lib/questionBankPolicy';
 import { summarizeQuestionBankCoverage } from '../src/lib/questionBankAdmin';
 import { isRestorableLearningSessionRecord } from '../src/lib/learningSessionValidation';
+import { SYNTHETIC_CLOUD_LEARNER_ALIAS } from '../src/lib/learnerIdentity';
 import {
   MOE_COHORTS,
   MOE_SYLLABUS_TOPICS,
@@ -163,6 +164,10 @@ test('question bank coverage: purpose counts and student eligibility are separat
   ]);
 });
 
+
+test('cloud demo learner alias never incorporates a real sign-in display name', () => {
+  assert.equal(SYNTHETIC_CLOUD_LEARNER_ALIAS, 'Demo Learner (Synthetic)');
+});
 
 test('cloud session restoration: only known type, stage and status combinations are accepted', () => {
   assert.equal(isRestorableLearningSessionRecord('lesson', 'guided', 'paused'), true);
