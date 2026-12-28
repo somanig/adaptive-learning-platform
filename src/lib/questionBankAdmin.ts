@@ -1,3 +1,5 @@
+import { isQuestionEligibleForStudentDelivery } from './questionBankPolicy';
+
 export interface QuestionBankAdminFilters {
   cohort: string;
   purpose: string;
@@ -44,4 +46,43 @@ export function filterQuestionBankAdminRecords<T extends SearchableQuestionRecor
     record.cohort, record.purpose, record.topic, record.subtopic, record.stem,
     record.publicationStatus, record.approvalStatus, record.quarantineStatus,
   ].filter(Boolean).join(' ').toLowerCase().includes(needle));
+}
+
+
+export interface QuestionBankCoverageRecord {
+  questionId: string;
+  legacyItemId?: string;
+  purpose?: string;
+  publicationStatus?: import('../types/questionBank').PublicationStatus;
+  isActive?: boolean;
+  quarantineStatus?: import('../types/questionBank').QuarantineStatus;
+}
+
+export interface QuestionBankPurposeCoverage {
+  purpose: string;
+  count: number;
+}
+
+export interface QuestionBankCoverageSnapshot {
+  total: number;
+  published: number;
+  studentEligible: number;
+  quarantineHeld: number;
+  purposeCounts: QuestionBankPurposeCoverage[];
+}
+
+export function summarizeQuestionBankCoverage(
+  records: QuestionBankCoverageRecord[],
+  purposes: readonly string[],
+): QuestionBankCoverageSnapshot {
+  return {
+    total: records.length,
+    published: records.filter((record) => record.publicationStatus === 'published').length,
+    studentEligible: records.filter((record) => isQuestionEligibleForStudentDelivery(record)).length,
+    quarantineHeld: records.filter((record) => record.quarantineStatus !== 'none').length,
+    purposeCounts: purposes.map((purpose) => ({
+      purpose,
+      count: records.filter((record) => record.purpose === purpose).length,
+    })),
+  };
 }
