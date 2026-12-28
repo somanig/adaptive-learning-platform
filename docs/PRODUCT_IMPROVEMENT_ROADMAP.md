@@ -122,3 +122,13 @@ Each milestone update must state: shipped change, product outcome, PR/commit, ex
 
 
 **Private-beta P0 security and session safeguards (PR #51 in progress):** Firestore public question reads require explicit non-quarantine metadata for both get and list. Cloud session reads accept only documented session type/stage/status combinations, rejecting malformed or cross-type state. Static regression tests cover these rules. This is source-level validation only; Firestore Emulator authorization tests and approved deployment remain release gates.
+
+
+**Private-beta foundation update (PR #56 in progress):**
+- Question Bank Control Centre loaded-page purpose and student-eligibility snapshot; no full-catalogue claim.
+- Firestore public question reads require explicit non-quarantined metadata; missing metadata fails closed.
+- Firestore learning-session stages are restricted to known lesson/diagnostic values; client restoration rejects invalid type/stage/status combinations.
+- A grade/pathway-matched P3 browser journey verifies that resolving the mapped misconception changes the visible next recommendation to a transfer challenge.
+- The synthetic cloud learner alias is fixed and non-identifying; it is not derived from the sign-in user's display name.
+- Friend feedback report and friend tester guide are merged; reports include the optional build identifier when configured.
+- Source rules are not deployed; Firestore Emulator authorization tests and isolated staging remain release gates.
