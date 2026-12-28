@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { CURRICULUM_OBJECTIVES } from '../server/data/curriculum';
 import { QuestionBankRepository, type QuestionBankBackingStore } from '../server/lib/questionBankRepository';
 import { getServerStaticFallbackCorpus } from '../server/lib/questionBankStaticFallback';
+import { isQuestionEligibleForStudentDelivery } from '../src/lib/questionBankPolicy';
 import {
   MOE_COHORTS,
   MOE_SYLLABUS_TOPICS,
@@ -289,7 +290,7 @@ test('server question-bank evaluation: only a correct mapped independent task re
   const corpus = getServerStaticFallbackCorpus();
   const independent = corpus.publicRecords.find((record) => {
     const confidential = corpus.confidentialById.get(record.questionId);
-    return record.purpose === 'independent_check' && Boolean(confidential?.misconceptionIds.length);
+    return record.purpose === 'independent_check' && isQuestionEligibleForStudentDelivery(record) && Boolean(confidential?.misconceptionIds.length);
   });
   assert.ok(independent, 'Expected a synthetic independent-check task with a misconception mapping');
   const confidential = corpus.confidentialById.get(independent.questionId);
@@ -337,7 +338,7 @@ test('server question-bank evaluation: only a correct mapped independent task re
 
   const guided = corpus.publicRecords.find((record) => {
     const mapped = corpus.confidentialById.get(record.questionId);
-    return record.purpose === 'guided_practice' && Boolean(mapped?.misconceptionIds.length);
+    return record.purpose === 'guided_practice' && isQuestionEligibleForStudentDelivery(record) && Boolean(mapped?.misconceptionIds.length);
   });
   assert.ok(guided, 'Expected a synthetic guided-practice task with a misconception mapping');
   const guidedConfidential = corpus.confidentialById.get(guided.questionId);
