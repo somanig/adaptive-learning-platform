@@ -42,7 +42,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_gp_01",
       "variantFamilyId": "vf_p1_sequences_l04_gp_01",
       "purpose": "guided_practice",
@@ -51,7 +51,7 @@
       "prompt": "Complete the sequence: 31, 32, 33, 34, __.",
       "options": [],
       "answer": "35",
-      "workedSolution": "The sequence increases by 1 each time, so the next number is 35.",
+      "workedSolution": "The pattern increases by 1 each time, so the next number is 35.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -67,7 +67,7 @@
         "next_term"
       ],
       "representation": "numeric sequence",
-      "distinctnessNote": "Finds the next term in a regular increasing or decreasing sequence.",
+      "distinctnessNote": "Finds the next term in a regular sequence.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -97,906 +97,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_gp_02",
       "variantFamilyId": "vf_p1_sequences_l04_gp_02",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Complete the sequence: 40, 38, 36, 34, __.",
-      "options": [],
-      "answer": "32",
-      "workedSolution": "The sequence decreases by 2 each time, so the next number is 32.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "32",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "next_term"
-      ],
-      "representation": "numeric sequence",
-      "distinctnessNote": "Finds the next term in a regular increasing or decreasing sequence.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_gp_03",
-      "variantFamilyId": "vf_p1_sequences_l04_gp_03",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
-      "format": "numeric_input",
-      "prompt": "Complete the sequence: 31, 34, 37, 40, __.",
-      "options": [],
-      "answer": "43",
-      "workedSolution": "The sequence increases by 3 each time, so the next number is 43.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "43",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "next_term"
-      ],
-      "representation": "numeric sequence",
-      "distinctnessNote": "Finds the next term in a regular increasing or decreasing sequence.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_gp_04",
-      "variantFamilyId": "vf_p1_sequences_l04_gp_04",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
-      "format": "numeric_input",
-      "prompt": "Complete the sequence: 31, 33, 35, 37, __.",
-      "options": [],
-      "answer": "39",
-      "workedSolution": "The sequence increases by 2 each time, so the next number is 39.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "39",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "next_term"
-      ],
-      "representation": "numeric sequence",
-      "distinctnessNote": "Finds the next term in a regular increasing or decreasing sequence.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_gp_05",
-      "variantFamilyId": "vf_p1_sequences_l04_gp_05",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
-      "format": "numeric_input",
-      "prompt": "Complete the sequence: 38, 37, 36, 35, __.",
-      "options": [],
-      "answer": "34",
-      "workedSolution": "The sequence decreases by 1 each time, so the next number is 34.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "34",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "next_term"
-      ],
-      "representation": "numeric sequence",
-      "distinctnessNote": "Finds the next term in a regular increasing or decreasing sequence.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_gp_06",
-      "variantFamilyId": "vf_p1_sequences_l04_gp_06",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
-      "format": "numeric_input",
-      "prompt": "Find the missing number: 39, 38, __, 36.",
-      "options": [],
-      "answer": "37",
-      "workedSolution": "The sequence decreases by 1 each time. The missing number is 37.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "37",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "missing_middle_term"
-      ],
-      "representation": "incomplete sequence",
-      "distinctnessNote": "Finds a missing middle term.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_gp_07",
-      "variantFamilyId": "vf_p1_sequences_l04_gp_07",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
-      "format": "numeric_input",
-      "prompt": "Find the missing number: 32, 34, __, 38.",
-      "options": [],
-      "answer": "36",
-      "workedSolution": "The sequence increases by 2 each time. The missing number is 36.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "36",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "missing_middle_term"
-      ],
-      "representation": "incomplete sequence",
-      "distinctnessNote": "Finds a missing middle term.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_gp_08",
-      "variantFamilyId": "vf_p1_sequences_l04_gp_08",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
-      "format": "numeric_input",
-      "prompt": "Find the missing number: 31, 34, __, 40.",
-      "options": [],
-      "answer": "37",
-      "workedSolution": "The sequence increases by 3 each time. The missing number is 37.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "37",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "missing_middle_term"
-      ],
-      "representation": "incomplete sequence",
-      "distinctnessNote": "Finds a missing middle term.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_gp_09",
-      "variantFamilyId": "vf_p1_sequences_l04_gp_09",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
-      "format": "numeric_input",
-      "prompt": "Find the missing number: 39, 37, __, 33.",
-      "options": [],
-      "answer": "35",
-      "workedSolution": "The sequence decreases by 2 each time. The missing number is 35.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "35",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "missing_middle_term"
-      ],
-      "representation": "incomplete sequence",
-      "distinctnessNote": "Finds a missing middle term.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_gp_10",
-      "variantFamilyId": "vf_p1_sequences_l04_gp_10",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
-      "format": "numeric_input",
-      "prompt": "Find the missing number: 34, 35, __, 37.",
-      "options": [],
-      "answer": "36",
-      "workedSolution": "The sequence increases by 1 each time. The missing number is 36.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "36",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "missing_middle_term"
-      ],
-      "representation": "incomplete sequence",
-      "distinctnessNote": "Finds a missing middle term.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_gp_11",
-      "variantFamilyId": "vf_p1_sequences_l04_gp_11",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
-      "format": "single_choice",
-      "prompt": "Look at 33, 34, 35, 36. Which rule describes the pattern?",
-      "options": [
-        {
-          "id": "a",
-          "label": "add 1"
-        },
-        {
-          "id": "b",
-          "label": "subtract 1"
-        },
-        {
-          "id": "c",
-          "label": "add 2"
-        }
-      ],
-      "answer": "a",
-      "workedSolution": "Each number increases by 1. The rule is add 1.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "exact_choice",
-        "canonicalAnswer": "a",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "identify_pattern_rule"
-      ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the constant change between terms.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_gp_12",
-      "variantFamilyId": "vf_p1_sequences_l04_gp_12",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
-      "format": "single_choice",
-      "prompt": "Look at 31, 33, 35, 37. Which rule describes the pattern?",
-      "options": [
-        {
-          "id": "a",
-          "label": "add 2"
-        },
-        {
-          "id": "b",
-          "label": "subtract 2"
-        },
-        {
-          "id": "c",
-          "label": "add 3"
-        }
-      ],
-      "answer": "a",
-      "workedSolution": "Each number increases by 2. The rule is add 2.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "exact_choice",
-        "canonicalAnswer": "a",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "identify_pattern_rule"
-      ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the constant change between terms.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_gp_13",
-      "variantFamilyId": "vf_p1_sequences_l04_gp_13",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
-      "format": "single_choice",
-      "prompt": "Look at 40, 37, 34, 31. Which rule describes the pattern?",
-      "options": [
-        {
-          "id": "a",
-          "label": "subtract 3"
-        },
-        {
-          "id": "b",
-          "label": "add 3"
-        },
-        {
-          "id": "c",
-          "label": "subtract 4"
-        }
-      ],
-      "answer": "a",
-      "workedSolution": "Each number decreases by 3. The rule is subtract 3.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "exact_choice",
-        "canonicalAnswer": "a",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "identify_pattern_rule"
-      ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the constant change between terms.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_gp_14",
-      "variantFamilyId": "vf_p1_sequences_l04_gp_14",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
-      "format": "single_choice",
-      "prompt": "Look at 31, 33, 35, 37. Which rule describes the pattern?",
-      "options": [
-        {
-          "id": "a",
-          "label": "add 2"
-        },
-        {
-          "id": "b",
-          "label": "subtract 2"
-        },
-        {
-          "id": "c",
-          "label": "add 3"
-        }
-      ],
-      "answer": "a",
-      "workedSolution": "Each number increases by 2. The rule is add 2.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "exact_choice",
-        "canonicalAnswer": "a",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "identify_pattern_rule"
-      ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the constant change between terms.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_gp_15",
-      "variantFamilyId": "vf_p1_sequences_l04_gp_15",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
-      "format": "single_choice",
-      "prompt": "Look at 35, 36, 37, 38. Which rule describes the pattern?",
-      "options": [
-        {
-          "id": "a",
-          "label": "add 1"
-        },
-        {
-          "id": "b",
-          "label": "subtract 1"
-        },
-        {
-          "id": "c",
-          "label": "add 2"
-        }
-      ],
-      "answer": "a",
-      "workedSolution": "Each number increases by 1. The rule is add 1.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "exact_choice",
-        "canonicalAnswer": "a",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "identify_pattern_rule"
-      ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the constant change between terms.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_gp_16",
-      "variantFamilyId": "vf_p1_sequences_l04_gp_16",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
-      "format": "numeric_input",
-      "prompt": "A number track shows 34, 35, 36, 37. What number comes next if the same pattern continues?",
-      "options": [],
-      "answer": "38",
-      "workedSolution": "The pattern goes up by 1, so the next number is 38.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "38",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "context_sequence"
-      ],
-      "representation": "contextual number pattern",
-      "distinctnessNote": "Transfers a growing or decreasing pattern to a familiar display.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_gp_17",
-      "variantFamilyId": "vf_p1_sequences_l04_gp_17",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
-      "format": "numeric_input",
-      "prompt": "A set of page numbers shows 39, 37, 35, 33. What number comes next if the same pattern continues?",
+      "prompt": "Complete the sequence: 39, 37, 35, 33, __.",
       "options": [],
       "answer": "31",
-      "workedSolution": "The pattern goes down by 2, so the next number is 31.",
+      "workedSolution": "The pattern decreases by 2 each time, so the next number is 31.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1009,10 +119,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "context_sequence"
+        "next_term"
       ],
-      "representation": "contextual number pattern",
-      "distinctnessNote": "Transfers a growing or decreasing pattern to a familiar display.",
+      "representation": "numeric sequence",
+      "distinctnessNote": "Finds the next term in a regular sequence.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -1042,16 +152,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_gp_18",
-      "variantFamilyId": "vf_p1_sequences_l04_gp_18",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_gp_03",
+      "variantFamilyId": "vf_p1_sequences_l04_gp_03",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "A row of seat labels shows 31, 34, 37, 40. What number comes next if the same pattern continues?",
+      "prompt": "Complete the sequence: 31, 34, 37, 40, __.",
       "options": [],
       "answer": "43",
-      "workedSolution": "The pattern goes up by 3, so the next number is 43.",
+      "workedSolution": "The pattern increases by 3 each time, so the next number is 43.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1064,10 +174,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "context_sequence"
+        "next_term"
       ],
-      "representation": "contextual number pattern",
-      "distinctnessNote": "Transfers a growing or decreasing pattern to a familiar display.",
+      "representation": "numeric sequence",
+      "distinctnessNote": "Finds the next term in a regular sequence.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -1097,16 +207,796 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_gp_19",
-      "variantFamilyId": "vf_p1_sequences_l04_gp_19",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_gp_04",
+      "variantFamilyId": "vf_p1_sequences_l04_gp_04",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "A score board shows 32, 34, 36, 38. What number comes next if the same pattern continues?",
+      "prompt": "Complete the sequence: 39, 37, 35, 33, __.",
+      "options": [],
+      "answer": "31",
+      "workedSolution": "The pattern decreases by 2 each time, so the next number is 31.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "31",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "next_term"
+      ],
+      "representation": "numeric sequence",
+      "distinctnessNote": "Finds the next term in a regular sequence.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_gp_05",
+      "variantFamilyId": "vf_p1_sequences_l04_gp_05",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
+      "format": "numeric_input",
+      "prompt": "Complete the sequence: 33, 34, 35, 36, __.",
+      "options": [],
+      "answer": "37",
+      "workedSolution": "The pattern increases by 1 each time, so the next number is 37.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "37",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "next_term"
+      ],
+      "representation": "numeric sequence",
+      "distinctnessNote": "Finds the next term in a regular sequence.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_gp_06",
+      "variantFamilyId": "vf_p1_sequences_l04_gp_06",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
+      "format": "numeric_input",
+      "prompt": "Find the missing middle number: 36, 37, __, 39.",
+      "options": [],
+      "answer": "38",
+      "workedSolution": "The sequence increases by 1; the missing term is 38.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "38",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "missing_middle_term"
+      ],
+      "representation": "incomplete sequence",
+      "distinctnessNote": "Finds a missing middle term.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_gp_07",
+      "variantFamilyId": "vf_p1_sequences_l04_gp_07",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
+      "format": "numeric_input",
+      "prompt": "Find the missing middle number: 39, 37, __, 33.",
+      "options": [],
+      "answer": "35",
+      "workedSolution": "The sequence decreases by 2; the missing term is 35.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "35",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "missing_middle_term"
+      ],
+      "representation": "incomplete sequence",
+      "distinctnessNote": "Finds a missing middle term.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_gp_08",
+      "variantFamilyId": "vf_p1_sequences_l04_gp_08",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
+      "format": "numeric_input",
+      "prompt": "Find the missing middle number: 31, 34, __, 40.",
+      "options": [],
+      "answer": "37",
+      "workedSolution": "The sequence increases by 3; the missing term is 37.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "37",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "missing_middle_term"
+      ],
+      "representation": "incomplete sequence",
+      "distinctnessNote": "Finds a missing middle term.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_gp_09",
+      "variantFamilyId": "vf_p1_sequences_l04_gp_09",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
+      "format": "numeric_input",
+      "prompt": "Find the missing middle number: 39, 37, __, 33.",
+      "options": [],
+      "answer": "35",
+      "workedSolution": "The sequence decreases by 2; the missing term is 35.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "35",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "missing_middle_term"
+      ],
+      "representation": "incomplete sequence",
+      "distinctnessNote": "Finds a missing middle term.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_gp_10",
+      "variantFamilyId": "vf_p1_sequences_l04_gp_10",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
+      "format": "numeric_input",
+      "prompt": "Find the missing middle number: 32, 33, __, 35.",
+      "options": [],
+      "answer": "34",
+      "workedSolution": "The sequence increases by 1; the missing term is 34.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "34",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "missing_middle_term"
+      ],
+      "representation": "incomplete sequence",
+      "distinctnessNote": "Finds a missing middle term.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_gp_11",
+      "variantFamilyId": "vf_p1_sequences_l04_gp_11",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
+      "format": "single_choice",
+      "prompt": "A number pattern begins 35, 36, 37, 38. Which rule describes it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "add 1"
+        },
+        {
+          "id": "b",
+          "label": "subtract 1"
+        },
+        {
+          "id": "c",
+          "label": "add 2"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The sequence goes up by 1 each time. The rule is add 1.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "identify_pattern_rule"
+      ],
+      "representation": "rule selection",
+      "distinctnessNote": "Identifies the repeated change between terms.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_gp_12",
+      "variantFamilyId": "vf_p1_sequences_l04_gp_12",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
+      "format": "single_choice",
+      "prompt": "A number pattern begins 39, 37, 35, 33. Which rule describes it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "subtract 2"
+        },
+        {
+          "id": "b",
+          "label": "add 2"
+        },
+        {
+          "id": "c",
+          "label": "subtract 3"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The sequence goes down by 2 each time. The rule is subtract 2.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "identify_pattern_rule"
+      ],
+      "representation": "rule selection",
+      "distinctnessNote": "Identifies the repeated change between terms.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_gp_13",
+      "variantFamilyId": "vf_p1_sequences_l04_gp_13",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
+      "format": "single_choice",
+      "prompt": "A number pattern begins 31, 34, 37, 40. Which rule describes it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "add 3"
+        },
+        {
+          "id": "b",
+          "label": "subtract 3"
+        },
+        {
+          "id": "c",
+          "label": "add 4"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The sequence goes up by 3 each time. The rule is add 3.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "identify_pattern_rule"
+      ],
+      "representation": "rule selection",
+      "distinctnessNote": "Identifies the repeated change between terms.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_gp_14",
+      "variantFamilyId": "vf_p1_sequences_l04_gp_14",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
+      "format": "single_choice",
+      "prompt": "A number pattern begins 39, 37, 35, 33. Which rule describes it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "subtract 2"
+        },
+        {
+          "id": "b",
+          "label": "add 2"
+        },
+        {
+          "id": "c",
+          "label": "subtract 3"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The sequence goes down by 2 each time. The rule is subtract 2.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "identify_pattern_rule"
+      ],
+      "representation": "rule selection",
+      "distinctnessNote": "Identifies the repeated change between terms.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_gp_15",
+      "variantFamilyId": "vf_p1_sequences_l04_gp_15",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
+      "format": "single_choice",
+      "prompt": "A number pattern begins 31, 32, 33, 34. Which rule describes it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "add 1"
+        },
+        {
+          "id": "b",
+          "label": "subtract 1"
+        },
+        {
+          "id": "c",
+          "label": "add 2"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The sequence goes up by 1 each time. The rule is add 1.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "identify_pattern_rule"
+      ],
+      "representation": "rule selection",
+      "distinctnessNote": "Identifies the repeated change between terms.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_gp_16",
+      "variantFamilyId": "vf_p1_sequences_l04_gp_16",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
+      "format": "numeric_input",
+      "prompt": "A number track displays 37, 36, 35, 34. What number should come next?",
+      "options": [],
+      "answer": "33",
+      "workedSolution": "The displayed pattern decreases by 1, so the next number is 33.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "33",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_sequence"
+      ],
+      "representation": "contextual number pattern",
+      "distinctnessNote": "Transfers sequence reasoning to a familiar display.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_gp_17",
+      "variantFamilyId": "vf_p1_sequences_l04_gp_17",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
+      "format": "numeric_input",
+      "prompt": "A page-number strip displays 32, 34, 36, 38. What number should come next?",
       "options": [],
       "answer": "40",
-      "workedSolution": "The pattern goes up by 2, so the next number is 40.",
+      "workedSolution": "The displayed pattern increases by 2, so the next number is 40.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1122,7 +1012,7 @@
         "context_sequence"
       ],
       "representation": "contextual number pattern",
-      "distinctnessNote": "Transfers a growing or decreasing pattern to a familiar display.",
+      "distinctnessNote": "Transfers sequence reasoning to a familiar display.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -1152,16 +1042,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_gp_20",
-      "variantFamilyId": "vf_p1_sequences_l04_gp_20",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_gp_18",
+      "variantFamilyId": "vf_p1_sequences_l04_gp_18",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "A collection chart shows 35, 34, 33, 32. What number comes next if the same pattern continues?",
+      "prompt": "A seat-label row displays 40, 37, 34, 31. What number should come next?",
       "options": [],
-      "answer": "31",
-      "workedSolution": "The pattern goes down by 1, so the next number is 31.",
+      "answer": "28",
+      "workedSolution": "The displayed pattern decreases by 3, so the next number is 28.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1170,14 +1060,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "31",
+        "canonicalAnswer": "28",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
         "context_sequence"
       ],
       "representation": "contextual number pattern",
-      "distinctnessNote": "Transfers a growing or decreasing pattern to a familiar display.",
+      "distinctnessNote": "Transfers sequence reasoning to a familiar display.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -1207,16 +1097,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_ic_01",
-      "variantFamilyId": "vf_p1_sequences_l04_ic_01",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_gp_19",
+      "variantFamilyId": "vf_p1_sequences_l04_gp_19",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "What is the next term in 36, 35, 34, 33, __?",
+      "prompt": "A score board displays 32, 34, 36, 38. What number should come next?",
       "options": [],
-      "answer": "32",
-      "workedSolution": "The pattern subtracts 1 each time, so the next term is 32.",
+      "answer": "40",
+      "workedSolution": "The displayed pattern increases by 2, so the next number is 40.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1225,14 +1115,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "32",
+        "canonicalAnswer": "40",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "next_term"
+        "context_sequence"
       ],
-      "representation": "numeric sequence",
-      "distinctnessNote": "Independently finds the next term.",
+      "representation": "contextual number pattern",
+      "distinctnessNote": "Transfers sequence reasoning to a familiar display.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -1241,7 +1131,7 @@
         "contextFamiliarity": 2,
         "reasoningDemand": 2,
         "languageLoad": 2,
-        "scaffolding": 1,
+        "scaffolding": 4,
         "transferDemand": 2
       },
       "curriculumReviewStatus": "pending",
@@ -1262,16 +1152,71 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_ic_02",
-      "variantFamilyId": "vf_p1_sequences_l04_ic_02",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_gp_20",
+      "variantFamilyId": "vf_p1_sequences_l04_gp_20",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
+      "format": "numeric_input",
+      "prompt": "A collection chart displays 39, 38, 37, 36. What number should come next?",
+      "options": [],
+      "answer": "35",
+      "workedSolution": "The displayed pattern decreases by 1, so the next number is 35.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "35",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_sequence"
+      ],
+      "representation": "contextual number pattern",
+      "distinctnessNote": "Transfers sequence reasoning to a familiar display.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_ic_01",
+      "variantFamilyId": "vf_p1_sequences_l04_ic_01",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "What is the next term in 31, 33, 35, 37, __?",
+      "prompt": "What is the next term in this sequence: 35, 36, 37, 38, __?",
       "options": [],
       "answer": "39",
-      "workedSolution": "The pattern adds 2 each time, so the next term is 39.",
+      "workedSolution": "The pattern increases by 1 each time, so the next number is 39.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1317,16 +1262,71 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_ic_02",
+      "variantFamilyId": "vf_p1_sequences_l04_ic_02",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "What is the next term in this sequence: 39, 37, 35, 33, __?",
+      "options": [],
+      "answer": "31",
+      "workedSolution": "The pattern decreases by 2 each time, so the next number is 31.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "31",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "next_term"
+      ],
+      "representation": "numeric sequence",
+      "distinctnessNote": "Independently finds the next term.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_ic_03",
       "variantFamilyId": "vf_p1_sequences_l04_ic_03",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "What is the next term in 31, 34, 37, 40, __?",
+      "prompt": "What is the next term in this sequence: 31, 34, 37, 40, __?",
       "options": [],
       "answer": "43",
-      "workedSolution": "The pattern adds 3 each time, so the next term is 43.",
+      "workedSolution": "The pattern increases by 3 each time, so the next number is 43.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1372,16 +1372,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_ic_04",
       "variantFamilyId": "vf_p1_sequences_l04_ic_04",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "What is the next term in 40, 38, 36, 34, __?",
+      "prompt": "What is the next term in this sequence: 39, 37, 35, 33, __?",
       "options": [],
-      "answer": "32",
-      "workedSolution": "The pattern subtracts 2 each time, so the next term is 32.",
+      "answer": "31",
+      "workedSolution": "The pattern decreases by 2 each time, so the next number is 31.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1390,7 +1390,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "32",
+        "canonicalAnswer": "31",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1427,16 +1427,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_ic_05",
       "variantFamilyId": "vf_p1_sequences_l04_ic_05",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "What is the next term in 31, 32, 33, 34, __?",
+      "prompt": "What is the next term in this sequence: 31, 32, 33, 34, __?",
       "options": [],
       "answer": "35",
-      "workedSolution": "The pattern adds 1 each time, so the next term is 35.",
+      "workedSolution": "The pattern increases by 1 each time, so the next number is 35.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1482,16 +1482,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_ic_06",
       "variantFamilyId": "vf_p1_sequences_l04_ic_06",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the sequence: 36, __, 38, 39.",
+      "prompt": "Complete the number pattern: 34, __, 36, 37.",
       "options": [],
-      "answer": "37",
-      "workedSolution": "The pattern increases by 1. The missing term is 37.",
+      "answer": "35",
+      "workedSolution": "The sequence increases by 1; the missing term is 35.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1500,14 +1500,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "37",
+        "canonicalAnswer": "35",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
         "missing_term"
       ],
       "representation": "incomplete sequence",
-      "distinctnessNote": "Finds a missing second term.",
+      "distinctnessNote": "Finds a missing second term independently.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -1537,71 +1537,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_ic_07",
       "variantFamilyId": "vf_p1_sequences_l04_ic_07",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the sequence: 32, __, 36, 38.",
-      "options": [],
-      "answer": "34",
-      "workedSolution": "The pattern increases by 2. The missing term is 34.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "34",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "missing_term"
-      ],
-      "representation": "incomplete sequence",
-      "distinctnessNote": "Finds a missing second term.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_ic_08",
-      "variantFamilyId": "vf_p1_sequences_l04_ic_08",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Complete the sequence: 40, __, 34, 31.",
+      "prompt": "Complete the number pattern: 39, __, 35, 33.",
       "options": [],
       "answer": "37",
-      "workedSolution": "The pattern decreases by 3. The missing term is 37.",
+      "workedSolution": "The sequence decreases by 2; the missing term is 37.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1617,7 +1562,7 @@
         "missing_term"
       ],
       "representation": "incomplete sequence",
-      "distinctnessNote": "Finds a missing second term.",
+      "distinctnessNote": "Finds a missing second term independently.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -1647,16 +1592,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_ic_09",
-      "variantFamilyId": "vf_p1_sequences_l04_ic_09",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_ic_08",
+      "variantFamilyId": "vf_p1_sequences_l04_ic_08",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the sequence: 32, __, 36, 38.",
+      "prompt": "Complete the number pattern: 31, __, 37, 40.",
       "options": [],
       "answer": "34",
-      "workedSolution": "The pattern increases by 2. The missing term is 34.",
+      "workedSolution": "The sequence increases by 3; the missing term is 34.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1672,7 +1617,7 @@
         "missing_term"
       ],
       "representation": "incomplete sequence",
-      "distinctnessNote": "Finds a missing second term.",
+      "distinctnessNote": "Finds a missing second term independently.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -1702,16 +1647,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_ic_10",
-      "variantFamilyId": "vf_p1_sequences_l04_ic_10",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_ic_09",
+      "variantFamilyId": "vf_p1_sequences_l04_ic_09",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the sequence: 32, __, 34, 35.",
+      "prompt": "Complete the number pattern: 39, __, 35, 33.",
       "options": [],
-      "answer": "33",
-      "workedSolution": "The pattern increases by 1. The missing term is 33.",
+      "answer": "37",
+      "workedSolution": "The sequence decreases by 2; the missing term is 37.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1720,14 +1665,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "33",
+        "canonicalAnswer": "37",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
         "missing_term"
       ],
       "representation": "incomplete sequence",
-      "distinctnessNote": "Finds a missing second term.",
+      "distinctnessNote": "Finds a missing second term independently.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -1757,13 +1702,68 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_ic_10",
+      "variantFamilyId": "vf_p1_sequences_l04_ic_10",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Complete the number pattern: 36, __, 38, 39.",
+      "options": [],
+      "answer": "37",
+      "workedSolution": "The sequence increases by 1; the missing term is 37.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "37",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "missing_term"
+      ],
+      "representation": "incomplete sequence",
+      "distinctnessNote": "Finds a missing second term independently.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_ic_11",
       "variantFamilyId": "vf_p1_sequences_l04_ic_11",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in 31, 32, 33, 34?",
+      "prompt": "Which change is repeated in this sequence: 33, 34, 35, 36?",
       "options": [
         {
           "id": "a",
@@ -1775,11 +1775,11 @@
         },
         {
           "id": "c",
-          "label": "add 3"
+          "label": "add 2"
         }
       ],
       "answer": "a",
-      "workedSolution": "The difference between neighbouring terms is 1, and the sequence goes up.",
+      "workedSolution": "The sequence goes up by 1 each time. The rule is add 1.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1825,13 +1825,13 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_ic_12",
       "variantFamilyId": "vf_p1_sequences_l04_ic_12",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in 40, 38, 36, 34?",
+      "prompt": "Which change is repeated in this sequence: 39, 37, 35, 33?",
       "options": [
         {
           "id": "a",
@@ -1843,11 +1843,11 @@
         },
         {
           "id": "c",
-          "label": "subtract 4"
+          "label": "subtract 3"
         }
       ],
       "answer": "a",
-      "workedSolution": "The difference between neighbouring terms is 2, and the sequence goes down.",
+      "workedSolution": "The sequence goes down by 2 each time. The rule is subtract 2.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1893,13 +1893,13 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_ic_13",
       "variantFamilyId": "vf_p1_sequences_l04_ic_13",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in 31, 34, 37, 40?",
+      "prompt": "Which change is repeated in this sequence: 31, 34, 37, 40?",
       "options": [
         {
           "id": "a",
@@ -1908,74 +1908,6 @@
         {
           "id": "b",
           "label": "subtract 3"
-        },
-        {
-          "id": "c",
-          "label": "add 5"
-        }
-      ],
-      "answer": "a",
-      "workedSolution": "The difference between neighbouring terms is 3, and the sequence goes up.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "exact_choice",
-        "canonicalAnswer": "a",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "pattern_rule"
-      ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change without hints.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_ic_14",
-      "variantFamilyId": "vf_p1_sequences_l04_ic_14",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "single_choice",
-      "prompt": "Which change is repeated in 31, 33, 35, 37?",
-      "options": [
-        {
-          "id": "a",
-          "label": "add 2"
-        },
-        {
-          "id": "b",
-          "label": "subtract 2"
         },
         {
           "id": "c",
@@ -1983,7 +1915,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The difference between neighbouring terms is 2, and the sequence goes up.",
+      "workedSolution": "The sequence goes up by 3 each time. The rule is add 3.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2029,21 +1961,21 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_ic_15",
-      "variantFamilyId": "vf_p1_sequences_l04_ic_15",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_ic_14",
+      "variantFamilyId": "vf_p1_sequences_l04_ic_14",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in 38, 37, 36, 35?",
+      "prompt": "Which change is repeated in this sequence: 39, 37, 35, 33?",
       "options": [
         {
           "id": "a",
-          "label": "subtract 1"
+          "label": "subtract 2"
         },
         {
           "id": "b",
-          "label": "add 1"
+          "label": "add 2"
         },
         {
           "id": "c",
@@ -2051,7 +1983,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The difference between neighbouring terms is 1, and the sequence goes down.",
+      "workedSolution": "The sequence goes down by 2 each time. The rule is subtract 2.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2097,13 +2029,81 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_ic_15",
+      "variantFamilyId": "vf_p1_sequences_l04_ic_15",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which change is repeated in this sequence: 35, 36, 37, 38?",
+      "options": [
+        {
+          "id": "a",
+          "label": "add 1"
+        },
+        {
+          "id": "b",
+          "label": "subtract 1"
+        },
+        {
+          "id": "c",
+          "label": "add 2"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The sequence goes up by 1 each time. The rule is add 1.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "pattern_rule"
+      ],
+      "representation": "rule selection",
+      "distinctnessNote": "Identifies the repeated change without hints.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_ic_16",
       "variantFamilyId": "vf_p1_sequences_l04_ic_16",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A collection chart follows 39, 38, 37, 36. What is the next number?",
+      "prompt": "The number track follows 39, 38, 37, 36. What is the next number?",
       "options": [],
       "answer": "35",
       "workedSolution": "The sequence decreases by 1, so the next number is 35.",
@@ -2152,13 +2152,13 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_ic_17",
       "variantFamilyId": "vf_p1_sequences_l04_ic_17",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A line of house numbers follows 32, 34, 36, 38. What is the next number?",
+      "prompt": "The page-number strip follows 32, 34, 36, 38. What is the next number?",
       "options": [],
       "answer": "40",
       "workedSolution": "The sequence increases by 2, so the next number is 40.",
@@ -2207,16 +2207,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_ic_18",
       "variantFamilyId": "vf_p1_sequences_l04_ic_18",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A bus-stop display follows 31, 34, 37, 40. What is the next number?",
+      "prompt": "The seat-label row follows 40, 37, 34, 31. What is the next number?",
       "options": [],
-      "answer": "43",
-      "workedSolution": "The sequence increases by 3, so the next number is 43.",
+      "answer": "28",
+      "workedSolution": "The sequence decreases by 3, so the next number is 28.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2225,7 +2225,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "43",
+        "canonicalAnswer": "28",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2262,16 +2262,71 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_ic_19",
       "variantFamilyId": "vf_p1_sequences_l04_ic_19",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A card sequence follows 39, 37, 35, 33. What is the next number?",
+      "prompt": "The score board follows 32, 34, 36, 38. What is the next number?",
+      "options": [],
+      "answer": "40",
+      "workedSolution": "The sequence increases by 2, so the next number is 40.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "40",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_sequence"
+      ],
+      "representation": "contextual number pattern",
+      "distinctnessNote": "Independently continues a contextual sequence.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_ic_20",
+      "variantFamilyId": "vf_p1_sequences_l04_ic_20",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "The collection chart follows 35, 34, 33, 32. What is the next number?",
       "options": [],
       "answer": "31",
-      "workedSolution": "The sequence decreases by 2, so the next number is 31.",
+      "workedSolution": "The sequence decreases by 1, so the next number is 31.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2317,68 +2372,13 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_ic_20",
-      "variantFamilyId": "vf_p1_sequences_l04_ic_20",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "A garden marker row follows 34, 35, 36, 37. What is the next number?",
-      "options": [],
-      "answer": "38",
-      "workedSolution": "The sequence increases by 1, so the next number is 38.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "38",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "context_sequence"
-      ],
-      "representation": "contextual number pattern",
-      "distinctnessNote": "Independently continues a contextual sequence.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_tr_01",
       "variantFamilyId": "vf_p1_sequences_l04_tr_01",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "On a set of page numbers, the labels are 33, 34, 35, 36. What label should come next?",
+      "prompt": "On a number track, the labels are 33, 34, 35, 36. What label should come next?",
       "options": [],
       "answer": "37",
       "workedSolution": "The labels go up by 1, so the next label is 37.",
@@ -2397,7 +2397,7 @@
         "context_label_sequence"
       ],
       "representation": "label sequence",
-      "distinctnessNote": "Applies a numerical pattern to a practical labelling context.",
+      "distinctnessNote": "Applies a number pattern to a practical labelling context.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -2427,16 +2427,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_tr_02",
       "variantFamilyId": "vf_p1_sequences_l04_tr_02",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "On a row of seat labels, the labels are 31, 33, 35, 37. What label should come next?",
+      "prompt": "On a page-number strip, the labels are 39, 37, 35, 33. What label should come next?",
       "options": [],
-      "answer": "39",
-      "workedSolution": "The labels go up by 2, so the next label is 39.",
+      "answer": "31",
+      "workedSolution": "The labels go down by 2, so the next label is 31.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2445,14 +2445,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "39",
+        "canonicalAnswer": "31",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
         "context_label_sequence"
       ],
       "representation": "label sequence",
-      "distinctnessNote": "Applies a numerical pattern to a practical labelling context.",
+      "distinctnessNote": "Applies a number pattern to a practical labelling context.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -2482,16 +2482,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_tr_03",
       "variantFamilyId": "vf_p1_sequences_l04_tr_03",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "On a score board, the labels are 40, 37, 34, 31. What label should come next?",
+      "prompt": "On a seat-label row, the labels are 31, 34, 37, 40. What label should come next?",
       "options": [],
-      "answer": "28",
-      "workedSolution": "The labels go down by 3, so the next label is 28.",
+      "answer": "43",
+      "workedSolution": "The labels go up by 3, so the next label is 43.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2500,14 +2500,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "28",
+        "canonicalAnswer": "43",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
         "context_label_sequence"
       ],
       "representation": "label sequence",
-      "distinctnessNote": "Applies a numerical pattern to a practical labelling context.",
+      "distinctnessNote": "Applies a number pattern to a practical labelling context.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -2537,16 +2537,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_tr_04",
       "variantFamilyId": "vf_p1_sequences_l04_tr_04",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "On a collection chart, the labels are 31, 33, 35, 37. What label should come next?",
+      "prompt": "On a score board, the labels are 39, 37, 35, 33. What label should come next?",
       "options": [],
-      "answer": "39",
-      "workedSolution": "The labels go up by 2, so the next label is 39.",
+      "answer": "31",
+      "workedSolution": "The labels go down by 2, so the next label is 31.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2555,14 +2555,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "39",
+        "canonicalAnswer": "31",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
         "context_label_sequence"
       ],
       "representation": "label sequence",
-      "distinctnessNote": "Applies a numerical pattern to a practical labelling context.",
+      "distinctnessNote": "Applies a number pattern to a practical labelling context.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -2592,13 +2592,13 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_tr_05",
       "variantFamilyId": "vf_p1_sequences_l04_tr_05",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "On a line of house numbers, the labels are 35, 36, 37, 38. What label should come next?",
+      "prompt": "On a collection chart, the labels are 35, 36, 37, 38. What label should come next?",
       "options": [],
       "answer": "39",
       "workedSolution": "The labels go up by 1, so the next label is 39.",
@@ -2617,7 +2617,7 @@
         "context_label_sequence"
       ],
       "representation": "label sequence",
-      "distinctnessNote": "Applies a numerical pattern to a practical labelling context.",
+      "distinctnessNote": "Applies a number pattern to a practical labelling context.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -2647,16 +2647,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_tr_06",
       "variantFamilyId": "vf_p1_sequences_l04_tr_06",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 34, 35, __, 37. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 32, 33, __, 35. What number belongs in the gap?",
       "options": [],
-      "answer": "36",
-      "workedSolution": "The strip counts forwards by 1; the missing number is 36.",
+      "answer": "34",
+      "workedSolution": "The sequence increases by 1; the missing term is 34.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2665,7 +2665,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "36",
+        "canonicalAnswer": "34",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2702,7 +2702,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_tr_07",
       "variantFamilyId": "vf_p1_sequences_l04_tr_07",
       "purpose": "transfer",
@@ -2711,7 +2711,7 @@
       "prompt": "A number strip has a gap: 39, 37, __, 33. What number belongs in the gap?",
       "options": [],
       "answer": "35",
-      "workedSolution": "The strip counts backwards by 2; the missing number is 35.",
+      "workedSolution": "The sequence decreases by 2; the missing term is 35.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2757,7 +2757,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_tr_08",
       "variantFamilyId": "vf_p1_sequences_l04_tr_08",
       "purpose": "transfer",
@@ -2766,7 +2766,7 @@
       "prompt": "A number strip has a gap: 31, 34, __, 40. What number belongs in the gap?",
       "options": [],
       "answer": "37",
-      "workedSolution": "The strip counts forwards by 3; the missing number is 37.",
+      "workedSolution": "The sequence increases by 3; the missing term is 37.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2812,16 +2812,71 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_tr_09",
       "variantFamilyId": "vf_p1_sequences_l04_tr_09",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 32, 34, __, 38. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 39, 37, __, 33. What number belongs in the gap?",
+      "options": [],
+      "answer": "35",
+      "workedSolution": "The sequence decreases by 2; the missing term is 35.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "35",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_missing_term"
+      ],
+      "representation": "number strip",
+      "distinctnessNote": "Finds a missing term on a number strip.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_tr_10",
+      "variantFamilyId": "vf_p1_sequences_l04_tr_10",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A number strip has a gap: 34, 35, __, 37. What number belongs in the gap?",
       "options": [],
       "answer": "36",
-      "workedSolution": "The strip counts forwards by 2; the missing number is 36.",
+      "workedSolution": "The sequence increases by 1; the missing term is 36.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2867,84 +2922,29 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_tr_10",
-      "variantFamilyId": "vf_p1_sequences_l04_tr_10",
-      "purpose": "transfer",
-      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
-      "format": "numeric_input",
-      "prompt": "A number strip has a gap: 35, 34, __, 32. What number belongs in the gap?",
-      "options": [],
-      "answer": "33",
-      "workedSolution": "The strip counts backwards by 1; the missing number is 33.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "33",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "context_missing_term"
-      ],
-      "representation": "number strip",
-      "distinctnessNote": "Finds a missing term on a number strip.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 3,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_tr_11",
       "variantFamilyId": "vf_p1_sequences_l04_tr_11",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence is 36, 35, 34, 33. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 31, 32, 33, 34. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
-          "label": "subtract 1"
-        },
-        {
-          "id": "b",
           "label": "add 1"
         },
         {
+          "id": "b",
+          "label": "subtract 1"
+        },
+        {
           "id": "c",
-          "label": "subtract 2"
+          "label": "add 2"
         }
       ],
       "answer": "a",
-      "workedSolution": "The pattern decreases by 1, so the instruction is subtract 1.",
+      "workedSolution": "The sequence goes up by 1 each time. The rule is add 1.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2990,29 +2990,29 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_tr_12",
       "variantFamilyId": "vf_p1_sequences_l04_tr_12",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence is 31, 33, 35, 37. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 39, 37, 35, 33. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
-          "label": "add 2"
-        },
-        {
-          "id": "b",
           "label": "subtract 2"
         },
         {
+          "id": "b",
+          "label": "add 2"
+        },
+        {
           "id": "c",
-          "label": "add 3"
+          "label": "subtract 3"
         }
       ],
       "answer": "a",
-      "workedSolution": "The pattern increases by 2, so the instruction is add 2.",
+      "workedSolution": "The sequence goes down by 2 each time. The rule is subtract 2.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3058,13 +3058,13 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_tr_13",
       "variantFamilyId": "vf_p1_sequences_l04_tr_13",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence is 31, 34, 37, 40. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 31, 34, 37, 40. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -3080,7 +3080,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The pattern increases by 3, so the instruction is add 3.",
+      "workedSolution": "The sequence goes up by 3 each time. The rule is add 3.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3126,13 +3126,13 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_tr_14",
       "variantFamilyId": "vf_p1_sequences_l04_tr_14",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence is 40, 38, 36, 34. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 39, 37, 35, 33. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -3148,7 +3148,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The pattern decreases by 2, so the instruction is subtract 2.",
+      "workedSolution": "The sequence goes down by 2 each time. The rule is subtract 2.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3194,13 +3194,13 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_tr_15",
       "variantFamilyId": "vf_p1_sequences_l04_tr_15",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence is 31, 32, 33, 34. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 33, 34, 35, 36. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -3216,7 +3216,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The pattern increases by 1, so the instruction is add 1.",
+      "workedSolution": "The sequence goes up by 1 each time. The rule is add 1.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3262,16 +3262,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_tr_16",
       "variantFamilyId": "vf_p1_sequences_l04_tr_16",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A display of numbered cards shows 36, 37, 38, 39. Which number card should be placed next?",
+      "prompt": "A display of numbered cards shows 35, 34, 33, 32. Which number card should be placed next?",
       "options": [],
-      "answer": "40",
-      "workedSolution": "The cards follow a increasing pattern of 1, so 40 comes next.",
+      "answer": "31",
+      "workedSolution": "The cards follow a decreasing pattern of 1, so 31 comes next.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3280,7 +3280,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "40",
+        "canonicalAnswer": "31",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3317,7 +3317,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_tr_17",
       "variantFamilyId": "vf_p1_sequences_l04_tr_17",
       "purpose": "transfer",
@@ -3372,7 +3372,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_tr_18",
       "variantFamilyId": "vf_p1_sequences_l04_tr_18",
       "purpose": "transfer",
@@ -3427,7 +3427,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_tr_19",
       "variantFamilyId": "vf_p1_sequences_l04_tr_19",
       "purpose": "transfer",
@@ -3482,16 +3482,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_tr_20",
       "variantFamilyId": "vf_p1_sequences_l04_tr_20",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A display of numbered cards shows 32, 33, 34, 35. Which number card should be placed next?",
+      "prompt": "A display of numbered cards shows 37, 36, 35, 34. Which number card should be placed next?",
       "options": [],
-      "answer": "36",
-      "workedSolution": "The cards follow a increasing pattern of 1, so 36 comes next.",
+      "answer": "33",
+      "workedSolution": "The cards follow a decreasing pattern of 1, so 33 comes next.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3500,7 +3500,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "36",
+        "canonicalAnswer": "33",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3537,7 +3537,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_rc_01",
       "variantFamilyId": "vf_p1_sequences_l04_rc_01",
       "purpose": "retention_check",
@@ -3546,7 +3546,7 @@
       "prompt": "After a break, continue this pattern: 31, 32, 33, 34, __.",
       "options": [],
       "answer": "35",
-      "workedSolution": "The pattern adds 1 each time. The next term is 35.",
+      "workedSolution": "The pattern increases by 1 each time, so the next number is 35.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3592,16 +3592,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_rc_02",
       "variantFamilyId": "vf_p1_sequences_l04_rc_02",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, continue this pattern: 40, 38, 36, 34, __.",
+      "prompt": "After a break, continue this pattern: 39, 37, 35, 33, __.",
       "options": [],
-      "answer": "32",
-      "workedSolution": "The pattern subtracts 2 each time. The next term is 32.",
+      "answer": "31",
+      "workedSolution": "The pattern decreases by 2 each time, so the next number is 31.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3610,7 +3610,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "32",
+        "canonicalAnswer": "31",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3647,7 +3647,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_rc_03",
       "variantFamilyId": "vf_p1_sequences_l04_rc_03",
       "purpose": "retention_check",
@@ -3656,7 +3656,7 @@
       "prompt": "After a break, continue this pattern: 31, 34, 37, 40, __.",
       "options": [],
       "answer": "43",
-      "workedSolution": "The pattern adds 3 each time. The next term is 43.",
+      "workedSolution": "The pattern increases by 3 each time, so the next number is 43.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3702,16 +3702,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_rc_04",
       "variantFamilyId": "vf_p1_sequences_l04_rc_04",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, continue this pattern: 31, 33, 35, 37, __.",
+      "prompt": "After a break, continue this pattern: 39, 37, 35, 33, __.",
       "options": [],
-      "answer": "39",
-      "workedSolution": "The pattern adds 2 each time. The next term is 39.",
+      "answer": "31",
+      "workedSolution": "The pattern decreases by 2 each time, so the next number is 31.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3720,7 +3720,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "39",
+        "canonicalAnswer": "31",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3757,16 +3757,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_rc_05",
       "variantFamilyId": "vf_p1_sequences_l04_rc_05",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, continue this pattern: 38, 37, 36, 35, __.",
+      "prompt": "After a break, continue this pattern: 33, 34, 35, 36, __.",
       "options": [],
-      "answer": "34",
-      "workedSolution": "The pattern subtracts 1 each time. The next term is 34.",
+      "answer": "37",
+      "workedSolution": "The pattern increases by 1 each time, so the next number is 37.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3775,7 +3775,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "34",
+        "canonicalAnswer": "37",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3812,16 +3812,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_rc_06",
       "variantFamilyId": "vf_p1_sequences_l04_rc_06",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in 39, __, 37, 36.",
+      "prompt": "Find the missing number in this sequence: 36, __, 38, 39.",
       "options": [],
-      "answer": "38",
-      "workedSolution": "The sequence decreases by 1; the missing term is 38.",
+      "answer": "37",
+      "workedSolution": "The sequence increases by 1; the missing term is 37.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3830,7 +3830,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "38",
+        "canonicalAnswer": "37",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3867,123 +3867,13 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_rc_07",
       "variantFamilyId": "vf_p1_sequences_l04_rc_07",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in 32, __, 36, 38.",
-      "options": [],
-      "answer": "34",
-      "workedSolution": "The sequence increases by 2; the missing term is 34.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "34",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "retrieval_missing_term"
-      ],
-      "representation": "incomplete sequence",
-      "distinctnessNote": "Delayed retrieval of a missing term.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_rc_08",
-      "variantFamilyId": "vf_p1_sequences_l04_rc_08",
-      "purpose": "retention_check",
-      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Find the missing number in 31, __, 37, 40.",
-      "options": [],
-      "answer": "34",
-      "workedSolution": "The sequence increases by 3; the missing term is 34.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "34",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "retrieval_missing_term"
-      ],
-      "representation": "incomplete sequence",
-      "distinctnessNote": "Delayed retrieval of a missing term.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_rc_09",
-      "variantFamilyId": "vf_p1_sequences_l04_rc_09",
-      "purpose": "retention_check",
-      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Find the missing number in 39, __, 35, 33.",
+      "prompt": "Find the missing number in this sequence: 39, __, 35, 33.",
       "options": [],
       "answer": "37",
       "workedSolution": "The sequence decreases by 2; the missing term is 37.",
@@ -4032,16 +3922,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_rc_10",
-      "variantFamilyId": "vf_p1_sequences_l04_rc_10",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_rc_08",
+      "variantFamilyId": "vf_p1_sequences_l04_rc_08",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in 34, __, 36, 37.",
+      "prompt": "Find the missing number in this sequence: 31, __, 37, 40.",
       "options": [],
-      "answer": "35",
-      "workedSolution": "The sequence increases by 1; the missing term is 35.",
+      "answer": "34",
+      "workedSolution": "The sequence increases by 3; the missing term is 34.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4050,7 +3940,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "35",
+        "canonicalAnswer": "34",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4087,13 +3977,123 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_rc_09",
+      "variantFamilyId": "vf_p1_sequences_l04_rc_09",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Find the missing number in this sequence: 39, __, 35, 33.",
+      "options": [],
+      "answer": "37",
+      "workedSolution": "The sequence decreases by 2; the missing term is 37.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "37",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_missing_term"
+      ],
+      "representation": "incomplete sequence",
+      "distinctnessNote": "Delayed retrieval of a missing term.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_rc_10",
+      "variantFamilyId": "vf_p1_sequences_l04_rc_10",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Find the missing number in this sequence: 32, __, 34, 35.",
+      "options": [],
+      "answer": "33",
+      "workedSolution": "The sequence increases by 1; the missing term is 33.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "33",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_missing_term"
+      ],
+      "representation": "incomplete sequence",
+      "distinctnessNote": "Delayed retrieval of a missing term.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_rc_11",
       "variantFamilyId": "vf_p1_sequences_l04_rc_11",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits 33, 34, 35, 36?",
+      "prompt": "Which rule fits the sequence 35, 36, 37, 38?",
       "options": [
         {
           "id": "a",
@@ -4109,7 +4109,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The sequence goes up by 1 each time.",
+      "workedSolution": "The sequence goes up by 1 each time. The rule is add 1.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4155,29 +4155,29 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_rc_12",
       "variantFamilyId": "vf_p1_sequences_l04_rc_12",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits 31, 33, 35, 37?",
+      "prompt": "Which rule fits the sequence 39, 37, 35, 33?",
       "options": [
         {
           "id": "a",
-          "label": "add 2"
-        },
-        {
-          "id": "b",
           "label": "subtract 2"
         },
         {
+          "id": "b",
+          "label": "add 2"
+        },
+        {
           "id": "c",
-          "label": "add 3"
+          "label": "subtract 3"
         }
       ],
       "answer": "a",
-      "workedSolution": "The sequence goes up by 2 each time.",
+      "workedSolution": "The sequence goes down by 2 each time. The rule is subtract 2.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4223,29 +4223,29 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_rc_13",
       "variantFamilyId": "vf_p1_sequences_l04_rc_13",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits 40, 37, 34, 31?",
+      "prompt": "Which rule fits the sequence 31, 34, 37, 40?",
       "options": [
         {
           "id": "a",
-          "label": "subtract 3"
-        },
-        {
-          "id": "b",
           "label": "add 3"
         },
         {
+          "id": "b",
+          "label": "subtract 3"
+        },
+        {
           "id": "c",
-          "label": "subtract 4"
+          "label": "add 4"
         }
       ],
       "answer": "a",
-      "workedSolution": "The sequence goes down by 3 each time.",
+      "workedSolution": "The sequence goes up by 3 each time. The rule is add 3.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4291,29 +4291,29 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_rc_14",
       "variantFamilyId": "vf_p1_sequences_l04_rc_14",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits 31, 33, 35, 37?",
+      "prompt": "Which rule fits the sequence 39, 37, 35, 33?",
       "options": [
         {
           "id": "a",
-          "label": "add 2"
-        },
-        {
-          "id": "b",
           "label": "subtract 2"
         },
         {
+          "id": "b",
+          "label": "add 2"
+        },
+        {
           "id": "c",
-          "label": "add 3"
+          "label": "subtract 3"
         }
       ],
       "answer": "a",
-      "workedSolution": "The sequence goes up by 2 each time.",
+      "workedSolution": "The sequence goes down by 2 each time. The rule is subtract 2.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4359,13 +4359,13 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_rc_15",
       "variantFamilyId": "vf_p1_sequences_l04_rc_15",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits 35, 36, 37, 38?",
+      "prompt": "Which rule fits the sequence 31, 32, 33, 34?",
       "options": [
         {
           "id": "a",
@@ -4381,7 +4381,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The sequence goes up by 1 each time.",
+      "workedSolution": "The sequence goes up by 1 each time. The rule is add 1.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4427,16 +4427,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_rc_16",
       "variantFamilyId": "vf_p1_sequences_l04_rc_16",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A familiar a bus-stop display shows 34, 35, 36, 37. What number should come next?",
+      "prompt": "A seat-label row shows 37, 36, 35, 34. What number should come next?",
       "options": [],
-      "answer": "38",
-      "workedSolution": "The pattern increases by 1, so the next number is 38.",
+      "answer": "33",
+      "workedSolution": "The pattern decreases by 1, so the next number is 33.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4445,7 +4445,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "38",
+        "canonicalAnswer": "33",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4482,123 +4482,13 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
       "questionId": "draft_p1_sequences_l04_rc_17",
       "variantFamilyId": "vf_p1_sequences_l04_rc_17",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A familiar a card sequence shows 39, 37, 35, 33. What number should come next?",
-      "options": [],
-      "answer": "31",
-      "workedSolution": "The pattern decreases by 2, so the next number is 31.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "31",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "retrieval_context_sequence"
-      ],
-      "representation": "contextual number pattern",
-      "distinctnessNote": "Delayed retrieval in a new context.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_rc_18",
-      "variantFamilyId": "vf_p1_sequences_l04_rc_18",
-      "purpose": "retention_check",
-      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "A familiar a garden marker row shows 31, 34, 37, 40. What number should come next?",
-      "options": [],
-      "answer": "43",
-      "workedSolution": "The pattern increases by 3, so the next number is 43.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "43",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "retrieval_context_sequence"
-      ],
-      "representation": "contextual number pattern",
-      "distinctnessNote": "Delayed retrieval in a new context.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_rc_19",
-      "variantFamilyId": "vf_p1_sequences_l04_rc_19",
-      "purpose": "retention_check",
-      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "A familiar a classroom number strip shows 32, 34, 36, 38. What number should come next?",
+      "prompt": "A score board shows 32, 34, 36, 38. What number should come next?",
       "options": [],
       "answer": "40",
       "workedSolution": "The pattern increases by 2, so the next number is 40.",
@@ -4647,16 +4537,16 @@
       "requiresHumanReview": true,
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 sequence level 4: identifies and continues increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and pattern rules.",
-      "questionId": "draft_p1_sequences_l04_rc_20",
-      "variantFamilyId": "vf_p1_sequences_l04_rc_20",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_rc_18",
+      "variantFamilyId": "vf_p1_sequences_l04_rc_18",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A familiar a number track shows 35, 34, 33, 32. What number should come next?",
+      "prompt": "A collection chart shows 40, 37, 34, 31. What number should come next?",
       "options": [],
-      "answer": "31",
-      "workedSolution": "The pattern decreases by 1, so the next number is 31.",
+      "answer": "28",
+      "workedSolution": "The pattern decreases by 3, so the next number is 28.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4665,7 +4555,117 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "31",
+        "canonicalAnswer": "28",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_context_sequence"
+      ],
+      "representation": "contextual number pattern",
+      "distinctnessNote": "Delayed retrieval in a new context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_rc_19",
+      "variantFamilyId": "vf_p1_sequences_l04_rc_19",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A house-number line shows 32, 34, 36, 38. What number should come next?",
+      "options": [],
+      "answer": "40",
+      "workedSolution": "The pattern increases by 2, so the next number is 40.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "40",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_context_sequence"
+      ],
+      "representation": "contextual number pattern",
+      "distinctnessNote": "Delayed retrieval in a new context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 sequence level 4: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l04_rc_20",
+      "variantFamilyId": "vf_p1_sequences_l04_rc_20",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A bus-stop display shows 39, 38, 37, 36. What number should come next?",
+      "options": [],
+      "answer": "35",
+      "workedSolution": "The pattern decreases by 1, so the next number is 35.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "35",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
