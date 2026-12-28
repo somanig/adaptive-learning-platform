@@ -476,6 +476,7 @@ export interface EvidenceRecord {
   questionId?: string;
   questionVersion?: string;
   officialTopicId?: string | null;
+  microTopicId?: string | null;
   cohort?: CohortKey;
   difficulty?: DifficultyVector;
   difficultyVersion?: string;
