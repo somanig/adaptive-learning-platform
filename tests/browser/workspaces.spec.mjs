@@ -265,3 +265,136 @@ test.describe('diagnostic to provisional SLP and next activity', () => {
     await expect(page.getByRole('heading', { name: recommendedTitle, exact: true })).toBeVisible();
   });
 });
+
+
+test.describe('positive learning evidence and SLP update', () => {
+  test('correct guided, independent, transfer and retention responses update their distinct evidence counters', async ({ page }) => {
+    await page.route('**/api/question-bank/evaluate', async (route) => {
+      const request = route.request().postDataJSON();
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          outcome: 'correct',
+          verified: true,
+          score: 1,
+          normalizedValue: request.rawInput,
+          feedback: 'Correct — synthetic positive-evidence fixture.',
+          misconceptionCode: '',
+          tutorNote: 'The synthetic response is recorded.',
+          workingSummary: 'The response was evaluated by a test fixture.',
+          keyTakeaway: 'Independent evidence is distinct from guided practice.',
+          correctOptionId: null,
+          evaluatorVersion: 'synthetic-positive-evidence-v1',
+          source: 'injected_store',
+        }),
+      });
+    });
+
+    await page.goto('/');
+    await page.getByRole('navigation', { name: 'Workspace selector' })
+      .getByRole('button', { name: 'Student', exact: true }).click();
+    await page.getByRole('button', { name: 'Browse all P1–P6 topics' }).click();
+    await page.getByRole('button', { name: 'P1', exact: true }).click();
+
+    const topicHeading = page.getByRole('heading', { name: 'Number Bonds to 10', exact: true });
+    await expect(topicHeading).toBeVisible();
+    const topicCard = page.locator('div.shadow-card').filter({ has: topicHeading }).first();
+    await topicCard.getByRole('button', { name: 'Open topic' }).click();
+
+    await page.getByRole('button', { name: 'See worked example' }).click();
+    const showNextStep = page.getByRole('button', { name: /Show step/ });
+    while (await showNextStep.count()) await showNextStep.click();
+    await page.getByRole('button', { name: 'Try guided practice' }).click();
+
+    const learnerId = await page.evaluate(() => {
+      const state = JSON.parse(localStorage.getItem('mwa_sg_math_demo_state_v2') || '{}');
+      return state.selectedLearnerId;
+    });
+    expect(learnerId).toBeTruthy();
+
+    const objectiveId = 'p1_number_bonds_10';
+    const expectedModes = ['guided', 'independent', 'transfer', 'retention'];
+    const nextButtons = ['Try on your own', 'Try a new challenge', 'Quick revisit', 'See session summary'];
+
+    for (let index = 0; index < expectedModes.length; index += 1) {
+      const form = page.locator('form:visible').first();
+      await expect(form).toBeVisible();
+
+      const fractionNumerator = form.locator('#lesson-frac-num:visible');
+      const numericInput = form.locator('#lesson-num-input:visible');
+      if (await fractionNumerator.isVisible().catch(() => false)) {
+        await fractionNumerator.fill('1');
+        await form.locator('#lesson-frac-den:visible').fill('2');
+      } else if (await numericInput.isVisible().catch(() => false)) {
+        await numericInput.fill('1');
+      } else {
+        const option = form.locator('button[type="button"]').filter({
+          hasNotText: /Not sure yet|Clear|Show clue/,
+        }).first();
+        await expect(option).toBeVisible();
+        await option.click();
+      }
+
+      const submit = form.getByRole('button', { name: /Check answer|Submit answer/ });
+      await submit.click();
+      await expect(form.getByText('Nice work! Your answer matches the mathematics step.')).toBeVisible();
+
+      const mode = expectedModes[index];
+      await expect.poll(async () => page.evaluate(({ learnerId, objectiveId, mode }) => {
+        const state = JSON.parse(localStorage.getItem('mwa_sg_math_demo_state_v2') || '{}');
+        const learner = state.learners?.find((item) => item.profileId === learnerId);
+        return learner?.attempts?.filter((attempt) =>
+          attempt.objectiveId === objectiveId && attempt.mode === mode && attempt.correct,
+        ).length ?? 0;
+      }, { learnerId, objectiveId, mode })).toBeGreaterThan(index === 0 ? 0 : 0);
+
+      const attemptState = await page.evaluate(({ learnerId, objectiveId }) => {
+        const state = JSON.parse(localStorage.getItem('mwa_sg_math_demo_state_v2') || '{}');
+        const learner = state.learners?.find((item) => item.profileId === learnerId);
+        return learner?.progress?.[objectiveId] ?? null;
+      }, { learnerId, objectiveId });
+      expect(attemptState).toBeTruthy();
+
+      if (mode === 'guided') {
+        expect(attemptState.guidedCorrect).toBeGreaterThan(0);
+        expect(attemptState.independentTotal).toBe(0);
+      } else if (mode === 'independent') {
+        expect(attemptState.independentCorrect).toBeGreaterThan(0);
+        expect(attemptState.independentTotal).toBeGreaterThan(0);
+      } else if (mode === 'transfer') {
+        expect(attemptState.transferCorrect).toBeGreaterThan(0);
+        expect(attemptState.status).toBe('demonstrated_independently');
+        expect(attemptState.hasHistoricalDemonstration).toBe(true);
+      } else {
+        expect(attemptState.retentionCorrect).toBeGreaterThan(0);
+        expect(attemptState.retentionTotal).toBeGreaterThan(0);
+        expect(attemptState.status).toBe('demonstrated_independently');
+        expect(attemptState.hasHistoricalDemonstration).toBe(true);
+      }
+
+      await form.getByRole('button', { name: nextButtons[index] }).click();
+    }
+
+    await expect(page.getByRole('heading', { name: 'Here is what you explored' })).toBeVisible();
+    const finalProgress = await page.evaluate(({ learnerId, objectiveId }) => {
+      const state = JSON.parse(localStorage.getItem('mwa_sg_math_demo_state_v2') || '{}');
+      const learner = state.learners?.find((item) => item.profileId === learnerId);
+      return {
+        progress: learner?.progress?.[objectiveId],
+        attempts: learner?.attempts?.filter((attempt) => attempt.objectiveId === objectiveId) ?? [],
+      };
+    }, { learnerId, objectiveId });
+
+    expect(finalProgress.progress.guidedCorrect).toBeGreaterThan(0);
+    expect(finalProgress.progress.independentCorrect).toBeGreaterThan(0);
+    expect(finalProgress.progress.transferCorrect).toBeGreaterThan(0);
+    expect(finalProgress.progress.retentionCorrect).toBeGreaterThan(0);
+    expect(finalProgress.progress.independentTotal).toBeGreaterThan(0);
+    expect(finalProgress.progress.transferTotal).toBeGreaterThan(0);
+    expect(finalProgress.progress.retentionTotal).toBeGreaterThan(0);
+    expect(finalProgress.progress.hasHistoricalDemonstration).toBe(true);
+    expect(finalProgress.attempts.filter((attempt) => attempt.mode === 'guided').every((attempt) => attempt.independenceFlag === false)).toBe(true);
+    expect(finalProgress.attempts.filter((attempt) => ['independent', 'transfer', 'retention'].includes(attempt.mode)).every((attempt) => attempt.independenceFlag === true)).toBe(true);
+  });
+});
