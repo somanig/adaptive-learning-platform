@@ -9,6 +9,7 @@ import {
 import { NEW_SYLLABUS_OBJECTIVES_2025 } from '../server/data/syllabusLessons2025';
 import { DEFAULT_ADAPTIVE_CONFIG } from '../src/data/syntheticSeeds';
 import {
+  createEmptyProgress,
   evaluateEvidenceCriteria,
   restoreDiagnosticItems,
   runRecommendationPipeline,
@@ -391,6 +392,63 @@ test('pipeline: deterministic output includes provenance metadata', () => {
   assert.equal(rec.configVersion, DEFAULT_ADAPTIVE_CONFIG.configVersion);
   assert.equal(rec.slpAlgorithmVersion, DEFAULT_ADAPTIVE_CONFIG.slpAlgorithmVersion);
   assert.ok(rec.candidatesEvaluated >= 1);
+});
+
+test('pipeline: an unresolved direct prerequisite is recommended before a dependent objective', () => {
+  const repo = defaultQuestionRepository;
+  const target = CURRICULUM_OBJECTIVES.find((objective) =>
+    objective.prerequisites.some((prerequisiteId) => {
+      const prerequisite = CURRICULUM_OBJECTIVES.find((item) => item.id === prerequisiteId);
+      return Boolean(
+        prerequisite &&
+        (prerequisite.level !== objective.level || prerequisite.pathway !== objective.pathway) &&
+        repo.getObjectivePoolCoverageSync(
+          prerequisite.id,
+          prerequisite.level,
+          prerequisite.pathway,
+        ).hasAnyPublished &&
+        repo.getObjectivePoolCoverageSync(
+          objective.id,
+          objective.level,
+          objective.pathway,
+        ).hasAnyPublished,
+      );
+    }),
+  );
+  assert.ok(target, 'Expected at least one dependent objective with published prerequisite and target questions');
+  const prerequisiteId = target.prerequisites.find((id) => {
+    const prerequisite = CURRICULUM_OBJECTIVES.find((item) => item.id === id);
+    return Boolean(
+      prerequisite &&
+      (prerequisite.level !== target.level || prerequisite.pathway !== target.pathway) &&
+      repo.getObjectivePoolCoverageSync(prerequisite.id, prerequisite.level, prerequisite.pathway).hasAnyPublished,
+    );
+  });
+  assert.ok(prerequisiteId);
+  const progressMap: Record<string, ObjectiveProgressRecord> = {};
+  for (const objective of CURRICULUM_OBJECTIVES) {
+    if (objective.level === target.level && objective.pathway === target.pathway) {
+      progressMap[objective.id] = {
+        ...createEmptyProgress(objective.id),
+        status: 'demonstrated_independently',
+        hasHistoricalDemonstration: true,
+      };
+    }
+  }
+  delete progressMap[target.id];
+  progressMap[prerequisiteId] = {
+    ...createEmptyProgress(prerequisiteId),
+    status: 'evidence_gathering',
+  };
+
+  const recommendation = runRecommendationPipeline(
+    { grade: target.level, pathway: target.pathway },
+    progressMap,
+    DEFAULT_ADAPTIVE_CONFIG,
+  );
+  assert.equal(recommendation.reasonType, 'prerequisite_bridge');
+  assert.equal(recommendation.objective.id, prerequisiteId);
+  assert.equal(recommendation.prerequisiteBridgeId, target.id);
 });
 
 test('pipeline: elapsedMinutes >= maxSuggestedMinutes triggers session_pause_prompt', () => {
