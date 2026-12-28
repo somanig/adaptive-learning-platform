@@ -175,3 +175,6 @@ The product is **not production-ready for real children** until independent priv
 - The friend-testing guide and environment template document that VITE-prefixed Firebase values are public client config, not secrets.
 
 **Still required:** provision a separate staging Firebase project, store server credentials in the host secret manager, configure OAuth domains, run Firestore Emulator tests, deploy reviewed rules to staging and verify role/owner isolation. No deployment is performed by PR #60.
+
+
+**Client/server target alignment:** server production configuration now resolves the same client Firebase project/database identifiers and rejects mismatches. This prevents the Admin SDK from accidentally targeting a different Firebase project than the browser application.
