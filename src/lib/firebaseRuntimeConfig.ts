@@ -1,6 +1,7 @@
 export type AppRuntimeEnvironment = 'development' | 'staging' | 'production';
 
 export interface FirebaseRuntimeEnvironment {
+  MODE?: string;
   VITE_APP_ENV?: string;
   VITE_FIREBASE_API_KEY?: string;
   VITE_FIREBASE_AUTH_DOMAIN?: string;
