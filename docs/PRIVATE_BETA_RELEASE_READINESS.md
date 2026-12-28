@@ -346,3 +346,9 @@ Added 1,600 unpublished P1 drafts for mental two-digit calculation and multiplic
 
 
 Added 800 unpublished P1 division concept drafts for equal sharing and grouping within 20. Focused deterministic checks passed for per-level/purpose counts, unique normalized prompts, answer/evaluator consistency and multiplication-check option keys. Repository Bun validation, semantic review and independent human approval remain outstanding. The P1 draft corpus is now 12,000 across 15 microtopics/150 level files; the 43-question published/eligible baseline is unchanged. No draft content is cleared for student delivery.
+
+
+## 24. P6-first content checkpoint — 28 December 2026, 19:05 SGT
+
+
+P6 is now the priority before lower-primary question authoring. The 23 official-syllabus-aligned P6 taxonomy microtopics (14 Standard, 9 Foundation) have an 18,400-draft target at 800 per microtopic. One microtopic, P6 Standard fraction division, has 800 unpublished drafts. Focused deterministic checks passed; full repository validation, schema integration, semantic duplicate review, independent teacher/curriculum/hint review and publication approval remain outstanding. P6 drafts are not eligible for student delivery. Cross-grade draft count: 13,200; published/eligible catalogue remains 43. Private beta remains no-go until release and content safety gates pass.
