@@ -89,10 +89,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the student leadership event budget setting, two-part ratio sharing: garden seedlings are shared in the ratio 8:9. There are 51 items altogether. How many items does the second group receive?",
+      "prompt": "A collection of garden seedlings is shared between two groups in the ratio 32:33. There are 585 items altogether. How many items does the second group receive?",
       "options": [],
-      "answer": "27",
-      "workedSolution": "There are 8+9=17 equal parts. One part is 51 ÷ 17 = 3. The second group receives 9 × 3 = 27.",
+      "answer": "297",
+      "workedSolution": "There are 65 equal parts. One part is 585 ÷ 65 = 9. The second group receives 33 × 9 = 297.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -101,8 +101,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "27",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "297",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "share_two_part_ratio"
@@ -143,10 +144,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the student leadership event budget setting, two-part ratio sharing: school art supplies are shared in the ratio 9:11. There are 100 items altogether. How many items does the first group receive?",
+      "prompt": "A collection of school art supplies is shared between two groups in the ratio 33:35. There are 748 items altogether. How many items does the first group receive?",
       "options": [],
-      "answer": "45",
-      "workedSolution": "There are 9+11=20 equal parts. One part is 100 ÷ 20 = 5. The first group receives 9 × 5 = 45.",
+      "answer": "363",
+      "workedSolution": "There are 68 equal parts. One part is 748 ÷ 68 = 11. The first group receives 33 × 11 = 363.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -155,8 +156,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "45",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "363",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "share_two_part_ratio"
@@ -197,10 +199,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the student leadership event budget setting, two-part ratio sharing: sports equipment are shared in the ratio 10:13. There are 161 items altogether. How many items does the second group receive?",
+      "prompt": "A collection of sports equipment is shared between two groups in the ratio 34:37. There are 923 items altogether. How many items does the second group receive?",
       "options": [],
-      "answer": "91",
-      "workedSolution": "There are 10+13=23 equal parts. One part is 161 ÷ 23 = 7. The second group receives 13 × 7 = 91.",
+      "answer": "481",
+      "workedSolution": "There are 71 equal parts. One part is 923 ÷ 71 = 13. The second group receives 37 × 13 = 481.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -209,8 +211,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "91",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "481",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "share_two_part_ratio"
@@ -251,10 +254,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the student leadership event budget setting, two-part ratio sharing: library books are shared in the ratio 11:15. There are 52 items altogether. How many items does the first group receive?",
+      "prompt": "A collection of library books is shared between two groups in the ratio 35:39. There are 592 items altogether. How many items does the first group receive?",
       "options": [],
-      "answer": "22",
-      "workedSolution": "There are 11+15=26 equal parts. One part is 52 ÷ 26 = 2. The first group receives 11 × 2 = 22.",
+      "answer": "280",
+      "workedSolution": "There are 74 equal parts. One part is 592 ÷ 74 = 8. The first group receives 35 × 8 = 280.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -263,8 +266,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "22",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "280",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "share_two_part_ratio"
@@ -305,10 +309,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the student leadership event budget setting, three-part ratio sharing: Three teams share 280 points in the ratio 12:13:15. How many points does the third team receive?",
+      "prompt": "Three teams share 1456 points in the ratio 36:37:39. How many points does the third team receive?",
       "options": [],
-      "answer": "105",
-      "workedSolution": "Total parts = 12+13+15 = 40. One part = 280 ÷ 40 = 7. The third team receives 15 × 7 = 105.",
+      "answer": "507",
+      "workedSolution": "Total parts = 36+37+39 = 112. One part = 1456 ÷ 112 = 13. The third team receives 39 × 13 = 507.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -317,8 +321,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "105",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "507",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "share_three_part_ratio"
@@ -359,10 +364,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the student leadership event budget setting, three-part ratio sharing: Three teams share 90 points in the ratio 13:15:17. How many points does the third team receive?",
+      "prompt": "Three teams share 936 points in the ratio 37:39:41. How many points does the third team receive?",
       "options": [],
-      "answer": "34",
-      "workedSolution": "Total parts = 13+15+17 = 45. One part = 90 ÷ 45 = 2. The third team receives 17 × 2 = 34.",
+      "answer": "328",
+      "workedSolution": "Total parts = 37+39+41 = 117. One part = 936 ÷ 117 = 8. The third team receives 41 × 8 = 328.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -371,8 +376,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "34",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "328",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "share_three_part_ratio"
@@ -413,10 +419,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the student leadership event budget setting, three-part ratio sharing: Three teams share 200 points in the ratio 14:17:19. How many points does the third team receive?",
+      "prompt": "Three teams share 1220 points in the ratio 38:41:43. How many points does the third team receive?",
       "options": [],
-      "answer": "76",
-      "workedSolution": "Total parts = 14+17+19 = 50. One part = 200 ÷ 50 = 4. The third team receives 19 × 4 = 76.",
+      "answer": "430",
+      "workedSolution": "Total parts = 38+41+43 = 122. One part = 1220 ÷ 122 = 10. The third team receives 43 × 10 = 430.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -425,8 +431,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "76",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "430",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "share_three_part_ratio"
@@ -467,10 +474,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the student leadership event budget setting, three-part ratio sharing: Three teams share 330 points in the ratio 15:19:21. How many points does the third team receive?",
+      "prompt": "Three teams share 1524 points in the ratio 39:43:45. How many points does the third team receive?",
       "options": [],
-      "answer": "126",
-      "workedSolution": "Total parts = 15+19+21 = 55. One part = 330 ÷ 55 = 6. The third team receives 21 × 6 = 126.",
+      "answer": "540",
+      "workedSolution": "Total parts = 39+43+45 = 127. One part = 1524 ÷ 127 = 12. The third team receives 45 × 12 = 540.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -479,8 +486,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "126",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "540",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "share_three_part_ratio"
@@ -521,10 +529,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the student leadership event budget setting, value of one ratio part: A total of 132 items is divided in the ratio 16:17. What is the value of one ratio part?",
+      "prompt": "A total of 810 items is divided in the ratio 40:41. What is the value of one ratio part?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Add the ratio parts: 16+17 = 33. Divide the total by the total number of parts: 132 ÷ 33 = 4.",
+      "answer": "10",
+      "workedSolution": "There are 81 equal parts. One part is 810 ÷ 81 = 10.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -533,8 +541,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "find_one_ratio_part"
@@ -575,10 +584,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the student leadership event budget setting, value of one ratio part: A total of 216 items is divided in the ratio 17:19. What is the value of one ratio part?",
+      "prompt": "A total of 1008 items is divided in the ratio 41:43. What is the value of one ratio part?",
       "options": [],
-      "answer": "6",
-      "workedSolution": "Add the ratio parts: 17+19 = 36. Divide the total by the total number of parts: 216 ÷ 36 = 6.",
+      "answer": "12",
+      "workedSolution": "There are 84 equal parts. One part is 1008 ÷ 84 = 12.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -587,8 +596,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "12",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "find_one_ratio_part"
@@ -629,10 +639,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the student leadership event budget setting, value of one ratio part: A total of 312 items is divided in the ratio 18:21. What is the value of one ratio part?",
+      "prompt": "A total of 1218 items is divided in the ratio 42:45. What is the value of one ratio part?",
       "options": [],
-      "answer": "8",
-      "workedSolution": "Add the ratio parts: 18+21 = 39. Divide the total by the total number of parts: 312 ÷ 39 = 8.",
+      "answer": "14",
+      "workedSolution": "There are 87 equal parts. One part is 1218 ÷ 87 = 14.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -641,8 +651,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "8",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "14",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "find_one_ratio_part"
@@ -683,10 +694,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the student leadership event budget setting, value of one ratio part: A total of 126 items is divided in the ratio 19:23. What is the value of one ratio part?",
+      "prompt": "A total of 810 items is divided in the ratio 43:47. What is the value of one ratio part?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Add the ratio parts: 19+23 = 42. Divide the total by the total number of parts: 126 ÷ 42 = 3.",
+      "answer": "9",
+      "workedSolution": "There are 90 equal parts. One part is 810 ÷ 90 = 9.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -695,8 +706,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "9",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "find_one_ratio_part"
@@ -737,10 +749,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the student leadership event budget setting, recovering a total from one share: The first share in a ratio 20:21 is 160 units. What is the total quantity shared between the two groups?",
+      "prompt": "The first share in a ratio 44:45 is 616 units. What is the total quantity shared between the two groups?",
       "options": [],
-      "answer": "328",
-      "workedSolution": "The first share represents 20 parts, so one part is 160 ÷ 20 = 8. The total is 20+21 = 41 parts, so the total quantity is 41 × 8 = 328.",
+      "answer": "1246",
+      "workedSolution": "The first ratio term 44 represents 616 units, so one part is 616 ÷ 44 = 14. The total is 89 × 14 = 1246 units.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -749,8 +761,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "328",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "1246",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "units"
       },
       "misconceptionTags": [
         "find_total_from_one_ratio_share"
@@ -791,10 +804,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the student leadership event budget setting, recovering a total from one share: The first share in a ratio 21:23 is 63 units. What is the total quantity shared between the two groups?",
+      "prompt": "The first share in a ratio 45:47 is 405 units. What is the total quantity shared between the two groups?",
       "options": [],
-      "answer": "132",
-      "workedSolution": "The first share represents 21 parts, so one part is 63 ÷ 21 = 3. The total is 21+23 = 44 parts, so the total quantity is 44 × 3 = 132.",
+      "answer": "828",
+      "workedSolution": "The first ratio term 45 represents 405 units, so one part is 405 ÷ 45 = 9. The total is 92 × 9 = 828 units.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -803,8 +816,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "132",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "828",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "units"
       },
       "misconceptionTags": [
         "find_total_from_one_ratio_share"
@@ -845,10 +859,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the student leadership event budget setting, recovering a total from one share: The first share in a ratio 22:25 is 110 units. What is the total quantity shared between the two groups?",
+      "prompt": "The first share in a ratio 46:49 is 506 units. What is the total quantity shared between the two groups?",
       "options": [],
-      "answer": "235",
-      "workedSolution": "The first share represents 22 parts, so one part is 110 ÷ 22 = 5. The total is 22+25 = 47 parts, so the total quantity is 47 × 5 = 235.",
+      "answer": "1045",
+      "workedSolution": "The first ratio term 46 represents 506 units, so one part is 506 ÷ 46 = 11. The total is 95 × 11 = 1045 units.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -857,8 +871,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "235",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "1045",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "units"
       },
       "misconceptionTags": [
         "find_total_from_one_ratio_share"
@@ -899,10 +914,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the student leadership event budget setting, recovering a total from one share: The first share in a ratio 23:27 is 161 units. What is the total quantity shared between the two groups?",
+      "prompt": "The first share in a ratio 47:51 is 611 units. What is the total quantity shared between the two groups?",
       "options": [],
-      "answer": "350",
-      "workedSolution": "The first share represents 23 parts, so one part is 161 ÷ 23 = 7. The total is 23+27 = 50 parts, so the total quantity is 50 × 7 = 350.",
+      "answer": "1274",
+      "workedSolution": "The first ratio term 47 represents 611 units, so one part is 611 ÷ 47 = 13. The total is 98 × 13 = 1274 units.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -911,8 +926,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "350",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "1274",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "units"
       },
       "misconceptionTags": [
         "find_total_from_one_ratio_share"
@@ -953,7 +969,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the student leadership event budget setting, checking the sharing method: A pupil must share a total quantity in the ratio 24:25. Which method will find both shares correctly?",
+      "prompt": "Guided practice — checking the sharing method: A pupil must share a total quantity in the ratio 48:49. Which method will find both shares correctly?",
       "options": [
         {
           "id": "a",
@@ -969,7 +985,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "First find the total number of parts, 24+25=49. Divide the total by 49 to find one part, then multiply by each ratio term.",
+      "workedSolution": "Add the ratio terms to find the total number of equal parts. Divide the total quantity by that sum, then multiply by each term to find the two shares.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -1020,7 +1036,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the student leadership event budget setting, checking the sharing method: A pupil must share a total quantity in the ratio 25:27. Which method will find both shares correctly?",
+      "prompt": "Guided practice — checking the sharing method: A pupil must share a total quantity in the ratio 49:51. Which method will find both shares correctly?",
       "options": [
         {
           "id": "a",
@@ -1036,7 +1052,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "First find the total number of parts, 25+27=52. Divide the total by 52 to find one part, then multiply by each ratio term.",
+      "workedSolution": "Add the ratio terms to find the total number of equal parts. Divide the total quantity by that sum, then multiply by each term to find the two shares.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -1087,7 +1103,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the student leadership event budget setting, checking the sharing method: A pupil must share a total quantity in the ratio 26:29. Which method will find both shares correctly?",
+      "prompt": "Guided practice — checking the sharing method: A pupil must share a total quantity in the ratio 50:53. Which method will find both shares correctly?",
       "options": [
         {
           "id": "a",
@@ -1103,7 +1119,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "First find the total number of parts, 26+29=55. Divide the total by 55 to find one part, then multiply by each ratio term.",
+      "workedSolution": "Add the ratio terms to find the total number of equal parts. Divide the total quantity by that sum, then multiply by each term to find the two shares.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -1154,7 +1170,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to total the ratio parts and identify the value of one part.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the student leadership event budget setting, checking the sharing method: A pupil must share a total quantity in the ratio 27:31. Which method will find both shares correctly?",
+      "prompt": "Guided practice — checking the sharing method: A pupil must share a total quantity in the ratio 51:55. Which method will find both shares correctly?",
       "options": [
         {
           "id": "a",
@@ -1170,7 +1186,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "First find the total number of parts, 27+31=58. Divide the total by 58 to find one part, then multiply by each ratio term.",
+      "workedSolution": "Add the ratio terms to find the total number of equal parts. Divide the total quantity by that sum, then multiply by each term to find the two shares.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -1221,10 +1237,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, two-part ratio sharing: garden seedlings are shared in the ratio 8:9. There are 51 items altogether. How many items does the second group receive?",
+      "prompt": "A collection of garden seedlings is shared between two groups in the ratio 33:34. There are 670 items altogether. How many items does the second group receive?",
       "options": [],
-      "answer": "27",
-      "workedSolution": "There are 8+9=17 equal parts. One part is 51 ÷ 17 = 3. The second group receives 9 × 3 = 27.",
+      "answer": "340",
+      "workedSolution": "There are 67 equal parts. One part is 670 ÷ 67 = 10. The second group receives 34 × 10 = 340.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -1233,8 +1249,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "27",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "340",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "share_two_part_ratio"
@@ -1275,10 +1292,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, two-part ratio sharing: school art supplies are shared in the ratio 9:11. There are 100 items altogether. How many items does the first group receive?",
+      "prompt": "A collection of school art supplies is shared between two groups in the ratio 34:36. There are 840 items altogether. How many items does the first group receive?",
       "options": [],
-      "answer": "45",
-      "workedSolution": "There are 9+11=20 equal parts. One part is 100 ÷ 20 = 5. The first group receives 9 × 5 = 45.",
+      "answer": "408",
+      "workedSolution": "There are 70 equal parts. One part is 840 ÷ 70 = 12. The first group receives 34 × 12 = 408.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -1287,8 +1304,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "45",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "408",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "share_two_part_ratio"
@@ -1329,10 +1347,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, two-part ratio sharing: sports equipment are shared in the ratio 10:13. There are 161 items altogether. How many items does the second group receive?",
+      "prompt": "A collection of sports equipment is shared between two groups in the ratio 35:38. There are 1022 items altogether. How many items does the second group receive?",
       "options": [],
-      "answer": "91",
-      "workedSolution": "There are 10+13=23 equal parts. One part is 161 ÷ 23 = 7. The second group receives 13 × 7 = 91.",
+      "answer": "532",
+      "workedSolution": "There are 73 equal parts. One part is 1022 ÷ 73 = 14. The second group receives 38 × 14 = 532.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -1341,8 +1359,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "91",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "532",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "share_two_part_ratio"
@@ -1383,10 +1402,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, two-part ratio sharing: library books are shared in the ratio 11:15. There are 52 items altogether. How many items does the first group receive?",
+      "prompt": "A collection of library books is shared between two groups in the ratio 36:40. There are 684 items altogether. How many items does the first group receive?",
       "options": [],
-      "answer": "22",
-      "workedSolution": "There are 11+15=26 equal parts. One part is 52 ÷ 26 = 2. The first group receives 11 × 2 = 22.",
+      "answer": "324",
+      "workedSolution": "There are 76 equal parts. One part is 684 ÷ 76 = 9. The first group receives 36 × 9 = 324.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -1395,8 +1414,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "22",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "324",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "share_two_part_ratio"
@@ -1437,10 +1457,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, three-part ratio sharing: Three teams share 280 points in the ratio 12:13:15. How many points does the third team receive?",
+      "prompt": "Three teams share 1610 points in the ratio 37:38:40. How many points does the third team receive?",
       "options": [],
-      "answer": "105",
-      "workedSolution": "Total parts = 12+13+15 = 40. One part = 280 ÷ 40 = 7. The third team receives 15 × 7 = 105.",
+      "answer": "560",
+      "workedSolution": "Total parts = 37+38+40 = 115. One part = 1610 ÷ 115 = 14. The third team receives 40 × 14 = 560.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -1449,8 +1469,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "105",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "560",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "share_three_part_ratio"
@@ -1491,10 +1512,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, three-part ratio sharing: Three teams share 90 points in the ratio 13:15:17. How many points does the third team receive?",
+      "prompt": "Three teams share 1080 points in the ratio 38:40:42. How many points does the third team receive?",
       "options": [],
-      "answer": "34",
-      "workedSolution": "Total parts = 13+15+17 = 45. One part = 90 ÷ 45 = 2. The third team receives 17 × 2 = 34.",
+      "answer": "378",
+      "workedSolution": "Total parts = 38+40+42 = 120. One part = 1080 ÷ 120 = 9. The third team receives 42 × 9 = 378.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -1503,8 +1524,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "34",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "378",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "share_three_part_ratio"
@@ -1545,10 +1567,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, three-part ratio sharing: Three teams share 200 points in the ratio 14:17:19. How many points does the third team receive?",
+      "prompt": "Three teams share 1375 points in the ratio 39:42:44. How many points does the third team receive?",
       "options": [],
-      "answer": "76",
-      "workedSolution": "Total parts = 14+17+19 = 50. One part = 200 ÷ 50 = 4. The third team receives 19 × 4 = 76.",
+      "answer": "484",
+      "workedSolution": "Total parts = 39+42+44 = 125. One part = 1375 ÷ 125 = 11. The third team receives 44 × 11 = 484.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -1557,8 +1579,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "76",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "484",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "share_three_part_ratio"
@@ -1599,10 +1622,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, three-part ratio sharing: Three teams share 330 points in the ratio 15:19:21. How many points does the third team receive?",
+      "prompt": "Three teams share 1690 points in the ratio 40:44:46. How many points does the third team receive?",
       "options": [],
-      "answer": "126",
-      "workedSolution": "Total parts = 15+19+21 = 55. One part = 330 ÷ 55 = 6. The third team receives 21 × 6 = 126.",
+      "answer": "598",
+      "workedSolution": "Total parts = 40+44+46 = 130. One part = 1690 ÷ 130 = 13. The third team receives 46 × 13 = 598.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -1611,8 +1634,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "126",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "598",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "share_three_part_ratio"
@@ -1653,10 +1677,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, value of one ratio part: A total of 132 items is divided in the ratio 16:17. What is the value of one ratio part?",
+      "prompt": "A total of 913 items is divided in the ratio 41:42. What is the value of one ratio part?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Add the ratio parts: 16+17 = 33. Divide the total by the total number of parts: 132 ÷ 33 = 4.",
+      "answer": "11",
+      "workedSolution": "There are 83 equal parts. One part is 913 ÷ 83 = 11.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -1665,8 +1689,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "11",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "find_one_ratio_part"
@@ -1707,10 +1732,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, value of one ratio part: A total of 216 items is divided in the ratio 17:19. What is the value of one ratio part?",
+      "prompt": "A total of 1118 items is divided in the ratio 42:44. What is the value of one ratio part?",
       "options": [],
-      "answer": "6",
-      "workedSolution": "Add the ratio parts: 17+19 = 36. Divide the total by the total number of parts: 216 ÷ 36 = 6.",
+      "answer": "13",
+      "workedSolution": "There are 86 equal parts. One part is 1118 ÷ 86 = 13.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -1719,8 +1744,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "13",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "find_one_ratio_part"
@@ -1761,10 +1787,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, value of one ratio part: A total of 312 items is divided in the ratio 18:21. What is the value of one ratio part?",
+      "prompt": "A total of 1335 items is divided in the ratio 43:46. What is the value of one ratio part?",
       "options": [],
-      "answer": "8",
-      "workedSolution": "Add the ratio parts: 18+21 = 39. Divide the total by the total number of parts: 312 ÷ 39 = 8.",
+      "answer": "15",
+      "workedSolution": "There are 89 equal parts. One part is 1335 ÷ 89 = 15.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -1773,8 +1799,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "8",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "15",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "find_one_ratio_part"
@@ -1815,10 +1842,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, value of one ratio part: A total of 126 items is divided in the ratio 19:23. What is the value of one ratio part?",
+      "prompt": "A total of 920 items is divided in the ratio 44:48. What is the value of one ratio part?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Add the ratio parts: 19+23 = 42. Divide the total by the total number of parts: 126 ÷ 42 = 3.",
+      "answer": "10",
+      "workedSolution": "There are 92 equal parts. One part is 920 ÷ 92 = 10.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -1827,8 +1854,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "find_one_ratio_part"
@@ -1869,10 +1897,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, recovering a total from one share: The first share in a ratio 20:21 is 160 units. What is the total quantity shared between the two groups?",
+      "prompt": "The first share in a ratio 45:46 is 675 units. What is the total quantity shared between the two groups?",
       "options": [],
-      "answer": "328",
-      "workedSolution": "The first share represents 20 parts, so one part is 160 ÷ 20 = 8. The total is 20+21 = 41 parts, so the total quantity is 41 × 8 = 328.",
+      "answer": "1365",
+      "workedSolution": "The first ratio term 45 represents 675 units, so one part is 675 ÷ 45 = 15. The total is 91 × 15 = 1365 units.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -1881,8 +1909,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "328",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "1365",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "units"
       },
       "misconceptionTags": [
         "find_total_from_one_ratio_share"
@@ -1923,10 +1952,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, recovering a total from one share: The first share in a ratio 21:23 is 63 units. What is the total quantity shared between the two groups?",
+      "prompt": "The first share in a ratio 46:48 is 460 units. What is the total quantity shared between the two groups?",
       "options": [],
-      "answer": "132",
-      "workedSolution": "The first share represents 21 parts, so one part is 63 ÷ 21 = 3. The total is 21+23 = 44 parts, so the total quantity is 44 × 3 = 132.",
+      "answer": "940",
+      "workedSolution": "The first ratio term 46 represents 460 units, so one part is 460 ÷ 46 = 10. The total is 94 × 10 = 940 units.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -1935,8 +1964,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "132",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "940",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "units"
       },
       "misconceptionTags": [
         "find_total_from_one_ratio_share"
@@ -1977,10 +2007,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, recovering a total from one share: The first share in a ratio 22:25 is 110 units. What is the total quantity shared between the two groups?",
+      "prompt": "The first share in a ratio 47:50 is 564 units. What is the total quantity shared between the two groups?",
       "options": [],
-      "answer": "235",
-      "workedSolution": "The first share represents 22 parts, so one part is 110 ÷ 22 = 5. The total is 22+25 = 47 parts, so the total quantity is 47 × 5 = 235.",
+      "answer": "1164",
+      "workedSolution": "The first ratio term 47 represents 564 units, so one part is 564 ÷ 47 = 12. The total is 97 × 12 = 1164 units.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -1989,8 +2019,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "235",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "1164",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "units"
       },
       "misconceptionTags": [
         "find_total_from_one_ratio_share"
@@ -2031,10 +2062,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, recovering a total from one share: The first share in a ratio 23:27 is 161 units. What is the total quantity shared between the two groups?",
+      "prompt": "The first share in a ratio 48:52 is 672 units. What is the total quantity shared between the two groups?",
       "options": [],
-      "answer": "350",
-      "workedSolution": "The first share represents 23 parts, so one part is 161 ÷ 23 = 7. The total is 23+27 = 50 parts, so the total quantity is 50 × 7 = 350.",
+      "answer": "1400",
+      "workedSolution": "The first ratio term 48 represents 672 units, so one part is 672 ÷ 48 = 14. The total is 100 × 14 = 1400 units.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -2043,8 +2074,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "350",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "1400",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "units"
       },
       "misconceptionTags": [
         "find_total_from_one_ratio_share"
@@ -2085,7 +2117,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, checking the sharing method: A pupil must share a total quantity in the ratio 24:25. Which method will find both shares correctly?",
+      "prompt": "Independent check — checking the sharing method: A pupil must share a total quantity in the ratio 49:50. Which method will find both shares correctly?",
       "options": [
         {
           "id": "a",
@@ -2101,7 +2133,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "First find the total number of parts, 24+25=49. Divide the total by 49 to find one part, then multiply by each ratio term.",
+      "workedSolution": "Add the ratio terms to find the total number of equal parts. Divide the total quantity by that sum, then multiply by each term to find the two shares.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -2152,7 +2184,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, checking the sharing method: A pupil must share a total quantity in the ratio 25:27. Which method will find both shares correctly?",
+      "prompt": "Independent check — checking the sharing method: A pupil must share a total quantity in the ratio 50:52. Which method will find both shares correctly?",
       "options": [
         {
           "id": "a",
@@ -2168,7 +2200,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "First find the total number of parts, 25+27=52. Divide the total by 52 to find one part, then multiply by each ratio term.",
+      "workedSolution": "Add the ratio terms to find the total number of equal parts. Divide the total quantity by that sum, then multiply by each term to find the two shares.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -2219,7 +2251,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, checking the sharing method: A pupil must share a total quantity in the ratio 26:29. Which method will find both shares correctly?",
+      "prompt": "Independent check — checking the sharing method: A pupil must share a total quantity in the ratio 51:54. Which method will find both shares correctly?",
       "options": [
         {
           "id": "a",
@@ -2235,7 +2267,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "First find the total number of parts, 26+29=55. Divide the total by 55 to find one part, then multiply by each ratio term.",
+      "workedSolution": "Add the ratio terms to find the total number of equal parts. Divide the total quantity by that sum, then multiply by each term to find the two shares.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -2286,7 +2318,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the school canteen meal vouchers setting, checking the sharing method: A pupil must share a total quantity in the ratio 27:31. Which method will find both shares correctly?",
+      "prompt": "Independent check — checking the sharing method: A pupil must share a total quantity in the ratio 52:56. Which method will find both shares correctly?",
       "options": [
         {
           "id": "a",
@@ -2302,7 +2334,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "First find the total number of parts, 27+31=58. Divide the total by 58 to find one part, then multiply by each ratio term.",
+      "workedSolution": "Add the ratio terms to find the total number of equal parts. Divide the total quantity by that sum, then multiply by each term to find the two shares.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -2353,10 +2385,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, two-part ratio sharing: garden seedlings are shared in the ratio 8:9. There are 51 items altogether. How many items does the second group receive?",
+      "prompt": "A collection of garden seedlings is shared between two groups in the ratio 34:35. There are 759 items altogether. How many items does the second group receive?",
       "options": [],
-      "answer": "27",
-      "workedSolution": "There are 8+9=17 equal parts. One part is 51 ÷ 17 = 3. The second group receives 9 × 3 = 27.",
+      "answer": "385",
+      "workedSolution": "There are 69 equal parts. One part is 759 ÷ 69 = 11. The second group receives 35 × 11 = 385.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -2365,8 +2397,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "27",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "385",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "share_two_part_ratio"
@@ -2407,10 +2440,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, two-part ratio sharing: school art supplies are shared in the ratio 9:11. There are 100 items altogether. How many items does the first group receive?",
+      "prompt": "A collection of school art supplies is shared between two groups in the ratio 35:37. There are 936 items altogether. How many items does the first group receive?",
       "options": [],
-      "answer": "45",
-      "workedSolution": "There are 9+11=20 equal parts. One part is 100 ÷ 20 = 5. The first group receives 9 × 5 = 45.",
+      "answer": "455",
+      "workedSolution": "There are 72 equal parts. One part is 936 ÷ 72 = 13. The first group receives 35 × 13 = 455.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -2419,8 +2452,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "45",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "455",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "share_two_part_ratio"
@@ -2461,10 +2495,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, two-part ratio sharing: sports equipment are shared in the ratio 10:13. There are 161 items altogether. How many items does the second group receive?",
+      "prompt": "A collection of sports equipment is shared between two groups in the ratio 36:39. There are 1125 items altogether. How many items does the second group receive?",
       "options": [],
-      "answer": "91",
-      "workedSolution": "There are 10+13=23 equal parts. One part is 161 ÷ 23 = 7. The second group receives 13 × 7 = 91.",
+      "answer": "585",
+      "workedSolution": "There are 75 equal parts. One part is 1125 ÷ 75 = 15. The second group receives 39 × 15 = 585.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -2473,8 +2507,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "91",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "585",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "share_two_part_ratio"
@@ -2515,10 +2550,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, two-part ratio sharing: library books are shared in the ratio 11:15. There are 52 items altogether. How many items does the first group receive?",
+      "prompt": "A collection of library books is shared between two groups in the ratio 37:41. There are 780 items altogether. How many items does the first group receive?",
       "options": [],
-      "answer": "22",
-      "workedSolution": "There are 11+15=26 equal parts. One part is 52 ÷ 26 = 2. The first group receives 11 × 2 = 22.",
+      "answer": "370",
+      "workedSolution": "There are 78 equal parts. One part is 780 ÷ 78 = 10. The first group receives 37 × 10 = 370.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -2527,8 +2562,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "22",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "370",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "share_two_part_ratio"
@@ -2569,10 +2605,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, three-part ratio sharing: Three teams share 280 points in the ratio 12:13:15. How many points does the third team receive?",
+      "prompt": "Three teams share 1770 points in the ratio 38:39:41. How many points does the third team receive?",
       "options": [],
-      "answer": "105",
-      "workedSolution": "Total parts = 12+13+15 = 40. One part = 280 ÷ 40 = 7. The third team receives 15 × 7 = 105.",
+      "answer": "615",
+      "workedSolution": "Total parts = 38+39+41 = 118. One part = 1770 ÷ 118 = 15. The third team receives 41 × 15 = 615.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -2581,8 +2617,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "105",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "615",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "share_three_part_ratio"
@@ -2623,10 +2660,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, three-part ratio sharing: Three teams share 90 points in the ratio 13:15:17. How many points does the third team receive?",
+      "prompt": "Three teams share 1230 points in the ratio 39:41:43. How many points does the third team receive?",
       "options": [],
-      "answer": "34",
-      "workedSolution": "Total parts = 13+15+17 = 45. One part = 90 ÷ 45 = 2. The third team receives 17 × 2 = 34.",
+      "answer": "430",
+      "workedSolution": "Total parts = 39+41+43 = 123. One part = 1230 ÷ 123 = 10. The third team receives 43 × 10 = 430.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -2635,8 +2672,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "34",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "430",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "share_three_part_ratio"
@@ -2677,10 +2715,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, three-part ratio sharing: Three teams share 200 points in the ratio 14:17:19. How many points does the third team receive?",
+      "prompt": "Three teams share 1536 points in the ratio 40:43:45. How many points does the third team receive?",
       "options": [],
-      "answer": "76",
-      "workedSolution": "Total parts = 14+17+19 = 50. One part = 200 ÷ 50 = 4. The third team receives 19 × 4 = 76.",
+      "answer": "540",
+      "workedSolution": "Total parts = 40+43+45 = 128. One part = 1536 ÷ 128 = 12. The third team receives 45 × 12 = 540.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -2689,8 +2727,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "76",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "540",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "share_three_part_ratio"
@@ -2731,10 +2770,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, three-part ratio sharing: Three teams share 330 points in the ratio 15:19:21. How many points does the third team receive?",
+      "prompt": "Three teams share 1862 points in the ratio 41:45:47. How many points does the third team receive?",
       "options": [],
-      "answer": "126",
-      "workedSolution": "Total parts = 15+19+21 = 55. One part = 330 ÷ 55 = 6. The third team receives 21 × 6 = 126.",
+      "answer": "658",
+      "workedSolution": "Total parts = 41+45+47 = 133. One part = 1862 ÷ 133 = 14. The third team receives 47 × 14 = 658.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -2743,8 +2782,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "126",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "658",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "share_three_part_ratio"
@@ -2785,10 +2825,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, value of one ratio part: A total of 132 items is divided in the ratio 16:17. What is the value of one ratio part?",
+      "prompt": "A total of 1020 items is divided in the ratio 42:43. What is the value of one ratio part?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Add the ratio parts: 16+17 = 33. Divide the total by the total number of parts: 132 ÷ 33 = 4.",
+      "answer": "12",
+      "workedSolution": "There are 85 equal parts. One part is 1020 ÷ 85 = 12.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -2797,8 +2837,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "12",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "find_one_ratio_part"
@@ -2839,10 +2880,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, value of one ratio part: A total of 216 items is divided in the ratio 17:19. What is the value of one ratio part?",
+      "prompt": "A total of 1232 items is divided in the ratio 43:45. What is the value of one ratio part?",
       "options": [],
-      "answer": "6",
-      "workedSolution": "Add the ratio parts: 17+19 = 36. Divide the total by the total number of parts: 216 ÷ 36 = 6.",
+      "answer": "14",
+      "workedSolution": "There are 88 equal parts. One part is 1232 ÷ 88 = 14.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -2851,8 +2892,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "14",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "find_one_ratio_part"
@@ -2893,10 +2935,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, value of one ratio part: A total of 312 items is divided in the ratio 18:21. What is the value of one ratio part?",
+      "prompt": "A total of 1456 items is divided in the ratio 44:47. What is the value of one ratio part?",
       "options": [],
-      "answer": "8",
-      "workedSolution": "Add the ratio parts: 18+21 = 39. Divide the total by the total number of parts: 312 ÷ 39 = 8.",
+      "answer": "16",
+      "workedSolution": "There are 91 equal parts. One part is 1456 ÷ 91 = 16.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -2905,8 +2947,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "8",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "16",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "find_one_ratio_part"
@@ -2947,10 +2990,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, value of one ratio part: A total of 126 items is divided in the ratio 19:23. What is the value of one ratio part?",
+      "prompt": "A total of 1034 items is divided in the ratio 45:49. What is the value of one ratio part?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Add the ratio parts: 19+23 = 42. Divide the total by the total number of parts: 126 ÷ 42 = 3.",
+      "answer": "11",
+      "workedSolution": "There are 94 equal parts. One part is 1034 ÷ 94 = 11.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -2959,8 +3002,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "11",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "find_one_ratio_part"
@@ -3001,10 +3045,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, recovering a total from one share: The first share in a ratio 20:21 is 160 units. What is the total quantity shared between the two groups?",
+      "prompt": "The first share in a ratio 46:47 is 736 units. What is the total quantity shared between the two groups?",
       "options": [],
-      "answer": "328",
-      "workedSolution": "The first share represents 20 parts, so one part is 160 ÷ 20 = 8. The total is 20+21 = 41 parts, so the total quantity is 41 × 8 = 328.",
+      "answer": "1488",
+      "workedSolution": "The first ratio term 46 represents 736 units, so one part is 736 ÷ 46 = 16. The total is 93 × 16 = 1488 units.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -3013,8 +3057,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "328",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "1488",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "units"
       },
       "misconceptionTags": [
         "find_total_from_one_ratio_share"
@@ -3055,10 +3100,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, recovering a total from one share: The first share in a ratio 21:23 is 63 units. What is the total quantity shared between the two groups?",
+      "prompt": "The first share in a ratio 47:49 is 517 units. What is the total quantity shared between the two groups?",
       "options": [],
-      "answer": "132",
-      "workedSolution": "The first share represents 21 parts, so one part is 63 ÷ 21 = 3. The total is 21+23 = 44 parts, so the total quantity is 44 × 3 = 132.",
+      "answer": "1056",
+      "workedSolution": "The first ratio term 47 represents 517 units, so one part is 517 ÷ 47 = 11. The total is 96 × 11 = 1056 units.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -3067,8 +3112,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "132",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "1056",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "units"
       },
       "misconceptionTags": [
         "find_total_from_one_ratio_share"
@@ -3109,10 +3155,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, recovering a total from one share: The first share in a ratio 22:25 is 110 units. What is the total quantity shared between the two groups?",
+      "prompt": "The first share in a ratio 48:51 is 624 units. What is the total quantity shared between the two groups?",
       "options": [],
-      "answer": "235",
-      "workedSolution": "The first share represents 22 parts, so one part is 110 ÷ 22 = 5. The total is 22+25 = 47 parts, so the total quantity is 47 × 5 = 235.",
+      "answer": "1287",
+      "workedSolution": "The first ratio term 48 represents 624 units, so one part is 624 ÷ 48 = 13. The total is 99 × 13 = 1287 units.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -3121,8 +3167,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "235",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "1287",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "units"
       },
       "misconceptionTags": [
         "find_total_from_one_ratio_share"
@@ -3163,10 +3210,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, recovering a total from one share: The first share in a ratio 23:27 is 161 units. What is the total quantity shared between the two groups?",
+      "prompt": "The first share in a ratio 49:53 is 735 units. What is the total quantity shared between the two groups?",
       "options": [],
-      "answer": "350",
-      "workedSolution": "The first share represents 23 parts, so one part is 161 ÷ 23 = 7. The total is 23+27 = 50 parts, so the total quantity is 50 × 7 = 350.",
+      "answer": "1530",
+      "workedSolution": "The first ratio term 49 represents 735 units, so one part is 735 ÷ 49 = 15. The total is 102 × 15 = 1530 units.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -3175,8 +3222,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "350",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "1530",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "units"
       },
       "misconceptionTags": [
         "find_total_from_one_ratio_share"
@@ -3217,7 +3265,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, checking the sharing method: A pupil must share a total quantity in the ratio 24:25. Which method will find both shares correctly?",
+      "prompt": "Transfer challenge — checking the sharing method: A pupil must share a total quantity in the ratio 50:51. Which method will find both shares correctly?",
       "options": [
         {
           "id": "a",
@@ -3233,7 +3281,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "First find the total number of parts, 24+25=49. Divide the total by 49 to find one part, then multiply by each ratio term.",
+      "workedSolution": "Add the ratio terms to find the total number of equal parts. Divide the total quantity by that sum, then multiply by each term to find the two shares.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -3284,7 +3332,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, checking the sharing method: A pupil must share a total quantity in the ratio 25:27. Which method will find both shares correctly?",
+      "prompt": "Transfer challenge — checking the sharing method: A pupil must share a total quantity in the ratio 51:53. Which method will find both shares correctly?",
       "options": [
         {
           "id": "a",
@@ -3300,7 +3348,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "First find the total number of parts, 25+27=52. Divide the total by 52 to find one part, then multiply by each ratio term.",
+      "workedSolution": "Add the ratio terms to find the total number of equal parts. Divide the total quantity by that sum, then multiply by each term to find the two shares.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -3351,7 +3399,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, checking the sharing method: A pupil must share a total quantity in the ratio 26:29. Which method will find both shares correctly?",
+      "prompt": "Transfer challenge — checking the sharing method: A pupil must share a total quantity in the ratio 52:55. Which method will find both shares correctly?",
       "options": [
         {
           "id": "a",
@@ -3367,7 +3415,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "First find the total number of parts, 26+29=55. Divide the total by 55 to find one part, then multiply by each ratio term.",
+      "workedSolution": "Add the ratio terms to find the total number of equal parts. Divide the total quantity by that sum, then multiply by each term to find the two shares.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -3418,7 +3466,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new sharing context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the museum exhibit resources setting, checking the sharing method: A pupil must share a total quantity in the ratio 27:31. Which method will find both shares correctly?",
+      "prompt": "Transfer challenge — checking the sharing method: A pupil must share a total quantity in the ratio 53:57. Which method will find both shares correctly?",
       "options": [
         {
           "id": "a",
@@ -3434,7 +3482,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "First find the total number of parts, 27+31=58. Divide the total by 58 to find one part, then multiply by each ratio term.",
+      "workedSolution": "Add the ratio terms to find the total number of equal parts. Divide the total quantity by that sum, then multiply by each term to find the two shares.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -3485,10 +3533,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, two-part ratio sharing: garden seedlings are shared in the ratio 8:9. There are 51 items altogether. How many items does the second group receive?",
+      "prompt": "A collection of garden seedlings is shared between two groups in the ratio 35:36. There are 852 items altogether. How many items does the second group receive?",
       "options": [],
-      "answer": "27",
-      "workedSolution": "There are 8+9=17 equal parts. One part is 51 ÷ 17 = 3. The second group receives 9 × 3 = 27.",
+      "answer": "432",
+      "workedSolution": "There are 71 equal parts. One part is 852 ÷ 71 = 12. The second group receives 36 × 12 = 432.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -3497,8 +3545,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "27",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "432",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "share_two_part_ratio"
@@ -3539,10 +3588,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, two-part ratio sharing: school art supplies are shared in the ratio 9:11. There are 100 items altogether. How many items does the first group receive?",
+      "prompt": "A collection of school art supplies is shared between two groups in the ratio 36:38. There are 1036 items altogether. How many items does the first group receive?",
       "options": [],
-      "answer": "45",
-      "workedSolution": "There are 9+11=20 equal parts. One part is 100 ÷ 20 = 5. The first group receives 9 × 5 = 45.",
+      "answer": "504",
+      "workedSolution": "There are 74 equal parts. One part is 1036 ÷ 74 = 14. The first group receives 36 × 14 = 504.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -3551,8 +3600,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "45",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "504",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "share_two_part_ratio"
@@ -3593,10 +3643,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, two-part ratio sharing: sports equipment are shared in the ratio 10:13. There are 161 items altogether. How many items does the second group receive?",
+      "prompt": "A collection of sports equipment is shared between two groups in the ratio 37:40. There are 1232 items altogether. How many items does the second group receive?",
       "options": [],
-      "answer": "91",
-      "workedSolution": "There are 10+13=23 equal parts. One part is 161 ÷ 23 = 7. The second group receives 13 × 7 = 91.",
+      "answer": "640",
+      "workedSolution": "There are 77 equal parts. One part is 1232 ÷ 77 = 16. The second group receives 40 × 16 = 640.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -3605,8 +3655,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "91",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "640",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "share_two_part_ratio"
@@ -3647,10 +3698,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, two-part ratio sharing: library books are shared in the ratio 11:15. There are 52 items altogether. How many items does the first group receive?",
+      "prompt": "A collection of library books is shared between two groups in the ratio 38:42. There are 880 items altogether. How many items does the first group receive?",
       "options": [],
-      "answer": "22",
-      "workedSolution": "There are 11+15=26 equal parts. One part is 52 ÷ 26 = 2. The first group receives 11 × 2 = 22.",
+      "answer": "418",
+      "workedSolution": "There are 80 equal parts. One part is 880 ÷ 80 = 11. The first group receives 38 × 11 = 418.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -3659,8 +3710,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "22",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "418",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "share_two_part_ratio"
@@ -3701,10 +3753,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, three-part ratio sharing: Three teams share 280 points in the ratio 12:13:15. How many points does the third team receive?",
+      "prompt": "Three teams share 1936 points in the ratio 39:40:42. How many points does the third team receive?",
       "options": [],
-      "answer": "105",
-      "workedSolution": "Total parts = 12+13+15 = 40. One part = 280 ÷ 40 = 7. The third team receives 15 × 7 = 105.",
+      "answer": "672",
+      "workedSolution": "Total parts = 39+40+42 = 121. One part = 1936 ÷ 121 = 16. The third team receives 42 × 16 = 672.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -3713,8 +3765,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "105",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "672",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "share_three_part_ratio"
@@ -3755,10 +3808,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, three-part ratio sharing: Three teams share 90 points in the ratio 13:15:17. How many points does the third team receive?",
+      "prompt": "Three teams share 1386 points in the ratio 40:42:44. How many points does the third team receive?",
       "options": [],
-      "answer": "34",
-      "workedSolution": "Total parts = 13+15+17 = 45. One part = 90 ÷ 45 = 2. The third team receives 17 × 2 = 34.",
+      "answer": "484",
+      "workedSolution": "Total parts = 40+42+44 = 126. One part = 1386 ÷ 126 = 11. The third team receives 44 × 11 = 484.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -3767,8 +3820,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "34",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "484",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "share_three_part_ratio"
@@ -3809,10 +3863,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, three-part ratio sharing: Three teams share 200 points in the ratio 14:17:19. How many points does the third team receive?",
+      "prompt": "Three teams share 1703 points in the ratio 41:44:46. How many points does the third team receive?",
       "options": [],
-      "answer": "76",
-      "workedSolution": "Total parts = 14+17+19 = 50. One part = 200 ÷ 50 = 4. The third team receives 19 × 4 = 76.",
+      "answer": "598",
+      "workedSolution": "Total parts = 41+44+46 = 131. One part = 1703 ÷ 131 = 13. The third team receives 46 × 13 = 598.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -3821,8 +3875,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "76",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "598",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "share_three_part_ratio"
@@ -3863,10 +3918,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, three-part ratio sharing: Three teams share 330 points in the ratio 15:19:21. How many points does the third team receive?",
+      "prompt": "Three teams share 2040 points in the ratio 42:46:48. How many points does the third team receive?",
       "options": [],
-      "answer": "126",
-      "workedSolution": "Total parts = 15+19+21 = 55. One part = 330 ÷ 55 = 6. The third team receives 21 × 6 = 126.",
+      "answer": "720",
+      "workedSolution": "Total parts = 42+46+48 = 136. One part = 2040 ÷ 136 = 15. The third team receives 48 × 15 = 720.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -3875,8 +3930,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "126",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "720",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "points"
       },
       "misconceptionTags": [
         "share_three_part_ratio"
@@ -3917,10 +3973,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, value of one ratio part: A total of 132 items is divided in the ratio 16:17. What is the value of one ratio part?",
+      "prompt": "A total of 1131 items is divided in the ratio 43:44. What is the value of one ratio part?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Add the ratio parts: 16+17 = 33. Divide the total by the total number of parts: 132 ÷ 33 = 4.",
+      "answer": "13",
+      "workedSolution": "There are 87 equal parts. One part is 1131 ÷ 87 = 13.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -3929,8 +3985,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "13",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "find_one_ratio_part"
@@ -3971,10 +4028,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, value of one ratio part: A total of 216 items is divided in the ratio 17:19. What is the value of one ratio part?",
+      "prompt": "A total of 1350 items is divided in the ratio 44:46. What is the value of one ratio part?",
       "options": [],
-      "answer": "6",
-      "workedSolution": "Add the ratio parts: 17+19 = 36. Divide the total by the total number of parts: 216 ÷ 36 = 6.",
+      "answer": "15",
+      "workedSolution": "There are 90 equal parts. One part is 1350 ÷ 90 = 15.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -3983,8 +4040,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "15",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "find_one_ratio_part"
@@ -4025,10 +4083,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, value of one ratio part: A total of 312 items is divided in the ratio 18:21. What is the value of one ratio part?",
+      "prompt": "A total of 1581 items is divided in the ratio 45:48. What is the value of one ratio part?",
       "options": [],
-      "answer": "8",
-      "workedSolution": "Add the ratio parts: 18+21 = 39. Divide the total by the total number of parts: 312 ÷ 39 = 8.",
+      "answer": "17",
+      "workedSolution": "There are 93 equal parts. One part is 1581 ÷ 93 = 17.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -4037,8 +4095,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "8",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "17",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "find_one_ratio_part"
@@ -4079,10 +4138,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, value of one ratio part: A total of 126 items is divided in the ratio 19:23. What is the value of one ratio part?",
+      "prompt": "A total of 1152 items is divided in the ratio 46:50. What is the value of one ratio part?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Add the ratio parts: 19+23 = 42. Divide the total by the total number of parts: 126 ÷ 42 = 3.",
+      "answer": "12",
+      "workedSolution": "There are 96 equal parts. One part is 1152 ÷ 96 = 12.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -4091,8 +4150,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "12",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "items"
       },
       "misconceptionTags": [
         "find_one_ratio_part"
@@ -4133,10 +4193,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, recovering a total from one share: The first share in a ratio 20:21 is 160 units. What is the total quantity shared between the two groups?",
+      "prompt": "The first share in a ratio 47:48 is 799 units. What is the total quantity shared between the two groups?",
       "options": [],
-      "answer": "328",
-      "workedSolution": "The first share represents 20 parts, so one part is 160 ÷ 20 = 8. The total is 20+21 = 41 parts, so the total quantity is 41 × 8 = 328.",
+      "answer": "1615",
+      "workedSolution": "The first ratio term 47 represents 799 units, so one part is 799 ÷ 47 = 17. The total is 95 × 17 = 1615 units.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -4145,8 +4205,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "328",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "1615",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "units"
       },
       "misconceptionTags": [
         "find_total_from_one_ratio_share"
@@ -4187,10 +4248,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, recovering a total from one share: The first share in a ratio 21:23 is 63 units. What is the total quantity shared between the two groups?",
+      "prompt": "The first share in a ratio 48:50 is 576 units. What is the total quantity shared between the two groups?",
       "options": [],
-      "answer": "132",
-      "workedSolution": "The first share represents 21 parts, so one part is 63 ÷ 21 = 3. The total is 21+23 = 44 parts, so the total quantity is 44 × 3 = 132.",
+      "answer": "1176",
+      "workedSolution": "The first ratio term 48 represents 576 units, so one part is 576 ÷ 48 = 12. The total is 98 × 12 = 1176 units.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -4199,8 +4260,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "132",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "1176",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "units"
       },
       "misconceptionTags": [
         "find_total_from_one_ratio_share"
@@ -4241,10 +4303,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, recovering a total from one share: The first share in a ratio 22:25 is 110 units. What is the total quantity shared between the two groups?",
+      "prompt": "The first share in a ratio 49:52 is 686 units. What is the total quantity shared between the two groups?",
       "options": [],
-      "answer": "235",
-      "workedSolution": "The first share represents 22 parts, so one part is 110 ÷ 22 = 5. The total is 22+25 = 47 parts, so the total quantity is 47 × 5 = 235.",
+      "answer": "1414",
+      "workedSolution": "The first ratio term 49 represents 686 units, so one part is 686 ÷ 49 = 14. The total is 101 × 14 = 1414 units.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -4253,8 +4315,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "235",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "1414",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "units"
       },
       "misconceptionTags": [
         "find_total_from_one_ratio_share"
@@ -4295,10 +4358,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, recovering a total from one share: The first share in a ratio 23:27 is 161 units. What is the total quantity shared between the two groups?",
+      "prompt": "The first share in a ratio 50:54 is 800 units. What is the total quantity shared between the two groups?",
       "options": [],
-      "answer": "350",
-      "workedSolution": "The first share represents 23 parts, so one part is 161 ÷ 23 = 7. The total is 23+27 = 50 parts, so the total quantity is 50 × 7 = 350.",
+      "answer": "1664",
+      "workedSolution": "The first ratio term 50 represents 800 units, so one part is 800 ÷ 50 = 16. The total is 104 × 16 = 1664 units.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -4307,8 +4370,9 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "350",
-        "acceptedEquivalentAnswers": []
+        "canonicalAnswer": "1664",
+        "acceptedEquivalentAnswers": [],
+        "unitLabel": "units"
       },
       "misconceptionTags": [
         "find_total_from_one_ratio_share"
@@ -4349,7 +4413,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, checking the sharing method: A pupil must share a total quantity in the ratio 24:25. Which method will find both shares correctly?",
+      "prompt": "Retention recall — checking the sharing method: A pupil must share a total quantity in the ratio 51:52. Which method will find both shares correctly?",
       "options": [
         {
           "id": "a",
@@ -4365,7 +4429,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "First find the total number of parts, 24+25=49. Divide the total by 49 to find one part, then multiply by each ratio term.",
+      "workedSolution": "Add the ratio terms to find the total number of equal parts. Divide the total quantity by that sum, then multiply by each term to find the two shares.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -4416,7 +4480,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, checking the sharing method: A pupil must share a total quantity in the ratio 25:27. Which method will find both shares correctly?",
+      "prompt": "Retention recall — checking the sharing method: A pupil must share a total quantity in the ratio 52:54. Which method will find both shares correctly?",
       "options": [
         {
           "id": "a",
@@ -4432,7 +4496,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "First find the total number of parts, 25+27=52. Divide the total by 52 to find one part, then multiply by each ratio term.",
+      "workedSolution": "Add the ratio terms to find the total number of equal parts. Divide the total quantity by that sum, then multiply by each term to find the two shares.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -4483,7 +4547,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, checking the sharing method: A pupil must share a total quantity in the ratio 26:29. Which method will find both shares correctly?",
+      "prompt": "Retention recall — checking the sharing method: A pupil must share a total quantity in the ratio 53:56. Which method will find both shares correctly?",
       "options": [
         {
           "id": "a",
@@ -4499,7 +4563,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "First find the total number of parts, 26+29=55. Divide the total by 55 to find one part, then multiply by each ratio term.",
+      "workedSolution": "Add the ratio terms to find the total number of equal parts. Divide the total quantity by that sum, then multiply by each term to find the two shares.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
@@ -4550,7 +4614,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the sports carnival equipment setting, checking the sharing method: A pupil must share a total quantity in the ratio 27:31. Which method will find both shares correctly?",
+      "prompt": "Retention recall — checking the sharing method: A pupil must share a total quantity in the ratio 54:58. Which method will find both shares correctly?",
       "options": [
         {
           "id": "a",
@@ -4566,7 +4630,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "First find the total number of parts, 27+31=58. Divide the total by 58 to find one part, then multiply by each ratio term.",
+      "workedSolution": "Add the ratio terms to find the total number of equal parts. Divide the total quantity by that sum, then multiply by each term to find the two shares.",
       "hintLadder": {
         "L0": "Count how many equal parts are represented by the whole ratio.",
         "L1": "Find the value of one ratio part by dividing the total by the sum of the terms.",
