@@ -729,7 +729,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "single_choice",
-      "prompt": "Guided practice — choose the correct calculation: A learner says that 150 is 75% of a total. Which number sentence finds the total?",
+      "prompt": "Guided practice — a theatre has sold 150 tickets, which is 75% of its seating capacity. Which number sentence finds the full capacity?",
       "options": [
         {
           "id": "a",
@@ -745,7 +745,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 150 ÷ (75/100) = 150 × 100 ÷ 75 = 200.",
+      "workedSolution": "150 tickets represents 75% of capacity. The whole is 150 ÷ (75/100) = 150 × 100 ÷ 75 = 200 tickets.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1016,7 +1016,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "single_choice",
-      "prompt": "Guided practice — identify the correct reverse method: A pupil knows that 90 represents 10% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Guided practice — a collector has 90 stamps, which is 10% of the collection. Which method finds the full collection size?",
       "options": [
         {
           "id": "a",
@@ -1032,7 +1032,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "10% is 10/100 of the whole. Therefore the whole is 90 ÷ (10/100) = 90 × 100 ÷ 10 = 900.",
+      "workedSolution": "90 stamps represents 10% of the collection. The whole is 90 ÷ (10/100) = 90 × 100 ÷ 10 = 900 stamps.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1925,7 +1925,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — choose the correct calculation: A learner says that 150 is 75% of a total. Which number sentence finds the total?",
+      "prompt": "Independent check — a class has completed 150 pages of reading, which is 75% of its reading target. Which calculation finds the target number of pages?",
       "options": [
         {
           "id": "a",
@@ -1941,7 +1941,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 150 ÷ (75/100) = 150 × 100 ÷ 75 = 200.",
+      "workedSolution": "150 pages represents 75% of the target. The whole is 150 ÷ (75/100) = 150 × 100 ÷ 75 = 200 pages.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2212,7 +2212,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — identify the correct reverse method: A pupil knows that 90 represents 10% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Independent check — a school has 90 pupils in one group, representing 10% of its total enrolment. Which method finds the total enrolment?",
       "options": [
         {
           "id": "a",
@@ -2228,7 +2228,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "10% is 10/100 of the whole. Therefore the whole is 90 ÷ (10/100) = 90 × 100 ÷ 10 = 900.",
+      "workedSolution": "90 pupils represents 10% of enrolment. The whole is 90 ÷ (10/100) = 90 × 100 ÷ 10 = 900 pupils.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3121,7 +3121,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — choose the correct calculation: A learner says that 150 is 75% of a total. Which number sentence finds the total?",
+      "prompt": "Transfer challenge — a bus company has assigned 150 seats, representing 75% of its total seat inventory. Which calculation finds the total number of seats?",
       "options": [
         {
           "id": "a",
@@ -3137,7 +3137,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 150 ÷ (75/100) = 150 × 100 ÷ 75 = 200.",
+      "workedSolution": "150 seats represents 75% of the inventory. The whole is 150 ÷ (75/100) = 150 × 100 ÷ 75 = 200 seats.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3408,7 +3408,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — identify the correct reverse method: A pupil knows that 90 represents 10% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Transfer challenge — a 90-metre section represents 10% of a cable's full length. Which method finds the full cable length?",
       "options": [
         {
           "id": "a",
@@ -3424,7 +3424,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "10% is 10/100 of the whole. Therefore the whole is 90 ÷ (10/100) = 90 × 100 ÷ 10 = 900.",
+      "workedSolution": "90 metres represents 10% of the cable. The whole is 90 ÷ (10/100) = 90 × 100 ÷ 10 = 900 metres.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4317,7 +4317,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — choose the correct calculation: A learner says that 150 is 75% of a total. Which number sentence finds the total?",
+      "prompt": "Retention recall — a fundraiser has raised $150, which is 75% of its target. Which number sentence finds the target amount?",
       "options": [
         {
           "id": "a",
@@ -4333,7 +4333,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "To reverse a percentage, divide the known part by the percentage as a fraction: 150 ÷ (75/100) = 150 × 100 ÷ 75 = 200.",
+      "workedSolution": "$150 represents 75% of the target. The whole is 150 ÷ (75/100) = 150 × 100 ÷ 75 = $200.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4604,7 +4604,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — identify the correct reverse method: A pupil knows that 90 represents 10% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Retention recall — a quiz has awarded 90 points, which is 10% of the maximum score. Which method finds the maximum score?",
       "options": [
         {
           "id": "a",
@@ -4620,7 +4620,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "10% is 10/100 of the whole. Therefore the whole is 90 ÷ (10/100) = 90 × 100 ÷ 10 = 900.",
+      "workedSolution": "90 points represents 10% of the maximum. The whole is 90 ÷ (10/100) = 90 × 100 ÷ 10 = 900 points.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
