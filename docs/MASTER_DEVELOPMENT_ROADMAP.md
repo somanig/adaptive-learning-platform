@@ -547,3 +547,5 @@ The first PR workflow run (#885, head `d74cf951`) exposed a second issue in the 
 - Updated the eight affected level-09 prompts with distinct real-world contexts while preserving the arithmetic, answer, worked solution, and evaluator.
 - Commit: `e00b8131500ad2d98e8093f97b543e2e088d340a`.
 - Browser/Chromium and Firestore emulator checks remain unverified because the workflow stops at draft validation. Re-run CI on the updated branch head before treating this as resolved.
+
+- Correction: the first follow-up commit (`e00b813`) did not actually alter the question file; the suffix match was incorrect. The effective prompt changes are in `d6e049a565484d6f9d22135dd902f561d7aa7936`. The earlier run therefore correctly failed against unchanged content. This is now corrected and must be revalidated.
