@@ -636,3 +636,28 @@ test.describe('administrator governance and guardrail journey', () => {
     await expect(page.getByText(/Safety & PII Pre-Screen/)).toBeVisible();
   });
 });
+
+
+test.describe('private beta feedback capture', () => {
+  test('tester can prepare a structured report without submitting personal data to the app', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Send feedback' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Help us improve the learning experience' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText(/Please do not include real children's names/)).toBeVisible();
+
+    await dialog.getByLabel('Feedback type').selectOption('Usability');
+    await dialog.getByLabel('Screen / workspace').fill('Student learning');
+    await dialog.getByLabel(/What happened/).fill('The next activity was not clear.');
+    await dialog.getByLabel('Steps to reproduce').fill('Open the student workspace and complete the guided activity.');
+    await dialog.getByLabel('What did you expect?').fill('A clear next step.');
+    await dialog.getByLabel('What actually happened?').fill('I was unsure what to do next.');
+    await dialog.getByRole('button', { name: 'Prepare feedback report' }).click();
+
+    const report = dialog.getByLabel('Prepared report');
+    await expect(report).toHaveValue(/Category: Usability/);
+    await expect(report).toHaveValue(/Summary: The next activity was not clear\./);
+    await expect(dialog.getByRole('button', { name: 'Copy report' })).toBeVisible();
+    await expect(dialog.getByText(/Nothing is submitted or stored by the app/)).toBeVisible();
+  });
+});
