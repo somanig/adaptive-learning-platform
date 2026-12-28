@@ -35,6 +35,7 @@ import {
 import type { EvaluatorSpec, LearningObjective, ObjectiveProgressRecord } from '../src/types/domain';
 import { normalizeStudentFacingPrompt } from '../src/lib/questionBankPrompt';
 import { retainAuthScopedLearners, retainAuthScopedSessions } from '../src/lib/authWorkspaceIsolation';
+import { getVisibleWorkspaceIds } from '../src/lib/workspaceAccess';
 
 let passed = 0;
 const pendingTests: Promise<void>[] = [];
@@ -101,6 +102,15 @@ test('P6 Standard generated question banks are student-visible and server-evalua
   });
   assert.equal(evaluated?.outcome, 'correct');
   assert.equal(evaluated?.eligibleForStudent, true);
+});
+
+// ---------------- Role-based workspace visibility ----------------
+test('workspace access: signed-in users only see assigned workspaces while admin and demo retain preview', () => {
+  assert.deepEqual(getVisibleWorkspaceIds(true, 'student'), ['student']);
+  assert.deepEqual(getVisibleWorkspaceIds(true, 'parent'), ['parent']);
+  assert.deepEqual(getVisibleWorkspaceIds(true, 'reviewer'), ['reviewer']);
+  assert.deepEqual(getVisibleWorkspaceIds(true, 'admin'), ['student', 'parent', 'reviewer', 'admin']);
+  assert.deepEqual(getVisibleWorkspaceIds(false, 'student'), ['student', 'parent', 'reviewer', 'admin']);
 });
 
 // ---------------- Auth-scoped browser state isolation ----------------
