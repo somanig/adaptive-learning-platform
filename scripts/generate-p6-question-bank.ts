@@ -29,7 +29,7 @@ const templateIds: Record<string, string> = {
   'sg-math-p6-ratio-basics': 'p6s_frp_connect',
   'sg-math-p6-ratio-relations': 'p6s_frp_connect',
   'sg-math-p6-ratio-sharing': 'p6s_frp_connect',
-  'sg-math-p6s-fraction-division': 'p6s_frp_connect',
+  'sg-math-p6-fraction-divide': 'p6s_frp_connect',
 };
 const taxonomy = new Map(SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.map((topic) => [topic.id, topic]));
 const syllabus = new Map(MOE_SYLLABUS_TOPICS.map((topic) => [topic.id, topic]));
