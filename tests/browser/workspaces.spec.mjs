@@ -820,8 +820,7 @@ test.describe('targeted misconception recommendation recalibration', () => {
     expect(submittedCandidates[1]).toContain(misconceptionCode);
 
     await page.getByRole('button', { name: 'Back to home', exact: true }).click();
-    await page.getByRole('navigation', { name: 'Workspace selector' })
-      .getByRole('button', { name: 'Student', exact: true }).click();
+    await page.getByRole('tab', { name: 'Home', exact: true }).click();
     await expect(page.locator('main h1').first()).toBeVisible();
     const finalRecommendationHeadline = await page.locator('main h1').first().innerText();
     expect(finalRecommendationHeadline).not.toBe(initialRecommendationHeadline);
