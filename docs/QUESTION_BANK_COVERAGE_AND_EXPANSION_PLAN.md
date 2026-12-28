@@ -251,3 +251,25 @@ This adds one MOE-aligned microtopic to the working taxonomy: **134 total entrie
 All ten level files were retrieved and checked. Each has 80 questions, exactly 20 per purpose, 80 unique normalized prompts, numeric answer/evaluator agreement and correct Basic/Medium/Expert mapping. No errors were found in that focused check. The repository Bun validator, semantic near-duplicate review, independent mathematical/curriculum review and publication sign-off remain outstanding. All 800 remain unpublished drafts.
 
 **Cumulative first-pass P1 draft corpus: 9,600 questions across 12 microtopics.** The published/eligible catalogue remains 43.
+
+
+## 16. P1 mental two-digit calculation and multiplication checkpoint — 28 December 2026, 18:20 SGT
+
+
+Two more complete P1 microtopic banks have been added, each with 800 unpublished drafts across ten internal levels and 20 questions in each purpose pool per level.
+
+### A. Mental calculation with a two-digit number and ones or tens
+Path: `content/drafts/question-bank/sg-math-p1-mental-2digit/`
+
+Scope is MOE P1 outcome 2.7: add/subtract ones from a two-digit number without renaming, and add/subtract tens. The taxonomy was separated from the written within-100 algorithm topic to preserve this distinction. Research: MOE October 2025 syllabus, page 31 (official); IXL Singapore Primary 1 skill map (secondary cross-check only). https://www.moe.gov.sg/-/media/files/primary/2021-primary-mathematics-syllabus-p1-to-p6-updated-october-2025.pdf and https://sg.ixl.com/standards/maths/primary-1
+
+### B. Multiplication as equal groups and repeated addition
+Path: `content/drafts/question-bank/sg-math-p1-mult-groups/`
+
+Scope is MOE P1 outcomes 3.1–3.3: multiplication concepts, use of × and multiplication within 40. Subtopics include equal-sized groups, repeated addition, translating repeated addition into multiplication notation, arrays and one-step equal-group stories. The MOE syllabus is authoritative; Primary Mathematics Standards Edition 1B contents and the older MOE learning-experience examples were used only to identify concrete/pictorial representations. https://www.moe.gov.sg/-/media/files/primary/2021-primary-mathematics-syllabus-p1-to-p6-updated-october-2025.pdf and https://www.singaporemath.com/collections/primary-mathematics-standards-edition/products/primary-mathematics-standards-edition-textbook-1b
+
+### Focused checks
+
+All 20 new level files were retrieved and checked. Each has 80 questions and exactly 20 per purpose. Each level has 80 unique normalized prompts. Mental two-digit calculations were checked for arithmetic, evaluator agreement and the no-renaming condition for ones. Multiplication items were checked for products within 40, answer/evaluator agreement, correct multiplication option keys and unique choice labels. No errors were found in these focused checks. This is not the repository Bun validator, semantic near-duplicate review, independent educator review or publication sign-off.
+
+**Cumulative first-pass P1 corpus: 11,200 unpublished drafts across 14 microtopics (140 level files).** The taxonomy currently has 134 entries (129 MOE-aligned, 4 textbook-supported extensions, 1 enrichment candidate), implying a dynamic 107,200-slot estimate at 800 questions per microtopic. This is an estimate, not a ceiling. The published/eligible catalogue remains 43.
