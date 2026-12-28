@@ -3125,10 +3125,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "Complete: 8 − 3 = 2 + □.",
+      "prompt": "Complete: 10 − 4 = □ + 1.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "8 − 3 = 5, so 2 + 3 = 5.",
+      "answer": "5",
+      "workedSolution": "10 − 4 = 6, and 5 + 1 = 6.",
       "hintLadder": {
         "L0": "Find the value on the left.",
         "L1": "Look for the total and the parts that are already known.",
@@ -3137,7 +3137,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3213,10 +3213,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "A whole of 10 has parts 1, 5 and □. Find the missing part.",
+      "prompt": "Complete: 9 − 2 = □ + 3.",
       "options": [],
       "answer": "4",
-      "workedSolution": "1 + 5 + 4 = 10.",
+      "workedSolution": "9 − 2 = 7, and 4 + 3 = 7.",
       "hintLadder": {
         "L0": "Combine the known parts.",
         "L1": "Look for the total and the parts that are already known.",
