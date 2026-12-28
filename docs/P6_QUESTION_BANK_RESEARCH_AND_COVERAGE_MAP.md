@@ -77,3 +77,46 @@ Repository path: `content/drafts/question-bank/p6s-fraction-division/level-01.js
 - P6: 800 drafts in one completed P6 Standard microtopic.
 - **All-grade draft total currently recorded: 13,200.**
 - Eligible published/student-deliverable baseline remains 43. Draft counts do not change that baseline.
+
+
+## Detailed P6 subtopic research cross-check — 28 December 2026
+
+The following research map combines the exact MOE outcome statements with secondary discovery of subskills, teaching representations and likely misconceptions. MOE outcome wording remains the inclusion boundary. Secondary sources do not expand the official scope.
+
+### P6 Standard: Number and Algebra
+
+- **Fractions (complete first bank):** proper fraction ÷ whole number; whole number ÷ proper fraction; proper fraction ÷ proper fraction; sharing/partition versus measurement/grouping interpretations; reciprocal of the divisor (not the dividend); simplification; quotient-size/reasonableness checks; word-problem interpretation. MOE outcomes 1.1–1.2. No calculator. Do not use mixed/improper fraction operands.
+- **Ratio notation and equivalence:** read/write ordered (a:b) and (a:b:c) with whole-number terms; preserve order; part-to-part interpretation; represent ratios with equal-sized units; scale every term by the same factor; equivalent ratios; simplify by common factors; identify missing terms in equivalent ratios. Do not introduce fractional/decimal ratio terms.
+- **Ratio sharing:** total number of parts; one-part value; each share; whole from one known part; verify the shares sum to the total.
+- **Ratio relationships:** find ratio from two or three quantities; compare quantities and multiplicative relationships; express one quantity as a fraction of another and vice versa; missing term in equivalent ratios; connect part-to-whole fraction and part-to-rest ratio. Include carefully bounded two-pair ratio contexts only when directly aligned with the current MOE outcomes; avoid older "changing ratio" extensions that are not listed in the current syllabus.
+- **Reverse percentage:** distinguish the known part from the unknown whole; convert percentage to a fraction/decimal where appropriate; find 1% or use part ÷ percentage × 100; verify by taking the percentage of the recovered whole.
+- **Percentage increase/decrease:** identify the original/reference whole; calculate the change; express change ÷ original × 100; distinguish percentage change from percentage points; interpret increase and decrease separately. Do not import profit/loss or discount unless it is explicitly part of the relevant Foundation syllabus.
+- **Algebra unknowns:** use a letter for an unknown number; translate words into (a+3), (a-3), (3a), (a/3); distinguish expression from equation; preserve operation order and the meaning of the letter.
+- **Algebra simplify/evaluate:** collect like terms in simple linear expressions without brackets; evaluate by substitution; follow order of operations; use the same value consistently. Do not expand brackets or introduce unsupported algebraic complexity.
+- **Algebra equations:** solve simple linear equations with whole-number coefficients only; preserve equality by applying the same operation to both sides; check by substitution. Avoid fractional/negative coefficients and simultaneous equations.
+- **Circles:** distinguish radius and diameter; circumference and area; use the given π value/rounding instruction; semicircle and quarter-circle area; curved arc plus straight-edge perimeter; composite figures made from squares, rectangles, triangles, semicircles and quarter circles; keep area and perimeter units distinct.
+- **Volume with missing dimensions:** use (V=lwh); recover one cuboid dimension; use cube roots for a cube edge; use volume ÷ base area for height; recover face area from volume and one dimension; exact square/cube-root cases and correct cubic/linear units. Avoid surface area unless explicitly mapped to the MOE outcome.
+- **Composite angles:** use square/rectangle right angles; triangle angle sum; parallelogram/rhombus opposite and adjacent angle properties; trapezium parallel-side angle relationships; combine known properties one step at a time without adding auxiliary lines. Diagrams must be geometrically consistent and must not rely on visual measurement.
+- **Average:** mean = total ÷ number of data; total = mean × count; count = total ÷ mean where meaningful; find a missing datum from the total; compare/change a data set and explain the effect on mean. Do not drift into median/mode.
+
+### P6 Foundation: Number and Algebra
+
+- **Fraction as division:** whole-number division written as a fraction; interpret numerator/denominator in sharing contexts; convert fractions to decimals using exact division or denominator scaling when possible.
+- **Fraction division:** proper fraction ÷ whole number; whole number/proper fraction ÷ proper fraction; reciprocal/division interpretation and checking. Keep operands within Foundation syllabus restrictions; no mixed/improper fraction operands.
+- **Decimals:** multiplication/division of decimals; whole number ÷ whole number with decimal quotient without calculator; rounding to the requested degree of accuracy; estimate and check reasonableness; include money contexts only within the stated operations and level.
+- **Percentage:** express a part as a percentage; use % notation; find a percentage part; discount; GST; annual interest. Exclude percentage profit/loss and percentage increase/decrease from Foundation unless current MOE text is amended.
+- **Triangle area:** identify base and corresponding height; apply triangle area; combine triangles with squares/rectangles; calculate area and perimeter of composite figures; do not mistake a sloping side for perpendicular height.
+- **Volume:** cube/cuboid volume; liquid volume in rectangular tanks; litre/millilitre relationship with cm³; follow the MOE exclusion on cm-to-m conversion in the relevant tank outcome.
+- **Triangle geometry:** properties of isosceles, equilateral and right-angled triangles; angle sum; unknown angles in composite square/rectangle/triangle figures without additional construction.
+- **Pie charts:** read title, categories, legend and sectors; interpret values and compare categories; identify total and differences only where chart labels/scale provide the information. Do not automatically introduce sector-angle construction or drawing pie charts when the current outcome only says read and interpret.
+- **Foundation average:** mean = total ÷ count; recover total or count; find missing data values; interpret what a mean says about a set.
+
+### Sources consulted for subtopic discovery (checked 28 December 2026)
+
+- [MOE October 2025 P6 Standard pages 43–44](https://www.moe.gov.sg/-/media/files/primary/2021-primary-mathematics-syllabus-p1-to-p6-updated-october-2025.pdf) — authoritative outcome list.
+- [MOE October 2025 P6 Foundation pages 49–50](https://www.moe.gov.sg/-/media/files/primary/2021-primary-mathematics-syllabus-p1-to-p6-updated-october-2025.pdf) — authoritative outcome list.
+- [West Spring Primary 2026 P6 Standard curriculum briefing](https://www.westspringpri.moe.edu.sg/files/Curriculum%20Briefing%20Slides/2026/03_2026_Curriculum_Briefing_Mathematics_P6.pdf) and [Henry Park Primary 2026 Foundation briefing](https://www.henryparkpri.moe.edu.sg/files/2026_P6_Foundation_Math_Briefing_Slides.pdf) — school implementation and sequencing cross-checks.
+- [Mini Mathematics P6 ratio](https://www.minimathematics.com/primary/6/ratio), [P6 percentage](https://www.minimathematics.com/primary/6/percentages), [P6 algebra](https://www.minimathematics.com/primary/6/algebra), [P6 circles](https://thesingaporesyllabus.com/topics/primary-6/maths/circles), [P6 volume](https://thesingaporesyllabus.com/topics/primary-6/maths/volume), [P6 angles](https://studylah.com.sg/learn/p6/angles), and [P6 average](https://thesingaporesyllabus.com/topics/primary-6/maths/average) — secondary explanations used to discover question forms and misconception checks.
+- [iSchool Foundation curriculum](https://ischool.com.sg/curriculum), [Mini Mathematics Foundation overview](https://www.minimathematics.com/primary/6-foundation), [SG Study Buddy Foundation overview](https://www.sgstudybuddy.com/p6/syllabus), and [IXL Singapore P6 standards](https://sg.ixl.com/standards/maths/primary-6) — cross-checks for Foundation subskills and task formats.
+
+**Version warning:** IXL's public Singapore P6 standards page contains legacy 2006 alignment material and older topics such as Speed/Nets/Pie Charts in Standard. It is used only as a subskill discovery aid. It must not override the current MOE 2021 syllabus updated October 2025. Similarly, old school notes and exam-paper sites may include 2013-syllabus questions; each item must be screened against the current P6 pathway and official outcome before authoring.
