@@ -108,6 +108,6 @@ test.describe('student learning journey and session recovery', () => {
     await page.locator('form').getByRole('button', { name: 'See session summary' }).click();
     await expect(page.getByRole('heading', { name: 'Here is what you explored' })).toBeVisible();
     await page.getByRole('button', { name: 'Back to my learning plan' }).click();
-    await expect(page.getByRole('heading', { name: 'P1–P6 Mathematics Topics' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Start activity' })).toBeVisible();
   });
 });
