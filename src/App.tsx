@@ -265,19 +265,19 @@ export default function App() {
     void testConnection();
     const unsub = onAuthStateChanged(auth, async (nextUser) => {
       setUser(nextUser);
+      // Fail closed on every account transition; never carry a prior user's privileged workspace.
+      setAssignedRole('student');
+      setActivePersona('student');
       setAuthBusy(false);
       setAuthReady(true);
-      if (!nextUser) {
-        setAssignedRole('student');
-        return;
-      }
+      if (!nextUser) return;
       try {
         await ensureCloudUserRecord({
           uid: nextUser.uid,
           email: nextUser.email ?? '',
           displayName: nextUser.displayName ?? 'Learner',
         });
-        if (nextUser.emailVerified && nextUser.email === BOOTSTRAP_ADMIN_EMAIL) {
+        if (nextUser.emailVerified && nextUser.email?.trim().toLowerCase() === BOOTSTRAP_ADMIN_EMAIL) {
           setAssignedRole('admin');
         } else {
           const r = await fetchUserAssignedRole(nextUser.uid);
