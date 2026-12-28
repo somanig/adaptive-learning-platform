@@ -881,10 +881,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; each hint must preserve the answer.",
       "format": "numeric_input",
-      "prompt": "A whole of 8 is split into three parts. One part is 2 and the other two parts are equal. Find each equal part.",
+      "prompt": "A whole of 8 is split into three parts. One part is 4 and the other two parts are equal. Find each equal part.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "8 − 2 = 6, and 6 split equally is 3 and 3.",
+      "answer": "2",
+      "workedSolution": "8 − 4 = 4, and each equal part is 2.",
       "hintLadder": {
         "L0": "Remove the known part.",
         "L1": "The other two parts match.",
@@ -893,14 +893,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
         "equal_parts_constraint"
       ],
       "representation": "number bond",
-      "distinctnessNote": "Equal split.",
+      "distinctnessNote": "Equal remaining parts.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -1054,10 +1054,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before the learner submits.",
       "format": "numeric_input",
-      "prompt": "A whole of 10 is split into three parts. One part is 2 and the other two parts are equal. Find each equal part.",
+      "prompt": "A whole of 9 is split into three parts. One part is 5 and the other two parts are equal. Find each equal part.",
       "options": [],
-      "answer": "4",
-      "workedSolution": "10 − 2 = 8, and 8 split equally is 4 and 4.",
+      "answer": "2",
+      "workedSolution": "9 − 5 = 4, and each equal part is 2.",
       "hintLadder": {
         "L0": "Identify the whole and the parts in the question.",
         "L1": "Look for the total and the conditions on the parts.",
@@ -1066,7 +1066,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2753,10 +2753,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "A whole of 8 is split into two equal parts and one part of 2. Find each equal part.",
+      "prompt": "A whole of 10 is split into three parts. One part is 4 and the other two parts are equal. Find each equal part.",
       "options": [],
       "answer": "3",
-      "workedSolution": "8 − 2 = 6; each part is 3.",
+      "workedSolution": "10 − 4 = 6, and each equal part is 3.",
       "hintLadder": {
         "L0": "Identify the whole and the parts in the question.",
         "L1": "Look for the total and the conditions on the parts.",
@@ -2769,12 +2769,13 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "part-whole"
+        "retrieval_equal_parts"
       ],
       "representation": "Equal-parts recall.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
+      "hintLeakReviewStatus": "pending",
+      "distinctnessNote": "Delayed equal-part retrieval."
     },
     {
       "microTopicId": "sg-math-p1-number-bonds",
@@ -3226,10 +3227,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "How many unordered pairs of positive whole numbers make 7?",
+      "prompt": "How many unordered pairs of positive whole numbers make 6?",
       "options": [],
       "answer": "3",
-      "workedSolution": "1+6, 2+5 and 3+4.",
+      "workedSolution": "1+5, 2+4 and 3+3.",
       "hintLadder": {
         "L0": "Identify the whole and the parts in the question.",
         "L1": "Look for the total and the conditions on the parts.",
@@ -3242,12 +3243,13 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "number bond list"
+        "retrieval_enumeration"
       ],
       "representation": "Positive pair count.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
+      "hintLeakReviewStatus": "pending",
+      "distinctnessNote": "Counts positive unordered pairs."
     },
     {
       "microTopicId": "sg-math-p1-number-bonds",
@@ -3398,10 +3400,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "How many unordered pairs of whole numbers, including 0, make 8?",
+      "prompt": "How many unordered pairs of whole numbers, including 0, make 9?",
       "options": [],
       "answer": "5",
-      "workedSolution": "0+8, 1+7, 2+6, 3+5 and 4+4.",
+      "workedSolution": "0+9, 1+8, 2+7, 3+6 and 4+5.",
       "hintLadder": {
         "L0": "Identify the whole and the parts in the question.",
         "L1": "Look for the total and the conditions on the parts.",
@@ -3414,12 +3416,13 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "number bond list"
+        "retrieval_enumeration"
       ],
       "representation": "Counts unordered pairs.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
+      "hintLeakReviewStatus": "pending",
+      "distinctnessNote": "Counts all unordered pairs."
     },
     {
       "microTopicId": "sg-math-p1-number-bonds",
