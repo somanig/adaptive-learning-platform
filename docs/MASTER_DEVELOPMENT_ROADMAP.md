@@ -528,3 +528,9 @@ The first PR workflow run (#885, head `d74cf951`) exposed a second issue in the 
 - Re-fetched all nine batches and normalized prompts using the validator's normalization rules: **0 duplicate prompts across 720 questions**.
 - This is a prompt/context uniqueness fix only. It does not establish that the nine internal difficulty levels represent a sound progression; mathematical answer correctness, distractor quality, context appropriateness, and calibration remain separate checks before any publication decision.
 - Status: focused prompt uniqueness verified for P6 Algebra Unknown levels 01–09; awaiting full Cloud CI rerun.
+
+
+### Follow-up: P6 Algebra Unknown level 10 included in validator scope — 29 Dec 2026
+- The next CI attempt exposed that this topic has ten files (levels 01–10), not nine. Level 10 repeated the same prompt patterns as earlier levels.
+- Extended the context remediation to level 10 and re-audited all ten files: **800 questions, 0 duplicate prompts** under the validator's normalization rules.
+- The prior nine-level check was therefore incomplete; this correction supersedes it. Awaiting the next full CI run, which will reveal whether other topic batches contain similar cross-level duplicates.
