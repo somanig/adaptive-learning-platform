@@ -57,7 +57,7 @@ export interface LessonAttemptPayload {
   hintsUsed: number;
   hintLevelUsed: HintLevel;
   misconceptionCode: string;
-  resolvesMisconceptionCodes: string[];
+  resolvesMisconceptionCodes?: string[];
   sessionId: string;
 }
 
