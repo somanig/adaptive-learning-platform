@@ -43,7 +43,7 @@ jobs:
           java-version: '25'
 
       - name: Install Firestore emulator test dependencies
-        run: npm install --no-save --package-lock=false --legacy-peer-deps --no-audit --no-fund @firebase/rules-unit-testing firebase-tools tsx eslint@9
+        run: npm install --no-save --package-lock=false --legacy-peer-deps --no-audit --no-fund @firebase/rules-unit-testing firebase-tools tsx eslint eslint@9
 
       - name: Run Firestore rules emulator tests
         run: npx firebase emulators:exec --only firestore --project demo-adaptive-learning-rules "npx tsx --test tests/firestoreRules.test.ts"
