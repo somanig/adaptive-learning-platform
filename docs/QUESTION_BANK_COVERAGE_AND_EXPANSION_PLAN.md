@@ -82,7 +82,7 @@ For each microtopic, difficulty must progress in the cognitive demand appropriat
 
 ## 6. Current repository baseline and limitations
 
-The current student-safe static catalogue has 43 published, active, non-quarantined question records across 11 official topic IDs. Purposes: 10 guided-practice, 11 independent-check, 11 transfer, 11 retention-check. The catalogue now carries an explicit `difficultyLevel` derived from the existing nine-axis difficulty vector for the legacy records. These legacy calibrations are mechanically derived and should be re-reviewed before the bank is considered complete. All 43 records now have microtopic mappings, including the newly added P5 Standard unit-method extension.
+The current student-safe static catalogue has 43 published, active, non-quarantined question records across 12 granular microtopics. Purposes: 10 guided-practice, 11 independent-check, 11 transfer, 11 retention-check. The catalogue now carries an explicit `difficultyLevel` derived from the existing nine-axis difficulty vector for the legacy records. These legacy calibrations are mechanically derived and should be re-reviewed before the bank is considered complete. All 43 records now have microtopic mappings, including the newly added P5 Standard unit-method extension.
 
 The current MOE catalogue in `src/data/moeSyllabus2025.ts` contains 92 official topic records and their official outcome statements. The expanded 133-entry taxonomy is in `src/data/mathTopicCatalog.ts`. The question bank still has only 43 eligible items across 11 microtopics, so all microtopics remain materially below the new minimum.
 
@@ -101,3 +101,10 @@ The report enumerates all 133 granular taxonomy entries and reports coverage for
 - My Pals Are Here! Primary Mathematics contents and learning materials, where publicly available, to be recorded by edition and level in the taxonomy source register before any extension is accepted.
 
 **Status:** clarified target recorded. Existing catalogue is far below target; no topic/microtopic is certified complete under the corrected 20-per-purpose × 10-level rule.
+
+
+## 9. First authoring batch — 28 December 2026
+
+Created `content/drafts/question-bank/sg-math-p1-number-bonds/level-01.json` with **80 original draft questions** for the P1 Number Bonds and Part-Whole Relationships microtopic at internal difficulty level 1 (student-facing Basic): 20 guided-practice, 20 independent-check, 20 transfer and 20 retention-check items. Every draft has a deterministic evaluator field, worked solution, four-level hint ladder, misconception tag, representation metadata and explicit pending review states. Independent and retention items are marked to start unassisted.
+
+The batch is intentionally `unpublished_draft` and requires curriculum, mathematics and hint-leak review. It does not increase the published/student-eligible question count. A validator script `scripts/validate-question-bank-drafts.ts` and command `bun run question-bank:validate-drafts` have been added; Cloud CI is configured to run this validation. The first batch is one of ten internal levels for one microtopic, not completion of that microtopic's 800-question target.
