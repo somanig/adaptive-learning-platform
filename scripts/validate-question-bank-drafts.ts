@@ -8,7 +8,8 @@ const PURPOSES = ['guided_practice', 'independent_check', 'transfer', 'retention
 const TARGET_PER_PURPOSE = 20;
 const DIFFICULTY_AXES = ['numberComplexity', 'steps', 'abstraction', 'representation', 'contextFamiliarity', 'reasoningDemand', 'languageLoad', 'scaffolding', 'transferDemand'] as const;
 const publishedIds = new Set(PUBLIC_STUDENT_SAFE_QUESTIONS.map((question) => question.questionId));
-const taxonomy = new Map(SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.map((topic) => [topic.id, topic]));
+// The canonical topic catalog identifies micro-topics by `key` (not `id`). Draft batches use that same key as microTopicId.
+const taxonomy = new Map(SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.map((topic) => [topic.key, topic]));
 const seenIds = new Set<string>();
 const seenPrompts = new Set<string>();
 let filesChecked = 0;
@@ -57,7 +58,7 @@ for (const file of collectJsonFiles(ROOT)) {
     questionsChecked += 1;
     if (!PURPOSES.includes(question.purpose)) fail(file, `Unsupported purpose on ${question.questionId}.`);
     purposeCounts[question.purpose as (typeof PURPOSES)[number]] += 1;
-    if (question.microTopicId !== topic.id) fail(file, `Question ${question.questionId} has a mismatched microTopicId.`);
+    if (question.microTopicId !== topic.key) fail(file, `Question ${question.questionId} has a mismatched microTopicId.`);
     if (question.difficultyLevel !== target.internalDifficultyLevel) fail(file, `Question ${question.questionId} has a mismatched difficultyLevel.`);
     if (!question.difficulty || DIFFICULTY_AXES.some((axis) => !Number.isInteger(question.difficulty[axis]) || question.difficulty[axis] < 1 || question.difficulty[axis] > 4)) {
       fail(file, `Question ${question.questionId} must have a complete nine-axis difficulty vector with values from 1 to 4.`);
