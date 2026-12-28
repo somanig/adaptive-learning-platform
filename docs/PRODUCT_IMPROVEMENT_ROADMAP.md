@@ -119,3 +119,13 @@ Each milestone update must state: shipped change, product outcome, PR/commit, ex
 
 
 **Friend-testing preparation (PR #48 in progress):** added a practical guide for invited adult testers covering the synthetic learner journey, workspace-specific checks, reliability checks, feedback reporting and privacy boundaries. The guide is staged documentation only; no external testing link or account has been created.
+
+
+**Private-beta foundation update (PR #52 in progress):**
+- Question Bank Control Centre loaded-page purpose and student-eligibility snapshot; no full-catalogue claim.
+- Firestore public question reads require explicit non-quarantined metadata; missing metadata fails closed.
+- Firestore learning-session stages are restricted to known lesson/diagnostic values; client restoration rejects invalid type/stage/status combinations.
+- A grade/pathway-matched P3 browser journey verifies that resolving the mapped misconception changes the visible next recommendation to a transfer challenge.
+- The synthetic cloud learner alias is fixed and non-identifying; it is no longer derived from the sign-in user's display name.
+- Friend feedback report and friend tester guide are already merged in PR #47 and PR #48.
+- Source rules are not deployed; Firestore Emulator authorization tests and isolated staging remain release gates.
