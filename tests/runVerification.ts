@@ -21,7 +21,7 @@ import {
 import { checkHintForAnswerLeak, runSafetyPreScreen } from '../src/lib/aiTutor';
 import { checkPrerequisiteCycles } from '../src/lib/curriculumValidation';
 import { isRestorableLearningSessionRecord } from '../src/lib/learningSessionValidation';
-import { defaultQuestionRepository, QuestionRepository, type QuestionBankClientAdapter, type QuestionRepository as QuestionRepositoryType } from '../src/lib/questionRepository';
+import { createHttpQuestionBankAdapter, defaultQuestionRepository, QuestionRepository, type QuestionBankClientAdapter, type QuestionRepository as QuestionRepositoryType } from '../src/lib/questionRepository';
 import {
   evaluateDeterministicAnswer,
   normalizeRatioString,
@@ -334,6 +334,43 @@ test('slp: unresolved contradictory evidence prevents moderate or strong confide
   });
   assert.equal(p.criteria.noUnresolvedContradiction, false);
   assert.equal(p.confidence, 'low');
+});
+
+test('HTTP answer evaluation requires verified sign-in and sends a Bearer token', async () => {
+  let unauthenticatedFetchCalls = 0;
+  const unauthenticatedAdapter = createHttpQuestionBankAdapter({
+    fetchImpl: (async () => {
+      unauthenticatedFetchCalls += 1;
+      return new Response('{}', { status: 200 });
+    }) as typeof fetch,
+  });
+  const blocked = await unauthenticatedAdapter.evaluateAnswer!({
+    questionId: 'synthetic_question', rawInput: '1', isSkipped: false,
+  });
+  assert.equal(blocked?.outcome, 'unavailable');
+  assert.equal(blocked?.unavailableReason, 'auth_required');
+  assert.equal(unauthenticatedFetchCalls, 0);
+
+  let authorizationHeader: string | null = null;
+  const authenticatedAdapter = createHttpQuestionBankAdapter({
+    getAuthToken: async () => 'synthetic.jwt.token',
+    fetchImpl: (async (_input: RequestInfo | URL, init?: RequestInit) => {
+      authorizationHeader = new Headers(init?.headers).get('Authorization');
+      return new Response(JSON.stringify({
+        ok: true, outcome: 'correct', verified: true, score: 1,
+        normalizedValue: '1', feedback: 'Correct.', misconceptionCode: '',
+        resolvedMisconceptionIndexes: [], tutorNote: '', workingSummary: '',
+        keyTakeaway: '', correctOptionId: null, evaluatorVersion: 'test-v1',
+        source: 'injected_store',
+      }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }) as typeof fetch,
+  });
+  const accepted = await authenticatedAdapter.evaluateAnswer!({
+    questionId: 'synthetic_question', rawInput: '1', isSkipped: false,
+  });
+  assert.equal(authorizationHeader, 'Bearer synthetic.jwt.token');
+  assert.equal(accepted?.outcome, 'correct');
+  assert.equal(accepted?.verified, true);
 });
 
 test('question evaluation: carries only explicit task-mapped misconception rechecks', async () => {
