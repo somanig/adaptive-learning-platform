@@ -1044,6 +1044,11 @@ export class QuestionRepository {
         if (remoteEval) {
           return {
             ...remoteEval,
+            resolvesMisconceptionCodes: Array.isArray(remoteEval.resolvesMisconceptionCodes)
+              ? remoteEval.resolvesMisconceptionCodes
+                  .filter((code): code is string => typeof code === 'string' && code.length > 0)
+                  .slice(0, 8)
+              : [],
             verified:
               remoteEval.outcome !== 'unavailable' && (remoteEval.verified ?? true),
           };
