@@ -483,3 +483,11 @@ Routine manual review of every generated question is not feasible and is no long
 Important implementation finding: content/drafts/question-bank/**/level-*.json uses question-authoring-draft-v1, not the runtime PracticeItem / LearningObjective schema. Status flips alone do not integrate the questions. Build and test a deterministic converter/ingestion path before changing publication status. Never weaken isQuestionEligibleForStudentDelivery, expose answer keys, or write to live Firestore without explicit operational approval.
 
 Current 5,600 P6 authoring records remain source batches; published eligible count remains 43 until canonical conversion and execution prove otherwise. The pipeline must be tested locally/CI with synthetic fixtures, then migration dry-run reconciled; no production database write is authorised.
+
+## 27. P5–P6 bank completion baseline — 28 December 2026
+
+The current granular taxonomy has 33 official P5 microtopics (16 Standard, 17 Foundation) and 23 official P6 microtopics (14 Standard, 9 Foundation). At 800 questions per microtopic, the official P5 target is 26,400 and P6 is 18,400; combined target 44,800. P5 and P6 textbook-supported extensions are tracked separately and are not included in the official target.
+
+P6 source bank: 6,400 authoring records across eight completed P6 Standard microtopics; 15 microtopics (12,000 questions) remain. The algebra-simplification level-10 file was added and passed file-level structural checks. P5 has curriculum lesson seeds but no comprehensive 800-per-microtopic bank found in the expected P5 authoring directories; P5 generation remains outstanding. Published/eligible catalogue remains 43 until canonical conversion, automated publication gates and end-to-end delivery checks pass.
+
+Execution order: complete P6 Standard and Foundation, then P5 Standard and Foundation. Keep the four required purposes separate, maintain 20 per purpose per internal level, and keep the 5,000-new-question reporting cadence. Manual review is exception-based only; deterministic passing items are to be published automatically after canonical integration.
