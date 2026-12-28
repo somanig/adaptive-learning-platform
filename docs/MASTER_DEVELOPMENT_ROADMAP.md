@@ -181,18 +181,19 @@ This is a dependency-led sequence, not a calendar promise. Routine implementatio
 
 **Completed slices:** PR #20 implements exact diagnostic/lesson snapshots and deterministic restore tests; PR #22 verifies same-browser lesson resume and learning-purpose navigation; PR #24 verifies diagnostic evidence is recorded as provisional/non-independent, updates objective progress to `evidence_gathering`, and drives a matching “Continue” recommendation and next activity. The diagnostic task list is now stable while progress updates occur. All browser tests use synthetic data and test fixtures.
 
-**Next implementation slice — positive evidence and adaptive progression:**
+**Current execution position — Sequence 3: validate SLP and adaptive decisions.**
 
-1. Inspect the current diagnostic and lesson flows and the `LearningSession` persistence contract.
-2. Persist the exact selected task/question IDs and ordering, stage/index, draft input, diagnostic answers and relevant hint state. Preserve timestamps and learner/session ownership.
-3. Restore those values exactly on resume; do not re-select a potentially different task from the question pool.
-4. Make old/incomplete sessions fail safely with a clear restart/recovery path rather than silently restoring the wrong task.
-5. Add deterministic unit/verification tests for snapshot round-trip, exact task identity/order, draft restoration, owner/learner mismatch, legacy records and pause-without-negative-evidence.
-6. Add emulator or isolated test-environment coverage for Firestore rules and persistence where feasible. Do not deploy production rules.
-7. Update the gap register with exact implementation evidence and remaining limitations.
-8. Open a pull request; merge only after CI passes on the exact PR head.
+Sequence 1 has code-level exact task snapshot/restore and a browser-verified same-browser lesson resume path (PR #20/#22); cloud/emulator and cross-device verification remain open. Sequence 2 now has a browser-verified diagnostic-to-provisional-SLP-to-next-activity path (PR #24) and a positive guided/independent/transfer/retention evidence journey (PR #27/#28). PR #28 also stabilises the diagnostic browser test and adds edge-case coverage for unavailable evaluation, hint-assisted evidence and contradictory evidence.
 
-After this slice, the next priority is the complete synthetic student journey—not another general infrastructure-hardening cycle.
+**Next implementation slice: protect evidence interpretation and objective-first selection.**
+
+1. Keep misconception hypotheses unresolved until a fresh independent task explicitly re-checks the same misconception code; unrelated correct answers must not clear them.
+2. Ensure objective priority is determined by learner evidence, prerequisites and curriculum sequence before question-bank availability is considered. A content gap must not divert the learner to a lower-priority objective.
+3. Add deterministic regression tests for targeted misconception resolution and objective-first selection when the highest-priority objective has no published task.
+4. Continue validating evidence groups, independent consistency, transfer/retention separation, confidence and recency without introducing universal numeric mastery thresholds.
+5. Update this roadmap and the gap register with exact code/test evidence; open a PR and merge only after all checks pass on the exact PR head.
+
+Do not widen this slice into hosting, live Firebase deployment, production AI-provider selection or real learner data.
 
 ## 9. Definition of done for every pull request
 
@@ -226,5 +227,5 @@ A PR is not complete merely because code compiles, a page renders, a mock passes
 
 ---
 
-**Roadmap maintenance owner:** Product/technical lead  
+**Sequence 3 note (28 December 2026):** PR #27/#28 complete the positive synthetic evidence path and stabilise the diagnostic browser journey. The active code slice now protects unresolved misconception hypotheses and prevents question-bank coverage from overriding learner-first objective priority. These are code-level checks only; no live learner data or production services are involved.\n\n**Roadmap maintenance owner:** Product/technical lead  
 **Next review trigger:** Verify positive guided/independent/transfer/retention evidence and subsequent SLP recalibration in a synthetic longitudinal journey; keep Firestore emulator/rules verification as a bounded parallel task.
