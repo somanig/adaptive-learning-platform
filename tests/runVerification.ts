@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { CURRICULUM_OBJECTIVES } from '../server/data/curriculum';
 import { QuestionBankRepository, type QuestionBankBackingStore } from '../server/lib/questionBankRepository';
-import { getServerStaticFallbackCorpus } from '../server/lib/questionBankStaticFallback';
+import { evaluateServerStaticQuestionAnswer, getServerStaticFallbackCorpus } from '../server/lib/questionBankStaticFallback';
+import { CURRICULUM_OBJECTIVES as CLIENT_CURRICULUM_OBJECTIVES } from '../src/data/curriculum';
 import { deriveBasePublicationStatus, HUMAN_REVIEW_FLAGGED_QUESTION_IDS, isQuestionEligibleForStudentDelivery, QUARANTINED_QUESTION_IDS } from '../src/lib/questionBankPolicy';
 import { summarizeQuestionBankCoverage } from '../src/lib/questionBankAdmin';
 import { isRestorableLearningSessionRecord } from '../src/lib/learningSessionValidation';
@@ -57,6 +58,37 @@ const makeEvalSpec = (overrides: Partial<EvaluatorSpec> = {}): EvaluatorSpec => 
   allowEquivalentForms: true,
   requireSimplified: false,
   ...overrides,
+});
+
+test('P6 Standard generated question banks are student-visible and server-evaluable', () => {
+  const generatedObjectives = CLIENT_CURRICULUM_OBJECTIVES.filter((objective) => objective.id.startsWith('p6s_bank_'));
+  assert.equal(generatedObjectives.length, 8);
+  const corpus = getServerStaticFallbackCorpus();
+  for (const objective of generatedObjectives) {
+    const eligible = corpus.publicRecords.filter((record) =>
+      record.objectiveId === objective.id && isQuestionEligibleForStudentDelivery(record),
+    );
+    assert.ok(eligible.length > 0, `No eligible P6 questions for ${objective.id}`);
+    for (const purpose of ['guided_practice', 'independent_check', 'transfer', 'retention_check'] as const) {
+      assert.ok(eligible.some((record) => record.purpose === purpose), `Missing ${purpose} for ${objective.id}`);
+    }
+  }
+  const guided = corpus.publicRecords.find((record) =>
+    record.objectiveId === generatedObjectives[0].id &&
+    record.purpose === 'guided_practice' &&
+    isQuestionEligibleForStudentDelivery(record),
+  );
+  if (!guided) throw new Error('Generated P6 guided question was not found.');
+  assert.equal(guided.difficultyLevel, undefined, 'Internal 1–10 difficulty must not be in the public fallback record.');
+  const confidential = corpus.confidentialById.get(guided.questionId);
+  if (!confidential) throw new Error('Server-only evaluator record was not generated.');
+  const evaluated = evaluateServerStaticQuestionAnswer({
+    questionId: guided.questionId,
+    rawInput: confidential.canonicalAnswer,
+    isSkipped: false,
+  });
+  assert.equal(evaluated?.outcome, 'correct');
+  assert.equal(evaluated?.eligibleForStudent, true);
 });
 
 // ---------------- Question publication safety contract ----------------
