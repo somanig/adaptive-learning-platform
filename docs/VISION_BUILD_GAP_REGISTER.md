@@ -548,3 +548,6 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Unit tests cover development fallback, separate staging config and invalid/incomplete config.
 
 **Boundary:** no staging Firebase project or credentials have been provisioned, no OAuth domains have been changed, and no rules have been deployed. Emulator authorization tests and isolated staging validation remain release blockers.
+
+
+**Private-beta product foundation update (PR #63 in progress):** Question Bank Control Centre purpose/safety snapshot, grade-matched P3 recommendation recalibration browser test and non-identifying synthetic learner alias are being added on top of the Firestore Emulator security suite. The feedback dialog, friend-testing guide and build-ID traceability are already merged. Firestore emulator authorization tests remain a separate CI gate.
