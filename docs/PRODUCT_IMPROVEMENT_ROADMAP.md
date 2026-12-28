@@ -113,3 +113,6 @@ Independent workstreams may proceed in parallel where they do not create depende
 ## 6. Reporting format
 
 Each milestone update must state: shipped change, product outcome, PR/commit, exact-head CI result, tests and coverage, remaining risks, and the next highest-value slice. Keep verified, implemented-but-unverified and proposed capabilities clearly separated.
+
+
+**Private-beta feedback capture (PR #47 in progress):** adds a structured local feedback report for bug, usability, learning-quality, content and suggestion categories. The report is not automatically submitted or stored; the tester must copy and share it. The form warns against entering personal data. This supports controlled friend testing but does not replace an authenticated feedback service.
