@@ -316,3 +316,9 @@ All 5,600 remain unpublished drafts requiring review. They do not change the pub
 
 
 An additional 800 unpublished draft questions have been authored for P1 addition concepts (joining, adding-on, story/equation matching and forward number-line movement), bringing the first-pass P1 corpus to 6,400 across eight microtopics. The batch passed a focused deterministic prompt/arithmetic/evaluator/choice/hint-structure check after revision. It has not passed the repository Bun validator, independent mathematical/curriculum review or publication approval. It does not change the 43-question published/eligible baseline and is not cleared for child delivery.
+
+
+## 19. P1 subtraction-concept batch update — 28 December 2026, 17:05 SGT
+
+
+A further 800 unpublished draft questions have been authored for P1 subtraction concepts (take-away, missing-part, comparison and backward number-line movement), bringing the first-pass P1 corpus to 7,200 across nine microtopics. The batch passed focused deterministic checks for prompt uniqueness within each level, arithmetic, comparison answer keys, option uniqueness and evaluator consistency. The repository Bun validator, independent human curriculum/mathematics review and publication approval remain outstanding. The published/eligible baseline remains 43; these drafts are not cleared for student delivery and do not alter the private-beta no-go decision.
