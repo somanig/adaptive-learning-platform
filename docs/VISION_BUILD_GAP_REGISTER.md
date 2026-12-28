@@ -548,3 +548,10 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Unit tests cover development fallback, separate staging config and invalid/incomplete config.
 
 **Boundary:** no staging Firebase project or credentials have been provisioned, no OAuth domains have been changed, and no rules have been deployed. Emulator authorization tests and isolated staging validation remain release blockers.
+
+
+## 10.33 Firestore Emulator authorization suite verified
+
+**PR #61 merged 28 December 2026.** Exact-head CI passed typecheck, application verification, frontend/server build, desktop/mobile browser smoke tests and Firestore Emulator tests. The suite checks authentication, owner isolation, self-assigned role denial, public question eligibility, reviewer access and client write restrictions.
+
+**Remaining:** staging/production rules deployment, separate Firebase project, live role and owner isolation verification, cross-device session testing, monitoring and rollback.
