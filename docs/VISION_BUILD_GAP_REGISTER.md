@@ -528,3 +528,15 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Explicitly limits testing to synthetic data and prohibits entering real child or other sensitive information.
 - Explains known simulation, curriculum, SLP and cloud-security limitations.
 - Does not create test accounts, publish a staging link or authorise external access.
+
+
+## 10.25 Consolidated private-beta foundation (PR #52 in progress)
+
+- Question Bank Control Centre includes loaded-page purpose and safety counts, clearly distinguished from whole-catalogue coverage.
+- Firestore public question reads require explicit `quarantineStatus: none` for student access.
+- Firestore session stage values are constrained; client restoration rejects invalid session type/stage/status combinations.
+- Grade/pathway-matched synthetic P3 browser journey proves targeted misconception re-check affects the visible next recommendation.
+- Cloud synthetic learner profile uses a fixed non-identifying alias rather than a sign-in display name.
+- Private feedback dialog and friend-testing guide are merged in PR #47 and PR #48.
+
+**Remaining release gates:** Firestore Emulator positive/negative authorization tests, live environment isolation, approved rules deployment, cross-device session verification, operational readiness and independent privacy/security/safeguarding review.
