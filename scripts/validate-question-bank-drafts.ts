@@ -46,7 +46,11 @@ for (const file of collectJsonFiles(ROOT)) {
   if (!target || !Number.isInteger(target.internalDifficultyLevel) || target.internalDifficultyLevel < 1 || target.internalDifficultyLevel > 10) {
     fail(file, 'target.internalDifficultyLevel must be an integer from 1 to 10.');
   }
-  const topic = taxonomy.get(target.microTopicId);
+  // Accept legacy authoring keys (e.g. p6-ratio-basics) while resolving them to the
+  // canonical taxonomy identifier (e.g. sg-math-p6-ratio-basics). The publication
+  // converter must always write topic.id, never the legacy alias, into runtime records.
+  const requestedTopicId = String(target.microTopicId);
+  const topic = taxonomy.get(requestedTopicId) ?? taxonomy.get(`sg-math-${requestedTopicId}`);
   if (!topic) fail(file, `Unknown microTopicId ${String(target.microTopicId)}.`);
   if (batch.questions.length !== PURPOSES.length * TARGET_PER_PURPOSE) {
     fail(file, `Expected ${PURPOSES.length * TARGET_PER_PURPOSE} questions; found ${batch.questions.length}.`);
@@ -57,7 +61,7 @@ for (const file of collectJsonFiles(ROOT)) {
     questionsChecked += 1;
     if (!PURPOSES.includes(question.purpose)) fail(file, `Unsupported purpose on ${question.questionId}.`);
     purposeCounts[question.purpose as (typeof PURPOSES)[number]] += 1;
-    if (question.microTopicId !== topic.id) fail(file, `Question ${question.questionId} has a mismatched microTopicId.`);
+    if (question.microTopicId !== topic.id && question.microTopicId !== requestedTopicId) fail(file, `Question ${question.questionId} has a mismatched microTopicId.`);
     if (question.difficultyLevel !== target.internalDifficultyLevel) fail(file, `Question ${question.questionId} has a mismatched difficultyLevel.`);
     if (!question.difficulty || DIFFICULTY_AXES.some((axis) => !Number.isInteger(question.difficulty[axis]) || question.difficulty[axis] < 1 || question.difficulty[axis] > 4)) {
       fail(file, `Question ${question.questionId} must have a complete nine-axis difficulty vector with values from 1 to 4.`);
