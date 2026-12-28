@@ -73,6 +73,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { FeedbackDialog } from './components/FeedbackDialog';
 import { SYNTHETIC_CLOUD_LEARNER_ALIAS } from './lib/learnerIdentity';
 import { retainAuthScopedLearners, retainAuthScopedSessions } from './lib/authWorkspaceIsolation';
+import { getVisibleWorkspaceIds } from './lib/workspaceAccess';
 import { StudentWorkspace } from './components/StudentWorkspace';
 import { ParentWorkspace } from './components/ParentWorkspace';
 import { ReviewerWorkspace } from './components/ReviewerWorkspace';
@@ -259,6 +260,8 @@ export default function App() {
     (user?.email === BOOTSTRAP_ADMIN_EMAIL || assignedRole === 'admin');
   const isPrivilegedReviewer =
     isPrivilegedAdmin || (Boolean(user?.emailVerified) && assignedRole === 'reviewer');
+  const visibleWorkspaceIds = useMemo(() => new Set(getVisibleWorkspaceIds(Boolean(user), assignedRole)), [user, assignedRole]);
+  const visiblePersonaNav = PERSONA_NAV.filter((item) => visibleWorkspaceIds.has(item.id));
 
   useEffect(() => {
     void getRedirectResult(auth).catch((error) => {
@@ -287,7 +290,10 @@ export default function App() {
         } else {
           const r = await fetchUserAssignedRole(nextUser.uid);
           if (transitionId !== authTransitionRef.current || auth.currentUser?.uid !== nextUser.uid) return;
-          if (r) setAssignedRole(r);
+          if (r) {
+            setAssignedRole(r);
+            setActivePersona(r === 'admin' ? 'student' : r);
+          }
         }
         const cloudProfileId = `cloud_${nextUser.uid}`;
         await ensureCloudLearnerProfile(
@@ -919,7 +925,7 @@ export default function App() {
             </button>
 
             <nav aria-label="Workspace selector" className="hidden md:flex items-center gap-2">
-              {PERSONA_NAV.map((item) => {
+              {visiblePersonaNav.map((item) => {
                 const Icon = item.icon;
                 const isActive = activePersona === item.id;
                 return (
