@@ -13,6 +13,7 @@
     "lint": "tsc --noEmit",
     "test": "tsx tests/runVerification.ts",
     "question-bank:migrate": "tsx scripts/migrate-question-bank.ts",
+    "question-bank:validate-drafts": "tsx scripts/validate-question-bank-drafts.ts",
     "firestore:check": "tsx scripts/check-firestore.ts"
   },
   "dependencies": {
