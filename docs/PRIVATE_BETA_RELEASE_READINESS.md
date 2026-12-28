@@ -297,3 +297,8 @@ The 132-entry researched taxonomy was already source-controlled in `src/data/mat
 ## 15. Question-bank authoring progress — 28 December 2026
 
 An initial batch of 80 original draft questions has been added for P1 Number Bonds at internal difficulty level 1, with 20 each for guided practice, independent check, transfer and retention. The questions remain unpublished and require curriculum, mathematical and hint-leak review. They do not count toward the published eligible bank. A dedicated draft validator and Cloud CI step have been added. This is an authoring milestone only; it does not change the no-go status for broad curriculum testing or hosted family release.
+
+
+## 16. P1 Number Bonds authoring checkpoint — 28 December 2026
+
+480 original draft questions now exist for the P1 Number Bonds microtopic across internal Levels 1–6, with 20 each in guided practice, independent check, transfer and retention at every level. Cross-batch manual checks covered exact prompt duplicates, hint completeness, evaluator consistency and direct answer cues. These checks do not replace independent curriculum or mathematical review. All 480 remain unpublished drafts and do not increase the 43-question eligible catalogue count. Levels 7–10 remain to be authored. Broad curriculum testing remains gated by the much larger 133-microtopic target.
