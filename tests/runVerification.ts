@@ -245,6 +245,58 @@ test('slp: skip and invalid format never count as failure or inflate attempts', 
   assert.equal(p2.skippedCount, 1);
 });
 
+test('slp: unavailable evaluator leaves the existing learning profile unchanged', () => {
+  let existing = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'unavailable_baseline',
+  });
+  const before = structuredClone(existing);
+  const after = updateObjectiveLearningState({
+    existing,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'independent',
+    correct: false,
+    isUnavailable: true,
+    hintsUsed: 0,
+    misconceptionCode: 'unverified_error',
+    evidenceGroupId: 'unavailable_attempt',
+  });
+  assert.deepEqual(after, before);
+});
+
+test('slp: hint-assisted independent and transfer responses remain supported evidence', () => {
+  let p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 1,
+    maxHintLevel: 1,
+    evidenceGroupId: 'hinted_independent',
+  });
+  assert.equal(p.independentTotal, 0);
+  assert.equal(p.guidedTotal, 1);
+  assert.notEqual(p.status, 'demonstrated_independently');
+
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'transfer',
+    correct: true,
+    hintsUsed: 0,
+    maxHintLevel: 1,
+    evidenceGroupId: 'hinted_transfer',
+  });
+  assert.equal(p.transferTotal, 0);
+  assert.equal(p.independentTotal, 0);
+  assert.equal(p.guidedTotal, 2);
+  assert.notEqual(p.status, 'demonstrated_independently');
+});
+
 test('slp: hint use records supported performance rather than independent', () => {
   const p = updateObjectiveLearningState({
     existing: undefined,
