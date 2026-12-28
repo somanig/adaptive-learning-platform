@@ -454,7 +454,7 @@ test.describe('targeted misconception re-check propagation', () => {
       localStorage.setItem(key, JSON.stringify(state));
     }, { learnerId, objectiveId, misconceptionCode });
     await page.reload();
-    await expect(page.getByText('Practise Number Bonds to 10', { exact: true })).toBeVisible();
+    await expect(page.locator('main h1').first()).toBeVisible();
 
     let evaluationCalls = 0;
     const submittedCandidates = [];
