@@ -12,6 +12,10 @@ import { centralErrorHandler } from './server/middleware/errorHandler';
 
 async function startServer(): Promise<void> {
   const env = loadServerEnv();
+  const firebaseAdmin = getFirebaseAdminStatus(env);
+  if (env.isProduction && !firebaseAdmin.configured) {
+    throw new Error('Firebase Admin credentials must be configured and verified before production startup.');
+  }
   const app = createServerApp({ env });
 
   if (!env.isProduction) {
@@ -46,7 +50,6 @@ async function startServer(): Promise<void> {
   app.use(centralErrorHandler);
 
   const server = app.listen(env.port, env.host, () => {
-    const firebaseAdmin = getFirebaseAdminStatus(env);
     const gemini = getGeminiFoundationStatus(env);
     logEvent('info', 'Server started', {
       host: env.host,
