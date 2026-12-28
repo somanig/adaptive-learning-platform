@@ -180,3 +180,24 @@ Addition fact fluency, number-bond mastery, addition of more than two one-digit 
 ### Batch QA performed
 
 The ten files were retrieved from GitHub and checked after prompt revision. Each has 80 records and exactly 20 per purpose. A focused deterministic pass checked 80 unique normalized prompts per level, unique choice labels, presence of the correct choice, arithmetic in the keyed equation, numeric answer arithmetic, evaluator canonical-answer agreement and non-empty four-step hints. No errors were found in that focused pass. This is still not the repository Bun validator, a semantic near-duplicate review, independent educator review or publication approval. All 800 remain unpublished drafts.
+
+
+## 13. P1 subtraction-concept authoring and research — 28 December 2026, 17:05 SGT
+
+
+The P1 microtopic **Meaning of subtraction as taking away and comparison** (`sg-math-p1-sub-concept`) now has 800 unpublished drafts across Levels 1–10, with 20 in each purpose pool at every level.
+
+### Research basis and scope
+
+- **MOE authority:** *Primary Mathematics Syllabus*, updated October 2025, P1 Whole Numbers 2.1–2.3, page 31: concepts of addition/subtraction, use of +, − and =, and the relationship between addition and subtraction. Official source: https://www.moe.gov.sg/-/media/files/primary/2021-primary-mathematics-syllabus-p1-to-p6-updated-october-2025.pdf
+- **Primary Mathematics Student Book 1A (2022 Edition):** contents distinguish subtraction stories, ways to subtract, comparison by subtraction, and later part-whole/comparison word problems. Used only to discover instructional distinctions: https://www.singaporemath.com/products/primary-mathematics-student-book-1a-2022-edition
+- **Primary Mathematics Standards Edition Textbook 1A:** contents identify making subtraction stories and methods of subtraction. Secondary taxonomy aid only: https://www.singaporemath.com/products/primary-mathematics-standards-edition-textbook-1a
+- **NIE teaching-and-learning reference:** describes take-away, comparison and add-on subtraction situations. This is an older professional reference, not current MOE authority; its distinctions are used only as research prompts: https://math.nie.edu.sg/wlng/teaching/ecm101/LN1.pdf
+
+The draft pool covers four task structures: take-away (remaining amount), missing-part (whole and one known part), comparison of two sets (which is larger/equal), and backward number-line movement. The separate number-bond and addition/subtraction relationship topics retain their own scope; these drafts must not be used to collapse those microtopics into one.
+
+### Focused batch validation
+
+All ten level files were retrieved and checked. Each contains 80 questions and exactly 20 per purpose. A deterministic check verified 80 unique normalized prompts per level, numeric answer arithmetic against the generated whole/part pairs, comparison answer keys, unique option labels, evaluator canonical answers and unassisted policies for independent/retention items. No errors were found in that focused check. This does not replace the repository Bun validator, semantic near-duplicate review, human curriculum review, or independent mathematical and hint-safety approval. All 800 remain unpublished drafts.
+
+**Cumulative first-pass P1 draft corpus: 7,200 questions across nine microtopics.** The published/eligible catalogue remains 43. Next progress message is due after 10,600 cumulative newly authored drafts (another 3,400 from this checkpoint), while topic-by-topic documentation continues between checkpoints.
