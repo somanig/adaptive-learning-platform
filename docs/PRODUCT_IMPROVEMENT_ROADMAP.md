@@ -125,3 +125,6 @@ Each milestone update must state: shipped change, product outcome, PR/commit, ex
 
 
 **Firebase environment isolation (PR #58 in progress):** the client now requires explicit Firebase settings for staging/production and refuses to fall back to the repository development project. Development retains the existing config. A separate staging project and secure server-side credentials still need to be provisioned and verified; no Firebase environment or deployment has been created by this code change.
+
+
+**Private-beta foundation update (PR #59 in progress):** question-bank loaded-page coverage snapshot, matched P3 recommendation recalibration test, non-identifying synthetic learner alias, feedback build traceability and the private-beta readiness plan are consolidated. Firestore publication and session restoration safeguards were merged in PR #51. Environment isolation is separately under review in PR #58. Firestore Emulator authorization tests, separate staging provisioning and live cross-device verification remain release blockers.
