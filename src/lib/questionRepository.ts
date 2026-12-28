@@ -545,6 +545,8 @@ export function selectDiagnosticFromEligiblePool(
 export interface BrowserHttpAdapterOptions {
   baseUrl?: string;
   getAuthToken?: () => Promise<string | null> | string | null;
+  /** Explicit CI-only switch for browser fixtures that intercept the evaluator endpoint. */
+  allowAnonymousEvaluationForTests?: boolean;
   fetchImpl?: typeof fetch;
 }
 
