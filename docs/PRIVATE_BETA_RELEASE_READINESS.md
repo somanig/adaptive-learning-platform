@@ -273,3 +273,10 @@ This section supersedes earlier PR-status statements where they conflict; prior 
 ### Immediate release-readiness consequence
 
 The latest PR status does not change the existing no-go decision. There is still no verified isolated hosted staging/family URL, no evidenced hosting/API runtime deployment, and no release-owner approval. Do not invite children or use real learner data. The next engineering work is to reconcile #25, diagnose absent Actions runs for #40/#66, obtain exact-head CI, and update this readiness record again after verified merges.
+
+
+## 13. Question-bank coverage requirement — 28 December 2026
+
+The product owner requires at least 20 unique eligible questions for every official syllabus topic at each of foundational, standard and stretch difficulty. The 92-topic syllabus catalogue therefore requires a minimum of 5,520 questions. The verified current catalogue contains 43 eligible published questions across 11 official topic IDs (12 foundational, 22 standard and 9 stretch). No topic meets the full 20-per-band minimum. This is a material limitation for broad friend testing and must be made visible in the release scope; the current bank supports only a narrow curated demonstration, not broad MOE syllabus coverage.
+
+The topic-by-topic target, baseline and quality gates are documented in `docs/QUESTION_BANK_COVERAGE_AND_EXPANSION_PLAN.md`. The coverage-report script is `scripts/report-question-bank-topic-coverage.ts`. The script has been committed but has not yet been executed in a repository runtime; the baseline above was calculated directly from the committed catalogue contents. Do not describe the new reporting script as runtime-tested, and do not publish unreviewed generated questions.
