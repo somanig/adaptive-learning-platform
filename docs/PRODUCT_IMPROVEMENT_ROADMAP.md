@@ -128,3 +128,6 @@ Each milestone update must state: shipped change, product outcome, PR/commit, ex
 
 
 **Private-beta foundation update (PR #59 in progress):** question-bank loaded-page coverage snapshot, matched P3 recommendation recalibration test, non-identifying synthetic learner alias, feedback build traceability and the private-beta readiness plan are consolidated. Firestore publication and session restoration safeguards were merged in PR #51. Environment isolation is separately under review in PR #58. Firestore Emulator authorization tests, separate staging provisioning and live cross-device verification remain release blockers.
+
+
+**Production environment guard (PR #60 in progress):** staging/production Vite builds must declare their environment and provide a separate Firebase project; the server requires explicit project/database, app origin and bootstrap-admin identity, and fails startup if Firebase Admin is not configured. This is configuration hardening only; no staging project or credentials have been provisioned.
