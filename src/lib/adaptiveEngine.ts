@@ -340,6 +340,24 @@ export function updateObjectiveLearningState(input: StateUpdateInput): Objective
     transitionReason =
       'Diagnostic evidence is provisional and does not count as guided practice or independent verification.';
   } else if (
+    input.correct &&
+    supportLevel > 0 &&
+    (input.mode === 'independent' || input.mode === 'transfer' || input.mode === 'retention')
+  ) {
+    const establishedState = [
+      'approaching_independent',
+      'demonstrated_independently',
+      'retention_check_due',
+      'refresh_needed',
+    ].includes(prev.status);
+    nextState = establishedState ? prev.status : 'developing_with_support';
+    transitionReason =
+      'Correct response used task-specific support; record it as supported performance, not guided practice or independent verification.';
+  } else if (prev.status === 'demonstrated_independently' && !isIndependentAttempt) {
+    // A supported/guided response cannot by itself revoke a prior independent demonstration.
+    nextState = prev.status;
+    transitionReason = 'Supported evidence does not revoke a prior independent demonstration.';
+  } else if (
     criteria.sufficientEvidence &&
     criteria.independenceMet &&
     criteria.varietyMet &&
