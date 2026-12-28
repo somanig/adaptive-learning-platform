@@ -51,6 +51,8 @@ test('production server environment requires explicit isolated Firebase and boot
     APP_URL: 'https://staging.example.com',
     FIREBASE_PROJECT_ID: 'staging-project',
     FIREBASE_DATABASE_ID: 'staging-db',
+    VITE_FIREBASE_PROJECT_ID: 'staging-project',
+    VITE_FIRESTORE_DATABASE_ID: 'staging-db',
     BOOTSTRAP_ADMIN_EMAIL: 'owner@example.com',
     FIREBASE_USE_ADC: 'true',
   };
@@ -58,6 +60,8 @@ test('production server environment requires explicit isolated Firebase and boot
   assert.equal(env.isProduction, true);
   assert.equal(env.firebaseProjectId, 'staging-project');
   assert.equal(env.firebaseDatabaseId, 'staging-db');
+  assert.equal(env.clientFirebaseProjectId, 'staging-project');
+  assert.equal(env.clientFirebaseDatabaseId, 'staging-db');
   assert.equal(env.bootstrapAdminEmail, 'owner@example.com');
 
   assert.throws(
@@ -75,6 +79,14 @@ test('production server environment requires explicit isolated Firebase and boot
   assert.throws(
     () => loadServerEnv({ ...valid, BOOTSTRAP_ADMIN_EMAIL: undefined }),
     /BOOTSTRAP_ADMIN_EMAIL must be explicitly configured/,
+  );
+  assert.throws(
+    () => loadServerEnv({ ...valid, VITE_FIREBASE_PROJECT_ID: 'different-client-project' }),
+    /Server and client Firebase project IDs must match/,
+  );
+  assert.throws(
+    () => loadServerEnv({ ...valid, VITE_FIRESTORE_DATABASE_ID: 'different-client-db' }),
+    /Server and client Firestore database IDs must match/,
   );
   assert.throws(
     () => loadServerEnv({ ...valid, FIREBASE_PROJECT_ID: 'magnificent-era-14flp' }),
