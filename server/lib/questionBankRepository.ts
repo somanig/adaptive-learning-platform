@@ -41,6 +41,34 @@ export const DEFAULT_PAGE_LIMIT = 20;
 export const MAX_PAGE_LIMIT = 50;
 const MAX_FIRESTORE_BATCH_OPS = 400;
 
+/**
+ * Firestore rejects undefined values, including nested optional fields.
+ * Omit undefined object properties while preserving arrays and Firestore value
+ * objects (Timestamp, GeoPoint, DocumentReference, FieldValue, Date, etc.).
+ */
+function stripUndefinedFirestoreFields<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value.map((item) =>
+      item === undefined ? null : stripUndefinedFirestoreFields(item),
+    ) as T;
+  }
+
+  if (value && typeof value === 'object') {
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype !== Object.prototype && prototype !== null) return value;
+
+    const cleaned: Record<string, unknown> = {};
+    for (const [key, nested] of Object.entries(value as Record<string, unknown>)) {
+      if (nested !== undefined) {
+        cleaned[key] = stripUndefinedFirestoreFields(nested);
+      }
+    }
+    return cleaned as T;
+  }
+
+  return value;
+}
+
 export interface NormalizedQuestionBankQuery {
   cohort?: CohortKey;
   level?: GradeLevel;
@@ -397,8 +425,8 @@ export class InMemoryQuestionBankStore implements QuestionBankBackingStore {
           publicSnapshot: nextPublic,
           confidentialSnapshot: nextConf,
         };
-        this.publicMap.set(qId, nextPublic);
-        this.confidentialMap.set(qId, nextConf);
+        this.publicMap.set(qId, stripUndefinedFirestoreFields(nextPublic));
+        this.confidentialMap.set(qId, stripUndefinedFirestoreFields(nextConf));
         this.validationMap.set(qId, structuredClone(bundle.validationRecord));
         this.versionsMap.set(versionDocId, nextVersion);
         updatedCount += 1;
@@ -759,20 +787,20 @@ export class FirestoreQuestionBankStore implements QuestionBankBackingStore {
 
       if (!existingPub || !existingConf) {
         await flushIfNeeded(4);
-        batch.set(this.db.collection(QUESTION_BANK_COLLECTIONS.public).doc(qId), bundle.publicRecord);
+        batch.set(this.db.collection(QUESTION_BANK_COLLECTIONS.public).doc(qId), stripUndefinedFirestoreFields(bundle.publicRecord));
         batch.set(
           this.db.collection(QUESTION_BANK_COLLECTIONS.confidential).doc(qId),
-          bundle.confidentialRecord,
+          stripUndefinedFirestoreFields(bundle.confidentialRecord),
         );
         batch.set(
           this.db.collection(QUESTION_BANK_COLLECTIONS.validation).doc(qId),
-          bundle.validationRecord,
+          stripUndefinedFirestoreFields(bundle.validationRecord),
         );
         batch.set(
           this.db
             .collection(QUESTION_BANK_COLLECTIONS.versions)
             .doc(bundle.versionRecord.versionDocId),
-          bundle.versionRecord,
+          stripUndefinedFirestoreFields(bundle.versionRecord),
         );
         opCount += 4;
         createdCount += 1;
@@ -800,11 +828,11 @@ export class FirestoreQuestionBankStore implements QuestionBankBackingStore {
           publicSnapshot: nextPublic,
           confidentialSnapshot: nextConf,
         };
-        batch.set(this.db.collection(QUESTION_BANK_COLLECTIONS.public).doc(qId), nextPublic);
-        batch.set(this.db.collection(QUESTION_BANK_COLLECTIONS.confidential).doc(qId), nextConf);
+        batch.set(this.db.collection(QUESTION_BANK_COLLECTIONS.public).doc(qId), stripUndefinedFirestoreFields(nextPublic));
+        batch.set(this.db.collection(QUESTION_BANK_COLLECTIONS.confidential).doc(qId), stripUndefinedFirestoreFields(nextConf));
         batch.set(
           this.db.collection(QUESTION_BANK_COLLECTIONS.validation).doc(qId),
-          bundle.validationRecord,
+          stripUndefinedFirestoreFields(bundle.validationRecord),
         );
         batch.set(this.db.collection(QUESTION_BANK_COLLECTIONS.versions).doc(versionDocId), nextVersion);
         opCount += 4;
@@ -831,7 +859,7 @@ export class FirestoreQuestionBankStore implements QuestionBankBackingStore {
         await flushIfNeeded(1);
         batch.set(
           this.db.collection(QUESTION_BANK_COLLECTIONS.workedExamples).doc(we.workedExampleId),
-          we,
+          stripUndefinedFirestoreFields(we),
         );
         opCount += 1;
         workedExamplesWrittenCount += 1;
@@ -839,7 +867,7 @@ export class FirestoreQuestionBankStore implements QuestionBankBackingStore {
         await flushIfNeeded(1);
         batch.set(
           this.db.collection(QUESTION_BANK_COLLECTIONS.workedExamples).doc(we.workedExampleId),
-          { ...we, createdAt: existingWe.createdAt },
+          stripUndefinedFirestoreFields({ ...we, createdAt: existingWe.createdAt }),
         );
         opCount += 1;
         workedExamplesWrittenCount += 1;
@@ -858,7 +886,7 @@ export class FirestoreQuestionBankStore implements QuestionBankBackingStore {
     };
     batch.set(
       this.db.collection(QUESTION_BANK_COLLECTIONS.migrations).doc(finalizedReport.runId),
-      finalizedReport,
+      stripUndefinedFirestoreFields(finalizedReport),
     );
     opCount += 1;
 
