@@ -56,6 +56,8 @@ test.describe('workspace navigation smoke checks', () => {
 test.describe('student learning journey and session recovery', () => {
   test('student resumes the exact guided question and draft, then continues through independent, transfer and retention stages', async ({ page }) => {
     await page.goto('/');
+    await page.getByRole('navigation', { name: 'Workspace selector' })
+      .getByRole('button', { name: 'Student', exact: true }).click();
 
     await page.getByRole('button', { name: 'Browse all P1–P6 topics' }).click();
     await page.getByRole('button', { name: 'P1', exact: true }).click();
