@@ -2,8 +2,8 @@
 
 **Project:** Making Working Apps — Adaptive Learning Platform  
 **Document:** Master Development Roadmap  
-**Version:** 1.5  
-**Date:** 28 December 2026  
+**Version:** 1.6  
+**Date:** 29 December 2026  
 **Status:** Working execution baseline — derived from the Workspace 00–10 specifications and current repository evidence  
 **Controlling reference:** Workspace 00 remains the master product authority. Specialist workspaces retain their domain authority. This roadmap coordinates implementation; it does not replace, merge, rename, or supersede any workspace specification.
 
@@ -511,3 +511,51 @@ Typecheck and the 58 application verification checks passed in the last complete
 ### Release-scope clarification
 
 The CI draft validator now runs with `--scope=p5-p6`, so the release gate covers P5/P6 banks rather than unrelated P1 authoring material. The explicit `question-bank:validate-all-drafts` command remains available for the wider repository audit. Existing P1 draft banks are not part of this P6 publication and have not passed the all-drafts audit; they remain unpublished. The current P6 Standard release contains eight topic banks (6,400 questions). P5 question-bank authoring is not yet represented in this branch and remains a separate next phase; P6 totals must not be presented as P5/P6 combined coverage.
+
+## 28. Integrated project review and current release posture — 29 December 2026
+
+This checkpoint reconciles repository evidence, open pull requests, the P6 Standard authoring work and the latest cloud verification. It distinguishes verified code from work that remains unmerged or unprovisioned.
+
+### Current verified baseline
+
+- **Main branch remains unchanged by the open work:** the P6 content and associated hardening are on PR #70, not yet merged.
+- **Cloud CI evidence:** run [#52409631558](https://github.com/somanig/adaptive-learning-platform/actions/runs/52409631558), on commit `ec233b1348c84d1a0d5f9a1e4d0c9f0a` (PR #70's earlier head), passed typecheck, application verification, P5/P6 draft validation (80 files / 6,400 questions), frontend/server build, Chromium installation, desktop/mobile Playwright smoke tests and Firestore Emulator rules tests (8/8). This is a verified earlier head, not the current PR head.
+- **Current PR #70 head:** `25619563365a9557a3dceda84808798f6b8fe3b6`. New exact-head workflows are queued/running after the subsequent auth, workspace-isolation and generated-objective parity fixes. Do not call the current head green until those runs finish.
+- The latest successful generator report at the earlier verified head produced 8 P6 Standard topic objectives and 6,400 eligible public questions, with 0 blocked; 1,600 questions per purpose across guided practice, independent check, transfer and retention.
+
+### Completed or implemented on PR #70 (not yet merged)
+
+1. **P6 Standard question-bank slice:** eight of fourteen P6 Standard microtopics have 800 questions each (10 levels × 20 questions × 4 purposes), totalling 6,400 source questions across 80 level files. The six remaining P6 Standard microtopics and all nine P6 Foundation microtopics remain open. This PR does not complete P5.
+2. **Learner-visible prompt uniqueness:** authoring validation now removes the purpose label before comparing stems, because the generator removes that label before student delivery. The eight P6 Standard banks have been scanned for distinct learner-facing stems; the P6 reverse-percentage bank was also repaired with fresh purpose variants and cross-level duplicate fixes.
+3. **Question generation and publication gate:** deterministic schema/evaluator/curriculum/hint/duplicate checks generate 6,400 student-safe public records and separate confidential evaluator records. The generated content is AI-authored and syllabus-mapped, not MOE-authored or MOE-endorsed.
+4. **Client/server curriculum parity:** the 94 baseline source objectives remain distinct from eight additional generated P6 Standard microtopic objectives. The generator now writes those eight objective metadata records for both client and server catalogs, bringing both runtime catalogs to 102 and preventing server-side SLP lookup from missing the new objective IDs.
+5. **Account-switch isolation:** every auth transition resets role/workspace state, filters cloud learner profiles and sessions to the current UID, and guards asynchronous loads against stale account responses. Cloud learner display aliases use the synthetic alias rather than the account display name.
+6. **Workspace visibility:** signed-in users see only their assigned workspace; admins retain all-workspace access; anonymous local synthetic demo mode retains the workspace preview.
+7. **Answer-evaluation boundary:** local development retains anonymous synthetic evaluation. Staging/production evaluation routes require a verified authenticated identity; the browser adapter sends the Firebase ID token and fails closed when no token is available. CI's anonymous browser fixture is explicitly enabled only in the test build.
+8. **Cloud browser infrastructure:** the workflow installs Chromium on GitHub Actions, runs desktop/mobile Playwright smoke tests, uploads diagnostics, and runs Firestore Emulator rules tests. This is a shared GitHub cloud runner; it does not install Chromium inside ChatGPT or Google AI Studio.
+9. **Validator compatibility:** draft topic IDs may use either the canonical `sg-math-...` ID or the short taxonomy key. Duplicate/empty learner-facing prompts are reported with source file/question references.
+
+### Remaining product and release work
+
+- Complete the remaining 6 P6 Standard and 9 P6 Foundation microtopics, then complete P5 Standard/Foundation coverage. P1 drafts are outside the current PR #70 P5/P6 validation scope and must receive their own full-corpus validation.
+- The 6,400 generated P6 records are currently generated into a static client fallback and server-only confidential file during build. **They have not been migrated to live Firestore.** The static client bundle is large and produces a Vite chunk-size warning; Firestore-backed delivery and code-splitting/performance work remain required.
+- Provision and verify isolated staging Firebase resources, server credentials, production rules and an API/hosting runtime. No live Firestore write, hosting deployment or public test URL has been created.
+- Complete route-by-route authorization, learner/guardian ownership, reviewer/admin separation, consent, data minimisation, retention/deletion, audit and incident-response checks. The emulator's 8/8 rules tests are useful regression evidence, not a full security audit.
+- Firestore rules still contain a hard-coded bootstrap-admin email while server role resolution uses environment configuration. Replace this with a server-provisioned admin marker/custom claim and test it before staging or real learner data.
+- Complete cross-device session recovery and the full diagnostic → teaching → guided → independent → transfer → retention → recalibrated SLP journey, including parent/reviewer/admin end-to-end acceptance.
+- Select and evaluate the production AI provider, usage limits, fallback, quality monitoring and operating-cost controls.
+- Accessibility, safeguarding and privacy release gates remain open. No real child data or public friend-testing invitation is authorised yet.
+
+### Pull-request disposition
+
+| PR | Scope | Current disposition |
+|---|---|---|
+| #70 | P6 Standard question bank, generator, validation and associated hardening | Primary integration PR; open. Merge only after every required workflow passes on the exact current head and final review is complete. |
+| #71 | Cloud CI ordering/diagnostics, topic-key and prompt validation fixes | Its code changes have been ported into PR #70. Treat as superseded after PR #70 is verified/merged; do not merge both independently. |
+| #66 | Authenticated answer evaluation | Its core auth behavior has been ported into PR #70 with development-only anonymous behavior preserved. Reconcile/close as superseded after PR #70 is verified. |
+| #40 | Question publication contract tests | Still open and not included in the current integration; rebase and verify after PR #70. |
+| #32 | Documentation follow-up | Open/stale; reconcile with this checkpoint and close or rebase. |
+| #25 | Adaptive-cycle follow-up | Open/stale/non-mergeable; rebase and reassess after the current integration. |
+| #69 | Firebase environment isolation | Merged. |
+
+**Release decision:** not production-ready and not yet ready for external child testing. The current work materially improves P6 content and cloud verification, but Firestore migration, staging, full authorization/privacy/safeguarding and end-to-end acceptance remain release gates.
