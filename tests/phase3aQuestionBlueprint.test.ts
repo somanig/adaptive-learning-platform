@@ -62,6 +62,8 @@ test('creates a provider-neutral blueprint for a validated, mapped objective', (
 
   assert.equal(blueprint.objective.id, objective.id);
   assert.equal(blueprint.purpose, 'guided_practice');
+  assert.equal(blueprint.difficultyLevel, 5);
+  assert.match(blueprint.prompt, /TARGET QUESTION DIFFICULTY: 5\/10/);
   assert.equal(blueprint.requirements.itemCount, 1);
   assert.equal(blueprint.requirements.publicationStatus, 'unpublished_draft');
   assert.deepEqual(blueprint.requirements.hintLevels, ['L0', 'L1', 'L2', 'L3']);

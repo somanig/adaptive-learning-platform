@@ -134,7 +134,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
   const [reviewQueueError, setReviewQueueError] = useState<string | null>(null);
   const [reviewQueueBusy, setReviewQueueBusy] = useState(false);
   const [generationJobs, setGenerationJobs] = useState<Array<Record<string, unknown>>>([]);
-  const [generationCoverage, setGenerationCoverage] = useState<Array<{ objectiveId: string; purpose: string; existingDrafts: number; existingPublished: number; existingReserved: number; existingItems: number; targetDrafts: number }>>([]);
+  const [generationCoverage, setGenerationCoverage] = useState<Array<{ objectiveId: string; purpose: string; difficultyLevel: number; existingDrafts: number; existingPublished: number; existingReserved: number; existingItems: number; targetDrafts: number }>>([]);
   const [generationDailyUsage, setGenerationDailyUsage] = useState<{ utcDate?: string; usedRequests?: number; remainingRequests?: number } | null>(null);
   const [generationBusy, setGenerationBusy] = useState(false);
   const [generationNotice, setGenerationNotice] = useState<string | null>(null);
@@ -328,11 +328,11 @@ export const ReviewerWorkspace: React.FC<Props> = ({
       const response = await fetch('/api/question-bank/generation-jobs/plan', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-        body: JSON.stringify({ maxItems: 10, targetPerObjectivePurpose: 1 }),
+        body: JSON.stringify({ maxItems: 50, targetPerObjectivePurpose: 1 }),
       });
       const body = await response.json() as {
         jobId?: string | null;
-        plan?: { tasks?: unknown[]; coverage?: Array<{ objectiveId: string; purpose: string; existingDrafts: number; existingPublished: number; existingReserved: number; existingItems: number; targetDrafts: number }> };
+        plan?: { tasks?: unknown[]; coverage?: Array<{ objectiveId: string; purpose: string; difficultyLevel: number; existingDrafts: number; existingPublished: number; existingReserved: number; existingItems: number; targetDrafts: number }> };
         error?: { message?: string };
       };
       if (!response.ok) throw new Error(body.error?.message ?? 'Unable to plan a generation batch.');
@@ -353,12 +353,12 @@ export const ReviewerWorkspace: React.FC<Props> = ({
     try {
       const token = await getAuthToken();
       if (!token) throw new Error('Sign in with a verified reviewer account.');
-      // Each server call is limited to two items; at most five bounded chunks per click.
-      for (let chunk = 0; chunk < 5; chunk += 1) {
+      // Each server call is limited to five items; at most ten bounded chunks per click.
+      for (let chunk = 0; chunk < 10; chunk += 1) {
         const response = await fetch('/api/question-bank/generation-jobs/' + encodeURIComponent(jobId) + '/process', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-          body: JSON.stringify({ maxItems: 2 }),
+          body: JSON.stringify({ maxItems: 5 }),
         });
         const body = await response.json() as { job?: Record<string, unknown>; error?: { message?: string } };
         if (!response.ok) throw new Error(body.error?.message ?? 'Batch processing failed.');
@@ -1079,7 +1079,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
                   <StatusLabel tone="sunny" icon="sparkle" label="Controlled generation" />
                 </div>
                 <div className="rounded-xl border border-[#F0DFA8] bg-[#FFFCF1] p-3 text-xs text-[#66521A]">
-                  Usage controls: maximum 10 items per job, 25 reserved AI requests per UTC day, 2 drafts per objective and purpose, and 2 items per processing request. Failed attempts still consume the reserved daily allowance.{generationDailyUsage && ' Today (' + String(generationDailyUsage.utcDate ?? '') + ' UTC): ' + String(generationDailyUsage.usedRequests ?? 0) + '/25 reserved; ' + String(generationDailyUsage.remainingRequests ?? 0) + ' remaining.'}
+                  Usage controls: maximum 10 items per job, 25 reserved AI requests per UTC day, 2 drafts per objective and purpose, and 2 items per processing request. Failed attempts still consume the reserved daily allowance.{generationDailyUsage && ' Today (' + String(generationDailyUsage.utcDate ?? '') + ' UTC): ' + String(generationDailyUsage.usedRequests ?? 0) + '/100 reserved; ' + String(generationDailyUsage.remainingRequests ?? 0) + ' remaining.'}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <WorkspaceButton size="sm" variant="primary" disabled={generationBusy} onClick={() => void handlePlanGenerationBatch()}>
@@ -1103,8 +1103,8 @@ export const ReviewerWorkspace: React.FC<Props> = ({
                     </p>
                     <div className="space-y-1.5">
                       {generationCoverage.filter((row) => row.existingItems < row.targetDrafts).slice(0, 10).map((row) => (
-                        <div key={row.objectiveId + ':' + row.purpose} className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                          <span className="text-[#334155]">{row.objectiveId} · {row.purpose.replaceAll('_', ' ')}</span>
+                        <div key={row.objectiveId + ':' + row.purpose + ':' + row.difficultyLevel} className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                          <span className="text-[#334155]">{row.objectiveId} · {row.purpose.replaceAll('_', ' ')} · difficulty {row.difficultyLevel}/10</span>
                           <span className="font-mono tabular-nums text-[#64748B]">
                             {row.existingPublished} published + {row.existingDrafts} drafts + {row.existingReserved} reserved / {row.targetDrafts} target
                           </span>

@@ -1,10 +1,10 @@
 import type { LearningObjective, TaskPurpose } from '../../src/types/domain';
 
 export const BULK_GENERATION_LIMITS = {
-  maxItemsPerJob: 10,
-  maxItemsPerUtcDay: 25,
-  maxItemsPerObjective: 2,
-  supportedPurposes: ['guided_practice', 'independent_check', 'transfer', 'retention_check'] as const,
+  maxItemsPerJob: 50,
+  maxItemsPerUtcDay: 100,
+  maxItemsPerObjective: 10,
+  supportedPurposes: ['diagnostic_broad', 'diagnostic_targeted', 'teaching', 'guided_practice', 'independent_check', 'transfer', 'retention_check'] as const,
 } as const;
 
 export type BulkGenerationPurpose = (typeof BULK_GENERATION_LIMITS.supportedPurposes)[number];
@@ -12,6 +12,7 @@ export type BulkGenerationPurpose = (typeof BULK_GENERATION_LIMITS.supportedPurp
 export interface GenerationCoverageCount {
   objectiveId: string;
   purpose: TaskPurpose;
+  difficultyLevel: number;
   existingDrafts: number;
   existingPublished: number;
   existingReserved: number;
@@ -23,6 +24,7 @@ export interface BulkGenerationTask {
   taskId: string;
   objectiveId: string;
   purpose: BulkGenerationPurpose;
+  difficultyLevel: number;
   sequence: number;
 }
 
@@ -67,7 +69,7 @@ export function buildBulkGenerationPlan(params: {
   const capacity = Math.min(requested, dailyRemaining);
   const skippedObjectives: BulkGenerationPlan['skippedObjectives'] = [];
   const coverage: GenerationCoverageCount[] = [];
-  const tasks: BulkGenerationTask[] = [];
+  const candidates: Array<Omit<BulkGenerationTask, 'sequence'> & { coverageSlot: number }> = [];
 
   const eligible = params.objectives.filter((objective) => {
     const status = String((objective as LearningObjective & { status?: string }).status ?? objective.initialReviewStatus);
@@ -85,24 +87,36 @@ export function buildBulkGenerationPlan(params: {
   });
 
   for (const objective of eligible) {
-    for (const purpose of BULK_GENERATION_LIMITS.supportedPurposes) {
-      const key = `${objective.id}:${purpose}`;
+    for (let difficultyLevel = 1; difficultyLevel <= 10; difficultyLevel += 1) {
+      for (const purpose of BULK_GENERATION_LIMITS.supportedPurposes) {
+      const key = `${objective.id}:${purpose}:d${difficultyLevel}`;
       const existingDrafts = Math.max(0, Math.floor(params.existingDraftCounts[key] ?? 0));
       const existingPublished = Math.max(0, Math.floor(params.existingPublishedCounts?.[key] ?? 0));
       const existingReserved = Math.max(0, Math.floor(params.existingReservedCounts?.[key] ?? 0));
       const existingItems = existingDrafts + existingPublished + existingReserved;
-      coverage.push({ objectiveId: objective.id, purpose, existingDrafts, existingPublished, existingReserved, existingItems, targetDrafts: target });
+      coverage.push({ objectiveId: objective.id, purpose, difficultyLevel, existingDrafts, existingPublished, existingReserved, existingItems, targetDrafts: target });
       const deficit = Math.max(0, target - existingItems);
-      for (let i = 0; i < deficit && tasks.length < capacity; i += 1) {
-        tasks.push({
-          taskId: `${objective.id}:${purpose}:${existingItems + i + 1}`,
+      for (let i = 0; i < deficit; i += 1) {
+        candidates.push({
+          taskId: `${objective.id}:${purpose}:d${difficultyLevel}:${existingItems + i + 1}`,
           objectiveId: objective.id,
           purpose,
-          sequence: tasks.length + 1,
+          difficultyLevel,
+          coverageSlot: i + 1,
         });
+      }
       }
     }
   }
+
+  const purposeOrder = new Map(BULK_GENERATION_LIMITS.supportedPurposes.map((purpose, index) => [purpose, index]));
+  candidates.sort((left, right) =>
+    left.difficultyLevel - right.difficultyLevel ||
+    (purposeOrder.get(left.purpose) ?? 0) - (purposeOrder.get(right.purpose) ?? 0) ||
+    left.coverageSlot - right.coverageSlot ||
+    left.objectiveId.localeCompare(right.objectiveId),
+  );
+  const tasks: BulkGenerationTask[] = candidates.slice(0, capacity).map(({ coverageSlot: _coverageSlot, ...task }, index) => ({ ...task, sequence: index + 1 }));
 
   return {
     createdAt: params.createdAt ?? new Date().toISOString(),

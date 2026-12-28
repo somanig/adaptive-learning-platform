@@ -121,6 +121,8 @@ async function run(): Promise<void> {
       ];
       assert.ok(axes.every((v) => v >= 1 && v <= 4));
       assert.equal(bundle.publicRecord.difficultyVersion, 'ws02-9axis-v1');
+      assert.ok(Number.isInteger(bundle.publicRecord.difficultyLevel));
+      assert.ok((bundle.publicRecord.difficultyLevel ?? 0) >= 1 && (bundle.publicRecord.difficultyLevel ?? 0) <= 10);
     }
   });
 

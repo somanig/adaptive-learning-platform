@@ -41,6 +41,10 @@ export function validateGeneratedDraft(params: {
   const add = (code: string, severity: DraftQualitySeverity, field: string, message: string) =>
     issues.push({ code, severity, field, message });
 
+  if (!Number.isInteger(draft.difficultyLevel) || draft.difficultyLevel < 1 || draft.difficultyLevel > 10) {
+    add('INVALID_DIFFICULTY_LEVEL', 'error', 'difficultyLevel', 'Overall question difficulty must be an integer from 1 to 10.');
+  }
+
   if (draft.purpose === 'independent_check') {
     for (const level of ['L0', 'L1', 'L2', 'L3'] as const) {
       const leak = checkHintForAnswerLeak(

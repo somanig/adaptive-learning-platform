@@ -13,6 +13,7 @@ const objective = {
 
 const draft = {
   purpose: 'guided_practice',
+  difficultyLevel: 5,
   interactionType: 'single_choice',
   prompt: 'A ribbon is divided into 4 equal parts. What fraction is shaded?',
   contextLabel: 'Fractions',
@@ -79,4 +80,9 @@ test('independent-check answer leakage is a blocking issue', () => {
     draft: { ...draft, purpose: 'independent_check', hintLadder: { ...draft.hintLadder, L0: 'The answer is 1/4.' } } as never,
   });
   assert.ok(report.issues.some((issue) => issue.code === 'INDEPENDENT_HINT_LEAK'));
+});
+
+test('overall question difficulty outside 1–10 is rejected', () => {
+  const report = validateGeneratedDraft({ objective, draft: { ...draft, difficultyLevel: 11 } as never });
+  assert.ok(report.issues.some((issue) => issue.code === 'INVALID_DIFFICULTY_LEVEL'));
 });

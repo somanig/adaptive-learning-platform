@@ -157,6 +157,11 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         const body = (req.body ?? {}) as Record<string, unknown>;
         const objectiveId = typeof body.objectiveId === 'string' ? body.objectiveId.trim() : '';
         const purpose = typeof body.purpose === 'string' ? body.purpose : '';
+        const difficultyLevel = body.difficultyLevel === undefined ? 5 : Number(body.difficultyLevel);
+        if (!Number.isInteger(difficultyLevel) || difficultyLevel < 1 || difficultyLevel > 10) {
+          next(new ApiError(400, 'INVALID_DIFFICULTY_LEVEL', 'difficultyLevel must be an integer from 1 to 10.'));
+          return;
+        }
 
         if (!VALID_ID_RE.test(objectiveId)) {
           next(new ApiError(400, 'INVALID_OBJECTIVE_ID', 'A valid objectiveId is required.'));
@@ -197,6 +202,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         const result = await generateQuestionDraft({
           objective,
           purpose: purpose as QuestionPurpose,
+          difficultyLevel,
           provider: createServerAIProvider(env),
           correlationId: (req as RequestWithMeta).requestId ?? 'question-draft',
         });
@@ -387,7 +393,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
       const targetPerObjectivePurpose = body.targetPerObjectivePurpose === undefined ? 1 : Number(body.targetPerObjectivePurpose);
       if (!Number.isInteger(requestedMaxItems) || requestedMaxItems < 1 || requestedMaxItems > BULK_GENERATION_LIMITS.maxItemsPerJob ||
           !Number.isInteger(targetPerObjectivePurpose) || targetPerObjectivePurpose < 1 || targetPerObjectivePurpose > BULK_GENERATION_LIMITS.maxItemsPerObjective) {
-        next(new ApiError(400, 'INVALID_GENERATION_LIMIT', 'maxItems must be 1–10 and targetPerObjectivePurpose must be 1–2.')); return;
+        next(new ApiError(400, 'INVALID_GENERATION_LIMIT', 'maxItems must be 1–50 and targetPerObjectivePurpose must be 1–10 per difficulty level.')); return;
       }
       const [draftSnapshot, publishedSnapshot] = await Promise.all([
         db.collection('questionBankDrafts').get(),
@@ -400,14 +406,19 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         const item = doc.data();
         if (item.isActive !== true || item.quarantineStatus !== 'none') continue;
         if (typeof item.objectiveId !== 'string' || typeof item.purpose !== 'string') continue;
-        const key = item.objectiveId + ':' + item.purpose;
+        const mean = Number(item.difficultyMean ?? 2.5);
+        const inferredDifficulty = Number.isInteger(item.difficultyLevel)
+          ? Number(item.difficultyLevel)
+          : Math.max(1, Math.min(10, Math.round(((mean - 1) / 3) * 9) + 1));
+        const key = item.objectiveId + ':' + item.purpose + ':d' + inferredDifficulty;
         existingPublishedCounts[key] = (existingPublishedCounts[key] ?? 0) + 1;
       }
       for (const doc of draftSnapshot.docs) {
         const item = doc.data();
         if (!['pending_review', 'changes_requested', 'approved'].includes(String(item.status))) continue;
         if (typeof item.objectiveId !== 'string' || typeof item.purpose !== 'string') continue;
-        const key = item.objectiveId + ':' + item.purpose;
+        const difficultyLevel = Number(item.draft?.difficultyLevel ?? item.difficultyLevel ?? 5);
+        const key = item.objectiveId + ':' + item.purpose + ':d' + difficultyLevel;
         existingDraftCounts[key] = (existingDraftCounts[key] ?? 0) + 1;
       }
       const activeJobs = await db.collection('questionGenerationJobs').where('status', 'in', ['queued', 'processing']).get();
@@ -415,7 +426,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         const tasks = Array.isArray(doc.data().tasks) ? doc.data().tasks as Array<Record<string, unknown>> : [];
         for (const task of tasks) {
           if (!['pending', 'processing'].includes(String(task.status))) continue;
-          const key = String(task.objectiveId) + ':' + String(task.purpose);
+          const key = String(task.objectiveId) + ':' + String(task.purpose) + ':d' + String(task.difficultyLevel ?? 5);
           existingReservedCounts[key] = (existingReservedCounts[key] ?? 0) + 1;
         }
       }
@@ -437,7 +448,11 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         tx.create(jobRef, {
           jobId: jobRef.id, status: 'queued', createdBy: auth.uid, createdAt, updatedAt: createdAt,
           totalItems: built.tasks.length, completedItems: 0, failedItems: 0,
-          reservedRequests: built.tasks.length, limits: built.limits, coverage: built.coverage,
+          reservedRequests: built.tasks.length, limits: built.limits, coverageSummary: {
+            cells: built.coverage.length,
+            met: built.coverage.filter((cell) => cell.existingItems >= cell.targetDrafts).length,
+            gaps: built.coverage.filter((cell) => cell.existingItems < cell.targetDrafts).length,
+          },
           skippedObjectives: built.skippedObjectives,
           tasks: built.tasks.map((task) => ({ ...task, status: 'pending', attempts: 0 })),
           publicationStatus: 'unpublished_draft',
@@ -451,7 +466,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         costControls: {
           maxItemsPerJob: BULK_GENERATION_LIMITS.maxItemsPerJob,
           maxItemsPerUtcDay: BULK_GENERATION_LIMITS.maxItemsPerUtcDay,
-          maxItemsPerObjectivePurpose: BULK_GENERATION_LIMITS.maxItemsPerObjective,
+          maxItemsPerObjectivePurposeDifficulty: BULK_GENERATION_LIMITS.maxItemsPerObjective,
           reservedRequests: plan.tasks.length, utcDate,
         },
       });
@@ -514,13 +529,14 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         const taskId = String(task.taskId);
         const objectiveId = String(task.objectiveId);
         const purpose = String(task.purpose) as QuestionPurpose;
+        const difficultyLevel = Number(task.difficultyLevel ?? 5);
         const objective = getObjectiveById(objectiveId);
         const draftId = 'bulk_' + jobId + '_' + taskId;
         const draftRef = db.collection('questionBankDrafts').doc(draftId);
         try {
           if (!objective) throw new Error('OBJECTIVE_NOT_FOUND');
           const result = await generateQuestionDraft({
-            objective, purpose, provider: createServerAIProvider(env),
+            objective, purpose, difficultyLevel, provider: createServerAIProvider(env),
             correlationId: 'bulk:' + jobId + ':' + taskId,
           });
           const qualityReport = validateGeneratedDraft({ objective, draft: result.draft });
@@ -594,7 +610,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         ok: true, requestId: (req as RequestWithMeta).requestId, processed,
         job: finalJob.exists ? finalJob.data() : null,
         workerMode: 'authenticated_bounded_worker',
-        note: 'At most two items are processed per request. Scheduled Cloud Tasks/worker deployment remains a separate infrastructure step.',
+        note: 'At most five items are processed per request. Scheduled Cloud Tasks/worker deployment remains a separate infrastructure step.',
       });
     } catch (err) { next(err); }
   });
