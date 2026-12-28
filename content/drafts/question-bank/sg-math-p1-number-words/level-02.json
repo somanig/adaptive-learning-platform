@@ -1,0 +1,4951 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "batch_sg_math_p1_number_words_l02",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-28",
+  "target": {
+    "microTopicId": "sg-math-p1-number-words",
+    "internalDifficultyLevel": 2,
+    "studentFacingDifficulty": "Basic",
+    "questionsPerPurpose": 20,
+    "totalQuestions": 80,
+    "purposeCounts": {
+      "guided_practice": 20,
+      "independent_check": 20,
+      "transfer": 20,
+      "retention_check": 20
+    }
+  },
+  "editorialRules": {
+    "originalContentOnly": true,
+    "withinP1NumbersTo100Scope": true,
+    "useStandardEnglishNumberWordSpelling": true,
+    "doNotCopyTextbookExercises": true,
+    "distinctQuestionIds": true,
+    "countEachQuestionInOnePurposeOnly": true,
+    "validateAnswersAndHintsBeforePublication": true,
+    "hintsNotShownForIndependentOrRetention": true
+  },
+  "questions": [
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_01",
+      "variantFamilyId": "vf_p1_words_l02_gp_01",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 11?",
+      "options": [
+        {
+          "id": "a",
+          "label": "eleven"
+        },
+        {
+          "id": "b",
+          "label": "eleventeen"
+        },
+        {
+          "id": "c",
+          "label": "twelve"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 11 is named eleven.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_02",
+      "variantFamilyId": "vf_p1_words_l02_gp_02",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 12?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twelve"
+        },
+        {
+          "id": "b",
+          "label": "twoteen"
+        },
+        {
+          "id": "c",
+          "label": "twenty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 12 is named twelve.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_03",
+      "variantFamilyId": "vf_p1_words_l02_gp_03",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 13?",
+      "options": [
+        {
+          "id": "a",
+          "label": "thirteen"
+        },
+        {
+          "id": "b",
+          "label": "threeteen"
+        },
+        {
+          "id": "c",
+          "label": "thirty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 13 is named thirteen.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_04",
+      "variantFamilyId": "vf_p1_words_l02_gp_04",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 14?",
+      "options": [
+        {
+          "id": "a",
+          "label": "fourteen"
+        },
+        {
+          "id": "b",
+          "label": "forteen"
+        },
+        {
+          "id": "c",
+          "label": "forty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 14 is named fourteen.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_05",
+      "variantFamilyId": "vf_p1_words_l02_gp_05",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 15?",
+      "options": [
+        {
+          "id": "a",
+          "label": "fifteen"
+        },
+        {
+          "id": "b",
+          "label": "fiveteen"
+        },
+        {
+          "id": "c",
+          "label": "fifty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 15 is named fifteen.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_06",
+      "variantFamilyId": "vf_p1_words_l02_gp_06",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 16?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixteen"
+        },
+        {
+          "id": "b",
+          "label": "sixteen"
+        },
+        {
+          "id": "c",
+          "label": "sixty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 16 is named sixteen.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_07",
+      "variantFamilyId": "vf_p1_words_l02_gp_07",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 17?",
+      "options": [
+        {
+          "id": "a",
+          "label": "seventeen"
+        },
+        {
+          "id": "b",
+          "label": "seventen"
+        },
+        {
+          "id": "c",
+          "label": "seventy"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 17 is named seventeen.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_08",
+      "variantFamilyId": "vf_p1_words_l02_gp_08",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 18?",
+      "options": [
+        {
+          "id": "a",
+          "label": "eighteen"
+        },
+        {
+          "id": "b",
+          "label": "eightteen"
+        },
+        {
+          "id": "c",
+          "label": "eighty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 18 is named eighteen.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_09",
+      "variantFamilyId": "vf_p1_words_l02_gp_09",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 19?",
+      "options": [
+        {
+          "id": "a",
+          "label": "nineteen"
+        },
+        {
+          "id": "b",
+          "label": "nineten"
+        },
+        {
+          "id": "c",
+          "label": "ninety"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 19 is named nineteen.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_10",
+      "variantFamilyId": "vf_p1_words_l02_gp_10",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 20?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty"
+        },
+        {
+          "id": "b",
+          "label": "twenteen"
+        },
+        {
+          "id": "c",
+          "label": "twelve"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 20 is named twenty.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_11",
+      "variantFamilyId": "vf_p1_words_l02_gp_11",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A number-word card says “eleven”. What numeral belongs on the card?",
+      "options": [],
+      "answer": "11",
+      "workedSolution": "Eleven is written as 11.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "11",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_12",
+      "variantFamilyId": "vf_p1_words_l02_gp_12",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A number-word card says “twelve”. What numeral belongs on the card?",
+      "options": [],
+      "answer": "12",
+      "workedSolution": "Twelve is written as 12.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "12",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_13",
+      "variantFamilyId": "vf_p1_words_l02_gp_13",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A label reads “thirteen”. Write the matching numeral.",
+      "options": [],
+      "answer": "13",
+      "workedSolution": "Thirteen is written as 13.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "13",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_14",
+      "variantFamilyId": "vf_p1_words_l02_gp_14",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A label reads “fourteen”. Write the matching numeral.",
+      "options": [],
+      "answer": "14",
+      "workedSolution": "Fourteen is written as 14.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "14",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_15",
+      "variantFamilyId": "vf_p1_words_l02_gp_15",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A card says “fifteen”. What numeral should be written?",
+      "options": [],
+      "answer": "15",
+      "workedSolution": "Fifteen is written as 15.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "15",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_16",
+      "variantFamilyId": "vf_p1_words_l02_gp_16",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A number-word card says “sixteen”. What numeral belongs on the card?",
+      "options": [],
+      "answer": "16",
+      "workedSolution": "Sixteen is written as 16.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "16",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_17",
+      "variantFamilyId": "vf_p1_words_l02_gp_17",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A label reads “seventeen”. Write the matching numeral.",
+      "options": [],
+      "answer": "17",
+      "workedSolution": "Seventeen is written as 17.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "17",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_18",
+      "variantFamilyId": "vf_p1_words_l02_gp_18",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A card says “eighteen”. What numeral should be written?",
+      "options": [],
+      "answer": "18",
+      "workedSolution": "Eighteen is written as 18.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "18",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_19",
+      "variantFamilyId": "vf_p1_words_l02_gp_19",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A number-word card says “nineteen”. What numeral belongs on the card?",
+      "options": [],
+      "answer": "19",
+      "workedSolution": "Nineteen is written as 19.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "19",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_gp_20",
+      "variantFamilyId": "vf_p1_words_l02_gp_20",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A label reads “twenty”. Write the matching numeral.",
+      "options": [],
+      "answer": "20",
+      "workedSolution": "Twenty is written as 20.",
+      "hintLadder": {
+        "L0": "Read the two-digit numeral carefully.",
+        "L1": "Teen number names have special spellings.",
+        "L2": "Match the complete word to the numeral.",
+        "L3": "Check the spelling and the number together."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "20",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_01",
+      "variantFamilyId": "vf_p1_words_l02_ic_01",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which number word matches 14?",
+      "options": [
+        {
+          "id": "a",
+          "label": "fourteen"
+        },
+        {
+          "id": "b",
+          "label": "forteen"
+        },
+        {
+          "id": "c",
+          "label": "forty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "14 is written as fourteen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_02",
+      "variantFamilyId": "vf_p1_words_l02_ic_02",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “eleven”.",
+      "options": [],
+      "answer": "11",
+      "workedSolution": "Eleven is written as 11.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "11",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_03",
+      "variantFamilyId": "vf_p1_words_l02_ic_03",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 12?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twelve"
+        },
+        {
+          "id": "b",
+          "label": "twelv"
+        },
+        {
+          "id": "c",
+          "label": "twoteen"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct spelling is twelve.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_04",
+      "variantFamilyId": "vf_p1_words_l02_ic_04",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches “thirteen”? ",
+      "options": [],
+      "answer": "13",
+      "workedSolution": "Thirteen is written as 13.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "13",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_05",
+      "variantFamilyId": "vf_p1_words_l02_ic_05",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling is correct for 15?",
+      "options": [
+        {
+          "id": "a",
+          "label": "fifteen"
+        },
+        {
+          "id": "b",
+          "label": "fiveteen"
+        },
+        {
+          "id": "c",
+          "label": "fiften"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct spelling is fifteen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_06",
+      "variantFamilyId": "vf_p1_words_l02_ic_06",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “sixteen”.",
+      "options": [],
+      "answer": "16",
+      "workedSolution": "Sixteen is written as 16.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "16",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_07",
+      "variantFamilyId": "vf_p1_words_l02_ic_07",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word matches the numeral 17?",
+      "options": [
+        {
+          "id": "a",
+          "label": "seventeen"
+        },
+        {
+          "id": "b",
+          "label": "seventen"
+        },
+        {
+          "id": "c",
+          "label": "seventy"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 17 is named seventeen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_08",
+      "variantFamilyId": "vf_p1_words_l02_ic_08",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches “eighteen”? ",
+      "options": [],
+      "answer": "18",
+      "workedSolution": "Eighteen is written as 18.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "18",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_09",
+      "variantFamilyId": "vf_p1_words_l02_ic_09",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which number word names 19?",
+      "options": [
+        {
+          "id": "a",
+          "label": "nineteen"
+        },
+        {
+          "id": "b",
+          "label": "nineten"
+        },
+        {
+          "id": "c",
+          "label": "ninety"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The number word for 19 is nineteen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_10",
+      "variantFamilyId": "vf_p1_words_l02_ic_10",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “twenty”.",
+      "options": [],
+      "answer": "20",
+      "workedSolution": "Twenty is written as 20.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "20",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_11",
+      "variantFamilyId": "vf_p1_words_l02_ic_11",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling is correct for the number 13?",
+      "options": [
+        {
+          "id": "a",
+          "label": "thirteen"
+        },
+        {
+          "id": "b",
+          "label": "threeteen"
+        },
+        {
+          "id": "c",
+          "label": "thirty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The number 13 is spelled thirteen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_12",
+      "variantFamilyId": "vf_p1_words_l02_ic_12",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches “fourteen”? ",
+      "options": [],
+      "answer": "14",
+      "workedSolution": "Fourteen is written as 14.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "14",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_13",
+      "variantFamilyId": "vf_p1_words_l02_ic_13",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word names 16?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixteen"
+        },
+        {
+          "id": "b",
+          "label": "sixten"
+        },
+        {
+          "id": "c",
+          "label": "sixty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct number name is sixteen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_14",
+      "variantFamilyId": "vf_p1_words_l02_ic_14",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “fifteen”.",
+      "options": [],
+      "answer": "15",
+      "workedSolution": "Fifteen is written as 15.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "15",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_15",
+      "variantFamilyId": "vf_p1_words_l02_ic_15",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 18?",
+      "options": [
+        {
+          "id": "a",
+          "label": "eighteen"
+        },
+        {
+          "id": "b",
+          "label": "eightteen"
+        },
+        {
+          "id": "c",
+          "label": "eighty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The number 18 is spelled eighteen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_16",
+      "variantFamilyId": "vf_p1_words_l02_ic_16",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches “seventeen”? ",
+      "options": [],
+      "answer": "17",
+      "workedSolution": "Seventeen is written as 17.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "17",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_17",
+      "variantFamilyId": "vf_p1_words_l02_ic_17",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word matches the numeral 11?",
+      "options": [
+        {
+          "id": "a",
+          "label": "eleven"
+        },
+        {
+          "id": "b",
+          "label": "eleventeen"
+        },
+        {
+          "id": "c",
+          "label": "twelve"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 11 is named eleven.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_18",
+      "variantFamilyId": "vf_p1_words_l02_ic_18",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “nineteen”.",
+      "options": [],
+      "answer": "19",
+      "workedSolution": "Nineteen is written as 19.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "19",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_19",
+      "variantFamilyId": "vf_p1_words_l02_ic_19",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 20?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty"
+        },
+        {
+          "id": "b",
+          "label": "twenteen"
+        },
+        {
+          "id": "c",
+          "label": "twelve"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The number 20 is spelled twenty.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_ic_20",
+      "variantFamilyId": "vf_p1_words_l02_ic_20",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches “twelve”? ",
+      "options": [],
+      "answer": "12",
+      "workedSolution": "Twelve is written as 12.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "12",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_01",
+      "variantFamilyId": "vf_p1_words_l02_tr_01",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A game card spells the score as “fourteen”. What numeral should be printed?",
+      "options": [],
+      "answer": "14",
+      "workedSolution": "Fourteen is written as 14.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "14",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_02",
+      "variantFamilyId": "vf_p1_words_l02_tr_02",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A library label shows 12. Which word should be printed beside it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twelve"
+        },
+        {
+          "id": "b",
+          "label": "twoteen"
+        },
+        {
+          "id": "c",
+          "label": "twenty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 12 is named twelve.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_03",
+      "variantFamilyId": "vf_p1_words_l02_tr_03",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A scoreboard spells the score as “eighteen”. What numeral is the score?",
+      "options": [],
+      "answer": "18",
+      "workedSolution": "Eighteen is written as 18.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "18",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_04",
+      "variantFamilyId": "vf_p1_words_l02_tr_04",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A classroom card shows 15. Which word belongs on the card?",
+      "options": [
+        {
+          "id": "a",
+          "label": "fifteen"
+        },
+        {
+          "id": "b",
+          "label": "fiveteen"
+        },
+        {
+          "id": "c",
+          "label": "fifty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 15 is named fifteen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_05",
+      "variantFamilyId": "vf_p1_words_l02_tr_05",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A page number is written as “seventeen”. What numeral is the page number?",
+      "options": [],
+      "answer": "17",
+      "workedSolution": "Seventeen is written as 17.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "17",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_06",
+      "variantFamilyId": "vf_p1_words_l02_tr_06",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A toy box label has the numeral 13. Which word matches it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "thirteen"
+        },
+        {
+          "id": "b",
+          "label": "threeteen"
+        },
+        {
+          "id": "c",
+          "label": "thirty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 13 is named thirteen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_07",
+      "variantFamilyId": "vf_p1_words_l02_tr_07",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A team badge says “eleven”. What numeral should be on the badge?",
+      "options": [],
+      "answer": "11",
+      "workedSolution": "Eleven is written as 11.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "11",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_08",
+      "variantFamilyId": "vf_p1_words_l02_tr_08",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A shelf marker shows 19. Which word label is correct?",
+      "options": [
+        {
+          "id": "a",
+          "label": "nineteen"
+        },
+        {
+          "id": "b",
+          "label": "nineten"
+        },
+        {
+          "id": "c",
+          "label": "ninety"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 19 is named nineteen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_09",
+      "variantFamilyId": "vf_p1_words_l02_tr_09",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A bus ticket prints the word “twelve”. What numeral is on the ticket?",
+      "options": [],
+      "answer": "12",
+      "workedSolution": "Twelve is written as 12.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "12",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_10",
+      "variantFamilyId": "vf_p1_words_l02_tr_10",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A classroom chart shows 16. Which word should be written under it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixteen"
+        },
+        {
+          "id": "b",
+          "label": "sixten"
+        },
+        {
+          "id": "c",
+          "label": "sixty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 16 is named sixteen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_11",
+      "variantFamilyId": "vf_p1_words_l02_tr_11",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A team has a card marked “twenty”. What numeral is on the card?",
+      "options": [],
+      "answer": "20",
+      "workedSolution": "Twenty is written as 20.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "20",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_12",
+      "variantFamilyId": "vf_p1_words_l02_tr_12",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A picture label has the numeral 18. Which word should be used?",
+      "options": [
+        {
+          "id": "a",
+          "label": "eighteen"
+        },
+        {
+          "id": "b",
+          "label": "eightteen"
+        },
+        {
+          "id": "c",
+          "label": "eighty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 18 is named eighteen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_13",
+      "variantFamilyId": "vf_p1_words_l02_tr_13",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A page marker says “thirteen”. What numeral should be shown?",
+      "options": [],
+      "answer": "13",
+      "workedSolution": "Thirteen is written as 13.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "13",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_14",
+      "variantFamilyId": "vf_p1_words_l02_tr_14",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A shop shelf tag shows 14. Which word label matches it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "fourteen"
+        },
+        {
+          "id": "b",
+          "label": "forteen"
+        },
+        {
+          "id": "c",
+          "label": "forty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 14 is named fourteen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_15",
+      "variantFamilyId": "vf_p1_words_l02_tr_15",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A score is written as “fifteen”. What numeral should appear on the screen?",
+      "options": [],
+      "answer": "15",
+      "workedSolution": "Fifteen is written as 15.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "15",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_16",
+      "variantFamilyId": "vf_p1_words_l02_tr_16",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A box has a label with 17. Which word belongs beside it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "seventeen"
+        },
+        {
+          "id": "b",
+          "label": "seventen"
+        },
+        {
+          "id": "c",
+          "label": "seventy"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 17 is named seventeen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_17",
+      "variantFamilyId": "vf_p1_words_l02_tr_17",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A classroom poster spells the number as “nineteen”. What numeral is shown?",
+      "options": [],
+      "answer": "19",
+      "workedSolution": "Nineteen is written as 19.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "19",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_18",
+      "variantFamilyId": "vf_p1_words_l02_tr_18",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A game token has 11 printed on it. Which word names the token?",
+      "options": [
+        {
+          "id": "a",
+          "label": "eleven"
+        },
+        {
+          "id": "b",
+          "label": "eleventeen"
+        },
+        {
+          "id": "c",
+          "label": "twelve"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 11 is named eleven.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_19",
+      "variantFamilyId": "vf_p1_words_l02_tr_19",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A book sticker says “sixteen”. What numeral should be on the sticker?",
+      "options": [],
+      "answer": "16",
+      "workedSolution": "Sixteen is written as 16.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "16",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_tr_20",
+      "variantFamilyId": "vf_p1_words_l02_tr_20",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A picture card shows 20. Which number word matches it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty"
+        },
+        {
+          "id": "b",
+          "label": "twenteen"
+        },
+        {
+          "id": "c",
+          "label": "twelve"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 20 is named twenty.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_01",
+      "variantFamilyId": "vf_p1_words_l02_rc_01",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card says “eighteen”. Write its numeral.",
+      "options": [],
+      "answer": "18",
+      "workedSolution": "Eighteen is written as 18.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "18",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_02",
+      "variantFamilyId": "vf_p1_words_l02_rc_02",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 15?",
+      "options": [
+        {
+          "id": "a",
+          "label": "fifteen"
+        },
+        {
+          "id": "b",
+          "label": "fiveteen"
+        },
+        {
+          "id": "c",
+          "label": "fifty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "15 is written as fifteen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_03",
+      "variantFamilyId": "vf_p1_words_l02_rc_03",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A number-word label says “twelve”. What numeral does it name?",
+      "options": [],
+      "answer": "12",
+      "workedSolution": "Twelve is written as 12.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "12",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_04",
+      "variantFamilyId": "vf_p1_words_l02_rc_04",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 13?",
+      "options": [
+        {
+          "id": "a",
+          "label": "thirteen"
+        },
+        {
+          "id": "b",
+          "label": "threeteen"
+        },
+        {
+          "id": "c",
+          "label": "thirty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct spelling is thirteen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_05",
+      "variantFamilyId": "vf_p1_words_l02_rc_05",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “eleven”.",
+      "options": [],
+      "answer": "11",
+      "workedSolution": "Eleven is written as 11.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "11",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_06",
+      "variantFamilyId": "vf_p1_words_l02_rc_06",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 19?",
+      "options": [
+        {
+          "id": "a",
+          "label": "nineteen"
+        },
+        {
+          "id": "b",
+          "label": "nineten"
+        },
+        {
+          "id": "c",
+          "label": "ninety"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 19 is named nineteen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_07",
+      "variantFamilyId": "vf_p1_words_l02_rc_07",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A card says “seventeen”. What numeral should be written?",
+      "options": [],
+      "answer": "17",
+      "workedSolution": "Seventeen is written as 17.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "17",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_08",
+      "variantFamilyId": "vf_p1_words_l02_rc_08",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word matches the numeral 14?",
+      "options": [
+        {
+          "id": "a",
+          "label": "fourteen"
+        },
+        {
+          "id": "b",
+          "label": "forteen"
+        },
+        {
+          "id": "c",
+          "label": "forty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 14 is named fourteen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_09",
+      "variantFamilyId": "vf_p1_words_l02_rc_09",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “twenty”.",
+      "options": [],
+      "answer": "20",
+      "workedSolution": "Twenty is written as 20.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "20",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_10",
+      "variantFamilyId": "vf_p1_words_l02_rc_10",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling names 18?",
+      "options": [
+        {
+          "id": "a",
+          "label": "eighteen"
+        },
+        {
+          "id": "b",
+          "label": "eightteen"
+        },
+        {
+          "id": "c",
+          "label": "eighty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The number 18 is spelled eighteen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_11",
+      "variantFamilyId": "vf_p1_words_l02_rc_11",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A label says “sixteen”. What numeral is it?",
+      "options": [],
+      "answer": "16",
+      "workedSolution": "Sixteen is written as 16.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "16",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_12",
+      "variantFamilyId": "vf_p1_words_l02_rc_12",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word matches 12?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twelve"
+        },
+        {
+          "id": "b",
+          "label": "twelv"
+        },
+        {
+          "id": "c",
+          "label": "twoteen"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 12 is named twelve.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_13",
+      "variantFamilyId": "vf_p1_words_l02_rc_13",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “fifteen”.",
+      "options": [],
+      "answer": "15",
+      "workedSolution": "Fifteen is written as 15.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "15",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_14",
+      "variantFamilyId": "vf_p1_words_l02_rc_14",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 17?",
+      "options": [
+        {
+          "id": "a",
+          "label": "seventeen"
+        },
+        {
+          "id": "b",
+          "label": "seventen"
+        },
+        {
+          "id": "c",
+          "label": "seventy"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 17 is named seventeen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_15",
+      "variantFamilyId": "vf_p1_words_l02_rc_15",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A card spells “thirteen”. What numeral is represented?",
+      "options": [],
+      "answer": "13",
+      "workedSolution": "Thirteen is written as 13.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "13",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_16",
+      "variantFamilyId": "vf_p1_words_l02_rc_16",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 16?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixteen"
+        },
+        {
+          "id": "b",
+          "label": "sixten"
+        },
+        {
+          "id": "c",
+          "label": "sixty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The number 16 is spelled sixteen.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_17",
+      "variantFamilyId": "vf_p1_words_l02_rc_17",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “nineteen”.",
+      "options": [],
+      "answer": "19",
+      "workedSolution": "Nineteen is written as 19.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "19",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_18",
+      "variantFamilyId": "vf_p1_words_l02_rc_18",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word matches the numeral 11?",
+      "options": [
+        {
+          "id": "a",
+          "label": "eleven"
+        },
+        {
+          "id": "b",
+          "label": "eleventeen"
+        },
+        {
+          "id": "c",
+          "label": "twelve"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 11 is named eleven.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_19",
+      "variantFamilyId": "vf_p1_words_l02_rc_19",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A label says “fourteen”. Write its numeral.",
+      "options": [],
+      "answer": "14",
+      "workedSolution": "Fourteen is written as 14.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "14",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a teen number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 2: reads and writes eleven to twenty, with explicit practice of irregular teen spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l02_rc_20",
+      "variantFamilyId": "vf_p1_words_l02_rc_20",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word matches the numeral 20?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty"
+        },
+        {
+          "id": "b",
+          "label": "twenteen"
+        },
+        {
+          "id": "c",
+          "label": "twelve"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 20 is named twenty.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral.",
+        "L1": "Pay attention to the teen word, not just its ending.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check the complete number word."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "teen_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct teen number name among plausible spelling or numeral distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}
