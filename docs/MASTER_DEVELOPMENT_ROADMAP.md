@@ -497,3 +497,11 @@ Current 5,600 P6 authoring records remain source batches; published eligible cou
 ### Follow-up CI correction — 29 December 2026
 
 The first PR workflow run (#885, head `d74cf951`) exposed a second issue in the attempted validator correction: `MathMicroTopic` has an `id` field, not a `key` field. The source taxonomy rows use short keys, and the exported catalog transforms these into IDs prefixed with `sg-math-`. The validator now maps each exported topic by removing that prefix, so draft `microTopicId` values resolve to the canonical catalog record. This correction is committed as `c71a1456c8ada7bb5ddb515f42846c2b15ce3fb9` on the same PR branch. The corrected head has not yet produced a new Actions run; typecheck, draft validation, Chromium installation and browser tests remain unverified.
+
+
+### CI follow-up — equivalent unassisted policy wording (29 Dec 2026)
+- Cloud run #932 on PR #71 confirmed the taxonomy-key correction works: TypeScript and all 56 application verification checks passed.
+- The next validator stop was wording-only: an independent/retention draft used “no hints before submission”, while the validator accepted only the literal word “unassisted”.
+- Updated the validator to accept explicit equivalent policy phrases (“unassisted”, “no hints”, “without hints”) without weakening the requirement that independent and retention checks begin without hints.
+- Correction commit: `de15107be430878fa6c7ca031d384ff490c2cdd5`.
+- Pending: fresh cloud CI must validate all draft batches, build, install Chromium, execute desktop/mobile Playwright tests, and run Firestore rules tests. No browser verification is claimed until those steps complete.
