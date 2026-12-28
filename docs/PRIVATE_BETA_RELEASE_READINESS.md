@@ -175,3 +175,13 @@ Cloud CI installs the emulator test tooling temporarily, starts only the local F
 
 
 **Private-beta product foundation update (PR #63 in progress):** Question Bank Control Centre purpose/safety snapshot, grade-matched P3 recommendation recalibration browser test and non-identifying synthetic learner alias are being added on top of the Firestore Emulator security suite. The feedback dialog, friend-testing guide and build-ID traceability are already merged. Firestore emulator authorization tests remain a separate CI gate.
+
+
+## Firestore Emulator authorization suite — verified in CI (PR #61 merged)
+
+- The checked-in Firestore rules were exercised in the Firestore Emulator.
+- Positive and negative checks cover unauthenticated access, learner/progress/session owner isolation, synthetic learner ownership, self-assigned role denial, public question publication/quarantine eligibility, query constraints, reviewer access to confidential/quarantined content and client write denial for question-bank records.
+- The emulator suite and desktop/mobile browser smoke tests passed in the same exact-head CI run.
+
+**Boundary:** this validates the checked-in rules in an emulator. It does not prove the live Firebase project has those rules deployed or that the staging project is correctly isolated.
+- Feedback reports include the configured `VITE_BUILD_ID`, or explicitly state when the build did not supply one.
