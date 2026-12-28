@@ -2422,10 +2422,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A sports centre has 5 teams with 17 players in each team. How many players are there?",
+      "prompt": "A sports centre counts 85 player badges, then arranges them across five display panels. How many badges are on display?",
       "options": [],
       "answer": "85",
-      "workedSolution": "17 + 17 + 17 + 17 + 17 = 85 players.",
+      "workedSolution": "The five panels display the same 85 badges altogether.",
       "hintLadder": {
         "L0": "Choose a systematic way to partition the set.",
         "L1": "Count each part without overlap.",
@@ -2437,10 +2437,10 @@
         "canonicalAnswer": "85"
       },
       "misconceptionTags": [
-        "team_groups"
+        "context_cardinality"
       ],
-      "representation": "five teams",
-      "distinctnessNote": "Counts players in teams.",
+      "representation": "five display panels",
+      "distinctnessNote": "Transfers counting to a display while preserving the set total.",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -2476,10 +2476,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A garden has 6 beds with 15 plants in each bed. How many plants are there?",
+      "prompt": "A garden plan has 90 seedlings. The gardener moves them from six beds into ten trays. How many seedlings remain on the plan?",
       "options": [],
       "answer": "90",
-      "workedSolution": "15 + 15 + 15 + 15 + 15 + 15 = 90 plants.",
+      "workedSolution": "Moving the seedlings does not change the total. There are still 90 seedlings.",
       "hintLadder": {
         "L0": "Choose a systematic way to partition the set.",
         "L1": "Count each part without overlap.",
@@ -2491,10 +2491,10 @@
         "canonicalAnswer": "90"
       },
       "misconceptionTags": [
-        "garden_beds"
+        "context_cardinality"
       ],
-      "representation": "six beds",
-      "distinctnessNote": "Counts plants by bed.",
+      "representation": "garden tray rearrangement",
+      "distinctnessNote": "Transfers cardinality to a garden layout.",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -2746,10 +2746,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A classroom has 8 tables with 9 chairs at each table. How many chairs are there?",
+      "prompt": "A classroom has 72 chairs. They are rearranged from eight table groups into six rows. How many chairs are still in the classroom?",
       "options": [],
       "answer": "72",
-      "workedSolution": "9 + 9 + 9 + 9 + 9 + 9 + 9 + 9 = 72 chairs.",
+      "workedSolution": "Rearranging the chairs does not change the number. There are still 72 chairs.",
       "hintLadder": {
         "L0": "Choose a systematic way to partition the set.",
         "L1": "Count each part without overlap.",
@@ -2761,10 +2761,10 @@
         "canonicalAnswer": "72"
       },
       "misconceptionTags": [
-        "table_groups"
+        "context_cardinality"
       ],
-      "representation": "eight tables",
-      "distinctnessNote": "Counts chairs by table.",
+      "representation": "classroom row arrangement",
+      "distinctnessNote": "Transfers cardinality to a classroom layout.",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -3286,10 +3286,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A board has 3 rows of 27 counters. How many counters are on the board?",
+      "prompt": "A board has 81 counters. They are spread from three rows into a large circle. How many counters are on the board?",
       "options": [],
       "answer": "81",
-      "workedSolution": "27 + 27 + 27 = 81 counters.",
+      "workedSolution": "The counters are only rearranged. There are still 81 counters.",
       "hintLadder": {
         "L0": "Choose a systematic way to partition the set.",
         "L1": "Count each part without overlap.",
@@ -3301,10 +3301,10 @@
         "canonicalAnswer": "81"
       },
       "misconceptionTags": [
-        "retrieval_array"
+        "retrieval_cardinality"
       ],
-      "representation": "three rows",
-      "distinctnessNote": "Delayed row count.",
+      "representation": "circular counter arrangement",
+      "distinctnessNote": "Delayed cardinality check.",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -3448,10 +3448,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A page shows 5 rows of 17 dots. How many dots are shown?",
+      "prompt": "A card shows 85 dots. The dots are rearranged from five rows into a spiral. How many dots are still on the card?",
       "options": [],
       "answer": "85",
-      "workedSolution": "17 + 17 + 17 + 17 + 17 = 85 dots.",
+      "workedSolution": "The arrangement changes, but the card still has 85 dots.",
       "hintLadder": {
         "L0": "Choose a systematic way to partition the set.",
         "L1": "Count each part without overlap.",
@@ -3463,10 +3463,10 @@
         "canonicalAnswer": "85"
       },
       "misconceptionTags": [
-        "retrieval_array"
+        "retrieval_cardinality"
       ],
-      "representation": "five rows",
-      "distinctnessNote": "Delayed row count.",
+      "representation": "spiral dot arrangement",
+      "distinctnessNote": "Delayed cardinality check.",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -3718,10 +3718,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A box contains 20 red blocks, 21 blue blocks and 20 yellow blocks. How many blocks are there?",
+      "prompt": "A box holds 61 blocks. The blocks are sorted into three colours. How many blocks are in the box?",
       "options": [],
       "answer": "61",
-      "workedSolution": "20 + 21 + 20 = 61 blocks.",
+      "workedSolution": "Sorting the blocks does not change the total. There are still 61 blocks.",
       "hintLadder": {
         "L0": "Choose a systematic way to partition the set.",
         "L1": "Count each part without overlap.",
@@ -3733,10 +3733,10 @@
         "canonicalAnswer": "61"
       },
       "misconceptionTags": [
-        "retrieval_multi_group"
+        "retrieval_cardinality"
       ],
-      "representation": "three colours",
-      "distinctnessNote": "Delayed multi-group count.",
+      "representation": "sorted block set",
+      "distinctnessNote": "Delayed cardinality check.",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -4042,10 +4042,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A picture shows 21 red flowers, 22 yellow flowers and 23 white flowers. How many flowers are shown?",
+      "prompt": "A garden has 66 flowers. The flowers are arranged into three colour sections. How many flowers are in the garden?",
       "options": [],
       "answer": "66",
-      "workedSolution": "21 + 22 + 23 = 66 flowers.",
+      "workedSolution": "Arranging the flowers by colour does not change the total. There are still 66 flowers.",
       "hintLadder": {
         "L0": "Choose a systematic way to partition the set.",
         "L1": "Count each part without overlap.",
@@ -4057,10 +4057,10 @@
         "canonicalAnswer": "66"
       },
       "misconceptionTags": [
-        "retrieval_categories"
+        "retrieval_cardinality"
       ],
-      "representation": "three flower colours",
-      "distinctnessNote": "Delayed category count.",
+      "representation": "three flower sections",
+      "distinctnessNote": "Delayed cardinality check.",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -4312,10 +4312,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A display contains 20 stars, 20 hearts, 20 circles and 20 squares. How many shapes are displayed?",
+      "prompt": "A display has 80 shapes. They are rearranged into four panels. How many shapes are still displayed?",
       "options": [],
       "answer": "80",
-      "workedSolution": "20 + 20 + 20 + 20 = 80 shapes.",
+      "workedSolution": "Rearranging the shapes does not change the total. There are still 80 shapes.",
       "hintLadder": {
         "L0": "Choose a systematic way to partition the set.",
         "L1": "Count each part without overlap.",
@@ -4327,10 +4327,10 @@
         "canonicalAnswer": "80"
       },
       "misconceptionTags": [
-        "retrieval_multi_group"
+        "retrieval_cardinality"
       ],
-      "representation": "four shape types",
-      "distinctnessNote": "Delayed count of four groups.",
+      "representation": "four display panels",
+      "distinctnessNote": "Delayed cardinality check.",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
