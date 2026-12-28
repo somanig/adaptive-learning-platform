@@ -559,3 +559,14 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Private-beta release readiness and friend tester guide define synthetic-data-only use.
 
 **Remaining:** separate staging project and server credentials; Firestore Emulator authorization tests; approved staging rules deployment; exact cross-device session recovery; monitoring, rollback and backup; independent privacy/security/safeguarding review.
+
+
+## 10.32 Production environment and admin identity hardening (PR #60 in progress)
+
+- Production Vite builds cannot silently use development Firebase defaults.
+- Staging/production client config requires a separate project and explicit admin UI identity.
+- Server production config requires explicit app origin, Firebase project/database and bootstrap admin email.
+- Production server startup fails closed if Firebase Admin credentials are not configured.
+- Tests cover missing/invalid production settings and development project reuse.
+
+**Remaining:** separate staging project provisioning, secure server credential setup, OAuth authorised domains, Firestore Emulator authorization suite and approved staging deployment.
