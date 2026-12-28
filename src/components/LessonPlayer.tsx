@@ -165,11 +165,13 @@ export const LessonPlayer: React.FC<Props> = ({
   >(pausedSession?.revealedHints ?? []);
   const [hintLoading, setHintLoading] = useState(false);
   const [restoredQuestion, setRestoredQuestion] = useState<StudentDeliveredQuestion | null>(null);
-  const [useRestoredQuestion, setUseRestoredQuestion] = useState(
-    Boolean(pausedSession?.activeQuestionId),
+  const pausedQuestionStage = Boolean(
+    pausedSession &&
+    ['guided', 'independent', 'transfer', 'retention'].includes(pausedSession.stage),
   );
+  const [useRestoredQuestion, setUseRestoredQuestion] = useState(pausedQuestionStage);
   const [isRestoringQuestion, setIsRestoringQuestion] = useState(
-    Boolean(pausedSession?.activeQuestionId),
+    Boolean(pausedQuestionStage && pausedSession?.activeQuestionId),
   );
   const [restoreError, setRestoreError] = useState<string | null>(null);
 
