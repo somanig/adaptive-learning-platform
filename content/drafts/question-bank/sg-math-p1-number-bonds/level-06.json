@@ -2773,10 +2773,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "Complete: 9 − 3 = □ + 2.",
+      "prompt": "Complete: 8 − 2 = 1 + □.",
       "options": [],
-      "answer": "4",
-      "workedSolution": "9 − 3 = 6, so 4 + 2 = 6.",
+      "answer": "5",
+      "workedSolution": "8 − 2 = 6, and 1 + 5 = 6.",
       "hintLadder": {
         "L0": "Identify the whole and the parts in the question.",
         "L1": "Look for the total and the parts that are already known.",
@@ -2785,7 +2785,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
