@@ -586,10 +586,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide tens-and-ones reasoning without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "A number is made from 10 groups of ten and 4 extra ones. What is the total?",
+      "prompt": "A box contains 100 single cubes. They are packed into bundles of 10 cubes each. How many bundles can be filled?",
       "options": [],
-      "answer": "104",
-      "workedSolution": "10 tens are 100; 100 + 4 = 104.",
+      "answer": "10",
+      "workedSolution": "100 single cubes make 10 complete bundles of ten.",
       "hintLadder": {
         "L0": "Look at how many complete groups of ten are present.",
         "L1": "Remember that ten ones can be exchanged for one ten.",
@@ -598,7 +598,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "104"
+        "canonicalAnswer": "10"
       },
       "misconceptionTags": [
         "compose_tens_ones"
@@ -2044,10 +2044,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A whole set of 100 counters is split into two equal groups. How many counters are in each group?",
+      "prompt": "A set of 100 counters is organised into ten equal groups. How many counters are in each group?",
       "options": [],
-      "answer": "50",
-      "workedSolution": "100 split into two equal groups gives 50 in each group.",
+      "answer": "10",
+      "workedSolution": "100 counters arranged into 10 equal groups gives 10 counters in each group.",
       "hintLadder": {
         "L0": "Identify the groups of ten and any loose ones.",
         "L1": "Use ten ones as one complete ten.",
@@ -2056,7 +2056,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50"
+        "canonicalAnswer": "10"
       },
       "misconceptionTags": [
         "equal_grouping"
@@ -2746,10 +2746,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A baker puts 100 buns into 10 trays equally. How many buns are on each tray?",
+      "prompt": "A bakery puts 10 buns on each of 10 trays. How many buns are there altogether?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "100 buns shared equally across 10 trays gives 10 buns on each tray.",
+      "answer": "100",
+      "workedSolution": "10 trays with 10 buns each contain 100 buns.",
       "hintLadder": {
         "L0": "Identify the groups of ten and any loose ones.",
         "L1": "Use ten ones as one complete ten.",
@@ -2758,7 +2758,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10"
+        "canonicalAnswer": "100"
       },
       "misconceptionTags": [
         "equal_grouping"
