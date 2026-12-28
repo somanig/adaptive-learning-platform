@@ -1,7 +1,6 @@
 export type AppRuntimeEnvironment = 'development' | 'staging' | 'production';
 
 export interface FirebaseRuntimeEnvironment {
-  MODE?: string;
   VITE_APP_ENV?: string;
   VITE_FIREBASE_API_KEY?: string;
   VITE_FIREBASE_AUTH_DOMAIN?: string;
@@ -11,6 +10,7 @@ export interface FirebaseRuntimeEnvironment {
   VITE_FIREBASE_MESSAGING_SENDER_ID?: string;
   VITE_FIREBASE_MEASUREMENT_ID?: string;
   VITE_FIRESTORE_DATABASE_ID?: string;
+  VITE_BOOTSTRAP_ADMIN_EMAIL?: string;
 }
 
 const REQUIRED_CLIENT_CONFIG_KEYS = [
@@ -21,6 +21,7 @@ const REQUIRED_CLIENT_CONFIG_KEYS = [
   'VITE_FIREBASE_STORAGE_BUCKET',
   'VITE_FIREBASE_MESSAGING_SENDER_ID',
   'VITE_FIRESTORE_DATABASE_ID',
+  'VITE_BOOTSTRAP_ADMIN_EMAIL',
 ] as const;
 
 /**
@@ -32,11 +33,14 @@ export function resolveFirebaseClientConfig<T extends Record<string, string>>(
   baseConfig: T,
   env: FirebaseRuntimeEnvironment,
 ): { firebaseConfig: T; firestoreDatabaseId: string; environment: AppRuntimeEnvironment } {
-  const rawEnvironment = env.VITE_APP_ENV?.trim() || (env.MODE === 'production' ? 'production' : 'development');
+  const rawEnvironment = env.VITE_APP_ENV?.trim() || 'development';
   if (!['development', 'staging', 'production'].includes(rawEnvironment)) {
     throw new Error('VITE_APP_ENV must be development, staging or production.');
   }
   const environment = rawEnvironment as AppRuntimeEnvironment;
+  if (env.MODE && env.MODE !== 'development' && environment === 'development') {
+    throw new Error('Production Vite builds must explicitly set VITE_APP_ENV to staging or production.');
+  }
 
   const hasAnyOverride = REQUIRED_CLIENT_CONFIG_KEYS.some((key) => Boolean(env[key]?.trim()));
   if (environment === 'development' && !hasAnyOverride) {
