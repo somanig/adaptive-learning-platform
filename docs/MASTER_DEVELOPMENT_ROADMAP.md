@@ -324,3 +324,37 @@ Current checkpoint:
 ## 13. CI remediation checkpoint — 28 December 2026
 
 Retrieved job logs now identify three concrete blockers: PR #69 has one browser diagnostic journey timeout after 10/11 browser tests passed; PR #66 has stale unauthenticated-evaluation assertions after verified sign-in was introduced; PR #40 has a test fixture using a quarantine enum value that does not exist. Test-only corrections have been committed to PR #69 (536f685418c5f4da27457dbfea202696e7b47e33) and PR #40 (f56a4b47c5e86977b1050389a9c125f66ace2c2e). PR #66 remains open and unapproved pending safe test correction. Exact-head CI must pass before merging. This checkpoint does not change family MVP no-go status.
+
+
+---
+
+## 12. Engineering checkpoint — 28 December 2026, 15:05 SGT
+
+This checkpoint supersedes earlier status statements above where they conflict; historical notes are retained for traceability.
+
+### PR status refreshed from GitHub
+
+| PR | Current head | Observed status | Decision |
+|---|---|---|---|
+| #25 prerequisite-aware recommendations | `4a5dbab754738aae1d16c9a4f6dc73121785585e` | Cloud CI run 52223082578 passed; PR reports mergeable=false | Do not merge until base conflict is reconciled. |
+| #32 roadmap/gap-register documentation | `32fbbf5b67c52b7792dcb1b01d3c3fdda84df7db` | Cloud CI run 52226963540 passed; PR reports mergeable=false | Do not merge stale documentation branch; reconcile against current main. |
+| #40 publication safety contract | `14821a079c97efe0d2b2fe83b1d9c3261fdf6c33` | No PR or push workflow run returned for this exact head; no combined status entries | CI is absent, not passed. Investigate workflow trigger/branch state before merge. |
+| #66 authenticated answer evaluation | `242756048ff5f6a162e5320fb1ddfa3ef2da82ea` | No PR or push workflow run returned for this exact head; no combined status entries | Test correction is committed, but exact-head CI is absent. Authentication implementation remains intact. |
+
+PR #31 and PR #69 were merged in the earlier checkpoint. The release-readiness document records their merged status separately; this does not imply hosted release readiness.
+
+### Technical interpretation
+
+- PR #25 adds prerequisite bridging for unresolved direct prerequisite states, including evidence gathering, supported development and approaching independent. Its synthetic regression test and prior exact-head Cloud CI passed. Merge conflict remains the blocker.
+- PR #40 makes student-delivery eligibility fail closed unless the record explicitly has `quarantineStatus: none`, and adds tests for missing metadata, quarantine IDs/aliases, human-review flags and lifecycle mapping. Its latest head has no observed Actions run; the test and policy change are not accepted as CI-verified.
+- PR #66 adds verified-auth middleware to deterministic answer evaluation, sends the Firebase ID token as a Bearer token, and returns `auth_required` when no token is available or the server rejects it. The latest commit updates stale tests and keeps the anonymous browser fixture exception behind an explicit CI-only Vite flag. This flag must remain unset for staging/production. No exact-head workflow run has yet been observed for the latest test correction.
+
+### Next execution order
+
+1. Diagnose why PR #40 and #66 exact heads have no Actions run; inspect workflow triggers and branch event history. Do not fabricate a green result or merge without required checks.
+2. Reconcile PR #25 against current main without force-pushing or overwriting unrelated branch work; rerun exact-head CI.
+3. Reconcile PR #32 documentation changes with this current main checkpoint or close it as superseded after preserving useful material.
+4. Once CI is triggered and passes, merge PR #40 and #66 using expected-head SHA checks.
+5. Continue the end-to-end recommendation recalibration and session-recovery work; then update the release gate evidence.
+
+**Release boundary unchanged:** no hosted staging URL, isolated family Firebase project, hosting/runtime decision, secrets, backup/restore proof or release-owner approval is established by this checkpoint. Do not invite children or enter real learner data.
