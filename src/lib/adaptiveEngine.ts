@@ -360,10 +360,23 @@ export function updateObjectiveLearningState(input: StateUpdateInput): Objective
     transitionReason = 'Evidence gathering in progress; additional varied responses needed.';
   }
 
+  // Confidence describes the quality and consistency of the evidence picture,
+  // not the learner's ability. A single independent response is still provisional;
+  // unresolved contradictions keep confidence low regardless of attempt volume.
   let confidence: EvidenceConfidence = 'low';
-  if (evidenceGroupIds.length >= 3 && independentTotal >= 2) {
+  if (
+    evidenceGroupIds.length >= 3 &&
+    independentTotal >= 2 &&
+    criteria.consistencyMet &&
+    criteria.noUnresolvedContradiction
+  ) {
     confidence = 'strong';
-  } else if (evidenceGroupIds.length >= 2 || independentTotal >= 1) {
+  } else if (
+    evidenceGroupIds.length >= 2 &&
+    independentTotal >= 1 &&
+    criteria.consistencyMet &&
+    criteria.noUnresolvedContradiction
+  ) {
     confidence = 'moderate';
   }
 
