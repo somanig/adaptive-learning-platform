@@ -653,3 +653,6 @@ The detailed plan is `docs/QUESTION_BANK_COVERAGE_AND_EXPANSION_PLAN.md`; the to
 ## Question-bank taxonomy implementation follow-up — 28 December 2026
 
 Correction to the prior note: the 132-entry researched taxonomy was already committed in `src/data/mathTopicCatalog.ts` (128 MOE-aligned, 3 textbook-supported extensions, 1 enrichment candidate). A missing P5 Standard remaining-fraction/unit-method microtopic has now been added as a fourth textbook-supported extension, taking the working taxonomy to 133 entries. The clarified requirement is 20 questions in each of four purpose pools at each of ten internal levels (800 per microtopic; 106,400 total across 133 entries). Question records now carry `microTopicId`, and retrieval/delivery preserve it. The current 43 questions are mapped across 12 microtopics and remain a very small seed. Legacy difficulty levels are mechanically derived from the nine-axis vector and need editorial re-calibration. The 133-entry coverage report is `scripts/report-question-bank-topic-coverage.ts`.
+
+
+**Question-bank content progress — 28 December 2026:** 80 original P1 Number Bonds Level 1 items are now in draft review (20 per purpose). They are not published and do not count toward the eligible bank. Draft validation tooling is in place; full content coverage remains a major gap.
