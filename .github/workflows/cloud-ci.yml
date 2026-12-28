@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Typecheck and production build
+    name: Typecheck, verification and production build
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -33,6 +33,9 @@ jobs:
 
       - name: Typecheck
         run: bun run lint
+
+      - name: Run application verification suite
+        run: bun run test
 
       - name: Build frontend and server
         run: bun run build

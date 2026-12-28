@@ -11,6 +11,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
+    "test": "tsx tests/runVerification.ts",
     "question-bank:migrate": "tsx scripts/migrate-question-bank.ts",
     "firestore:check": "tsx scripts/check-firestore.ts"
   },
