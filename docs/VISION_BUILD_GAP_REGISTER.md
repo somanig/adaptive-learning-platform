@@ -2,7 +2,7 @@
 
 **Product:** Adaptive Learning Platform (Singapore primary mathematics)
 **Repository:** `somanig/adaptive-learning-platform`
-**Register version:** 0.3 — active implementation assessment
+**Register version:** 0.4 — active implementation assessment
 **Assessment date:** 28 December 2026
 **Baseline commit:** `10d77088b4a8d85e6d19c2589dc36b7f812a7af6`
 **Status:** Living repository-based assessment; detailed requirement-by-requirement traceability remains in progress.
@@ -577,3 +577,22 @@ This checkpoint is additive and does not erase earlier gap history.
 6. Independent privacy, security, safeguarding and curriculum/content review before real-child use.
 
 **Evidence rule:** PR open ≠ implemented on main; merged ≠ deployed; CI ≠ production assurance; synthetic test pass ≠ learning efficacy. No production readiness claim is made here.
+
+
+---
+
+## Family MVP readiness gap — 28 December 2026
+
+**Decision:** a one-learner family MVP is a reasonable next milestone, but current GitHub evidence does not support declaring it ready for daughter-facing hosted use.
+
+| Area | Evidence at checkpoint | Remaining gap |
+|---|---|---|
+| Core adaptive product | Multiple adaptive/diagnostic changes exist; PR #25 and #31 Cloud CI passed but remain open; #32 remains open | Reconcile and merge branches; verify the full visible learner journey on main |
+| Authentication | PR #66 Cloud CI passed | Separate Phase 5 Reviewer/Admin workflow failed; PR remains open; verify every learner API read/write and ownership check |
+| Firebase environment | PR #69 proposes fail-closed staging/production configuration | Cloud CI failed; no isolated family/staging project evidenced |
+| Content publication | PR #40 adds direct publication tests | Cloud CI failed; diagnose; confirm student delivery is fail-closed |
+| Hosting | Current `firebase.json` defines Firestore only | No checked-in Firebase Hosting target or verified hosted staging URL; backend runtime/deployment path unresolved |
+| Operations | CI pipeline exists | No evidenced deployed build, rollback test, backup/recovery proof or owner runbook for family use |
+| Child privacy | Synthetic test controls and prior guardrails exist | Minimise learner data and verify account/guardian ownership before real learner records |
+
+The immediate path is not to build every Workspace 00–10 capability. It is to close the above blockers for a tightly scoped one-learner release, while preserving the full product vision and keeping broader friend testing gated.
