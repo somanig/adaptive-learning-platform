@@ -1,0 +1,247 @@
+# Vision vs Build Gap Register
+
+**Product:** Adaptive Learning Platform (Singapore primary mathematics)
+**Repository:** `somanig/adaptive-learning-platform`
+**Register version:** 0.1 — baseline assessment
+**Assessment date:** 28 December 2026
+**Baseline commit:** `10d77088b4a8d85e6d19c2589dc36b7f812a7af6`
+**Status:** Initial repository-based assessment; detailed requirement-by-requirement traceability remains in progress.
+
+## 1. Purpose and assessment rules
+
+This register compares the intended product in the WS00–WS10 specifications with what is present and verifiable in the repository. It is the working source of truth for prioritising remaining product work.
+
+A feature is not considered complete merely because a screen, interface, type, mock, seed record or helper function exists. Completion requires the intended end-to-end behaviour and appropriate verification in the environment where it will operate.
+
+### Status definitions
+
+| Status | Meaning |
+|---|---|
+| **Implemented and verified** | The capability exists and relevant automated or end-to-end evidence verifies the required behaviour. |
+| **Implemented, not yet verified** | Code or configuration exists, but the full workflow or target environment has not been verified. |
+| **Partially implemented** | Some parts exist; important functional, operational or quality requirements remain. |
+| **Not started** | No meaningful implementation evidence found in the reviewed repository. |
+| **Blocked** | Work depends on infrastructure, a decision, external approval or another prerequisite. |
+
+**Evidence confidence:** High means directly supported by inspected code or a passing test; Medium means the implementation is visible but end-to-end behaviour is not established; Low means the item is inferred from the current repository review and needs a detailed specification/code trace.
+
+## 2. Executive assessment
+
+The repository contains a substantial application and learning-engine foundation: four workspaces, a structured curriculum and question bank, evidence-based learning-state logic, question-delivery controls, reviewer/admin workflows, Firebase integration code, and a CI pipeline.
+
+It is **not yet a live, production-ready service**. The current application still has synthetic/demo data paths and local browser persistence. Firebase configuration, cloud persistence, deployment, production AI, real-user onboarding, and operational/privacy controls have not been verified end-to-end.
+
+### Confirmed engineering baseline
+
+- PR #12 — verification suite added to Cloud CI — merged.
+- PR #13 — desktop and mobile browser smoke tests for all four workspaces — merged on 28 December 2026 after the complete CI job passed.
+- The PR #13 CI job passed typecheck, the 30-check application verification suite, production frontend/server build, Chromium installation, and desktop/mobile workspace smoke tests.
+- This is evidence of a build/test baseline, **not** evidence of production deployment, live Firebase connectivity, real AI operation, or readiness for children’s real data.
+
+## 3. WS00–WS10 summary
+
+| Specification | Scope | Baseline status | Main remaining gap |
+|---|---|---|---|
+| WS00 Product Vision & Master Requirements | Product outcomes, users, principles and non-negotiables | Partially implemented | Formal acceptance criteria and end-to-end product validation against every master requirement. |
+| WS01 Product Architecture & Technology Decisions | Application architecture and technology choices | Partially implemented | Verify production architecture, environments, reliability, observability and deployment. |
+| WS02 Student Learning Profile & Adaptive Intelligence | Evidence, learner model, adaptation and progression | Partially implemented | Validate full learner lifecycle, calibration, longitudinal evidence and robust adaptive decisions. |
+| WS03 Singapore MOE Curriculum & Content | Curriculum taxonomy, question bank and content quality | Partially implemented | Reconcile mappings, resolve warnings/quarantine, expand verified content coverage and publication. |
+| WS04 UI/UX & Student Experience | Student, parent, reviewer and admin experience | Partially implemented | Validate complete user journeys, accessibility, real-device behaviour and non-demo account flows. |
+| WS05 Backend, Database & Login | Identity, persistence, APIs, data model and permissions | Partially implemented | Configure and verify live Firebase, durable data, role provisioning, rules and isolation. |
+| WS06 AI Tutor & Recommendation Engine | Tutor, hints, explanations, recommendations and safeguards | Partially implemented | Connect a production-appropriate provider and validate contextual quality, safety and cost controls. |
+| WS07 Development Training & Windows Setup | Developer setup and repeatable engineering workflow | Implemented, not yet verified | Confirm reproducible setup and handover instructions against a clean Windows environment. |
+| WS08 Testing, Security & Child Protection | QA, privacy, security, safeguarding and governance | Partially implemented | Expand automated coverage and complete independent privacy/security/safeguarding review before real children’s data. |
+| WS09 Deployment, Hosting & Mobile Applications | CI/CD, hosting, release, mobile and operations | Partially implemented | Hosting/deployment pipeline, environment configuration, monitoring, backup/recovery and release validation. |
+| WS10 Cost, Operations & Sustainability | Cost model, limits, operations and sustainability | Partially implemented | Verify actual free-tier limits, budgets/alerts, AI usage controls, operating procedures and scale assumptions. |
+
+These are provisional WS-level ratings. The detailed rows below are the actionable baseline and must be updated as evidence is gathered.
+
+## 4. Detailed gap register
+
+### A. Product vision and architecture — WS00 / WS01
+
+| ID | Capability / acceptance outcome | Current evidence | Status | Priority |
+|---|---|---|---|---|
+| V-001 | Product principles and non-negotiables are reflected in implementation decisions. | Product requirements and safeguards are represented in code comments, state logic and UI copy; a full traceability audit is outstanding. | Partially implemented | P0 |
+| V-002 | All four workspaces load and navigate on desktop and mobile. | Browser smoke tests passed in CI for all four workspaces. | Implemented and verified | P1 |
+| V-003 | A complete user journey works from first visit through sustained learning and parent/reviewer operations. | Workspace smoke tests verify navigation, not complete role-specific journeys. | Partially implemented | P0 |
+| V-004 | Architecture supports separate development/test/production environments and controlled releases. | CI build/test exists; environment and release separation not verified. | Partially implemented | P1 |
+| V-005 | Architecture decisions and actual implementation remain aligned. | WS01 specification exists; detailed decision-to-code traceability not yet completed. | Partially implemented | P1 |
+
+### B. Student Learning Profile and adaptive intelligence — WS02
+
+| ID | Capability / acceptance outcome | Current evidence | Status | Priority |
+|---|---|---|---|---|
+| L-001 | Build a provisional Student Learning Profile from school/class/grade/subject context and learning evidence, without asking students to self-rate. | Learner and evidence types plus adaptive-engine logic exist. Full onboarding-to-profile journey needs validation. | Partially implemented | P0 |
+| L-002 | Record attempts, reasoning/response events, retries, hints, misconceptions and evidence groups with appropriate provenance. | Domain types and state-update logic exist. Full event completeness and persistence need testing. | Partially implemented | P0 |
+| L-003 | Distinguish guided practice from independent verification. | Separate task purposes and progress counters are present. | Implemented, not yet verified | P0 |
+| L-004 | Transfer and retention evidence contribute separately to learning-state decisions. | Separate transfer/retention counters and state logic are present. | Implemented, not yet verified | P0 |
+| L-005 | A single answer, retry, hint, pause, skip or missing observation cannot independently establish mastery or inability. | Engine comments and transition logic address several of these safeguards; edge-case test coverage must be expanded. | Partially implemented | P0 |
+| L-006 | Correlated retries do not inflate independent evidence; contradictions and confidence are handled conservatively. | Evidence-group and confidence logic exists. Longitudinal and contradiction scenarios need stronger tests. | Partially implemented | P0 |
+| L-007 | Adaptation chooses an appropriate next activity using learner evidence, curriculum prerequisites and purpose. | Adaptive selection logic exists; end-to-end recommendation quality has not been demonstrated. | Partially implemented | P0 |
+| L-008 | Learner profile updates persist and restore across devices and sessions. | Cloud sync functions exist, but live Firebase persistence is not configured/verified. | Blocked | P0 |
+| L-009 | Internal learning states and confidence are not exposed as student-facing ability scores or peer rankings. | Student-facing labels and UI copy exist; full UI/API leakage audit remains. | Partially implemented | P0 |
+
+### C. Curriculum and content — WS03
+
+| ID | Capability / acceptance outcome | Current evidence | Status | Priority |
+|---|---|---|---|---|
+| C-001 | Curriculum taxonomy represents intended grades, strands, topics, objectives and pathways. | Curriculum data and P1–P6 pathways exist. Official mapping reconciliation remains. | Partially implemented | P0 |
+| C-002 | Question inventory is traceable to objective, grade/pathway, purpose, difficulty and source. | Question-bank schema and repository exist. Inventory validation and metadata completeness remain. | Partially implemented | P0 |
+| C-003 | Content is separated into guided, independent, transfer and retention purposes. | Dry-run inventory reports 162 guided, 94 independent, 94 transfer and 94 retention questions. | Implemented, not yet verified | P0 |
+| C-004 | Only reviewed, approved and student-safe questions are delivered to students. | Public query paths filter for published content; server-side and deployed-rule validation remain. | Partially implemented | P0 |
+| C-005 | Warnings, duplicates, legacy mappings and hint/answer leakage are resolved or quarantined. | Dry run found 64 warning-bearing questions, 35 quarantined questions, six duplicate source-ID groups and one near-duplicate prompt. | Partially implemented | P0 |
+| C-006 | Question quality and coverage are sufficient across every grade, pathway and topic. | 444 extracted questions; 43 marked published/student-safe in the dry-run report. Adequacy has not been established. | Partially implemented | P0 |
+| C-007 | Content changes have a governed author-review-approval-publication lifecycle. | Reviewer workflow and lifecycle types exist; production permissions and complete workflow need validation. | Partially implemented | P1 |
+| C-008 | No unsupported claim of official endorsement or verified syllabus alignment is made. | UI explicitly labels the content synthetic and not MOE-approved. | Implemented, not yet verified | P0 |
+
+**Question-bank dry-run baseline (read-only; no Firestore writes performed):**
+
+- 444 extracted questions; 0 invalid in the reported dry run.
+- 43 published/student-safe; 401 unpublished drafts.
+- 35 quarantined for review; 64 warning-bearing.
+- Quarantine reasons included hint leakage, legacy mapping and human review.
+- Source reconciliation and hash checks were reported as successful.
+- One legacy P5 Standard ratio mapping was flagged as likely belonging to P6 Standard and requires an explicit curriculum decision.
+
+These figures are a snapshot of the dry run, not live database counts or a declaration that the content is ready.
+
+### D. User experience and workspaces — WS04
+
+| ID | Capability / acceptance outcome | Current evidence | Status | Priority |
+|---|---|---|---|---|
+| U-001 | Student can enter a lesson, answer questions, receive feedback and continue to the next suitable activity. | Student workspace and lesson components exist; complete journey needs browser-level acceptance tests. | Partially implemented | P0 |
+| U-002 | Student receives clear, encouraging feedback without internal ability labels or self-rating prompts. | Student-facing status labels and workspace copy exist; full content/UI audit remains. | Partially implemented | P0 |
+| U-003 | Learning content uses suitable interactive visual representations and accessible interaction. | UI components exist; systematic accessibility and interaction audit remains. | Partially implemented | P1 |
+| U-004 | Parent can securely link to the correct child and understand progress and next steps. | Parent workspace exists with synthetic learner context; real account linking is not verified. | Partially implemented | P0 |
+| U-005 | Reviewer can inspect, amend, assess and approve content with traceable decisions. | Reviewer workspace and review records exist; complete persistence and permission tests remain. | Partially implemented | P1 |
+| U-006 | Administrator can manage authorised users, configuration and operational controls. | Admin workspace exists; production RBAC and server-enforced administrative actions need verification. | Partially implemented | P0 |
+| U-007 | Workspaces are usable on supported phone, tablet and desktop sizes. | Desktop/mobile smoke tests passed; broader device, browser, accessibility and usability testing remains. | Partially implemented | P1 |
+
+### E. Backend, identity and persistence — WS05
+
+| ID | Capability / acceptance outcome | Current evidence | Status | Priority |
+|---|---|---|---|---|
+| B-001 | Users can authenticate through the intended sign-in method. | Firebase Auth integration code and redirect flow exist; live project/provider/domain setup not verified. | Blocked | P0 |
+| B-002 | Each account receives only its authorised role and permitted learner relationships. | Role-fetching and server authorization code exist; production IAM/rules and adversarial tests remain. | Partially implemented | P0 |
+| B-003 | Learner profiles, attempts, sessions, consent and preferences persist reliably in Firestore. | Firestore sync functions exist; Firebase project connection and live read/write verification are outstanding. | Blocked | P0 |
+| B-004 | Student APIs return only eligible published questions and safe fields. | Public repository methods and sanitisation exist; deployed API and rules tests remain. | Partially implemented | P0 |
+| B-005 | Confidential answer keys, reviewer evaluation and administrative data remain server-side. | Separate reviewer routes and public sanitisation are present; end-to-end leakage tests remain. | Partially implemented | P0 |
+| B-006 | Cross-learner data access is prevented. | Security architecture and authorization checks exist; systematic isolation tests and live rules validation remain. | Partially implemented | P0 |
+| B-007 | Writes are validated, authorised, auditable and resilient to retries. | Audit and sync helpers exist; idempotency, failure recovery and authorization need validation. | Partially implemented | P1 |
+
+### F. AI tutor and recommendation engine — WS06
+
+| ID | Capability / acceptance outcome | Current evidence | Status | Priority |
+|---|---|---|---|---|
+| A-001 | Tutor can use a provider-independent interface with bounded inputs/outputs and cancellation/timeouts. | AIProviderPort contract and deterministic mock adapter exist. | Implemented, not yet verified | P1 |
+| A-002 | Student receives genuinely contextual hints and explanations based on the question and their work. | Static/mock provider and safe fallback path are present; production contextual AI is not established. | Partially implemented | P0 |
+| A-003 | Tutor does not reveal answers during independent checks. | Deterministic answer-leak prevention pipeline exists; broader adversarial and multilingual tests required. | Partially implemented | P0 |
+| A-004 | AI output is age-appropriate, mathematically correct, schema-validated and safe. | Pre-screen, structured response contracts and fallback mechanisms exist; real-provider evaluation remains. | Partially implemented | P0 |
+| A-005 | AI provenance, provider/model version, fallback and usage are recorded. | Provenance types and Firestore save helper exist; live persistence and completeness need verification. | Partially implemented | P1 |
+| A-006 | AI recommendations use accumulated learner evidence rather than engagement or unsupported assumptions. | Adaptive engine and recommendation structures exist; quality evaluation and decision audit remain. | Partially implemented | P0 |
+| A-007 | Provider costs, quotas, retention and data-sharing constraints are enforced. | Provider capability metadata exists; production provider, budget controls and contractual review are not established. | Not started | P1 |
+
+### G. Developer workflow — WS07
+
+| ID | Capability / acceptance outcome | Current evidence | Status | Priority |
+|---|---|---|---|---|
+| D-001 | Repository has repeatable dependency installation, typecheck, tests and production build. | Locked dependency install and CI typecheck, verification and build pass. | Implemented and verified | P1 |
+| D-002 | A new developer can set up the project on Windows from written instructions. | Setup specification and project scripts exist; clean-machine rehearsal not verified. | Implemented, not yet verified | P2 |
+| D-003 | Secrets and environment variables are configured without committing credentials. | Firebase configuration abstraction exists; production secret configuration and rotation process remain. | Partially implemented | P0 |
+| D-004 | Development, test and production workflows are clearly documented. | CI exists; full environment and release runbook needs completion. | Partially implemented | P1 |
+
+### H. Testing, security and child protection — WS08
+
+| ID | Capability / acceptance outcome | Current evidence | Status | Priority |
+|---|---|---|---|---|
+| S-001 | Typecheck, application verification and production build run automatically. | CI passes all three checks. | Implemented and verified | P1 |
+| S-002 | All four workspaces pass desktop and mobile browser smoke tests. | PR #13 CI passed the browser smoke-test step. | Implemented and verified | P1 |
+| S-003 | Adaptive-state edge cases and evidence safeguards have comprehensive regression tests. | Verification suite has 30 checks; full scenario coverage not established. | Partially implemented | P0 |
+| S-004 | Student, parent, reviewer and admin roles are isolated, including cross-learner boundaries. | Some role/security tests exist; full negative-permission matrix is outstanding. | Partially implemented | P0 |
+| S-005 | Published/unpublished content, hints, solutions and confidential evaluation are protected. | Code-level access controls exist; add adversarial API and deployed-rules tests. | Partially implemented | P0 |
+| S-006 | Consent, privacy, retention, deletion and incident processes are operational. | Consent records and UI concepts exist; complete operational/legal review not verified. | Partially implemented | P0 |
+| S-007 | Safeguarding and distress handling are appropriate and tested. | A tutor pre-screen exists; qualified review and scenario coverage remain. | Partially implemented | P0 |
+| S-008 | Independent security/privacy review is completed before real children’s data is used. | No evidence of completed independent review in the repository. | Not started | P0 |
+
+### I. Deployment, hosting and mobile — WS09
+
+| ID | Capability / acceptance outcome | Current evidence | Status | Priority |
+|---|---|---|---|---|
+| O-001 | A production-like build can be generated reproducibly. | CI production build passes. | Implemented and verified | P1 |
+| O-002 | The application is deployed to an accessible hosted environment. | No verified production hosting/deployment in the current baseline. | Not started | P0 |
+| O-003 | Firebase Authentication, Firestore, indexes and security rules are configured in the target project. | Configuration and setup documentation exist; live setup/deployment has not been verified. | Blocked | P0 |
+| O-004 | CI/CD deploys only approved commits to the correct environment. | CI validates code; deployment workflow is not established. | Not started | P1 |
+| O-005 | Monitoring, error reporting, backup and recovery are operational. | No verified production operating controls. | Not started | P1 |
+| O-006 | Mobile web experience is validated on real devices and later native app needs are assessed. | Browser smoke tests cover mobile viewport; real-device validation and native app work remain. | Partially implemented | P2 |
+
+### J. Cost, operations and sustainability — WS10
+
+| ID | Capability / acceptance outcome | Current evidence | Status | Priority |
+|---|---|---|---|---|
+| F-001 | Initial hosting and database operation can stay within an approved free-tier/low-cost envelope. | Free-tier approach discussed; actual project configuration, quotas and billing status not verified. | Blocked | P0 |
+| F-002 | Budget alerts, usage limits and protection against unexpected spend are configured. | No verified budget/alert controls. | Not started | P0 |
+| F-003 | AI usage is bounded by per-user/per-task limits and provider cost controls. | Provider contract includes capability metadata; operational limits not established. | Not started | P1 |
+| F-004 | Support, incident, backup, restore and routine maintenance procedures exist. | Not verified in repository. | Not started | P1 |
+| F-005 | Capacity, growth assumptions and ongoing operating costs are measured. | No verified production usage baseline. | Not started | P2 |
+
+## 5. Priority roadmap
+
+This is a dependency-led sequence, not a calendar commitment. Dates and staffing have not been specified and are intentionally left open.
+
+| Sequence | Workstream | Main deliverable / exit condition | Priority |
+|---|---|---|---|
+| 1 | Baseline and traceability | Complete line-by-line WS00–WS10 requirement mapping; attach code/test evidence and owners. | P0 |
+| 2 | Cloud foundation | Firebase Auth and Firestore configured; secure rules/indexes deployed; test read/write and cross-account isolation. | P0 |
+| 3 | Student end-to-end journey | Automated synthetic learner journey covers onboarding, diagnostic, practice, independent check, transfer, retention and resume. | P0 |
+| 4 | Adaptive intelligence assurance | Edge-case tests demonstrate conservative evidence handling, calibrated confidence and appropriate next-task selection. | P0 |
+| 5 | Content readiness | Resolve quarantine/warnings/mappings; publish only approved safe content; prove coverage by grade/pathway/objective. | P0 |
+| 6 | Production AI tutor | Connect a suitable provider only after data, safety, privacy and cost controls are agreed; pass quality and leakage evaluations. | P0 |
+| 7 | Parent/reviewer/admin operations | Validate account linking, permissions, review lifecycle, audit trail and operational actions. | P1 |
+| 8 | Security and safeguarding | Complete privacy/security threat review, child-safety review, deletion/retention process and remediation. | P0 |
+| 9 | Hosting and operations | Deploy controlled environment; configure monitoring, backups, recovery, budgets and release process. | P1 |
+| 10 | Controlled pilot readiness | Complete acceptance checklist and approvals; use synthetic data until all required approvals are in place. | P0 |
+
+## 6. Mandatory product guardrails
+
+These requirements apply to all future work and must be included in acceptance tests:
+
+1. Students must not self-rate ability or select a mastery level.
+2. Do not create global intelligence/ability scores, peer rankings or student-facing internal SLP states.
+3. One answer or a small number of answers must not establish mastery, misconception or inability.
+4. Hints, retries, response speed, pauses, skips and missing evidence must not independently be treated as negative learning evidence.
+5. Missing evidence is not failure. Guided success is not proof of independent mastery.
+6. Transfer and retention are distinct forms of evidence and must be tracked separately.
+7. Student-facing difficulty labels remain Basic, Medium and Expert; internal calibration stays hidden.
+8. Do not use time-on-app or engagement as a proxy for learning effectiveness.
+9. Do not use real children's data before appropriate privacy, security and safeguarding approvals.
+10. Do not claim MOE endorsement or verified official curriculum alignment without evidence.
+11. Use original instructional content or material with clear rights to use.
+12. Upstream product decisions must not be silently changed; material changes require documented review.
+
+## 7. Verification evidence required before declaring completion
+
+For every register row, add:
+- Exact specification section and requirement ID.
+- Relevant source files, functions, APIs or UI screens.
+- Automated test name and CI run or manual acceptance evidence.
+- Environment tested (local, CI, staging or production).
+- Known limitations, owner and next action.
+- Date and reviewer who confirmed the status.
+
+A passing build is not evidence that a business workflow is complete. A passing browser smoke test is not evidence that permissions, data persistence, learning quality or child-safety controls work in production.
+
+## 8. Immediate next actions
+
+1. Read and map the exact requirement statements in the ten source specifications and master project specification to the IDs in this register.
+2. Expand the tests for learner journey, adaptive evidence rules, content delivery and role/data isolation.
+3. Complete Firebase setup only when desktop access and project permissions are available; verify configuration before any migration.
+4. Keep the question-bank migration in dry-run mode until authentication, Firestore rules, IAM, connectivity and rollback/recovery have been checked.
+5. Keep all test data synthetic until required privacy and safeguarding approvals are obtained.
+
+## 9. Explicitly out of scope for this baseline
+
+This document does not certify legal compliance, MOE approval, production security, production deployment, real AI quality, database readiness, or readiness for real children. Those require separate evidence and qualified review.
+
+---
+**Maintenance rule:** Update this register whenever a requirement changes, code is added, a test passes/fails, an environment is configured, or a decision is approved. Never upgrade a status based only on code presence.
