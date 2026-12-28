@@ -538,3 +538,16 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Static regression assertions cover Firestore publication and session-stage restrictions.
 
 **Boundary:** these are source and static-test improvements. Firestore Emulator tests, live authorization verification and approved rules deployment remain mandatory before friend testing against shared Firebase resources.
+
+
+## 10.29 Private-beta foundation and feedback traceability (PR #56 in progress)
+
+- Question Bank Control Centre includes loaded-page purpose and safety counts, clearly distinguished from whole-catalogue coverage.
+- Firestore public question reads require explicit `quarantineStatus: none` for student access.
+- Firestore session stage values are constrained; client restoration rejects invalid session type/stage/status combinations.
+- Grade/pathway-matched synthetic P3 browser journey proves targeted misconception re-check affects the visible next recommendation.
+- Cloud synthetic learner profile uses a fixed non-identifying alias rather than a sign-in display name.
+- Feedback reports can include the configured build identifier and explicitly show when none is supplied.
+- Private feedback dialog and friend-testing guide are merged.
+
+**Remaining release gates:** Firestore Emulator positive/negative authorization tests, live environment isolation, approved rules deployment, cross-device session verification, operational readiness and independent privacy/security/safeguarding review.
