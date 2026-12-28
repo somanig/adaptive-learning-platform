@@ -630,6 +630,19 @@ export function createHttpQuestionBankAdapter(
         source: 'unavailable',
       });
 
+      let authToken: string | null = null;
+      try {
+        authToken = (await options.getAuthToken?.()) ?? null;
+      } catch {
+        authToken = null;
+      }
+      if (!authToken && !options.allowAnonymousEvaluationForTests) {
+        return makeUnavailable(
+          'auth_required',
+          'Please sign in with a verified account before checking an answer. Your learning progress has not been changed.',
+        );
+      }
+
       if (!fetchFn) {
         return makeUnavailable(
           'endpoint_unavailable',
@@ -641,6 +654,7 @@ export function createHttpQuestionBankAdapter(
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
+            ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
           },
           body: JSON.stringify({ questionId, rawInput, isSkipped, misconceptionCodesToRecheck: misconceptionCodesToRecheck.slice(0, 8) }),
         });
@@ -672,8 +686,8 @@ export function createHttpQuestionBankAdapter(
           }
           if (res.status === 401 || res.status === 403) {
             return makeUnavailable(
-              'endpoint_unavailable',
-              'Answer checking is temporarily unavailable right now. Expected answers remain hidden and your learning progress has not been changed.',
+              'auth_required',
+              'Please sign in again with a verified account before checking an answer. Your learning progress has not been changed.',
             );
           }
           if (res.status === 404) {
