@@ -2,10 +2,10 @@
 
 **Product:** Adaptive Learning Platform (Singapore primary mathematics)
 **Repository:** `somanig/adaptive-learning-platform`
-**Register version:** 0.1 — baseline assessment
+**Register version:** 0.2 — active implementation assessment
 **Assessment date:** 28 December 2026
 **Baseline commit:** `10d77088b4a8d85e6d19c2589dc36b7f812a7af6`
-**Status:** Initial repository-based assessment; detailed requirement-by-requirement traceability remains in progress.
+**Status:** Living repository-based assessment; detailed requirement-by-requirement traceability remains in progress.
 
 ## 1. Purpose and assessment rules
 
@@ -440,7 +440,7 @@ The roadmap is a working execution baseline, not a claim that any additional cap
 
 **Implementation branch:** `test/longitudinal-slp-recheck-journey`  
 **Roadmap sequence:** Master Development Roadmap §7 Sequence 3  
-**Status:** In development; exact-head CI pending.
+**Status:** Merged in PR #34; exact-head CI run 52228427762 passed all steps.
 
 | Area | Implementation | Acceptance / boundary |
 |---|---|---|
@@ -450,3 +450,25 @@ The roadmap is a working execution baseline, not a claim that any additional cap
 | Verification boundary | Deterministic unit/integration-style checks using the static corpus and injected in-memory store. | No live Firestore, real learner data, production auth, live API deployment or learning-effectiveness claim. |
 
 **Next product priority:** add a browser-level synthetic test that proves the evaluation response is carried from the API adapter through the lesson attempt and into the persisted learner progress, then test recommendation recalibration after the updated SLP. Keep privacy review of public candidate-code inputs and server-authoritative SLP updates visible as a security design gap.
+
+
+## 10.16 Core product improvement roadmap and current execution baseline
+
+**Roadmap:** `docs/PRODUCT_IMPROVEMENT_ROADMAP.md` — Version 1.0.  
+**Master coordination:** `docs/MASTER_DEVELOPMENT_ROADMAP.md` — Version 1.3.  
+**Assessment date:** 28 December 2026.
+
+The new product roadmap prioritises five phases: adaptive learning loop; learning-model and question-bank quality; four-workspace completion; durable services/security; and AI/operations/pilot readiness. The immediate priority remains P0: prove the full browser-level chain from server evaluation to SLP update and subsequent recommendation recalibration.
+
+| Area | Current evidence | Assessment | Next acceptance outcome |
+|---|---|---|---|
+| Server-provenanced misconception re-check | PR #33 wires bounded opaque match indexes through the question-bank adapter and LessonPlayer into SLP updates. PR #34 tests the actual server repository evaluator with an injected synthetic store and tests longitudinal SLP transitions. Exact-head CI run 52228427762 passed. | Implemented and server/engine contract tested; full browser propagation not yet verified. | Browser test proves a matching correct unassisted task clears only its mapped hypothesis; guided, hinted, incorrect, skipped and diagnostic paths do not. |
+| Longitudinal evidence | PR #34 covers guided support, independent re-check, transfer, retention and distinct evidence groups. | Synthetic engine-level journey verified. | Browser-level journey and recommendation change after updated evidence. |
+| Recommendation recalibration | Objective-first selection and misconception-aware scoring are covered by engine tests. | Partially verified. | Test that changed SLP selects the appropriate next objective and preserves curriculum/prerequisite priority; capture explainable rationale. |
+| Session continuity | Exact local snapshot and same-browser resume paths are tested; cloud paused-session retrieval exists. | Partially implemented; live cloud round-trip not verified. | Firestore emulator/rules test for owner isolation and exact restore, including diagnostic answers/drafts and task identity. |
+| Four workspaces | Desktop/mobile navigation smoke tests pass. | Navigation verified; complete parent/reviewer/admin workflows remain partial. | Role-specific synthetic browser journeys and access-boundary tests. |
+| Architecture/security | Firebase is active implementation direction; historical WS01 baseline is preserved. Public candidate-code evaluation and client-authoritative progress remain security concerns. | Not production-ready. | Versioned architecture reconciliation, server-authoritative learner-state design, emulator/rules tests and independent review. |
+
+**PR #34 verification:** Cloud CI run `52228427762` completed successfully on head `51acfd10f6b00c537fca52fa946f57b8a3ca1019`. All job steps passed, including Chromium installation and desktop/mobile browser smoke tests. PR #34 was merged as commit `c42d1525b459b50c1eba71f7a0407e323177f571`.
+
+**Boundary:** all new evidence uses synthetic corpus/fixtures. CI does not establish live Firebase, deployed rules, production security, real learner effectiveness or pilot readiness.
