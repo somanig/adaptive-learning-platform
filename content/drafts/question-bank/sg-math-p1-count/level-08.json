@@ -3664,10 +3664,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A garden has 5 beds with 16 plants in each bed. How many plants are there?",
+      "prompt": "A garden contains 80 plants. They are moved from five beds into ten rows. How many plants are there after moving them?",
       "options": [],
       "answer": "80",
-      "workedSolution": "16 + 16 + 16 + 16 + 16 = 80 plants.",
+      "workedSolution": "Rearranging the plants does not change the total. There are still 80 plants.",
       "hintLadder": {
         "L0": "Choose an organised way to partition the whole set.",
         "L1": "Count each part exactly once.",
@@ -3679,10 +3679,10 @@
         "canonicalAnswer": "80"
       },
       "misconceptionTags": [
-        "retrieval_beds"
+        "retrieval_cardinality"
       ],
-      "representation": "five beds",
-      "distinctnessNote": "Delayed garden count.",
+      "representation": "garden row rearrangement",
+      "distinctnessNote": "Tests conservation of quantity across a new arrangement.",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
