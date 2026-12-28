@@ -224,3 +224,30 @@ The IXL Singapore Primary 1 curriculum map was used as a secondary cross-check f
 Both 800-question batches were retrieved and checked across all ten level files. Each file contains exactly 80 questions (20 per purpose), 80 unique normalized prompts, correct numeric answers against the deterministic generated fact pairs, matching evaluator canonical answers, correct Basic/Medium/Expert band mapping, and unassisted policies for independent/retention tasks. The focused checks found no errors. They are not a substitute for the repository Bun validator, semantic near-duplicate review, independent curriculum/mathematics review or hint-safety sign-off. All 1,600 remain unpublished drafts.
 
 **Cumulative first-pass P1 draft corpus: 8,800 questions across 11 microtopics.** The published/eligible catalogue remains 43.
+
+
+## 15. P1 two-digit addition/subtraction and taxonomy refinement — 28 December 2026, 18:00 SGT
+
+
+The P1 microtopic **Two-digit addition and subtraction within 100** (`sg-math-p1-addsub-100`) now has 800 unpublished draft questions across Levels 1–10, with 20 in each purpose pool at every level.
+
+### Research basis
+
+- MOE *Primary Mathematics Syllabus*, updated October 2025, P1 Whole Numbers 2.5–2.6, page 31: adding/subtracting within 100 and using algorithms. https://www.moe.gov.sg/-/media/files/primary/2021-primary-mathematics-syllabus-p1-to-p6-updated-october-2025.pdf
+- Primary Mathematics Student Book 1B (2022 Edition), Chapter 9: Addition and Subtraction Within 100. https://www.singaporemath.com/products/primary-mathematics-student-book-1b-2022-edition
+- Primary Mathematics Standards Edition Textbook 1B: Addition Within 100 and Subtraction Within 100. https://www.singaporemath.com/collections/primary-mathematics-standards-edition/products/primary-mathematics-standards-edition-textbook-1b
+- IXL Singapore Primary 1 skill map used as a secondary cross-check for two-digit plus/minus ones, tens, and regrouping/non-regrouping distinctions. https://sg.ixl.com/standards/maths/primary-1
+
+The question pool covers one-digit/tens operations, two-digit addition/subtraction without renaming, operations with renaming, tens-and-ones models, written column algorithms and one-step contexts. All results stay within 100.
+
+### Taxonomy refinement
+
+A separate official microtopic `sg-math-p1-mental-2digit` has been added to `src/data/mathTopicCatalog.ts` for MOE outcome 2.7: mental calculation involving a two-digit number and ones without renaming, and a two-digit number and tens. This keeps that mental-calculation objective separate from the written algorithms and within-100 operation pool (2.5–2.6). Its 800-question pool is not authored yet.
+
+This adds one MOE-aligned microtopic to the working taxonomy: **134 total entries (129 MOE-aligned, 4 textbook-supported extensions, 1 enrichment candidate)**. At the current 800-per-microtopic planning rule, the current taxonomy implies **107,200 question slots**. This is a live estimate, not a fixed requirement or ceiling; it will change with further research, taxonomy refinement and additional subjects/curricula.
+
+### Focused batch validation
+
+All ten level files were retrieved and checked. Each has 80 questions, exactly 20 per purpose, 80 unique normalized prompts, numeric answer/evaluator agreement and correct Basic/Medium/Expert mapping. No errors were found in that focused check. The repository Bun validator, semantic near-duplicate review, independent mathematical/curriculum review and publication sign-off remain outstanding. All 800 remain unpublished drafts.
+
+**Cumulative first-pass P1 draft corpus: 9,600 questions across 12 microtopics.** The published/eligible catalogue remains 43.
