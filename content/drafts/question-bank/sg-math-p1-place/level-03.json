@@ -1450,10 +1450,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "In 33, what is the value of the digit 3 in the ones place?",
+      "prompt": "In 33, what is the value of the left-hand digit 3?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "The right-hand 3 is in the ones place and has value 3.",
+      "answer": "30",
+      "workedSolution": "The left-hand 3 is in the tens place, so its value is 30.",
       "hintLadder": {
         "L0": "Identify the tens and ones in the representation.",
         "L1": "Use the value of each ten group.",
@@ -1462,13 +1462,13 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3"
+        "canonicalAnswer": "30"
       },
       "misconceptionTags": [
         "digit_value"
       ],
       "representation": "numeral",
-      "distinctnessNote": "Distinguishes identical digits by position.",
+      "distinctnessNote": "Distinguishes the tens value from the ones value when digits repeat.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 2,
