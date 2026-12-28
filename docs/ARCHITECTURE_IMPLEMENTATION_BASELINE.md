@@ -111,3 +111,13 @@ The merged PR #61 provides Firestore Emulator rules regression coverage. This is
 3. Ensure learner evidence, misconception resolution and SLP transitions are server-authoritative and task-provenanced.
 4. Complete a route-by-route auth/role/ownership matrix and negative tests for cross-user access.
 5. Retain Firebase/Firestore as the working synthetic-data implementation direction; do not treat it as a final production architecture until the WS01 addendum and WS05/08/09/10 impacts are resolved.
+
+### 29 December 2026 — P6 question-bank runtime integration (PR #70, CI pending)
+
+The Guided Practice empty state was traced to a data-path gap, not a missing authoring corpus. `LessonPlayer` selects only eligible published records from `QuestionRepository`; the client static fallback previously read only `PUBLIC_STUDENT_SAFE_QUESTIONS` (43 records). The P6 authoring JSON files were not loaded by either the client fallback or the server static evaluator, so the UI truthfully found no eligible question for most objectives while displaying the misleading “being prepared” copy.
+
+The PR branch now adds `scripts/generate-p6-question-bank.ts`. It maps the eight completed P6 Standard microtopics to dedicated objective IDs, converts source records through `buildCanonicalQuestionBundle`, and emits two build-time artifacts: a student-safe public catalogue under `src/data` and a confidential evaluator catalogue under `server/data`. Only records that pass canonical validation, evaluator smoke checks, publication eligibility and quarantine checks enter the student catalogue. The private answer/evaluator file is never imported by client code. Internal 1–10 calibration is removed from generated public records; student-facing difficulty derives from the public band.
+
+The generated objectives and public questions are connected to `src/data/curriculum.ts` and `questionBankPolicy.ts`; server static fallback now loads the corresponding confidential records for answer evaluation. Package scripts run generation before dev, lint, test and build. This is a code change on PR #70, not yet merged or runtime-verified. No live Firestore write or deployment has been performed.
+
+P6 source-bank prompt repairs: Percentage Change, Percentage Reverse, Ratio Basics, Ratio Relations, Ratio Sharing and Fraction Division have been corrected for duplicate prompts across purpose pools and/or difficulty levels; each of those six topic banks has been checked at 800 unique normalized prompts. Algebra Simplification and Algebra Unknown were also checked across all ten levels with no duplicate normalized prompts. Percentage Change had two additional direct-answer hint mismatches corrected. The full CI validator remains the gate for the complete corpus.
