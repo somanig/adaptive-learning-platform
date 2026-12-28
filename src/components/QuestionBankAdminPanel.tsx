@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, ChevronDown, ClipboardList, Eye, History, RefreshCw, Search } from 'lucide-react';
 import { buildQuestionBankAdminQuery, filterQuestionBankAdminRecords, type QuestionBankAdminFilters } from '../lib/questionBankAdmin';
 import { isQuestionEligibleForStudentDelivery } from '../lib/questionBankPolicy';
+import type { QuarantineStatus } from '../types/questionBank';
 
 type QuestionRecord = Record<string, any> & {
   questionId: string;
@@ -11,7 +12,7 @@ type QuestionRecord = Record<string, any> & {
   stem: string;
   publicationStatus: string;
   approvalStatus: string;
-  quarantineStatus: string;
+  quarantineStatus?: QuarantineStatus;
   isActive?: boolean;
   legacyItemId?: string;
 };
