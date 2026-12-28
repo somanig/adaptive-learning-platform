@@ -52,10 +52,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "There are 4 yellow beads and 2 green beads at counter tray. How many are there altogether?",
+      "prompt": "Use the picture at the counter tray during the school garden: one group has 0 yellow beads and the other has 1 green beads. How many are there altogether?",
       "options": [],
-      "answer": "6",
-      "workedSolution": "4 + 2 = 6. Joining the two groups gives 6 objects.",
+      "answer": "1",
+      "workedSolution": "0 + 1 = 1. Joining the two groups gives 1.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -64,7 +64,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
+        "canonicalAnswer": "1",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -107,10 +107,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "There are 2 toy cars and 4 toy buses at shell basket. How many are there altogether?",
+      "prompt": "Use the picture at the shell basket during the school garden: one group has 0 toy cars and the other has 2 toy buses. How many are there altogether?",
       "options": [],
-      "answer": "6",
-      "workedSolution": "2 + 4 = 6. Joining the two groups gives 6 objects.",
+      "answer": "2",
+      "workedSolution": "0 + 2 = 2. Joining the two groups gives 2.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -119,7 +119,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -162,10 +162,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "There are 5 story books and 1 picture books at bead box. How many are there altogether?",
+      "prompt": "Use the picture at the bead box during the school garden: one group has 0 story books and the other has 3 picture books. How many are there altogether?",
       "options": [],
-      "answer": "6",
-      "workedSolution": "5 + 1 = 6. Joining the two groups gives 6 objects.",
+      "answer": "3",
+      "workedSolution": "0 + 3 = 3. Joining the two groups gives 3.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -174,7 +174,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -217,10 +217,65 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "There are 3 red flowers and 2 white flowers at toy shelf. How many are there altogether?",
+      "prompt": "Use the picture at the toy shelf during the school garden: one group has 0 red flowers and the other has 4 white flowers. How many are there altogether?",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "0 + 4 = 4. Joining the two groups gives 4.",
+      "hintLadder": {
+        "L0": "Identify the two groups or the starting amount and the amount added.",
+        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
+        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
+        "L3": "Check that the two parts have been combined and that the total answers the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "joining_addition"
+      ],
+      "representation": "two-group story",
+      "distinctnessNote": "Finds the total when two separate groups are joined.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of addition as joining and adding on",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
+      "questionId": "draft_p1_addconcept_l03_gp_05",
+      "variantFamilyId": "vf_p1_addconcept_l03_gp_05",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
+      "format": "numeric_input",
+      "prompt": "Use the picture at the book corner during the school garden: one group has 0 wooden blocks and the other has 5 plastic blocks. How many are there altogether?",
       "options": [],
       "answer": "5",
-      "workedSolution": "3 + 2 = 5. Joining the two groups gives 5 objects.",
+      "workedSolution": "0 + 5 = 5. Joining the two groups gives 5.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -267,15 +322,15 @@
       "difficultyLevel": 3,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
-      "questionId": "draft_p1_addconcept_l03_gp_05",
-      "variantFamilyId": "vf_p1_addconcept_l03_gp_05",
+      "questionId": "draft_p1_addconcept_l03_gp_06",
+      "variantFamilyId": "vf_p1_addconcept_l03_gp_06",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "There are 1 wooden blocks and 5 plastic blocks at book corner. How many are there altogether?",
+      "prompt": "Start with 0 yellow beads at the counter tray. Add 6 more green beads. How many are there now?",
       "options": [],
       "answer": "6",
-      "workedSolution": "1 + 5 = 6. Joining the two groups gives 6 objects.",
+      "workedSolution": "Start with 0. Add 6 more: 0 + 6 = 6.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -285,61 +340,6 @@
       "evaluator": {
         "type": "deterministic_numeric",
         "canonicalAnswer": "6",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "joining_addition"
-      ],
-      "representation": "two-group story",
-      "distinctnessNote": "Finds the total when two separate groups are joined.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of addition as joining and adding on",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
-      "questionId": "draft_p1_addconcept_l03_gp_06",
-      "variantFamilyId": "vf_p1_addconcept_l03_gp_06",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
-      "format": "numeric_input",
-      "prompt": "Shell basket has 2 red flowers. 2 more white flowers are added. How many are there now?",
-      "options": [],
-      "answer": "4",
-      "workedSolution": "Start with 2. Add 2 more: 2 + 2 = 4.",
-      "hintLadder": {
-        "L0": "Identify the two groups or the starting amount and the amount added.",
-        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
-        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
-        "L3": "Check that the two parts have been combined and that the total answers the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -382,10 +382,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "Bead box has 5 wooden blocks. 4 more plastic blocks are added. How many are there now?",
+      "prompt": "Start with 0 toy cars at the shell basket. Add 7 more toy buses. How many are there now?",
       "options": [],
-      "answer": "9",
-      "workedSolution": "Start with 5. Add 4 more: 5 + 4 = 9.",
+      "answer": "7",
+      "workedSolution": "Start with 0. Add 7 more: 0 + 7 = 7.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -394,7 +394,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "9",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -437,10 +437,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "Toy shelf has 3 star stickers. 1 more moon stickers are added. How many are there now?",
+      "prompt": "Start with 0 story books at the bead box. Add 8 more picture books. How many are there now?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Start with 3. Add 1 more: 3 + 1 = 4.",
+      "answer": "8",
+      "workedSolution": "Start with 0. Add 8 more: 0 + 8 = 8.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -449,7 +449,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -492,65 +492,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "Book corner has 1 blue marbles. 3 more green marbles are added. How many are there now?",
-      "options": [],
-      "answer": "4",
-      "workedSolution": "Start with 1. Add 3 more: 1 + 3 = 4.",
-      "hintLadder": {
-        "L0": "Identify the two groups or the starting amount and the amount added.",
-        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
-        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
-        "L3": "Check that the two parts have been combined and that the total answers the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "adding_on"
-      ],
-      "representation": "adding-on story",
-      "distinctnessNote": "Finds the new total after an amount is added to a starting quantity.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of addition as joining and adding on",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
-      "questionId": "draft_p1_addconcept_l03_gp_10",
-      "variantFamilyId": "vf_p1_addconcept_l03_gp_10",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
-      "format": "numeric_input",
-      "prompt": "Counter tray has 4 red counters. 5 more blue counters are added. How many are there now?",
+      "prompt": "Start with 0 red flowers at the toy shelf. Add 9 more white flowers. How many are there now?",
       "options": [],
       "answer": "9",
-      "workedSolution": "Start with 4. Add 5 more: 4 + 5 = 9.",
+      "workedSolution": "Start with 0. Add 9 more: 0 + 9 = 9.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -597,28 +542,83 @@
       "difficultyLevel": 3,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
+      "questionId": "draft_p1_addconcept_l03_gp_10",
+      "variantFamilyId": "vf_p1_addconcept_l03_gp_10",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
+      "format": "numeric_input",
+      "prompt": "Start with 0 wooden blocks at the book corner. Add 10 more plastic blocks. How many are there now?",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "Start with 0. Add 10 more: 0 + 10 = 10.",
+      "hintLadder": {
+        "L0": "Identify the two groups or the starting amount and the amount added.",
+        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
+        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
+        "L3": "Check that the two parts have been combined and that the total answers the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "adding_on"
+      ],
+      "representation": "adding-on story",
+      "distinctnessNote": "Finds the new total after an amount is added to a starting quantity.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of addition as joining and adding on",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
       "questionId": "draft_p1_addconcept_l03_gp_11",
       "variantFamilyId": "vf_p1_addconcept_l03_gp_11",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "single_choice",
-      "prompt": "Use the picture at the toy shelf: one group has 1 objects and the other has 1. Which addition sentence matches the picture?",
+      "prompt": "Use the picture at the counter tray during the school garden: 1 objects are in one group and 0 in another. Which equation represents joining the groups?",
       "options": [
         {
           "id": "a",
-          "label": "1 + 1 = 2"
+          "label": "1 + 0 = 1"
         },
         {
           "id": "b",
-          "label": "1 + 2 = 3"
+          "label": "1 + 1 = 2"
         },
         {
           "id": "c",
-          "label": "2 + 1 = 3"
+          "label": "2 + 0 = 2"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 1 and 1. The matching addition sentence is 1 + 1 = 2.",
+      "workedSolution": "The two groups contain 1 and 0. The matching addition sentence is 1 + 0 = 1.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -670,23 +670,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "single_choice",
-      "prompt": "Use the picture at the book corner: one group has 4 objects and the other has 3. Which addition sentence matches the picture?",
+      "prompt": "Use the picture at the shell basket during the school garden: 1 objects are in one group and 1 in another. Which equation represents joining the groups?",
       "options": [
         {
           "id": "a",
-          "label": "4 + 3 = 7"
+          "label": "1 + 1 = 2"
         },
         {
           "id": "b",
-          "label": "4 + 4 = 8"
+          "label": "1 + 2 = 3"
         },
         {
           "id": "c",
-          "label": "5 + 3 = 8"
+          "label": "1 + 0 = 1"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 4 and 3. The matching addition sentence is 4 + 3 = 7.",
+      "workedSolution": "The two groups contain 1 and 1. The matching addition sentence is 1 + 1 = 2.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -738,23 +738,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "single_choice",
-      "prompt": "Use the picture at the counter tray: one group has 2 objects and the other has 5. Which addition sentence matches the picture?",
+      "prompt": "Use the picture at the bead box during the school garden: 1 objects are in one group and 2 in another. Which equation represents joining the groups?",
       "options": [
         {
           "id": "a",
-          "label": "2 + 5 = 7"
+          "label": "1 + 2 = 3"
         },
         {
           "id": "b",
-          "label": "2 + 6 = 8"
+          "label": "1 + 3 = 4"
         },
         {
           "id": "c",
-          "label": "3 + 5 = 8"
+          "label": "1 + 1 = 2"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 2 and 5. The matching addition sentence is 2 + 5 = 7.",
+      "workedSolution": "The two groups contain 1 and 2. The matching addition sentence is 1 + 2 = 3.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -806,23 +806,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "single_choice",
-      "prompt": "Use the picture at the shell basket: one group has 5 objects and the other has 2. Which addition sentence matches the picture?",
+      "prompt": "Use the picture at the toy shelf during the school garden: 1 objects are in one group and 3 in another. Which equation represents joining the groups?",
       "options": [
         {
           "id": "a",
-          "label": "5 + 2 = 7"
+          "label": "1 + 3 = 4"
         },
         {
           "id": "b",
-          "label": "5 + 3 = 8"
+          "label": "1 + 4 = 5"
         },
         {
           "id": "c",
-          "label": "6 + 2 = 8"
+          "label": "1 + 2 = 3"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 5 and 2. The matching addition sentence is 5 + 2 = 7.",
+      "workedSolution": "The two groups contain 1 and 3. The matching addition sentence is 1 + 3 = 4.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -874,23 +874,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "single_choice",
-      "prompt": "Use the picture at the bead box: one group has 3 objects and the other has 4. Which addition sentence matches the picture?",
+      "prompt": "Use the picture at the book corner during the school garden: 1 objects are in one group and 4 in another. Which equation represents joining the groups?",
       "options": [
         {
           "id": "a",
-          "label": "3 + 4 = 7"
+          "label": "1 + 4 = 5"
         },
         {
           "id": "b",
-          "label": "3 + 5 = 8"
+          "label": "1 + 5 = 6"
         },
         {
           "id": "c",
-          "label": "4 + 4 = 8"
+          "label": "1 + 3 = 4"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 3 and 4. The matching addition sentence is 3 + 4 = 7.",
+      "workedSolution": "The two groups contain 1 and 4. The matching addition sentence is 1 + 4 = 5.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -942,10 +942,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "On a number line, begin at 4 and make 1 one-step jumps forward. Where do you land?",
+      "prompt": "On a number line at the counter tray, begin at 1 and make 5 one-step jumps forward. Where do you land?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Start at 4 and move forward 1 steps. You land on 5.",
+      "answer": "6",
+      "workedSolution": "Start at 1 and move forward 5 steps. You land on 6.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -954,7 +954,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -997,10 +997,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "On a number line, begin at 2 and make 3 one-step jumps forward. Where do you land?",
+      "prompt": "On a number line at the shell basket, begin at 1 and make 6 one-step jumps forward. Where do you land?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Start at 2 and move forward 3 steps. You land on 5.",
+      "answer": "7",
+      "workedSolution": "Start at 1 and move forward 6 steps. You land on 7.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1009,7 +1009,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1052,10 +1052,120 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "On a number line, begin at 5 and make 5 one-step jumps forward. Where do you land?",
+      "prompt": "On a number line at the bead box, begin at 1 and make 7 one-step jumps forward. Where do you land?",
+      "options": [],
+      "answer": "8",
+      "workedSolution": "Start at 1 and move forward 7 steps. You land on 8.",
+      "hintLadder": {
+        "L0": "Identify the two groups or the starting amount and the amount added.",
+        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
+        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
+        "L3": "Check that the two parts have been combined and that the total answers the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "8",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_addition"
+      ],
+      "representation": "forward number-line jumps",
+      "distinctnessNote": "Uses forward movement to represent adding on.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of addition as joining and adding on",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
+      "questionId": "draft_p1_addconcept_l03_gp_19",
+      "variantFamilyId": "vf_p1_addconcept_l03_gp_19",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
+      "format": "numeric_input",
+      "prompt": "On a number line at the toy shelf, begin at 1 and make 8 one-step jumps forward. Where do you land?",
+      "options": [],
+      "answer": "9",
+      "workedSolution": "Start at 1 and move forward 8 steps. You land on 9.",
+      "hintLadder": {
+        "L0": "Identify the two groups or the starting amount and the amount added.",
+        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
+        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
+        "L3": "Check that the two parts have been combined and that the total answers the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "9",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_addition"
+      ],
+      "representation": "forward number-line jumps",
+      "distinctnessNote": "Uses forward movement to represent adding on.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of addition as joining and adding on",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
+      "questionId": "draft_p1_addconcept_l03_gp_20",
+      "variantFamilyId": "vf_p1_addconcept_l03_gp_20",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
+      "format": "numeric_input",
+      "prompt": "On a number line at the book corner, begin at 1 and make 9 one-step jumps forward. Where do you land?",
       "options": [],
       "answer": "10",
-      "workedSolution": "Start at 5 and move forward 5 steps. You land on 10.",
+      "workedSolution": "Start at 1 and move forward 9 steps. You land on 10.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1102,125 +1212,15 @@
       "difficultyLevel": 3,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
-      "questionId": "draft_p1_addconcept_l03_gp_19",
-      "variantFamilyId": "vf_p1_addconcept_l03_gp_19",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
-      "format": "numeric_input",
-      "prompt": "On a number line, begin at 3 and make 2 one-step jumps forward. Where do you land?",
-      "options": [],
-      "answer": "5",
-      "workedSolution": "Start at 3 and move forward 2 steps. You land on 5.",
-      "hintLadder": {
-        "L0": "Identify the two groups or the starting amount and the amount added.",
-        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
-        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
-        "L3": "Check that the two parts have been combined and that the total answers the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "number_line_addition"
-      ],
-      "representation": "forward number-line jumps",
-      "distinctnessNote": "Uses forward movement to represent adding on.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of addition as joining and adding on",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
-      "questionId": "draft_p1_addconcept_l03_gp_20",
-      "variantFamilyId": "vf_p1_addconcept_l03_gp_20",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
-      "format": "numeric_input",
-      "prompt": "On a number line, begin at 1 and make 4 one-step jumps forward. Where do you land?",
-      "options": [],
-      "answer": "5",
-      "workedSolution": "Start at 1 and move forward 4 steps. You land on 5.",
-      "hintLadder": {
-        "L0": "Identify the two groups or the starting amount and the amount added.",
-        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
-        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
-        "L3": "Check that the two parts have been combined and that the total answers the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "number_line_addition"
-      ],
-      "representation": "forward number-line jumps",
-      "distinctnessNote": "Uses forward movement to represent adding on.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of addition as joining and adding on",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
       "questionId": "draft_p1_addconcept_l03_ic_01",
       "variantFamilyId": "vf_p1_addconcept_l03_ic_01",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 4 yellow beads and 2 green beads at class display. How many are there altogether?",
+      "prompt": "A collection in the school garden has two groups: 0 yellow beads and 1 green beads. Find the combined total.",
       "options": [],
-      "answer": "6",
-      "workedSolution": "4 + 2 = 6. Joining the two groups gives 6 objects.",
+      "answer": "1",
+      "workedSolution": "0 + 1 = 1. Joining the two groups gives 1.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1229,7 +1229,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
+        "canonicalAnswer": "1",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1272,10 +1272,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 2 toy cars and 4 toy buses at sticker album. How many are there altogether?",
+      "prompt": "A collection in the school garden has two groups: 0 toy cars and 2 toy buses. Find the combined total.",
       "options": [],
-      "answer": "6",
-      "workedSolution": "2 + 4 = 6. Joining the two groups gives 6 objects.",
+      "answer": "2",
+      "workedSolution": "0 + 2 = 2. Joining the two groups gives 2.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1284,7 +1284,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1327,10 +1327,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 5 story books and 1 picture books at marble jar. How many are there altogether?",
+      "prompt": "A collection in the school garden has two groups: 0 story books and 3 picture books. Find the combined total.",
       "options": [],
-      "answer": "6",
-      "workedSolution": "5 + 1 = 6. Joining the two groups gives 6 objects.",
+      "answer": "3",
+      "workedSolution": "0 + 3 = 3. Joining the two groups gives 3.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1339,7 +1339,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1382,10 +1382,65 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 3 red flowers and 2 white flowers at flower pot. How many are there altogether?",
+      "prompt": "A collection in the school garden has two groups: 0 red flowers and 4 white flowers. Find the combined total.",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "0 + 4 = 4. Joining the two groups gives 4.",
+      "hintLadder": {
+        "L0": "Identify the two groups or the starting amount and the amount added.",
+        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
+        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
+        "L3": "Check that the two parts have been combined and that the total answers the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "joining_addition"
+      ],
+      "representation": "two-group story",
+      "distinctnessNote": "Finds the total when two separate groups are joined.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of addition as joining and adding on",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
+      "questionId": "draft_p1_addconcept_l03_ic_05",
+      "variantFamilyId": "vf_p1_addconcept_l03_ic_05",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A collection in the school garden has two groups: 0 wooden blocks and 5 plastic blocks. Find the combined total.",
       "options": [],
       "answer": "5",
-      "workedSolution": "3 + 2 = 5. Joining the two groups gives 5 objects.",
+      "workedSolution": "0 + 5 = 5. Joining the two groups gives 5.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1432,15 +1487,15 @@
       "difficultyLevel": 3,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
-      "questionId": "draft_p1_addconcept_l03_ic_05",
-      "variantFamilyId": "vf_p1_addconcept_l03_ic_05",
+      "questionId": "draft_p1_addconcept_l03_ic_06",
+      "variantFamilyId": "vf_p1_addconcept_l03_ic_06",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 1 wooden blocks and 5 plastic blocks at card collection. How many are there altogether?",
+      "prompt": "A container at the school garden starts with 0 yellow beads. Then 6 more green beads are added. Find the new total.",
       "options": [],
       "answer": "6",
-      "workedSolution": "1 + 5 = 6. Joining the two groups gives 6 objects.",
+      "workedSolution": "Start with 0. Add 6 more: 0 + 6 = 6.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1450,61 +1505,6 @@
       "evaluator": {
         "type": "deterministic_numeric",
         "canonicalAnswer": "6",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "joining_addition"
-      ],
-      "representation": "two-group story",
-      "distinctnessNote": "Finds the total when two separate groups are joined.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of addition as joining and adding on",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
-      "questionId": "draft_p1_addconcept_l03_ic_06",
-      "variantFamilyId": "vf_p1_addconcept_l03_ic_06",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Sticker album has 2 red flowers. 2 more white flowers are added. How many are there now?",
-      "options": [],
-      "answer": "4",
-      "workedSolution": "Start with 2. Add 2 more: 2 + 2 = 4.",
-      "hintLadder": {
-        "L0": "Identify the two groups or the starting amount and the amount added.",
-        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
-        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
-        "L3": "Check that the two parts have been combined and that the total answers the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1547,10 +1547,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Marble jar has 5 wooden blocks. 4 more plastic blocks are added. How many are there now?",
+      "prompt": "A container at the school garden starts with 0 toy cars. Then 7 more toy buses are added. Find the new total.",
       "options": [],
-      "answer": "9",
-      "workedSolution": "Start with 5. Add 4 more: 5 + 4 = 9.",
+      "answer": "7",
+      "workedSolution": "Start with 0. Add 7 more: 0 + 7 = 7.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1559,7 +1559,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "9",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1602,10 +1602,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Flower pot has 3 star stickers. 1 more moon stickers are added. How many are there now?",
+      "prompt": "A container at the school garden starts with 0 story books. Then 8 more picture books are added. Find the new total.",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Start with 3. Add 1 more: 3 + 1 = 4.",
+      "answer": "8",
+      "workedSolution": "Start with 0. Add 8 more: 0 + 8 = 8.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1614,7 +1614,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1657,65 +1657,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Card collection has 1 blue marbles. 3 more green marbles are added. How many are there now?",
-      "options": [],
-      "answer": "4",
-      "workedSolution": "Start with 1. Add 3 more: 1 + 3 = 4.",
-      "hintLadder": {
-        "L0": "Identify the two groups or the starting amount and the amount added.",
-        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
-        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
-        "L3": "Check that the two parts have been combined and that the total answers the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "adding_on"
-      ],
-      "representation": "adding-on story",
-      "distinctnessNote": "Finds the new total after an amount is added to a starting quantity.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of addition as joining and adding on",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
-      "questionId": "draft_p1_addconcept_l03_ic_10",
-      "variantFamilyId": "vf_p1_addconcept_l03_ic_10",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Class display has 4 red counters. 5 more blue counters are added. How many are there now?",
+      "prompt": "A container at the school garden starts with 0 red flowers. Then 9 more white flowers are added. Find the new total.",
       "options": [],
       "answer": "9",
-      "workedSolution": "Start with 4. Add 5 more: 4 + 5 = 9.",
+      "workedSolution": "Start with 0. Add 9 more: 0 + 9 = 9.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1762,28 +1707,83 @@
       "difficultyLevel": 3,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
+      "questionId": "draft_p1_addconcept_l03_ic_10",
+      "variantFamilyId": "vf_p1_addconcept_l03_ic_10",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A container at the school garden starts with 0 wooden blocks. Then 10 more plastic blocks are added. Find the new total.",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "Start with 0. Add 10 more: 0 + 10 = 10.",
+      "hintLadder": {
+        "L0": "Identify the two groups or the starting amount and the amount added.",
+        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
+        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
+        "L3": "Check that the two parts have been combined and that the total answers the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "adding_on"
+      ],
+      "representation": "adding-on story",
+      "distinctnessNote": "Finds the new total after an amount is added to a starting quantity.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of addition as joining and adding on",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
       "questionId": "draft_p1_addconcept_l03_ic_11",
       "variantFamilyId": "vf_p1_addconcept_l03_ic_11",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "A diagram has 1 objects in Group A and 1 objects in Group B. Select the equation for their combined total.",
+      "prompt": "A diagram in the school garden contains 1 objects in Group A and 0 in Group B. Select the equation for their combined count.",
       "options": [
         {
           "id": "a",
-          "label": "1 + 1 = 2"
+          "label": "1 + 0 = 1"
         },
         {
           "id": "b",
-          "label": "1 + 2 = 3"
+          "label": "1 + 1 = 2"
         },
         {
           "id": "c",
-          "label": "2 + 1 = 3"
+          "label": "2 + 0 = 2"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 1 and 1. The matching addition sentence is 1 + 1 = 2.",
+      "workedSolution": "The two groups contain 1 and 0. The matching addition sentence is 1 + 0 = 1.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1835,23 +1835,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "A diagram has 4 objects in Group A and 3 objects in Group B. Select the equation for their combined total.",
+      "prompt": "A diagram in the school garden contains 1 objects in Group A and 1 in Group B. Select the equation for their combined count.",
       "options": [
         {
           "id": "a",
-          "label": "4 + 3 = 7"
+          "label": "1 + 1 = 2"
         },
         {
           "id": "b",
-          "label": "4 + 4 = 8"
+          "label": "1 + 2 = 3"
         },
         {
           "id": "c",
-          "label": "5 + 3 = 8"
+          "label": "1 + 0 = 1"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 4 and 3. The matching addition sentence is 4 + 3 = 7.",
+      "workedSolution": "The two groups contain 1 and 1. The matching addition sentence is 1 + 1 = 2.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1903,23 +1903,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "A diagram has 2 objects in Group A and 5 objects in Group B. Select the equation for their combined total.",
+      "prompt": "A diagram in the school garden contains 1 objects in Group A and 2 in Group B. Select the equation for their combined count.",
       "options": [
         {
           "id": "a",
-          "label": "2 + 5 = 7"
+          "label": "1 + 2 = 3"
         },
         {
           "id": "b",
-          "label": "2 + 6 = 8"
+          "label": "1 + 3 = 4"
         },
         {
           "id": "c",
-          "label": "3 + 5 = 8"
+          "label": "1 + 1 = 2"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 2 and 5. The matching addition sentence is 2 + 5 = 7.",
+      "workedSolution": "The two groups contain 1 and 2. The matching addition sentence is 1 + 2 = 3.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1971,23 +1971,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "A diagram has 5 objects in Group A and 2 objects in Group B. Select the equation for their combined total.",
+      "prompt": "A diagram in the school garden contains 1 objects in Group A and 3 in Group B. Select the equation for their combined count.",
       "options": [
         {
           "id": "a",
-          "label": "5 + 2 = 7"
+          "label": "1 + 3 = 4"
         },
         {
           "id": "b",
-          "label": "5 + 3 = 8"
+          "label": "1 + 4 = 5"
         },
         {
           "id": "c",
-          "label": "6 + 2 = 8"
+          "label": "1 + 2 = 3"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 5 and 2. The matching addition sentence is 5 + 2 = 7.",
+      "workedSolution": "The two groups contain 1 and 3. The matching addition sentence is 1 + 3 = 4.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2039,23 +2039,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "A diagram has 3 objects in Group A and 4 objects in Group B. Select the equation for their combined total.",
+      "prompt": "A diagram in the school garden contains 1 objects in Group A and 4 in Group B. Select the equation for their combined count.",
       "options": [
         {
           "id": "a",
-          "label": "3 + 4 = 7"
+          "label": "1 + 4 = 5"
         },
         {
           "id": "b",
-          "label": "3 + 5 = 8"
+          "label": "1 + 5 = 6"
         },
         {
           "id": "c",
-          "label": "4 + 4 = 8"
+          "label": "1 + 3 = 4"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 3 and 4. The matching addition sentence is 3 + 4 = 7.",
+      "workedSolution": "The two groups contain 1 and 4. The matching addition sentence is 1 + 4 = 5.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2107,10 +2107,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A number line begins at 4. After 1 forward steps of one, what is the endpoint?",
+      "prompt": "A number line used in the school garden begins at 1. After 5 forward steps of one, what is the endpoint?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Start at 4 and move forward 1 steps. You land on 5.",
+      "answer": "6",
+      "workedSolution": "Start at 1 and move forward 5 steps. You land on 6.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2119,7 +2119,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2162,10 +2162,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A number line begins at 2. After 3 forward steps of one, what is the endpoint?",
+      "prompt": "A number line used in the school garden begins at 1. After 6 forward steps of one, what is the endpoint?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Start at 2 and move forward 3 steps. You land on 5.",
+      "answer": "7",
+      "workedSolution": "Start at 1 and move forward 6 steps. You land on 7.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2174,7 +2174,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2217,10 +2217,120 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A number line begins at 5. After 5 forward steps of one, what is the endpoint?",
+      "prompt": "A number line used in the school garden begins at 1. After 7 forward steps of one, what is the endpoint?",
+      "options": [],
+      "answer": "8",
+      "workedSolution": "Start at 1 and move forward 7 steps. You land on 8.",
+      "hintLadder": {
+        "L0": "Identify the two groups or the starting amount and the amount added.",
+        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
+        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
+        "L3": "Check that the two parts have been combined and that the total answers the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "8",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_addition"
+      ],
+      "representation": "forward number-line jumps",
+      "distinctnessNote": "Uses forward movement to represent adding on.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of addition as joining and adding on",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
+      "questionId": "draft_p1_addconcept_l03_ic_19",
+      "variantFamilyId": "vf_p1_addconcept_l03_ic_19",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A number line used in the school garden begins at 1. After 8 forward steps of one, what is the endpoint?",
+      "options": [],
+      "answer": "9",
+      "workedSolution": "Start at 1 and move forward 8 steps. You land on 9.",
+      "hintLadder": {
+        "L0": "Identify the two groups or the starting amount and the amount added.",
+        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
+        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
+        "L3": "Check that the two parts have been combined and that the total answers the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "9",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_addition"
+      ],
+      "representation": "forward number-line jumps",
+      "distinctnessNote": "Uses forward movement to represent adding on.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of addition as joining and adding on",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
+      "questionId": "draft_p1_addconcept_l03_ic_20",
+      "variantFamilyId": "vf_p1_addconcept_l03_ic_20",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A number line used in the school garden begins at 1. After 9 forward steps of one, what is the endpoint?",
       "options": [],
       "answer": "10",
-      "workedSolution": "Start at 5 and move forward 5 steps. You land on 10.",
+      "workedSolution": "Start at 1 and move forward 9 steps. You land on 10.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2267,125 +2377,15 @@
       "difficultyLevel": 3,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
-      "questionId": "draft_p1_addconcept_l03_ic_19",
-      "variantFamilyId": "vf_p1_addconcept_l03_ic_19",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "A number line begins at 3. After 2 forward steps of one, what is the endpoint?",
-      "options": [],
-      "answer": "5",
-      "workedSolution": "Start at 3 and move forward 2 steps. You land on 5.",
-      "hintLadder": {
-        "L0": "Identify the two groups or the starting amount and the amount added.",
-        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
-        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
-        "L3": "Check that the two parts have been combined and that the total answers the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "number_line_addition"
-      ],
-      "representation": "forward number-line jumps",
-      "distinctnessNote": "Uses forward movement to represent adding on.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of addition as joining and adding on",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
-      "questionId": "draft_p1_addconcept_l03_ic_20",
-      "variantFamilyId": "vf_p1_addconcept_l03_ic_20",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "A number line begins at 1. After 4 forward steps of one, what is the endpoint?",
-      "options": [],
-      "answer": "5",
-      "workedSolution": "Start at 1 and move forward 4 steps. You land on 5.",
-      "hintLadder": {
-        "L0": "Identify the two groups or the starting amount and the amount added.",
-        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
-        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
-        "L3": "Check that the two parts have been combined and that the total answers the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "number_line_addition"
-      ],
-      "representation": "forward number-line jumps",
-      "distinctnessNote": "Uses forward movement to represent adding on.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of addition as joining and adding on",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
       "questionId": "draft_p1_addconcept_l03_tr_01",
       "variantFamilyId": "vf_p1_addconcept_l03_tr_01",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "At museum tray, there are 4 yellow beads in one group and 2 green beads in another group. How many objects are there altogether?",
+      "prompt": "At the museum tray during the school garden, one section holds 0 yellow beads and another holds 1 green beads. How many items are there altogether?",
       "options": [],
-      "answer": "6",
-      "workedSolution": "4 + 2 = 6. Joining the two groups gives 6 objects.",
+      "answer": "1",
+      "workedSolution": "0 + 1 = 1. Joining the two groups gives 1.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2394,7 +2394,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
+        "canonicalAnswer": "1",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2437,10 +2437,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "At library return box, there are 2 toy cars in one group and 4 toy buses in another group. How many objects are there altogether?",
+      "prompt": "At the library return box during the school garden, one section holds 0 toy cars and another holds 2 toy buses. How many items are there altogether?",
       "options": [],
-      "answer": "6",
-      "workedSolution": "2 + 4 = 6. Joining the two groups gives 6 objects.",
+      "answer": "2",
+      "workedSolution": "0 + 2 = 2. Joining the two groups gives 2.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2449,7 +2449,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2492,10 +2492,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "At sports equipment shelf, there are 5 story books in one group and 1 picture books in another group. How many objects are there altogether?",
+      "prompt": "At the sports equipment shelf during the school garden, one section holds 0 story books and another holds 3 picture books. How many items are there altogether?",
       "options": [],
-      "answer": "6",
-      "workedSolution": "5 + 1 = 6. Joining the two groups gives 6 objects.",
+      "answer": "3",
+      "workedSolution": "0 + 3 = 3. Joining the two groups gives 3.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2504,7 +2504,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2547,10 +2547,65 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "At garden basket, there are 3 red flowers in one group and 2 white flowers in another group. How many objects are there altogether?",
+      "prompt": "At the garden basket during the school garden, one section holds 0 red flowers and another holds 4 white flowers. How many items are there altogether?",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "0 + 4 = 4. Joining the two groups gives 4.",
+      "hintLadder": {
+        "L0": "Identify the two groups or the starting amount and the amount added.",
+        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
+        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
+        "L3": "Check that the two parts have been combined and that the total answers the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "joining_addition"
+      ],
+      "representation": "two-group story",
+      "distinctnessNote": "Finds the total when two separate groups are joined.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of addition as joining and adding on",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
+      "questionId": "draft_p1_addconcept_l03_tr_05",
+      "variantFamilyId": "vf_p1_addconcept_l03_tr_05",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
+      "format": "numeric_input",
+      "prompt": "At the toy shop display during the school garden, one section holds 0 wooden blocks and another holds 5 plastic blocks. How many items are there altogether?",
       "options": [],
       "answer": "5",
-      "workedSolution": "3 + 2 = 5. Joining the two groups gives 5 objects.",
+      "workedSolution": "0 + 5 = 5. Joining the two groups gives 5.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2597,15 +2652,15 @@
       "difficultyLevel": 3,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
-      "questionId": "draft_p1_addconcept_l03_tr_05",
-      "variantFamilyId": "vf_p1_addconcept_l03_tr_05",
+      "questionId": "draft_p1_addconcept_l03_tr_06",
+      "variantFamilyId": "vf_p1_addconcept_l03_tr_06",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "At toy shop display, there are 1 wooden blocks in one group and 5 plastic blocks in another group. How many objects are there altogether?",
+      "prompt": "During the school garden, a delivery has 0 yellow beads. Another 6 green beads arrive. How many items are in the delivery now?",
       "options": [],
       "answer": "6",
-      "workedSolution": "1 + 5 = 6. Joining the two groups gives 6 objects.",
+      "workedSolution": "Start with 0. Add 6 more: 0 + 6 = 6.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2615,61 +2670,6 @@
       "evaluator": {
         "type": "deterministic_numeric",
         "canonicalAnswer": "6",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "joining_addition"
-      ],
-      "representation": "two-group story",
-      "distinctnessNote": "Finds the total when two separate groups are joined.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of addition as joining and adding on",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
-      "questionId": "draft_p1_addconcept_l03_tr_06",
-      "variantFamilyId": "vf_p1_addconcept_l03_tr_06",
-      "purpose": "transfer",
-      "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
-      "format": "numeric_input",
-      "prompt": "Library return box has 2 red flowers. 2 more white flowers are added. How many are there now?",
-      "options": [],
-      "answer": "4",
-      "workedSolution": "Start with 2. Add 2 more: 2 + 2 = 4.",
-      "hintLadder": {
-        "L0": "Identify the two groups or the starting amount and the amount added.",
-        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
-        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
-        "L3": "Check that the two parts have been combined and that the total answers the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2712,10 +2712,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "Sports equipment shelf has 5 wooden blocks. 4 more plastic blocks are added. How many are there now?",
+      "prompt": "During the school garden, a delivery has 0 toy cars. Another 7 toy buses arrive. How many items are in the delivery now?",
       "options": [],
-      "answer": "9",
-      "workedSolution": "Start with 5. Add 4 more: 5 + 4 = 9.",
+      "answer": "7",
+      "workedSolution": "Start with 0. Add 7 more: 0 + 7 = 7.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2724,7 +2724,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "9",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2767,10 +2767,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "Garden basket has 3 star stickers. 1 more moon stickers are added. How many are there now?",
+      "prompt": "During the school garden, a delivery has 0 story books. Another 8 picture books arrive. How many items are in the delivery now?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Start with 3. Add 1 more: 3 + 1 = 4.",
+      "answer": "8",
+      "workedSolution": "Start with 0. Add 8 more: 0 + 8 = 8.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2779,7 +2779,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2822,65 +2822,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "Toy shop display has 1 blue marbles. 3 more green marbles are added. How many are there now?",
-      "options": [],
-      "answer": "4",
-      "workedSolution": "Start with 1. Add 3 more: 1 + 3 = 4.",
-      "hintLadder": {
-        "L0": "Identify the two groups or the starting amount and the amount added.",
-        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
-        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
-        "L3": "Check that the two parts have been combined and that the total answers the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "adding_on"
-      ],
-      "representation": "adding-on story",
-      "distinctnessNote": "Finds the new total after an amount is added to a starting quantity.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of addition as joining and adding on",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
-      "questionId": "draft_p1_addconcept_l03_tr_10",
-      "variantFamilyId": "vf_p1_addconcept_l03_tr_10",
-      "purpose": "transfer",
-      "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
-      "format": "numeric_input",
-      "prompt": "Museum tray has 4 red counters. 5 more blue counters are added. How many are there now?",
+      "prompt": "During the school garden, a delivery has 0 red flowers. Another 9 white flowers arrive. How many items are in the delivery now?",
       "options": [],
       "answer": "9",
-      "workedSolution": "Start with 4. Add 5 more: 4 + 5 = 9.",
+      "workedSolution": "Start with 0. Add 9 more: 0 + 9 = 9.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2927,28 +2872,83 @@
       "difficultyLevel": 3,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
+      "questionId": "draft_p1_addconcept_l03_tr_10",
+      "variantFamilyId": "vf_p1_addconcept_l03_tr_10",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
+      "format": "numeric_input",
+      "prompt": "During the school garden, a delivery has 0 wooden blocks. Another 10 plastic blocks arrive. How many items are in the delivery now?",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "Start with 0. Add 10 more: 0 + 10 = 10.",
+      "hintLadder": {
+        "L0": "Identify the two groups or the starting amount and the amount added.",
+        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
+        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
+        "L3": "Check that the two parts have been combined and that the total answers the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "adding_on"
+      ],
+      "representation": "adding-on story",
+      "distinctnessNote": "Finds the new total after an amount is added to a starting quantity.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of addition as joining and adding on",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
       "questionId": "draft_p1_addconcept_l03_tr_11",
       "variantFamilyId": "vf_p1_addconcept_l03_tr_11",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "single_choice",
-      "prompt": "At the garden basket, an exhibit labels two collections with 1 and 1 items. Which equation gives the total number displayed?",
+      "prompt": "A display at the museum tray during the school garden shows two collections of 1 and 0 items. Which equation could find the total?",
       "options": [
         {
           "id": "a",
-          "label": "1 + 1 = 2"
+          "label": "1 + 0 = 1"
         },
         {
           "id": "b",
-          "label": "1 + 2 = 3"
+          "label": "1 + 1 = 2"
         },
         {
           "id": "c",
-          "label": "2 + 1 = 3"
+          "label": "2 + 0 = 2"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 1 and 1. The matching addition sentence is 1 + 1 = 2.",
+      "workedSolution": "The two groups contain 1 and 0. The matching addition sentence is 1 + 0 = 1.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3000,23 +3000,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "single_choice",
-      "prompt": "At the toy shop display, an exhibit labels two collections with 4 and 3 items. Which equation gives the total number displayed?",
+      "prompt": "A display at the library return box during the school garden shows two collections of 1 and 1 items. Which equation could find the total?",
       "options": [
         {
           "id": "a",
-          "label": "4 + 3 = 7"
+          "label": "1 + 1 = 2"
         },
         {
           "id": "b",
-          "label": "4 + 4 = 8"
+          "label": "1 + 2 = 3"
         },
         {
           "id": "c",
-          "label": "5 + 3 = 8"
+          "label": "1 + 0 = 1"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 4 and 3. The matching addition sentence is 4 + 3 = 7.",
+      "workedSolution": "The two groups contain 1 and 1. The matching addition sentence is 1 + 1 = 2.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3068,23 +3068,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "single_choice",
-      "prompt": "At the museum tray, an exhibit labels two collections with 2 and 5 items. Which equation gives the total number displayed?",
+      "prompt": "A display at the sports equipment shelf during the school garden shows two collections of 1 and 2 items. Which equation could find the total?",
       "options": [
         {
           "id": "a",
-          "label": "2 + 5 = 7"
+          "label": "1 + 2 = 3"
         },
         {
           "id": "b",
-          "label": "2 + 6 = 8"
+          "label": "1 + 3 = 4"
         },
         {
           "id": "c",
-          "label": "3 + 5 = 8"
+          "label": "1 + 1 = 2"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 2 and 5. The matching addition sentence is 2 + 5 = 7.",
+      "workedSolution": "The two groups contain 1 and 2. The matching addition sentence is 1 + 2 = 3.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3136,23 +3136,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "single_choice",
-      "prompt": "At the library return box, an exhibit labels two collections with 5 and 2 items. Which equation gives the total number displayed?",
+      "prompt": "A display at the garden basket during the school garden shows two collections of 1 and 3 items. Which equation could find the total?",
       "options": [
         {
           "id": "a",
-          "label": "5 + 2 = 7"
+          "label": "1 + 3 = 4"
         },
         {
           "id": "b",
-          "label": "5 + 3 = 8"
+          "label": "1 + 4 = 5"
         },
         {
           "id": "c",
-          "label": "6 + 2 = 8"
+          "label": "1 + 2 = 3"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 5 and 2. The matching addition sentence is 5 + 2 = 7.",
+      "workedSolution": "The two groups contain 1 and 3. The matching addition sentence is 1 + 3 = 4.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3204,23 +3204,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "single_choice",
-      "prompt": "At the sports equipment shelf, an exhibit labels two collections with 3 and 4 items. Which equation gives the total number displayed?",
+      "prompt": "A display at the toy shop display during the school garden shows two collections of 1 and 4 items. Which equation could find the total?",
       "options": [
         {
           "id": "a",
-          "label": "3 + 4 = 7"
+          "label": "1 + 4 = 5"
         },
         {
           "id": "b",
-          "label": "3 + 5 = 8"
+          "label": "1 + 5 = 6"
         },
         {
           "id": "c",
-          "label": "4 + 4 = 8"
+          "label": "1 + 3 = 4"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 3 and 4. The matching addition sentence is 3 + 4 = 7.",
+      "workedSolution": "The two groups contain 1 and 4. The matching addition sentence is 1 + 4 = 5.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3272,10 +3272,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "At the toy shop display, a game marker is on space 4 and moves 1 spaces forward. Which space does it reach?",
+      "prompt": "A board-game token at the museum tray starts on space 1 and moves 5 spaces forward. Which space does it reach?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Start at 4 and move forward 1 steps. You land on 5.",
+      "answer": "6",
+      "workedSolution": "Start at 1 and move forward 5 steps. You land on 6.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3284,7 +3284,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3327,10 +3327,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "At the museum tray, a game marker is on space 2 and moves 3 spaces forward. Which space does it reach?",
+      "prompt": "A board-game token at the library return box starts on space 1 and moves 6 spaces forward. Which space does it reach?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Start at 2 and move forward 3 steps. You land on 5.",
+      "answer": "7",
+      "workedSolution": "Start at 1 and move forward 6 steps. You land on 7.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3339,7 +3339,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3382,10 +3382,120 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "At the library return box, a game marker is on space 5 and moves 5 spaces forward. Which space does it reach?",
+      "prompt": "A board-game token at the sports equipment shelf starts on space 1 and moves 7 spaces forward. Which space does it reach?",
+      "options": [],
+      "answer": "8",
+      "workedSolution": "Start at 1 and move forward 7 steps. You land on 8.",
+      "hintLadder": {
+        "L0": "Identify the two groups or the starting amount and the amount added.",
+        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
+        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
+        "L3": "Check that the two parts have been combined and that the total answers the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "8",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_addition"
+      ],
+      "representation": "forward number-line jumps",
+      "distinctnessNote": "Uses forward movement to represent adding on.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of addition as joining and adding on",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
+      "questionId": "draft_p1_addconcept_l03_tr_19",
+      "variantFamilyId": "vf_p1_addconcept_l03_tr_19",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
+      "format": "numeric_input",
+      "prompt": "A board-game token at the garden basket starts on space 1 and moves 8 spaces forward. Which space does it reach?",
+      "options": [],
+      "answer": "9",
+      "workedSolution": "Start at 1 and move forward 8 steps. You land on 9.",
+      "hintLadder": {
+        "L0": "Identify the two groups or the starting amount and the amount added.",
+        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
+        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
+        "L3": "Check that the two parts have been combined and that the total answers the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "9",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_addition"
+      ],
+      "representation": "forward number-line jumps",
+      "distinctnessNote": "Uses forward movement to represent adding on.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of addition as joining and adding on",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
+      "questionId": "draft_p1_addconcept_l03_tr_20",
+      "variantFamilyId": "vf_p1_addconcept_l03_tr_20",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
+      "format": "numeric_input",
+      "prompt": "A board-game token at the toy shop display starts on space 1 and moves 9 spaces forward. Which space does it reach?",
       "options": [],
       "answer": "10",
-      "workedSolution": "Start at 5 and move forward 5 steps. You land on 10.",
+      "workedSolution": "Start at 1 and move forward 9 steps. You land on 10.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3432,125 +3542,15 @@
       "difficultyLevel": 3,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
-      "questionId": "draft_p1_addconcept_l03_tr_19",
-      "variantFamilyId": "vf_p1_addconcept_l03_tr_19",
-      "purpose": "transfer",
-      "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
-      "format": "numeric_input",
-      "prompt": "At the sports equipment shelf, a game marker is on space 3 and moves 2 spaces forward. Which space does it reach?",
-      "options": [],
-      "answer": "5",
-      "workedSolution": "Start at 3 and move forward 2 steps. You land on 5.",
-      "hintLadder": {
-        "L0": "Identify the two groups or the starting amount and the amount added.",
-        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
-        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
-        "L3": "Check that the two parts have been combined and that the total answers the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "number_line_addition"
-      ],
-      "representation": "forward number-line jumps",
-      "distinctnessNote": "Uses forward movement to represent adding on.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of addition as joining and adding on",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
-      "questionId": "draft_p1_addconcept_l03_tr_20",
-      "variantFamilyId": "vf_p1_addconcept_l03_tr_20",
-      "purpose": "transfer",
-      "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
-      "format": "numeric_input",
-      "prompt": "At the garden basket, a game marker is on space 1 and moves 4 spaces forward. Which space does it reach?",
-      "options": [],
-      "answer": "5",
-      "workedSolution": "Start at 1 and move forward 4 steps. You land on 5.",
-      "hintLadder": {
-        "L0": "Identify the two groups or the starting amount and the amount added.",
-        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
-        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
-        "L3": "Check that the two parts have been combined and that the total answers the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "number_line_addition"
-      ],
-      "representation": "forward number-line jumps",
-      "distinctnessNote": "Uses forward movement to represent adding on.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of addition as joining and adding on",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
       "questionId": "draft_p1_addconcept_l03_rc_01",
       "variantFamilyId": "vf_p1_addconcept_l03_rc_01",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 4 yellow beads and 2 green beads at classroom collection. How many are there altogether?",
+      "prompt": "Recall the total when a collection in the school garden joins 0 yellow beads with 1 green beads. How many items are there now?",
       "options": [],
-      "answer": "6",
-      "workedSolution": "4 + 2 = 6. Joining the two groups gives 6 objects.",
+      "answer": "1",
+      "workedSolution": "0 + 1 = 1. Joining the two groups gives 1.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3559,7 +3559,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
+        "canonicalAnswer": "1",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3602,10 +3602,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 2 toy cars and 4 toy buses at picture-card box. How many are there altogether?",
+      "prompt": "Recall the total when a collection in the school garden joins 0 toy cars with 2 toy buses. How many items are there now?",
       "options": [],
-      "answer": "6",
-      "workedSolution": "2 + 4 = 6. Joining the two groups gives 6 objects.",
+      "answer": "2",
+      "workedSolution": "0 + 2 = 2. Joining the two groups gives 2.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3614,7 +3614,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3657,10 +3657,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 5 story books and 1 picture books at craft table. How many are there altogether?",
+      "prompt": "Recall the total when a collection in the school garden joins 0 story books with 3 picture books. How many items are there now?",
       "options": [],
-      "answer": "6",
-      "workedSolution": "5 + 1 = 6. Joining the two groups gives 6 objects.",
+      "answer": "3",
+      "workedSolution": "0 + 3 = 3. Joining the two groups gives 3.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3669,7 +3669,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3712,10 +3712,65 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 3 red flowers and 2 white flowers at reading corner. How many are there altogether?",
+      "prompt": "Recall the total when a collection in the school garden joins 0 red flowers with 4 white flowers. How many items are there now?",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "0 + 4 = 4. Joining the two groups gives 4.",
+      "hintLadder": {
+        "L0": "Identify the two groups or the starting amount and the amount added.",
+        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
+        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
+        "L3": "Check that the two parts have been combined and that the total answers the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "joining_addition"
+      ],
+      "representation": "two-group story",
+      "distinctnessNote": "Finds the total when two separate groups are joined.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of addition as joining and adding on",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
+      "questionId": "draft_p1_addconcept_l03_rc_05",
+      "variantFamilyId": "vf_p1_addconcept_l03_rc_05",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Recall the total when a collection in the school garden joins 0 wooden blocks with 5 plastic blocks. How many items are there now?",
       "options": [],
       "answer": "5",
-      "workedSolution": "3 + 2 = 5. Joining the two groups gives 5 objects.",
+      "workedSolution": "0 + 5 = 5. Joining the two groups gives 5.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3762,15 +3817,15 @@
       "difficultyLevel": 3,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
-      "questionId": "draft_p1_addconcept_l03_rc_05",
-      "variantFamilyId": "vf_p1_addconcept_l03_rc_05",
+      "questionId": "draft_p1_addconcept_l03_rc_06",
+      "variantFamilyId": "vf_p1_addconcept_l03_rc_06",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 1 wooden blocks and 5 plastic blocks at game shelf. How many are there altogether?",
+      "prompt": "A collection in the school garden grows from 0 yellow beads by adding 6 more green beads. What is its new total?",
       "options": [],
       "answer": "6",
-      "workedSolution": "1 + 5 = 6. Joining the two groups gives 6 objects.",
+      "workedSolution": "Start with 0. Add 6 more: 0 + 6 = 6.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3780,61 +3835,6 @@
       "evaluator": {
         "type": "deterministic_numeric",
         "canonicalAnswer": "6",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "joining_addition"
-      ],
-      "representation": "two-group story",
-      "distinctnessNote": "Finds the total when two separate groups are joined.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of addition as joining and adding on",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
-      "questionId": "draft_p1_addconcept_l03_rc_06",
-      "variantFamilyId": "vf_p1_addconcept_l03_rc_06",
-      "purpose": "retention_check",
-      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Picture-card box has 2 red flowers. 2 more white flowers are added. How many are there now?",
-      "options": [],
-      "answer": "4",
-      "workedSolution": "Start with 2. Add 2 more: 2 + 2 = 4.",
-      "hintLadder": {
-        "L0": "Identify the two groups or the starting amount and the amount added.",
-        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
-        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
-        "L3": "Check that the two parts have been combined and that the total answers the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3877,10 +3877,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Craft table has 5 wooden blocks. 4 more plastic blocks are added. How many are there now?",
+      "prompt": "A collection in the school garden grows from 0 toy cars by adding 7 more toy buses. What is its new total?",
       "options": [],
-      "answer": "9",
-      "workedSolution": "Start with 5. Add 4 more: 5 + 4 = 9.",
+      "answer": "7",
+      "workedSolution": "Start with 0. Add 7 more: 0 + 7 = 7.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3889,7 +3889,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "9",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3932,10 +3932,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Reading corner has 3 star stickers. 1 more moon stickers are added. How many are there now?",
+      "prompt": "A collection in the school garden grows from 0 story books by adding 8 more picture books. What is its new total?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Start with 3. Add 1 more: 3 + 1 = 4.",
+      "answer": "8",
+      "workedSolution": "Start with 0. Add 8 more: 0 + 8 = 8.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3944,7 +3944,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3987,65 +3987,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Game shelf has 1 blue marbles. 3 more green marbles are added. How many are there now?",
-      "options": [],
-      "answer": "4",
-      "workedSolution": "Start with 1. Add 3 more: 1 + 3 = 4.",
-      "hintLadder": {
-        "L0": "Identify the two groups or the starting amount and the amount added.",
-        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
-        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
-        "L3": "Check that the two parts have been combined and that the total answers the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "adding_on"
-      ],
-      "representation": "adding-on story",
-      "distinctnessNote": "Finds the new total after an amount is added to a starting quantity.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of addition as joining and adding on",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
-      "questionId": "draft_p1_addconcept_l03_rc_10",
-      "variantFamilyId": "vf_p1_addconcept_l03_rc_10",
-      "purpose": "retention_check",
-      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Classroom collection has 4 red counters. 5 more blue counters are added. How many are there now?",
+      "prompt": "A collection in the school garden grows from 0 red flowers by adding 9 more white flowers. What is its new total?",
       "options": [],
       "answer": "9",
-      "workedSolution": "Start with 4. Add 5 more: 4 + 5 = 9.",
+      "workedSolution": "Start with 0. Add 9 more: 0 + 9 = 9.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4092,28 +4037,83 @@
       "difficultyLevel": 3,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
+      "questionId": "draft_p1_addconcept_l03_rc_10",
+      "variantFamilyId": "vf_p1_addconcept_l03_rc_10",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A collection in the school garden grows from 0 wooden blocks by adding 10 more plastic blocks. What is its new total?",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "Start with 0. Add 10 more: 0 + 10 = 10.",
+      "hintLadder": {
+        "L0": "Identify the two groups or the starting amount and the amount added.",
+        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
+        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
+        "L3": "Check that the two parts have been combined and that the total answers the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "adding_on"
+      ],
+      "representation": "adding-on story",
+      "distinctnessNote": "Finds the new total after an amount is added to a starting quantity.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of addition as joining and adding on",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 addition concept level 3: Connects small joining and adding-on stories to addition language and symbols.",
       "questionId": "draft_p1_addconcept_l03_rc_11",
       "variantFamilyId": "vf_p1_addconcept_l03_rc_11",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall how addition combines two groups. Which equation represents 1 items joined with 1 items?",
+      "prompt": "Recall how addition combines groups: which number sentence shows 1 items joined with 0 items?",
       "options": [
         {
           "id": "a",
-          "label": "1 + 1 = 2"
+          "label": "1 + 0 = 1"
         },
         {
           "id": "b",
-          "label": "1 + 2 = 3"
+          "label": "1 + 1 = 2"
         },
         {
           "id": "c",
-          "label": "2 + 1 = 3"
+          "label": "2 + 0 = 2"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 1 and 1. The matching addition sentence is 1 + 1 = 2.",
+      "workedSolution": "The two groups contain 1 and 0. The matching addition sentence is 1 + 0 = 1.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4165,23 +4165,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall how addition combines two groups. Which equation represents 4 items joined with 3 items?",
+      "prompt": "Recall how addition combines groups: which number sentence shows 1 items joined with 1 items?",
       "options": [
         {
           "id": "a",
-          "label": "4 + 3 = 7"
+          "label": "1 + 1 = 2"
         },
         {
           "id": "b",
-          "label": "4 + 4 = 8"
+          "label": "1 + 2 = 3"
         },
         {
           "id": "c",
-          "label": "5 + 3 = 8"
+          "label": "1 + 0 = 1"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 4 and 3. The matching addition sentence is 4 + 3 = 7.",
+      "workedSolution": "The two groups contain 1 and 1. The matching addition sentence is 1 + 1 = 2.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4233,23 +4233,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall how addition combines two groups. Which equation represents 2 items joined with 5 items?",
+      "prompt": "Recall how addition combines groups: which number sentence shows 1 items joined with 2 items?",
       "options": [
         {
           "id": "a",
-          "label": "2 + 5 = 7"
+          "label": "1 + 2 = 3"
         },
         {
           "id": "b",
-          "label": "2 + 6 = 8"
+          "label": "1 + 3 = 4"
         },
         {
           "id": "c",
-          "label": "3 + 5 = 8"
+          "label": "1 + 1 = 2"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 2 and 5. The matching addition sentence is 2 + 5 = 7.",
+      "workedSolution": "The two groups contain 1 and 2. The matching addition sentence is 1 + 2 = 3.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4301,23 +4301,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall how addition combines two groups. Which equation represents 5 items joined with 2 items?",
+      "prompt": "Recall how addition combines groups: which number sentence shows 1 items joined with 3 items?",
       "options": [
         {
           "id": "a",
-          "label": "5 + 2 = 7"
+          "label": "1 + 3 = 4"
         },
         {
           "id": "b",
-          "label": "5 + 3 = 8"
+          "label": "1 + 4 = 5"
         },
         {
           "id": "c",
-          "label": "6 + 2 = 8"
+          "label": "1 + 2 = 3"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 5 and 2. The matching addition sentence is 5 + 2 = 7.",
+      "workedSolution": "The two groups contain 1 and 3. The matching addition sentence is 1 + 3 = 4.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4369,23 +4369,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall how addition combines two groups. Which equation represents 3 items joined with 4 items?",
+      "prompt": "Recall how addition combines groups: which number sentence shows 1 items joined with 4 items?",
       "options": [
         {
           "id": "a",
-          "label": "3 + 4 = 7"
+          "label": "1 + 4 = 5"
         },
         {
           "id": "b",
-          "label": "3 + 5 = 8"
+          "label": "1 + 5 = 6"
         },
         {
           "id": "c",
-          "label": "4 + 4 = 8"
+          "label": "1 + 3 = 4"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 3 and 4. The matching addition sentence is 3 + 4 = 7.",
+      "workedSolution": "The two groups contain 1 and 4. The matching addition sentence is 1 + 4 = 5.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4437,10 +4437,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Without a picture, work out the landing number when you start at 4 and count forward 1 ones.",
+      "prompt": "Without looking at a number line, work out the result of counting forward 5 ones from 1 during the school garden.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Start at 4 and move forward 1 steps. You land on 5.",
+      "answer": "6",
+      "workedSolution": "Start at 1 and move forward 5 steps. You land on 6.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4449,7 +4449,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4492,10 +4492,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Without a picture, work out the landing number when you start at 2 and count forward 3 ones.",
+      "prompt": "Without looking at a number line, work out the result of counting forward 6 ones from 1 during the school garden.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Start at 2 and move forward 3 steps. You land on 5.",
+      "answer": "7",
+      "workedSolution": "Start at 1 and move forward 6 steps. You land on 7.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4504,7 +4504,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4547,10 +4547,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Without a picture, work out the landing number when you start at 5 and count forward 5 ones.",
+      "prompt": "Without looking at a number line, work out the result of counting forward 7 ones from 1 during the school garden.",
       "options": [],
-      "answer": "10",
-      "workedSolution": "Start at 5 and move forward 5 steps. You land on 10.",
+      "answer": "8",
+      "workedSolution": "Start at 1 and move forward 7 steps. You land on 8.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4559,7 +4559,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4602,10 +4602,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Without a picture, work out the landing number when you start at 3 and count forward 2 ones.",
+      "prompt": "Without looking at a number line, work out the result of counting forward 8 ones from 1 during the school garden.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Start at 3 and move forward 2 steps. You land on 5.",
+      "answer": "9",
+      "workedSolution": "Start at 1 and move forward 8 steps. You land on 9.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4614,7 +4614,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4657,10 +4657,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Without a picture, work out the landing number when you start at 1 and count forward 4 ones.",
+      "prompt": "Without looking at a number line, work out the result of counting forward 9 ones from 1 during the school garden.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Start at 1 and move forward 4 steps. You land on 5.",
+      "answer": "10",
+      "workedSolution": "Start at 1 and move forward 9 steps. You land on 10.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4669,7 +4669,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
