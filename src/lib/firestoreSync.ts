@@ -379,7 +379,7 @@ export async function loadCloudLearningSession(
       updatedAt,
     };
   } catch (error) {
-    handleFirestoreError(error, OperationType.READ, path);
+    handleFirestoreError(error, OperationType.LIST, path);
   }
 }
 
