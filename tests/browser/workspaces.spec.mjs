@@ -179,8 +179,8 @@ test.describe('diagnostic to provisional SLP and next activity', () => {
     await expect(page.locator('form:visible').first()).toBeVisible();
 
     for (let index = 0; index < 8; index += 1) {
-      const form = page.locator('form:visible').first();
-      if (await page.locator('form:visible').count() === 0) break;
+      const form = page.locator('[data-testid="diagnostic-question-form"]:visible').first();
+      if (await page.locator('[data-testid="diagnostic-question-form"]:visible').count() === 0) break;
 
       const numericInput = form.locator('#diag-input:visible');
       const fractionNumerator = form.locator('#diag-num:visible');
@@ -200,24 +200,22 @@ test.describe('diagnostic to provisional SLP and next activity', () => {
         if (await visibleOption.isVisible().catch(() => false)) {
           await visibleOption.click();
         } else {
-          await expect.poll(async () => ({
-            numeric: await numericInput.isVisible().catch(() => false),
-            fraction: await fractionNumerator.isVisible().catch(() => false),
-            generic: await genericInputs.first().isVisible().catch(() => false),
-            option: await visibleOption.isVisible().catch(() => false),
-          }), { timeout: 5000 }).not.toEqual({
-            numeric: false, fraction: false, generic: false, option: false,
-          });
-          if (await numericInput.isVisible().catch(() => false)) {
-            await numericInput.fill('1');
-          } else if (await fractionNumerator.isVisible().catch(() => false)) {
-            await fractionNumerator.fill('1');
-            await form.locator('#diag-den:visible').fill('2');
-          } else if (await genericInputs.first().isVisible().catch(() => false)) {
-            await genericInputs.first().fill('1');
-          } else {
-            await visibleOption.click();
-          }
+          const details = await form.evaluate((element) => ({
+            questionId: element.getAttribute('data-question-id'),
+            format: element.getAttribute('data-question-format'),
+            text: element.innerText,
+            inputs: Array.from(element.querySelectorAll('input')).map((input) => ({
+              type: input.type,
+              id: input.id,
+              visible: Boolean(input.getClientRects().length),
+            })),
+            buttons: Array.from(element.querySelectorAll('button')).map((button) => ({
+              type: button.type,
+              text: button.innerText,
+              visible: Boolean(button.getClientRects().length),
+            })),
+          }));
+          throw new Error(`Diagnostic question has no answer control: ${JSON.stringify(details)}`);
         }
       }
 
