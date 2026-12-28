@@ -307,6 +307,94 @@ export async function saveCloudParentPreferences(
   }
 }
 
+function mapLearningSessionSnapshot(
+  sessionId: string,
+  data: Record<string, any>,
+  updatedAt: string,
+): LearningSession {
+  const diagnosticAnswers =
+    data.diagnosticAnswers && typeof data.diagnosticAnswers === 'object'
+      ? data.diagnosticAnswers as LearningSession['diagnosticAnswers']
+      : {};
+  const diagnosticTaskRefs = Array.isArray(data.diagnosticTaskRefs)
+    ? data.diagnosticTaskRefs.slice(0, 20).filter((ref: any) =>
+        ref &&
+        typeof ref.questionId === 'string' &&
+        typeof ref.taskVersionId === 'string' &&
+        typeof ref.objectiveId === 'string' &&
+        (ref.stage === 'broad' || ref.stage === 'targeted'),
+      ).map((ref: any) => ({
+        questionId: ref.questionId.slice(0, 120),
+        taskVersionId: ref.taskVersionId.slice(0, 120),
+        objectiveId: ref.objectiveId.slice(0, 80),
+        stage: ref.stage as 'broad' | 'targeted',
+      }))
+    : undefined;
+  const safeStringArray = (value: unknown, max: number, length: number): string[] =>
+    Array.isArray(value)
+      ? value.slice(0, max).filter((item): item is string => typeof item === 'string').map((item) => item.slice(0, length))
+      : [];
+  const revealedHints = Array.isArray(data.revealedHints)
+    ? data.revealedHints.slice(0, 4).filter((hint: any) =>
+        hint &&
+        Number.isInteger(hint.level) &&
+        hint.level >= 0 &&
+        hint.level <= 3 &&
+        typeof hint.text === 'string',
+      ).map((hint: any) => ({
+        level: hint.level as 0 | 1 | 2 | 3,
+        text: hint.text.slice(0, 500),
+        wasFallback: Boolean(hint.wasFallback),
+      }))
+    : undefined;
+  const result = data.sessionResult && typeof data.sessionResult === 'object'
+    ? data.sessionResult as LearningSession['sessionResult']
+    : undefined;
+  const validResult = result &&
+    ['correct', 'incorrect', 'skipped', 'partial'].includes(result.outcome) &&
+    typeof result.feedback === 'string' &&
+    typeof result.detailNote === 'string' &&
+    typeof result.summaryLine === 'string'
+    ? {
+        outcome: result.outcome,
+        feedback: result.feedback.slice(0, 1000),
+        detailNote: result.detailNote.slice(0, 1000),
+        summaryLine: result.summaryLine.slice(0, 1000),
+        correctOptionId: typeof result.correctOptionId === 'string' ? result.correctOptionId.slice(0, 120) : null,
+      }
+    : undefined;
+
+  return {
+    sessionId,
+    learnerId: String(data.learnerId ?? ''),
+    sessionType: data.sessionType,
+    objectiveId: typeof data.objectiveId === 'string' && data.objectiveId ? data.objectiveId : undefined,
+    stage: data.stage,
+    status: data.status,
+    currentIndex: clampNumber(data.currentIndex, 0, 200),
+    draftInput: typeof data.draftInput === 'string' ? data.draftInput.slice(0, 2000) : '',
+    hintsRevealed: clampNumber(data.hintsRevealed ?? 0, 0, 10),
+    diagnosticAnswers,
+    diagnosticTaskRefs,
+    activeQuestionId: typeof data.activeQuestionId === 'string' && data.activeQuestionId ? data.activeQuestionId.slice(0, 120) : undefined,
+    activeTaskVersionId: typeof data.activeTaskVersionId === 'string' && data.activeTaskVersionId ? data.activeTaskVersionId.slice(0, 120) : undefined,
+    sessionExposedQuestionIds: safeStringArray(data.sessionExposedQuestionIds, 100, 120),
+    sessionVariantFamilyIds: safeStringArray(data.sessionVariantFamilyIds, 100, 120),
+    sessionFormats: safeStringArray(data.sessionFormats, 100, 40),
+    retries: clampNumber(data.retries ?? 0, 0, 100),
+    uncertaintyCount: clampNumber(data.uncertaintyCount ?? 0, 0, 100),
+    deliveredAt: typeof data.deliveredAt === 'string' ? data.deliveredAt.slice(0, 40) : undefined,
+    showBreakPrompt: Boolean(data.showBreakPrompt),
+    revealedHints,
+    practisedCount: clampNumber(data.practisedCount ?? 0, 0, 200),
+    independentTriesCount: clampNumber(data.independentTriesCount ?? 0, 0, 200),
+    skippedCount: clampNumber(data.skippedCount ?? 0, 0, 200),
+    sessionResult: validResult,
+    startedAt: typeof data.startedAt === 'string' ? data.startedAt : updatedAt,
+    updatedAt,
+  };
+}
+
 export async function saveCloudLearningSession(
   uidRaw: string,
   session: LearningSession,
@@ -324,8 +412,25 @@ export async function saveCloudLearningSession(
       },
     ]),
   );
+  const diagnosticTaskRefs = (session.diagnosticTaskRefs ?? []).slice(0, 20).map((ref) => ({
+    questionId: clampText(ref.questionId, 120),
+    taskVersionId: clampText(ref.taskVersionId, 120),
+    objectiveId: clampText(ref.objectiveId, 80),
+    stage: ref.stage,
+  }));
+  const sessionResult = session.sessionResult
+    ? {
+        outcome: session.sessionResult.outcome,
+        feedback: clampText(session.sessionResult.feedback, 1000),
+        detailNote: clampText(session.sessionResult.detailNote, 1000),
+        summaryLine: clampText(session.sessionResult.summaryLine, 1000),
+        correctOptionId: session.sessionResult.correctOptionId
+          ? clampText(session.sessionResult.correctOptionId, 120)
+          : null,
+      }
+    : undefined;
   try {
-    await setDoc(doc(db, 'learningSessions', sessionId), {
+    const sessionData: Record<string, unknown> = {
       sessionId,
       ownerId: uid,
       learnerId: sanitizeId(session.learnerId, 'learner'),
@@ -337,9 +442,29 @@ export async function saveCloudLearningSession(
       draftInput: clampText(session.draftInput ?? '', 2000),
       hintsRevealed: clampNumber(session.hintsRevealed ?? 0, 0, 10),
       diagnosticAnswers,
+      diagnosticTaskRefs,
+      activeQuestionId: clampText(session.activeQuestionId ?? '', 120),
+      activeTaskVersionId: clampText(session.activeTaskVersionId ?? '', 120),
+      sessionExposedQuestionIds: (session.sessionExposedQuestionIds ?? []).slice(0, 100).map((id) => clampText(id, 120)),
+      sessionVariantFamilyIds: (session.sessionVariantFamilyIds ?? []).slice(0, 100).map((id) => clampText(id, 120)),
+      sessionFormats: (session.sessionFormats ?? []).slice(0, 100).map((format) => clampText(format, 40)),
+      retries: clampNumber(session.retries ?? 0, 0, 100),
+      uncertaintyCount: clampNumber(session.uncertaintyCount ?? 0, 0, 100),
+      deliveredAt: clampText(session.deliveredAt ?? '', 40),
+      showBreakPrompt: Boolean(session.showBreakPrompt),
+      revealedHints: (session.revealedHints ?? []).slice(0, 4).map((hint) => ({
+        level: clampNumber(hint.level, 0, 3),
+        text: clampText(hint.text, 500),
+        wasFallback: Boolean(hint.wasFallback),
+      })),
+      practisedCount: clampNumber(session.practisedCount ?? 0, 0, 200),
+      independentTriesCount: clampNumber(session.independentTriesCount ?? 0, 0, 200),
+      skippedCount: clampNumber(session.skippedCount ?? 0, 0, 200),
       startedAt: clampText(session.startedAt, 40),
       updatedAt: serverTimestamp(),
-    });
+    };
+    if (sessionResult) sessionData.sessionResult = sessionResult;
+    await setDoc(doc(db, 'learningSessions', sessionId), sessionData);
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, path);
   }
@@ -357,27 +482,10 @@ export async function loadCloudLearningSession(
     if (!snapshot.exists()) return null;
     const data = snapshot.data();
     if (data.ownerId !== uid) return null;
-    const diagnosticAnswers =
-      data.diagnosticAnswers && typeof data.diagnosticAnswers === 'object'
-        ? data.diagnosticAnswers as LearningSession['diagnosticAnswers']
-        : {};
     const updatedAt = data.updatedAt?.toDate
       ? data.updatedAt.toDate().toISOString()
       : new Date().toISOString();
-    return {
-      sessionId,
-      learnerId: String(data.learnerId),
-      sessionType: data.sessionType,
-      objectiveId: typeof data.objectiveId === 'string' && data.objectiveId ? data.objectiveId : undefined,
-      stage: data.stage,
-      status: data.status,
-      currentIndex: clampNumber(data.currentIndex, 0, 200),
-      draftInput: typeof data.draftInput === 'string' ? data.draftInput.slice(0, 2000) : '',
-      hintsRevealed: clampNumber(data.hintsRevealed ?? 0, 0, 10),
-      diagnosticAnswers,
-      startedAt: typeof data.startedAt === 'string' ? data.startedAt : updatedAt,
-      updatedAt,
-    };
+    return mapLearningSessionSnapshot(sessionId, data, updatedAt);
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
   }
@@ -409,23 +517,10 @@ export async function loadCloudPausedSessions(
       const updatedAt = data.updatedAt?.toDate
         ? data.updatedAt.toDate().toISOString()
         : new Date().toISOString();
-      const diagnosticAnswers =
-        data.diagnosticAnswers && typeof data.diagnosticAnswers === 'object'
-          ? data.diagnosticAnswers as LearningSession['diagnosticAnswers']
-          : {};
       sessions.push({
-        sessionId: docSnap.id,
+        ...mapLearningSessionSnapshot(docSnap.id, data, updatedAt),
         learnerId,
-        sessionType: data.sessionType,
-        objectiveId: typeof data.objectiveId === 'string' && data.objectiveId ? data.objectiveId : undefined,
-        stage: data.stage as LearningSession['stage'],
         status: 'paused',
-        currentIndex: clampNumber(data.currentIndex, 0, 200),
-        draftInput: typeof data.draftInput === 'string' ? data.draftInput.slice(0, 2000) : '',
-        hintsRevealed: clampNumber(data.hintsRevealed ?? 0, 0, 10),
-        diagnosticAnswers,
-        startedAt: typeof data.startedAt === 'string' ? data.startedAt : updatedAt,
-        updatedAt,
       });
     });
     return sessions.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 12);

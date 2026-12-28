@@ -10,12 +10,14 @@ import { NEW_SYLLABUS_OBJECTIVES_2025 } from '../server/data/syllabusLessons2025
 import { DEFAULT_ADAPTIVE_CONFIG } from '../src/data/syntheticSeeds';
 import {
   evaluateEvidenceCriteria,
+  restoreDiagnosticItems,
   runRecommendationPipeline,
   studentFacingStateLabel,
   updateObjectiveLearningState,
 } from '../src/lib/adaptiveEngine';
 import { checkHintForAnswerLeak, runSafetyPreScreen } from '../src/lib/aiTutor';
 import { checkPrerequisiteCycles } from '../src/lib/curriculumValidation';
+import { defaultQuestionRepository, type QuestionRepository } from '../src/lib/questionRepository';
 import {
   evaluateDeterministicAnswer,
   normalizeRatioString,
@@ -25,9 +27,17 @@ import {
 import type { EvaluatorSpec, LearningObjective, ObjectiveProgressRecord } from '../src/types/domain';
 
 let passed = 0;
+const pendingTests: Promise<void>[] = [];
 
-function test(name: string, fn: () => void): void {
-  fn();
+function test(name: string, fn: () => void | Promise<void>): void {
+  const result = fn();
+  if (result instanceof Promise) {
+    pendingTests.push(result.then(() => {
+      passed += 1;
+      console.log(`PASS  ${name}`);
+    }));
+    return;
+  }
   passed += 1;
   console.log(`PASS  ${name}`);
 }
@@ -637,4 +647,77 @@ test('syllabus: ALL 94 curriculum objectives pass deterministic math checks on c
   }
 });
 
+test('session recovery: diagnostic resumes the exact question IDs and order', async () => {
+  const eligible = defaultQuestionRepository.listEligibleSync();
+  assert.ok(eligible.length >= 2, 'Expected at least two published fallback questions');
+  const selected = eligible.slice(0, 2);
+  const refs = selected.map((question, index) => ({
+    questionId: question.questionId,
+    taskVersionId: question.taskVersionId,
+    objectiveId: question.objectiveId,
+    stage: index === 0 ? 'broad' as const : 'targeted' as const,
+  }));
+  const mockRepository = {
+    retrievePublishedQuestions: async ({ objectiveId }: { objectiveId?: string }) => ({
+      items: eligible.filter((question) => question.objectiveId === objectiveId),
+      totalMatched: eligible.filter((question) => question.objectiveId === objectiveId).length,
+      pageSize: 100,
+      nextCursor: null,
+      hasMore: false,
+      source: 'static_fallback' as const,
+    }),
+  } as unknown as QuestionRepository;
+
+  const restored = await restoreDiagnosticItems(
+    refs,
+    selected[0].level,
+    selected[0].pathway,
+    mockRepository,
+  );
+  assert.ok(restored);
+  assert.deepEqual(
+    restored.map((task) => task.question.questionId),
+    refs.map((ref) => ref.questionId),
+  );
+  assert.deepEqual(restored.map((task) => task.stage), ['broad', 'targeted']);
+});
+
+test('session recovery: diagnostic refuses a changed task version instead of substituting a question', async () => {
+  const eligible = defaultQuestionRepository.listEligibleSync();
+  const question = eligible[0];
+  const mockRepository = {
+    retrievePublishedQuestions: async ({ objectiveId }: { objectiveId?: string }) => ({
+      items: eligible.filter((item) => item.objectiveId === objectiveId),
+      totalMatched: eligible.filter((item) => item.objectiveId === objectiveId).length,
+      pageSize: 100,
+      nextCursor: null,
+      hasMore: false,
+      source: 'static_fallback' as const,
+    }),
+  } as unknown as QuestionRepository;
+  const restored = await restoreDiagnosticItems(
+    [{
+      questionId: question.questionId,
+      taskVersionId: 'deliberately-wrong-version',
+      objectiveId: question.objectiveId,
+      stage: 'broad',
+    }],
+    question.level,
+    question.pathway,
+    mockRepository,
+  );
+  assert.equal(restored, null);
+});
+
+test('session recovery: legacy diagnostic snapshots without exact task references are not restored', async () => {
+  const restored = await restoreDiagnosticItems(
+    undefined,
+    'P5',
+    'Standard',
+    defaultQuestionRepository,
+  );
+  assert.equal(restored, null);
+});
+
+await Promise.all(pendingTests);
 console.log(`\nALL ${passed} VERIFICATION CHECKS PASSED.`);

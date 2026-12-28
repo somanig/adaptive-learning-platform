@@ -579,6 +579,27 @@ export interface AttemptRecord {
 }
 
 // ---------- WS04 §12 / STU-11: Resumable Learning Session ----------
+export interface DiagnosticTaskReference {
+  questionId: string;
+  taskVersionId: string;
+  objectiveId: string;
+  stage: 'broad' | 'targeted';
+}
+
+export interface LearningSessionHint {
+  level: HintLevel;
+  text: string;
+  wasFallback: boolean;
+}
+
+export interface LearningSessionResult {
+  outcome: 'correct' | 'incorrect' | 'skipped' | 'partial';
+  feedback: string;
+  detailNote: string;
+  summaryLine: string;
+  correctOptionId: string | null;
+}
+
 export interface LearningSession {
   sessionId: string;
   learnerId: string;
@@ -590,6 +611,24 @@ export interface LearningSession {
   draftInput?: string;
   hintsRevealed?: number;
   diagnosticAnswers?: Record<string, { outcome: string; objectiveId: string; isSkipped: boolean }>;
+  // Exact immutable task identity/order for diagnostic recovery.
+  diagnosticTaskRefs?: DiagnosticTaskReference[];
+  // Exact current lesson question version; never silently re-select on resume.
+  activeQuestionId?: string;
+  activeTaskVersionId?: string;
+  // Session-local selection history prevents repeats after restoration.
+  sessionExposedQuestionIds?: string[];
+  sessionVariantFamilyIds?: string[];
+  sessionFormats?: string[];
+  retries?: number;
+  uncertaintyCount?: number;
+  deliveredAt?: string;
+  showBreakPrompt?: boolean;
+  revealedHints?: LearningSessionHint[];
+  practisedCount?: number;
+  independentTriesCount?: number;
+  skippedCount?: number;
+  sessionResult?: LearningSessionResult;
   startedAt: string;
   updatedAt: string;
 }

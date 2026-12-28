@@ -142,10 +142,16 @@ export const LessonPlayer: React.FC<Props> = ({
     initialStage === 'worked' ? pausedSession?.currentIndex ?? 0 : 0,
   );
 
-  const [sessionExposedQuestionIds, setSessionExposedQuestionIds] = useState<string[]>([]);
-  const [sessionVariantFamilies, setSessionVariantFamilies] = useState<string[]>([]);
-  const [sessionFormats, setSessionFormats] = useState<QuestionFormat[]>([]);
-  const [retries, setRetries] = useState(0);
+  const [sessionExposedQuestionIds, setSessionExposedQuestionIds] = useState<string[]>(
+    pausedSession?.sessionExposedQuestionIds ?? [],
+  );
+  const [sessionVariantFamilies, setSessionVariantFamilies] = useState<string[]>(
+    pausedSession?.sessionVariantFamilyIds ?? [],
+  );
+  const [sessionFormats, setSessionFormats] = useState<QuestionFormat[]>(
+    (pausedSession?.sessionFormats ?? []) as QuestionFormat[],
+  );
+  const [retries, setRetries] = useState(pausedSession?.retries ?? 0);
   const [submitting, setSubmitting] = useState(false);
 
   const [choiceVal, setChoiceVal] = useState(initDraft.choice);
@@ -156,8 +162,18 @@ export const LessonPlayer: React.FC<Props> = ({
 
   const [revealedHints, setRevealedHints] = useState<
     { level: HintLevel; text: string; wasFallback: boolean }[]
-  >([]);
+  >(pausedSession?.revealedHints ?? []);
   const [hintLoading, setHintLoading] = useState(false);
+  const [restoredQuestion, setRestoredQuestion] = useState<StudentDeliveredQuestion | null>(null);
+  const pausedQuestionStage = Boolean(
+    pausedSession &&
+    ['guided', 'independent', 'transfer', 'retention'].includes(pausedSession.stage),
+  );
+  const [useRestoredQuestion, setUseRestoredQuestion] = useState(pausedQuestionStage);
+  const [isRestoringQuestion, setIsRestoringQuestion] = useState(
+    Boolean(pausedQuestionStage && pausedSession?.activeQuestionId),
+  );
+  const [restoreError, setRestoreError] = useState<string | null>(null);
 
   const [submittedResult, setSubmittedResult] = useState<{
     outcome: 'correct' | 'incorrect' | 'skipped' | 'partial';
@@ -165,11 +181,13 @@ export const LessonPlayer: React.FC<Props> = ({
     detailNote: string;
     summaryLine: string;
     correctOptionId: string | null;
-  } | null>(null);
+  } | null>(pausedSession?.sessionResult ?? null);
 
-  const [practisedCount, setPractisedCount] = useState(0);
-  const [independentTriesCount, setIndependentTriesCount] = useState(0);
-  const [skippedCount, setSkippedCount] = useState(0);
+  const [practisedCount, setPractisedCount] = useState(pausedSession?.practisedCount ?? 0);
+  const [independentTriesCount, setIndependentTriesCount] = useState(
+    pausedSession?.independentTriesCount ?? 0,
+  );
+  const [skippedCount, setSkippedCount] = useState(pausedSession?.skippedCount ?? 0);
 
   const strandTheme = getStrandTheme(objective.strand);
 
@@ -193,6 +211,50 @@ export const LessonPlayer: React.FC<Props> = ({
       active = false;
     };
   }, [objective.id, objective.level, objective.pathway, repository]);
+
+  useEffect(() => {
+    if (!pausedSession) return;
+    const purpose = stageToPurpose(initialStage);
+    if (!purpose) return;
+    if (!pausedSession.activeQuestionId || !pausedSession.activeTaskVersionId) {
+      setRestoreError('This saved activity does not contain the exact question version needed to resume. You can safely start a fresh activity.');
+      setIsRestoringQuestion(false);
+      setUseRestoredQuestion(false);
+      return;
+    }
+
+    let active = true;
+    setIsRestoringQuestion(true);
+    void repository.retrievePublishedQuestions({
+      objectiveId: objective.id,
+      level: objective.level,
+      pathway: objective.pathway,
+      purpose,
+      limit: 100,
+    }).then((page) => {
+      if (!active) return;
+      const exactQuestion = page.items.find(
+        (question) =>
+          question.questionId === pausedSession.activeQuestionId &&
+          question.taskVersionId === pausedSession.activeTaskVersionId,
+      );
+      if (!exactQuestion) {
+        setRestoreError('The exact saved question version is no longer available. You can safely start a fresh activity.');
+        setUseRestoredQuestion(false);
+      } else {
+        setRestoredQuestion(exactQuestion);
+        setRestoreError(null);
+        setUseRestoredQuestion(true);
+      }
+      setIsRestoringQuestion(false);
+    }).catch(() => {
+      if (!active) return;
+      setRestoreError('We could not restore the exact saved question. You can safely start a fresh activity.');
+      setUseRestoredQuestion(false);
+      setIsRestoringQuestion(false);
+    });
+    return () => { active = false; };
+  }, [pausedSession?.sessionId, pausedSession?.activeQuestionId, pausedSession?.activeTaskVersionId, initialStage, objective.id, objective.level, objective.pathway, repository]);
 
   const stages: { id: LessonStage; label: string; short: string }[] = useMemo(() => {
     const base: { id: LessonStage; label: string; short: string }[] = [
@@ -247,6 +309,14 @@ export const LessonPlayer: React.FC<Props> = ({
 
   const activeQuestionSelection = useMemo(() => {
     if (!desiredPurpose) return null;
+    if (useRestoredQuestion) {
+      if (isRestoringQuestion || restoreError || !restoredQuestion) return null;
+      return {
+        question: restoredQuestion,
+        poolCoverage,
+        usedFallbackPurpose: false,
+      };
+    }
     if (
       initialQuestion &&
       initialQuestion.objectiveId === objective.id &&
@@ -272,6 +342,10 @@ export const LessonPlayer: React.FC<Props> = ({
     });
   }, [
     desiredPurpose,
+    useRestoredQuestion,
+    isRestoringQuestion,
+    restoreError,
+    restoredQuestion,
     initialQuestion,
     objective.id,
     objective.level,
@@ -307,6 +381,7 @@ export const LessonPlayer: React.FC<Props> = ({
   };
 
   const goToStage = (next: LessonStage) => {
+    setUseRestoredQuestion(false);
     resetItemState();
     setStage(next);
   };
@@ -329,6 +404,17 @@ export const LessonPlayer: React.FC<Props> = ({
       currentIndex: stage === 'worked' ? workedStepIndex : 0,
       draftInput: encodeCurrentDraft(activeQuestion),
       hintsRevealed: revealedHints.length,
+      activeQuestionId: activeQuestion?.questionId,
+      activeTaskVersionId: activeQuestion?.taskVersionId,
+      sessionExposedQuestionIds,
+      sessionVariantFamilyIds: sessionVariantFamilies,
+      sessionFormats,
+      retries,
+      revealedHints,
+      practisedCount,
+      independentTriesCount,
+      skippedCount,
+      sessionResult: submittedResult ?? undefined,
       startedAt,
       updatedAt: new Date().toISOString(),
     });
@@ -534,6 +620,7 @@ export const LessonPlayer: React.FC<Props> = ({
   }, [desiredPurpose, activeQuestion, sessionExposedQuestionIds, poolCoverage.questions]);
 
   const handleAdvanceAfterSubmit = () => {
+    setUseRestoredQuestion(false);
     if (activeQuestion) {
       setSessionExposedQuestionIds((prev) =>
         prev.includes(activeQuestion.questionId) ? prev : [...prev, activeQuestion.questionId],
@@ -575,6 +662,18 @@ export const LessonPlayer: React.FC<Props> = ({
 
   return (
     <div className="space-y-6">
+      {isRestoringQuestion ? (
+        <SurfaceCard tone="white" padding="lg" className="text-center">
+          <p className="text-sm text-[#4B5B70]">Restoring your exact saved question…</p>
+        </SurfaceCard>
+      ) : restoreError ? (
+        <SurfaceCard tone="peach" padding="lg" className="space-y-4 text-center">
+          <h2 className="font-display text-xl font-bold text-[#182230]">Let’s start a fresh activity</h2>
+          <p className="text-sm text-[#5E3011]">{restoreError} Your previous learning evidence remains saved.</p>
+          <WorkspaceButton variant="primary" onClick={onExit}>Return to my learning</WorkspaceButton>
+        </SurfaceCard>
+      ) : (
+      <>
       {/* Calm Navigation Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <WorkspaceButton variant="ghost" size="sm" onClick={onExit}>
@@ -1128,6 +1227,8 @@ export const LessonPlayer: React.FC<Props> = ({
             Back to my learning plan
           </WorkspaceButton>
         </SurfaceCard>
+      )}
+      </>
       )}
     </div>
   );

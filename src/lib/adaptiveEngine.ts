@@ -2,6 +2,7 @@ import { CURRICULUM_OBJECTIVES, getObjectiveById } from '../data/curriculum';
 import type {
   AdaptiveConfig,
   AdaptiveRecommendation,
+  DiagnosticTaskReference,
   EvaluationResult,
   EvidenceConfidence,
   EvidenceCriteriaStatus,
@@ -486,6 +487,53 @@ export async function selectDiagnosticItemsAsync(
     question: entry.question,
     stage: entry.stage,
   }));
+}
+
+/**
+ * Rehydrates a paused diagnostic from its exact published question IDs and task versions.
+ * Returns null rather than silently selecting a different question when any item is unavailable.
+ */
+export async function restoreDiagnosticItems(
+  refs: DiagnosticTaskReference[] | undefined,
+  _level: GradeLevel,
+  _pathway: Pathway,
+  repository: QuestionRepository = defaultQuestionRepository,
+): Promise<DiagnosticTaskSelection[] | null> {
+  if (!Array.isArray(refs) || refs.length === 0 || refs.length > 20) return null;
+
+  const restored: DiagnosticTaskSelection[] = [];
+  for (const ref of refs) {
+    if (
+      !ref ||
+      typeof ref.questionId !== 'string' ||
+      typeof ref.taskVersionId !== 'string' ||
+      typeof ref.objectiveId !== 'string' ||
+      (ref.stage !== 'broad' && ref.stage !== 'targeted')
+    ) return null;
+
+    const objective = getObjectiveById(ref.objectiveId);
+    if (!objective) return null;
+
+    const page = await repository.retrievePublishedQuestions({
+      objectiveId: ref.objectiveId,
+      limit: 100,
+    });
+    const question = page.items.find(
+      (item) =>
+        item.questionId === ref.questionId &&
+        item.taskVersionId === ref.taskVersionId &&
+        item.objectiveId === ref.objectiveId,
+    );
+    if (!question) return null;
+
+    restored.push({
+      objective,
+      item: toEvidencePracticeItemShell(question),
+      question,
+      stage: ref.stage,
+    });
+  }
+  return restored;
 }
 
 // ---------- WS06 §8: 9-Step Deterministic Recommendation Pipeline ----------
