@@ -157,3 +157,6 @@ The product is **not production-ready for real children** until independent priv
 
 
 **Additional session integrity correction (PR #46):** Firestore session writes now accept only the documented lesson/diagnostic stage values, rather than any arbitrary short string. A static security regression assertion covers this allowlist. This reduces malformed-state risk but does not replace emulator tests or exact restoration tests.
+
+
+**Client restoration guard (PR #46):** the client now ignores cloud sessions whose type, stage and status are not a recognised combination. Diagnostic sessions can restore only diagnostic stages; lesson sessions can restore only lesson stages. Pure validation tests cover valid and invalid combinations. This is a defensive guard, not proof of cross-device Firestore persistence.
