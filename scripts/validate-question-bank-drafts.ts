@@ -88,11 +88,15 @@ for (const file of collectJsonFiles(ROOT)) {
     if (question.curriculumReviewStatus !== 'pending' || question.mathematicsReviewStatus !== 'pending' || question.hintLeakReviewStatus !== 'pending') {
       fail(file, `Question ${question.questionId} has an invalid review state.`);
     }
+    const answerText = String(question.answer);
+    const isNumericAnswer = answerText.length > 0 && Number.isInteger(Number(answerText));
+    const promptNumberTokens = String(question.prompt).split(/[^0-9]+/).filter(Boolean);
     if ((question.purpose === 'guided_practice' || question.purpose === 'transfer') &&
-        /^\\d+$/.test(String(question.answer)) &&
-        !new RegExp(`(^|\\\\D)${String(question.answer)}(\\\\D|$)`).test(String(question.prompt))) {
+        isNumericAnswer &&
+        !promptNumberTokens.includes(answerText)) {
       for (const hintLevel of ['L0', 'L1', 'L2', 'L3']) {
-        if (new RegExp(`(^|\\\\D)${String(question.answer)}(\\\\D|$)`).test(question.hintLadder[hintLevel])) {
+        const hintNumberTokens = question.hintLadder[hintLevel].split(/[^0-9]+/).filter(Boolean);
+        if (hintNumberTokens.includes(answerText)) {
           fail(file, `Potential direct answer leak in ${hintLevel} hint for ${question.questionId}.`);
         }
       }
