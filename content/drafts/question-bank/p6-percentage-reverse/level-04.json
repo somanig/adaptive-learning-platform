@@ -253,10 +253,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "numeric_input",
-      "prompt": "Guided practice — recover the original whole: 240 is 40% of a quantity. What is the whole quantity?",
+      "prompt": "Guided practice — a library has lent out 240 books, which is 40% of its collection. How many books are in the full collection?",
       "options": [],
       "answer": "600",
-      "workedSolution": "40% of the whole is 240. One percent is 240 ÷ 40 = 6. The whole is 6 × 100 = 600.",
+      "workedSolution": "The 240 lent books represent 40% of the collection. One percent is 240 ÷ 40 = 6 books, so 100% is 6 × 100 = 600 books.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -267,7 +267,7 @@
         "type": "deterministic_numeric",
         "canonicalAnswer": "600",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "books"
       },
       "misconceptionTags": [
         "find_whole_from_part_and_percentage"
