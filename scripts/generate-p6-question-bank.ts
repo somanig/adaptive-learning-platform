@@ -3,7 +3,7 @@ import { join, relative } from 'node:path';
 import { CURRICULUM_OBJECTIVES } from '../server/data/curriculum';
 import { MOE_SYLLABUS_TOPICS } from '../src/data/moeSyllabus2025';
 import { SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG } from '../src/data/mathTopicCatalog';
-import type { LearningObjective, PracticeItem } from '../src/types/domain';
+import type { LearningObjective, PracticeItem, VisualModelType } from '../src/types/domain';
 import type { ConfidentialQuestionRecord, PublicQuestionRecord } from '../src/types/questionBank';
 import { buildCanonicalQuestionBundle, toPublicQuestion } from '../server/lib/questionBankValidator';
 
@@ -54,7 +54,7 @@ function makeObjective(topicId: string, questions: DraftQuestion[]): LearningObj
   const first = questions.find((q) => q.purpose === 'guided_practice')!;
   const answerOption = first.options.find((option) => option.id === first.answer);
   const focus = [...topic.learningFocus];
-  const visualType = topic.subStrand === 'Algebra' ? 'algebra_balance'
+  const visualType: VisualModelType = topic.subStrand === 'Algebra' ? 'algebra_balance'
     : topic.subStrand === 'Fractions' ? 'fraction_strips'
       : topic.subStrand === 'Ratio' ? 'ratio_scaler' : 'percent_grid';
   const visual = visualType === 'algebra_balance'
