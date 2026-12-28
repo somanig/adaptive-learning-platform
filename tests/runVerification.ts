@@ -257,6 +257,42 @@ test('slp: unresolved contradictory evidence prevents moderate or strong confide
   assert.equal(p.confidence, 'low');
 });
 
+test('slp: unrelated independent success does not clear a misconception hypothesis; explicit re-check can', () => {
+  let p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'guided',
+    correct: false,
+    hintsUsed: 0,
+    misconceptionCode: 'fraction_denominator_addition',
+    evidenceGroupId: 'misconception_observed',
+  });
+  assert.deepEqual(p.misconceptionTags, ['fraction_denominator_addition']);
+
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'unrelated_independent_success',
+  });
+  assert.deepEqual(p.misconceptionTags, ['fraction_denominator_addition']);
+  assert.equal(p.criteria.noUnresolvedContradiction, false);
+
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    resolvesMisconceptionCodes: ['fraction_denominator_addition'],
+    evidenceGroupId: 'targeted_misconception_recheck',
+  });
+  assert.deepEqual(p.misconceptionTags, []);
+  assert.equal(p.criteria.noUnresolvedContradiction, true);
+});
+
 test('slp: single correct diagnostic does not mark demonstrated_independently', () => {
   const p = updateObjectiveLearningState({
     existing: undefined,
@@ -495,6 +531,66 @@ test('pipeline: deterministic output includes provenance metadata', () => {
   assert.equal(rec.configVersion, DEFAULT_ADAPTIVE_CONFIG.configVersion);
   assert.equal(rec.slpAlgorithmVersion, DEFAULT_ADAPTIVE_CONFIG.slpAlgorithmVersion);
   assert.ok(rec.candidatesEvaluated >= 1);
+});
+
+test('pipeline: objective priority is not overridden by question-bank availability', () => {
+  const target = CURRICULUM_OBJECTIVES.find(
+    (obj) => obj.level === 'P5' && obj.pathway === 'Standard' && obj.commonMisconceptions.length > 0,
+  );
+  assert.ok(target, 'Expected a P5 Standard objective with a defined misconception');
+  const easierToServe = CURRICULUM_OBJECTIVES.find(
+    (obj) => obj.level === target.level && obj.pathway === target.pathway && obj.id !== target.id,
+  );
+  assert.ok(easierToServe, 'Expected a second objective in the same cohort');
+
+  const targetProgress = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: target.id,
+    mode: 'guided',
+    correct: false,
+    hintsUsed: 0,
+    misconceptionCode: target.commonMisconceptions[0].code,
+    evidenceGroupId: 'priority_misconception_group',
+  });
+
+  const coverageFor = (objectiveId: string) => ({
+    objectiveId,
+    totalPublished: objectiveId === easierToServe.id ? 1 : 0,
+    byPurpose: {
+      diagnostic_broad: 0,
+      diagnostic_targeted: 0,
+      teaching: 0,
+      guided_practice: 0,
+      independent_check: 0,
+      transfer: 0,
+      retention_check: 0,
+    },
+    hasAnyPublished: objectiveId === easierToServe.id,
+    hasGuided: false,
+    hasIndependent: false,
+    hasTransfer: false,
+    hasRetention: false,
+    questions: [],
+  });
+  const repository = {
+    getObjectivePoolCoverageSync: (objectiveId: string) => coverageFor(objectiveId),
+    selectQuestionForContextSync: ({ objectiveId }: { objectiveId: string }) => ({
+      question: null,
+      poolCoverage: coverageFor(objectiveId),
+      usedFallbackPurpose: false,
+      insufficientPoolReason: 'No reviewed student-safe question is available for this objective yet.',
+    }),
+  } as unknown as QuestionRepository;
+
+  const recommendation = runRecommendationPipeline(
+    { grade: target.level, pathway: target.pathway, repository },
+    { [target.id]: targetProgress },
+    DEFAULT_ADAPTIVE_CONFIG,
+  );
+
+  assert.equal(recommendation.objective.id, target.id);
+  assert.equal(recommendation.reasonType, 'remediation');
+  assert.equal(recommendation.poolAvailability?.hasPublishedTasks, false);
 });
 
 test('pipeline: elapsedMinutes >= maxSuggestedMinutes triggers session_pause_prompt', () => {
