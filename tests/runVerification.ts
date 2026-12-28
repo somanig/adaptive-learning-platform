@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { CURRICULUM_OBJECTIVES } from '../server/data/curriculum';
 import { QuestionBankRepository, type QuestionBankBackingStore } from '../server/lib/questionBankRepository';
 import { getServerStaticFallbackCorpus } from '../server/lib/questionBankStaticFallback';
-import { isQuestionEligibleForStudentDelivery } from '../src/lib/questionBankPolicy';
+import { deriveBasePublicationStatus, HUMAN_REVIEW_FLAGGED_QUESTION_IDS, isQuestionEligibleForStudentDelivery, QUARANTINED_QUESTION_IDS } from '../src/lib/questionBankPolicy';
 import {
   MOE_COHORTS,
   MOE_SYLLABUS_TOPICS,
@@ -53,6 +53,65 @@ const makeEvalSpec = (overrides: Partial<EvaluatorSpec> = {}): EvaluatorSpec => 
   allowEquivalentForms: true,
   requireSimplified: false,
   ...overrides,
+});
+
+// ---------------- Question publication safety contract ----------------
+test('question policy: only active published non-quarantined records reach students', () => {
+  const safeRecord = {
+    questionId: 'synthetic_safe_question',
+    publicationStatus: 'published' as const,
+    isActive: true,
+    quarantineStatus: 'none' as const,
+  };
+  assert.equal(isQuestionEligibleForStudentDelivery(safeRecord), true);
+  assert.equal(isQuestionEligibleForStudentDelivery({ ...safeRecord, publicationStatus: 'unpublished_draft' }), false);
+  assert.equal(isQuestionEligibleForStudentDelivery({ ...safeRecord, isActive: false }), false);
+  assert.equal(isQuestionEligibleForStudentDelivery({ ...safeRecord, quarantineStatus: 'quarantined' }), false);
+  assert.equal(
+    isQuestionEligibleForStudentDelivery({ ...safeRecord, questionId: [...QUARANTINED_QUESTION_IDS][0] }),
+    false,
+  );
+  assert.equal(
+    isQuestionEligibleForStudentDelivery({
+      ...safeRecord,
+      questionId: 'synthetic_legacy_alias',
+      legacyItemId: [...QUARANTINED_QUESTION_IDS][0],
+    }),
+    false,
+  );
+});
+
+test('question policy: human-review monitoring is distinct from quarantine eligibility', () => {
+  const flaggedId = [...HUMAN_REVIEW_FLAGGED_QUESTION_IDS][0];
+  assert.ok(flaggedId);
+  assert.equal(
+    isQuestionEligibleForStudentDelivery({
+      questionId: flaggedId,
+      publicationStatus: 'published',
+      isActive: true,
+      quarantineStatus: 'none',
+    }),
+    true,
+  );
+});
+
+test('question lifecycle: publication status is derived safely from approval state', () => {
+  assert.deepEqual(deriveBasePublicationStatus('approved_published'), {
+    publicationStatus: 'published',
+    isActive: true,
+  });
+  assert.deepEqual(deriveBasePublicationStatus('retired'), {
+    publicationStatus: 'retired',
+    isActive: false,
+  });
+  assert.deepEqual(deriveBasePublicationStatus('superseded'), {
+    publicationStatus: 'superseded',
+    isActive: false,
+  });
+  assert.deepEqual(deriveBasePublicationStatus('draft'), {
+    publicationStatus: 'unpublished_draft',
+    isActive: false,
+  });
 });
 
 // ---------------- 1. Deterministic Math Evaluator (WS03 §9.2) ----------------
