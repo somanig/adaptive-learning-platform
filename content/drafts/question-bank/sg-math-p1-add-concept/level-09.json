@@ -52,10 +52,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "There are 7 blue marbles and 4 green marbles at counter tray. How many are there altogether?",
+      "prompt": "Use the picture at the counter tray during the community library: one group has 0 blue marbles and the other has 1 green marbles. How many are there altogether?",
       "options": [],
-      "answer": "11",
-      "workedSolution": "7 + 4 = 11. Joining the two groups gives 11 objects.",
+      "answer": "1",
+      "workedSolution": "0 + 1 = 1. Joining the two groups gives 1.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -64,7 +64,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
+        "canonicalAnswer": "1",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -107,10 +107,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "There are 4 red counters and 6 blue counters at shell basket. How many are there altogether?",
+      "prompt": "Use the picture at the shell basket during the community library: one group has 0 red counters and the other has 2 blue counters. How many are there altogether?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "4 + 6 = 10. Joining the two groups gives 10 objects.",
+      "answer": "2",
+      "workedSolution": "0 + 2 = 2. Joining the two groups gives 2.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -119,7 +119,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -162,10 +162,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "There are 7 small shells and 8 large shells at bead box. How many are there altogether?",
+      "prompt": "Use the picture at the bead box during the community library: one group has 0 small shells and the other has 3 large shells. How many are there altogether?",
       "options": [],
-      "answer": "15",
-      "workedSolution": "7 + 8 = 15. Joining the two groups gives 15 objects.",
+      "answer": "3",
+      "workedSolution": "0 + 3 = 3. Joining the two groups gives 3.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -174,7 +174,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "15",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -217,10 +217,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "There are 4 picture cards and 4 number cards at toy shelf. How many are there altogether?",
+      "prompt": "Use the picture at the toy shelf during the community library: one group has 0 picture cards and the other has 4 number cards. How many are there altogether?",
       "options": [],
-      "answer": "8",
-      "workedSolution": "4 + 4 = 8. Joining the two groups gives 8 objects.",
+      "answer": "4",
+      "workedSolution": "0 + 4 = 4. Joining the two groups gives 4.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -229,7 +229,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "8",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -272,10 +272,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "There are 7 yellow beads and 6 green beads at book corner. How many are there altogether?",
+      "prompt": "Use the picture at the book corner during the community library: one group has 0 yellow beads and the other has 5 green beads. How many are there altogether?",
       "options": [],
-      "answer": "13",
-      "workedSolution": "7 + 6 = 13. Joining the two groups gives 13 objects.",
+      "answer": "5",
+      "workedSolution": "0 + 5 = 5. Joining the two groups gives 5.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -284,7 +284,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "13",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -327,10 +327,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "Shell basket has 9 picture cards. 9 more number cards are added. How many are there now?",
+      "prompt": "Start with 0 blue marbles at the counter tray. Add 6 more green marbles. How many are there now?",
       "options": [],
-      "answer": "18",
-      "workedSolution": "Start with 9. Add 9 more: 9 + 9 = 18.",
+      "answer": "6",
+      "workedSolution": "Start with 0. Add 6 more: 0 + 6 = 6.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -339,7 +339,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "18",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -382,10 +382,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "Bead box has 6 yellow beads. 5 more green beads are added. How many are there now?",
+      "prompt": "Start with 0 red counters at the shell basket. Add 7 more blue counters. How many are there now?",
       "options": [],
-      "answer": "11",
-      "workedSolution": "Start with 6. Add 5 more: 6 + 5 = 11.",
+      "answer": "7",
+      "workedSolution": "Start with 0. Add 7 more: 0 + 7 = 7.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -394,7 +394,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -437,10 +437,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "Toy shelf has 9 toy cars. 7 more toy buses are added. How many are there now?",
+      "prompt": "Start with 0 small shells at the bead box. Add 8 more large shells. How many are there now?",
       "options": [],
-      "answer": "16",
-      "workedSolution": "Start with 9. Add 7 more: 9 + 7 = 16.",
+      "answer": "8",
+      "workedSolution": "Start with 0. Add 8 more: 0 + 8 = 8.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -449,7 +449,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "16",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -492,10 +492,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "Book corner has 6 story books. 9 more picture books are added. How many are there now?",
+      "prompt": "Start with 0 picture cards at the toy shelf. Add 9 more number cards. How many are there now?",
       "options": [],
-      "answer": "15",
-      "workedSolution": "Start with 6. Add 9 more: 6 + 9 = 15.",
+      "answer": "9",
+      "workedSolution": "Start with 0. Add 9 more: 0 + 9 = 9.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -504,7 +504,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "15",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -547,10 +547,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "Counter tray has 9 red flowers. 5 more white flowers are added. How many are there now?",
+      "prompt": "Start with 0 yellow beads at the book corner. Add 10 more green beads. How many are there now?",
       "options": [],
-      "answer": "14",
-      "workedSolution": "Start with 9. Add 5 more: 9 + 5 = 14.",
+      "answer": "10",
+      "workedSolution": "Start with 0. Add 10 more: 0 + 10 = 10.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -559,7 +559,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "14",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -602,23 +602,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "single_choice",
-      "prompt": "A picture shows 8 objects in one group and 9 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "Use the picture at the counter tray during the community library: 0 objects are in one group and 11 in another. Which equation represents joining the groups?",
       "options": [
         {
           "id": "a",
-          "label": "8 + 9 = 17"
+          "label": "0 + 11 = 11"
         },
         {
           "id": "b",
-          "label": "8 + 10 = 18"
+          "label": "0 + 12 = 12"
         },
         {
           "id": "c",
-          "label": "8 + 8 = 16"
+          "label": "0 + 10 = 10"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 8 and 9. The matching addition sentence is 8 + 9 = 17.",
+      "workedSolution": "The two groups contain 0 and 11. The matching addition sentence is 0 + 11 = 11.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -670,23 +670,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "single_choice",
-      "prompt": "A picture shows 5 objects in one group and 4 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "Use the picture at the shell basket during the community library: 0 objects are in one group and 12 in another. Which equation represents joining the groups?",
       "options": [
         {
           "id": "a",
-          "label": "5 + 4 = 9"
+          "label": "0 + 12 = 12"
         },
         {
           "id": "b",
-          "label": "5 + 5 = 10"
+          "label": "0 + 13 = 13"
         },
         {
           "id": "c",
-          "label": "5 + 3 = 8"
+          "label": "0 + 11 = 11"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 5 and 4. The matching addition sentence is 5 + 4 = 9.",
+      "workedSolution": "The two groups contain 0 and 12. The matching addition sentence is 0 + 12 = 12.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -738,23 +738,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "single_choice",
-      "prompt": "A picture shows 8 objects in one group and 6 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "Use the picture at the bead box during the community library: 0 objects are in one group and 13 in another. Which equation represents joining the groups?",
       "options": [
         {
           "id": "a",
-          "label": "8 + 6 = 14"
+          "label": "0 + 13 = 13"
         },
         {
           "id": "b",
-          "label": "8 + 7 = 15"
+          "label": "0 + 14 = 14"
         },
         {
           "id": "c",
-          "label": "8 + 5 = 13"
+          "label": "0 + 12 = 12"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 8 and 6. The matching addition sentence is 8 + 6 = 14.",
+      "workedSolution": "The two groups contain 0 and 13. The matching addition sentence is 0 + 13 = 13.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -806,23 +806,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "single_choice",
-      "prompt": "A picture shows 5 objects in one group and 8 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "Use the picture at the toy shelf during the community library: 0 objects are in one group and 14 in another. Which equation represents joining the groups?",
       "options": [
         {
           "id": "a",
-          "label": "5 + 8 = 13"
+          "label": "0 + 14 = 14"
         },
         {
           "id": "b",
-          "label": "5 + 9 = 14"
+          "label": "0 + 15 = 15"
         },
         {
           "id": "c",
-          "label": "5 + 7 = 12"
+          "label": "0 + 13 = 13"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 5 and 8. The matching addition sentence is 5 + 8 = 13.",
+      "workedSolution": "The two groups contain 0 and 14. The matching addition sentence is 0 + 14 = 14.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -874,23 +874,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "single_choice",
-      "prompt": "A picture shows 8 objects in one group and 4 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "Use the picture at the book corner during the community library: 0 objects are in one group and 15 in another. Which equation represents joining the groups?",
       "options": [
         {
           "id": "a",
-          "label": "8 + 4 = 12"
+          "label": "0 + 15 = 15"
         },
         {
           "id": "b",
-          "label": "8 + 5 = 13"
+          "label": "0 + 16 = 16"
         },
         {
           "id": "c",
-          "label": "8 + 3 = 11"
+          "label": "0 + 14 = 14"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 8 and 4. The matching addition sentence is 8 + 4 = 12.",
+      "workedSolution": "The two groups contain 0 and 15. The matching addition sentence is 0 + 15 = 15.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -942,10 +942,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 4. Make 7 forward jumps of one. Which number do you reach?",
+      "prompt": "On a number line at the counter tray, begin at 0 and make 16 one-step jumps forward. Where do you land?",
       "options": [],
-      "answer": "11",
-      "workedSolution": "Start at 4 and move forward 7 steps. You land on 11.",
+      "answer": "16",
+      "workedSolution": "Start at 0 and move forward 16 steps. You land on 16.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -954,7 +954,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
+        "canonicalAnswer": "16",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -997,10 +997,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 7. Make 9 forward jumps of one. Which number do you reach?",
+      "prompt": "On a number line at the shell basket, begin at 0 and make 17 one-step jumps forward. Where do you land?",
       "options": [],
-      "answer": "16",
-      "workedSolution": "Start at 7 and move forward 9 steps. You land on 16.",
+      "answer": "17",
+      "workedSolution": "Start at 0 and move forward 17 steps. You land on 17.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1009,7 +1009,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "16",
+        "canonicalAnswer": "17",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1052,10 +1052,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 4. Make 5 forward jumps of one. Which number do you reach?",
+      "prompt": "On a number line at the bead box, begin at 0 and make 18 one-step jumps forward. Where do you land?",
       "options": [],
-      "answer": "9",
-      "workedSolution": "Start at 4 and move forward 5 steps. You land on 9.",
+      "answer": "18",
+      "workedSolution": "Start at 0 and move forward 18 steps. You land on 18.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1064,7 +1064,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "9",
+        "canonicalAnswer": "18",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1107,10 +1107,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 7. Make 7 forward jumps of one. Which number do you reach?",
+      "prompt": "On a number line at the toy shelf, begin at 0 and make 19 one-step jumps forward. Where do you land?",
       "options": [],
-      "answer": "14",
-      "workedSolution": "Start at 7 and move forward 7 steps. You land on 14.",
+      "answer": "19",
+      "workedSolution": "Start at 0 and move forward 19 steps. You land on 19.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1119,7 +1119,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "14",
+        "canonicalAnswer": "19",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1162,10 +1162,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 4. Make 9 forward jumps of one. Which number do you reach?",
+      "prompt": "On a number line at the book corner, begin at 0 and make 20 one-step jumps forward. Where do you land?",
       "options": [],
-      "answer": "13",
-      "workedSolution": "Start at 4 and move forward 9 steps. You land on 13.",
+      "answer": "20",
+      "workedSolution": "Start at 0 and move forward 20 steps. You land on 20.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1174,7 +1174,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "13",
+        "canonicalAnswer": "20",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1217,10 +1217,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 7 blue marbles and 4 green marbles at class display. How many are there altogether?",
+      "prompt": "A collection in the community library has two groups: 0 blue marbles and 1 green marbles. Find the combined total.",
       "options": [],
-      "answer": "11",
-      "workedSolution": "7 + 4 = 11. Joining the two groups gives 11 objects.",
+      "answer": "1",
+      "workedSolution": "0 + 1 = 1. Joining the two groups gives 1.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1229,7 +1229,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
+        "canonicalAnswer": "1",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1272,10 +1272,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 4 red counters and 6 blue counters at sticker album. How many are there altogether?",
+      "prompt": "A collection in the community library has two groups: 0 red counters and 2 blue counters. Find the combined total.",
       "options": [],
-      "answer": "10",
-      "workedSolution": "4 + 6 = 10. Joining the two groups gives 10 objects.",
+      "answer": "2",
+      "workedSolution": "0 + 2 = 2. Joining the two groups gives 2.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1284,7 +1284,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1327,10 +1327,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 7 small shells and 8 large shells at marble jar. How many are there altogether?",
+      "prompt": "A collection in the community library has two groups: 0 small shells and 3 large shells. Find the combined total.",
       "options": [],
-      "answer": "15",
-      "workedSolution": "7 + 8 = 15. Joining the two groups gives 15 objects.",
+      "answer": "3",
+      "workedSolution": "0 + 3 = 3. Joining the two groups gives 3.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1339,7 +1339,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "15",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1382,10 +1382,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 4 picture cards and 4 number cards at flower pot. How many are there altogether?",
+      "prompt": "A collection in the community library has two groups: 0 picture cards and 4 number cards. Find the combined total.",
       "options": [],
-      "answer": "8",
-      "workedSolution": "4 + 4 = 8. Joining the two groups gives 8 objects.",
+      "answer": "4",
+      "workedSolution": "0 + 4 = 4. Joining the two groups gives 4.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1394,7 +1394,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "8",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1437,10 +1437,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 7 yellow beads and 6 green beads at card collection. How many are there altogether?",
+      "prompt": "A collection in the community library has two groups: 0 yellow beads and 5 green beads. Find the combined total.",
       "options": [],
-      "answer": "13",
-      "workedSolution": "7 + 6 = 13. Joining the two groups gives 13 objects.",
+      "answer": "5",
+      "workedSolution": "0 + 5 = 5. Joining the two groups gives 5.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1449,7 +1449,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "13",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1492,10 +1492,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Sticker album has 9 picture cards. 9 more number cards are added. How many are there now?",
+      "prompt": "A container at the community library starts with 0 blue marbles. Then 6 more green marbles are added. Find the new total.",
       "options": [],
-      "answer": "18",
-      "workedSolution": "Start with 9. Add 9 more: 9 + 9 = 18.",
+      "answer": "6",
+      "workedSolution": "Start with 0. Add 6 more: 0 + 6 = 6.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1504,7 +1504,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "18",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1547,10 +1547,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Marble jar has 6 yellow beads. 5 more green beads are added. How many are there now?",
+      "prompt": "A container at the community library starts with 0 red counters. Then 7 more blue counters are added. Find the new total.",
       "options": [],
-      "answer": "11",
-      "workedSolution": "Start with 6. Add 5 more: 6 + 5 = 11.",
+      "answer": "7",
+      "workedSolution": "Start with 0. Add 7 more: 0 + 7 = 7.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1559,7 +1559,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1602,10 +1602,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Flower pot has 9 toy cars. 7 more toy buses are added. How many are there now?",
+      "prompt": "A container at the community library starts with 0 small shells. Then 8 more large shells are added. Find the new total.",
       "options": [],
-      "answer": "16",
-      "workedSolution": "Start with 9. Add 7 more: 9 + 7 = 16.",
+      "answer": "8",
+      "workedSolution": "Start with 0. Add 8 more: 0 + 8 = 8.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1614,7 +1614,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "16",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1657,10 +1657,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Card collection has 6 story books. 9 more picture books are added. How many are there now?",
+      "prompt": "A container at the community library starts with 0 picture cards. Then 9 more number cards are added. Find the new total.",
       "options": [],
-      "answer": "15",
-      "workedSolution": "Start with 6. Add 9 more: 6 + 9 = 15.",
+      "answer": "9",
+      "workedSolution": "Start with 0. Add 9 more: 0 + 9 = 9.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1669,7 +1669,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "15",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1712,10 +1712,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Class display has 9 red flowers. 5 more white flowers are added. How many are there now?",
+      "prompt": "A container at the community library starts with 0 yellow beads. Then 10 more green beads are added. Find the new total.",
       "options": [],
-      "answer": "14",
-      "workedSolution": "Start with 9. Add 5 more: 9 + 5 = 14.",
+      "answer": "10",
+      "workedSolution": "Start with 0. Add 10 more: 0 + 10 = 10.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1724,7 +1724,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "14",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1767,23 +1767,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "A picture shows 8 objects in one group and 9 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "A diagram in the community library contains 0 objects in Group A and 11 in Group B. Select the equation for their combined count.",
       "options": [
         {
           "id": "a",
-          "label": "8 + 9 = 17"
+          "label": "0 + 11 = 11"
         },
         {
           "id": "b",
-          "label": "8 + 10 = 18"
+          "label": "0 + 12 = 12"
         },
         {
           "id": "c",
-          "label": "8 + 8 = 16"
+          "label": "0 + 10 = 10"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 8 and 9. The matching addition sentence is 8 + 9 = 17.",
+      "workedSolution": "The two groups contain 0 and 11. The matching addition sentence is 0 + 11 = 11.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1835,23 +1835,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "A picture shows 5 objects in one group and 4 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "A diagram in the community library contains 0 objects in Group A and 12 in Group B. Select the equation for their combined count.",
       "options": [
         {
           "id": "a",
-          "label": "5 + 4 = 9"
+          "label": "0 + 12 = 12"
         },
         {
           "id": "b",
-          "label": "5 + 5 = 10"
+          "label": "0 + 13 = 13"
         },
         {
           "id": "c",
-          "label": "5 + 3 = 8"
+          "label": "0 + 11 = 11"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 5 and 4. The matching addition sentence is 5 + 4 = 9.",
+      "workedSolution": "The two groups contain 0 and 12. The matching addition sentence is 0 + 12 = 12.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1903,23 +1903,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "A picture shows 8 objects in one group and 6 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "A diagram in the community library contains 0 objects in Group A and 13 in Group B. Select the equation for their combined count.",
       "options": [
         {
           "id": "a",
-          "label": "8 + 6 = 14"
+          "label": "0 + 13 = 13"
         },
         {
           "id": "b",
-          "label": "8 + 7 = 15"
+          "label": "0 + 14 = 14"
         },
         {
           "id": "c",
-          "label": "8 + 5 = 13"
+          "label": "0 + 12 = 12"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 8 and 6. The matching addition sentence is 8 + 6 = 14.",
+      "workedSolution": "The two groups contain 0 and 13. The matching addition sentence is 0 + 13 = 13.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1971,23 +1971,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "A picture shows 5 objects in one group and 8 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "A diagram in the community library contains 0 objects in Group A and 14 in Group B. Select the equation for their combined count.",
       "options": [
         {
           "id": "a",
-          "label": "5 + 8 = 13"
+          "label": "0 + 14 = 14"
         },
         {
           "id": "b",
-          "label": "5 + 9 = 14"
+          "label": "0 + 15 = 15"
         },
         {
           "id": "c",
-          "label": "5 + 7 = 12"
+          "label": "0 + 13 = 13"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 5 and 8. The matching addition sentence is 5 + 8 = 13.",
+      "workedSolution": "The two groups contain 0 and 14. The matching addition sentence is 0 + 14 = 14.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2039,23 +2039,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "A picture shows 8 objects in one group and 4 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "A diagram in the community library contains 0 objects in Group A and 15 in Group B. Select the equation for their combined count.",
       "options": [
         {
           "id": "a",
-          "label": "8 + 4 = 12"
+          "label": "0 + 15 = 15"
         },
         {
           "id": "b",
-          "label": "8 + 5 = 13"
+          "label": "0 + 16 = 16"
         },
         {
           "id": "c",
-          "label": "8 + 3 = 11"
+          "label": "0 + 14 = 14"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 8 and 4. The matching addition sentence is 8 + 4 = 12.",
+      "workedSolution": "The two groups contain 0 and 15. The matching addition sentence is 0 + 15 = 15.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2107,10 +2107,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 4. Make 7 forward jumps of one. Which number do you reach?",
+      "prompt": "A number line used in the community library begins at 0. After 16 forward steps of one, what is the endpoint?",
       "options": [],
-      "answer": "11",
-      "workedSolution": "Start at 4 and move forward 7 steps. You land on 11.",
+      "answer": "16",
+      "workedSolution": "Start at 0 and move forward 16 steps. You land on 16.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2119,7 +2119,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
+        "canonicalAnswer": "16",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2162,10 +2162,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 7. Make 9 forward jumps of one. Which number do you reach?",
+      "prompt": "A number line used in the community library begins at 0. After 17 forward steps of one, what is the endpoint?",
       "options": [],
-      "answer": "16",
-      "workedSolution": "Start at 7 and move forward 9 steps. You land on 16.",
+      "answer": "17",
+      "workedSolution": "Start at 0 and move forward 17 steps. You land on 17.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2174,7 +2174,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "16",
+        "canonicalAnswer": "17",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2217,10 +2217,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 4. Make 5 forward jumps of one. Which number do you reach?",
+      "prompt": "A number line used in the community library begins at 0. After 18 forward steps of one, what is the endpoint?",
       "options": [],
-      "answer": "9",
-      "workedSolution": "Start at 4 and move forward 5 steps. You land on 9.",
+      "answer": "18",
+      "workedSolution": "Start at 0 and move forward 18 steps. You land on 18.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2229,7 +2229,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "9",
+        "canonicalAnswer": "18",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2272,10 +2272,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 7. Make 7 forward jumps of one. Which number do you reach?",
+      "prompt": "A number line used in the community library begins at 0. After 19 forward steps of one, what is the endpoint?",
       "options": [],
-      "answer": "14",
-      "workedSolution": "Start at 7 and move forward 7 steps. You land on 14.",
+      "answer": "19",
+      "workedSolution": "Start at 0 and move forward 19 steps. You land on 19.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2284,7 +2284,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "14",
+        "canonicalAnswer": "19",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2327,10 +2327,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 4. Make 9 forward jumps of one. Which number do you reach?",
+      "prompt": "A number line used in the community library begins at 0. After 20 forward steps of one, what is the endpoint?",
       "options": [],
-      "answer": "13",
-      "workedSolution": "Start at 4 and move forward 9 steps. You land on 13.",
+      "answer": "20",
+      "workedSolution": "Start at 0 and move forward 20 steps. You land on 20.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2339,7 +2339,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "13",
+        "canonicalAnswer": "20",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2382,10 +2382,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "At museum tray, there are 7 blue marbles in one group and 4 green marbles in another group. How many objects are there altogether?",
+      "prompt": "At the museum tray during the community library, one section holds 0 blue marbles and another holds 1 green marbles. How many items are there altogether?",
       "options": [],
-      "answer": "11",
-      "workedSolution": "7 + 4 = 11. Joining the two groups gives 11 objects.",
+      "answer": "1",
+      "workedSolution": "0 + 1 = 1. Joining the two groups gives 1.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2394,7 +2394,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
+        "canonicalAnswer": "1",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2437,10 +2437,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "At library return box, there are 4 red counters in one group and 6 blue counters in another group. How many objects are there altogether?",
+      "prompt": "At the library return box during the community library, one section holds 0 red counters and another holds 2 blue counters. How many items are there altogether?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "4 + 6 = 10. Joining the two groups gives 10 objects.",
+      "answer": "2",
+      "workedSolution": "0 + 2 = 2. Joining the two groups gives 2.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2449,7 +2449,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2492,10 +2492,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "At sports equipment shelf, there are 7 small shells in one group and 8 large shells in another group. How many objects are there altogether?",
+      "prompt": "At the sports equipment shelf during the community library, one section holds 0 small shells and another holds 3 large shells. How many items are there altogether?",
       "options": [],
-      "answer": "15",
-      "workedSolution": "7 + 8 = 15. Joining the two groups gives 15 objects.",
+      "answer": "3",
+      "workedSolution": "0 + 3 = 3. Joining the two groups gives 3.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2504,7 +2504,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "15",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2547,10 +2547,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "At garden basket, there are 4 picture cards in one group and 4 number cards in another group. How many objects are there altogether?",
+      "prompt": "At the garden basket during the community library, one section holds 0 picture cards and another holds 4 number cards. How many items are there altogether?",
       "options": [],
-      "answer": "8",
-      "workedSolution": "4 + 4 = 8. Joining the two groups gives 8 objects.",
+      "answer": "4",
+      "workedSolution": "0 + 4 = 4. Joining the two groups gives 4.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2559,7 +2559,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "8",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2602,10 +2602,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "At toy shop display, there are 7 yellow beads in one group and 6 green beads in another group. How many objects are there altogether?",
+      "prompt": "At the toy shop display during the community library, one section holds 0 yellow beads and another holds 5 green beads. How many items are there altogether?",
       "options": [],
-      "answer": "13",
-      "workedSolution": "7 + 6 = 13. Joining the two groups gives 13 objects.",
+      "answer": "5",
+      "workedSolution": "0 + 5 = 5. Joining the two groups gives 5.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2614,7 +2614,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "13",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2657,10 +2657,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "Library return box has 9 picture cards. 9 more number cards are added. How many are there now?",
+      "prompt": "During the community library, a delivery has 0 blue marbles. Another 6 green marbles arrive. How many items are in the delivery now?",
       "options": [],
-      "answer": "18",
-      "workedSolution": "Start with 9. Add 9 more: 9 + 9 = 18.",
+      "answer": "6",
+      "workedSolution": "Start with 0. Add 6 more: 0 + 6 = 6.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2669,7 +2669,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "18",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2712,10 +2712,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "Sports equipment shelf has 6 yellow beads. 5 more green beads are added. How many are there now?",
+      "prompt": "During the community library, a delivery has 0 red counters. Another 7 blue counters arrive. How many items are in the delivery now?",
       "options": [],
-      "answer": "11",
-      "workedSolution": "Start with 6. Add 5 more: 6 + 5 = 11.",
+      "answer": "7",
+      "workedSolution": "Start with 0. Add 7 more: 0 + 7 = 7.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2724,7 +2724,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2767,10 +2767,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "Garden basket has 9 toy cars. 7 more toy buses are added. How many are there now?",
+      "prompt": "During the community library, a delivery has 0 small shells. Another 8 large shells arrive. How many items are in the delivery now?",
       "options": [],
-      "answer": "16",
-      "workedSolution": "Start with 9. Add 7 more: 9 + 7 = 16.",
+      "answer": "8",
+      "workedSolution": "Start with 0. Add 8 more: 0 + 8 = 8.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2779,7 +2779,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "16",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2822,10 +2822,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "Toy shop display has 6 story books. 9 more picture books are added. How many are there now?",
+      "prompt": "During the community library, a delivery has 0 picture cards. Another 9 number cards arrive. How many items are in the delivery now?",
       "options": [],
-      "answer": "15",
-      "workedSolution": "Start with 6. Add 9 more: 6 + 9 = 15.",
+      "answer": "9",
+      "workedSolution": "Start with 0. Add 9 more: 0 + 9 = 9.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2834,7 +2834,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "15",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2877,10 +2877,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "Museum tray has 9 red flowers. 5 more white flowers are added. How many are there now?",
+      "prompt": "During the community library, a delivery has 0 yellow beads. Another 10 green beads arrive. How many items are in the delivery now?",
       "options": [],
-      "answer": "14",
-      "workedSolution": "Start with 9. Add 5 more: 9 + 5 = 14.",
+      "answer": "10",
+      "workedSolution": "Start with 0. Add 10 more: 0 + 10 = 10.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -2889,7 +2889,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "14",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2932,23 +2932,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "single_choice",
-      "prompt": "A picture shows 8 objects in one group and 9 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "A display at the museum tray during the community library shows two collections of 0 and 11 items. Which equation could find the total?",
       "options": [
         {
           "id": "a",
-          "label": "8 + 9 = 17"
+          "label": "0 + 11 = 11"
         },
         {
           "id": "b",
-          "label": "8 + 10 = 18"
+          "label": "0 + 12 = 12"
         },
         {
           "id": "c",
-          "label": "8 + 8 = 16"
+          "label": "0 + 10 = 10"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 8 and 9. The matching addition sentence is 8 + 9 = 17.",
+      "workedSolution": "The two groups contain 0 and 11. The matching addition sentence is 0 + 11 = 11.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3000,23 +3000,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "single_choice",
-      "prompt": "A picture shows 5 objects in one group and 4 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "A display at the library return box during the community library shows two collections of 0 and 12 items. Which equation could find the total?",
       "options": [
         {
           "id": "a",
-          "label": "5 + 4 = 9"
+          "label": "0 + 12 = 12"
         },
         {
           "id": "b",
-          "label": "5 + 5 = 10"
+          "label": "0 + 13 = 13"
         },
         {
           "id": "c",
-          "label": "5 + 3 = 8"
+          "label": "0 + 11 = 11"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 5 and 4. The matching addition sentence is 5 + 4 = 9.",
+      "workedSolution": "The two groups contain 0 and 12. The matching addition sentence is 0 + 12 = 12.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3068,23 +3068,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "single_choice",
-      "prompt": "A picture shows 8 objects in one group and 6 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "A display at the sports equipment shelf during the community library shows two collections of 0 and 13 items. Which equation could find the total?",
       "options": [
         {
           "id": "a",
-          "label": "8 + 6 = 14"
+          "label": "0 + 13 = 13"
         },
         {
           "id": "b",
-          "label": "8 + 7 = 15"
+          "label": "0 + 14 = 14"
         },
         {
           "id": "c",
-          "label": "8 + 5 = 13"
+          "label": "0 + 12 = 12"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 8 and 6. The matching addition sentence is 8 + 6 = 14.",
+      "workedSolution": "The two groups contain 0 and 13. The matching addition sentence is 0 + 13 = 13.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3136,23 +3136,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "single_choice",
-      "prompt": "A picture shows 5 objects in one group and 8 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "A display at the garden basket during the community library shows two collections of 0 and 14 items. Which equation could find the total?",
       "options": [
         {
           "id": "a",
-          "label": "5 + 8 = 13"
+          "label": "0 + 14 = 14"
         },
         {
           "id": "b",
-          "label": "5 + 9 = 14"
+          "label": "0 + 15 = 15"
         },
         {
           "id": "c",
-          "label": "5 + 7 = 12"
+          "label": "0 + 13 = 13"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 5 and 8. The matching addition sentence is 5 + 8 = 13.",
+      "workedSolution": "The two groups contain 0 and 14. The matching addition sentence is 0 + 14 = 14.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3204,23 +3204,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "single_choice",
-      "prompt": "A picture shows 8 objects in one group and 4 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "A display at the toy shop display during the community library shows two collections of 0 and 15 items. Which equation could find the total?",
       "options": [
         {
           "id": "a",
-          "label": "8 + 4 = 12"
+          "label": "0 + 15 = 15"
         },
         {
           "id": "b",
-          "label": "8 + 5 = 13"
+          "label": "0 + 16 = 16"
         },
         {
           "id": "c",
-          "label": "8 + 3 = 11"
+          "label": "0 + 14 = 14"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 8 and 4. The matching addition sentence is 8 + 4 = 12.",
+      "workedSolution": "The two groups contain 0 and 15. The matching addition sentence is 0 + 15 = 15.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3272,10 +3272,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 4. Make 7 forward jumps of one. Which number do you reach?",
+      "prompt": "A board-game token at the museum tray starts on space 0 and moves 16 spaces forward. Which space does it reach?",
       "options": [],
-      "answer": "11",
-      "workedSolution": "Start at 4 and move forward 7 steps. You land on 11.",
+      "answer": "16",
+      "workedSolution": "Start at 0 and move forward 16 steps. You land on 16.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3284,7 +3284,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
+        "canonicalAnswer": "16",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3327,10 +3327,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 7. Make 9 forward jumps of one. Which number do you reach?",
+      "prompt": "A board-game token at the library return box starts on space 0 and moves 17 spaces forward. Which space does it reach?",
       "options": [],
-      "answer": "16",
-      "workedSolution": "Start at 7 and move forward 9 steps. You land on 16.",
+      "answer": "17",
+      "workedSolution": "Start at 0 and move forward 17 steps. You land on 17.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3339,7 +3339,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "16",
+        "canonicalAnswer": "17",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3382,10 +3382,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 4. Make 5 forward jumps of one. Which number do you reach?",
+      "prompt": "A board-game token at the sports equipment shelf starts on space 0 and moves 18 spaces forward. Which space does it reach?",
       "options": [],
-      "answer": "9",
-      "workedSolution": "Start at 4 and move forward 5 steps. You land on 9.",
+      "answer": "18",
+      "workedSolution": "Start at 0 and move forward 18 steps. You land on 18.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3394,7 +3394,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "9",
+        "canonicalAnswer": "18",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3437,10 +3437,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 7. Make 7 forward jumps of one. Which number do you reach?",
+      "prompt": "A board-game token at the garden basket starts on space 0 and moves 19 spaces forward. Which space does it reach?",
       "options": [],
-      "answer": "14",
-      "workedSolution": "Start at 7 and move forward 7 steps. You land on 14.",
+      "answer": "19",
+      "workedSolution": "Start at 0 and move forward 19 steps. You land on 19.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3449,7 +3449,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "14",
+        "canonicalAnswer": "19",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3492,10 +3492,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 4. Make 9 forward jumps of one. Which number do you reach?",
+      "prompt": "A board-game token at the toy shop display starts on space 0 and moves 20 spaces forward. Which space does it reach?",
       "options": [],
-      "answer": "13",
-      "workedSolution": "Start at 4 and move forward 9 steps. You land on 13.",
+      "answer": "20",
+      "workedSolution": "Start at 0 and move forward 20 steps. You land on 20.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3504,7 +3504,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "13",
+        "canonicalAnswer": "20",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3547,10 +3547,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 7 blue marbles and 4 green marbles at classroom collection. How many are there altogether?",
+      "prompt": "Recall the total when a collection in the community library joins 0 blue marbles with 1 green marbles. How many items are there now?",
       "options": [],
-      "answer": "11",
-      "workedSolution": "7 + 4 = 11. Joining the two groups gives 11 objects.",
+      "answer": "1",
+      "workedSolution": "0 + 1 = 1. Joining the two groups gives 1.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3559,7 +3559,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
+        "canonicalAnswer": "1",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3602,10 +3602,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 4 red counters and 6 blue counters at picture-card box. How many are there altogether?",
+      "prompt": "Recall the total when a collection in the community library joins 0 red counters with 2 blue counters. How many items are there now?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "4 + 6 = 10. Joining the two groups gives 10 objects.",
+      "answer": "2",
+      "workedSolution": "0 + 2 = 2. Joining the two groups gives 2.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3614,7 +3614,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3657,10 +3657,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 7 small shells and 8 large shells at craft table. How many are there altogether?",
+      "prompt": "Recall the total when a collection in the community library joins 0 small shells with 3 large shells. How many items are there now?",
       "options": [],
-      "answer": "15",
-      "workedSolution": "7 + 8 = 15. Joining the two groups gives 15 objects.",
+      "answer": "3",
+      "workedSolution": "0 + 3 = 3. Joining the two groups gives 3.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3669,7 +3669,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "15",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3712,10 +3712,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 4 picture cards and 4 number cards at reading corner. How many are there altogether?",
+      "prompt": "Recall the total when a collection in the community library joins 0 picture cards with 4 number cards. How many items are there now?",
       "options": [],
-      "answer": "8",
-      "workedSolution": "4 + 4 = 8. Joining the two groups gives 8 objects.",
+      "answer": "4",
+      "workedSolution": "0 + 4 = 4. Joining the two groups gives 4.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3724,7 +3724,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "8",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3767,10 +3767,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "There are 7 yellow beads and 6 green beads at game shelf. How many are there altogether?",
+      "prompt": "Recall the total when a collection in the community library joins 0 yellow beads with 5 green beads. How many items are there now?",
       "options": [],
-      "answer": "13",
-      "workedSolution": "7 + 6 = 13. Joining the two groups gives 13 objects.",
+      "answer": "5",
+      "workedSolution": "0 + 5 = 5. Joining the two groups gives 5.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3779,7 +3779,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "13",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3822,10 +3822,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Picture-card box has 9 picture cards. 9 more number cards are added. How many are there now?",
+      "prompt": "A collection in the community library grows from 0 blue marbles by adding 6 more green marbles. What is its new total?",
       "options": [],
-      "answer": "18",
-      "workedSolution": "Start with 9. Add 9 more: 9 + 9 = 18.",
+      "answer": "6",
+      "workedSolution": "Start with 0. Add 6 more: 0 + 6 = 6.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3834,7 +3834,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "18",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3877,10 +3877,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Craft table has 6 yellow beads. 5 more green beads are added. How many are there now?",
+      "prompt": "A collection in the community library grows from 0 red counters by adding 7 more blue counters. What is its new total?",
       "options": [],
-      "answer": "11",
-      "workedSolution": "Start with 6. Add 5 more: 6 + 5 = 11.",
+      "answer": "7",
+      "workedSolution": "Start with 0. Add 7 more: 0 + 7 = 7.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3889,7 +3889,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3932,10 +3932,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Reading corner has 9 toy cars. 7 more toy buses are added. How many are there now?",
+      "prompt": "A collection in the community library grows from 0 small shells by adding 8 more large shells. What is its new total?",
       "options": [],
-      "answer": "16",
-      "workedSolution": "Start with 9. Add 7 more: 9 + 7 = 16.",
+      "answer": "8",
+      "workedSolution": "Start with 0. Add 8 more: 0 + 8 = 8.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3944,7 +3944,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "16",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3987,10 +3987,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Game shelf has 6 story books. 9 more picture books are added. How many are there now?",
+      "prompt": "A collection in the community library grows from 0 picture cards by adding 9 more number cards. What is its new total?",
       "options": [],
-      "answer": "15",
-      "workedSolution": "Start with 6. Add 9 more: 6 + 9 = 15.",
+      "answer": "9",
+      "workedSolution": "Start with 0. Add 9 more: 0 + 9 = 9.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3999,7 +3999,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "15",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4042,10 +4042,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Classroom collection has 9 red flowers. 5 more white flowers are added. How many are there now?",
+      "prompt": "A collection in the community library grows from 0 yellow beads by adding 10 more green beads. What is its new total?",
       "options": [],
-      "answer": "14",
-      "workedSolution": "Start with 9. Add 5 more: 9 + 5 = 14.",
+      "answer": "10",
+      "workedSolution": "Start with 0. Add 10 more: 0 + 10 = 10.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4054,7 +4054,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "14",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4097,23 +4097,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "A picture shows 8 objects in one group and 9 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "Recall how addition combines groups: which number sentence shows 0 items joined with 11 items?",
       "options": [
         {
           "id": "a",
-          "label": "8 + 9 = 17"
+          "label": "0 + 11 = 11"
         },
         {
           "id": "b",
-          "label": "8 + 10 = 18"
+          "label": "0 + 12 = 12"
         },
         {
           "id": "c",
-          "label": "8 + 8 = 16"
+          "label": "0 + 10 = 10"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 8 and 9. The matching addition sentence is 8 + 9 = 17.",
+      "workedSolution": "The two groups contain 0 and 11. The matching addition sentence is 0 + 11 = 11.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4165,23 +4165,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "A picture shows 5 objects in one group and 4 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "Recall how addition combines groups: which number sentence shows 0 items joined with 12 items?",
       "options": [
         {
           "id": "a",
-          "label": "5 + 4 = 9"
+          "label": "0 + 12 = 12"
         },
         {
           "id": "b",
-          "label": "5 + 5 = 10"
+          "label": "0 + 13 = 13"
         },
         {
           "id": "c",
-          "label": "5 + 3 = 8"
+          "label": "0 + 11 = 11"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 5 and 4. The matching addition sentence is 5 + 4 = 9.",
+      "workedSolution": "The two groups contain 0 and 12. The matching addition sentence is 0 + 12 = 12.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4233,23 +4233,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "A picture shows 8 objects in one group and 6 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "Recall how addition combines groups: which number sentence shows 0 items joined with 13 items?",
       "options": [
         {
           "id": "a",
-          "label": "8 + 6 = 14"
+          "label": "0 + 13 = 13"
         },
         {
           "id": "b",
-          "label": "8 + 7 = 15"
+          "label": "0 + 14 = 14"
         },
         {
           "id": "c",
-          "label": "8 + 5 = 13"
+          "label": "0 + 12 = 12"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 8 and 6. The matching addition sentence is 8 + 6 = 14.",
+      "workedSolution": "The two groups contain 0 and 13. The matching addition sentence is 0 + 13 = 13.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4301,23 +4301,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "A picture shows 5 objects in one group and 8 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "Recall how addition combines groups: which number sentence shows 0 items joined with 14 items?",
       "options": [
         {
           "id": "a",
-          "label": "5 + 8 = 13"
+          "label": "0 + 14 = 14"
         },
         {
           "id": "b",
-          "label": "5 + 9 = 14"
+          "label": "0 + 15 = 15"
         },
         {
           "id": "c",
-          "label": "5 + 7 = 12"
+          "label": "0 + 13 = 13"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 5 and 8. The matching addition sentence is 5 + 8 = 13.",
+      "workedSolution": "The two groups contain 0 and 14. The matching addition sentence is 0 + 14 = 14.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4369,23 +4369,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "A picture shows 8 objects in one group and 4 objects in another. Which number sentence shows how to find the total?",
+      "prompt": "Recall how addition combines groups: which number sentence shows 0 items joined with 15 items?",
       "options": [
         {
           "id": "a",
-          "label": "8 + 4 = 12"
+          "label": "0 + 15 = 15"
         },
         {
           "id": "b",
-          "label": "8 + 5 = 13"
+          "label": "0 + 16 = 16"
         },
         {
           "id": "c",
-          "label": "8 + 3 = 11"
+          "label": "0 + 14 = 14"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 8 and 4. The matching addition sentence is 8 + 4 = 12.",
+      "workedSolution": "The two groups contain 0 and 15. The matching addition sentence is 0 + 15 = 15.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4437,65 +4437,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 4. Make 7 forward jumps of one. Which number do you reach?",
-      "options": [],
-      "answer": "11",
-      "workedSolution": "Start at 4 and move forward 7 steps. You land on 11.",
-      "hintLadder": {
-        "L0": "Identify the two groups or the starting amount and the amount added.",
-        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
-        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
-        "L3": "Check that the two parts have been combined and that the total answers the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "number_line_addition"
-      ],
-      "representation": "forward number-line jumps",
-      "distinctnessNote": "Uses forward movement to represent adding on.",
-      "difficulty": {
-        "numberComplexity": 3,
-        "steps": 4,
-        "abstraction": 3,
-        "representation": 4,
-        "contextFamiliarity": 3,
-        "reasoningDemand": 4,
-        "languageLoad": 3,
-        "scaffolding": 1,
-        "transferDemand": 4
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of addition as joining and adding on",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 9,
-      "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "P1 addition concept level 9: Distinguishes joining from adding-on structures and matches equivalent representations within 20.",
-      "questionId": "draft_p1_addconcept_l09_rc_17",
-      "variantFamilyId": "vf_p1_addconcept_l09_rc_17",
-      "purpose": "retention_check",
-      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "A number line starts at 7. Make 9 forward jumps of one. Which number do you reach?",
+      "prompt": "Without looking at a number line, work out the result of counting forward 16 ones from 0 during the community library.",
       "options": [],
       "answer": "16",
-      "workedSolution": "Start at 7 and move forward 9 steps. You land on 16.",
+      "workedSolution": "Start at 0 and move forward 16 steps. You land on 16.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4542,15 +4487,15 @@
       "difficultyLevel": 9,
       "studentFacingDifficulty": "Expert",
       "difficultyCalibrationNote": "P1 addition concept level 9: Distinguishes joining from adding-on structures and matches equivalent representations within 20.",
-      "questionId": "draft_p1_addconcept_l09_rc_18",
-      "variantFamilyId": "vf_p1_addconcept_l09_rc_18",
+      "questionId": "draft_p1_addconcept_l09_rc_17",
+      "variantFamilyId": "vf_p1_addconcept_l09_rc_17",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 4. Make 5 forward jumps of one. Which number do you reach?",
+      "prompt": "Without looking at a number line, work out the result of counting forward 17 ones from 0 during the community library.",
       "options": [],
-      "answer": "9",
-      "workedSolution": "Start at 4 and move forward 5 steps. You land on 9.",
+      "answer": "17",
+      "workedSolution": "Start at 0 and move forward 17 steps. You land on 17.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4559,7 +4504,62 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "9",
+        "canonicalAnswer": "17",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_addition"
+      ],
+      "representation": "forward number-line jumps",
+      "distinctnessNote": "Uses forward movement to represent adding on.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 3,
+        "representation": 4,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 4,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of addition as joining and adding on",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 addition concept level 9: Distinguishes joining from adding-on structures and matches equivalent representations within 20.",
+      "questionId": "draft_p1_addconcept_l09_rc_18",
+      "variantFamilyId": "vf_p1_addconcept_l09_rc_18",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Without looking at a number line, work out the result of counting forward 18 ones from 0 during the community library.",
+      "options": [],
+      "answer": "18",
+      "workedSolution": "Start at 0 and move forward 18 steps. You land on 18.",
+      "hintLadder": {
+        "L0": "Identify the two groups or the starting amount and the amount added.",
+        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
+        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
+        "L3": "Check that the two parts have been combined and that the total answers the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "18",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4602,10 +4602,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 7. Make 7 forward jumps of one. Which number do you reach?",
+      "prompt": "Without looking at a number line, work out the result of counting forward 19 ones from 0 during the community library.",
       "options": [],
-      "answer": "14",
-      "workedSolution": "Start at 7 and move forward 7 steps. You land on 14.",
+      "answer": "19",
+      "workedSolution": "Start at 0 and move forward 19 steps. You land on 19.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4614,7 +4614,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "14",
+        "canonicalAnswer": "19",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4657,10 +4657,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 4. Make 9 forward jumps of one. Which number do you reach?",
+      "prompt": "Without looking at a number line, work out the result of counting forward 20 ones from 0 during the community library.",
       "options": [],
-      "answer": "13",
-      "workedSolution": "Start at 4 and move forward 9 steps. You land on 13.",
+      "answer": "20",
+      "workedSolution": "Start at 0 and move forward 20 steps. You land on 20.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4669,7 +4669,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "13",
+        "canonicalAnswer": "20",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
