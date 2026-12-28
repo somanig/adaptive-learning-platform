@@ -95,6 +95,23 @@ export function loadServerEnv(source: Record<string, string | undefined> = proce
     }
   }
 
+  const bootstrapAdminEmailRaw = (source.BOOTSTRAP_ADMIN_EMAIL ?? '').trim().toLowerCase();
+  if (nodeEnv === 'production') {
+    if (!appUrl) throw new Error('APP_URL must be a valid http(s) origin in production.');
+    if (!(source.FIREBASE_PROJECT_ID ?? '').trim()) {
+      throw new Error('FIREBASE_PROJECT_ID must be explicitly configured in production.');
+    }
+    if (!(source.FIREBASE_DATABASE_ID ?? '').trim()) {
+      throw new Error('FIREBASE_DATABASE_ID must be explicitly configured in production.');
+    }
+    if (!bootstrapAdminEmailRaw) {
+      throw new Error('BOOTSTRAP_ADMIN_EMAIL must be explicitly configured in production.');
+    }
+    if (defaults.projectId && source.FIREBASE_PROJECT_ID?.trim() === defaults.projectId) {
+      throw new Error('Production must not use the repository development Firebase project.');
+    }
+  }
+
   return {
     port,
     host: (source.HOST ?? '0.0.0.0').trim() || '0.0.0.0',
@@ -111,8 +128,7 @@ export function loadServerEnv(source: Record<string, string | undefined> = proce
     firebaseServiceAccountJson: (source.FIREBASE_SERVICE_ACCOUNT_JSON ?? '').trim() || null,
     googleApplicationCredentials: (source.GOOGLE_APPLICATION_CREDENTIALS ?? '').trim() || null,
     firebaseUseAdc,
-    bootstrapAdminEmail:
-      (source.BOOTSTRAP_ADMIN_EMAIL ?? '').trim().toLowerCase() || DEFAULT_BOOTSTRAP_ADMIN_EMAIL,
+    bootstrapAdminEmail: bootstrapAdminEmailRaw || DEFAULT_BOOTSTRAP_ADMIN_EMAIL,
   };
 }
 
