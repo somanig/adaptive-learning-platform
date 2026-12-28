@@ -31,7 +31,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
@@ -53,3 +53,15 @@ jobs:
 
       - name: Run desktop and mobile workspace smoke tests
         run: npx playwright test --config=playwright.config.mjs
+
+      - name: Set up Java for Firestore Emulator
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Install Firestore emulator test dependencies
+        run: npm install --no-save --package-lock=false --legacy-peer-deps --no-audit --no-fund @firebase/rules-unit-testing firebase-tools tsx
+
+      - name: Run Firestore rules emulator tests
+        run: npx firebase emulators:exec --only firestore --project demo-adaptive-learning-rules "npx tsx --test tests/firestoreRules.test.mjs"

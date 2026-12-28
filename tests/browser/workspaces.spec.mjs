@@ -176,11 +176,12 @@ test.describe('diagnostic to provisional SLP and next activity', () => {
     });
 
     await page.getByRole('button', { name: 'Try warm-up questions' }).click();
-    await expect(page.locator('form:visible').first()).toBeVisible();
+    const diagnosticForm = page.getByTestId('diagnostic-form');
+    await expect(diagnosticForm).toBeVisible();
 
     for (let index = 0; index < 8; index += 1) {
-      const form = page.locator('form:visible').first();
-      if (await page.locator('form:visible').count() === 0) break;
+      const form = page.getByTestId('diagnostic-form');
+      if (!(await form.isVisible().catch(() => false))) break;
 
       // Use stable locators and retry briefly across React question transitions.
       // A locator containing :visible can become stale between isVisible() and fill().
@@ -216,7 +217,7 @@ test.describe('diagnostic to provisional SLP and next activity', () => {
       await form.getByRole('button', { name: /Continue|Finish & start learning/ }).click();
     }
 
-    await expect(page.locator('form:visible')).toHaveCount(0);
+    await expect(page.getByTestId('diagnostic-form')).toHaveCount(0);
     await page.getByRole('tablist', { name: 'Student workspace views' })
       .getByRole('tab', { name: 'Home', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Try warm-up questions' })).toHaveCount(0);

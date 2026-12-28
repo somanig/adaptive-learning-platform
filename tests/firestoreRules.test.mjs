@@ -1,0 +1,151 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { after, before, test } from 'node:test';
+import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
+import { collection, doc, getDoc, getDocs, query, setDoc, serverTimestamp, Timestamp, where } from 'firebase/firestore';
+
+const projectId = 'demo-adaptive-learning-rules';
+let testEnv;
+
+const verifiedUser = (uid) => testEnv.authenticatedContext(uid, {
+  email: `${uid}@example.test`, email_verified: true,
+}).firestore();
+
+before(async () => {
+  const rules = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
+  testEnv = await initializeTestEnvironment({
+    projectId, firestore: { rules, host: '127.0.0.1', port: 8080 },
+  });
+  await testEnv.withSecurityRulesDisabled(async (context) => {
+    const db = context.firestore();
+    const now = Timestamp.now();
+    const learner = (profileId, ownerId) => ({
+      profileId, ownerId, alias: 'Synthetic Learner', level: 'P3', pathway: 'Core',
+      isSynthetic: true, dailyTargetMinutes: 20, createdAt: now, updatedAt: now,
+    });
+    await setDoc(doc(db, 'learnerProfiles/learner_a'), learner('learner_a', 'owner_a'));
+    await setDoc(doc(db, 'learnerProfiles/learner_b'), learner('learner_b', 'owner_b'));
+    await setDoc(doc(db, 'learnerProfiles/learner_a/progress/objective_a'), {
+      objectiveId: 'objective_a', ownerId: 'owner_a', status: 'evidence_gathering',
+      evidenceScore: 0, attempts: 0, distinctEvidenceGroups: 0,
+      guidedCorrect: 0, guidedTotal: 0, independentCorrect: 0, independentTotal: 0,
+      transferCorrect: 0, transferTotal: 0, retentionCorrect: 0, retentionTotal: 0,
+      skippedCount: 0, hintsUsed: 0, maxHintLevelUsed: 0, confidence: 'low',
+      misconceptionTags: [], criteria: {}, evidenceGroupIds: [],
+      hasHistoricalDemonstration: false, lastObservedAt: '', stateHistory: [], updatedAt: now,
+    });
+    await setDoc(doc(db, 'learningSessions/session_a'), {
+      sessionId: 'session_a', ownerId: 'owner_a', learnerId: 'learner_a',
+      sessionType: 'lesson', objectiveId: 'objective_a', stage: 'guided',
+      status: 'paused', currentIndex: 0, updatedAt: now,
+    });
+    await setDoc(doc(db, 'userRoles/reviewer_1'), {
+      uid: 'reviewer_1', email: 'reviewer@example.test', role: 'reviewer',
+      assignedBy: 'admin_seed', updatedAt: now,
+    });
+    await setDoc(doc(db, 'questionBankPublic/published_safe'), {
+      questionId: 'published_safe', publicationStatus: 'published',
+      isActive: true, quarantineStatus: 'none', prompt: 'Synthetic public prompt',
+    });
+    await setDoc(doc(db, 'questionBankPublic/quarantined_item'), {
+      questionId: 'quarantined_item', publicationStatus: 'published',
+      isActive: true, quarantineStatus: 'quarantined_hint_leak', prompt: 'Synthetic quarantined prompt',
+    });
+    await setDoc(doc(db, 'questionBankPublic/missing_quarantine_status'), {
+      questionId: 'missing_quarantine_status', publicationStatus: 'published',
+      isActive: true, prompt: 'Synthetic legacy prompt',
+    });
+    await setDoc(doc(db, 'questionBankPublic/draft_item'), {
+      questionId: 'draft_item', publicationStatus: 'draft',
+      isActive: false, quarantineStatus: 'none', prompt: 'Synthetic draft prompt',
+    });
+    await setDoc(doc(db, 'questionBankConfidential/published_safe'), {
+      questionId: 'published_safe', canonicalAnswer: 'confidential synthetic answer',
+    });
+  });
+});
+
+after(async () => { await testEnv.cleanup(); });
+
+test('default deny blocks unauthenticated learner and public question reads', async () => {
+  const db = testEnv.unauthenticatedContext().firestore();
+  await assertFails(getDoc(doc(db, 'learnerProfiles/learner_a')));
+  await assertFails(getDoc(doc(db, 'questionBankPublic/published_safe')));
+});
+
+test('learner, progress and session records are isolated by owner', async () => {
+  const owner = verifiedUser('owner_a');
+  const other = verifiedUser('owner_b');
+  await assertSucceeds(getDoc(doc(owner, 'learnerProfiles/learner_a')));
+  await assertFails(getDoc(doc(other, 'learnerProfiles/learner_a')));
+  await assertSucceeds(getDoc(doc(owner, 'learnerProfiles/learner_a/progress/objective_a')));
+  await assertFails(getDoc(doc(other, 'learnerProfiles/learner_a/progress/objective_a')));
+  await assertSucceeds(getDoc(doc(owner, 'learningSessions/session_a')));
+  await assertFails(getDoc(doc(other, 'learningSessions/session_a')));
+});
+
+test('verified owner can create only their own synthetic learner profile', async () => {
+  const owner = verifiedUser('owner_create');
+  const record = {
+    profileId: 'learner_created', ownerId: 'owner_create', alias: 'Synthetic Learner',
+    level: 'P3', pathway: 'Core', isSynthetic: true, dailyTargetMinutes: 15,
+    createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
+  };
+  await assertSucceeds(setDoc(doc(owner, 'learnerProfiles/learner_created'), record));
+  await assertFails(setDoc(doc(owner, 'learnerProfiles/learner_impersonated'), {
+    ...record, profileId: 'learner_impersonated', ownerId: 'someone_else',
+  }));
+});
+
+test('client cannot grant itself reviewer or administrator roles', async () => {
+  const student = verifiedUser('student_1');
+  const now = Timestamp.now();
+  await assertFails(setDoc(doc(student, 'userRoles/student_1'), {
+    uid: 'student_1', email: 'student_1@example.test', role: 'reviewer',
+    assignedBy: 'student_1', updatedAt: now,
+  }));
+  await assertFails(setDoc(doc(student, 'admins/student_1'), { grantedAt: now, grantedBy: 'student_1' }));
+});
+
+test('public question get requires published, active and explicit non-quarantined status', async () => {
+  const student = verifiedUser('student_public');
+  await assertSucceeds(getDoc(doc(student, 'questionBankPublic/published_safe')));
+  await assertFails(getDoc(doc(student, 'questionBankPublic/quarantined_item')));
+  await assertFails(getDoc(doc(student, 'questionBankPublic/missing_quarantine_status')));
+  await assertFails(getDoc(doc(student, 'questionBankPublic/draft_item')));
+});
+
+test('public question list requires eligibility constraints in the query', async () => {
+  const student = verifiedUser('student_list');
+  const safeQuery = query(
+    collection(student, 'questionBankPublic'),
+    where('publicationStatus', '==', 'published'),
+    where('isActive', '==', true),
+    where('quarantineStatus', '==', 'none'),
+  );
+  const results = await assertSucceeds(getDocs(safeQuery));
+  assert.deepEqual(results.docs.map((item) => item.id), ['published_safe']);
+  await assertFails(getDocs(collection(student, 'questionBankPublic')));
+});
+
+test('reviewer can inspect confidential and quarantined content; student cannot', async () => {
+  const reviewer = testEnv.authenticatedContext('reviewer_1', {
+    email: 'reviewer@example.test', email_verified: true,
+  }).firestore();
+  const student = verifiedUser('student_confidential');
+  await assertSucceeds(getDoc(doc(reviewer, 'questionBankConfidential/published_safe')));
+  await assertSucceeds(getDoc(doc(reviewer, 'questionBankPublic/quarantined_item')));
+  await assertFails(getDoc(doc(student, 'questionBankConfidential/published_safe')));
+});
+
+test('question bank and confidential records are immutable from client SDKs', async () => {
+  const reviewer = testEnv.authenticatedContext('reviewer_1', {
+    email: 'reviewer@example.test', email_verified: true,
+  }).firestore();
+  await assertFails(setDoc(doc(reviewer, 'questionBankPublic/new_item'), {
+    questionId: 'new_item', publicationStatus: 'published', isActive: true, quarantineStatus: 'none',
+  }));
+  await assertFails(setDoc(doc(reviewer, 'questionBankConfidential/new_item'), {
+    questionId: 'new_item', canonicalAnswer: 'not writable from client',
+  }));
+});
