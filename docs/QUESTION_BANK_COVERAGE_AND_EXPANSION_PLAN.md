@@ -30,14 +30,13 @@ The mapping is an initial presentation grouping, not a fixed judgement of a lear
 
 **Per microtopic target:** 10 internal levels × 4 purposes × 20 = **800 questions**.
 
-The source-controlled working taxonomy in `src/data/mathTopicCatalog.ts` contained 132 granular Mathematics entries: 128 MOE-aligned microtopics, 3 textbook-supported extensions, and 1 enrichment candidate. During legacy-question mapping, a distinct P5 Standard remaining-fraction/unit-method microtopic was identified and added as a fourth textbook-supported extension. The current taxonomy therefore contains 133 entries: 128 MOE-aligned, 4 textbook-supported extensions and 1 enrichment candidate. At that taxonomy size, the full planning target is:
+The source-controlled working taxonomy in `src/data/mathTopicCatalog.ts` is a **current planning snapshot**, not a fixed product boundary. Its current 133 Mathematics entries comprise 128 MOE-aligned microtopics, 4 textbook-supported extensions and 1 enrichment candidate. At the present per-microtopic rule, that snapshot implies 133 × 800 = **106,400 Mathematics draft-question slots** if every entry is retained and fully populated. This figure is an estimate only: it will change as topic research refines the taxonomy, microtopics are split or merged, extensions are reclassified, and additional subjects/curricula are added. It is not a cap, delivery promise or final platform-wide total.
 
-- MOE-aligned: 128 × 800 = **102,400 questions**.
-- Textbook-supported extensions: 3 × 800 = **2,400 questions**.
-- Enrichment candidate: 1 × 800 = **800 questions**.
-- **Current 133-entry working taxonomy: 106,400 questions.**
+The planning formula is dynamic:
 
-The current source-controlled taxonomy is present and versioned in `src/data/mathTopicCatalog.ts`; the source register and scope classifications are documented in `docs/singapore-primary-maths-topic-taxonomy.md`. The separate official MOE catalogue contains 92 topic records and detailed outcome statements. The taxonomy deliberately distinguishes MOE-aligned microtopics from textbook-supported extensions and enrichment. Do not confuse official MOE topics, official outcome statements, platform-authored microtopics, textbook-supported extensions and enrichment.
+`current eligible microtopics across all active subjects × 10 internal difficulty levels × 4 purposes × 20 questions`
+
+Calculate and report the estimate from the current taxonomy at each checkpoint. Keep MOE-aligned topics, textbook-supported extensions and enrichment separately visible; do not treat publisher headings as official MOE outcomes. The current Mathematics taxonomy is versioned in `src/data/mathTopicCatalog.ts`; its source register and scope classifications are documented in `docs/singapore-primary-maths-topic-taxonomy.md`. The separate official MOE catalogue currently contains 92 topic records and detailed outcome statements. Additional subjects will be added through their own curriculum research and taxonomy, not by forcing them into the Mathematics taxonomy.
 
 ## 2. Research and curriculum authority
 
@@ -82,11 +81,25 @@ For each microtopic, difficulty must progress in the cognitive demand appropriat
 
 ## 6. Current repository baseline and limitations
 
-The current student-safe static catalogue has 43 published, active, non-quarantined question records across 12 granular microtopics. Purposes: 10 guided-practice, 11 independent-check, 11 transfer, 11 retention-check. The catalogue now carries an explicit `difficultyLevel` derived from the existing nine-axis difficulty vector for the legacy records. These legacy calibrations are mechanically derived and should be re-reviewed before the bank is considered complete. All 43 records now have microtopic mappings, including the newly added P5 Standard unit-method extension.
+The current student-safe static catalogue baseline remains 43 published, active, non-quarantined records. In addition, the P1 number-bonds authoring work now contains 800 draft-only questions across all ten internal difficulty levels and all four required purposes. The 800 draft records are not included in the published/eligible count and are not student-deliverable.
+
+Purposes in the 43-record legacy baseline: 10 guided-practice, 11 independent-check, 11 transfer, 11 retention-check. The catalogue now carries an explicit `difficultyLevel` derived from the existing nine-axis difficulty vector for the legacy records. These legacy calibrations are mechanically derived and should be re-reviewed before the bank is considered complete. All 43 records now have microtopic mappings, including the newly added P5 Standard unit-method extension.
 
 The current MOE catalogue in `src/data/moeSyllabus2025.ts` contains 92 official topic records and their official outcome statements. The expanded 133-entry taxonomy is in `src/data/mathTopicCatalog.ts`. The question bank still has only 43 eligible items across 11 microtopics, so all microtopics remain materially below the new minimum.
 
-## 7. Automated coverage report
+## 7. Authoring progress and reporting checkpoints
+
+The first completed microtopic authoring set is **P1 — Number bonds and part-whole relationships** (`sg-math-p1-number-bonds`):
+
+- 10 internal difficulty levels × 4 purposes × 20 questions = **800 authored draft questions**.
+- Each level has 20 guided-practice, 20 independent-check, 20 transfer and 20 retention-check items.
+- The batches remain unpublished drafts and require human curriculum, mathematical and hint-safety review. They do not count as student-deliverable or published question-bank coverage.
+- Structural checks performed on the ten batches: 80 records per level; exact purpose counts; unique question IDs; no exact normalized prompt duplicates across the ten levels; answer/evaluator agreement; complete non-empty L0–L3 hints; nine-axis difficulty vectors with values in range; and unassisted policies for independent/retention tasks.
+- These checks are not a substitute for running the repository validator in a real Bun environment, independent mathematical review, near-duplicate semantic review, curriculum sign-off or publication approval.
+
+**Reporting cadence:** provide a cumulative progress update after every 5,000 newly authored questions. Each checkpoint must report counts by subject, grade/pathway, microtopic, internal difficulty and purpose, plus draft/review/approved/published status and validation findings. Keep a running cumulative count; do not count the same question twice or count an item as approved/published merely because it was generated. If a microtopic is completed before a 5,000-question checkpoint, finish and report that microtopic in the next checkpoint rather than stopping mid-topic.
+
+## 8. Automated coverage report
 
 Run:
 
@@ -94,9 +107,10 @@ Run:
 
 The report enumerates all 133 granular taxonomy entries and reports coverage for all ten internal difficulty levels and four required purposes. It does not credit missing difficulty levels, draft records, inactive records or quarantined records. The report is a gap calculation only; it does not certify content quality or educator approval.
 
-## 8. Source register
+## 9. Source register
 
-- Singapore MOE, *Primary Mathematics Syllabus*, updated October 2025: https://www.moe.gov.sg/-/media/files/primary/2021-primary-mathematics-syllabus-p1-to-p6-updated-october-2025.pdf
+- Singapore MOE, *Primary Mathematics Syllabus*, updated October 2025, P1 page 31 (including the relationship between addition and subtraction): https://www.moe.gov.sg/-/media/files/primary/2021-primary-mathematics-syllabus-p1-to-p6-updated-october-2025.pdf
+- Primary Mathematics Student Book 1A (2022 Edition), publisher contents page: number bonds are listed under Numbers to 10, alongside counting and comparing; addition/subtraction and part-whole problems appear in subsequent chapters. Used only as secondary instructional-granularity research, not as MOE authority: https://www.singaporemath.com/products/primary-mathematics-student-book-1a-2022-edition
 - Marshall Cavendish / Primary Mathematics Standards Edition official publisher contents pages, including the 1A/1B, 2A/2B, 3A/3B, 4A/4B, 5A/5B and 6A/6B series. These are used only as supplementary taxonomy research and not as curriculum authority.
 - My Pals Are Here! Primary Mathematics contents and learning materials, where publicly available, to be recorded by edition and level in the taxonomy source register before any extension is accepted.
 
