@@ -530,6 +530,7 @@ export const LessonPlayer: React.FC<Props> = ({
         question: activeQuestion,
         rawInput: raw,
         isSkipped: false,
+        misconceptionCodesToRecheck: progress?.misconceptionTags ?? [],
       });
       if (evalRes.outcome === 'unavailable' || !evalRes.verified) {
         setInlineFormatMsg(evalRes.feedback);
@@ -585,7 +586,9 @@ export const LessonPlayer: React.FC<Props> = ({
         hintsUsed: hintsAllowed ? revealedHints.length : 0,
         hintLevelUsed: maxHintLevel,
         misconceptionCode: evalRes.misconceptionCode,
-        resolvesMisconceptionCodes: evalRes.resolvesMisconceptionCodes ?? [],
+        resolvesMisconceptionCodes: (evalRes.resolvedMisconceptionIndexes ?? [])
+          .filter((index) => Number.isInteger(index) && index >= 0 && index < (progress?.misconceptionTags.length ?? 0))
+          .map((index) => progress!.misconceptionTags[index]),
         sessionId,
       });
     } finally {
