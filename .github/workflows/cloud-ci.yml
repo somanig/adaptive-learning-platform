@@ -43,7 +43,7 @@ jobs:
         run: bun run test
 
       - name: Build frontend and server
-        run: bun run build
+        run: VITE_E2E_ALLOW_ANONYMOUS_EVALUATION=true bun run build
 
       - name: Install temporary browser-test runner
         run: npm install --no-save --package-lock=false --legacy-peer-deps @playwright/test@1.58.2
