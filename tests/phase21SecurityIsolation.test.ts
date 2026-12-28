@@ -18,7 +18,7 @@ import {
 import { evaluateServerStaticQuestionAnswer } from '../server/lib/questionBankStaticFallback';
 import { createAuthMiddleware } from '../server/middleware/auth';
 import { CURRICULUM_OBJECTIVES as CLIENT_CURRICULUM_OBJECTIVES } from '../src/data/curriculum';
-import { P6_STANDARD_GENERATED_OBJECTIVES } from '../src/data/generatedP6QuestionBank';
+import { P6_STANDARD_GENERATED_OBJECTIVES, P6_STANDARD_GENERATED_PUBLIC_QUESTIONS } from '../src/data/generatedP6QuestionBank';
 import {
   PUBLIC_OBJECTIVE_CATALOG,
   PUBLIC_STUDENT_SAFE_QUESTIONS,
@@ -178,7 +178,8 @@ test('1. client and server catalogs share 94 source objectives plus 8 generated 
   for (const generatedObjective of P6_STANDARD_GENERATED_OBJECTIVES) {
     assert.ok(SERVER_CURRICULUM_OBJECTIVES.some((objective) => objective.id === generatedObjective.id), `${generatedObjective.id} must be available to server-side SLP logic`);
   }
-  assert.equal(PUBLIC_STUDENT_SAFE_QUESTIONS.length, 43);
+  assert.equal(P6_STANDARD_GENERATED_PUBLIC_QUESTIONS.length, 6400);
+  assert.equal(PUBLIC_STUDENT_SAFE_QUESTIONS.length, 43 + P6_STANDARD_GENERATED_PUBLIC_QUESTIONS.length);
 
   for (const obj of CLIENT_CURRICULUM_OBJECTIVES) {
     assert.equal(obj.guidedItems.length, 0, `${obj.id} must have no guidedItems in client bundle`);
