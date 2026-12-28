@@ -602,7 +602,16 @@ export function runRecommendationPipeline(
       const preProg = progressMap[preId];
       const preObj = getObjectiveById(preId);
       if (!preObj) continue;
-      if (preProg && (preProg.status === 'refresh_needed' || preProg.status === 'in_progress')) {
+      if (
+        preProg &&
+        (
+          preProg.status === 'refresh_needed' ||
+          preProg.status === 'in_progress' ||
+          preProg.status === 'evidence_gathering' ||
+          preProg.status === 'developing_with_support' ||
+          preProg.status === 'approaching_independent'
+        )
+      ) {
         return preObj;
       }
     }
