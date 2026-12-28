@@ -570,6 +570,7 @@ export function createHttpQuestionBankAdapter(
       if (filter.level) params.set('level', filter.level);
       if (filter.pathway) params.set('pathway', filter.pathway);
       if (filter.officialTopicId) params.set('officialTopicId', filter.officialTopicId);
+      if (filter.microTopicId) params.set('microTopicId', filter.microTopicId);
       if (filter.topic) params.set('topic', filter.topic);
       if (filter.objectiveId) params.set('objectiveId', filter.objectiveId);
       if (filter.purpose) params.set('purpose', filter.purpose);
