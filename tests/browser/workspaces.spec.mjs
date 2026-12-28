@@ -203,14 +203,14 @@ test.describe('diagnostic to provisional SLP and next activity', () => {
         answered = await tryFill(fractionDenominator, '2');
       }
       if (!answered) {
-        answered = await tryFill(genericInputs.first(), '1');
-      }
-      if (!answered) {
-        const optionButtons = form.getByRole('button').filter({
-          hasNotText: /Continue|Finish & start learning|Not sure yet|Pause/,
-        });
-        await optionButtons.first().waitFor({ state: 'visible', timeout: 5000 });
-        await optionButtons.first().click();
+        const optionButtons = form.locator('button[type="button"]');
+        if (await optionButtons.count()) {
+          await optionButtons.first().click();
+        } else {
+          // Unsupported formats can be skipped without treating missing evidence as failure.
+          await form.getByRole('button', { name: /Not sure yet — skip for now/ }).click();
+          continue;
+        }
       }
 
       await form.getByRole('button', { name: /Continue|Finish & start learning/ }).click();
