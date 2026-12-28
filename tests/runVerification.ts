@@ -20,6 +20,7 @@ import {
 } from '../src/lib/adaptiveEngine';
 import { checkHintForAnswerLeak, runSafetyPreScreen } from '../src/lib/aiTutor';
 import { checkPrerequisiteCycles } from '../src/lib/curriculumValidation';
+import { isRestorableLearningSessionRecord } from '../src/lib/learningSessionValidation';
 import { defaultQuestionRepository, QuestionRepository, type QuestionBankClientAdapter, type QuestionRepository as QuestionRepositoryType } from '../src/lib/questionRepository';
 import {
   evaluateDeterministicAnswer,
