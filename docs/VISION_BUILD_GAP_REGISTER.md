@@ -489,3 +489,22 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 | Architecture and roadmap | Added Product Improvement Roadmap v1.0 and Architecture Implementation Baseline; Master Development Roadmap v1.3 and this register updated. | Documentation baseline established; formal WS01 architecture addendum remains open. |
 
 **Remaining security boundary:** the public deterministic evaluation endpoint still accepts caller-supplied candidate codes, and learner-state updates are not yet fully server-authoritative. Opaque indexes and browser tests do not resolve these issues. No real learner data or production services were used.
+
+
+## 10.19 Reviewer/Admin workspace verification completed
+
+**PR #41 — merged 28 December 2026.** Exact-head CI passed all steps, including typecheck, application verification, frontend/server build, Chromium installation and desktop/mobile browser tests.
+
+- Reviewer: official source registry, lifecycle review form, author/approver governance messaging, no-MOE-approval-claim safeguard, synthetic review acknowledgement and Question Bank Control Centre navigation.
+- Admin: no-self-rating, simulated-AI disclosure and no-MOE-validation disclaimer defaults; RBAC, governance audit and AI provenance views; requirements traceability and answer-leak / safety pre-screen guardrail navigation.
+
+**Boundary:** browser coverage verifies synthetic UI behaviour only. It does not prove backend-enforced role access, author/approver separation, immutable audit storage or live safety efficacy.
+
+## 10.20 Fail-closed question publication policy (PR #43 in progress)
+
+- Student delivery now requires explicit `quarantineStatus: none`; missing metadata fails closed.
+- Deterministic tests cover published/active status, explicit quarantine state, quarantined question IDs and legacy aliases, human-review distinction and lifecycle-to-publication mapping.
+- Static catalogue inventory contains explicit quarantine status on all 487 question records.
+- Exact-head CI pending.
+
+**Boundary:** no production publication changes or live data writes. This is an application policy and test improvement, not a replacement for server-side access controls or Firestore rules.

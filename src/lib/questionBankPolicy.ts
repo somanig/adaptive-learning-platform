@@ -109,7 +109,8 @@ export function isQuestionEligibleForStudentDelivery(record: {
 }): boolean {
   if (record.publicationStatus !== 'published') return false;
   if (record.isActive !== true) return false;
-  if (record.quarantineStatus && record.quarantineStatus !== 'none') return false;
+  // Fail closed: a published record must explicitly carry the reviewed non-quarantined state.
+  if (record.quarantineStatus !== 'none') return false;
   if (QUARANTINED_QUESTION_IDS.has(record.questionId)) return false;
   if (record.legacyItemId && QUARANTINED_QUESTION_IDS.has(record.legacyItemId)) return false;
   return true;
