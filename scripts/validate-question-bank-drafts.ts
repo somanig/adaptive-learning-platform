@@ -2,15 +2,21 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { PUBLIC_STUDENT_SAFE_QUESTIONS } from '../src/data/curriculumCatalog';
 import { SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG } from '../src/data/mathTopicCatalog';
+import { normalizeStudentFacingPrompt } from '../src/lib/questionBankPrompt';
 
 const ROOT = join(process.cwd(), 'content', 'drafts', 'question-bank');
 const PURPOSES = ['guided_practice', 'independent_check', 'transfer', 'retention_check'] as const;
 const TARGET_PER_PURPOSE = 20;
 const DIFFICULTY_AXES = ['numberComplexity', 'steps', 'abstraction', 'representation', 'contextFamiliarity', 'reasoningDemand', 'languageLoad', 'scaffolding', 'transferDemand'] as const;
 const publishedIds = new Set(PUBLIC_STUDENT_SAFE_QUESTIONS.map((question) => question.questionId));
-const taxonomy = new Map(SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.map((topic) => [topic.id, topic]));
+const taxonomy = new Map<string, (typeof SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG)[number]>();
+for (const topic of SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG) {
+  taxonomy.set(topic.id, topic);
+  taxonomy.set(topic.id.replace(/^sg-math-/, ''), topic);
+}
 const seenIds = new Set<string>();
-const seenPrompts = new Set<string>();
+const seenPrompts = new Map<string, { file: string; questionId: string }>();
+const duplicatePromptIssues: string[] = [];
 let filesChecked = 0;
 let questionsChecked = 0;
 
@@ -83,9 +89,15 @@ for (const file of filesToValidate) {
     if (topic.officialTopicId && question.officialTopicId !== topic.officialTopicId) fail(file, `Question ${question.questionId} has an officialTopicId mismatch.`);
     if (!question.questionId || seenIds.has(question.questionId) || publishedIds.has(question.questionId)) fail(file, `Duplicate or missing questionId: ${String(question.questionId)}.`);
     seenIds.add(question.questionId);
-    const normalizedPrompt = String(question.prompt ?? '').toLowerCase().replace(/^(guided practice|independent check|transfer challenge|retention recall)\s*[—-]\s*/i, '').replace(/□/g, ' blank ').replace(/−/g, ' minus ').replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/[^a-z0-9]+/g, ' ').trim();
-    const promptScopeKey = `${topic.id}:${question.purpose}:${normalizedPrompt}`;
-    if (!normalizedPrompt || seenPrompts.has(promptScopeKey)) fail(file, `Duplicate or empty prompt across ${topic.id} ${question.purpose} difficulty levels: ${question.questionId}.`);
+    const normalizedPrompt = normalizeStudentFacingPrompt(String(question.prompt ?? ''));
+    const previousPrompt = seenPrompts.get(normalizedPrompt);
+    if (!normalizedPrompt) {
+      duplicatePromptIssues.push(relative(process.cwd(), file) + ': ' + question.questionId + ' has an empty student-facing prompt.');
+    } else if (previousPrompt) {
+      duplicatePromptIssues.push(relative(process.cwd(), file) + ': ' + question.questionId + ' duplicates ' + relative(process.cwd(), previousPrompt.file) + ': ' + previousPrompt.questionId + ' after removing the purpose label.');
+    } else {
+      seenPrompts.set(normalizedPrompt, { file, questionId: question.questionId });
+    }
     seenPrompts.add(promptScopeKey);
     if (!question.answer || !question.workedSolution || !question.format) fail(file, `Missing answer, worked solution or format on ${question.questionId}.`);
     const expectedEvaluatorType = question.format === 'single_choice' ? 'exact_choice' : question.format === 'fraction_input' ? 'deterministic_fraction' : 'deterministic_numeric';
@@ -132,6 +144,12 @@ for (const file of filesToValidate) {
       fail(file, `Purpose ${purpose} requires exactly ${TARGET_PER_PURPOSE} questions; found ${purposeCounts[purpose]}.`);
     }
   }
+}
+
+if (duplicatePromptIssues.length > 0) {
+  const shown = duplicatePromptIssues.slice(0, 40);
+  const remainder = duplicatePromptIssues.length - shown.length;
+  throw new Error('QUESTION_DRAFT_DUPLICATE_STUDENT_STEMS: found ' + duplicatePromptIssues.length + ' duplicate or empty learner-facing prompts.\n' + shown.join('\n') + (remainder > 0 ? '\n... and ' + remainder + ' more.' : ''));
 }
 
 console.log(JSON.stringify({
