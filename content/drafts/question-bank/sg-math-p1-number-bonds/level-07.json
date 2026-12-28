@@ -1013,10 +1013,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before the learner submits.",
       "format": "numeric_input",
-      "prompt": "Complete: 9 − 2 = 3 + □.",
+      "prompt": "Complete: 9 − 1 = 2 + □.",
       "options": [],
-      "answer": "4",
-      "workedSolution": "9 − 2 = 7, so 3 + 4 = 7.",
+      "answer": "6",
+      "workedSolution": "9 − 1 = 8, and 2 + 6 = 8.",
       "hintLadder": {
         "L0": "Identify the whole and the parts in the question.",
         "L1": "Look for the total and the parts that are already known.",
@@ -1025,7 +1025,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
