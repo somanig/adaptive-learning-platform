@@ -526,11 +526,12 @@ export const LessonPlayer: React.FC<Props> = ({
 
     setSubmitting(true);
     try {
+      const misconceptionCodesToRecheck = progress?.misconceptionTags ?? [];
       const evalRes = await repository.evaluateSubmittedAnswer({
         question: activeQuestion,
         rawInput: raw,
         isSkipped: false,
-        misconceptionCodesToRecheck: progress?.misconceptionTags ?? [],
+        misconceptionCodesToRecheck,
       });
       if (evalRes.outcome === 'unavailable' || !evalRes.verified) {
         setInlineFormatMsg(evalRes.feedback);
@@ -587,8 +588,8 @@ export const LessonPlayer: React.FC<Props> = ({
         hintLevelUsed: maxHintLevel,
         misconceptionCode: evalRes.misconceptionCode,
         resolvesMisconceptionCodes: (evalRes.resolvedMisconceptionIndexes ?? [])
-          .filter((index) => Number.isInteger(index) && index >= 0 && index < (progress?.misconceptionTags.length ?? 0))
-          .map((index) => progress!.misconceptionTags[index]),
+          .filter((index) => Number.isInteger(index) && index >= 0 && index < misconceptionCodesToRecheck.length)
+          .map((index) => misconceptionCodesToRecheck[index]),
         sessionId,
       });
     } finally {
