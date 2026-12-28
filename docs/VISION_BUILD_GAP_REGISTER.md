@@ -659,3 +659,13 @@ Correction to the prior note: the 132-entry researched taxonomy was already comm
 
 
 **Content build update — 28 December 2026:** The first microtopic, P1 Number Bonds and Part-Whole Relationships, now has 480 unpublished draft questions across internal Levels 1–6 (20 per purpose per level). Manual batch checks found no exact prompt duplicates, missing hints, evaluator mismatches or direct numeric answer cues in guided/transfer hints. This is not human approval and none of the drafts count as published eligible questions. Levels 7–10 remain open; other 132 microtopics have not yet received equivalent draft coverage.
+
+
+## 10.33 P1 question-bank authoring checkpoint — 28 December 2026, 16:25 SGT
+
+
+Seven P1 Number and Algebra microtopics now have complete first-pass draft files for internal levels 1–10: counting, tens and ones, number names, comparing/ordering, sequences, ordinal position and number bonds. Repository inventory confirms 70 files × 80 questions = **5,600 unpublished draft questions**, with 20 items in each of guided practice, independent check, transfer and retention per level.
+
+This is not a content-quality pass or a release approval. The published eligible catalogue remains 43 items. The full Bun draft validator has not been executed in a repository runtime; cross-file semantic duplicates, mathematical correctness, distractor quality, curriculum and pathway alignment, meaningful 10-level progression, hint leakage/usefulness and human review remain open. The sequence bank in particular requires a difficulty-progression audit because the initial generator reuses the 0–100 number space across levels. See the exact per-microtopic status and quality gates in `docs/QUESTION_BANK_COVERAGE_AND_EXPANSION_PLAN.md`.
+
+Next action is quality assurance and improvement of these first seven microtopics before broadening the authored scope. Draft count must never be presented as approved or student-safe coverage.
