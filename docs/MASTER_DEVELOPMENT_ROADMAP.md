@@ -250,3 +250,8 @@ The prioritised execution plan is now maintained in `docs/PRODUCT_IMPROVEMENT_RO
 **Parallel work:** question-bank coverage and quarantine audits, parent/reviewer journeys, and architecture/security documentation can proceed without waiting for laptop access. Firestore emulator/rules and cross-device recovery remain bounded workstreams, not a reason to pause synthetic product development.
 
 **Non-negotiable boundary:** synthetic data and deterministic test fixtures only. No production deployment, rules deployment, live migrations, paid services or real learner data.
+
+
+**Sequence 3 verification update (28 December 2026):** PR #35 merged as `c0b7f63f9d2ba7f110584f6604935c187ef625d2`. Exact-head Cloud CI run `52230182316` passed typecheck, the application verification suite, frontend/server build, Chromium installation and desktop/mobile browser tests. The new browser test proves candidate misconception hypotheses reach the lesson evaluation boundary, guided success leaves the hypothesis unresolved, and a matching correct independent response clears the hypothesis in the SLP. A deterministic engine test verifies the next recommendation moves from misconception remediation to a transfer check. This is synthetic browser/engine evidence, not a production security or learning-effectiveness claim.
+
+**Sequence 6 implementation in progress:** a separate synthetic Parent workspace browser journey is being added to verify the guardian learning summary, evidence map, observed topic progress and synthetic consent revoke/restore controls. Parent identity linkage and consent persistence remain unverified in a live service.
