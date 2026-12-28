@@ -705,8 +705,8 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
       const isSkipped = Boolean(body.isSkipped);
       const misconceptionCodesToRecheck = Array.isArray(body.misconceptionCodesToRecheck)
         ? body.misconceptionCodesToRecheck
-            .filter((code): code is string => typeof code === 'string' && code.length > 0 && code.length <= 128)
             .slice(0, 8)
+            .map((code) => typeof code === 'string' && code.length <= 128 ? code : '')
         : [];
 
       if (!VALID_ID_RE.test(questionId)) {
