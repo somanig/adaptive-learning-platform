@@ -893,10 +893,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may prompt the learner to group like terms or substitute the given value carefully.",
       "format": "numeric_input",
-      "prompt": "Guided practice — evaluating a division term: When t = 3, find the value of t/1 + 2.",
+      "prompt": "Guided practice — evaluating a division term: When t = 3, find the value of t/1 + 3.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Substitute t=3: 3 ÷ 1 + 2 = 3 + 2 = 5.",
+      "answer": "6",
+      "workedSolution": "Substitute t=3: 3 ÷ 1 + 3 = 3 + 3 = 6.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
@@ -905,7 +905,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1058,20 +1058,20 @@
       "prompt": "Guided practice — checking simplification: A pupil is simplifying 4p + 7p in a notebook orders model. Which line is correct?",
       "options": [
         {
+          "id": "b",
+          "label": "28p"
+        },
+        {
           "id": "c",
-          "label": "4p + 7p = 11"
+          "label": "11"
         },
         {
           "id": "a",
-          "label": "4p + 7p = 11p"
-        },
-        {
-          "id": "b",
-          "label": "4p + 7p = 28p"
+          "label": "11p"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 4+7=11, giving 4p + 7p = 11p.",
+      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 4+7=11, giving 11p.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
@@ -1125,20 +1125,20 @@
       "prompt": "Guided practice — checking simplification: A pupil is simplifying 1t + 4t in a game points model. Which line is correct?",
       "options": [
         {
+          "id": "b",
+          "label": "4t"
+        },
+        {
           "id": "c",
-          "label": "1t + 4t = 5"
+          "label": "5"
         },
         {
           "id": "a",
-          "label": "1t + 4t = 5t"
-        },
-        {
-          "id": "b",
-          "label": "1t + 4t = 4t"
+          "label": "5t"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 1+4=5, giving 1t + 4t = 5t.",
+      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 1+4=5, giving 5t.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
@@ -1192,20 +1192,20 @@
       "prompt": "Guided practice — checking simplification: A pupil is simplifying 3n + 7n in a card collections model. Which line is correct?",
       "options": [
         {
+          "id": "a",
+          "label": "10n"
+        },
+        {
           "id": "b",
-          "label": "3n + 7n = 21n"
+          "label": "21n"
         },
         {
           "id": "c",
-          "label": "3n + 7n = 10"
-        },
-        {
-          "id": "a",
-          "label": "3n + 7n = 10n"
+          "label": "10"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 3+7=10, giving 3n + 7n = 10n.",
+      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 3+7=10, giving 10n.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
@@ -1259,20 +1259,20 @@
       "prompt": "Guided practice — checking simplification: A pupil is simplifying 5a + 4a in a ticket totals model. Which line is correct?",
       "options": [
         {
+          "id": "a",
+          "label": "9a"
+        },
+        {
           "id": "b",
-          "label": "5a + 4a = 20a"
+          "label": "20a"
         },
         {
           "id": "c",
-          "label": "5a + 4a = 9"
-        },
-        {
-          "id": "a",
-          "label": "5a + 4a = 9a"
+          "label": "9"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 5+4=9, giving 5a + 4a = 9a.",
+      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 5+4=9, giving 9a.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
@@ -2129,10 +2129,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — evaluating a division term: When t = 3, find the value of t/1 + 2.",
+      "prompt": "Independent check — evaluating a division term: When t = 3, find the value of t/1 + 3.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Substitute t=3: 3 ÷ 1 + 2 = 3 + 2 = 5.",
+      "answer": "6",
+      "workedSolution": "Substitute t=3: 3 ÷ 1 + 3 = 3 + 3 = 6.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
@@ -2141,7 +2141,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2294,20 +2294,20 @@
       "prompt": "Independent check — checking simplification: A pupil is simplifying 4p + 7p in a notebook orders model. Which line is correct?",
       "options": [
         {
+          "id": "b",
+          "label": "28p"
+        },
+        {
           "id": "c",
-          "label": "4p + 7p = 11"
+          "label": "11"
         },
         {
           "id": "a",
-          "label": "4p + 7p = 11p"
-        },
-        {
-          "id": "b",
-          "label": "4p + 7p = 28p"
+          "label": "11p"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 4+7=11, giving 4p + 7p = 11p.",
+      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 4+7=11, giving 11p.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
@@ -2361,20 +2361,20 @@
       "prompt": "Independent check — checking simplification: A pupil is simplifying 1t + 4t in a game points model. Which line is correct?",
       "options": [
         {
+          "id": "b",
+          "label": "4t"
+        },
+        {
           "id": "c",
-          "label": "1t + 4t = 5"
+          "label": "5"
         },
         {
           "id": "a",
-          "label": "1t + 4t = 5t"
-        },
-        {
-          "id": "b",
-          "label": "1t + 4t = 4t"
+          "label": "5t"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 1+4=5, giving 1t + 4t = 5t.",
+      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 1+4=5, giving 5t.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
@@ -2428,20 +2428,20 @@
       "prompt": "Independent check — checking simplification: A pupil is simplifying 3n + 7n in a card collections model. Which line is correct?",
       "options": [
         {
+          "id": "a",
+          "label": "10n"
+        },
+        {
           "id": "b",
-          "label": "3n + 7n = 21n"
+          "label": "21n"
         },
         {
           "id": "c",
-          "label": "3n + 7n = 10"
-        },
-        {
-          "id": "a",
-          "label": "3n + 7n = 10n"
+          "label": "10"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 3+7=10, giving 3n + 7n = 10n.",
+      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 3+7=10, giving 10n.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
@@ -2495,20 +2495,20 @@
       "prompt": "Independent check — checking simplification: A pupil is simplifying 5a + 4a in a ticket totals model. Which line is correct?",
       "options": [
         {
+          "id": "a",
+          "label": "9a"
+        },
+        {
           "id": "b",
-          "label": "5a + 4a = 20a"
+          "label": "20a"
         },
         {
           "id": "c",
-          "label": "5a + 4a = 9"
-        },
-        {
-          "id": "a",
-          "label": "5a + 4a = 9a"
+          "label": "9"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 5+4=9, giving 5a + 4a = 9a.",
+      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 5+4=9, giving 9a.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
@@ -3365,10 +3365,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — evaluating a division term: When t = 3, find the value of t/1 + 2.",
+      "prompt": "Transfer challenge — evaluating a division term: When t = 3, find the value of t/1 + 3.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Substitute t=3: 3 ÷ 1 + 2 = 3 + 2 = 5.",
+      "answer": "6",
+      "workedSolution": "Substitute t=3: 3 ÷ 1 + 3 = 3 + 3 = 6.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
@@ -3377,7 +3377,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3530,20 +3530,20 @@
       "prompt": "Transfer challenge — checking simplification: A pupil is simplifying 4p + 7p in a notebook orders model. Which line is correct?",
       "options": [
         {
+          "id": "b",
+          "label": "28p"
+        },
+        {
           "id": "c",
-          "label": "4p + 7p = 11"
+          "label": "11"
         },
         {
           "id": "a",
-          "label": "4p + 7p = 11p"
-        },
-        {
-          "id": "b",
-          "label": "4p + 7p = 28p"
+          "label": "11p"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 4+7=11, giving 4p + 7p = 11p.",
+      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 4+7=11, giving 11p.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
@@ -3597,20 +3597,20 @@
       "prompt": "Transfer challenge — checking simplification: A pupil is simplifying 1t + 4t in a game points model. Which line is correct?",
       "options": [
         {
+          "id": "b",
+          "label": "4t"
+        },
+        {
           "id": "c",
-          "label": "1t + 4t = 5"
+          "label": "5"
         },
         {
           "id": "a",
-          "label": "1t + 4t = 5t"
-        },
-        {
-          "id": "b",
-          "label": "1t + 4t = 4t"
+          "label": "5t"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 1+4=5, giving 1t + 4t = 5t.",
+      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 1+4=5, giving 5t.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
@@ -3664,20 +3664,20 @@
       "prompt": "Transfer challenge — checking simplification: A pupil is simplifying 3n + 7n in a card collections model. Which line is correct?",
       "options": [
         {
+          "id": "a",
+          "label": "10n"
+        },
+        {
           "id": "b",
-          "label": "3n + 7n = 21n"
+          "label": "21n"
         },
         {
           "id": "c",
-          "label": "3n + 7n = 10"
-        },
-        {
-          "id": "a",
-          "label": "3n + 7n = 10n"
+          "label": "10"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 3+7=10, giving 3n + 7n = 10n.",
+      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 3+7=10, giving 10n.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
@@ -3731,20 +3731,20 @@
       "prompt": "Transfer challenge — checking simplification: A pupil is simplifying 5a + 4a in a ticket totals model. Which line is correct?",
       "options": [
         {
+          "id": "a",
+          "label": "9a"
+        },
+        {
           "id": "b",
-          "label": "5a + 4a = 20a"
+          "label": "20a"
         },
         {
           "id": "c",
-          "label": "5a + 4a = 9"
-        },
-        {
-          "id": "a",
-          "label": "5a + 4a = 9a"
+          "label": "9"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 5+4=9, giving 5a + 4a = 9a.",
+      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 5+4=9, giving 9a.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
@@ -4601,10 +4601,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — evaluating a division term: When t = 3, find the value of t/1 + 2.",
+      "prompt": "Retention recall — evaluating a division term: When t = 3, find the value of t/1 + 3.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Substitute t=3: 3 ÷ 1 + 2 = 3 + 2 = 5.",
+      "answer": "6",
+      "workedSolution": "Substitute t=3: 3 ÷ 1 + 3 = 3 + 3 = 6.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
@@ -4613,7 +4613,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4766,20 +4766,20 @@
       "prompt": "Retention recall — checking simplification: A pupil is simplifying 4p + 7p in a notebook orders model. Which line is correct?",
       "options": [
         {
+          "id": "b",
+          "label": "28p"
+        },
+        {
           "id": "c",
-          "label": "4p + 7p = 11"
+          "label": "11"
         },
         {
           "id": "a",
-          "label": "4p + 7p = 11p"
-        },
-        {
-          "id": "b",
-          "label": "4p + 7p = 28p"
+          "label": "11p"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 4+7=11, giving 4p + 7p = 11p.",
+      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 4+7=11, giving 11p.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
@@ -4833,20 +4833,20 @@
       "prompt": "Retention recall — checking simplification: A pupil is simplifying 1t + 4t in a game points model. Which line is correct?",
       "options": [
         {
+          "id": "b",
+          "label": "4t"
+        },
+        {
           "id": "c",
-          "label": "1t + 4t = 5"
+          "label": "5"
         },
         {
           "id": "a",
-          "label": "1t + 4t = 5t"
-        },
-        {
-          "id": "b",
-          "label": "1t + 4t = 4t"
+          "label": "5t"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 1+4=5, giving 1t + 4t = 5t.",
+      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 1+4=5, giving 5t.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
@@ -4900,20 +4900,20 @@
       "prompt": "Retention recall — checking simplification: A pupil is simplifying 3n + 7n in a card collections model. Which line is correct?",
       "options": [
         {
+          "id": "a",
+          "label": "10n"
+        },
+        {
           "id": "b",
-          "label": "3n + 7n = 21n"
+          "label": "21n"
         },
         {
           "id": "c",
-          "label": "3n + 7n = 10"
-        },
-        {
-          "id": "a",
-          "label": "3n + 7n = 10n"
+          "label": "10"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 3+7=10, giving 3n + 7n = 10n.",
+      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 3+7=10, giving 10n.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
@@ -4967,20 +4967,20 @@
       "prompt": "Retention recall — checking simplification: A pupil is simplifying 5a + 4a in a ticket totals model. Which line is correct?",
       "options": [
         {
+          "id": "a",
+          "label": "9a"
+        },
+        {
           "id": "b",
-          "label": "5a + 4a = 20a"
+          "label": "20a"
         },
         {
           "id": "c",
-          "label": "5a + 4a = 9"
-        },
-        {
-          "id": "a",
-          "label": "5a + 4a = 9a"
+          "label": "9"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 5+4=9, giving 5a + 4a = 9a.",
+      "workedSolution": "The two terms are like terms, so add the coefficients and keep the letter: 5+4=9, giving 9a.",
       "hintLadder": {
         "L0": "Identify which terms have the same letter part.",
         "L1": "Add or subtract coefficients of like terms; keep constants separate.",
