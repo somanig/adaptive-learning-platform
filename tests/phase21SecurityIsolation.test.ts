@@ -100,6 +100,16 @@ function makeStudentAuthMiddleware(token = 'hdr_stu.pay_stu.sig_stu') {
   });
 }
 
+// Firestore delivery rules must match the shared application publication policy.
+test('Firestore public question reads fail closed when quarantine metadata is missing', () => {
+  const rulesPath = path.resolve('firestore.rules');
+  const rules = fs.readFileSync(rulesPath, 'utf8');
+  assert.match(rules, /'quarantineStatus' in existing\(\) && existing\(\)\.quarantineStatus == 'none'/);
+  assert.match(rules, /'quarantineStatus' in resource\.data && resource\.data\.quarantineStatus == 'none'/);
+  assert.doesNotMatch(rules, /!\('quarantineStatus' in (?:existing\(\)|resource\.data)\)/);
+  assert.match(rules, /data\.stage in \['learn', 'worked', 'guided', 'independent', 'transfer', 'retention', 'summary', 'diag_broad', 'diag_targeted', 'diag_done'\]/);
+});
+
 // 1. Static client separation and completeness preservation
 test('1. client catalog preserves 94 objectives + completeness metrics with zero practice answer keys', () => {
   assert.equal(CLIENT_CURRICULUM_OBJECTIVES.length, 94);
