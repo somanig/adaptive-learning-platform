@@ -116,3 +116,12 @@ Each milestone update must state: shipped change, product outcome, PR/commit, ex
 
 
 **Private-beta feedback capture (PR #47 in progress):** adds a structured local feedback report for bug, usability, learning-quality, content and suggestion categories. The report is not automatically submitted or stored; the tester must copy and share it. The form warns against entering personal data. This supports controlled friend testing but does not replace an authenticated feedback service.
+
+
+**Private-beta foundation update (consolidated PR #50 in progress):**
+- Question Bank Control Centre loaded-page purpose and student-eligibility snapshot; no full-catalogue claim.
+- Firestore public question reads now require explicit non-quarantined metadata; missing metadata fails closed.
+- Firestore learning-session stage is restricted to known lesson/diagnostic values; client restoration rejects invalid type/stage/status combinations.
+- A grade/pathway-matched P3 browser journey now checks that resolving the mapped misconception changes the visible next recommendation from remediation to a transfer challenge.
+- Friend feedback report and guide are already merged in PR #47.
+- Source rules are not deployed; Firestore Emulator authorization tests and isolated staging remain release gates.
