@@ -547,3 +547,4 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Reuses the student-delivery publication policy for eligibility counts.
 - Clearly distinguishes loaded-page metrics from full-catalogue coverage.
 - Includes synthetic unit and reviewer-workspace browser tests.
+- The targeted misconception browser journey checks that the visible recommendation headline changes after the matching hypothesis is resolved.
