@@ -299,3 +299,10 @@ This document does not certify legal compliance, MOE approval, production securi
 6. Keep real children's data out of the system until privacy, security and safeguarding reviews and required approvals are complete.
 
 **Decision status:** ARCH-GAP-001 is intentionally left open. No architecture replacement is approved by this amendment.
+### 10.7 Cloud pause/resume does not preserve the complete learning session
+
+| ID | Source requirement | Repository evidence | Status | Priority | Required action |
+|---|---|---|---|---|---|
+| SESSION-GAP-001 | WS04 UX-AC-007 and screen STU-11 require a learner to pause, leave and restore the last saved session state under the WS05 persistence contract. | LearningSession in src/types/domain.ts includes draftInput, hintsRevealed, diagnosticAnswers and startedAt. saveCloudLearningSession in src/lib/firestoreSync.ts persists only session identity, learner, type, objective, stage, status, currentIndex and updatedAt. The reviewed sync module has no corresponding loadCloudLearningSession function. App.tsx keeps paused sessions in local application state and calls the cloud save function for cloud learners. | **Partially implemented — cloud recovery incomplete** | P0 | Define and implement a complete, authorised session save/load contract. Preserve the minimum state needed to resume accurately, including answer draft and diagnostic progress where applicable. Add tests for browser refresh, interrupted connection, sign-in on another device, and ownership isolation. Do not claim cross-device resume until verified. |
+
+**Risk:** A cloud pause record currently cannot, by itself, reconstruct all the state represented by the LearningSession type. Local browser storage may preserve a same-browser demo session, but that is not equivalent to durable cloud recovery or cross-device resume.
