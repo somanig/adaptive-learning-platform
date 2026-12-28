@@ -7,7 +7,7 @@ import { collection, doc, getDoc, getDocs, query, setDoc, serverTimestamp, Times
 const projectId = 'demo-adaptive-learning-rules';
 let testEnv;
 
-const verifiedUser = (uid: string) => testEnv.authenticatedContext(uid, {
+const verifiedUser = (uid) => testEnv.authenticatedContext(uid, {
   email: `${uid}@example.test`, email_verified: true,
 }).firestore();
 
@@ -19,7 +19,7 @@ before(async () => {
   await testEnv.withSecurityRulesDisabled(async (context) => {
     const db = context.firestore();
     const now = Timestamp.now();
-    const learner = (profileId: string, ownerId: string) => ({
+    const learner = (profileId, ownerId) => ({
       profileId, ownerId, alias: 'Synthetic Learner', level: 'P3', pathway: 'Core',
       isSynthetic: true, dailyTargetMinutes: 20, createdAt: now, updatedAt: now,
     });
