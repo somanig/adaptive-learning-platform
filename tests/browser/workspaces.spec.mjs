@@ -604,6 +604,10 @@ test.describe('reviewer content-governance journey', () => {
     await page.getByRole('tab', { name: 'Question bank admin' }).click();
     await expect(page.getByRole('heading', { name: 'Question Bank Control Centre', exact: true })).toBeVisible();
     await expect(page.getByRole('textbox', { name: 'Search question bank records' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Current page safety & purpose snapshot', exact: true })).toBeVisible();
+    await expect(page.getByText(/These counts describe only the loaded page, not the full catalogue/)).toBeVisible();
+    await expect(page.getByText('Student eligible', { exact: true })).toBeVisible();
+    await expect(page.getByText(/independent check · [0-9]+/)).toBeVisible();
   });
 });
 
