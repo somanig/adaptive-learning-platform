@@ -118,3 +118,17 @@ The merged PR #61 provides Firestore Emulator rules regression coverage. This is
 GitHub Actions is the authoritative shared cloud browser-test environment. The repository already contains `playwright.config.mjs` and `tests/browser/workspaces.spec.mjs`; `.github/workflows/cloud-ci.yml` installs Playwright 1.58.2 and Chromium on an Ubuntu runner. This does not install Chromium inside ChatGPT or Google AI Studio. Both can inspect the shared repository and GitHub Actions results, while browser execution occurs on the GitHub runner.
 
 The latest observed main-branch run (#884, commit `74852a7`) passed typecheck and 56 verification checks but failed before build/browser setup. The logged cause was a validator/catalog field mismatch: draft batches use `microTopicId` matching catalog `key`, while the validator incorrectly indexed `topic.id`. A correction is on branch `fix/cloud-ci-topic-key-validation`; browser execution remains unverified pending a successful rerun.
+
+
+### Cloud CI browser verification update — 29 December 2026
+
+The latest observed PR-branch run is [Cloud CI run #959](https://github.com/somanig/adaptive-learning-platform/actions/runs/52406984605), on head `3b678ae8f720dc3f74a4f094007b81e156a99335`. Its job confirms that the cloud browser infrastructure is operational: Playwright runner installation, Chromium installation, and desktop/mobile workspace smoke tests all passed. Typecheck, application verification, frontend/server build and Firestore Rules Emulator tests (8/8) also passed.
+
+The workflow remains failed because the final question-authoring draft validator found a duplicate normalized prompt in `p6-percentage-reverse/level-04.json` (`draft_p6s_percentreverse_l04_ic_04`). Therefore:
+- **Verified:** Chromium installation and execution of the browser smoke suite on GitHub Actions.
+- **Verified:** Firestore emulator rules suite passed 8/8 in this run.
+- **Not yet verified:** full Cloud CI green, because global question-bank draft validation still fails.
+- **Not implied:** Chromium installed inside ChatGPT or Google AI Studio; these tools share repository/Actions evidence, while browser execution is on the GitHub runner.
+- **Not authorised or verified:** production hosting, production Firestore rules, live data writes, or real learner data.
+
+Continue by resolving normalized duplicate prompts across the P6 reverse-percentage batch and any further global collisions, then rerun the full workflow on the exact updated PR head before merge.
