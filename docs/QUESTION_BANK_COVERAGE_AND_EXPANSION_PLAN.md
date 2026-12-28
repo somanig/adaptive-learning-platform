@@ -154,3 +154,29 @@ For every microtopic and level file, the verified counts are 20 guided-practice,
 **Authoring quality follow-up:** the generated items are a first-pass content corpus. Before any topic is considered complete for release, deepen the variation across learning-focus subskills, representations, misconception probes, response formats and worked reasoning. In particular, audit whether the ten internal levels express meaningful cognitive progression rather than relying on changed number ranges or repeated prompt frames. The number-sequence bank needs a focused calibration review because its first-pass generator uses the same 0–100 number space across levels; internal level separation must be evidenced through task complexity and not assumed from the level number. Check distractors for uniqueness and plausibility, verify every answer and worked solution independently, and test hints for both answer leakage and instructional usefulness.
 
 **Cumulative authoring count:** 5,600 new draft questions across seven P1 microtopics. The next user-facing progress update is due after a further 5,000 newly authored questions, with interim progress recorded in this file and the central roadmap. Drafts are counted once only; future approval or publication does not create additional authored questions.
+
+
+## 12. P1 addition-concept authoring and research — 28 December 2026, 16:40 SGT
+
+
+The next microtopic, **P1 — Meaning of addition as joining and adding on** (`sg-math-p1-add-concept`), is now authored across internal Levels 1–10: 800 unpublished drafts, with 20 questions in each of the four purposes at every level.
+
+### Curriculum and subtopic research
+
+- **MOE authority:** *Primary Mathematics Syllabus*, updated October 2025, P1 Whole Numbers, page 31. The official outcomes identify 2.1 (concepts of addition and subtraction) and 2.2 (use of +, − and =). The bank is restricted to the addition side of these outcomes; subtraction is authored separately. Official source: https://www.moe.gov.sg/-/media/files/primary/2021-primary-mathematics-syllabus-p1-to-p6-updated-october-2025.pdf
+- **Primary Mathematics Student Book 1A (2022 Edition):** publisher contents identify “Make Addition Stories” and “Ways to Add” under Addition Within 10, then addition within 20 and part-whole/comparison word-problem units. Used to discover useful instructional distinctions only: https://www.singaporemath.com/products/primary-mathematics-student-book-1a-2022-edition
+- **Primary Mathematics Standards Edition Textbook 1A:** contents identify making addition stories, addition with number bonds and other methods of addition. Used as a secondary taxonomy signal, not an MOE authority: https://www.singaporemath.com/products/primary-mathematics-standards-edition-textbook-1a
+- **NIE teaching-and-learning reference:** a University of Singapore/NIE teaching note discusses basic-fact structures and strategies such as add-one, doubles, counting by twos, commutativity and make-ten. It is an older professional reference, not the current syllabus; these strategies must be checked against the specific P1 outcome and are not automatically imported into this concept microtopic: https://math.nie.edu.sg/wlng/teaching/ecm101/LN1.pdf
+
+The first-pass subtopic coverage is:
+1. Joining two known groups to find the whole.
+2. Adding an amount to an existing starting quantity.
+3. Translating addition stories into a matching addition number sentence.
+4. Connecting concrete/pictorial group models with symbolic `+` and `=` representations.
+5. Representing adding-on as forward movement on a number line.
+
+Addition fact fluency, number-bond mastery, addition of more than two one-digit numbers, mental calculation strategies and written algorithms remain separately mapped to their own microtopics/outcomes. They must not be silently folded into this concept pool.
+
+### Batch QA performed
+
+The ten files were retrieved from GitHub and checked after prompt revision. Each has 80 records and exactly 20 per purpose. A focused deterministic pass checked 80 unique normalized prompts per level, unique choice labels, presence of the correct choice, arithmetic in the keyed equation, numeric answer arithmetic, evaluator canonical-answer agreement and non-empty four-step hints. No errors were found in that focused pass. This is still not the repository Bun validator, a semantic near-duplicate review, independent educator review or publication approval. All 800 remain unpublished drafts.
