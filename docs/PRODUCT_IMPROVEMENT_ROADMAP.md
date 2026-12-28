@@ -125,3 +125,30 @@ Each milestone update must state: shipped change, product outcome, PR/commit, ex
 
 
 **Firebase environment isolation (PR #58 in progress):** the client now requires explicit Firebase settings for staging/production and refuses to fall back to the repository development project. Development retains the existing config. A separate staging project and secure server-side credentials still need to be provisioned and verified; no Firebase environment or deployment has been created by this code change.
+
+
+---
+
+## 8. Current execution checkpoint — 28 December 2026
+
+The following status is taken from the current GitHub repository rather than older roadmap notes:
+
+| Item | Current status | Product significance / next action |
+|---|---|---|
+| Question-bank coverage and adaptive recommendation proof (PR #67) | Merged | Adds coverage/recommendation evidence for synthetic friend-testing readiness; does not certify full curriculum coverage or learning efficacy. |
+| Firestore Emulator security regression suite (PR #61) | Merged | Adds automated rules regression checks against an emulator; does not certify production project configuration or all server authorization paths. |
+| Isolated Firebase environment configuration (PR #69) | Open | Prevents staging/production from silently reusing development Firebase configuration; exact-head checks and review still required. |
+| Verified sign-in for answer evaluation (PR #66) | Open | Closes anonymous access to answer evaluation when merged and verified; review token verification and CI-only fixture bypass. |
+| Question publication contract tests (PR #40) | Open | Strengthens fail-closed publication eligibility regression coverage; exact-head checks still required. |
+
+### Next priorities (ordered)
+
+1. Refresh exact-head CI and review PRs #69, #66 and #40. Do not infer success from empty status responses.
+2. Complete server-authoritative SLP and misconception-state mutation; clients must not be trusted to assert learning outcomes or clear hypotheses.
+3. Verify role and learner ownership boundaries across student, parent, reviewer and admin API operations.
+4. Expand curriculum/question-bank coverage by grade, pathway, objective and pedagogical purpose; retain quarantine and human-review distinctions.
+5. Prove complete browser journey from learner context through diagnostic, instruction, guided practice, independent verification, transfer/retention and explainable next recommendation.
+6. Verify exact session restoration and cloud persistence under interruption, expiry and duplicate submission.
+7. Complete isolated staging and controlled friend-testing gates before issuing invitations.
+
+**Release boundary:** current work remains synthetic-data development. No real learner records, production deployment, production rules deployment or claim of production readiness is authorised by this checkpoint.
