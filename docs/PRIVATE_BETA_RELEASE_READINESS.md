@@ -292,3 +292,8 @@ The previously researched 132-entry working taxonomy (128 MOE-aligned, 3 textboo
 ## Question-bank taxonomy and corrected scale — 28 December 2026 follow-up
 
 The 132-entry researched taxonomy was already source-controlled in `src/data/mathTopicCatalog.ts` (128 MOE-aligned, 3 textbook-supported extensions, 1 enrichment candidate). A distinct P5 Standard remaining-fraction/unit-method microtopic was subsequently added after reviewing the current question stems, taking the working taxonomy to 133 entries (128 MOE-aligned, 4 textbook-supported extensions, 1 enrichment candidate). The requirement is 20 unique questions in each of four purposes at each of ten internal difficulty levels: 800 per microtopic, or 106,400 across 133 entries. `microTopicId` is now carried by question records and retrieval/delivery. The current 43-question bank is still a small seed across 12 microtopics, not broad coverage. Legacy 1–10 levels are mechanically derived from the existing difficulty vector and require editorial re-calibration. The coverage report is `scripts/report-question-bank-topic-coverage.ts`.
+
+
+## 15. Question-bank authoring progress — 28 December 2026
+
+An initial batch of 80 original draft questions has been added for P1 Number Bonds at internal difficulty level 1, with 20 each for guided practice, independent check, transfer and retention. The questions remain unpublished and require curriculum, mathematical and hint-leak review. They do not count toward the published eligible bank. A dedicated draft validator and Cloud CI step have been added. This is an authoring milestone only; it does not change the no-go status for broad curriculum testing or hosted family release.
