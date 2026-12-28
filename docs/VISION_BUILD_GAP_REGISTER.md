@@ -528,3 +528,12 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Explicitly limits testing to synthetic data and prohibits entering real child or other sensitive information.
 - Explains known simulation, curriculum, SLP and cloud-security limitations.
 - Does not create test accounts, publish a staging link or authorise external access.
+
+
+## 10.25 Question Bank Control Centre coverage snapshot (PR #49 in progress)
+
+- Adds loaded-page totals for published, student-eligible and quarantined/missing-status records.
+- Shows all seven pedagogical purpose counts.
+- Reuses the student-delivery publication policy for eligibility counts.
+- Clearly distinguishes loaded-page metrics from full-catalogue coverage.
+- Includes synthetic unit and reviewer-workspace browser tests.
