@@ -495,8 +495,8 @@ export async function selectDiagnosticItemsAsync(
  */
 export async function restoreDiagnosticItems(
   refs: DiagnosticTaskReference[] | undefined,
-  level: GradeLevel,
-  pathway: Pathway,
+  _level: GradeLevel,
+  _pathway: Pathway,
   repository: QuestionRepository = defaultQuestionRepository,
 ): Promise<DiagnosticTaskSelection[] | null> {
   if (!Array.isArray(refs) || refs.length === 0 || refs.length > 20) return null;
