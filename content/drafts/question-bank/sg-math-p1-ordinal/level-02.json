@@ -593,7 +593,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide position reasoning without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "The bell is in a line at the left-hand end of the art gallery display. The line is book, leaf, bell, flag, bird from left to right. What is the bell’s position from the left?",
+      "prompt": "The bell appears in the art gallery display. The line is book, leaf, bell, flag, bird from left to right. What is the bell’s position from the left?",
       "options": [],
       "answer": "3",
       "workedSolution": "The bell is the third item when counted from the left.",
@@ -648,7 +648,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide position reasoning without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "The bell is in a line at the left-hand end of the art gallery display. The line is bell, flag, bird, hat, fish from left to right. What is the bell’s position from the left?",
+      "prompt": "The bell appears in the art gallery display. The line is bell, flag, bird, hat, fish from left to right. What is the bell’s position from the left?",
       "options": [],
       "answer": "1",
       "workedSolution": "The bell is the first item when counted from the left.",
@@ -703,7 +703,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide position reasoning without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "The pencil is in a line at the left-hand end of the art gallery display. The line is bird, hat, fish, pencil, flower from left to right. What is the pencil’s position from the left?",
+      "prompt": "The pencil appears in the art gallery display. The line is bird, hat, fish, pencil, flower from left to right. What is the pencil’s position from the left?",
       "options": [],
       "answer": "4",
       "workedSolution": "The pencil is the fourth item when counted from the left.",
@@ -758,7 +758,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide position reasoning without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "The pencil is in a line at the left-hand end of the art gallery display. The line is fish, pencil, flower, robot, badge from left to right. What is the pencil’s position from the left?",
+      "prompt": "The pencil appears in the art gallery display. The line is fish, pencil, flower, robot, badge from left to right. What is the pencil’s position from the left?",
       "options": [],
       "answer": "2",
       "workedSolution": "The pencil is the second item when counted from the left.",
@@ -893,7 +893,7 @@
         },
         {
           "id": "c",
-          "label": "key"
+          "label": "flag"
         }
       ],
       "answer": "a",
@@ -961,7 +961,7 @@
         },
         {
           "id": "c",
-          "label": "basket"
+          "label": "pencil"
         }
       ],
       "answer": "a",
@@ -1029,7 +1029,7 @@
         },
         {
           "id": "c",
-          "label": "doll"
+          "label": "hat"
         }
       ],
       "answer": "a",
@@ -1875,7 +1875,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The car is in a line at the left-hand end of the music-room instrument line. The line is sock, key, ring, car, clock from left to right. What is the car’s position from the left?",
+      "prompt": "The car appears in the music-room instrument line. The line is sock, key, ring, car, clock from left to right. What is the car’s position from the left?",
       "options": [],
       "answer": "4",
       "workedSolution": "The car is the fourth item when counted from the left.",
@@ -1930,7 +1930,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The car is in a line at the left-hand end of the music-room instrument line. The line is ring, car, clock, basket, spoon from left to right. What is the car’s position from the left?",
+      "prompt": "The car appears in the music-room instrument line. The line is ring, car, clock, basket, spoon from left to right. What is the car’s position from the left?",
       "options": [],
       "answer": "2",
       "workedSolution": "The car is the second item when counted from the left.",
@@ -1985,7 +1985,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The globe is in a line at the left-hand end of the music-room instrument line. The line is clock, basket, spoon, paintbrush, globe from left to right. What is the globe’s position from the left?",
+      "prompt": "The globe appears in the music-room instrument line. The line is clock, basket, spoon, paintbrush, globe from left to right. What is the globe’s position from the left?",
       "options": [],
       "answer": "5",
       "workedSolution": "The globe is the fifth item when counted from the left.",
@@ -2040,7 +2040,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The globe is in a line at the left-hand end of the music-room instrument line. The line is spoon, paintbrush, globe, drum, train from left to right. What is the globe’s position from the left?",
+      "prompt": "The globe appears in the music-room instrument line. The line is spoon, paintbrush, globe, drum, train from left to right. What is the globe’s position from the left?",
       "options": [],
       "answer": "3",
       "workedSolution": "The globe is the third item when counted from the left.",
@@ -2107,7 +2107,7 @@
         },
         {
           "id": "c",
-          "label": "hat"
+          "label": "sock"
         }
       ],
       "answer": "a",
@@ -2175,7 +2175,7 @@
         },
         {
           "id": "c",
-          "label": "robot"
+          "label": "clock"
         }
       ],
       "answer": "a",
@@ -2243,7 +2243,7 @@
         },
         {
           "id": "c",
-          "label": "globe"
+          "label": "ring"
         }
       ],
       "answer": "a",
@@ -3157,7 +3157,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "The doll is in a line at the left-hand end of the sports-day badge row. The line is pencil, flower, robot, badge, doll from left to right. What is the doll’s position from the left?",
+      "prompt": "The doll appears in the sports-day badge row. The line is pencil, flower, robot, badge, doll from left to right. What is the doll’s position from the left?",
       "options": [],
       "answer": "5",
       "workedSolution": "The doll is the fifth item when counted from the left.",
@@ -3212,7 +3212,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "The doll is in a line at the left-hand end of the sports-day badge row. The line is robot, badge, doll, kite, apple from left to right. What is the doll’s position from the left?",
+      "prompt": "The doll appears in the sports-day badge row. The line is robot, badge, doll, kite, apple from left to right. What is the doll’s position from the left?",
       "options": [],
       "answer": "3",
       "workedSolution": "The doll is the third item when counted from the left.",
@@ -3267,7 +3267,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "The doll is in a line at the left-hand end of the sports-day badge row. The line is doll, kite, apple, star, book from left to right. What is the doll’s position from the left?",
+      "prompt": "The doll appears in the sports-day badge row. The line is doll, kite, apple, star, book from left to right. What is the doll’s position from the left?",
       "options": [],
       "answer": "1",
       "workedSolution": "The doll is the first item when counted from the left.",
@@ -3322,7 +3322,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "The leaf is in a line at the left-hand end of the sports-day badge row. The line is apple, star, book, leaf, bell from left to right. What is the leaf’s position from the left?",
+      "prompt": "The leaf appears in the sports-day badge row. The line is apple, star, book, leaf, bell from left to right. What is the leaf’s position from the left?",
       "options": [],
       "answer": "4",
       "workedSolution": "The leaf is the fourth item when counted from the left.",
@@ -3389,7 +3389,7 @@
         },
         {
           "id": "c",
-          "label": "spoon"
+          "label": "flower"
         }
       ],
       "answer": "a",
@@ -3457,7 +3457,7 @@
         },
         {
           "id": "c",
-          "label": "kite"
+          "label": "fish"
         }
       ],
       "answer": "a",
@@ -3593,7 +3593,7 @@
         },
         {
           "id": "c",
-          "label": "spoon"
+          "label": "flower"
         }
       ],
       "answer": "a",
@@ -4439,7 +4439,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The paintbrush is in a line at the left-hand end of the storybook shelf. The line is paintbrush, globe, drum, train, shell from left to right. What is the paintbrush’s position from the left?",
+      "prompt": "The paintbrush appears in the storybook shelf. The line is paintbrush, globe, drum, train, shell from left to right. What is the paintbrush’s position from the left?",
       "options": [],
       "answer": "1",
       "workedSolution": "The paintbrush is the first item when counted from the left.",
@@ -4494,7 +4494,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The ball is in a line at the left-hand end of the storybook shelf. The line is drum, train, shell, ball, boat from left to right. What is the ball’s position from the left?",
+      "prompt": "The ball appears in the storybook shelf. The line is drum, train, shell, ball, boat from left to right. What is the ball’s position from the left?",
       "options": [],
       "answer": "4",
       "workedSolution": "The ball is the fourth item when counted from the left.",
@@ -4549,7 +4549,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The ball is in a line at the left-hand end of the storybook shelf. The line is shell, ball, boat, cup, sock from left to right. What is the ball’s position from the left?",
+      "prompt": "The ball appears in the storybook shelf. The line is shell, ball, boat, cup, sock from left to right. What is the ball’s position from the left?",
       "options": [],
       "answer": "2",
       "workedSolution": "The ball is the second item when counted from the left.",
@@ -4604,7 +4604,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The ring is in a line at the left-hand end of the storybook shelf. The line is boat, cup, sock, key, ring from left to right. What is the ring’s position from the left?",
+      "prompt": "The ring appears in the storybook shelf. The line is boat, cup, sock, key, ring from left to right. What is the ring’s position from the left?",
       "options": [],
       "answer": "5",
       "workedSolution": "The ring is the fifth item when counted from the left.",
@@ -4671,7 +4671,7 @@
         },
         {
           "id": "c",
-          "label": "drum"
+          "label": "car"
         }
       ],
       "answer": "a",
@@ -4807,7 +4807,7 @@
         },
         {
           "id": "c",
-          "label": "badge"
+          "label": "basket"
         }
       ],
       "answer": "a",
@@ -4875,7 +4875,7 @@
         },
         {
           "id": "c",
-          "label": "star"
+          "label": "drum"
         }
       ],
       "answer": "a",
