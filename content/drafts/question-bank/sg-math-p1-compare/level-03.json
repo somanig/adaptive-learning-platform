@@ -334,7 +334,7 @@
         },
         {
           "id": "c",
-          "label": "="
+          "label": "<"
         }
       ],
       "answer": "a",
@@ -1765,7 +1765,7 @@
         },
         {
           "id": "c",
-          "label": "="
+          "label": "<"
         }
       ],
       "answer": "a",
@@ -2847,7 +2847,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
       "format": "numeric_input",
-      "prompt": "Model A has 2 tens and 6 ones. Model B has 2 tens and 7 ones. Which model shows the greater number?",
+      "prompt": "Model A has 2 tens and 6 ones. Model B has 2 tens and 7 ones. What number is shown by the greater model?",
       "options": [],
       "answer": "27",
       "workedSolution": "26 is 2 tens and 6 ones; 27 is 2 tens and 7 ones. 27 is greater.",
@@ -2902,7 +2902,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
       "format": "numeric_input",
-      "prompt": "Model A has 2 tens and 9 ones. Model B has 2 tens and 3 ones. Which model shows the greater number?",
+      "prompt": "Model A has 2 tens and 9 ones. Model B has 2 tens and 3 ones. What number is shown by the greater model?",
       "options": [],
       "answer": "29",
       "workedSolution": "29 is 2 tens and 9 ones; 23 is 2 tens and 3 ones. 29 is greater.",
@@ -2957,7 +2957,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
       "format": "numeric_input",
-      "prompt": "Model A has 2 tens and 2 ones. Model B has 3 tens and 0 ones. Which model shows the greater number?",
+      "prompt": "Model A has 2 tens and 2 ones. Model B has 3 tens and 0 ones. What number is shown by the greater model?",
       "options": [],
       "answer": "30",
       "workedSolution": "22 is 2 tens and 2 ones; 30 is 3 tens and 0 ones. 30 is greater.",
@@ -3012,7 +3012,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
       "format": "numeric_input",
-      "prompt": "Model A has 2 tens and 5 ones. Model B has 2 tens and 7 ones. Which model shows the greater number?",
+      "prompt": "Model A has 2 tens and 5 ones. Model B has 2 tens and 7 ones. What number is shown by the greater model?",
       "options": [],
       "answer": "27",
       "workedSolution": "25 is 2 tens and 5 ones; 27 is 2 tens and 7 ones. 27 is greater.",
@@ -3067,7 +3067,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
       "format": "numeric_input",
-      "prompt": "Model A has 2 tens and 8 ones. Model B has 2 tens and 4 ones. Which model shows the greater number?",
+      "prompt": "Model A has 2 tens and 8 ones. Model B has 2 tens and 4 ones. What number is shown by the greater model?",
       "options": [],
       "answer": "28",
       "workedSolution": "28 is 2 tens and 8 ones; 24 is 2 tens and 4 ones. 28 is greater.",
@@ -4361,7 +4361,7 @@
         },
         {
           "id": "c",
-          "label": "="
+          "label": "<"
         }
       ],
       "answer": "a",
