@@ -508,3 +508,24 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Exact-head CI pending.
 
 **Boundary:** no production publication changes or live data writes. This is an application policy and test improvement, not a replacement for server-side access controls or Firestore rules.
+
+
+## 10.21 Question publication fail-closed contract merged
+
+**PR #43 — merged 28 December 2026.** Exact-head CI passed typecheck, application verification suite, frontend/server build, Chromium installation and desktop/mobile browser tests.
+
+- Student delivery now requires explicit `quarantineStatus: none`.
+- Missing quarantine metadata fails closed.
+- Tests cover publication and active state, quarantine status, quarantined IDs and legacy aliases, human-review distinction and lifecycle mapping.
+- Static catalogue contains explicit quarantine metadata on all 487 records.
+
+**Operational implication:** if a future live inventory audit finds published records without explicit quarantine metadata, those records will be blocked until individually reviewed and assigned an approved status. No automatic backfill or live migration is authorised.
+
+## 10.22 Question Bank Control Centre purpose and safety snapshot (PR #45 in progress)
+
+- Adds loaded-page counts for total, published, student-eligible and quarantined/missing-status records.
+- Adds counts for all seven pedagogical purposes.
+- Centralises the calculation in a deterministic helper, with synthetic unit tests and browser coverage.
+- Clearly labels counts as current-page only, avoiding false whole-catalogue coverage claims.
+
+**Boundary:** no live records are changed. Exact-head CI is pending.
