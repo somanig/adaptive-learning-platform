@@ -693,7 +693,7 @@ export function createHttpQuestionBankAdapter(
           feedback: body.feedback,
           misconceptionCode: body.misconceptionCode,
           resolvesMisconceptionCodes: Array.isArray(body.resolvesMisconceptionCodes)
-            ? body.resolvesMisconceptionCodes.filter((code): code is string => typeof code === 'string').slice(0, 8)
+            ? body.resolvesMisconceptionCodes.filter((code): code is string => typeof code === 'string' && code.length > 0).slice(0, 8)
             : [],
           tutorNote: body.tutorNote,
           workingSummary: body.workingSummary,
