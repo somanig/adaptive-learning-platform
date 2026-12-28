@@ -35,6 +35,75 @@ const taxonomy = new Map(SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.map((topic) => [to
 const syllabus = new Map(MOE_SYLLABUS_TOPICS.map((topic) => [topic.id, topic]));
 const baseObjectives = new Map(CURRICULUM_OBJECTIVES.map((objective) => [objective.id, objective]));
 const timestamp = '2026-12-29T00:00:00.000Z';
+const workedExamples: Record<string, LearningObjective['workedExample']> = {
+  'sg-math-p6-algebra-simplify': {
+    problem: 'Simplify 3x + 2x − 4.',
+    steps: [
+      { title: 'Collect like terms', expression: '3x + 2x = 5x', explanation: 'The terms both contain x, so add their coefficients.' },
+      { title: 'Keep the constant term', expression: '5x − 4', explanation: 'The constant −4 is not an x-term, so it stays separate.' },
+    ],
+    finalAnswer: '5x − 4',
+  },
+  'sg-math-p6-algebra-unknown': {
+    problem: 'Find x if x + 7 = 19.',
+    steps: [
+      { title: 'Undo the addition', expression: 'x + 7 − 7 = 19 − 7', explanation: 'Subtract 7 from both sides to keep the equation balanced.' },
+      { title: 'Simplify', expression: 'x = 12', explanation: 'The unknown is isolated.' },
+    ],
+    finalAnswer: 'x = 12',
+  },
+  'sg-math-p6-percentage-change': {
+    problem: 'A quantity increases from 80 to 100. Find the percentage increase.',
+    steps: [
+      { title: 'Find the increase', expression: '100 − 80 = 20', explanation: 'Subtract the original amount from the new amount.' },
+      { title: 'Compare with the original amount', expression: '(20 ÷ 80) × 100 = 25%', explanation: 'The original amount is the reference whole.' },
+    ],
+    finalAnswer: '25% increase',
+  },
+  'sg-math-p6-percentage-reverse': {
+    problem: '30 is 25% of a quantity. Find the whole quantity.',
+    steps: [
+      { title: 'Write the percentage as a fraction', expression: '25% = 0.25', explanation: 'Convert the percentage to a decimal multiplier.' },
+      { title: 'Find the whole', expression: '30 ÷ 0.25 = 120', explanation: 'Divide the known part by the percentage multiplier.' },
+    ],
+    finalAnswer: '120',
+  },
+  'sg-math-p6-ratio-basics': {
+    problem: 'The ratio of red counters to blue counters is 2:3. What fraction of all counters are red?',
+    steps: [
+      { title: 'Find the total number of parts', expression: '2 + 3 = 5', explanation: 'Add the parts to find the whole ratio.' },
+      { title: 'Write the part over the whole', expression: '2/5', explanation: 'The red counters are 2 of the 5 total parts.' },
+    ],
+    finalAnswer: '2/5',
+  },
+  'sg-math-p6-ratio-relations': {
+    problem: 'Simplify the ratio 8:12.',
+    steps: [
+      { title: 'Find a common factor', expression: 'HCF(8, 12) = 4', explanation: 'Both parts can be divided by 4.' },
+      { title: 'Divide both parts equally', expression: '8 ÷ 4 : 12 ÷ 4 = 2:3', explanation: 'An equivalent ratio keeps the same relationship.' },
+    ],
+    finalAnswer: '2:3',
+  },
+  'sg-math-p6-ratio-sharing': {
+    problem: 'Share 30 items in the ratio 2:3.',
+    steps: [
+      { title: 'Find the total parts', expression: '2 + 3 = 5', explanation: 'The two groups together make 5 equal parts.' },
+      { title: 'Find one part', expression: '30 ÷ 5 = 6', explanation: 'Each ratio part is worth 6 items.' },
+      { title: 'Find both shares', expression: '2 × 6 = 12; 3 × 6 = 18', explanation: 'Multiply each ratio part by the value of one part.' },
+    ],
+    finalAnswer: '12 items and 18 items',
+  },
+  'sg-math-p6-fraction-divide': {
+    problem: 'Calculate 1/2 ÷ 1/4.',
+    steps: [
+      { title: 'Keep the first fraction', expression: '1/2', explanation: 'When dividing by a fraction, keep the first fraction.' },
+      { title: 'Multiply by the reciprocal', expression: '1/2 × 4/1 = 4/2', explanation: 'Turn the division into multiplication and invert the second fraction.' },
+      { title: 'Simplify', expression: '4/2 = 2', explanation: 'There are two one-quarter groups in one-half.' },
+    ],
+    finalAnswer: '2',
+  },
+};
+
 
 function filesUnder(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -52,8 +121,8 @@ function makeObjective(topicId: string, questions: DraftQuestion[]): LearningObj
   if (!topic || !template) throw new Error(`Unmapped P6 topic: ${topicId}`);
   const syllabusTopic = topic.officialTopicId ? syllabus.get(topic.officialTopicId) : undefined;
   const first = questions.find((q) => q.purpose === 'guided_practice')!;
-  const answerOption = first.options.find((option) => option.id === first.answer);
   const focus = [...topic.learningFocus];
+  const workedExample = workedExamples[topicId] ?? template.workedExample;
   const visualType: VisualModelType = topic.subStrand === 'Algebra' ? 'algebra_balance'
     : topic.subStrand === 'Fractions' ? 'fraction_strips'
       : topic.subStrand === 'Ratio' ? 'ratio_scaler' : 'percent_grid';
@@ -90,11 +159,7 @@ function makeObjective(topicId: string, questions: DraftQuestion[]): LearningObj
     summary: focus.join(' • '),
     conceptSteps: focus,
     visual: { ...visual, caption: `Explore ${topic.title} with this visual model before trying the questions.` },
-    workedExample: {
-      problem: cleanPrompt(first.prompt),
-      steps: [{ title: 'Work through the example', expression: first.workedSolution, explanation: 'Follow the calculation and check that the result answers the question.' }],
-      finalAnswer: answerOption?.label ?? first.answer,
-    },
+    workedExample,
     guidedItems: [], independentItems: [], transferItem: undefined, retentionItem: undefined,
     completenessFlags: {
       hasConceptSteps: true, hasWorkedExampleSteps: true, hasVisual: true, hasMisconceptions: true,
