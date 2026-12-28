@@ -32,6 +32,7 @@ import {
   rationalsEqual,
 } from '../src/lib/mathEvaluator';
 import type { EvaluatorSpec, LearningObjective, ObjectiveProgressRecord } from '../src/types/domain';
+import { normalizeStudentFacingPrompt } from '../src/lib/questionBankPrompt';
 
 let passed = 0;
 const pendingTests: Promise<void>[] = [];
@@ -57,6 +58,21 @@ const makeEvalSpec = (overrides: Partial<EvaluatorSpec> = {}): EvaluatorSpec => 
   allowEquivalentForms: true,
   requireSimplified: false,
   ...overrides,
+});
+
+// ---------------- Student-facing question stem uniqueness ----------------
+test('question prompts: purpose labels do not disguise duplicate learner-facing stems', () => {
+  const stems = [
+    'Guided practice — 125 is 25% of a quantity. Find the whole.',
+    'Independent check — 125 is 25% of a quantity. Find the whole.',
+    'Transfer challenge — 125 is 25% of a quantity. Find the whole.',
+    'Retention recall — 125 is 25% of a quantity. Find the whole.',
+  ];
+  assert.equal(new Set(stems.map(normalizeStudentFacingPrompt)).size, 1);
+  assert.notEqual(
+    normalizeStudentFacingPrompt(stems[0]),
+    normalizeStudentFacingPrompt('Independent check — 126 is 25% of a quantity. Find the whole.'),
+  );
 });
 
 // ---------------- Question publication safety contract ----------------
