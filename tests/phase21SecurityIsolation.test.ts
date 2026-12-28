@@ -98,7 +98,7 @@ test('production server environment requires explicit isolated Firebase and boot
     /Server and client Firestore database IDs must match/,
   );
   assert.throws(
-    () => loadServerEnv({ ...valid, FIREBASE_PROJECT_ID: 'magnificent-era-14flp' }),
+    () => loadServerEnv({ ...valid, FIREBASE_PROJECT_ID: 'magnificent-era-14flp', VITE_FIREBASE_PROJECT_ID: 'magnificent-era-14flp' }),
     /must not use the repository development Firebase project/,
   );
 });
