@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, ChevronDown, ClipboardList, Eye, History, RefreshCw, Search } from 'lucide-react';
 import { buildQuestionBankAdminQuery, filterQuestionBankAdminRecords, summarizeQuestionBankCoverage, type QuestionBankAdminFilters } from '../lib/questionBankAdmin';
-import type { QuarantineStatus } from '../types/questionBank';
+import type { PublicationStatus, QuarantineStatus } from '../types/questionBank';
 
 type QuestionRecord = Record<string, any> & {
   questionId: string;
@@ -9,7 +9,7 @@ type QuestionRecord = Record<string, any> & {
   cohort: string;
   purpose: string;
   stem: string;
-  publicationStatus: string;
+  publicationStatus: PublicationStatus;
   approvalStatus: string;
   quarantineStatus?: QuarantineStatus;
   isActive?: boolean;
@@ -285,7 +285,7 @@ export const QuestionBankAdminPanel: React.FC<Props> = ({ getAuthToken }) => {
                   </div>
                   <p className="mt-2 text-sm font-semibold leading-relaxed text-[#182230]">{record.stem}</p>
                   <p className="mt-1 text-xs text-[#64748B]">{record.cohort} · {record.objectiveId} · {label(record.purpose)}</p>
-                  <div className="mt-2 flex flex-wrap gap-1.5"><StatusPill value={record.approvalStatus} /><StatusPill value={record.quarantineStatus} /></div>
+                  <div className="mt-2 flex flex-wrap gap-1.5"><StatusPill value={record.approvalStatus} /><StatusPill value={record.quarantineStatus ?? 'missing'} /></div>
                 </button>
               ))}
               {!loading && visibleRecords.length === 0 && <div className={cardClass + ' text-sm text-[#64748B]'}>No question records match these filters. Check that Firestore contains question-bank records and adjust the filters.</div>}
