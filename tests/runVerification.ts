@@ -658,14 +658,8 @@ test('session recovery: diagnostic resumes the exact question IDs and order', as
     stage: index === 0 ? 'broad' as const : 'targeted' as const,
   }));
   const mockRepository = {
-    retrievePublishedQuestions: async ({ objectiveId }: { objectiveId?: string }) => ({
-      items: eligible.filter((question) => question.objectiveId === objectiveId),
-      totalMatched: eligible.filter((question) => question.objectiveId === objectiveId).length,
-      pageSize: 100,
-      nextCursor: null,
-      hasMore: false,
-      source: 'static_fallback' as const,
-    }),
+    listEligibleSync: ({ objectiveId }: { objectiveId?: string }) =>
+      eligible.filter((question) => question.objectiveId === objectiveId),
   } as unknown as QuestionRepository;
 
   const restored = await restoreDiagnosticItems(
@@ -686,14 +680,8 @@ test('session recovery: diagnostic refuses a changed task version instead of sub
   const eligible = defaultQuestionRepository.listEligibleSync();
   const question = eligible[0];
   const mockRepository = {
-    retrievePublishedQuestions: async ({ objectiveId }: { objectiveId?: string }) => ({
-      items: eligible.filter((item) => item.objectiveId === objectiveId),
-      totalMatched: eligible.filter((item) => item.objectiveId === objectiveId).length,
-      pageSize: 100,
-      nextCursor: null,
-      hasMore: false,
-      source: 'static_fallback' as const,
-    }),
+    listEligibleSync: ({ objectiveId }: { objectiveId?: string }) =>
+      eligible.filter((item) => item.objectiveId === objectiveId),
   } as unknown as QuestionRepository;
   const restored = await restoreDiagnosticItems(
     [{
