@@ -365,3 +365,21 @@ The roadmap is a working execution baseline, not a claim that any additional cap
 | Regression tests | Added deterministic tests for ordered exact diagnostic restoration, task-version mismatch rejection and safe handling of legacy snapshots. | Exact-head Cloud CI run #30 passed typecheck, the application verification suite, frontend/server build, Chromium installation, and desktop/mobile workspace smoke tests. |
 
 **Remaining work after this implementation slice:** live Firestore/emulator save-load and rules round-trip, refresh/cross-device verification, and compatibility review of all session writers remain outstanding. Source Firestore rules have not been deployed. The next product workstream is the complete synthetic student learning journey (Roadmap Sequence 2).
+
+
+## 10.11 Student learning-journey browser acceptance and neutral skip correction
+
+**Implementation:** PR #22 — merged 28 December 2026.  
+**Exact-head verification:** Cloud CI run #45 passed on PR head `cf839537c920a1ed7d3ec5480fecea2c147564f9`.
+
+| Capability | Evidence added | What this establishes | What remains unverified |
+|---|---|---|---|
+| Lesson entry and teaching | Browser test opens P1 Number Bonds to 10, completes the visual concept and worked example. | A real synthetic student UI path can enter a topic and move from visual teaching to a worked example. | Does not establish complete coverage across P1–P6 or every objective. |
+| Exact lesson resume | Test enters the guided question draft, pauses, resumes and verifies the same question stem and draft value. | Same-browser local session restoration is verified for this synthetic lesson path. | Does not establish live Firestore save/load, refresh, sign-in restoration or cross-device recovery. |
+| Learning-purpose progression | Test moves through guided, independent, transfer and retention stages, then reaches the summary. | Stage navigation and the session completion path are browser-verified for this objective. | Independent, transfer and retention use neutral skips in this test; this does not prove positive independent/transfer/retention evidence or SLP state transitions. |
+| Neutral skip behaviour | PR #22 changes `QuestionRepository.evaluateSubmittedAnswer` so skip returns a verified neutral result before invoking the remote evaluator. A regression test confirms the evaluator is not called for a skip. | A remote answer-evaluator outage can no longer block a learner from skipping; skip remains distinct from incorrect evidence. | Live service integration and the full diagnostic-to-SLP journey remain separate tests. |
+| CI | Typecheck, application verification suite, frontend/server build, Chromium setup and all desktop/mobile browser tests passed. | The repository test pipeline verifies this browser scenario on the exact merged PR head. | CI does not certify production readiness, real data safety or live cloud persistence. |
+
+**Roadmap interpretation:** Sequence 1 has code-level session snapshot/restore and a browser-verified same-browser lesson resume path. It remains open for Firestore emulator/rules round-trip, ownership isolation against the test service, refresh and cross-device verification. Sequence 2 has its first browser-verified synthetic lesson path, but the full diagnostic → provisional SLP → objective-first adaptation → independent evidence → transfer → retention → updated SLP journey is not yet verified.
+
+**Next product priority:** extend synthetic end-to-end verification to diagnostic completion, evidence recording, objective-level SLP updates, recommendation reasoning and the next activity. Use correct/incorrect outcomes only when the test can rely on the verified evaluator; use skips only to test neutral handling and navigation. Do not treat this journey test as proof of learning effectiveness.
