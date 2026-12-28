@@ -88,7 +88,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school book fair bundles setting, ratio from two quantities: Two collections contain 24 and 36 items respectively. What is the ratio of the first collection to the second in simplest form?",
+      "prompt": "Guided practice — ratio from two quantities: Two collections contain 216 and 324 items respectively. What is the ratio of the first collection to the second in simplest form?",
       "options": [
         {
           "id": "a",
@@ -104,7 +104,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Write the quantities in the stated order, 24:36. Divide both terms by their highest common factor 12 to get 2:3.",
+      "workedSolution": "Write the quantities in the stated order, 216:324. Divide both terms by their highest common factor 108 to get 2:3.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -157,7 +157,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school book fair bundles setting, ratio from two quantities: Two collections contain 15 and 24 items respectively. What is the ratio of the first collection to the second in simplest form?",
+      "prompt": "Guided practice — ratio from two quantities: Two collections contain 135 and 216 items respectively. What is the ratio of the first collection to the second in simplest form?",
       "options": [
         {
           "id": "a",
@@ -173,7 +173,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Write the quantities in the stated order, 15:24. Divide both terms by their highest common factor 3 to get 5:8.",
+      "workedSolution": "Write the quantities in the stated order, 135:216. Divide both terms by their highest common factor 27 to get 5:8.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -226,7 +226,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school book fair bundles setting, ratio from two quantities: Two collections contain 30 and 50 items respectively. What is the ratio of the first collection to the second in simplest form?",
+      "prompt": "Guided practice — ratio from two quantities: Two collections contain 270 and 450 items respectively. What is the ratio of the first collection to the second in simplest form?",
       "options": [
         {
           "id": "a",
@@ -242,7 +242,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Write the quantities in the stated order, 30:50. Divide both terms by their highest common factor 10 to get 3:5.",
+      "workedSolution": "Write the quantities in the stated order, 270:450. Divide both terms by their highest common factor 90 to get 3:5.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -295,7 +295,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school book fair bundles setting, ratio from two quantities: Two collections contain 14 and 24 items respectively. What is the ratio of the first collection to the second in simplest form?",
+      "prompt": "Guided practice — ratio from two quantities: Two collections contain 126 and 216 items respectively. What is the ratio of the first collection to the second in simplest form?",
       "options": [
         {
           "id": "b",
@@ -311,7 +311,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Write the quantities in the stated order, 14:24. Divide both terms by their highest common factor 2 to get 7:12.",
+      "workedSolution": "Write the quantities in the stated order, 126:216. Divide both terms by their highest common factor 18 to get 7:12.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -364,23 +364,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school book fair bundles setting, ratio from three quantities: Three groups contain 40, 50 and 60 items. Which ratio compares the first, second and third groups in that order?",
+      "prompt": "Guided practice — ratio from three quantities: Three groups contain 360, 450 and 540 items. Which ratio compares the first, second and third groups in that order?",
       "options": [
         {
           "id": "c",
-          "label": "90:60:1"
+          "label": "810:540:9"
         },
         {
           "id": "a",
-          "label": "40:50:60"
+          "label": "360:450:540"
         },
         {
           "id": "b",
-          "label": "40:60:50"
+          "label": "360:540:450"
         }
       ],
       "answer": "a",
-      "workedSolution": "Keep the groups in the given order: first : second : third = 40:50:60.",
+      "workedSolution": "Keep the groups in the given order: first : second : third = 360:450:540.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -392,7 +392,7 @@
         "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
-        "requireSimplified": true
+        "requireSimplified": false
       },
       "misconceptionTags": [
         "find_three_quantity_ratio"
@@ -433,23 +433,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school book fair bundles setting, ratio from three quantities: Three groups contain 18, 24 and 28 items. Which ratio compares the first, second and third groups in that order?",
+      "prompt": "Guided practice — ratio from three quantities: Three groups contain 162, 216 and 252 items. Which ratio compares the first, second and third groups in that order?",
       "options": [
         {
           "id": "c",
-          "label": "42:28:1"
+          "label": "378:252:9"
         },
         {
           "id": "a",
-          "label": "18:24:28"
+          "label": "162:216:252"
         },
         {
           "id": "b",
-          "label": "18:28:24"
+          "label": "162:252:216"
         }
       ],
       "answer": "a",
-      "workedSolution": "Keep the groups in the given order: first : second : third = 18:24:28.",
+      "workedSolution": "Keep the groups in the given order: first : second : third = 162:216:252.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -461,7 +461,7 @@
         "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
-        "requireSimplified": true
+        "requireSimplified": false
       },
       "misconceptionTags": [
         "find_three_quantity_ratio"
@@ -502,23 +502,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school book fair bundles setting, ratio from three quantities: Three groups contain 40, 56 and 64 items. Which ratio compares the first, second and third groups in that order?",
+      "prompt": "Guided practice — ratio from three quantities: Three groups contain 360, 504 and 576 items. Which ratio compares the first, second and third groups in that order?",
       "options": [
         {
           "id": "c",
-          "label": "96:64:1"
+          "label": "864:576:9"
         },
         {
           "id": "a",
-          "label": "40:56:64"
+          "label": "360:504:576"
         },
         {
           "id": "b",
-          "label": "40:64:56"
+          "label": "360:576:504"
         }
       ],
       "answer": "a",
-      "workedSolution": "Keep the groups in the given order: first : second : third = 40:56:64.",
+      "workedSolution": "Keep the groups in the given order: first : second : third = 360:504:576.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -530,7 +530,7 @@
         "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
-        "requireSimplified": true
+        "requireSimplified": false
       },
       "misconceptionTags": [
         "find_three_quantity_ratio"
@@ -571,23 +571,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school book fair bundles setting, ratio from three quantities: Three groups contain 66, 96 and 108 items. Which ratio compares the first, second and third groups in that order?",
+      "prompt": "Guided practice — ratio from three quantities: Three groups contain 594, 864 and 972 items. Which ratio compares the first, second and third groups in that order?",
       "options": [
         {
           "id": "a",
-          "label": "66:96:108"
+          "label": "594:864:972"
         },
         {
           "id": "b",
-          "label": "66:108:96"
+          "label": "594:972:864"
         },
         {
           "id": "c",
-          "label": "162:108:1"
+          "label": "1458:972:9"
         }
       ],
       "answer": "a",
-      "workedSolution": "Keep the groups in the given order: first : second : third = 66:96:108.",
+      "workedSolution": "Keep the groups in the given order: first : second : third = 594:864:972.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -599,7 +599,7 @@
         "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
-        "requireSimplified": true
+        "requireSimplified": false
       },
       "misconceptionTags": [
         "find_three_quantity_ratio"
@@ -640,10 +640,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the school book fair bundles setting, missing equivalent-ratio term: The ratios 12:14 and 24:□ are equivalent. Find the missing term.",
+      "prompt": "Guided practice — missing equivalent-ratio term: The ratios 108:126 and 216:□ are equivalent. Find the missing term.",
       "options": [],
-      "answer": "28",
-      "workedSolution": "The first term is multiplied by 2. Apply the same factor to the second term: 14 × 2 = 28.",
+      "answer": "252",
+      "workedSolution": "The first term is multiplied by 2 (108 × 2 = 216). Apply the same factor to the second term: 126 × 2 = 252.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -652,7 +652,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "28",
+        "canonicalAnswer": "252",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
         "requireSimplified": true
@@ -696,10 +696,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the school book fair bundles setting, missing equivalent-ratio term: The ratios 13:16 and 52:□ are equivalent. Find the missing term.",
+      "prompt": "Guided practice — missing equivalent-ratio term: The ratios 117:144 and 468:□ are equivalent. Find the missing term.",
       "options": [],
-      "answer": "64",
-      "workedSolution": "The first term is multiplied by 4. Apply the same factor to the second term: 16 × 4 = 64.",
+      "answer": "576",
+      "workedSolution": "The first term is multiplied by 4 (117 × 4 = 468). Apply the same factor to the second term: 144 × 4 = 576.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -708,7 +708,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "64",
+        "canonicalAnswer": "576",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
         "requireSimplified": true
@@ -752,10 +752,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the school book fair bundles setting, missing equivalent-ratio term: The ratios 14:18 and 84:□ are equivalent. Find the missing term.",
+      "prompt": "Guided practice — missing equivalent-ratio term: The ratios 126:162 and 756:□ are equivalent. Find the missing term.",
       "options": [],
-      "answer": "108",
-      "workedSolution": "The first term is multiplied by 6. Apply the same factor to the second term: 18 × 6 = 108.",
+      "answer": "972",
+      "workedSolution": "The first term is multiplied by 6 (126 × 6 = 756). Apply the same factor to the second term: 162 × 6 = 972.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -764,7 +764,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "108",
+        "canonicalAnswer": "972",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
         "requireSimplified": true
@@ -808,10 +808,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "numeric_input",
-      "prompt": "Guided practice — Using the school book fair bundles setting, missing equivalent-ratio term: The ratios 15:20 and 30:□ are equivalent. Find the missing term.",
+      "prompt": "Guided practice — missing equivalent-ratio term: The ratios 135:180 and 270:□ are equivalent. Find the missing term.",
       "options": [],
-      "answer": "40",
-      "workedSolution": "The first term is multiplied by 2. Apply the same factor to the second term: 20 × 2 = 40.",
+      "answer": "360",
+      "workedSolution": "The first term is multiplied by 2 (135 × 2 = 270). Apply the same factor to the second term: 180 × 2 = 360.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -820,7 +820,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "40",
+        "canonicalAnswer": "360",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
         "requireSimplified": true
@@ -864,10 +864,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "fraction_input",
-      "prompt": "Guided practice — Using the school book fair bundles setting, ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 16:18. What fraction of all the tiles are red? Give the fraction in simplest form.",
+      "prompt": "Guided practice — ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 144:162. What fraction of all the tiles are red? Give the fraction in simplest form.",
       "options": [],
       "answer": "8/17",
-      "workedSolution": "There are 16+18=34 equal parts altogether. Red tiles make up 16 of those parts, so the fraction is 16/34 = 8/17.",
+      "workedSolution": "There are 144+162=306 equal parts altogether. Red tiles make up 144 of those parts, so the fraction is 144/306 = 8/17.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -920,10 +920,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "fraction_input",
-      "prompt": "Guided practice — Using the school book fair bundles setting, ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 17:20. What fraction of all the tiles are red? Give the fraction in simplest form.",
+      "prompt": "Guided practice — ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 153:180. What fraction of all the tiles are red? Give the fraction in simplest form.",
       "options": [],
       "answer": "17/37",
-      "workedSolution": "There are 17+20=37 equal parts altogether. Red tiles make up 17 of those parts, so the fraction is 17/37 = 17/37.",
+      "workedSolution": "There are 153+180=333 equal parts altogether. Red tiles make up 153 of those parts, so the fraction is 153/333 = 17/37.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -976,10 +976,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "fraction_input",
-      "prompt": "Guided practice — Using the school book fair bundles setting, ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 18:22. What fraction of all the tiles are red? Give the fraction in simplest form.",
+      "prompt": "Guided practice — ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 162:198. What fraction of all the tiles are red? Give the fraction in simplest form.",
       "options": [],
       "answer": "9/20",
-      "workedSolution": "There are 18+22=40 equal parts altogether. Red tiles make up 18 of those parts, so the fraction is 18/40 = 9/20.",
+      "workedSolution": "There are 162+198=360 equal parts altogether. Red tiles make up 162 of those parts, so the fraction is 162/360 = 9/20.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -1032,10 +1032,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "fraction_input",
-      "prompt": "Guided practice — Using the school book fair bundles setting, ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 19:24. What fraction of all the tiles are red? Give the fraction in simplest form.",
+      "prompt": "Guided practice — ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 171:216. What fraction of all the tiles are red? Give the fraction in simplest form.",
       "options": [],
       "answer": "19/43",
-      "workedSolution": "There are 19+24=43 equal parts altogether. Red tiles make up 19 of those parts, so the fraction is 19/43 = 19/43.",
+      "workedSolution": "There are 171+216=387 equal parts altogether. Red tiles make up 171 of those parts, so the fraction is 171/387 = 19/43.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -1088,7 +1088,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school book fair bundles setting, part-of-whole fraction to ratio: A group makes up 20/42 of a collection. What is the ratio of that group to the rest of the collection?",
+      "prompt": "Guided practice — part-of-whole fraction to ratio: A group makes up 180/378 of a collection. What is the ratio of that group to the rest of the collection?",
       "options": [
         {
           "id": "c",
@@ -1104,7 +1104,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The whole has 42 equal parts. The group has 20, so the rest has 42-20=22. The ratio of group to rest is 20:22, or 10:11 in simplest form.",
+      "workedSolution": "The whole has 378 equal parts. The group has 180, so the rest has 378-180=198. The ratio of group to rest is 180:198, or 10:11 in simplest form.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -1157,7 +1157,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school book fair bundles setting, part-of-whole fraction to ratio: A group makes up 21/45 of a collection. What is the ratio of that group to the rest of the collection?",
+      "prompt": "Guided practice — part-of-whole fraction to ratio: A group makes up 189/405 of a collection. What is the ratio of that group to the rest of the collection?",
       "options": [
         {
           "id": "a",
@@ -1173,7 +1173,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The whole has 45 equal parts. The group has 21, so the rest has 45-21=24. The ratio of group to rest is 21:24, or 7:8 in simplest form.",
+      "workedSolution": "The whole has 405 equal parts. The group has 189, so the rest has 405-189=216. The ratio of group to rest is 189:216, or 7:8 in simplest form.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -1226,7 +1226,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school book fair bundles setting, part-of-whole fraction to ratio: A group makes up 22/48 of a collection. What is the ratio of that group to the rest of the collection?",
+      "prompt": "Guided practice — part-of-whole fraction to ratio: A group makes up 198/432 of a collection. What is the ratio of that group to the rest of the collection?",
       "options": [
         {
           "id": "c",
@@ -1242,7 +1242,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The whole has 48 equal parts. The group has 22, so the rest has 48-22=26. The ratio of group to rest is 22:26, or 11:13 in simplest form.",
+      "workedSolution": "The whole has 432 equal parts. The group has 198, so the rest has 432-198=234. The ratio of group to rest is 198:234, or 11:13 in simplest form.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -1295,7 +1295,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue order, common factors and total parts without giving the answer.",
       "format": "single_choice",
-      "prompt": "Guided practice — Using the school book fair bundles setting, part-of-whole fraction to ratio: A group makes up 23/51 of a collection. What is the ratio of that group to the rest of the collection?",
+      "prompt": "Guided practice — part-of-whole fraction to ratio: A group makes up 207/459 of a collection. What is the ratio of that group to the rest of the collection?",
       "options": [
         {
           "id": "c",
@@ -1311,7 +1311,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The whole has 51 equal parts. The group has 23, so the rest has 51-23=28. The ratio of group to rest is 23:28, or 23:28 in simplest form.",
+      "workedSolution": "The whole has 459 equal parts. The group has 207, so the rest has 459-207=252. The ratio of group to rest is 207:252, or 23:28 in simplest form.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -1364,7 +1364,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the community food drive packs setting, ratio from two quantities: Two collections contain 24 and 36 items respectively. What is the ratio of the first collection to the second in simplest form?",
+      "prompt": "Independent check — ratio from two quantities: Two collections contain 240 and 360 items respectively. What is the ratio of the first collection to the second in simplest form?",
       "options": [
         {
           "id": "a",
@@ -1380,7 +1380,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Write the quantities in the stated order, 24:36. Divide both terms by their highest common factor 12 to get 2:3.",
+      "workedSolution": "Write the quantities in the stated order, 240:360. Divide both terms by their highest common factor 120 to get 2:3.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -1433,7 +1433,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the community food drive packs setting, ratio from two quantities: Two collections contain 15 and 24 items respectively. What is the ratio of the first collection to the second in simplest form?",
+      "prompt": "Independent check — ratio from two quantities: Two collections contain 150 and 240 items respectively. What is the ratio of the first collection to the second in simplest form?",
       "options": [
         {
           "id": "a",
@@ -1449,7 +1449,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Write the quantities in the stated order, 15:24. Divide both terms by their highest common factor 3 to get 5:8.",
+      "workedSolution": "Write the quantities in the stated order, 150:240. Divide both terms by their highest common factor 30 to get 5:8.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -1502,7 +1502,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the community food drive packs setting, ratio from two quantities: Two collections contain 30 and 50 items respectively. What is the ratio of the first collection to the second in simplest form?",
+      "prompt": "Independent check — ratio from two quantities: Two collections contain 300 and 500 items respectively. What is the ratio of the first collection to the second in simplest form?",
       "options": [
         {
           "id": "a",
@@ -1518,7 +1518,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Write the quantities in the stated order, 30:50. Divide both terms by their highest common factor 10 to get 3:5.",
+      "workedSolution": "Write the quantities in the stated order, 300:500. Divide both terms by their highest common factor 100 to get 3:5.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -1571,7 +1571,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the community food drive packs setting, ratio from two quantities: Two collections contain 14 and 24 items respectively. What is the ratio of the first collection to the second in simplest form?",
+      "prompt": "Independent check — ratio from two quantities: Two collections contain 140 and 240 items respectively. What is the ratio of the first collection to the second in simplest form?",
       "options": [
         {
           "id": "b",
@@ -1587,7 +1587,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Write the quantities in the stated order, 14:24. Divide both terms by their highest common factor 2 to get 7:12.",
+      "workedSolution": "Write the quantities in the stated order, 140:240. Divide both terms by their highest common factor 20 to get 7:12.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -1640,23 +1640,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the community food drive packs setting, ratio from three quantities: Three groups contain 40, 50 and 60 items. Which ratio compares the first, second and third groups in that order?",
+      "prompt": "Independent check — ratio from three quantities: Three groups contain 400, 500 and 600 items. Which ratio compares the first, second and third groups in that order?",
       "options": [
         {
           "id": "c",
-          "label": "90:60:1"
+          "label": "900:600:10"
         },
         {
           "id": "a",
-          "label": "40:50:60"
+          "label": "400:500:600"
         },
         {
           "id": "b",
-          "label": "40:60:50"
+          "label": "400:600:500"
         }
       ],
       "answer": "a",
-      "workedSolution": "Keep the groups in the given order: first : second : third = 40:50:60.",
+      "workedSolution": "Keep the groups in the given order: first : second : third = 400:500:600.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -1668,7 +1668,7 @@
         "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
-        "requireSimplified": true
+        "requireSimplified": false
       },
       "misconceptionTags": [
         "find_three_quantity_ratio"
@@ -1709,23 +1709,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the community food drive packs setting, ratio from three quantities: Three groups contain 18, 24 and 28 items. Which ratio compares the first, second and third groups in that order?",
+      "prompt": "Independent check — ratio from three quantities: Three groups contain 180, 240 and 280 items. Which ratio compares the first, second and third groups in that order?",
       "options": [
         {
           "id": "c",
-          "label": "42:28:1"
+          "label": "420:280:10"
         },
         {
           "id": "a",
-          "label": "18:24:28"
+          "label": "180:240:280"
         },
         {
           "id": "b",
-          "label": "18:28:24"
+          "label": "180:280:240"
         }
       ],
       "answer": "a",
-      "workedSolution": "Keep the groups in the given order: first : second : third = 18:24:28.",
+      "workedSolution": "Keep the groups in the given order: first : second : third = 180:240:280.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -1737,7 +1737,7 @@
         "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
-        "requireSimplified": true
+        "requireSimplified": false
       },
       "misconceptionTags": [
         "find_three_quantity_ratio"
@@ -1778,23 +1778,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the community food drive packs setting, ratio from three quantities: Three groups contain 40, 56 and 64 items. Which ratio compares the first, second and third groups in that order?",
+      "prompt": "Independent check — ratio from three quantities: Three groups contain 400, 560 and 640 items. Which ratio compares the first, second and third groups in that order?",
       "options": [
         {
           "id": "c",
-          "label": "96:64:1"
+          "label": "960:640:10"
         },
         {
           "id": "a",
-          "label": "40:56:64"
+          "label": "400:560:640"
         },
         {
           "id": "b",
-          "label": "40:64:56"
+          "label": "400:640:560"
         }
       ],
       "answer": "a",
-      "workedSolution": "Keep the groups in the given order: first : second : third = 40:56:64.",
+      "workedSolution": "Keep the groups in the given order: first : second : third = 400:560:640.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -1806,7 +1806,7 @@
         "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
-        "requireSimplified": true
+        "requireSimplified": false
       },
       "misconceptionTags": [
         "find_three_quantity_ratio"
@@ -1847,23 +1847,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the community food drive packs setting, ratio from three quantities: Three groups contain 66, 96 and 108 items. Which ratio compares the first, second and third groups in that order?",
+      "prompt": "Independent check — ratio from three quantities: Three groups contain 660, 960 and 1080 items. Which ratio compares the first, second and third groups in that order?",
       "options": [
         {
           "id": "a",
-          "label": "66:96:108"
+          "label": "660:960:1080"
         },
         {
           "id": "b",
-          "label": "66:108:96"
+          "label": "660:1080:960"
         },
         {
           "id": "c",
-          "label": "162:108:1"
+          "label": "1620:1080:10"
         }
       ],
       "answer": "a",
-      "workedSolution": "Keep the groups in the given order: first : second : third = 66:96:108.",
+      "workedSolution": "Keep the groups in the given order: first : second : third = 660:960:1080.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -1875,7 +1875,7 @@
         "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
-        "requireSimplified": true
+        "requireSimplified": false
       },
       "misconceptionTags": [
         "find_three_quantity_ratio"
@@ -1916,10 +1916,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the community food drive packs setting, missing equivalent-ratio term: The ratios 12:14 and 24:□ are equivalent. Find the missing term.",
+      "prompt": "Independent check — missing equivalent-ratio term: The ratios 120:140 and 240:□ are equivalent. Find the missing term.",
       "options": [],
-      "answer": "28",
-      "workedSolution": "The first term is multiplied by 2. Apply the same factor to the second term: 14 × 2 = 28.",
+      "answer": "280",
+      "workedSolution": "The first term is multiplied by 2 (120 × 2 = 240). Apply the same factor to the second term: 140 × 2 = 280.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -1928,7 +1928,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "28",
+        "canonicalAnswer": "280",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
         "requireSimplified": true
@@ -1972,10 +1972,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the community food drive packs setting, missing equivalent-ratio term: The ratios 13:16 and 52:□ are equivalent. Find the missing term.",
+      "prompt": "Independent check — missing equivalent-ratio term: The ratios 130:160 and 520:□ are equivalent. Find the missing term.",
       "options": [],
-      "answer": "64",
-      "workedSolution": "The first term is multiplied by 4. Apply the same factor to the second term: 16 × 4 = 64.",
+      "answer": "640",
+      "workedSolution": "The first term is multiplied by 4 (130 × 4 = 520). Apply the same factor to the second term: 160 × 4 = 640.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -1984,7 +1984,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "64",
+        "canonicalAnswer": "640",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
         "requireSimplified": true
@@ -2028,10 +2028,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the community food drive packs setting, missing equivalent-ratio term: The ratios 14:18 and 84:□ are equivalent. Find the missing term.",
+      "prompt": "Independent check — missing equivalent-ratio term: The ratios 140:180 and 840:□ are equivalent. Find the missing term.",
       "options": [],
-      "answer": "108",
-      "workedSolution": "The first term is multiplied by 6. Apply the same factor to the second term: 18 × 6 = 108.",
+      "answer": "1080",
+      "workedSolution": "The first term is multiplied by 6 (140 × 6 = 840). Apply the same factor to the second term: 180 × 6 = 1080.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -2040,7 +2040,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "108",
+        "canonicalAnswer": "1080",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
         "requireSimplified": true
@@ -2084,10 +2084,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — Using the community food drive packs setting, missing equivalent-ratio term: The ratios 15:20 and 30:□ are equivalent. Find the missing term.",
+      "prompt": "Independent check — missing equivalent-ratio term: The ratios 150:200 and 300:□ are equivalent. Find the missing term.",
       "options": [],
-      "answer": "40",
-      "workedSolution": "The first term is multiplied by 2. Apply the same factor to the second term: 20 × 2 = 40.",
+      "answer": "400",
+      "workedSolution": "The first term is multiplied by 2 (150 × 2 = 300). Apply the same factor to the second term: 200 × 2 = 400.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -2096,7 +2096,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "40",
+        "canonicalAnswer": "400",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
         "requireSimplified": true
@@ -2140,10 +2140,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "fraction_input",
-      "prompt": "Independent check — Using the community food drive packs setting, ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 16:18. What fraction of all the tiles are red? Give the fraction in simplest form.",
+      "prompt": "Independent check — ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 160:180. What fraction of all the tiles are red? Give the fraction in simplest form.",
       "options": [],
       "answer": "8/17",
-      "workedSolution": "There are 16+18=34 equal parts altogether. Red tiles make up 16 of those parts, so the fraction is 16/34 = 8/17.",
+      "workedSolution": "There are 160+180=340 equal parts altogether. Red tiles make up 160 of those parts, so the fraction is 160/340 = 8/17.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -2196,10 +2196,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "fraction_input",
-      "prompt": "Independent check — Using the community food drive packs setting, ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 17:20. What fraction of all the tiles are red? Give the fraction in simplest form.",
+      "prompt": "Independent check — ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 170:200. What fraction of all the tiles are red? Give the fraction in simplest form.",
       "options": [],
       "answer": "17/37",
-      "workedSolution": "There are 17+20=37 equal parts altogether. Red tiles make up 17 of those parts, so the fraction is 17/37 = 17/37.",
+      "workedSolution": "There are 170+200=370 equal parts altogether. Red tiles make up 170 of those parts, so the fraction is 170/370 = 17/37.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -2252,10 +2252,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "fraction_input",
-      "prompt": "Independent check — Using the community food drive packs setting, ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 18:22. What fraction of all the tiles are red? Give the fraction in simplest form.",
+      "prompt": "Independent check — ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 180:220. What fraction of all the tiles are red? Give the fraction in simplest form.",
       "options": [],
       "answer": "9/20",
-      "workedSolution": "There are 18+22=40 equal parts altogether. Red tiles make up 18 of those parts, so the fraction is 18/40 = 9/20.",
+      "workedSolution": "There are 180+220=400 equal parts altogether. Red tiles make up 180 of those parts, so the fraction is 180/400 = 9/20.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -2308,10 +2308,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "fraction_input",
-      "prompt": "Independent check — Using the community food drive packs setting, ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 19:24. What fraction of all the tiles are red? Give the fraction in simplest form.",
+      "prompt": "Independent check — ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 190:240. What fraction of all the tiles are red? Give the fraction in simplest form.",
       "options": [],
       "answer": "19/43",
-      "workedSolution": "There are 19+24=43 equal parts altogether. Red tiles make up 19 of those parts, so the fraction is 19/43 = 19/43.",
+      "workedSolution": "There are 190+240=430 equal parts altogether. Red tiles make up 190 of those parts, so the fraction is 190/430 = 19/43.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -2364,7 +2364,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the community food drive packs setting, part-of-whole fraction to ratio: A group makes up 20/42 of a collection. What is the ratio of that group to the rest of the collection?",
+      "prompt": "Independent check — part-of-whole fraction to ratio: A group makes up 200/420 of a collection. What is the ratio of that group to the rest of the collection?",
       "options": [
         {
           "id": "c",
@@ -2380,7 +2380,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The whole has 42 equal parts. The group has 20, so the rest has 42-20=22. The ratio of group to rest is 20:22, or 10:11 in simplest form.",
+      "workedSolution": "The whole has 420 equal parts. The group has 200, so the rest has 420-200=220. The ratio of group to rest is 200:220, or 10:11 in simplest form.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -2433,7 +2433,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the community food drive packs setting, part-of-whole fraction to ratio: A group makes up 21/45 of a collection. What is the ratio of that group to the rest of the collection?",
+      "prompt": "Independent check — part-of-whole fraction to ratio: A group makes up 210/450 of a collection. What is the ratio of that group to the rest of the collection?",
       "options": [
         {
           "id": "a",
@@ -2449,7 +2449,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The whole has 45 equal parts. The group has 21, so the rest has 45-21=24. The ratio of group to rest is 21:24, or 7:8 in simplest form.",
+      "workedSolution": "The whole has 450 equal parts. The group has 210, so the rest has 450-210=240. The ratio of group to rest is 210:240, or 7:8 in simplest form.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -2502,7 +2502,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the community food drive packs setting, part-of-whole fraction to ratio: A group makes up 22/48 of a collection. What is the ratio of that group to the rest of the collection?",
+      "prompt": "Independent check — part-of-whole fraction to ratio: A group makes up 220/480 of a collection. What is the ratio of that group to the rest of the collection?",
       "options": [
         {
           "id": "c",
@@ -2518,7 +2518,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The whole has 48 equal parts. The group has 22, so the rest has 48-22=26. The ratio of group to rest is 22:26, or 11:13 in simplest form.",
+      "workedSolution": "The whole has 480 equal parts. The group has 220, so the rest has 480-220=260. The ratio of group to rest is 220:260, or 11:13 in simplest form.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -2571,7 +2571,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — Using the community food drive packs setting, part-of-whole fraction to ratio: A group makes up 23/51 of a collection. What is the ratio of that group to the rest of the collection?",
+      "prompt": "Independent check — part-of-whole fraction to ratio: A group makes up 230/510 of a collection. What is the ratio of that group to the rest of the collection?",
       "options": [
         {
           "id": "c",
@@ -2587,7 +2587,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The whole has 51 equal parts. The group has 23, so the rest has 51-23=28. The ratio of group to rest is 23:28, or 23:28 in simplest form.",
+      "workedSolution": "The whole has 510 equal parts. The group has 230, so the rest has 510-230=280. The ratio of group to rest is 230:280, or 23:28 in simplest form.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -2640,7 +2640,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, ratio from two quantities: Two collections contain 24 and 36 items respectively. What is the ratio of the first collection to the second in simplest form?",
+      "prompt": "Transfer challenge — ratio from two quantities: Two collections contain 264 and 396 items respectively. What is the ratio of the first collection to the second in simplest form?",
       "options": [
         {
           "id": "a",
@@ -2656,7 +2656,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Write the quantities in the stated order, 24:36. Divide both terms by their highest common factor 12 to get 2:3.",
+      "workedSolution": "Write the quantities in the stated order, 264:396. Divide both terms by their highest common factor 132 to get 2:3.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -2709,7 +2709,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, ratio from two quantities: Two collections contain 15 and 24 items respectively. What is the ratio of the first collection to the second in simplest form?",
+      "prompt": "Transfer challenge — ratio from two quantities: Two collections contain 165 and 264 items respectively. What is the ratio of the first collection to the second in simplest form?",
       "options": [
         {
           "id": "a",
@@ -2725,7 +2725,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Write the quantities in the stated order, 15:24. Divide both terms by their highest common factor 3 to get 5:8.",
+      "workedSolution": "Write the quantities in the stated order, 165:264. Divide both terms by their highest common factor 33 to get 5:8.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -2778,7 +2778,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, ratio from two quantities: Two collections contain 30 and 50 items respectively. What is the ratio of the first collection to the second in simplest form?",
+      "prompt": "Transfer challenge — ratio from two quantities: Two collections contain 330 and 550 items respectively. What is the ratio of the first collection to the second in simplest form?",
       "options": [
         {
           "id": "a",
@@ -2794,7 +2794,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Write the quantities in the stated order, 30:50. Divide both terms by their highest common factor 10 to get 3:5.",
+      "workedSolution": "Write the quantities in the stated order, 330:550. Divide both terms by their highest common factor 110 to get 3:5.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -2847,7 +2847,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, ratio from two quantities: Two collections contain 14 and 24 items respectively. What is the ratio of the first collection to the second in simplest form?",
+      "prompt": "Transfer challenge — ratio from two quantities: Two collections contain 154 and 264 items respectively. What is the ratio of the first collection to the second in simplest form?",
       "options": [
         {
           "id": "b",
@@ -2863,7 +2863,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Write the quantities in the stated order, 14:24. Divide both terms by their highest common factor 2 to get 7:12.",
+      "workedSolution": "Write the quantities in the stated order, 154:264. Divide both terms by their highest common factor 22 to get 7:12.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -2916,23 +2916,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, ratio from three quantities: Three groups contain 40, 50 and 60 items. Which ratio compares the first, second and third groups in that order?",
+      "prompt": "Transfer challenge — ratio from three quantities: Three groups contain 440, 550 and 660 items. Which ratio compares the first, second and third groups in that order?",
       "options": [
         {
           "id": "c",
-          "label": "90:60:1"
+          "label": "990:660:11"
         },
         {
           "id": "a",
-          "label": "40:50:60"
+          "label": "440:550:660"
         },
         {
           "id": "b",
-          "label": "40:60:50"
+          "label": "440:660:550"
         }
       ],
       "answer": "a",
-      "workedSolution": "Keep the groups in the given order: first : second : third = 40:50:60.",
+      "workedSolution": "Keep the groups in the given order: first : second : third = 440:550:660.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -2944,7 +2944,7 @@
         "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
-        "requireSimplified": true
+        "requireSimplified": false
       },
       "misconceptionTags": [
         "find_three_quantity_ratio"
@@ -2985,23 +2985,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, ratio from three quantities: Three groups contain 18, 24 and 28 items. Which ratio compares the first, second and third groups in that order?",
+      "prompt": "Transfer challenge — ratio from three quantities: Three groups contain 198, 264 and 308 items. Which ratio compares the first, second and third groups in that order?",
       "options": [
         {
           "id": "c",
-          "label": "42:28:1"
+          "label": "462:308:11"
         },
         {
           "id": "a",
-          "label": "18:24:28"
+          "label": "198:264:308"
         },
         {
           "id": "b",
-          "label": "18:28:24"
+          "label": "198:308:264"
         }
       ],
       "answer": "a",
-      "workedSolution": "Keep the groups in the given order: first : second : third = 18:24:28.",
+      "workedSolution": "Keep the groups in the given order: first : second : third = 198:264:308.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -3013,7 +3013,7 @@
         "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
-        "requireSimplified": true
+        "requireSimplified": false
       },
       "misconceptionTags": [
         "find_three_quantity_ratio"
@@ -3054,23 +3054,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, ratio from three quantities: Three groups contain 40, 56 and 64 items. Which ratio compares the first, second and third groups in that order?",
+      "prompt": "Transfer challenge — ratio from three quantities: Three groups contain 440, 616 and 704 items. Which ratio compares the first, second and third groups in that order?",
       "options": [
         {
           "id": "c",
-          "label": "96:64:1"
+          "label": "1056:704:11"
         },
         {
           "id": "a",
-          "label": "40:56:64"
+          "label": "440:616:704"
         },
         {
           "id": "b",
-          "label": "40:64:56"
+          "label": "440:704:616"
         }
       ],
       "answer": "a",
-      "workedSolution": "Keep the groups in the given order: first : second : third = 40:56:64.",
+      "workedSolution": "Keep the groups in the given order: first : second : third = 440:616:704.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -3082,7 +3082,7 @@
         "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
-        "requireSimplified": true
+        "requireSimplified": false
       },
       "misconceptionTags": [
         "find_three_quantity_ratio"
@@ -3123,23 +3123,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, ratio from three quantities: Three groups contain 66, 96 and 108 items. Which ratio compares the first, second and third groups in that order?",
+      "prompt": "Transfer challenge — ratio from three quantities: Three groups contain 726, 1056 and 1188 items. Which ratio compares the first, second and third groups in that order?",
       "options": [
         {
           "id": "a",
-          "label": "66:96:108"
+          "label": "726:1056:1188"
         },
         {
           "id": "b",
-          "label": "66:108:96"
+          "label": "726:1188:1056"
         },
         {
           "id": "c",
-          "label": "162:108:1"
+          "label": "1782:1188:11"
         }
       ],
       "answer": "a",
-      "workedSolution": "Keep the groups in the given order: first : second : third = 66:96:108.",
+      "workedSolution": "Keep the groups in the given order: first : second : third = 726:1056:1188.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -3151,7 +3151,7 @@
         "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
-        "requireSimplified": true
+        "requireSimplified": false
       },
       "misconceptionTags": [
         "find_three_quantity_ratio"
@@ -3192,10 +3192,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, missing equivalent-ratio term: The ratios 12:14 and 24:□ are equivalent. Find the missing term.",
+      "prompt": "Transfer challenge — missing equivalent-ratio term: The ratios 132:154 and 264:□ are equivalent. Find the missing term.",
       "options": [],
-      "answer": "28",
-      "workedSolution": "The first term is multiplied by 2. Apply the same factor to the second term: 14 × 2 = 28.",
+      "answer": "308",
+      "workedSolution": "The first term is multiplied by 2 (132 × 2 = 264). Apply the same factor to the second term: 154 × 2 = 308.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -3204,7 +3204,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "28",
+        "canonicalAnswer": "308",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
         "requireSimplified": true
@@ -3248,10 +3248,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, missing equivalent-ratio term: The ratios 13:16 and 52:□ are equivalent. Find the missing term.",
+      "prompt": "Transfer challenge — missing equivalent-ratio term: The ratios 143:176 and 572:□ are equivalent. Find the missing term.",
       "options": [],
-      "answer": "64",
-      "workedSolution": "The first term is multiplied by 4. Apply the same factor to the second term: 16 × 4 = 64.",
+      "answer": "704",
+      "workedSolution": "The first term is multiplied by 4 (143 × 4 = 572). Apply the same factor to the second term: 176 × 4 = 704.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -3260,7 +3260,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "64",
+        "canonicalAnswer": "704",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
         "requireSimplified": true
@@ -3304,10 +3304,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, missing equivalent-ratio term: The ratios 14:18 and 84:□ are equivalent. Find the missing term.",
+      "prompt": "Transfer challenge — missing equivalent-ratio term: The ratios 154:198 and 924:□ are equivalent. Find the missing term.",
       "options": [],
-      "answer": "108",
-      "workedSolution": "The first term is multiplied by 6. Apply the same factor to the second term: 18 × 6 = 108.",
+      "answer": "1188",
+      "workedSolution": "The first term is multiplied by 6 (154 × 6 = 924). Apply the same factor to the second term: 198 × 6 = 1188.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -3316,7 +3316,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "108",
+        "canonicalAnswer": "1188",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
         "requireSimplified": true
@@ -3360,10 +3360,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, missing equivalent-ratio term: The ratios 15:20 and 30:□ are equivalent. Find the missing term.",
+      "prompt": "Transfer challenge — missing equivalent-ratio term: The ratios 165:220 and 330:□ are equivalent. Find the missing term.",
       "options": [],
-      "answer": "40",
-      "workedSolution": "The first term is multiplied by 2. Apply the same factor to the second term: 20 × 2 = 40.",
+      "answer": "440",
+      "workedSolution": "The first term is multiplied by 2 (165 × 2 = 330). Apply the same factor to the second term: 220 × 2 = 440.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -3372,7 +3372,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "40",
+        "canonicalAnswer": "440",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
         "requireSimplified": true
@@ -3416,10 +3416,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "fraction_input",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 16:18. What fraction of all the tiles are red? Give the fraction in simplest form.",
+      "prompt": "Transfer challenge — ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 176:198. What fraction of all the tiles are red? Give the fraction in simplest form.",
       "options": [],
       "answer": "8/17",
-      "workedSolution": "There are 16+18=34 equal parts altogether. Red tiles make up 16 of those parts, so the fraction is 16/34 = 8/17.",
+      "workedSolution": "There are 176+198=374 equal parts altogether. Red tiles make up 176 of those parts, so the fraction is 176/374 = 8/17.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -3472,10 +3472,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "fraction_input",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 17:20. What fraction of all the tiles are red? Give the fraction in simplest form.",
+      "prompt": "Transfer challenge — ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 187:220. What fraction of all the tiles are red? Give the fraction in simplest form.",
       "options": [],
       "answer": "17/37",
-      "workedSolution": "There are 17+20=37 equal parts altogether. Red tiles make up 17 of those parts, so the fraction is 17/37 = 17/37.",
+      "workedSolution": "There are 187+220=407 equal parts altogether. Red tiles make up 187 of those parts, so the fraction is 187/407 = 17/37.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -3528,10 +3528,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "fraction_input",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 18:22. What fraction of all the tiles are red? Give the fraction in simplest form.",
+      "prompt": "Transfer challenge — ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 198:242. What fraction of all the tiles are red? Give the fraction in simplest form.",
       "options": [],
       "answer": "9/20",
-      "workedSolution": "There are 18+22=40 equal parts altogether. Red tiles make up 18 of those parts, so the fraction is 18/40 = 9/20.",
+      "workedSolution": "There are 198+242=440 equal parts altogether. Red tiles make up 198 of those parts, so the fraction is 198/440 = 9/20.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -3584,10 +3584,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "fraction_input",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 19:24. What fraction of all the tiles are red? Give the fraction in simplest form.",
+      "prompt": "Transfer challenge — ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 209:264. What fraction of all the tiles are red? Give the fraction in simplest form.",
       "options": [],
       "answer": "19/43",
-      "workedSolution": "There are 19+24=43 equal parts altogether. Red tiles make up 19 of those parts, so the fraction is 19/43 = 19/43.",
+      "workedSolution": "There are 209+264=473 equal parts altogether. Red tiles make up 209 of those parts, so the fraction is 209/473 = 19/43.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -3640,7 +3640,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, part-of-whole fraction to ratio: A group makes up 20/42 of a collection. What is the ratio of that group to the rest of the collection?",
+      "prompt": "Transfer challenge — part-of-whole fraction to ratio: A group makes up 220/462 of a collection. What is the ratio of that group to the rest of the collection?",
       "options": [
         {
           "id": "c",
@@ -3656,7 +3656,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The whole has 42 equal parts. The group has 20, so the rest has 42-20=22. The ratio of group to rest is 20:22, or 10:11 in simplest form.",
+      "workedSolution": "The whole has 462 equal parts. The group has 220, so the rest has 462-220=242. The ratio of group to rest is 220:242, or 10:11 in simplest form.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -3709,7 +3709,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, part-of-whole fraction to ratio: A group makes up 21/45 of a collection. What is the ratio of that group to the rest of the collection?",
+      "prompt": "Transfer challenge — part-of-whole fraction to ratio: A group makes up 231/495 of a collection. What is the ratio of that group to the rest of the collection?",
       "options": [
         {
           "id": "a",
@@ -3725,7 +3725,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The whole has 45 equal parts. The group has 21, so the rest has 45-21=24. The ratio of group to rest is 21:24, or 7:8 in simplest form.",
+      "workedSolution": "The whole has 495 equal parts. The group has 231, so the rest has 495-231=264. The ratio of group to rest is 231:264, or 7:8 in simplest form.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -3778,7 +3778,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, part-of-whole fraction to ratio: A group makes up 22/48 of a collection. What is the ratio of that group to the rest of the collection?",
+      "prompt": "Transfer challenge — part-of-whole fraction to ratio: A group makes up 242/528 of a collection. What is the ratio of that group to the rest of the collection?",
       "options": [
         {
           "id": "c",
@@ -3794,7 +3794,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The whole has 48 equal parts. The group has 22, so the rest has 48-22=26. The ratio of group to rest is 22:26, or 11:13 in simplest form.",
+      "workedSolution": "The whole has 528 equal parts. The group has 242, so the rest has 528-242=286. The ratio of group to rest is 242:286, or 11:13 in simplest form.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -3847,7 +3847,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — Using the robotics club team sets setting, part-of-whole fraction to ratio: A group makes up 23/51 of a collection. What is the ratio of that group to the rest of the collection?",
+      "prompt": "Transfer challenge — part-of-whole fraction to ratio: A group makes up 253/561 of a collection. What is the ratio of that group to the rest of the collection?",
       "options": [
         {
           "id": "c",
@@ -3863,7 +3863,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The whole has 51 equal parts. The group has 23, so the rest has 51-23=28. The ratio of group to rest is 23:28, or 23:28 in simplest form.",
+      "workedSolution": "The whole has 561 equal parts. The group has 253, so the rest has 561-253=308. The ratio of group to rest is 253:308, or 23:28 in simplest form.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -3916,7 +3916,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the museum workshop groups setting, ratio from two quantities: Two collections contain 24 and 36 items respectively. What is the ratio of the first collection to the second in simplest form?",
+      "prompt": "Retention recall — ratio from two quantities: Two collections contain 288 and 432 items respectively. What is the ratio of the first collection to the second in simplest form?",
       "options": [
         {
           "id": "a",
@@ -3932,7 +3932,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Write the quantities in the stated order, 24:36. Divide both terms by their highest common factor 12 to get 2:3.",
+      "workedSolution": "Write the quantities in the stated order, 288:432. Divide both terms by their highest common factor 144 to get 2:3.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -3985,7 +3985,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the museum workshop groups setting, ratio from two quantities: Two collections contain 15 and 24 items respectively. What is the ratio of the first collection to the second in simplest form?",
+      "prompt": "Retention recall — ratio from two quantities: Two collections contain 180 and 288 items respectively. What is the ratio of the first collection to the second in simplest form?",
       "options": [
         {
           "id": "a",
@@ -4001,7 +4001,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Write the quantities in the stated order, 15:24. Divide both terms by their highest common factor 3 to get 5:8.",
+      "workedSolution": "Write the quantities in the stated order, 180:288. Divide both terms by their highest common factor 36 to get 5:8.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -4054,7 +4054,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the museum workshop groups setting, ratio from two quantities: Two collections contain 30 and 50 items respectively. What is the ratio of the first collection to the second in simplest form?",
+      "prompt": "Retention recall — ratio from two quantities: Two collections contain 360 and 600 items respectively. What is the ratio of the first collection to the second in simplest form?",
       "options": [
         {
           "id": "a",
@@ -4070,7 +4070,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Write the quantities in the stated order, 30:50. Divide both terms by their highest common factor 10 to get 3:5.",
+      "workedSolution": "Write the quantities in the stated order, 360:600. Divide both terms by their highest common factor 120 to get 3:5.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -4123,7 +4123,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the museum workshop groups setting, ratio from two quantities: Two collections contain 14 and 24 items respectively. What is the ratio of the first collection to the second in simplest form?",
+      "prompt": "Retention recall — ratio from two quantities: Two collections contain 168 and 288 items respectively. What is the ratio of the first collection to the second in simplest form?",
       "options": [
         {
           "id": "b",
@@ -4139,7 +4139,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Write the quantities in the stated order, 14:24. Divide both terms by their highest common factor 2 to get 7:12.",
+      "workedSolution": "Write the quantities in the stated order, 168:288. Divide both terms by their highest common factor 24 to get 7:12.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -4192,23 +4192,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the museum workshop groups setting, ratio from three quantities: Three groups contain 40, 50 and 60 items. Which ratio compares the first, second and third groups in that order?",
+      "prompt": "Retention recall — ratio from three quantities: Three groups contain 480, 600 and 720 items. Which ratio compares the first, second and third groups in that order?",
       "options": [
         {
           "id": "c",
-          "label": "90:60:1"
+          "label": "1080:720:12"
         },
         {
           "id": "a",
-          "label": "40:50:60"
+          "label": "480:600:720"
         },
         {
           "id": "b",
-          "label": "40:60:50"
+          "label": "480:720:600"
         }
       ],
       "answer": "a",
-      "workedSolution": "Keep the groups in the given order: first : second : third = 40:50:60.",
+      "workedSolution": "Keep the groups in the given order: first : second : third = 480:600:720.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -4220,7 +4220,7 @@
         "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
-        "requireSimplified": true
+        "requireSimplified": false
       },
       "misconceptionTags": [
         "find_three_quantity_ratio"
@@ -4261,23 +4261,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the museum workshop groups setting, ratio from three quantities: Three groups contain 18, 24 and 28 items. Which ratio compares the first, second and third groups in that order?",
+      "prompt": "Retention recall — ratio from three quantities: Three groups contain 216, 288 and 336 items. Which ratio compares the first, second and third groups in that order?",
       "options": [
         {
           "id": "c",
-          "label": "42:28:1"
+          "label": "504:336:12"
         },
         {
           "id": "a",
-          "label": "18:24:28"
+          "label": "216:288:336"
         },
         {
           "id": "b",
-          "label": "18:28:24"
+          "label": "216:336:288"
         }
       ],
       "answer": "a",
-      "workedSolution": "Keep the groups in the given order: first : second : third = 18:24:28.",
+      "workedSolution": "Keep the groups in the given order: first : second : third = 216:288:336.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -4289,7 +4289,7 @@
         "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
-        "requireSimplified": true
+        "requireSimplified": false
       },
       "misconceptionTags": [
         "find_three_quantity_ratio"
@@ -4330,23 +4330,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the museum workshop groups setting, ratio from three quantities: Three groups contain 40, 56 and 64 items. Which ratio compares the first, second and third groups in that order?",
+      "prompt": "Retention recall — ratio from three quantities: Three groups contain 480, 672 and 768 items. Which ratio compares the first, second and third groups in that order?",
       "options": [
         {
           "id": "c",
-          "label": "96:64:1"
+          "label": "1152:768:12"
         },
         {
           "id": "a",
-          "label": "40:56:64"
+          "label": "480:672:768"
         },
         {
           "id": "b",
-          "label": "40:64:56"
+          "label": "480:768:672"
         }
       ],
       "answer": "a",
-      "workedSolution": "Keep the groups in the given order: first : second : third = 40:56:64.",
+      "workedSolution": "Keep the groups in the given order: first : second : third = 480:672:768.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -4358,7 +4358,7 @@
         "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
-        "requireSimplified": true
+        "requireSimplified": false
       },
       "misconceptionTags": [
         "find_three_quantity_ratio"
@@ -4399,23 +4399,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the museum workshop groups setting, ratio from three quantities: Three groups contain 66, 96 and 108 items. Which ratio compares the first, second and third groups in that order?",
+      "prompt": "Retention recall — ratio from three quantities: Three groups contain 792, 1152 and 1296 items. Which ratio compares the first, second and third groups in that order?",
       "options": [
         {
           "id": "a",
-          "label": "66:96:108"
+          "label": "792:1152:1296"
         },
         {
           "id": "b",
-          "label": "66:108:96"
+          "label": "792:1296:1152"
         },
         {
           "id": "c",
-          "label": "162:108:1"
+          "label": "1944:1296:12"
         }
       ],
       "answer": "a",
-      "workedSolution": "Keep the groups in the given order: first : second : third = 66:96:108.",
+      "workedSolution": "Keep the groups in the given order: first : second : third = 792:1152:1296.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -4427,7 +4427,7 @@
         "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
-        "requireSimplified": true
+        "requireSimplified": false
       },
       "misconceptionTags": [
         "find_three_quantity_ratio"
@@ -4468,10 +4468,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the museum workshop groups setting, missing equivalent-ratio term: The ratios 12:14 and 24:□ are equivalent. Find the missing term.",
+      "prompt": "Retention recall — missing equivalent-ratio term: The ratios 144:168 and 288:□ are equivalent. Find the missing term.",
       "options": [],
-      "answer": "28",
-      "workedSolution": "The first term is multiplied by 2. Apply the same factor to the second term: 14 × 2 = 28.",
+      "answer": "336",
+      "workedSolution": "The first term is multiplied by 2 (144 × 2 = 288). Apply the same factor to the second term: 168 × 2 = 336.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -4480,7 +4480,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "28",
+        "canonicalAnswer": "336",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
         "requireSimplified": true
@@ -4524,10 +4524,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the museum workshop groups setting, missing equivalent-ratio term: The ratios 13:16 and 52:□ are equivalent. Find the missing term.",
+      "prompt": "Retention recall — missing equivalent-ratio term: The ratios 156:192 and 624:□ are equivalent. Find the missing term.",
       "options": [],
-      "answer": "64",
-      "workedSolution": "The first term is multiplied by 4. Apply the same factor to the second term: 16 × 4 = 64.",
+      "answer": "768",
+      "workedSolution": "The first term is multiplied by 4 (156 × 4 = 624). Apply the same factor to the second term: 192 × 4 = 768.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -4536,7 +4536,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "64",
+        "canonicalAnswer": "768",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
         "requireSimplified": true
@@ -4580,10 +4580,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the museum workshop groups setting, missing equivalent-ratio term: The ratios 14:18 and 84:□ are equivalent. Find the missing term.",
+      "prompt": "Retention recall — missing equivalent-ratio term: The ratios 168:216 and 1008:□ are equivalent. Find the missing term.",
       "options": [],
-      "answer": "108",
-      "workedSolution": "The first term is multiplied by 6. Apply the same factor to the second term: 18 × 6 = 108.",
+      "answer": "1296",
+      "workedSolution": "The first term is multiplied by 6 (168 × 6 = 1008). Apply the same factor to the second term: 216 × 6 = 1296.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -4592,7 +4592,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "108",
+        "canonicalAnswer": "1296",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
         "requireSimplified": true
@@ -4636,10 +4636,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — Using the museum workshop groups setting, missing equivalent-ratio term: The ratios 15:20 and 30:□ are equivalent. Find the missing term.",
+      "prompt": "Retention recall — missing equivalent-ratio term: The ratios 180:240 and 360:□ are equivalent. Find the missing term.",
       "options": [],
-      "answer": "40",
-      "workedSolution": "The first term is multiplied by 2. Apply the same factor to the second term: 20 × 2 = 40.",
+      "answer": "480",
+      "workedSolution": "The first term is multiplied by 2 (180 × 2 = 360). Apply the same factor to the second term: 240 × 2 = 480.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -4648,7 +4648,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "40",
+        "canonicalAnswer": "480",
         "acceptedEquivalentAnswers": [],
         "allowEquivalentForms": false,
         "requireSimplified": true
@@ -4692,10 +4692,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "fraction_input",
-      "prompt": "Retention recall — Using the museum workshop groups setting, ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 16:18. What fraction of all the tiles are red? Give the fraction in simplest form.",
+      "prompt": "Retention recall — ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 192:216. What fraction of all the tiles are red? Give the fraction in simplest form.",
       "options": [],
       "answer": "8/17",
-      "workedSolution": "There are 16+18=34 equal parts altogether. Red tiles make up 16 of those parts, so the fraction is 16/34 = 8/17.",
+      "workedSolution": "There are 192+216=408 equal parts altogether. Red tiles make up 192 of those parts, so the fraction is 192/408 = 8/17.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -4748,10 +4748,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "fraction_input",
-      "prompt": "Retention recall — Using the museum workshop groups setting, ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 17:20. What fraction of all the tiles are red? Give the fraction in simplest form.",
+      "prompt": "Retention recall — ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 204:240. What fraction of all the tiles are red? Give the fraction in simplest form.",
       "options": [],
       "answer": "17/37",
-      "workedSolution": "There are 17+20=37 equal parts altogether. Red tiles make up 17 of those parts, so the fraction is 17/37 = 17/37.",
+      "workedSolution": "There are 204+240=444 equal parts altogether. Red tiles make up 204 of those parts, so the fraction is 204/444 = 17/37.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -4804,10 +4804,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "fraction_input",
-      "prompt": "Retention recall — Using the museum workshop groups setting, ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 18:22. What fraction of all the tiles are red? Give the fraction in simplest form.",
+      "prompt": "Retention recall — ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 216:264. What fraction of all the tiles are red? Give the fraction in simplest form.",
       "options": [],
       "answer": "9/20",
-      "workedSolution": "There are 18+22=40 equal parts altogether. Red tiles make up 18 of those parts, so the fraction is 18/40 = 9/20.",
+      "workedSolution": "There are 216+264=480 equal parts altogether. Red tiles make up 216 of those parts, so the fraction is 216/480 = 9/20.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -4860,10 +4860,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "fraction_input",
-      "prompt": "Retention recall — Using the museum workshop groups setting, ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 19:24. What fraction of all the tiles are red? Give the fraction in simplest form.",
+      "prompt": "Retention recall — ratio to a part-of-whole fraction: The ratio of red tiles to blue tiles is 228:288. What fraction of all the tiles are red? Give the fraction in simplest form.",
       "options": [],
       "answer": "19/43",
-      "workedSolution": "There are 19+24=43 equal parts altogether. Red tiles make up 19 of those parts, so the fraction is 19/43 = 19/43.",
+      "workedSolution": "There are 228+288=516 equal parts altogether. Red tiles make up 228 of those parts, so the fraction is 228/516 = 19/43.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -4916,7 +4916,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the museum workshop groups setting, part-of-whole fraction to ratio: A group makes up 20/42 of a collection. What is the ratio of that group to the rest of the collection?",
+      "prompt": "Retention recall — part-of-whole fraction to ratio: A group makes up 240/504 of a collection. What is the ratio of that group to the rest of the collection?",
       "options": [
         {
           "id": "c",
@@ -4932,7 +4932,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The whole has 42 equal parts. The group has 20, so the rest has 42-20=22. The ratio of group to rest is 20:22, or 10:11 in simplest form.",
+      "workedSolution": "The whole has 504 equal parts. The group has 240, so the rest has 504-240=264. The ratio of group to rest is 240:264, or 10:11 in simplest form.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -4985,7 +4985,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the museum workshop groups setting, part-of-whole fraction to ratio: A group makes up 21/45 of a collection. What is the ratio of that group to the rest of the collection?",
+      "prompt": "Retention recall — part-of-whole fraction to ratio: A group makes up 252/540 of a collection. What is the ratio of that group to the rest of the collection?",
       "options": [
         {
           "id": "a",
@@ -5001,7 +5001,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The whole has 45 equal parts. The group has 21, so the rest has 45-21=24. The ratio of group to rest is 21:24, or 7:8 in simplest form.",
+      "workedSolution": "The whole has 540 equal parts. The group has 252, so the rest has 540-252=288. The ratio of group to rest is 252:288, or 7:8 in simplest form.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -5054,7 +5054,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the museum workshop groups setting, part-of-whole fraction to ratio: A group makes up 22/48 of a collection. What is the ratio of that group to the rest of the collection?",
+      "prompt": "Retention recall — part-of-whole fraction to ratio: A group makes up 264/576 of a collection. What is the ratio of that group to the rest of the collection?",
       "options": [
         {
           "id": "c",
@@ -5070,7 +5070,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The whole has 48 equal parts. The group has 22, so the rest has 48-22=26. The ratio of group to rest is 22:26, or 11:13 in simplest form.",
+      "workedSolution": "The whole has 576 equal parts. The group has 264, so the rest has 576-264=312. The ratio of group to rest is 264:312, or 11:13 in simplest form.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
@@ -5123,7 +5123,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — Using the museum workshop groups setting, part-of-whole fraction to ratio: A group makes up 23/51 of a collection. What is the ratio of that group to the rest of the collection?",
+      "prompt": "Retention recall — part-of-whole fraction to ratio: A group makes up 276/612 of a collection. What is the ratio of that group to the rest of the collection?",
       "options": [
         {
           "id": "c",
@@ -5139,7 +5139,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The whole has 51 equal parts. The group has 23, so the rest has 51-23=28. The ratio of group to rest is 23:28, or 23:28 in simplest form.",
+      "workedSolution": "The whole has 612 equal parts. The group has 276, so the rest has 612-276=336. The ratio of group to rest is 276:336, or 23:28 in simplest form.",
       "hintLadder": {
         "L0": "Identify which quantities are being compared and keep their order.",
         "L1": "For a ratio, compare the corresponding whole-number parts.",
