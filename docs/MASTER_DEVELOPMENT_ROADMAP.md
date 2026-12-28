@@ -2,8 +2,8 @@
 
 **Project:** Making Working Apps — Adaptive Learning Platform  
 **Document:** Master Development Roadmap  
-**Version:** 1.5  
-**Date:** 28 December 2026  
+**Version:** 1.6  
+**Date:** 29 December 2026  
 **Status:** Working execution baseline — derived from the Workspace 00–10 specifications and current repository evidence  
 **Controlling reference:** Workspace 00 remains the master product authority. Specialist workspaces retain their domain authority. This roadmap coordinates implementation; it does not replace, merge, rename, or supersede any workspace specification.
 
@@ -549,3 +549,30 @@ The first PR workflow run (#885, head `d74cf951`) exposed a second issue in the 
 - Browser/Chromium and Firestore emulator checks remain unverified because the workflow stops at draft validation. Re-run CI on the updated branch head before treating this as resolved.
 
 - Correction: the first follow-up commit (`e00b813`) did not actually alter the question file; the suffix match was incorrect. The effective prompt changes are in `d6e049a565484d6f9d22135dd902f561d7aa7936`. The earlier run therefore correctly failed against unchanged content. This is now corrected and must be revalidated.
+
+
+## 27. Cloud CI Chromium verification and question-bank validation — 29 December 2026
+
+The latest observed Cloud CI run for branch head `3b678ae8f720dc3f74a4f094007b81e156a99335` is [run #959](https://github.com/somanig/adaptive-learning-platform/actions/runs/52406984605). The run completed with failure, but the failure is isolated to the final draft-batch validator step.
+
+**Verified on this exact head:**
+- Dependency installation and typecheck passed.
+- Application verification suite passed.
+- Frontend and server build passed.
+- Playwright runner installation passed.
+- **Chromium installation on the GitHub-hosted Ubuntu runner passed.**
+- Desktop and mobile workspace Playwright smoke tests passed.
+- Firestore Rules Emulator tests passed: **8/8**.
+- The final question-authoring draft validation step failed.
+
+**Current validator failure:** `content/drafts/question-bank/p6-percentage-reverse/level-04.json`, question `draft_p6s_percentreverse_l04_ic_04`, reported “Duplicate or empty prompt”. This confirms that the earlier Level 04 guided-practice duplicate was fixed, but another duplicate remains in the same level. The validator compares normalized prompts globally across draft files, so fixing one reported item at a time may reveal additional collisions.
+
+**Interpretation:** the original cloud-browser objective is now verified: Chromium is installed and the desktop/mobile browser smoke tests execute successfully in shared cloud CI. This does not mean Chromium is installed inside ChatGPT or Google AI Studio; those environments can use the shared GitHub repository and inspect Actions evidence. The overall Cloud CI workflow is still red because draft validation has not passed.
+
+**Next actions:**
+1. Scan all ten P6 reverse-percentage level files using the validator's exact prompt-normalization rules and repair all duplicate prompts in a coherent batch, updating worked solutions and evaluator units when contexts change.
+2. Re-run the complete draft validator and continue resolving any further global collisions in other draft topics.
+3. Re-run Cloud CI on the new exact PR head; inspect Chromium/browser and Firestore steps as well as the final validator.
+4. Update this checkpoint with the new run ID and exact commit. Keep PR #71 open and do not merge until all required checks pass on its current head.
+
+No production deployment, live Firestore write, real learner data use or publication of these draft batches is implied by this CI result.
