@@ -410,3 +410,11 @@ This is an authoring count only. It does not change the 43-question published/el
 Added 800 draft questions for `sg-math-p1-add-concept` across Levels 1–10 (20 each in guided practice, independent check, transfer and retention). The batch is grounded in MOE P1 Whole Numbers outcomes 2.1–2.2 and uses publisher contents only to discover finer instructional distinctions. The authoring scope separates joining, adding-on, story-to-equation mapping and forward number-line movement; it does not absorb the separately mapped number-bond, mental-addition or algorithm objectives.
 
 A focused post-revision pass found 80 unique normalized prompts per level, correct equation arithmetic, numeric answer/evaluator agreement, unique answer-choice labels and complete hint ladders. The repository Bun validator and independent human review are still outstanding. The total first-pass P1 corpus is now 6,400 unpublished draft questions across eight microtopics. The published/eligible catalogue remains unchanged at 43.
+
+
+## 19. P1 subtraction-concept batch — 28 December 2026, 17:05 SGT
+
+
+Added 800 unpublished draft questions for `sg-math-p1-sub-concept` across Levels 1–10, with 20 each for guided practice, independent check, transfer and retention at every level. Research followed MOE P1 Whole Numbers outcomes 2.1–2.3 and used Primary Mathematics 1A contents and an NIE teaching reference only as secondary instructional-granularity aids. Subtopic coverage includes take-away, missing-part, comparison and backward number-line situations.
+
+A focused deterministic pass found 80 unique normalized prompts per level, correct numeric arithmetic, correct comparison keys, unique option labels and evaluator agreement. The repository Bun validator and independent human review remain outstanding. Total first-pass P1 corpus is now 7,200 unpublished drafts across nine microtopics; the published/eligible catalogue remains 43.
