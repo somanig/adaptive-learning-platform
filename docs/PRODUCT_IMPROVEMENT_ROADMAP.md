@@ -125,3 +125,6 @@ Each milestone update must state: shipped change, product outcome, PR/commit, ex
 
 
 **Firebase environment isolation (PR #58 in progress):** the client now requires explicit Firebase settings for staging/production and refuses to fall back to the repository development project. Development retains the existing config. A separate staging project and secure server-side credentials still need to be provisioned and verified; no Firebase environment or deployment has been created by this code change.
+
+
+**Production environment hardening (PR #68 in progress):** staging/production require explicit Firebase client/server settings, a separate project, matching database/admin identity and verified Firebase Admin credentials before server startup. No staging project or credentials have been provisioned.
