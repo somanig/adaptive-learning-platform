@@ -34,6 +34,7 @@ import {
 } from '../src/lib/mathEvaluator';
 import type { EvaluatorSpec, LearningObjective, ObjectiveProgressRecord } from '../src/types/domain';
 import { normalizeStudentFacingPrompt } from '../src/lib/questionBankPrompt';
+import { retainAuthScopedLearners, retainAuthScopedSessions } from '../src/lib/authWorkspaceIsolation';
 
 let passed = 0;
 const pendingTests: Promise<void>[] = [];
@@ -100,6 +101,16 @@ test('P6 Standard generated question banks are student-visible and server-evalua
   });
   assert.equal(evaluated?.outcome, 'correct');
   assert.equal(evaluated?.eligibleForStudent, true);
+});
+
+// ---------------- Auth-scoped browser state isolation ----------------
+test('auth state: switching accounts removes another user's cloud learner and sessions', () => {
+  const learners = [{ profileId: 'demo_learner' }, { profileId: 'cloud_user_a' }, { profileId: 'cloud_user_b' }];
+  assert.deepEqual(retainAuthScopedLearners(learners, 'user_b').map((item) => item.profileId), ['demo_learner', 'cloud_user_b']);
+  assert.deepEqual(retainAuthScopedLearners(learners, null).map((item) => item.profileId), ['demo_learner']);
+  const sessions = [{ learnerId: 'demo_learner' }, { learnerId: 'cloud_user_a' }, { learnerId: 'cloud_user_b' }];
+  assert.deepEqual(retainAuthScopedSessions(sessions, 'user_b').map((item) => item.learnerId), ['demo_learner', 'cloud_user_b']);
+  assert.deepEqual(retainAuthScopedSessions(sessions, null).map((item) => item.learnerId), ['demo_learner']);
 });
 
 // ---------------- Student-facing question stem uniqueness ----------------
