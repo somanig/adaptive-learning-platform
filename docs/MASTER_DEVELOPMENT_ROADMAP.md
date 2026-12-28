@@ -1,0 +1,228 @@
+# Master Development Roadmap
+
+**Project:** Making Working Apps — Adaptive Learning Platform  
+**Document:** Master Development Roadmap  
+**Version:** 1.0  
+**Date:** 28 December 2026  
+**Status:** Working execution baseline — derived from the Workspace 00–10 specifications and current repository evidence  
+**Controlling reference:** Workspace 00 remains the master product authority. Specialist workspaces retain their domain authority. This roadmap coordinates implementation; it does not replace, merge, rename, or supersede any workspace specification.
+
+---
+
+## 1. Purpose and decision rule
+
+This roadmap is the single execution control point for development. Every code change, pull request and technical decision must map to a product requirement, an acceptance outcome and the owning workspace.
+
+The platform is not being built to maximise screens, code volume, engagement or time spent in the application. It is being built to help a learner make meaningful progress through an evidence-based, continuously updated Student Learning Profile (SLP) and suitable next learning activities.
+
+**Priority rule:** Prefer work that completes or validates the learner's end-to-end learning experience and the integrity of its evidence. Infrastructure work is necessary, but must be proportionate and tied to a product capability or release gate.
+
+## 2. Product outcome — what must exist
+
+The initial product is a responsive web application for a curated Singapore primary Mathematics pilot (P1–P6, with Standard/Foundation pathways where applicable). The student experience is primary. The platform also provides Parent/Guardian, Reviewer and Admin workspaces. Educator/classroom tooling and native mobile apps remain later-phase capabilities unless formally reprioritised.
+
+A learner should be able to:
+1. Enter with authorised learner context (school/class or grade, subject and curriculum context where available), without self-rating ability.
+2. Complete short, low-pressure broad diagnostic sampling and targeted follow-up only where it can change the next learning action.
+3. Receive a provisional objective-level SLP, with untested objectives explicitly remaining **Not assessed**.
+4. Learn through explanation, examples, scaffolding and guided practice.
+5. demonstrate learning through fresh independent checks, with guided success kept distinct from independent evidence.
+6. Apply learning in transfer tasks and revisit it later through separate retention checks.
+7. Pause and resume without penalty, with the same learning task and in-progress state restored.
+8. Receive a suitable next activity selected objective-first, with a recorded reason.
+9. See encouraging, accurate progress language—not internal diagnostic labels, ability scores or unsupported certainty.
+10. Have relevant learning history available to an authorised parent/guardian, while Reviewer and Admin operations remain appropriately separated and permission-controlled.
+
+## 3. Non-negotiable product and evidence guardrails
+
+These rules apply to every workspace and must be reflected in code review and tests.
+
+- Never ask a student to rate academic ability or choose a mastery level.
+- Never create a global intelligence/ability score, peer ranking or student-facing internal SLP dimension/state.
+- Treat the SLP as provisional and evolving, not a fixed student type.
+- One or two responses cannot establish mastery, inability or a stable misconception.
+- Preserve raw observations separately from interpretations and AI hypotheses; retain provenance and uncertainty.
+- Missing evidence is not failure. Not assessed is distinct from not understood.
+- Hints, retries, response speed, pauses, skips and unanswered tasks cannot independently become negative evidence.
+- Guided practice and independent verification are different evidence purposes.
+- Transfer and retention are distinct evidence types.
+- Correlated retries or near-duplicate variants must not inflate independent evidence.
+- No universal fixed percentage or answer-count mastery threshold. Use the objective-specific qualitative criteria in WS02 and validate calibration with educator/pilot evidence.
+- Student-facing difficulty labels: Basic, Medium and Expert. Internal calibration stays hidden.
+- Do not use time-on-app or engagement as a proxy for learning effectiveness.
+- Use original or rights-cleared content. Do not claim MOE endorsement or verified official mapping without evidence.
+- Use synthetic learner data until privacy, security and safeguarding approvals are complete.
+
+## 4. Learning model that implementation must preserve
+
+### 4.1 Eleven-level learning hierarchy
+
+The product model must retain the full hierarchy, rather than flattening learning into a grade/topic score:
+
+1. Curriculum framework
+2. Education level / stage
+3. Grade / year
+4. Subject
+5. Strand / domain
+6. Topic
+7. Subtopic
+8. Learning objective
+9. Knowledge component / concept
+10. Skill / procedure
+11. Observable competency / application
+
+The learning objective is the primary unit for assessment and learning-state decisions. The hierarchy is configurable and must not be represented as an MOE-defined taxonomy unless official sources support that claim.
+
+### 4.2 Twelve SLP dimensions
+
+The SLP retains all twelve dimensions. A task is tagged only for dimensions it can reasonably evidence; these are not personality traits or a combined score.
+
+1. Conceptual understanding
+2. Knowledge retrieval
+3. Procedural fluency
+4. Problem interpretation
+5. Representation skills
+6. Strategy selection
+7. Logical reasoning
+8. Multi-step problem solving
+9. Transfer of learning
+10. Self-monitoring
+11. Response to feedback
+12. Knowledge retention
+
+### 4.3 Eight objective-level internal learning states
+
+1. Not assessed
+2. Evidence gathering
+3. Introduced / learning in progress
+4. Developing with support
+5. Approaching independent
+6. Demonstrated independently
+7. Retention check due / uncertain
+8. Refresh / relearning needed
+
+These are internal states, not labels to expose as student verdicts. State transitions must be based on sufficient, independent, varied and consistent evidence, appropriate reasoning and transfer where relevant, and no unresolved critical contradiction. No universal numeric mastery formula is approved.
+
+### 4.4 Objective-first adaptation
+
+The engine must select the learning objective needing attention before selecting the task. It must consider curriculum sequence, evidence quality and confidence, recency, coverage, prerequisites, task purpose and curriculum breadth. Each important selection and state decision must have an explainable machine-readable reason.
+
+## 5. Architecture and implementation baseline
+
+### 5.1 Original approved architecture (WS01 v1.0)
+
+WS01 v1.0 records an approved baseline of:
+- React + Vite + TypeScript; Tailwind CSS + shadcn/ui.
+- Cloudflare Workers + Hono API.
+- Supabase PostgreSQL, Supabase Auth and Supabase Storage.
+- Cloudflare Pages hosting; GitHub source control.
+- Vitest + Playwright testing.
+- Provider-independent AI service layer, with local Ollama for development where practical.
+- Modular monolith first; avoid premature microservices.
+
+### 5.2 Later implementation direction — controlled reconciliation required
+
+Subsequent project work generated a React/TypeScript application through Google AI Studio, synced it to the private GitHub repository, and adopted Firebase/Firestore in the working implementation. The Firebase project and Firestore database were created; a read-only connectivity check succeeded. On 28 December the product owner instructed: **“Continue coding. For now assume approved.”** This authorises proceeding with the Firebase/Firestore working baseline for current implementation, subject to the stated boundaries below.
+
+Therefore:
+- Do not revert the working application to Supabase merely because WS01 v1.0 predates the later implementation.
+- Treat Firebase/Firestore as the active implementation direction for current code and synthetic-data development.
+- Record this as an implementation-direction change requiring a versioned WS01 architecture decision/addendum and impact reconciliation across WS05, WS08, WS09 and WS10. Do not claim the original WS01 v1.0 has been formally replaced until that controlled update is completed.
+- Hosting and API/server runtime remain unresolved. Do not silently decide between Firebase hosting/functions, Express/Node, Cloudflare Workers/Hono or another runtime.
+- Reconcile authentication, storage, rules, server-side business logic, backup/recovery, monitoring and total cost before any live release.
+- Keep the provider-independent AI boundary. Kaggle is for model experimentation/compute, not the system of record. GitHub `main` is the code source of truth.
+
+### 5.3 Current safety and cost boundaries
+
+- Target: no-cost development where practical; no paid service or tier upgrade without separate explicit approval.
+- No production hosting deployment or production Firestore rules deployment as part of this roadmap's current development work.
+- No real learner/child data, no production migration and no public pilot until required privacy, security and safeguarding gates are passed.
+- CI passing does not prove live Firebase, production security, data isolation or operational readiness.
+
+## 6. Workspace authority and implementation ownership
+
+| Workspace | Authority / owner | Roadmap responsibility |
+|---|---|---|
+| 00 — Product Vision & Master Requirements | Overall product direction | Owns product outcomes, non-negotiables, scope and master change control. |
+| 01 — Product Architecture & Technology Decisions | Architecture and technology | Owns architecture decision records, interfaces, deployment boundaries and technology changes. |
+| 02 — Student Learning Profile & Adaptive Intelligence | Learning intelligence | Owns hierarchy-to-SLP behaviour, evidence, objective states, diagnostic/adaptive logic, mastery and retention rules. |
+| 03 — Singapore MOE Curriculum & Content | Curriculum and content | Owns source-backed curriculum mapping, pathways, content model, task/evaluator versions, QA and publication lifecycle. |
+| 04 — UI/UX & Student Experience | User experience | Owns four workspace journeys, interaction design, responsive behaviour, accessibility and student-safe presentation. |
+| 05 — Backend, Database & Login | Identity and data | Owns authentication, learner/guardian relationships, persistence contracts, APIs, authorization, consent and migrations. |
+| 06 — AI Tutor & Recommendation Engine | AI behaviour | Owns provider abstraction, hints/explanations, recommendations, AI guardrails, evaluation and usage controls. |
+| 07 — Development Training & Windows Setup | Developer workflow | Owns reproducible Windows setup, GitHub workflow, local testing and handover. |
+| 08 — Testing, Security & Child Protection | Assurance and safeguarding | Owns test strategy, threat model, privacy/security review, child protection and release gates. |
+| 09 — Deployment, Hosting & Mobile Apps | Delivery operations | Owns environments, CI/CD, hosting, monitoring, backup/recovery and future mobile decision. |
+| 10 — Cost, Operations & Sustainability | Cost and operations | Owns free-tier validation, budgets, alerts, unit economics, support and sustainability. |
+
+Workspaces 05–10 were registered as pending detailed specifications in the consolidated v1.0 reference. Their implementation responsibilities do not silently approve detailed designs that were not present in those source documents.
+
+## 7. Development roadmap and exit criteria
+
+This is a dependency-led sequence, not a calendar promise. Routine implementation choices are made by the technical/product lead; material product or commercial decisions remain open until explicitly resolved.
+
+| Sequence | Workstream | Priority | Required outcome / exit criteria | Primary WS |
+|---|---|---|---|---|
+| 0 | Requirements and architecture control | P0 | This roadmap is versioned; WS00–WS10 traceability is maintained; Firebase working direction and unresolved hosting/runtime boundaries are recorded without silently superseding WS01. | 00, 01 |
+| 1 | Finish bounded session recovery | P0 | Diagnostic and lesson sessions restore the exact task/question identity and order, current position, unsent input and relevant hints/answers; owner/learner isolation and legacy-session handling are tested. Pause/interruption creates no negative learning evidence. | 02, 04, 05, 08 |
+| 2 | Complete student end-to-end journey | P0 | Synthetic learner can move from authorised context through broad sampling, targeted follow-up when useful, provisional SLP, teaching, guided practice, fresh independent check, transfer, retention and next-activity selection. Test the whole journey, not just screen loading. | 02, 03, 04, 05, 08 |
+| 3 | Validate SLP and adaptive decisions | P0 | Tests cover all 12 dimensions, all 8 objective states, evidence provenance/groups, uncertainty, contradictions, prerequisite diagnosis, objective-first selection and decision explanations. No unsupported mastery thresholds. | 02, 03, 06, 08 |
+| 4 | Establish content readiness | P0 | Reconcile every warning, quarantine and legacy mapping; confirm grade/pathway/objective coverage; validate marking, hints, solutions and student-safe payloads; publish only reviewed and approved versions. | 03, 04, 08 |
+| 5 | Secure identity, persistence and role boundaries | P0 | Firebase working baseline has tested auth, learner/guardian relationships, server-enforced authorization, data minimisation, complete save/load contracts and cross-user isolation in a non-production test environment. | 01, 05, 08 |
+| 6 | Complete Parent, Reviewer and Admin journeys | P0/P1 | Parent sees only linked learner information; reviewer can review and approve versioned content with audit history; admin actions are permission-checked and auditable. Educator/classroom dashboard remains deferred unless reprioritised. | 04, 05, 08 |
+| 7 | Validate AI tutor and recommendation service | P0 | Provider-independent interface is exercised with a suitable test provider; hints are contextual and progressive; independent checks do not reveal answers; outputs are age-appropriate, mathematically checked, bounded, logged and safely fall back. Production provider remains an explicit decision. | 01, 06, 08, 10 |
+| 8 | Complete privacy, security, accessibility and child-safety gates | P0 | Threat model, privacy/consent/retention/deletion, role isolation, accessibility and safeguarding scenarios are reviewed; critical findings are remediated; qualified external review is obtained where required. | 05, 08 |
+| 9 | Resolve hosting, release and operations | P1 | Architecture decision fixes API runtime and hosting; separate environments, secrets, monitoring, backups, recovery, budget alerts and release approvals are tested. No deployment until separately authorised. | 01, 07, 09, 10 |
+| 10 | Controlled synthetic-data pilot readiness | P0 gate | Full acceptance suite passes; content is approved; security/safeguarding and operating controls are signed off; rollback/support are ready; product owner explicitly authorises any pilot and data use. | 00–10 |
+
+**Sequencing clarification:** Sequence 1 is the currently active bounded engineering task. It must be completed to its stated exit criteria, then work moves to Sequence 2. Do not keep expanding session infrastructure beyond those criteria unless a new requirement or defect is evidenced.
+
+## 8. Immediate execution slice
+
+The next implementation slice is limited to the following:
+
+1. Inspect the current diagnostic and lesson flows and the `LearningSession` persistence contract.
+2. Persist the exact selected task/question IDs and ordering, stage/index, draft input, diagnostic answers and relevant hint state. Preserve timestamps and learner/session ownership.
+3. Restore those values exactly on resume; do not re-select a potentially different task from the question pool.
+4. Make old/incomplete sessions fail safely with a clear restart/recovery path rather than silently restoring the wrong task.
+5. Add deterministic unit/verification tests for snapshot round-trip, exact task identity/order, draft restoration, owner/learner mismatch, legacy records and pause-without-negative-evidence.
+6. Add emulator or isolated test-environment coverage for Firestore rules and persistence where feasible. Do not deploy production rules.
+7. Update the gap register with exact implementation evidence and remaining limitations.
+8. Open a pull request; merge only after CI passes on the exact PR head.
+
+After this slice, the next priority is the complete synthetic student journey—not another general infrastructure-hardening cycle.
+
+## 9. Definition of done for every pull request
+
+Every PR must state:
+- The originating requirement/workspace and roadmap sequence.
+- The user-visible or product capability improved.
+- The exact code paths and data contracts changed.
+- Tests added/updated and results on the exact PR head.
+- Security/privacy/child-safety implications and whether synthetic data only was used.
+- Any change to architecture, assumptions, interfaces or unresolved decisions.
+- What is explicitly not verified (e.g. live Firebase, deployed rules, production hosting).
+
+A PR is not complete merely because code compiles, a page renders, a mock passes, or a helper exists. The acceptance outcome must be verified at the appropriate level.
+
+## 10. Change control and roadmap maintenance
+
+- Workspace 00 owns product direction; specialist workspaces own their domains.
+- Any cross-workspace change must identify the exact source requirement, impact, owning workspace, recommendation, approval status and affected documents.
+- A later implementation does not automatically rewrite an earlier approved architecture decision. Record the chronology and issue a versioned decision/addendum.
+- Preserve prior documents and decisions; never silently overwrite or relabel a proposal as approved.
+- Update this roadmap and `docs/VISION_BUILD_GAP_REGISTER.md` when a milestone, decision, test result or verified environment capability changes.
+- Keep unresolved decisions visible: hosting/API runtime; Firebase-versus-original-WS01 service mapping; final pilot grade/objective scope; commercial model; diagnostic pacing calibration; production AI provider; data retention; native mobile timing; and any formal legal/security/safeguarding approvals.
+
+## 11. Current baseline and known limitations (28 December 2026)
+
+**Repository evidence:** PRs #12 and #13 established CI verification and desktop/mobile workspace smoke tests. PR #16 improved evidence persistence, consistency gating and student-facing wording. PR #17 added cloud paused-session retrieval. PR #18 recorded progress and limitations in the gap register.
+
+**Still not established:** complete session snapshot/resume; complete student learning journey; verified 12-dimension SLP behaviour end-to-end; full question-bank readiness; live Firebase write/read and deployed rules; production auth and cross-account isolation; production AI quality; final hosting/API runtime; production deployment, backups, monitoring and cost controls; independent privacy/security/safeguarding approval.
+
+**Question-bank dry-run snapshot (not live database counts):** 444 extracted questions; 43 marked published/student-safe; 401 unpublished drafts; 35 quarantined; 64 warning-bearing. These figures must be refreshed before any migration/publication decision. No production migration is authorised by this roadmap.
+
+---
+
+**Roadmap maintenance owner:** Product/technical lead  
+**Next review trigger:** Completion of Sequence 1 or discovery of a material source-specification/architecture conflict.
