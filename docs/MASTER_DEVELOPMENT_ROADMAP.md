@@ -392,3 +392,13 @@ Correction to the prior note: the 132-entry researched taxonomy was already comm
 
 
 **P1 Number Bonds content milestone — 28 December 2026:** 480 draft questions are authored across internal Levels 1–6, with 20 questions per each of four purposes at each level. Cross-batch duplicate/hint/evaluator checks passed in the authoring review. The content is unpublished; curriculum, mathematical and editorial review remains outstanding. Levels 7–10 remain to complete this microtopic's 800-question target.
+
+
+## 17. Question-bank execution checkpoint — 28 December 2026, 16:25 SGT
+
+
+The P1 Mathematics authoring stream now has 5,600 unpublished draft questions across seven microtopics, 10 internal difficulty levels and four separate purpose pools. Each of the 70 level files contains 80 items: 20 guided practice, 20 independent check, 20 transfer and 20 retention. The exact inventory and file paths are in `docs/QUESTION_BANK_COVERAGE_AND_EXPANSION_PLAN.md`.
+
+This is an authoring count only. It does not change the 43-question published/eligible static catalogue baseline. The 5,600 draft items remain unpublished and are not available for student delivery. File presence, JSON parsing, per-file count and purpose counts were verified through repository file retrieval. The full Bun validator has not yet been run in a repository runtime; mathematical correctness, cross-file semantic uniqueness, curriculum fit, difficulty calibration, hint safety and human review remain outstanding.
+
+**Priority next:** run the repository validator in CI or a Bun-capable workspace; repair every finding without weakening the rules; add a semantic/near-duplicate review pass; independently verify answers, distractors, worked solutions and hints; then enrich the first seven microtopics where repeated templates or shallow level progression are found. Continue with the next P1 microtopic only after the first seven have had a quality review pass. Do not publish or count drafts as approved.
