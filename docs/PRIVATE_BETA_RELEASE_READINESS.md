@@ -322,3 +322,9 @@ An additional 800 unpublished draft questions have been authored for P1 addition
 
 
 A further 800 unpublished draft questions have been authored for P1 subtraction concepts (take-away, missing-part, comparison and backward number-line movement), bringing the first-pass P1 corpus to 7,200 across nine microtopics. The batch passed focused deterministic checks for prompt uniqueness within each level, arithmetic, comparison answer keys, option uniqueness and evaluator consistency. The repository Bun validator, independent human curriculum/mathematics review and publication approval remain outstanding. The published/eligible baseline remains 43; these drafts are not cleared for student delivery and do not alter the private-beta no-go decision.
+
+
+## 20. P1 mental-calculation batch update — 28 December 2026, 17:30 SGT
+
+
+Added 1,600 unpublished P1 drafts across mental addition and mental subtraction within 20. Focused deterministic checks passed for per-level/purpose counts, unique normalized prompts, numeric arithmetic/evaluator agreement and correct difficulty bands. The repository Bun validator, independent human review and publication approval remain outstanding. The total first-pass P1 corpus is 8,800 drafts across 11 microtopics; the 43-question published/eligible baseline is unchanged. These drafts are not cleared for child delivery.
