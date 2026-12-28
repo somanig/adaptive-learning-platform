@@ -116,3 +116,6 @@ Each milestone update must state: shipped change, product outcome, PR/commit, ex
 
 
 **Private-beta feedback capture (PR #47 in progress):** adds a structured local feedback report for bug, usability, learning-quality, content and suggestion categories. The report is not automatically submitted or stored; the tester must copy and share it. The form warns against entering personal data. This supports controlled friend testing but does not replace an authenticated feedback service.
+
+
+**Synthetic learner privacy correction (PR #48 in progress):** cloud demo learner aliases no longer derive from a sign-in provider's real display name. All test accounts receive the fixed non-identifying alias `Demo Learner (Synthetic)`. A deterministic regression test protects this boundary.
