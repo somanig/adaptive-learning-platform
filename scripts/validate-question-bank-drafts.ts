@@ -73,7 +73,7 @@ for (const file of collectJsonFiles(ROOT)) {
     if (topic.officialTopicId && question.officialTopicId !== topic.officialTopicId) fail(file, `Question ${question.questionId} has an officialTopicId mismatch.`);
     if (!question.questionId || seenIds.has(question.questionId) || publishedIds.has(question.questionId)) fail(file, `Duplicate or missing questionId: ${String(question.questionId)}.`);
     seenIds.add(question.questionId);
-    const normalizedPrompt = String(question.prompt ?? '').toLowerCase().replace(/□/g, ' blank ').replace(/−/g, ' minus ').replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/[^a-z0-9]+/g, ' ').trim();
+    const normalizedPrompt = String(question.prompt ?? '').toLowerCase().replace(/^(guided practice|independent check|transfer challenge|retention recall)\s*[—-]\s*/i, '').replace(/□/g, ' blank ').replace(/−/g, ' minus ').replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/[^a-z0-9]+/g, ' ').trim();
     if (!normalizedPrompt || seenPrompts.has(normalizedPrompt)) fail(file, `Duplicate or empty prompt: ${question.questionId}.`);
     seenPrompts.add(normalizedPrompt);
     if (!question.answer || !question.workedSolution || !question.format) fail(file, `Missing answer, worked solution or format on ${question.questionId}.`);
