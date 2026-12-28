@@ -372,3 +372,12 @@ The verified catalogue baseline is 43 published, active, non-quarantined records
 A topic-by-topic gap report is available at `scripts/report-question-bank-topic-coverage.ts`. Content is not complete merely because records exist: every item must be unique, correctly mapped, answer/evaluator validated, hint-leak checked, and reviewed before publication. Keep guided, independent, transfer and retention evidence purposes separate. AI-generated items remain drafts until reviewed.
 
 **Status:** requirement and baseline recorded; coverage-report script added. The 5,520-question target is not yet met, and no claim of full curriculum question coverage is approved.
+
+
+## Question-bank target correction — 28 December 2026
+
+The product owner clarified that the minimum is **20 questions for each required purpose**, not 20 split across purposes. The four pools are guided practice, independent competency check, transfer/application and retention check. Each pool must contain 20 distinct eligible questions for every microtopic at each of the 10 internal difficulty levels (1–10). This is **80 per microtopic per internal level**, or **800 per microtopic**. Students continue to see only Basic/Medium/Expert; internal levels remain hidden and evidence-calibrated.
+
+The prior researched working taxonomy was 132 granular Mathematics entries (128 MOE-aligned, 3 textbook-supported extensions, 1 enrichment candidate). On that planning taxonomy the full target is **105,600 questions** (102,400 MOE-aligned; 2,400 extensions; 800 enrichment). This is not a claim that the 132-entry taxonomy is currently present as a canonical repository dataset. Main currently has 92 official MOE topic records and 43 eligible static questions across 11 official topic IDs. All 43 lack the explicit 1–10 difficultyLevel field and therefore cannot be credited to a calibrated level/purpose cell. No topic is certified complete under the clarified rule.
+
+The detailed plan is `docs/QUESTION_BANK_COVERAGE_AND_EXPANSION_PLAN.md`; the topic/outcome × 10-level × 4-purpose coverage report is `scripts/report-question-bank-topic-coverage.ts`. The taxonomy reconstruction, research source registry, microtopic IDs, and actual question authoring remain open content work. Do not count one item in multiple purpose pools, promote near-duplicates, or publish unreviewed generated content.
