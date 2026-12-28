@@ -585,7 +585,7 @@ export const LessonPlayer: React.FC<Props> = ({
         hintsUsed: hintsAllowed ? revealedHints.length : 0,
         hintLevelUsed: maxHintLevel,
         misconceptionCode: evalRes.misconceptionCode,
-        resolvesMisconceptionCodes: evalRes.resolvesMisconceptionCodes,
+        resolvesMisconceptionCodes: evalRes.resolvesMisconceptionCodes ?? [],
         sessionId,
       });
     } finally {
