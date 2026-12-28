@@ -245,3 +245,57 @@ This document does not certify legal compliance, MOE approval, production securi
 
 ---
 **Maintenance rule:** Update this register whenever a requirement changes, code is added, a test passes/fails, an environment is configured, or a decision is approved. Never upgrade a status based only on code presence.
+
+---
+
+## 10. Evidence-led amendment — architecture and learning-evidence findings
+
+**Assessment update:** 28 December 2026  
+**Compared against:** Consolidated Project Specification v1.0 (Workspaces 00–10), repository main at the post-PR-14 baseline.  
+**Purpose:** Record material mismatches and defects discovered after the initial repository-only baseline. These findings take precedence over any broader provisional wording above where they are more specific.
+
+### 10.1 Critical architecture drift — formal decision required
+
+| ID | Source requirement | Repository evidence | Status | Priority | Required action |
+|---|---|---|---|---|---|
+| ARCH-GAP-001 | WS01 v1.0 §§3.2 and 3.5, decisions ARCH-003 to ARCH-005: Cloudflare Workers + Hono backend; Supabase PostgreSQL, Auth and Storage; Cloudflare Pages hosting. | The repository uses Firebase client SDK and Firebase Admin (src/lib/firebase.ts, src/lib/firestoreSync.ts, server/lib/firebaseAdmin.ts), an Express/Node server (package.json, server.ts), Firestore rules/indexes and Firebase deployment configuration. No Supabase client/database/auth implementation or Cloudflare Workers/Hono deployment implementation was identified in the reviewed source tree. | **Blocked — architecture decision required** | P0 | Do not treat Firebase as an approved replacement. Product Owner must decide whether to restore the approved WS01 stack or formally supersede WS01 through a documented architecture change. Record cost, migration, security, hosting, operations and delivery impacts; update WS01 and dependent specifications only after approval. |
+
+**Why this matters:** The existing Firebase project and code do not, by themselves, amend the approved architecture baseline. This is a cross-workspace change affecting WS01, WS05, WS08, WS09 and WS10. No production deployment or data migration should proceed on the assumption that this conflict is resolved.
+
+### 10.2 Learning-evidence persistence mismatch
+
+| ID | Source requirement | Repository evidence | Status | Priority | Required action |
+|---|---|---|---|---|---|
+| PERSIST-GAP-001 | WS01 §3.3 and WS02 §§4–7: preserve original learning events and objective-level evidence, including separate guided, independent, transfer and retention evidence, evidence groups, confidence and history. | src/lib/adaptiveEngine.ts calculates transfer/retention counters, evidence-group IDs, criteria, historical demonstration and state history. However, saveCloudProgressAndAttempt in src/lib/firestoreSync.ts writes only a subset of those fields. loadCloudProgressForProfile attempts to read several omitted fields and defaults them to zero/empty. The isValidObjectiveProgress schema and progress rules in firestore.rules also allow only a restricted subset. | **Partially implemented — persistence contract incomplete** | P0 | Reconcile the progress document schema, writer, reader and Firestore rules as one versioned contract. Add round-trip tests proving all required evidence survives save, reload and resume. Preserve immutable attempt/event records; do not silently overwrite history. |
+
+**Risk:** If this current write/read path is used, evidence not included in the persisted progress document can be lost from the restored learning profile. In particular, transfer/retention counters and evidence-group metadata are not fully round-tripped by the reviewed implementation.
+
+### 10.3 Mastery consistency criterion is calculated but not enforced
+
+| ID | Source requirement | Repository evidence | Status | Priority | Required action |
+|---|---|---|---|---|---|
+| SLP-GAP-001 | WS02 v0.7 §4.5 requires sufficient evidence, independence, variety, coverage, consistency, appropriate transfer where relevant and no unresolved critical contradiction. | evaluateEvidenceCriteria in src/lib/adaptiveEngine.ts calculates consistencyMet, but the demonstrated_independently transition condition does not include criteria.consistencyMet. | **Partially implemented — acceptance condition missing** | P0 | Add explicit regression cases with mixed independent outcomes and ensure the mastery transition cannot occur while the required consistency criterion is unmet. Confirm any rule change against WS02 and preserve its qualitative, objective-specific approach; do not introduce universal numeric mastery thresholds. |
+
+### 10.4 Student-facing copy exposes an internal learning-state label
+
+| ID | Source requirement | Repository evidence | Status | Priority | Required action |
+|---|---|---|---|---|---|
+| UX-GAP-001 | WS02 and WS04 require internal learning-state labels and diagnostic states to remain separate from student-facing progress language. | studentFacingStateLabel in src/lib/adaptiveEngine.ts returns the exact internal state wording “Demonstrated independently” for that state, despite its comment stating that raw internal states must not be exposed. | **Partially implemented — copy/guardrail mismatch** | P1 | Replace with neutral, encouraging, age-appropriate progress language and add a test that no internal state names or confidence labels appear in student-facing UI. |
+
+### 10.5 What current automated evidence does and does not establish
+
+- The merged CI workflow verifies typecheck, the application verification suite, production build, and desktop/mobile workspace smoke tests.
+- The repository includes Firebase Admin/authentication tests and security-isolation tests. The reviewed tests use injected verifiers, synthetic fixtures and in-memory question-bank adapters in important paths.
+- These tests do not establish that the target Firebase project is connected, that production Firestore rules are deployed, that real cross-account isolation has been tested against the live service, or that cloud persistence is complete.
+- A browser smoke test establishes that a workspace loads and basic browser interaction works; it does not establish the full learning lifecycle, safeguarding approval, production authorization, or durable cloud recovery.
+
+### 10.6 Revised dependency order
+
+1. Resolve the WS01 architecture conflict before any cloud deployment or database migration.
+2. Reconcile the chosen backend/database architecture and define one authoritative persistence contract.
+3. Correct and test evidence persistence, mastery consistency and student-facing state copy.
+4. Complete requirement-to-code-to-test traceability against the controlling WS00–WS04 specifications and the registered WS05–WS10 requirements.
+5. Only then proceed to environment configuration, integration testing and a controlled synthetic-data deployment.
+6. Keep real children's data out of the system until privacy, security and safeguarding reviews and required approvals are complete.
+
+**Decision status:** ARCH-GAP-001 is intentionally left open. No architecture replacement is approved by this amendment.
