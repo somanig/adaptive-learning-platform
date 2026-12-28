@@ -534,3 +534,8 @@ The first PR workflow run (#885, head `d74cf951`) exposed a second issue in the 
 - The next CI attempt exposed that this topic has ten files (levels 01–10), not nine. Level 10 repeated the same prompt patterns as earlier levels.
 - Extended the context remediation to level 10 and re-audited all ten files: **800 questions, 0 duplicate prompts** under the validator's normalization rules.
 - The prior nine-level check was therefore incomplete; this correction supersedes it. Awaiting the next full CI run, which will reveal whether other topic batches contain similar cross-level duplicates.
+
+### Cloud CI follow-up — P6 percentage-change hint leakage
+
+- Corrected the L2 hint wording in `content/drafts/question-bank/p6-percentage-change/level-01.json` across all 80 questions. The previous generic hint contained the literal number `100`, which collided with a numeric answer and triggered the validator's direct-answer-leak guard.
+- The revised hint describes the comparison method without stating a numeric result. The validator has not yet rerun against this commit; production build, Chromium/browser smoke tests, and Firestore emulator tests remain unverified until the full workflow completes.
