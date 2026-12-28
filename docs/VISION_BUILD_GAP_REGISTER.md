@@ -527,5 +527,6 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Adds counts for all seven pedagogical purposes.
 - Centralises the calculation in a deterministic helper, with synthetic unit tests and browser coverage.
 - Clearly labels counts as current-page only, avoiding false whole-catalogue coverage claims.
+- Extends the targeted misconception browser journey to verify the student-facing recommendation changes to a new challenge after the matching independent re-check clears the SLP hypothesis.
 
 **Boundary:** no live records are changed. Exact-head CI is pending.
