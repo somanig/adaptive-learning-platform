@@ -77,7 +77,7 @@ for (const file of collectJsonFiles(ROOT)) {
     if (!normalizedPrompt || seenPrompts.has(normalizedPrompt)) fail(file, `Duplicate or empty prompt: ${question.questionId}.`);
     seenPrompts.add(normalizedPrompt);
     if (!question.answer || !question.workedSolution || !question.format) fail(file, `Missing answer, worked solution or format on ${question.questionId}.`);
-    const expectedEvaluatorType = question.format === 'single_choice' ? 'exact_choice' : 'deterministic_numeric';
+    const expectedEvaluatorType = question.format === 'single_choice' ? 'exact_choice' : question.format === 'fraction_input' ? 'deterministic_fraction' : 'deterministic_numeric';
     if (!question.evaluator || question.evaluator.type !== expectedEvaluatorType || question.evaluator.canonicalAnswer !== String(question.answer)) {
       fail(file, `Evaluator mismatch on ${question.questionId}; expected ${expectedEvaluatorType}.`);
     }
