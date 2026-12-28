@@ -62,7 +62,7 @@ const makeEvalSpec = (overrides: Partial<EvaluatorSpec> = {}): EvaluatorSpec => 
 });
 
 // ---------------- Auth-scoped browser state isolation ----------------
-test('auth state: switching accounts removes another user's cloud learner and sessions', () => {
+test("auth state: switching accounts removes another user's cloud learner and sessions", () => {
   const learners = [{ profileId: 'demo_learner' }, { profileId: 'cloud_user_a' }, { profileId: 'cloud_user_b' }];
   assert.deepEqual(retainAuthScopedLearners(learners, 'user_b').map((item) => item.profileId), ['demo_learner', 'cloud_user_b']);
   assert.deepEqual(retainAuthScopedLearners(learners, null).map((item) => item.profileId), ['demo_learner']);
