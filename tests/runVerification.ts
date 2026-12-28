@@ -167,6 +167,10 @@ test('Firebase runtime config: staging and production require a separate explici
     /must use a Firebase project separate/,
   );
   assert.throws(
+    () => resolveFirebaseClientConfig(base, { MODE: 'production' }),
+    /configuration is incomplete/,
+  );
+  assert.throws(
     () => resolveFirebaseClientConfig(base, { VITE_APP_ENV: 'production' }),
     /configuration is incomplete/,
   );
