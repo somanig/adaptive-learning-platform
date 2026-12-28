@@ -119,3 +119,6 @@ Each milestone update must state: shipped change, product outcome, PR/commit, ex
 
 
 **Friend-testing preparation (PR #48 in progress):** added a practical guide for invited adult testers covering the synthetic learner journey, workspace-specific checks, reliability checks, feedback reporting and privacy boundaries. The guide is staged documentation only; no external testing link or account has been created.
+
+
+**Question-bank coverage snapshot (PR #52 in progress):** adds loaded-page counts for total, published, student-eligible and quarantined/missing-status records, plus all seven pedagogical purposes. The UI explicitly labels these as current-page counts; unit and reviewer-workspace browser tests cover the distinction. This does not claim full-catalogue coverage.
