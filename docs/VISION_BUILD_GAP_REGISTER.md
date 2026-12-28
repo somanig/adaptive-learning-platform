@@ -404,3 +404,17 @@ The roadmap is a working execution baseline, not a claim that any additional cap
 **Verification boundary:** This is a synthetic browser test with a deterministic evaluator fixture and static sample content. It does not establish production evaluator correctness, live Firebase persistence, cross-device recovery, or learning effectiveness.
 
 **Next product priority:** verify positive guided, independent, transfer and retention evidence as distinct event types; confirm only sufficient independent evidence can satisfy the consistency/coverage criteria; verify transfer and retention are tracked separately; then verify the SLP and recommendation change after those events. Continue to treat diagnostic evidence as provisional and non-independent.
+
+
+## 10.13 SLP contradiction handling and objective-first recommendation validation
+
+**Implementation branch:** `fix/slp-contradiction-and-objective-priority`  
+**Roadmap sequence:** Master Development Roadmap §7 Sequence 3  
+**Status:** In development; PR and exact-head CI pending.
+
+| Area | Finding / change | Acceptance test |
+|---|---|---|
+| Misconception hypotheses | A correct independent answer previously removed the first stored misconception tag, even when the new task did not test that misconception. This could erase unresolved evidence without a valid re-check. | An unrelated independent success must leave the hypothesis unresolved; only an explicitly identified re-check of that exact code may clear it. |
+| Objective-first adaptation | The recommendation scorer added a large fixed boost for objectives with any published question. That availability boost could outrank a higher-priority learner need and divert the learner to a different objective. | A target with an unresolved misconception remains the selected objective even when its question pool is empty and another objective has published content. The selected objective may return a content-unavailable fallback rather than silently switching objectives. |
+
+**Safety and verification boundary:** Synthetic progress fixtures only. No real learner data, Firestore writes, rules deployment, production hosting or paid services. Passing tests will establish deterministic engine behaviour, not curriculum effectiveness or live question-bank readiness.
