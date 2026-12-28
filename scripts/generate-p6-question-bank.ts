@@ -54,6 +54,18 @@ function makeObjective(topicId: string, questions: DraftQuestion[]): LearningObj
   const first = questions.find((q) => q.purpose === 'guided_practice')!;
   const answerOption = first.options.find((option) => option.id === first.answer);
   const focus = [...topic.learningFocus];
+  const visualType = topic.subStrand === 'Algebra' ? 'algebra_balance'
+    : topic.subStrand === 'Fractions' ? 'fraction_strips'
+      : topic.subStrand === 'Ratio' ? 'ratio_scaler' : 'percent_grid';
+  const visual = visualType === 'algebra_balance'
+    ? { ...template.visual, type: visualType, defaultA: 3, defaultB: 2, defaultC: 11, labelA: 'Expression side', labelB: 'Value side', unit: 'balance' }
+    : visualType === 'fraction_strips'
+      ? { ...template.visual, type: visualType, defaultA: 1, defaultB: 2, defaultC: 4, labelA: 'Numerator', labelB: 'Denominator', unit: 'parts' }
+      : visualType === 'ratio_scaler'
+        ? { ...template.visual, type: visualType, defaultA: 2, defaultB: 3, defaultC: 5, labelA: 'First part', labelB: 'Second part', unit: 'parts' }
+        : { ...template.visual, type: visualType, defaultA: 25, defaultB: 100, defaultC: 100, labelA: 'Part', labelB: 'Whole', unit: 'percent' };
+  const mathStrand = topic.subStrand === 'Algebra' ? 'Algebra'
+    : topic.subStrand === 'Fractions' ? 'Fractions & Decimals' : 'Ratio & Percentage';
   return {
     ...template,
     id: `p6s_bank_${topicId.replace(/^sg-math-/, '').replace(/[^a-z0-9]+/gi, '_')}`,
@@ -77,7 +89,7 @@ function makeObjective(topicId: string, questions: DraftQuestion[]): LearningObj
     difficultyVector: first.difficulty,
     summary: focus.join(' • '),
     conceptSteps: focus,
-    visual: { ...template.visual, caption: `Explore ${topic.title} with this visual model before trying the questions.` },
+    visual: { ...visual, caption: `Explore ${topic.title} with this visual model before trying the questions.` },
     workedExample: {
       problem: cleanPrompt(first.prompt),
       steps: [{ title: 'Work through the example', expression: first.workedSolution, explanation: 'Follow the calculation and check that the result answers the question.' }],
