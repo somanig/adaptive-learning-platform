@@ -2,9 +2,9 @@ import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
-import { resolveFirebaseClientConfig } from './firebaseRuntimeConfig';
+import { resolveFirebaseClientConfig, type FirebaseRuntimeEnvironment } from './firebaseRuntimeConfig';
 
-const resolvedRuntime = resolveFirebaseClientConfig(firebaseConfig, import.meta.env);
+const resolvedRuntime = resolveFirebaseClientConfig(firebaseConfig, import.meta.env as unknown as FirebaseRuntimeEnvironment);
 
 const app = initializeApp(resolvedRuntime.firebaseConfig);
 export const db = getFirestore(app, resolvedRuntime.firestoreDatabaseId);
