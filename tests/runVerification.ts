@@ -354,7 +354,7 @@ test('HTTP answer evaluation requires verified sign-in and sends a Bearer token'
   let authorizationHeader: string | null = null;
   const authenticatedAdapter = createHttpQuestionBankAdapter({
     getAuthToken: async () => 'synthetic.jwt.token',
-    fetchImpl: (async (_input, init) => {
+    fetchImpl: (async (_input: RequestInfo | URL, init?: RequestInit) => {
       authorizationHeader = new Headers(init?.headers).get('Authorization');
       return new Response(JSON.stringify({
         ok: true, outcome: 'correct', verified: true, score: 1,
