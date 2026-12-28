@@ -584,13 +584,13 @@ service cloud.firestore {
         isReviewer() ||
         (existing().publicationStatus == 'published'
           && existing().isActive == true
-          && (!('quarantineStatus' in existing()) || existing().quarantineStatus == 'none'))
+          && ('quarantineStatus' in existing() && existing().quarantineStatus == 'none'))
       );
       allow list: if isSignedIn() && (
         isReviewer() ||
         (resource.data.publicationStatus == 'published'
           && resource.data.isActive == true
-          && (!('quarantineStatus' in resource.data) || resource.data.quarantineStatus == 'none'))
+          && ('quarantineStatus' in resource.data && resource.data.quarantineStatus == 'none'))
       );
       allow create, update, delete: if false;
     }
