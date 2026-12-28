@@ -103,10 +103,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Complete the sequence: 49, 47, 45, 43, __.",
+      "prompt": "Complete the sequence: 48, 46, 44, 42, __.",
       "options": [],
-      "answer": "41",
-      "workedSolution": "The pattern decreases by 2 each time, so the next number is 41.",
+      "answer": "40",
+      "workedSolution": "The pattern decreases by 2 each time, so the next number is 40.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -115,7 +115,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "41",
+        "canonicalAnswer": "40",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -158,10 +158,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Complete the sequence: 30, 35, 40, 45, __.",
+      "prompt": "Complete the sequence: 45, 50, 55, 60, __.",
       "options": [],
-      "answer": "50",
-      "workedSolution": "The pattern increases by 5 each time, so the next number is 50.",
+      "answer": "65",
+      "workedSolution": "The pattern increases by 5 each time, so the next number is 65.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -170,7 +170,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "65",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -213,10 +213,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Complete the sequence: 47, 46, 45, 44, __.",
+      "prompt": "Complete the sequence: 44, 43, 42, 41, __.",
       "options": [],
-      "answer": "43",
-      "workedSolution": "The pattern decreases by 1 each time, so the next number is 43.",
+      "answer": "40",
+      "workedSolution": "The pattern decreases by 1 each time, so the next number is 40.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -225,7 +225,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "43",
+        "canonicalAnswer": "40",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -268,10 +268,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Complete the sequence: 30, 35, 40, 45, __.",
+      "prompt": "Complete the sequence: 49, 54, 59, 64, __.",
       "options": [],
-      "answer": "50",
-      "workedSolution": "The pattern increases by 5 each time, so the next number is 50.",
+      "answer": "69",
+      "workedSolution": "The pattern increases by 5 each time, so the next number is 69.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -280,7 +280,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "69",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -323,10 +323,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 46, 47, __, 49.",
+      "prompt": "Find the missing middle number: 52, 53, __, 55.",
       "options": [],
-      "answer": "48",
-      "workedSolution": "The sequence increases by 1; the missing term is 48.",
+      "answer": "54",
+      "workedSolution": "The sequence increases by 1; the missing term is 54.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -335,7 +335,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "48",
+        "canonicalAnswer": "54",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -378,10 +378,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 49, 47, __, 43.",
+      "prompt": "Find the missing middle number: 37, 35, __, 31.",
       "options": [],
-      "answer": "45",
-      "workedSolution": "The sequence decreases by 2; the missing term is 45.",
+      "answer": "33",
+      "workedSolution": "The sequence decreases by 2; the missing term is 33.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -390,7 +390,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "45",
+        "canonicalAnswer": "33",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -433,10 +433,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 30, 35, __, 45.",
+      "prompt": "Find the missing middle number: 56, 61, __, 71.",
       "options": [],
-      "answer": "40",
-      "workedSolution": "The sequence increases by 5; the missing term is 40.",
+      "answer": "66",
+      "workedSolution": "The sequence increases by 5; the missing term is 66.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -445,7 +445,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "40",
+        "canonicalAnswer": "66",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -488,10 +488,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 47, 46, __, 44.",
+      "prompt": "Find the missing middle number: 33, 32, __, 30.",
       "options": [],
-      "answer": "45",
-      "workedSolution": "The sequence decreases by 1; the missing term is 45.",
+      "answer": "31",
+      "workedSolution": "The sequence decreases by 1; the missing term is 31.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -500,7 +500,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "45",
+        "canonicalAnswer": "31",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -543,10 +543,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 30, 35, __, 45.",
+      "prompt": "Find the missing middle number: 60, 65, __, 75.",
       "options": [],
-      "answer": "40",
-      "workedSolution": "The sequence increases by 5; the missing term is 40.",
+      "answer": "70",
+      "workedSolution": "The sequence increases by 5; the missing term is 70.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -555,7 +555,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "40",
+        "canonicalAnswer": "70",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -598,7 +598,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 45, 46, 47, 48. Which rule describes it?",
+      "prompt": "A number pattern begins 63, 64, 65, 66. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -627,10 +627,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "identify_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change between terms.",
+      "representation": "identify_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -666,7 +666,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 49, 47, 45, 43. Which rule describes it?",
+      "prompt": "A number pattern begins 26, 24, 22, 20. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -695,10 +695,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "identify_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change between terms.",
+      "representation": "identify_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -734,7 +734,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 30, 35, 40, 45. Which rule describes it?",
+      "prompt": "A number pattern begins 67, 72, 77, 82. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -763,10 +763,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "identify_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change between terms.",
+      "representation": "identify_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -802,7 +802,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 47, 46, 45, 44. Which rule describes it?",
+      "prompt": "A number pattern begins 22, 21, 20, 19. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -831,10 +831,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "identify_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change between terms.",
+      "representation": "identify_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -870,7 +870,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 30, 35, 40, 45. Which rule describes it?",
+      "prompt": "A number pattern begins 71, 76, 81, 86. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -899,10 +899,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "identify_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change between terms.",
+      "representation": "identify_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -938,10 +938,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "A number track displays 47, 46, 45, 44. What number should come next?",
+      "prompt": "A number track displays 50, 49, 48, 47. What number should come next?",
       "options": [],
-      "answer": "43",
-      "workedSolution": "The displayed pattern decreases by 1, so the next number is 43.",
+      "answer": "46",
+      "workedSolution": "The displayed pattern decreases by 1, so the next number is 46.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -950,7 +950,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "43",
+        "canonicalAnswer": "46",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -993,10 +993,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "A page-number strip displays 42, 44, 46, 48. What number should come next?",
+      "prompt": "A page-number strip displays 43, 45, 47, 49. What number should come next?",
       "options": [],
-      "answer": "50",
-      "workedSolution": "The displayed pattern increases by 2, so the next number is 50.",
+      "answer": "51",
+      "workedSolution": "The displayed pattern increases by 2, so the next number is 51.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1005,7 +1005,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "51",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1048,10 +1048,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "A seat-label row displays 50, 45, 40, 35. What number should come next?",
+      "prompt": "A seat-label row displays 46, 41, 36, 31. What number should come next?",
       "options": [],
-      "answer": "30",
-      "workedSolution": "The displayed pattern decreases by 5, so the next number is 30.",
+      "answer": "26",
+      "workedSolution": "The displayed pattern decreases by 5, so the next number is 26.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1060,7 +1060,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "30",
+        "canonicalAnswer": "26",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1103,10 +1103,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "A score board displays 44, 45, 46, 47. What number should come next?",
+      "prompt": "A score board displays 47, 48, 49, 50. What number should come next?",
       "options": [],
-      "answer": "48",
-      "workedSolution": "The displayed pattern increases by 1, so the next number is 48.",
+      "answer": "51",
+      "workedSolution": "The displayed pattern increases by 1, so the next number is 51.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1115,7 +1115,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "48",
+        "canonicalAnswer": "51",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1158,10 +1158,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "A collection chart displays 50, 45, 40, 35. What number should come next?",
+      "prompt": "A collection chart displays 42, 37, 32, 27. What number should come next?",
       "options": [],
-      "answer": "30",
-      "workedSolution": "The displayed pattern decreases by 5, so the next number is 30.",
+      "answer": "22",
+      "workedSolution": "The displayed pattern decreases by 5, so the next number is 22.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1170,7 +1170,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "30",
+        "canonicalAnswer": "22",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1213,10 +1213,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "What is the next term in this sequence: 45, 46, 47, 48, __?",
+      "prompt": "What is the next term in this sequence: 42, 43, 44, 45, __?",
       "options": [],
-      "answer": "49",
-      "workedSolution": "The pattern increases by 1 each time, so the next number is 49.",
+      "answer": "46",
+      "workedSolution": "The pattern increases by 1 each time, so the next number is 46.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1225,7 +1225,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "49",
+        "canonicalAnswer": "46",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1268,10 +1268,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "What is the next term in this sequence: 49, 47, 45, 43, __?",
+      "prompt": "What is the next term in this sequence: 47, 45, 43, 41, __?",
       "options": [],
-      "answer": "41",
-      "workedSolution": "The pattern decreases by 2 each time, so the next number is 41.",
+      "answer": "39",
+      "workedSolution": "The pattern decreases by 2 each time, so the next number is 39.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1280,7 +1280,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "41",
+        "canonicalAnswer": "39",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1323,10 +1323,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "What is the next term in this sequence: 30, 35, 40, 45, __?",
+      "prompt": "What is the next term in this sequence: 46, 51, 56, 61, __?",
       "options": [],
-      "answer": "50",
-      "workedSolution": "The pattern increases by 5 each time, so the next number is 50.",
+      "answer": "66",
+      "workedSolution": "The pattern increases by 5 each time, so the next number is 66.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1335,7 +1335,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "66",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1378,10 +1378,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "What is the next term in this sequence: 49, 48, 47, 46, __?",
+      "prompt": "What is the next term in this sequence: 43, 42, 41, 40, __?",
       "options": [],
-      "answer": "45",
-      "workedSolution": "The pattern decreases by 1 each time, so the next number is 45.",
+      "answer": "39",
+      "workedSolution": "The pattern decreases by 1 each time, so the next number is 39.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1390,7 +1390,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "45",
+        "canonicalAnswer": "39",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1433,10 +1433,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "What is the next term in this sequence: 30, 35, 40, 45, __?",
+      "prompt": "What is the next term in this sequence: 50, 55, 60, 65, __?",
       "options": [],
-      "answer": "50",
-      "workedSolution": "The pattern increases by 5 each time, so the next number is 50.",
+      "answer": "70",
+      "workedSolution": "The pattern increases by 5 each time, so the next number is 70.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1445,7 +1445,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "70",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1488,10 +1488,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the number pattern: 44, __, 46, 47.",
+      "prompt": "Complete the number pattern: 53, __, 55, 56.",
       "options": [],
-      "answer": "45",
-      "workedSolution": "The sequence increases by 1; the missing term is 45.",
+      "answer": "54",
+      "workedSolution": "The sequence increases by 1; the missing term is 54.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1500,7 +1500,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "45",
+        "canonicalAnswer": "54",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1543,10 +1543,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the number pattern: 49, __, 45, 43.",
+      "prompt": "Complete the number pattern: 36, __, 32, 30.",
       "options": [],
-      "answer": "47",
-      "workedSolution": "The sequence decreases by 2; the missing term is 47.",
+      "answer": "34",
+      "workedSolution": "The sequence decreases by 2; the missing term is 34.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1555,7 +1555,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "47",
+        "canonicalAnswer": "34",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1598,10 +1598,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the number pattern: 30, __, 40, 45.",
+      "prompt": "Complete the number pattern: 57, __, 67, 72.",
       "options": [],
-      "answer": "35",
-      "workedSolution": "The sequence increases by 5; the missing term is 35.",
+      "answer": "62",
+      "workedSolution": "The sequence increases by 5; the missing term is 62.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1610,7 +1610,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "35",
+        "canonicalAnswer": "62",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1653,10 +1653,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the number pattern: 49, __, 47, 46.",
+      "prompt": "Complete the number pattern: 32, __, 30, 29.",
       "options": [],
-      "answer": "48",
-      "workedSolution": "The sequence decreases by 1; the missing term is 48.",
+      "answer": "31",
+      "workedSolution": "The sequence decreases by 1; the missing term is 31.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1665,7 +1665,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "48",
+        "canonicalAnswer": "31",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1708,10 +1708,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the number pattern: 30, __, 40, 45.",
+      "prompt": "Complete the number pattern: 61, __, 71, 76.",
       "options": [],
-      "answer": "35",
-      "workedSolution": "The sequence increases by 5; the missing term is 35.",
+      "answer": "66",
+      "workedSolution": "The sequence increases by 5; the missing term is 66.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1720,7 +1720,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "35",
+        "canonicalAnswer": "66",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1763,7 +1763,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 43, 44, 45, 46?",
+      "prompt": "Which change is repeated in this sequence: 61, 62, 63, 64?",
       "options": [
         {
           "id": "a",
@@ -1794,8 +1794,8 @@
       "misconceptionTags": [
         "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change without hints.",
+      "representation": "pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -1831,7 +1831,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 49, 47, 45, 43?",
+      "prompt": "Which change is repeated in this sequence: 28, 26, 24, 22?",
       "options": [
         {
           "id": "a",
@@ -1862,8 +1862,8 @@
       "misconceptionTags": [
         "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change without hints.",
+      "representation": "pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -1899,7 +1899,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 30, 35, 40, 45?",
+      "prompt": "Which change is repeated in this sequence: 65, 70, 75, 80?",
       "options": [
         {
           "id": "a",
@@ -1930,8 +1930,8 @@
       "misconceptionTags": [
         "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change without hints.",
+      "representation": "pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -1967,7 +1967,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 49, 48, 47, 46?",
+      "prompt": "Which change is repeated in this sequence: 24, 23, 22, 21?",
       "options": [
         {
           "id": "a",
@@ -1998,8 +1998,8 @@
       "misconceptionTags": [
         "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change without hints.",
+      "representation": "pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -2035,7 +2035,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 30, 35, 40, 45?",
+      "prompt": "Which change is repeated in this sequence: 69, 74, 79, 84?",
       "options": [
         {
           "id": "a",
@@ -2066,8 +2066,8 @@
       "misconceptionTags": [
         "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change without hints.",
+      "representation": "pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -2158,10 +2158,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The page-number strip follows 42, 44, 46, 48. What is the next number?",
+      "prompt": "The page-number strip follows 44, 46, 48, 50. What is the next number?",
       "options": [],
-      "answer": "50",
-      "workedSolution": "The sequence increases by 2, so the next number is 50.",
+      "answer": "52",
+      "workedSolution": "The sequence increases by 2, so the next number is 52.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2170,7 +2170,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "52",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2213,10 +2213,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The seat-label row follows 50, 45, 40, 35. What is the next number?",
+      "prompt": "The seat-label row follows 45, 40, 35, 30. What is the next number?",
       "options": [],
-      "answer": "30",
-      "workedSolution": "The sequence decreases by 5, so the next number is 30.",
+      "answer": "25",
+      "workedSolution": "The sequence decreases by 5, so the next number is 25.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2225,7 +2225,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "30",
+        "canonicalAnswer": "25",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2268,10 +2268,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The score board follows 42, 43, 44, 45. What is the next number?",
+      "prompt": "The score board follows 48, 49, 50, 51. What is the next number?",
       "options": [],
-      "answer": "46",
-      "workedSolution": "The sequence increases by 1, so the next number is 46.",
+      "answer": "52",
+      "workedSolution": "The sequence increases by 1, so the next number is 52.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2280,7 +2280,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "46",
+        "canonicalAnswer": "52",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2323,10 +2323,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The collection chart follows 50, 45, 40, 35. What is the next number?",
+      "prompt": "The collection chart follows 41, 36, 31, 26. What is the next number?",
       "options": [],
-      "answer": "30",
-      "workedSolution": "The sequence decreases by 5, so the next number is 30.",
+      "answer": "21",
+      "workedSolution": "The sequence decreases by 5, so the next number is 21.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2335,7 +2335,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "30",
+        "canonicalAnswer": "21",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2433,10 +2433,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "On a page-number strip, the labels are 49, 47, 45, 43. What label should come next?",
+      "prompt": "On a page-number strip, the labels are 46, 44, 42, 40. What label should come next?",
       "options": [],
-      "answer": "41",
-      "workedSolution": "The labels go down by 2, so the next label is 41.",
+      "answer": "38",
+      "workedSolution": "The labels go down by 2, so the next label is 38.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2445,7 +2445,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "41",
+        "canonicalAnswer": "38",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2488,10 +2488,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "On a seat-label row, the labels are 30, 35, 40, 45. What label should come next?",
+      "prompt": "On a seat-label row, the labels are 47, 52, 57, 62. What label should come next?",
       "options": [],
-      "answer": "50",
-      "workedSolution": "The labels go up by 5, so the next label is 50.",
+      "answer": "67",
+      "workedSolution": "The labels go up by 5, so the next label is 67.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2500,7 +2500,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "67",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2543,10 +2543,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "On a score board, the labels are 45, 44, 43, 42. What label should come next?",
+      "prompt": "On a score board, the labels are 42, 41, 40, 39. What label should come next?",
       "options": [],
-      "answer": "41",
-      "workedSolution": "The labels go down by 1, so the next label is 41.",
+      "answer": "38",
+      "workedSolution": "The labels go down by 1, so the next label is 38.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2555,7 +2555,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "41",
+        "canonicalAnswer": "38",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2598,10 +2598,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "On a collection chart, the labels are 30, 35, 40, 45. What label should come next?",
+      "prompt": "On a collection chart, the labels are 51, 56, 61, 66. What label should come next?",
       "options": [],
-      "answer": "50",
-      "workedSolution": "The labels go up by 5, so the next label is 50.",
+      "answer": "71",
+      "workedSolution": "The labels go up by 5, so the next label is 71.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2610,7 +2610,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "71",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2653,10 +2653,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 42, 43, __, 45. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 51, 52, __, 54. What number belongs in the gap?",
       "options": [],
-      "answer": "44",
-      "workedSolution": "The sequence increases by 1; the missing term is 44.",
+      "answer": "53",
+      "workedSolution": "The sequence increases by 1; the missing term is 53.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2665,7 +2665,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "44",
+        "canonicalAnswer": "53",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2708,10 +2708,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 49, 47, __, 43. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 38, 36, __, 32. What number belongs in the gap?",
       "options": [],
-      "answer": "45",
-      "workedSolution": "The sequence decreases by 2; the missing term is 45.",
+      "answer": "34",
+      "workedSolution": "The sequence decreases by 2; the missing term is 34.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2720,7 +2720,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "45",
+        "canonicalAnswer": "34",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2763,10 +2763,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 30, 35, __, 45. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 55, 60, __, 70. What number belongs in the gap?",
       "options": [],
-      "answer": "40",
-      "workedSolution": "The sequence increases by 5; the missing term is 40.",
+      "answer": "65",
+      "workedSolution": "The sequence increases by 5; the missing term is 65.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2775,7 +2775,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "40",
+        "canonicalAnswer": "65",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2818,10 +2818,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 45, 44, __, 42. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 34, 33, __, 31. What number belongs in the gap?",
       "options": [],
-      "answer": "43",
-      "workedSolution": "The sequence decreases by 1; the missing term is 43.",
+      "answer": "32",
+      "workedSolution": "The sequence decreases by 1; the missing term is 32.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2830,7 +2830,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "43",
+        "canonicalAnswer": "32",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2873,10 +2873,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 30, 35, __, 45. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 59, 64, __, 74. What number belongs in the gap?",
       "options": [],
-      "answer": "40",
-      "workedSolution": "The sequence increases by 5; the missing term is 40.",
+      "answer": "69",
+      "workedSolution": "The sequence increases by 5; the missing term is 69.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2885,7 +2885,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "40",
+        "canonicalAnswer": "69",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2928,7 +2928,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 41, 42, 43, 44. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 62, 63, 64, 65. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -2957,10 +2957,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "context_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "game sequence",
-      "distinctnessNote": "Identifies the rule needed to continue a contextual sequence.",
+      "representation": "context_pattern_rule",
+      "distinctnessNote": "game sequence",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -2996,7 +2996,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 49, 47, 45, 43. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 27, 25, 23, 21. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -3025,10 +3025,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "context_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "game sequence",
-      "distinctnessNote": "Identifies the rule needed to continue a contextual sequence.",
+      "representation": "context_pattern_rule",
+      "distinctnessNote": "game sequence",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -3064,7 +3064,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 30, 35, 40, 45. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 66, 71, 76, 81. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -3093,10 +3093,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "context_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "game sequence",
-      "distinctnessNote": "Identifies the rule needed to continue a contextual sequence.",
+      "representation": "context_pattern_rule",
+      "distinctnessNote": "game sequence",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -3132,7 +3132,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 45, 44, 43, 42. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 23, 22, 21, 20. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -3161,10 +3161,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "context_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "game sequence",
-      "distinctnessNote": "Identifies the rule needed to continue a contextual sequence.",
+      "representation": "context_pattern_rule",
+      "distinctnessNote": "game sequence",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -3200,7 +3200,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 30, 35, 40, 45. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 70, 75, 80, 85. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -3229,10 +3229,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "context_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "game sequence",
-      "distinctnessNote": "Identifies the rule needed to continue a contextual sequence.",
+      "representation": "context_pattern_rule",
+      "distinctnessNote": "game sequence",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -3268,10 +3268,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A display of numbered cards shows 45, 44, 43, 42. Which number card should be placed next?",
+      "prompt": "A display of numbered cards shows 48, 47, 46, 45. Which number card should be placed next?",
       "options": [],
-      "answer": "41",
-      "workedSolution": "The cards follow a decreasing pattern of 1, so 41 comes next.",
+      "answer": "44",
+      "workedSolution": "The cards follow a decreasing pattern of 1, so 44 comes next.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3280,7 +3280,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "41",
+        "canonicalAnswer": "44",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3323,10 +3323,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A display of numbered cards shows 42, 44, 46, 48. Which number card should be placed next?",
+      "prompt": "A display of numbered cards shows 45, 47, 49, 51. Which number card should be placed next?",
       "options": [],
-      "answer": "50",
-      "workedSolution": "The cards follow a increasing pattern of 2, so 50 comes next.",
+      "answer": "53",
+      "workedSolution": "The cards follow a increasing pattern of 2, so 53 comes next.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3335,7 +3335,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "53",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3378,10 +3378,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A display of numbered cards shows 50, 45, 40, 35. Which number card should be placed next?",
+      "prompt": "A display of numbered cards shows 44, 39, 34, 29. Which number card should be placed next?",
       "options": [],
-      "answer": "30",
-      "workedSolution": "The cards follow a decreasing pattern of 5, so 30 comes next.",
+      "answer": "24",
+      "workedSolution": "The cards follow a decreasing pattern of 5, so 24 comes next.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3390,7 +3390,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "30",
+        "canonicalAnswer": "24",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3433,10 +3433,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A display of numbered cards shows 46, 47, 48, 49. Which number card should be placed next?",
+      "prompt": "A display of numbered cards shows 49, 50, 51, 52. Which number card should be placed next?",
       "options": [],
-      "answer": "50",
-      "workedSolution": "The cards follow a increasing pattern of 1, so 50 comes next.",
+      "answer": "53",
+      "workedSolution": "The cards follow a increasing pattern of 1, so 53 comes next.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3445,7 +3445,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "53",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3488,10 +3488,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A display of numbered cards shows 50, 45, 40, 35. Which number card should be placed next?",
+      "prompt": "A display of numbered cards shows 40, 35, 30, 25. Which number card should be placed next?",
       "options": [],
-      "answer": "30",
-      "workedSolution": "The cards follow a decreasing pattern of 5, so 30 comes next.",
+      "answer": "20",
+      "workedSolution": "The cards follow a decreasing pattern of 5, so 20 comes next.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3500,7 +3500,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "30",
+        "canonicalAnswer": "20",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3598,10 +3598,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, continue this pattern: 49, 47, 45, 43, __.",
+      "prompt": "After a break, continue this pattern: 48, 46, 44, 42, __.",
       "options": [],
-      "answer": "41",
-      "workedSolution": "The pattern decreases by 2 each time, so the next number is 41.",
+      "answer": "40",
+      "workedSolution": "The pattern decreases by 2 each time, so the next number is 40.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3610,7 +3610,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "41",
+        "canonicalAnswer": "40",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3653,10 +3653,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, continue this pattern: 30, 35, 40, 45, __.",
+      "prompt": "After a break, continue this pattern: 45, 50, 55, 60, __.",
       "options": [],
-      "answer": "50",
-      "workedSolution": "The pattern increases by 5 each time, so the next number is 50.",
+      "answer": "65",
+      "workedSolution": "The pattern increases by 5 each time, so the next number is 65.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3665,7 +3665,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "65",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3708,10 +3708,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, continue this pattern: 47, 46, 45, 44, __.",
+      "prompt": "After a break, continue this pattern: 44, 43, 42, 41, __.",
       "options": [],
-      "answer": "43",
-      "workedSolution": "The pattern decreases by 1 each time, so the next number is 43.",
+      "answer": "40",
+      "workedSolution": "The pattern decreases by 1 each time, so the next number is 40.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3720,7 +3720,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "43",
+        "canonicalAnswer": "40",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3763,10 +3763,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, continue this pattern: 30, 35, 40, 45, __.",
+      "prompt": "After a break, continue this pattern: 49, 54, 59, 64, __.",
       "options": [],
-      "answer": "50",
-      "workedSolution": "The pattern increases by 5 each time, so the next number is 50.",
+      "answer": "69",
+      "workedSolution": "The pattern increases by 5 each time, so the next number is 69.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3775,7 +3775,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "69",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3818,10 +3818,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 46, __, 48, 49.",
+      "prompt": "Find the missing number in this sequence: 52, __, 54, 55.",
       "options": [],
-      "answer": "47",
-      "workedSolution": "The sequence increases by 1; the missing term is 47.",
+      "answer": "53",
+      "workedSolution": "The sequence increases by 1; the missing term is 53.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3830,7 +3830,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "47",
+        "canonicalAnswer": "53",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3873,10 +3873,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 49, __, 45, 43.",
+      "prompt": "Find the missing number in this sequence: 37, __, 33, 31.",
       "options": [],
-      "answer": "47",
-      "workedSolution": "The sequence decreases by 2; the missing term is 47.",
+      "answer": "35",
+      "workedSolution": "The sequence decreases by 2; the missing term is 35.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3885,7 +3885,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "47",
+        "canonicalAnswer": "35",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3928,10 +3928,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 30, __, 40, 45.",
+      "prompt": "Find the missing number in this sequence: 56, __, 66, 71.",
       "options": [],
-      "answer": "35",
-      "workedSolution": "The sequence increases by 5; the missing term is 35.",
+      "answer": "61",
+      "workedSolution": "The sequence increases by 5; the missing term is 61.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3940,7 +3940,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "35",
+        "canonicalAnswer": "61",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3983,10 +3983,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 47, __, 45, 44.",
+      "prompt": "Find the missing number in this sequence: 33, __, 31, 30.",
       "options": [],
-      "answer": "46",
-      "workedSolution": "The sequence decreases by 1; the missing term is 46.",
+      "answer": "32",
+      "workedSolution": "The sequence decreases by 1; the missing term is 32.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3995,7 +3995,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "46",
+        "canonicalAnswer": "32",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4038,10 +4038,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 30, __, 40, 45.",
+      "prompt": "Find the missing number in this sequence: 60, __, 70, 75.",
       "options": [],
-      "answer": "35",
-      "workedSolution": "The sequence increases by 5; the missing term is 35.",
+      "answer": "65",
+      "workedSolution": "The sequence increases by 5; the missing term is 65.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4050,7 +4050,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "35",
+        "canonicalAnswer": "65",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4093,7 +4093,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 45, 46, 47, 48?",
+      "prompt": "Which rule fits the sequence 63, 64, 65, 66?",
       "options": [
         {
           "id": "a",
@@ -4122,10 +4122,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Delayed retrieval of the sequence rule.",
+      "representation": "retrieval_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -4161,7 +4161,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 49, 47, 45, 43?",
+      "prompt": "Which rule fits the sequence 26, 24, 22, 20?",
       "options": [
         {
           "id": "a",
@@ -4190,10 +4190,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Delayed retrieval of the sequence rule.",
+      "representation": "retrieval_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -4229,7 +4229,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 30, 35, 40, 45?",
+      "prompt": "Which rule fits the sequence 67, 72, 77, 82?",
       "options": [
         {
           "id": "a",
@@ -4258,10 +4258,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Delayed retrieval of the sequence rule.",
+      "representation": "retrieval_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -4297,7 +4297,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 47, 46, 45, 44?",
+      "prompt": "Which rule fits the sequence 22, 21, 20, 19?",
       "options": [
         {
           "id": "a",
@@ -4326,10 +4326,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Delayed retrieval of the sequence rule.",
+      "representation": "retrieval_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -4365,7 +4365,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 30, 35, 40, 45?",
+      "prompt": "Which rule fits the sequence 71, 76, 81, 86?",
       "options": [
         {
           "id": "a",
@@ -4394,10 +4394,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Delayed retrieval of the sequence rule.",
+      "representation": "retrieval_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 2,
@@ -4433,10 +4433,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A seat-label row shows 47, 46, 45, 44. What number should come next?",
+      "prompt": "A seat-label row shows 50, 49, 48, 47. What number should come next?",
       "options": [],
-      "answer": "43",
-      "workedSolution": "The pattern decreases by 1, so the next number is 43.",
+      "answer": "46",
+      "workedSolution": "The pattern decreases by 1, so the next number is 46.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4445,7 +4445,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "43",
+        "canonicalAnswer": "46",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4488,10 +4488,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A score board shows 42, 44, 46, 48. What number should come next?",
+      "prompt": "A score board shows 43, 45, 47, 49. What number should come next?",
       "options": [],
-      "answer": "50",
-      "workedSolution": "The pattern increases by 2, so the next number is 50.",
+      "answer": "51",
+      "workedSolution": "The pattern increases by 2, so the next number is 51.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4500,7 +4500,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "51",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4543,10 +4543,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A collection chart shows 50, 45, 40, 35. What number should come next?",
+      "prompt": "A collection chart shows 46, 41, 36, 31. What number should come next?",
       "options": [],
-      "answer": "30",
-      "workedSolution": "The pattern decreases by 5, so the next number is 30.",
+      "answer": "26",
+      "workedSolution": "The pattern decreases by 5, so the next number is 26.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4555,7 +4555,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "30",
+        "canonicalAnswer": "26",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4598,10 +4598,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A house-number line shows 44, 45, 46, 47. What number should come next?",
+      "prompt": "A house-number line shows 47, 48, 49, 50. What number should come next?",
       "options": [],
-      "answer": "48",
-      "workedSolution": "The pattern increases by 1, so the next number is 48.",
+      "answer": "51",
+      "workedSolution": "The pattern increases by 1, so the next number is 51.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4610,7 +4610,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "48",
+        "canonicalAnswer": "51",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4653,10 +4653,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A bus-stop display shows 50, 45, 40, 35. What number should come next?",
+      "prompt": "A bus-stop display shows 42, 37, 32, 27. What number should come next?",
       "options": [],
-      "answer": "30",
-      "workedSolution": "The pattern decreases by 5, so the next number is 30.",
+      "answer": "22",
+      "workedSolution": "The pattern decreases by 5, so the next number is 22.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4665,7 +4665,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "30",
+        "canonicalAnswer": "22",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
