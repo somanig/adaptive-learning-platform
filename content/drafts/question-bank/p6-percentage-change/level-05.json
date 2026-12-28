@@ -88,10 +88,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "numeric_input",
-      "prompt": "Guided practice — amount of increase: The school collection increased from 1000 to 1400. By how much did it increase?",
+      "prompt": "Guided practice — amount of increase: The school collection increased from 1020 to 1428. By how much did it increase?",
       "options": [],
-      "answer": "400",
-      "workedSolution": "Increase = new amount − original amount = 1400 − 1000 = 400.",
+      "answer": "408",
+      "workedSolution": "Increase = new amount − original amount = 1428 − 1020 = 408 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -100,7 +100,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "400",
+        "canonicalAnswer": "408",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -143,10 +143,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "numeric_input",
-      "prompt": "Guided practice — amount of increase: The garden harvest increased from 1400 to 2240. By how much did it increase?",
+      "prompt": "Guided practice — amount of increase: The garden harvest increased from 1420 to 2272. By how much did it increase?",
       "options": [],
-      "answer": "840",
-      "workedSolution": "Increase = new amount − original amount = 2240 − 1400 = 840.",
+      "answer": "852",
+      "workedSolution": "Increase = new amount − original amount = 2272 − 1420 = 852 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -155,7 +155,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "840",
+        "canonicalAnswer": "852",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -198,10 +198,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "numeric_input",
-      "prompt": "Guided practice — amount of increase: The library inventory increased from 400 to 420. By how much did it increase?",
+      "prompt": "Guided practice — amount of increase: The library inventory increased from 480 to 504. By how much did it increase?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "Increase = new amount − original amount = 420 − 400 = 20.",
+      "answer": "24",
+      "workedSolution": "Increase = new amount − original amount = 504 − 480 = 24 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -210,7 +210,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "24",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -253,10 +253,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "numeric_input",
-      "prompt": "Guided practice — amount of increase: The club membership increased from 800 to 920. By how much did it increase?",
+      "prompt": "Guided practice — amount of increase: The club membership increased from 880 to 1012. By how much did it increase?",
       "options": [],
-      "answer": "120",
-      "workedSolution": "Increase = new amount − original amount = 920 − 800 = 120.",
+      "answer": "132",
+      "workedSolution": "Increase = new amount − original amount = 1012 − 880 = 132 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -265,7 +265,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "120",
+        "canonicalAnswer": "132",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -308,10 +308,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "numeric_input",
-      "prompt": "Guided practice — percentage increase: The school collection increased from 800 to 840. What was the percentage increase?",
+      "prompt": "Guided practice — percentage increase: The school collection increased from 880 to 924. What was the percentage increase?",
       "options": [],
       "answer": "5",
-      "workedSolution": "Change = 840 − 800 = 40. Percentage increase = change ÷ original × 100 = 40 ÷ 800 × 100 = 5%.",
+      "workedSolution": "Increase = 924 − 880 = 44. Percentage increase = 44 ÷ 880 × 100% = 5%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -363,10 +363,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "numeric_input",
-      "prompt": "Guided practice — percentage increase: The garden harvest increased from 1200 to 1380. What was the percentage increase?",
+      "prompt": "Guided practice — percentage increase: The garden harvest increased from 1280 to 1472. What was the percentage increase?",
       "options": [],
       "answer": "15",
-      "workedSolution": "Change = 1380 − 1200 = 180. Percentage increase = change ÷ original × 100 = 180 ÷ 1200 × 100 = 15%.",
+      "workedSolution": "Increase = 1472 − 1280 = 192. Percentage increase = 192 ÷ 1280 × 100% = 15%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -418,10 +418,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "numeric_input",
-      "prompt": "Guided practice — percentage increase: The library inventory increased from 200 to 250. What was the percentage increase?",
+      "prompt": "Guided practice — percentage increase: The library inventory increased from 216 to 270. What was the percentage increase?",
       "options": [],
       "answer": "25",
-      "workedSolution": "Change = 250 − 200 = 50. Percentage increase = change ÷ original × 100 = 50 ÷ 200 × 100 = 25%.",
+      "workedSolution": "Increase = 270 − 216 = 54. Percentage increase = 54 ÷ 216 × 100% = 25%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -473,10 +473,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "numeric_input",
-      "prompt": "Guided practice — percentage increase: The club membership increased from 600 to 840. What was the percentage increase?",
+      "prompt": "Guided practice — percentage increase: The club membership increased from 620 to 868. What was the percentage increase?",
       "options": [],
       "answer": "40",
-      "workedSolution": "Change = 840 − 600 = 240. Percentage increase = change ÷ original × 100 = 240 ÷ 600 × 100 = 40%.",
+      "workedSolution": "Increase = 868 − 620 = 248. Percentage increase = 248 ÷ 620 × 100% = 40%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -528,10 +528,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "numeric_input",
-      "prompt": "Guided practice — amount of decrease: The school collection decreased from 600 to 450. What was the amount of the decrease?",
+      "prompt": "Guided practice — amount of decrease: The school collection decreased from 616 to 462. What was the amount of the decrease?",
       "options": [],
-      "answer": "150",
-      "workedSolution": "Decrease = original amount − new amount = 600 − 450 = 150.",
+      "answer": "154",
+      "workedSolution": "Decrease = original amount − new amount = 616 − 462 = 154 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -540,7 +540,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "150",
+        "canonicalAnswer": "154",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -583,10 +583,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "numeric_input",
-      "prompt": "Guided practice — amount of decrease: The garden harvest decreased from 1000 to 600. What was the amount of the decrease?",
+      "prompt": "Guided practice — amount of decrease: The garden harvest decreased from 1020 to 612. What was the amount of the decrease?",
       "options": [],
-      "answer": "400",
-      "workedSolution": "Decrease = original amount − new amount = 1000 − 600 = 400.",
+      "answer": "408",
+      "workedSolution": "Decrease = original amount − new amount = 1020 − 612 = 408 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -595,7 +595,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "400",
+        "canonicalAnswer": "408",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -638,10 +638,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "numeric_input",
-      "prompt": "Guided practice — amount of decrease: The library inventory decreased from 1400 to 560. What was the amount of the decrease?",
+      "prompt": "Guided practice — amount of decrease: The library inventory decreased from 1420 to 568. What was the amount of the decrease?",
       "options": [],
-      "answer": "840",
-      "workedSolution": "Decrease = original amount − new amount = 1400 − 560 = 840.",
+      "answer": "852",
+      "workedSolution": "Decrease = original amount − new amount = 1420 − 568 = 852 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -650,7 +650,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "840",
+        "canonicalAnswer": "852",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -693,10 +693,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "numeric_input",
-      "prompt": "Guided practice — amount of decrease: The club membership decreased from 400 to 380. What was the amount of the decrease?",
+      "prompt": "Guided practice — amount of decrease: The club membership decreased from 480 to 456. What was the amount of the decrease?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "Decrease = original amount − new amount = 400 − 380 = 20.",
+      "answer": "24",
+      "workedSolution": "Decrease = original amount − new amount = 480 − 456 = 24 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -705,7 +705,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "24",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -748,10 +748,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "numeric_input",
-      "prompt": "Guided practice — percentage decrease: The school collection decreased from 400 to 160. What was the percentage decrease?",
+      "prompt": "Guided practice — percentage decrease: The school collection decreased from 420 to 168. What was the percentage decrease?",
       "options": [],
       "answer": "60",
-      "workedSolution": "Change = 400 − 160 = 240. Percentage decrease = change ÷ original × 100 = 240 ÷ 400 × 100 = 60%.",
+      "workedSolution": "Decrease = 420 − 168 = 252. Percentage decrease = 252 ÷ 420 × 100% = 60%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -803,10 +803,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "numeric_input",
-      "prompt": "Guided practice — percentage decrease: The garden harvest decreased from 800 to 760. What was the percentage decrease?",
+      "prompt": "Guided practice — percentage decrease: The garden harvest decreased from 880 to 836. What was the percentage decrease?",
       "options": [],
       "answer": "5",
-      "workedSolution": "Change = 800 − 760 = 40. Percentage decrease = change ÷ original × 100 = 40 ÷ 800 × 100 = 5%.",
+      "workedSolution": "Decrease = 880 − 836 = 44. Percentage decrease = 44 ÷ 880 × 100% = 5%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -858,10 +858,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "numeric_input",
-      "prompt": "Guided practice — percentage decrease: The library inventory decreased from 1200 to 1020. What was the percentage decrease?",
+      "prompt": "Guided practice — percentage decrease: The library inventory decreased from 1280 to 1088. What was the percentage decrease?",
       "options": [],
       "answer": "15",
-      "workedSolution": "Change = 1200 − 1020 = 180. Percentage decrease = change ÷ original × 100 = 180 ÷ 1200 × 100 = 15%.",
+      "workedSolution": "Decrease = 1280 − 1088 = 192. Percentage decrease = 192 ÷ 1280 × 100% = 15%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -913,10 +913,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "numeric_input",
-      "prompt": "Guided practice — percentage decrease: The club membership decreased from 200 to 150. What was the percentage decrease?",
+      "prompt": "Guided practice — percentage decrease: The club membership decreased from 216 to 162. What was the percentage decrease?",
       "options": [],
       "answer": "25",
-      "workedSolution": "Change = 200 − 150 = 50. Percentage decrease = change ÷ original × 100 = 50 ÷ 200 × 100 = 25%.",
+      "workedSolution": "Decrease = 216 − 162 = 54. Percentage decrease = 54 ÷ 216 × 100% = 25%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -968,7 +968,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "single_choice",
-      "prompt": "Guided practice — choosing the reference whole: A pupil is finding the percentage change when the school collection changes from 200 to 230. Which amount should be used as the reference whole?",
+      "prompt": "Guided practice — choosing the reference whole: A pupil is finding the percentage change when the school collection changes from 280 to 322. Which amount should be used as the reference whole?",
       "options": [
         {
           "id": "b",
@@ -984,7 +984,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Percentage change is measured against the original amount. Use (change ÷ original amount) × 100, not the new amount or the change itself.",
+      "workedSolution": "Use the original amount as the reference whole when finding percentage change. The change is compared with the starting amount, not the new amount.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -1035,7 +1035,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "single_choice",
-      "prompt": "Guided practice — choosing the reference whole: A pupil is finding the percentage change when the garden harvest changes from 600 to 750. Which amount should be used as the reference whole?",
+      "prompt": "Guided practice — choosing the reference whole: A pupil is finding the percentage change when the garden harvest changes from 616 to 770. Which amount should be used as the reference whole?",
       "options": [
         {
           "id": "b",
@@ -1051,7 +1051,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Percentage change is measured against the original amount. Use (change ÷ original amount) × 100, not the new amount or the change itself.",
+      "workedSolution": "Use the original amount as the reference whole when finding percentage change. The change is compared with the starting amount, not the new amount.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -1102,7 +1102,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "single_choice",
-      "prompt": "Guided practice — choosing the reference whole: A pupil is finding the percentage change when the library inventory changes from 1000 to 1400. Which amount should be used as the reference whole?",
+      "prompt": "Guided practice — choosing the reference whole: A pupil is finding the percentage change when the library inventory changes from 1020 to 1428. Which amount should be used as the reference whole?",
       "options": [
         {
           "id": "b",
@@ -1118,7 +1118,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Percentage change is measured against the original amount. Use (change ÷ original amount) × 100, not the new amount or the change itself.",
+      "workedSolution": "Use the original amount as the reference whole when finding percentage change. The change is compared with the starting amount, not the new amount.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -1169,7 +1169,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the original amount and the amount of change.",
       "format": "single_choice",
-      "prompt": "Guided practice — choosing the reference whole: A pupil is finding the percentage change when the club membership changes from 1400 to 2240. Which amount should be used as the reference whole?",
+      "prompt": "Guided practice — choosing the reference whole: A pupil is finding the percentage change when the club membership changes from 1420 to 2272. Which amount should be used as the reference whole?",
       "options": [
         {
           "id": "b",
@@ -1185,7 +1185,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Percentage change is measured against the original amount. Use (change ÷ original amount) × 100, not the new amount or the change itself.",
+      "workedSolution": "Use the original amount as the reference whole when finding percentage change. The change is compared with the starting amount, not the new amount.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -1236,10 +1236,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — amount of increase: The community garden fundraiser total increased from 1000 to 1400. By how much did it increase?",
+      "prompt": "Independent check — amount of increase: The community garden fundraiser total increased from 1025 to 1435. By how much did it increase?",
       "options": [],
-      "answer": "400",
-      "workedSolution": "Increase = new amount − original amount = 1400 − 1000 = 400.",
+      "answer": "410",
+      "workedSolution": "Increase = new amount − original amount = 1435 − 1025 = 410 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -1248,7 +1248,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "400",
+        "canonicalAnswer": "410",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -1291,10 +1291,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — amount of increase: The community garden fundraiser total increased from 1400 to 2240. By how much did it increase?",
+      "prompt": "Independent check — amount of increase: The community garden fundraiser total increased from 1425 to 2280. By how much did it increase?",
       "options": [],
-      "answer": "840",
-      "workedSolution": "Increase = new amount − original amount = 2240 − 1400 = 840.",
+      "answer": "855",
+      "workedSolution": "Increase = new amount − original amount = 2280 − 1425 = 855 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -1303,7 +1303,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "840",
+        "canonicalAnswer": "855",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -1346,10 +1346,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — amount of increase: The community garden fundraiser total increased from 400 to 420. By how much did it increase?",
+      "prompt": "Independent check — amount of increase: The community garden fundraiser total increased from 500 to 525. By how much did it increase?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "Increase = new amount − original amount = 420 − 400 = 20.",
+      "answer": "25",
+      "workedSolution": "Increase = new amount − original amount = 525 − 500 = 25 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -1358,7 +1358,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "25",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -1401,10 +1401,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — amount of increase: The community garden fundraiser total increased from 800 to 920. By how much did it increase?",
+      "prompt": "Independent check — amount of increase: The community garden fundraiser total increased from 900 to 1035. By how much did it increase?",
       "options": [],
-      "answer": "120",
-      "workedSolution": "Increase = new amount − original amount = 920 − 800 = 120.",
+      "answer": "135",
+      "workedSolution": "Increase = new amount − original amount = 1035 − 900 = 135 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -1413,7 +1413,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "120",
+        "canonicalAnswer": "135",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -1456,10 +1456,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — percentage increase: The community garden fundraiser total increased from 800 to 840. What was the percentage increase?",
+      "prompt": "Independent check — percentage increase: The community garden fundraiser total increased from 900 to 945. What was the percentage increase?",
       "options": [],
       "answer": "5",
-      "workedSolution": "Change = 840 − 800 = 40. Percentage increase = change ÷ original × 100 = 40 ÷ 800 × 100 = 5%.",
+      "workedSolution": "Increase = 945 − 900 = 45. Percentage increase = 45 ÷ 900 × 100% = 5%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -1511,10 +1511,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — percentage increase: The community garden fundraiser total increased from 1200 to 1380. What was the percentage increase?",
+      "prompt": "Independent check — percentage increase: The community garden fundraiser total increased from 1300 to 1495. What was the percentage increase?",
       "options": [],
       "answer": "15",
-      "workedSolution": "Change = 1380 − 1200 = 180. Percentage increase = change ÷ original × 100 = 180 ÷ 1200 × 100 = 15%.",
+      "workedSolution": "Increase = 1495 − 1300 = 195. Percentage increase = 195 ÷ 1300 × 100% = 15%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -1566,10 +1566,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — percentage increase: The community garden fundraiser total increased from 200 to 250. What was the percentage increase?",
+      "prompt": "Independent check — percentage increase: The community garden fundraiser total increased from 220 to 275. What was the percentage increase?",
       "options": [],
       "answer": "25",
-      "workedSolution": "Change = 250 − 200 = 50. Percentage increase = change ÷ original × 100 = 50 ÷ 200 × 100 = 25%.",
+      "workedSolution": "Increase = 275 − 220 = 55. Percentage increase = 55 ÷ 220 × 100% = 25%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -1621,10 +1621,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — percentage increase: The community garden fundraiser total increased from 600 to 840. What was the percentage increase?",
+      "prompt": "Independent check — percentage increase: The community garden fundraiser total increased from 625 to 875. What was the percentage increase?",
       "options": [],
       "answer": "40",
-      "workedSolution": "Change = 840 − 600 = 240. Percentage increase = change ÷ original × 100 = 240 ÷ 600 × 100 = 40%.",
+      "workedSolution": "Increase = 875 − 625 = 250. Percentage increase = 250 ÷ 625 × 100% = 40%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -1676,10 +1676,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — amount of decrease: The community garden fundraiser total decreased from 600 to 450. What was the amount of the decrease?",
+      "prompt": "Independent check — amount of decrease: The community garden fundraiser total decreased from 620 to 465. What was the amount of the decrease?",
       "options": [],
-      "answer": "150",
-      "workedSolution": "Decrease = original amount − new amount = 600 − 450 = 150.",
+      "answer": "155",
+      "workedSolution": "Decrease = original amount − new amount = 620 − 465 = 155 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -1688,7 +1688,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "150",
+        "canonicalAnswer": "155",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -1731,10 +1731,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — amount of decrease: The community garden fundraiser total decreased from 1000 to 600. What was the amount of the decrease?",
+      "prompt": "Independent check — amount of decrease: The community garden fundraiser total decreased from 1025 to 615. What was the amount of the decrease?",
       "options": [],
-      "answer": "400",
-      "workedSolution": "Decrease = original amount − new amount = 1000 − 600 = 400.",
+      "answer": "410",
+      "workedSolution": "Decrease = original amount − new amount = 1025 − 615 = 410 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -1743,7 +1743,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "400",
+        "canonicalAnswer": "410",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -1786,10 +1786,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — amount of decrease: The community garden fundraiser total decreased from 1400 to 560. What was the amount of the decrease?",
+      "prompt": "Independent check — amount of decrease: The community garden fundraiser total decreased from 1425 to 570. What was the amount of the decrease?",
       "options": [],
-      "answer": "840",
-      "workedSolution": "Decrease = original amount − new amount = 1400 − 560 = 840.",
+      "answer": "855",
+      "workedSolution": "Decrease = original amount − new amount = 1425 − 570 = 855 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -1798,7 +1798,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "840",
+        "canonicalAnswer": "855",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -1841,10 +1841,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — amount of decrease: The community garden fundraiser total decreased from 400 to 380. What was the amount of the decrease?",
+      "prompt": "Independent check — amount of decrease: The community garden fundraiser total decreased from 500 to 475. What was the amount of the decrease?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "Decrease = original amount − new amount = 400 − 380 = 20.",
+      "answer": "25",
+      "workedSolution": "Decrease = original amount − new amount = 500 − 475 = 25 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -1853,7 +1853,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "25",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -1896,10 +1896,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — percentage decrease: The community garden fundraiser total decreased from 400 to 160. What was the percentage decrease?",
+      "prompt": "Independent check — percentage decrease: The community garden fundraiser total decreased from 425 to 170. What was the percentage decrease?",
       "options": [],
       "answer": "60",
-      "workedSolution": "Change = 400 − 160 = 240. Percentage decrease = change ÷ original × 100 = 240 ÷ 400 × 100 = 60%.",
+      "workedSolution": "Decrease = 425 − 170 = 255. Percentage decrease = 255 ÷ 425 × 100% = 60%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -1951,10 +1951,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — percentage decrease: The community garden fundraiser total decreased from 800 to 760. What was the percentage decrease?",
+      "prompt": "Independent check — percentage decrease: The community garden fundraiser total decreased from 900 to 855. What was the percentage decrease?",
       "options": [],
       "answer": "5",
-      "workedSolution": "Change = 800 − 760 = 40. Percentage decrease = change ÷ original × 100 = 40 ÷ 800 × 100 = 5%.",
+      "workedSolution": "Decrease = 900 − 855 = 45. Percentage decrease = 45 ÷ 900 × 100% = 5%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -2006,10 +2006,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — percentage decrease: The community garden fundraiser total decreased from 1200 to 1020. What was the percentage decrease?",
+      "prompt": "Independent check — percentage decrease: The community garden fundraiser total decreased from 1300 to 1105. What was the percentage decrease?",
       "options": [],
       "answer": "15",
-      "workedSolution": "Change = 1200 − 1020 = 180. Percentage decrease = change ÷ original × 100 = 180 ÷ 1200 × 100 = 15%.",
+      "workedSolution": "Decrease = 1300 − 1105 = 195. Percentage decrease = 195 ÷ 1300 × 100% = 15%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -2061,10 +2061,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — percentage decrease: The community garden fundraiser total decreased from 200 to 150. What was the percentage decrease?",
+      "prompt": "Independent check — percentage decrease: The community garden fundraiser total decreased from 220 to 165. What was the percentage decrease?",
       "options": [],
       "answer": "25",
-      "workedSolution": "Change = 200 − 150 = 50. Percentage decrease = change ÷ original × 100 = 50 ÷ 200 × 100 = 25%.",
+      "workedSolution": "Decrease = 220 − 165 = 55. Percentage decrease = 55 ÷ 220 × 100% = 25%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -2116,7 +2116,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — choosing the reference whole: A pupil is finding the percentage change when the community garden fundraiser total changes from 200 to 230. Which amount should be used as the reference whole?",
+      "prompt": "Independent check — choosing the reference whole: A pupil is finding the percentage change when the community garden fundraiser total changes from 300 to 345. Which amount should be used as the reference whole?",
       "options": [
         {
           "id": "b",
@@ -2132,7 +2132,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Percentage change is measured against the original amount. Use (change ÷ original amount) × 100, not the new amount or the change itself.",
+      "workedSolution": "Use the original amount as the reference whole when finding percentage change. The change is compared with the starting amount, not the new amount.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -2183,7 +2183,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — choosing the reference whole: A pupil is finding the percentage change when the community garden fundraiser total changes from 600 to 750. Which amount should be used as the reference whole?",
+      "prompt": "Independent check — choosing the reference whole: A pupil is finding the percentage change when the community garden fundraiser total changes from 620 to 775. Which amount should be used as the reference whole?",
       "options": [
         {
           "id": "b",
@@ -2199,7 +2199,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Percentage change is measured against the original amount. Use (change ÷ original amount) × 100, not the new amount or the change itself.",
+      "workedSolution": "Use the original amount as the reference whole when finding percentage change. The change is compared with the starting amount, not the new amount.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -2250,7 +2250,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — choosing the reference whole: A pupil is finding the percentage change when the community garden fundraiser total changes from 1000 to 1400. Which amount should be used as the reference whole?",
+      "prompt": "Independent check — choosing the reference whole: A pupil is finding the percentage change when the community garden fundraiser total changes from 1025 to 1435. Which amount should be used as the reference whole?",
       "options": [
         {
           "id": "b",
@@ -2266,7 +2266,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Percentage change is measured against the original amount. Use (change ÷ original amount) × 100, not the new amount or the change itself.",
+      "workedSolution": "Use the original amount as the reference whole when finding percentage change. The change is compared with the starting amount, not the new amount.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -2317,7 +2317,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — choosing the reference whole: A pupil is finding the percentage change when the community garden fundraiser total changes from 1400 to 2240. Which amount should be used as the reference whole?",
+      "prompt": "Independent check — choosing the reference whole: A pupil is finding the percentage change when the community garden fundraiser total changes from 1425 to 2280. Which amount should be used as the reference whole?",
       "options": [
         {
           "id": "b",
@@ -2333,7 +2333,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Percentage change is measured against the original amount. Use (change ÷ original amount) × 100, not the new amount or the change itself.",
+      "workedSolution": "Use the original amount as the reference whole when finding percentage change. The change is compared with the starting amount, not the new amount.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -2384,10 +2384,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — amount of increase: The heritage gallery visitor count increased from 1000 to 1400. By how much did it increase?",
+      "prompt": "Transfer challenge — amount of increase: The heritage gallery visitor count increased from 1030 to 1442. By how much did it increase?",
       "options": [],
-      "answer": "400",
-      "workedSolution": "Increase = new amount − original amount = 1400 − 1000 = 400.",
+      "answer": "412",
+      "workedSolution": "Increase = new amount − original amount = 1442 − 1030 = 412 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -2396,7 +2396,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "400",
+        "canonicalAnswer": "412",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -2439,10 +2439,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — amount of increase: The heritage gallery visitor count increased from 1400 to 2240. By how much did it increase?",
+      "prompt": "Transfer challenge — amount of increase: The heritage gallery visitor count increased from 1430 to 2288. By how much did it increase?",
       "options": [],
-      "answer": "840",
-      "workedSolution": "Increase = new amount − original amount = 2240 − 1400 = 840.",
+      "answer": "858",
+      "workedSolution": "Increase = new amount − original amount = 2288 − 1430 = 858 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -2451,7 +2451,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "840",
+        "canonicalAnswer": "858",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -2494,10 +2494,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — amount of increase: The heritage gallery visitor count increased from 400 to 420. By how much did it increase?",
+      "prompt": "Transfer challenge — amount of increase: The heritage gallery visitor count increased from 520 to 546. By how much did it increase?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "Increase = new amount − original amount = 420 − 400 = 20.",
+      "answer": "26",
+      "workedSolution": "Increase = new amount − original amount = 546 − 520 = 26 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -2506,7 +2506,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "26",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -2549,10 +2549,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — amount of increase: The heritage gallery visitor count increased from 800 to 920. By how much did it increase?",
+      "prompt": "Transfer challenge — amount of increase: The heritage gallery visitor count increased from 920 to 1058. By how much did it increase?",
       "options": [],
-      "answer": "120",
-      "workedSolution": "Increase = new amount − original amount = 920 − 800 = 120.",
+      "answer": "138",
+      "workedSolution": "Increase = new amount − original amount = 1058 − 920 = 138 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -2561,7 +2561,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "120",
+        "canonicalAnswer": "138",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -2604,10 +2604,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — percentage increase: The heritage gallery visitor count increased from 800 to 840. What was the percentage increase?",
+      "prompt": "Transfer challenge — percentage increase: The heritage gallery visitor count increased from 920 to 966. What was the percentage increase?",
       "options": [],
       "answer": "5",
-      "workedSolution": "Change = 840 − 800 = 40. Percentage increase = change ÷ original × 100 = 40 ÷ 800 × 100 = 5%.",
+      "workedSolution": "Increase = 966 − 920 = 46. Percentage increase = 46 ÷ 920 × 100% = 5%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -2659,10 +2659,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — percentage increase: The heritage gallery visitor count increased from 1200 to 1380. What was the percentage increase?",
+      "prompt": "Transfer challenge — percentage increase: The heritage gallery visitor count increased from 1320 to 1518. What was the percentage increase?",
       "options": [],
       "answer": "15",
-      "workedSolution": "Change = 1380 − 1200 = 180. Percentage increase = change ÷ original × 100 = 180 ÷ 1200 × 100 = 15%.",
+      "workedSolution": "Increase = 1518 − 1320 = 198. Percentage increase = 198 ÷ 1320 × 100% = 15%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -2714,10 +2714,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — percentage increase: The heritage gallery visitor count increased from 200 to 250. What was the percentage increase?",
+      "prompt": "Transfer challenge — percentage increase: The heritage gallery visitor count increased from 224 to 280. What was the percentage increase?",
       "options": [],
       "answer": "25",
-      "workedSolution": "Change = 250 − 200 = 50. Percentage increase = change ÷ original × 100 = 50 ÷ 200 × 100 = 25%.",
+      "workedSolution": "Increase = 280 − 224 = 56. Percentage increase = 56 ÷ 224 × 100% = 25%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -2769,10 +2769,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — percentage increase: The heritage gallery visitor count increased from 600 to 840. What was the percentage increase?",
+      "prompt": "Transfer challenge — percentage increase: The heritage gallery visitor count increased from 630 to 882. What was the percentage increase?",
       "options": [],
       "answer": "40",
-      "workedSolution": "Change = 840 − 600 = 240. Percentage increase = change ÷ original × 100 = 240 ÷ 600 × 100 = 40%.",
+      "workedSolution": "Increase = 882 − 630 = 252. Percentage increase = 252 ÷ 630 × 100% = 40%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -2824,10 +2824,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — amount of decrease: The heritage gallery visitor count decreased from 600 to 450. What was the amount of the decrease?",
+      "prompt": "Transfer challenge — amount of decrease: The heritage gallery visitor count decreased from 624 to 468. What was the amount of the decrease?",
       "options": [],
-      "answer": "150",
-      "workedSolution": "Decrease = original amount − new amount = 600 − 450 = 150.",
+      "answer": "156",
+      "workedSolution": "Decrease = original amount − new amount = 624 − 468 = 156 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -2836,7 +2836,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "150",
+        "canonicalAnswer": "156",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -2879,10 +2879,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — amount of decrease: The heritage gallery visitor count decreased from 1000 to 600. What was the amount of the decrease?",
+      "prompt": "Transfer challenge — amount of decrease: The heritage gallery visitor count decreased from 1030 to 618. What was the amount of the decrease?",
       "options": [],
-      "answer": "400",
-      "workedSolution": "Decrease = original amount − new amount = 1000 − 600 = 400.",
+      "answer": "412",
+      "workedSolution": "Decrease = original amount − new amount = 1030 − 618 = 412 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -2891,7 +2891,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "400",
+        "canonicalAnswer": "412",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -2934,10 +2934,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — amount of decrease: The heritage gallery visitor count decreased from 1400 to 560. What was the amount of the decrease?",
+      "prompt": "Transfer challenge — amount of decrease: The heritage gallery visitor count decreased from 1430 to 572. What was the amount of the decrease?",
       "options": [],
-      "answer": "840",
-      "workedSolution": "Decrease = original amount − new amount = 1400 − 560 = 840.",
+      "answer": "858",
+      "workedSolution": "Decrease = original amount − new amount = 1430 − 572 = 858 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -2946,7 +2946,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "840",
+        "canonicalAnswer": "858",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -2989,10 +2989,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — amount of decrease: The heritage gallery visitor count decreased from 400 to 380. What was the amount of the decrease?",
+      "prompt": "Transfer challenge — amount of decrease: The heritage gallery visitor count decreased from 520 to 494. What was the amount of the decrease?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "Decrease = original amount − new amount = 400 − 380 = 20.",
+      "answer": "26",
+      "workedSolution": "Decrease = original amount − new amount = 520 − 494 = 26 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -3001,7 +3001,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "26",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -3044,10 +3044,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — percentage decrease: The heritage gallery visitor count decreased from 400 to 160. What was the percentage decrease?",
+      "prompt": "Transfer challenge — percentage decrease: The heritage gallery visitor count decreased from 430 to 172. What was the percentage decrease?",
       "options": [],
       "answer": "60",
-      "workedSolution": "Change = 400 − 160 = 240. Percentage decrease = change ÷ original × 100 = 240 ÷ 400 × 100 = 60%.",
+      "workedSolution": "Decrease = 430 − 172 = 258. Percentage decrease = 258 ÷ 430 × 100% = 60%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -3099,10 +3099,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — percentage decrease: The heritage gallery visitor count decreased from 800 to 760. What was the percentage decrease?",
+      "prompt": "Transfer challenge — percentage decrease: The heritage gallery visitor count decreased from 920 to 874. What was the percentage decrease?",
       "options": [],
       "answer": "5",
-      "workedSolution": "Change = 800 − 760 = 40. Percentage decrease = change ÷ original × 100 = 40 ÷ 800 × 100 = 5%.",
+      "workedSolution": "Decrease = 920 − 874 = 46. Percentage decrease = 46 ÷ 920 × 100% = 5%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -3154,10 +3154,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — percentage decrease: The heritage gallery visitor count decreased from 1200 to 1020. What was the percentage decrease?",
+      "prompt": "Transfer challenge — percentage decrease: The heritage gallery visitor count decreased from 1320 to 1122. What was the percentage decrease?",
       "options": [],
       "answer": "15",
-      "workedSolution": "Change = 1200 − 1020 = 180. Percentage decrease = change ÷ original × 100 = 180 ÷ 1200 × 100 = 15%.",
+      "workedSolution": "Decrease = 1320 − 1122 = 198. Percentage decrease = 198 ÷ 1320 × 100% = 15%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -3209,10 +3209,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — percentage decrease: The heritage gallery visitor count decreased from 200 to 150. What was the percentage decrease?",
+      "prompt": "Transfer challenge — percentage decrease: The heritage gallery visitor count decreased from 224 to 168. What was the percentage decrease?",
       "options": [],
       "answer": "25",
-      "workedSolution": "Change = 200 − 150 = 50. Percentage decrease = change ÷ original × 100 = 50 ÷ 200 × 100 = 25%.",
+      "workedSolution": "Decrease = 224 − 168 = 56. Percentage decrease = 56 ÷ 224 × 100% = 25%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -3264,7 +3264,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — choosing the reference whole: A pupil is finding the percentage change when the heritage gallery visitor count changes from 200 to 230. Which amount should be used as the reference whole?",
+      "prompt": "Transfer challenge — choosing the reference whole: A pupil is finding the percentage change when the heritage gallery visitor count changes from 320 to 368. Which amount should be used as the reference whole?",
       "options": [
         {
           "id": "b",
@@ -3280,7 +3280,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Percentage change is measured against the original amount. Use (change ÷ original amount) × 100, not the new amount or the change itself.",
+      "workedSolution": "Use the original amount as the reference whole when finding percentage change. The change is compared with the starting amount, not the new amount.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -3331,7 +3331,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — choosing the reference whole: A pupil is finding the percentage change when the heritage gallery visitor count changes from 600 to 750. Which amount should be used as the reference whole?",
+      "prompt": "Transfer challenge — choosing the reference whole: A pupil is finding the percentage change when the heritage gallery visitor count changes from 624 to 780. Which amount should be used as the reference whole?",
       "options": [
         {
           "id": "b",
@@ -3347,7 +3347,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Percentage change is measured against the original amount. Use (change ÷ original amount) × 100, not the new amount or the change itself.",
+      "workedSolution": "Use the original amount as the reference whole when finding percentage change. The change is compared with the starting amount, not the new amount.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -3398,7 +3398,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — choosing the reference whole: A pupil is finding the percentage change when the heritage gallery visitor count changes from 1000 to 1400. Which amount should be used as the reference whole?",
+      "prompt": "Transfer challenge — choosing the reference whole: A pupil is finding the percentage change when the heritage gallery visitor count changes from 1030 to 1442. Which amount should be used as the reference whole?",
       "options": [
         {
           "id": "b",
@@ -3414,7 +3414,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Percentage change is measured against the original amount. Use (change ÷ original amount) × 100, not the new amount or the change itself.",
+      "workedSolution": "Use the original amount as the reference whole when finding percentage change. The change is compared with the starting amount, not the new amount.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -3465,7 +3465,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — choosing the reference whole: A pupil is finding the percentage change when the heritage gallery visitor count changes from 1400 to 2240. Which amount should be used as the reference whole?",
+      "prompt": "Transfer challenge — choosing the reference whole: A pupil is finding the percentage change when the heritage gallery visitor count changes from 1430 to 2288. Which amount should be used as the reference whole?",
       "options": [
         {
           "id": "b",
@@ -3481,7 +3481,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Percentage change is measured against the original amount. Use (change ÷ original amount) × 100, not the new amount or the change itself.",
+      "workedSolution": "Use the original amount as the reference whole when finding percentage change. The change is compared with the starting amount, not the new amount.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -3532,10 +3532,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — amount of increase: The robotics club parts stock increased from 1000 to 1400. By how much did it increase?",
+      "prompt": "Retention recall — amount of increase: The robotics club parts stock increased from 1035 to 1449. By how much did it increase?",
       "options": [],
-      "answer": "400",
-      "workedSolution": "Increase = new amount − original amount = 1400 − 1000 = 400.",
+      "answer": "414",
+      "workedSolution": "Increase = new amount − original amount = 1449 − 1035 = 414 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -3544,7 +3544,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "400",
+        "canonicalAnswer": "414",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -3587,10 +3587,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — amount of increase: The robotics club parts stock increased from 1400 to 2240. By how much did it increase?",
+      "prompt": "Retention recall — amount of increase: The robotics club parts stock increased from 1435 to 2296. By how much did it increase?",
       "options": [],
-      "answer": "840",
-      "workedSolution": "Increase = new amount − original amount = 2240 − 1400 = 840.",
+      "answer": "861",
+      "workedSolution": "Increase = new amount − original amount = 2296 − 1435 = 861 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -3599,7 +3599,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "840",
+        "canonicalAnswer": "861",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -3642,10 +3642,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — amount of increase: The robotics club parts stock increased from 400 to 420. By how much did it increase?",
+      "prompt": "Retention recall — amount of increase: The robotics club parts stock increased from 540 to 567. By how much did it increase?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "Increase = new amount − original amount = 420 − 400 = 20.",
+      "answer": "27",
+      "workedSolution": "Increase = new amount − original amount = 567 − 540 = 27 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -3654,7 +3654,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "27",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -3697,10 +3697,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — amount of increase: The robotics club parts stock increased from 800 to 920. By how much did it increase?",
+      "prompt": "Retention recall — amount of increase: The robotics club parts stock increased from 940 to 1081. By how much did it increase?",
       "options": [],
-      "answer": "120",
-      "workedSolution": "Increase = new amount − original amount = 920 − 800 = 120.",
+      "answer": "141",
+      "workedSolution": "Increase = new amount − original amount = 1081 − 940 = 141 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -3709,7 +3709,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "120",
+        "canonicalAnswer": "141",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -3752,10 +3752,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — percentage increase: The robotics club parts stock increased from 800 to 840. What was the percentage increase?",
+      "prompt": "Retention recall — percentage increase: The robotics club parts stock increased from 940 to 987. What was the percentage increase?",
       "options": [],
       "answer": "5",
-      "workedSolution": "Change = 840 − 800 = 40. Percentage increase = change ÷ original × 100 = 40 ÷ 800 × 100 = 5%.",
+      "workedSolution": "Increase = 987 − 940 = 47. Percentage increase = 47 ÷ 940 × 100% = 5%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -3807,10 +3807,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — percentage increase: The robotics club parts stock increased from 1200 to 1380. What was the percentage increase?",
+      "prompt": "Retention recall — percentage increase: The robotics club parts stock increased from 1340 to 1541. What was the percentage increase?",
       "options": [],
       "answer": "15",
-      "workedSolution": "Change = 1380 − 1200 = 180. Percentage increase = change ÷ original × 100 = 180 ÷ 1200 × 100 = 15%.",
+      "workedSolution": "Increase = 1541 − 1340 = 201. Percentage increase = 201 ÷ 1340 × 100% = 15%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -3862,10 +3862,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — percentage increase: The robotics club parts stock increased from 200 to 250. What was the percentage increase?",
+      "prompt": "Retention recall — percentage increase: The robotics club parts stock increased from 228 to 285. What was the percentage increase?",
       "options": [],
       "answer": "25",
-      "workedSolution": "Change = 250 − 200 = 50. Percentage increase = change ÷ original × 100 = 50 ÷ 200 × 100 = 25%.",
+      "workedSolution": "Increase = 285 − 228 = 57. Percentage increase = 57 ÷ 228 × 100% = 25%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -3917,10 +3917,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — percentage increase: The robotics club parts stock increased from 600 to 840. What was the percentage increase?",
+      "prompt": "Retention recall — percentage increase: The robotics club parts stock increased from 635 to 889. What was the percentage increase?",
       "options": [],
       "answer": "40",
-      "workedSolution": "Change = 840 − 600 = 240. Percentage increase = change ÷ original × 100 = 240 ÷ 600 × 100 = 40%.",
+      "workedSolution": "Increase = 889 − 635 = 254. Percentage increase = 254 ÷ 635 × 100% = 40%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -3972,10 +3972,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — amount of decrease: The robotics club parts stock decreased from 600 to 450. What was the amount of the decrease?",
+      "prompt": "Retention recall — amount of decrease: The robotics club parts stock decreased from 628 to 471. What was the amount of the decrease?",
       "options": [],
-      "answer": "150",
-      "workedSolution": "Decrease = original amount − new amount = 600 − 450 = 150.",
+      "answer": "157",
+      "workedSolution": "Decrease = original amount − new amount = 628 − 471 = 157 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -3984,7 +3984,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "150",
+        "canonicalAnswer": "157",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -4027,10 +4027,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — amount of decrease: The robotics club parts stock decreased from 1000 to 600. What was the amount of the decrease?",
+      "prompt": "Retention recall — amount of decrease: The robotics club parts stock decreased from 1035 to 621. What was the amount of the decrease?",
       "options": [],
-      "answer": "400",
-      "workedSolution": "Decrease = original amount − new amount = 1000 − 600 = 400.",
+      "answer": "414",
+      "workedSolution": "Decrease = original amount − new amount = 1035 − 621 = 414 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -4039,7 +4039,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "400",
+        "canonicalAnswer": "414",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -4082,10 +4082,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — amount of decrease: The robotics club parts stock decreased from 1400 to 560. What was the amount of the decrease?",
+      "prompt": "Retention recall — amount of decrease: The robotics club parts stock decreased from 1435 to 574. What was the amount of the decrease?",
       "options": [],
-      "answer": "840",
-      "workedSolution": "Decrease = original amount − new amount = 1400 − 560 = 840.",
+      "answer": "861",
+      "workedSolution": "Decrease = original amount − new amount = 1435 − 574 = 861 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -4094,7 +4094,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "840",
+        "canonicalAnswer": "861",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -4137,10 +4137,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — amount of decrease: The robotics club parts stock decreased from 400 to 380. What was the amount of the decrease?",
+      "prompt": "Retention recall — amount of decrease: The robotics club parts stock decreased from 540 to 513. What was the amount of the decrease?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "Decrease = original amount − new amount = 400 − 380 = 20.",
+      "answer": "27",
+      "workedSolution": "Decrease = original amount − new amount = 540 − 513 = 27 units.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -4149,7 +4149,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "27",
         "acceptedEquivalentAnswers": [],
         "unitLabel": "units"
       },
@@ -4192,10 +4192,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — percentage decrease: The robotics club parts stock decreased from 400 to 160. What was the percentage decrease?",
+      "prompt": "Retention recall — percentage decrease: The robotics club parts stock decreased from 435 to 174. What was the percentage decrease?",
       "options": [],
       "answer": "60",
-      "workedSolution": "Change = 400 − 160 = 240. Percentage decrease = change ÷ original × 100 = 240 ÷ 400 × 100 = 60%.",
+      "workedSolution": "Decrease = 435 − 174 = 261. Percentage decrease = 261 ÷ 435 × 100% = 60%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -4247,10 +4247,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — percentage decrease: The robotics club parts stock decreased from 800 to 760. What was the percentage decrease?",
+      "prompt": "Retention recall — percentage decrease: The robotics club parts stock decreased from 940 to 893. What was the percentage decrease?",
       "options": [],
       "answer": "5",
-      "workedSolution": "Change = 800 − 760 = 40. Percentage decrease = change ÷ original × 100 = 40 ÷ 800 × 100 = 5%.",
+      "workedSolution": "Decrease = 940 − 893 = 47. Percentage decrease = 47 ÷ 940 × 100% = 5%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -4302,10 +4302,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — percentage decrease: The robotics club parts stock decreased from 1200 to 1020. What was the percentage decrease?",
+      "prompt": "Retention recall — percentage decrease: The robotics club parts stock decreased from 1340 to 1139. What was the percentage decrease?",
       "options": [],
       "answer": "15",
-      "workedSolution": "Change = 1200 − 1020 = 180. Percentage decrease = change ÷ original × 100 = 180 ÷ 1200 × 100 = 15%.",
+      "workedSolution": "Decrease = 1340 − 1139 = 201. Percentage decrease = 201 ÷ 1340 × 100% = 15%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -4357,10 +4357,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — percentage decrease: The robotics club parts stock decreased from 200 to 150. What was the percentage decrease?",
+      "prompt": "Retention recall — percentage decrease: The robotics club parts stock decreased from 228 to 171. What was the percentage decrease?",
       "options": [],
       "answer": "25",
-      "workedSolution": "Change = 200 − 150 = 50. Percentage decrease = change ÷ original × 100 = 50 ÷ 200 × 100 = 25%.",
+      "workedSolution": "Decrease = 228 − 171 = 57. Percentage decrease = 57 ÷ 228 × 100% = 25%.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -4412,7 +4412,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — choosing the reference whole: A pupil is finding the percentage change when the robotics club parts stock changes from 200 to 230. Which amount should be used as the reference whole?",
+      "prompt": "Retention recall — choosing the reference whole: A pupil is finding the percentage change when the robotics club parts stock changes from 340 to 391. Which amount should be used as the reference whole?",
       "options": [
         {
           "id": "b",
@@ -4428,7 +4428,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Percentage change is measured against the original amount. Use (change ÷ original amount) × 100, not the new amount or the change itself.",
+      "workedSolution": "Use the original amount as the reference whole when finding percentage change. The change is compared with the starting amount, not the new amount.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -4479,7 +4479,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — choosing the reference whole: A pupil is finding the percentage change when the robotics club parts stock changes from 600 to 750. Which amount should be used as the reference whole?",
+      "prompt": "Retention recall — choosing the reference whole: A pupil is finding the percentage change when the robotics club parts stock changes from 628 to 785. Which amount should be used as the reference whole?",
       "options": [
         {
           "id": "b",
@@ -4495,7 +4495,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Percentage change is measured against the original amount. Use (change ÷ original amount) × 100, not the new amount or the change itself.",
+      "workedSolution": "Use the original amount as the reference whole when finding percentage change. The change is compared with the starting amount, not the new amount.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -4546,7 +4546,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — choosing the reference whole: A pupil is finding the percentage change when the robotics club parts stock changes from 1000 to 1400. Which amount should be used as the reference whole?",
+      "prompt": "Retention recall — choosing the reference whole: A pupil is finding the percentage change when the robotics club parts stock changes from 1035 to 1449. Which amount should be used as the reference whole?",
       "options": [
         {
           "id": "b",
@@ -4562,7 +4562,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Percentage change is measured against the original amount. Use (change ÷ original amount) × 100, not the new amount or the change itself.",
+      "workedSolution": "Use the original amount as the reference whole when finding percentage change. The change is compared with the starting amount, not the new amount.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
@@ -4613,7 +4613,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — choosing the reference whole: A pupil is finding the percentage change when the robotics club parts stock changes from 1400 to 2240. Which amount should be used as the reference whole?",
+      "prompt": "Retention recall — choosing the reference whole: A pupil is finding the percentage change when the robotics club parts stock changes from 1435 to 2296. Which amount should be used as the reference whole?",
       "options": [
         {
           "id": "b",
@@ -4629,7 +4629,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "Percentage change is measured against the original amount. Use (change ÷ original amount) × 100, not the new amount or the change itself.",
+      "workedSolution": "Use the original amount as the reference whole when finding percentage change. The change is compared with the starting amount, not the new amount.",
       "hintLadder": {
         "L0": "Identify the original amount and the new amount.",
         "L1": "Find the difference between the two amounts.",
