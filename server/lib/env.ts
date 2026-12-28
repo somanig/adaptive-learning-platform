@@ -37,17 +37,19 @@ const DEPRECATED_MODELS = new Set([
   'gemini-2.0-flash-thinking',
 ]);
 
-function readClientFirebaseDefaults(): ClientFirebaseDefaults {
+function readClientFirebaseDefaults(source: Record<string, string | undefined> = process.env): ClientFirebaseDefaults {
   try {
     const configPath = path.resolve(process.cwd(), 'firebase-applet-config.json');
     if (!fs.existsSync(configPath)) return {};
     const raw = JSON.parse(fs.readFileSync(configPath, 'utf8')) as ClientFirebaseDefaults;
     return {
-      projectId: typeof raw.projectId === 'string' && raw.projectId.trim() ? raw.projectId.trim() : undefined,
+      projectId: (source.VITE_FIREBASE_PROJECT_ID ?? source.FIREBASE_CLIENT_PROJECT_ID ?? '').trim() ||
+        (typeof raw.projectId === 'string' && raw.projectId.trim() ? raw.projectId.trim() : undefined),
       firestoreDatabaseId:
-        typeof raw.firestoreDatabaseId === 'string' && raw.firestoreDatabaseId.trim()
+        (source.VITE_FIRESTORE_DATABASE_ID ?? source.FIREBASE_CLIENT_DATABASE_ID ?? '').trim() ||
+        (typeof raw.firestoreDatabaseId === 'string' && raw.firestoreDatabaseId.trim()
           ? raw.firestoreDatabaseId.trim()
-          : undefined,
+          : undefined),
     };
   } catch {
     return {};
@@ -73,7 +75,8 @@ function parseStrictBooleanEnv(name: string, raw: string | undefined): boolean {
 }
 
 export function loadServerEnv(source: Record<string, string | undefined> = process.env): ServerEnvConfig {
-  const defaults = readClientFirebaseDefaults();
+  const defaults = readClientFirebaseDefaults(source);
+  const repositoryDefaults = readClientFirebaseDefaults({});
   const parsedPort = Number.parseInt(source.PORT ?? '3000', 10);
   const port = Number.isInteger(parsedPort) && parsedPort > 0 && parsedPort <= 65535 ? parsedPort : 3000;
   const nodeEnv = (source.NODE_ENV ?? 'development').trim();
@@ -95,6 +98,39 @@ export function loadServerEnv(source: Record<string, string | undefined> = proce
     }
   }
 
+  const bootstrapAdminEmailRaw = (source.BOOTSTRAP_ADMIN_EMAIL ?? '').trim().toLowerCase();
+  if (nodeEnv === 'production') {
+    if (!appUrl) throw new Error('APP_URL must be a valid http(s) origin in production.');
+    if (!(source.FIREBASE_PROJECT_ID ?? '').trim()) {
+      throw new Error('FIREBASE_PROJECT_ID must be explicitly configured in production.');
+    }
+    if (!(source.FIREBASE_DATABASE_ID ?? '').trim()) {
+      throw new Error('FIREBASE_DATABASE_ID must be explicitly configured in production.');
+    }
+    if (!bootstrapAdminEmailRaw) {
+      throw new Error('BOOTSTRAP_ADMIN_EMAIL must be explicitly configured in production.');
+    }
+    const clientBootstrapAdminEmail = (source.VITE_BOOTSTRAP_ADMIN_EMAIL ?? '').trim().toLowerCase();
+    if (!clientBootstrapAdminEmail) {
+      throw new Error('VITE_BOOTSTRAP_ADMIN_EMAIL must be explicitly configured in production.');
+    }
+    if (clientBootstrapAdminEmail !== bootstrapAdminEmailRaw) {
+      throw new Error('Client and server bootstrap admin emails must match in production.');
+    }
+    if (!defaults.projectId || !defaults.firestoreDatabaseId) {
+      throw new Error('Client Firebase project and database IDs must be explicitly configured in production.');
+    }
+    if (source.FIREBASE_PROJECT_ID?.trim() !== defaults.projectId) {
+      throw new Error('Server and client Firebase project IDs must match in production.');
+    }
+    if (source.FIREBASE_DATABASE_ID?.trim() !== defaults.firestoreDatabaseId) {
+      throw new Error('Server and client Firestore database IDs must match in production.');
+    }
+    if (repositoryDefaults.projectId && defaults.projectId === repositoryDefaults.projectId) {
+      throw new Error('Production must not use the repository development Firebase project.');
+    }
+  }
+
   return {
     port,
     host: (source.HOST ?? '0.0.0.0').trim() || '0.0.0.0',
@@ -111,8 +147,7 @@ export function loadServerEnv(source: Record<string, string | undefined> = proce
     firebaseServiceAccountJson: (source.FIREBASE_SERVICE_ACCOUNT_JSON ?? '').trim() || null,
     googleApplicationCredentials: (source.GOOGLE_APPLICATION_CREDENTIALS ?? '').trim() || null,
     firebaseUseAdc,
-    bootstrapAdminEmail:
-      (source.BOOTSTRAP_ADMIN_EMAIL ?? '').trim().toLowerCase() || DEFAULT_BOOTSTRAP_ADMIN_EMAIL,
+    bootstrapAdminEmail: bootstrapAdminEmailRaw || DEFAULT_BOOTSTRAP_ADMIN_EMAIL,
   };
 }
 
