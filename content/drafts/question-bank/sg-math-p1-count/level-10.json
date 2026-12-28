@@ -2422,10 +2422,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A sports centre has 5 teams with 19 players in each team. How many players are there?",
+      "prompt": "A tournament board lists 95 player badges. The badges are arranged in five team columns. How many badges are on the board?",
       "options": [],
       "answer": "95",
-      "workedSolution": "19 + 19 + 19 + 19 + 19 = 95 players.",
+      "workedSolution": "The five columns display all 95 badges.",
       "hintLadder": {
         "L0": "Choose a systematic counting plan for the whole set.",
         "L1": "Count each part exactly once and avoid overlap.",
@@ -2437,10 +2437,10 @@
         "canonicalAnswer": "95"
       },
       "misconceptionTags": [
-        "team_groups"
+        "context_cardinality"
       ],
-      "representation": "five teams",
-      "distinctnessNote": "Counts players in teams.",
+      "representation": "team badge columns",
+      "distinctnessNote": "Transfers counting to a multi-column display.",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 4,
@@ -2476,10 +2476,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A garden has 5 beds with 20 plants in each bed. How many plants are there?",
+      "prompt": "A gardener has 100 seedlings. They are moved from five beds to ten trays. How many seedlings remain?",
       "options": [],
       "answer": "100",
-      "workedSolution": "20 + 20 + 20 + 20 + 20 = 100 plants.",
+      "workedSolution": "Moving the seedlings does not change the total. There are still 100 seedlings.",
       "hintLadder": {
         "L0": "Choose a systematic counting plan for the whole set.",
         "L1": "Count each part exactly once and avoid overlap.",
@@ -2491,10 +2491,10 @@
         "canonicalAnswer": "100"
       },
       "misconceptionTags": [
-        "garden_beds"
+        "context_cardinality"
       ],
-      "representation": "five beds",
-      "distinctnessNote": "Counts plants by bed.",
+      "representation": "ten seedling trays",
+      "distinctnessNote": "Transfers cardinality to a larger garden set.",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 4,
@@ -3340,10 +3340,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A basket has 31 red beads and 31 blue beads. How many beads are in the basket?",
+      "prompt": "A set contains 62 beads. The beads are sorted into red and blue groups. How many beads are in the set?",
       "options": [],
       "answer": "62",
-      "workedSolution": "31 + 31 = 62 beads.",
+      "workedSolution": "Sorting the beads does not change the set size. There are still 62 beads.",
       "hintLadder": {
         "L0": "Choose a systematic counting plan for the whole set.",
         "L1": "Count each part exactly once and avoid overlap.",
@@ -3355,10 +3355,10 @@
         "canonicalAnswer": "62"
       },
       "misconceptionTags": [
-        "retrieval_groups"
+        "retrieval_cardinality"
       ],
-      "representation": "two-colour groups",
-      "distinctnessNote": "Delayed group count.",
+      "representation": "two-colour bead groups",
+      "distinctnessNote": "Delayed cardinality check.",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 4,
@@ -3664,10 +3664,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A garden has 5 beds with 20 plants in each bed. How many plants are there?",
+      "prompt": "A garden has 100 seedlings. They are rearranged into ten rows. How many seedlings are there after rearranging?",
       "options": [],
       "answer": "100",
-      "workedSolution": "20 + 20 + 20 + 20 + 20 = 100 plants.",
+      "workedSolution": "Rearranging the seedlings does not change the total. There are still 100 seedlings.",
       "hintLadder": {
         "L0": "Choose a systematic counting plan for the whole set.",
         "L1": "Count each part exactly once and avoid overlap.",
@@ -3679,10 +3679,10 @@
         "canonicalAnswer": "100"
       },
       "misconceptionTags": [
-        "retrieval_beds"
+        "retrieval_cardinality"
       ],
-      "representation": "five beds",
-      "distinctnessNote": "Delayed garden count.",
+      "representation": "ten garden rows",
+      "distinctnessNote": "Delayed cardinality check.",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 4,
@@ -3718,10 +3718,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A box contains 20 red blocks, 21 blue blocks and 22 yellow blocks. How many blocks are there?",
+      "prompt": "A box contains 63 blocks. The blocks are sorted into three colours. How many blocks are in the box?",
       "options": [],
       "answer": "63",
-      "workedSolution": "20 + 21 + 22 = 63 blocks.",
+      "workedSolution": "Sorting the blocks does not change the total. There are still 63 blocks.",
       "hintLadder": {
         "L0": "Choose a systematic counting plan for the whole set.",
         "L1": "Count each part exactly once and avoid overlap.",
@@ -3733,10 +3733,10 @@
         "canonicalAnswer": "63"
       },
       "misconceptionTags": [
-        "retrieval_multi_group"
+        "retrieval_cardinality"
       ],
-      "representation": "three colours",
-      "distinctnessNote": "Delayed multi-group count.",
+      "representation": "three-colour block groups",
+      "distinctnessNote": "Delayed cardinality check.",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 4,
