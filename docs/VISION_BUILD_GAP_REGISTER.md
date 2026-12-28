@@ -548,3 +548,14 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Unit tests cover development fallback, separate staging config and invalid/incomplete config.
 
 **Boundary:** no staging Firebase project or credentials have been provisioned, no OAuth domains have been changed, and no rules have been deployed. Emulator authorization tests and isolated staging validation remain release blockers.
+
+
+## 10.34 Production environment and bootstrap identity gates (PR #68 in progress)
+
+- Production Vite builds cannot silently default to the repository development Firebase project.
+- Client and server must use the same explicitly configured Firebase project and Firestore database.
+- Bootstrap admin email must be explicitly configured on both client and server and match.
+- Production server requires APP_URL and Firebase Admin credentials and fails fast if missing.
+- Unit/security tests cover missing and mismatched settings.
+
+**Remaining:** provision separate staging Firebase project, store server credentials in secret manager, configure OAuth domains, run staging smoke tests, deploy reviewed rules, verify live owner/role isolation and establish monitoring/rollback.
