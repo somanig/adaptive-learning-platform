@@ -46,7 +46,7 @@ jobs:
         run: npm install --no-save --package-lock=false --legacy-peer-deps --no-audit --no-fund @firebase/rules-unit-testing firebase-tools tsx eslint@9
 
       - name: Run Firestore rules emulator tests
-        run: npx firebase emulators:exec --only firestore --project demo-adaptive-learning-rules "npx tsx --test tests/firestoreRules.test.ts"
+        run: npx firebase emulators:exec --only firestore --project demo-adaptive-learning-rules "npx tsx --test tests/firestoreRules.test.mjs"
 
       - name: Typecheck
         run: bun run lint
