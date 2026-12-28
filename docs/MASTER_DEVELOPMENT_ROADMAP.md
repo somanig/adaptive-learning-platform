@@ -539,3 +539,4 @@ The first PR workflow run (#885, head `d74cf951`) exposed a second issue in the 
 
 - Corrected the L2 hint wording in `content/drafts/question-bank/p6-percentage-change/level-01.json` across all 80 questions. The previous generic hint contained the literal number `100`, which collided with a numeric answer and triggered the validator's direct-answer-leak guard.
 - The revised hint describes the comparison method without stating a numeric result. The validator has not yet rerun against this commit; production build, Chromium/browser smoke tests, and Firestore emulator tests remain unverified until the full workflow completes.
+- The next CI attempt exposed the same numeric-hint collision in P6 Percentage Change level 09; corrected the L2 hint across all 80 questions in that batch as well. Revalidation is still required.
