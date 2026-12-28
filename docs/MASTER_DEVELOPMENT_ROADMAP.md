@@ -464,3 +464,13 @@ The active content production priority is now P6 Standard and Foundation first. 
 Completed `p6s-fraction-division`: 800 unpublished drafts across ten internal levels, 20 per purpose per level (guided, independent, transfer, retention). Focused checks passed for counts, prompt uniqueness, deterministic fraction answer/evaluator agreement, multiple-choice reciprocal keys and operand-scope constraints. Repository Bun validation, schema integration, semantic duplicate review and independent educator review remain open.
 
 All-grade draft count at checkpoint: 13,200 (P1 12,400 including a 400-question partial P1 Money bank; P6 800). Published/eligible catalogue remains 43. No draft is approved for student delivery.
+
+
+## 25. P6 Standard progress: ratios, percentages and algebra — 28 December 2026, 20:10 SGT
+
+
+Added 4,800 unpublished P6 Standard drafts across six microtopics: ratio basics, ratio sharing, ratio relationships, reverse percentage, percentage change and algebra unknowns. Each bank has ten levels and 20 questions in each of four purposes per level (800 total). Combined with the earlier P6 Standard fraction-division bank, 7/23 P6 microtopics are complete (5,600 drafts); 16 remain. Full research and coverage map: `docs/P6_QUESTION_BANK_RESEARCH_AND_COVERAGE_MAP.md`.
+
+Focused deterministic validation passed for all 60 level files: per-level/purpose counts, unique normalized prompts, answer/evaluator agreement and topic-specific checks (ratio order/scale/share/fraction conversion; reverse-percent and percent-change calculations/reference base; algebra answer-choice keys). Full Bun/schema integration, cross-topic semantic duplicate analysis and educator reviews remain open.
+
+Cross-grade drafts: 18,000 total (P1 12,400; P6 5,600). Published/eligible baseline remains 43.
