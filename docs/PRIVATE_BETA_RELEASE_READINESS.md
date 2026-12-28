@@ -172,3 +172,8 @@ The local feedback report now includes `VITE_BUILD_ID` when configured and the e
 A dedicated Firestore Emulator test suite exercises the checked-in rules without connecting to the configured Firebase project or changing remote data. It seeds synthetic records with rules disabled inside the emulator, then tests unauthenticated denial, owner isolation for learner/progress/session records, prevention of client-side role escalation, published/active/non-quarantined public question access, constrained public list queries, reviewer-only confidential access and client immutability of question-bank records.
 
 Cloud CI installs the emulator test tooling temporarily, starts only the local Firestore Emulator under a demo project ID, and runs the suite. This is an automated rules regression check; it does not deploy rules, prove production Firebase configuration, or replace a separate review of role assignment and server endpoint authorization.
+
+
+## Answer evaluation authentication
+
+The deterministic answer-evaluation endpoint requires a verified Firebase identity. The browser client sends its Firebase ID token as a Bearer token and fails closed when no token is available. The only anonymous-evaluation exception is an explicit CI build flag used with Playwright route fixtures; it is not enabled by default and must never be set for staging or production builds.
