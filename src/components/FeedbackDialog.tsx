@@ -28,6 +28,7 @@ export const FeedbackDialog: React.FC<FeedbackDialogProps> = ({ onClose }) => {
       `Expected result: ${expected.trim() || 'Not provided'}`,
       `Actual result: ${actual.trim() || 'Not provided'}`,
       `Page: ${window.location.pathname}`,
+      `Build ID: ${import.meta.env.VITE_BUILD_ID || 'not supplied by this build'}`,
       `Reported at: ${new Date().toISOString()}`,
       '',
       'Privacy: report prepared by the tester; no information is sent automatically.',
