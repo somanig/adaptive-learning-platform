@@ -176,15 +176,15 @@ test.describe('diagnostic to provisional SLP and next activity', () => {
     });
 
     await page.getByRole('button', { name: 'Try warm-up questions' }).click();
-    await expect(page.locator('form')).toBeVisible();
+    await expect(page.locator('form:visible').first()).toBeVisible();
 
     for (let index = 0; index < 8; index += 1) {
-      const form = page.locator('form');
-      if (await form.count() === 0) break;
+      const form = page.locator('form:visible').first();
+      if (await page.locator('form:visible').count() === 0) break;
 
-      const numericInput = form.locator('#diag-input');
-      const fractionNumerator = form.locator('#diag-num');
-      const genericInputs = form.locator('input:not([type="hidden"])');
+      const numericInput = form.locator('#diag-input:visible');
+      const fractionNumerator = form.locator('#diag-num:visible');
+      const genericInputs = form.locator('input:visible:not([type="hidden"])');
       if (await numericInput.isVisible().catch(() => false)) {
         await numericInput.fill('1');
       } else if (await fractionNumerator.isVisible().catch(() => false)) {
@@ -224,7 +224,7 @@ test.describe('diagnostic to provisional SLP and next activity', () => {
       await form.getByRole('button', { name: /Continue|Finish & start learning/ }).click();
     }
 
-    await expect(page.locator('form')).toHaveCount(0);
+    await expect(page.locator('form:visible')).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Try warm-up questions' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Start activity' })).toBeVisible();
     expect(evaluationCalls).toBeGreaterThan(0);
