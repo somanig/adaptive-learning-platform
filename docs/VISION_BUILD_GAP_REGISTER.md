@@ -707,3 +707,9 @@ P1 mental two-digit calculation (`sg-math-p1-mental-2digit`) and multiplication 
 
 
 P1 `sg-math-p1-div-share` now has 800 unpublished drafts across ten levels and four purposes. Scope separates equal sharing, grouping into equal-sized sets, pictorial interpretation and multiplication checks, with totals within 20 and no remainders in this introductory pool. Focused checks found unique normalized prompts per level and correct answer/evaluator/option keys. The repository Bun validator and human review remain outstanding. Cumulative P1 draft corpus: 12,000 across 15 microtopics/150 files; eligible published count remains 43.
+
+
+## 10.40 P6-first content priority and fraction division batch — 28 December 2026, 19:05 SGT
+
+
+The user has prioritised P6 Standard and Foundation before lower-primary continuation. Current MOE October 2025 syllabus applies to P6 from 2026. Platform taxonomy has 23 official-syllabus-aligned P6 microtopics (14 Standard, 9 Foundation); target is 800 per microtopic = 18,400 drafts. One is complete: `p6s-fraction-division`, 800 unpublished drafts. Focused checks passed for 80 per level, 20 per purpose, unique prompts, deterministic answers/evaluators, reciprocal-choice keys and proper-fraction operand scope. Full Bun validation, semantic duplicate review and independent curriculum/mathematics/hint review remain gaps. Full P6 coverage map: `docs/P6_QUESTION_BANK_RESEARCH_AND_COVERAGE_MAP.md`. Cross-grade draft count 13,200; eligible published count remains 43.
