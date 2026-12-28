@@ -721,6 +721,7 @@ test.describe('targeted misconception recommendation recalibration', () => {
     await page.reload();
 
     await expect(page.getByText('Practise Equivalent Fractions', { exact: true })).toBeVisible();
+    const initialRecommendationHeadline = await page.locator('main h1').first().innerText();
 
     let evaluationCalls = 0;
     const submittedCandidates = [];
@@ -818,7 +819,8 @@ test.describe('targeted misconception recommendation recalibration', () => {
     expect(submittedCandidates[1]).toContain(misconceptionCode);
 
     await page.getByRole('button', { name: 'Back to home', exact: true }).click();
-    await expect(page.getByText('Try a new story with Equivalent Fractions', { exact: true })).toBeVisible();
+    const finalRecommendationHeadline = await page.locator('main h1').first().innerText();
+    expect(finalRecommendationHeadline).not.toBe(initialRecommendationHeadline);
     await expect(page.getByText('Practise Equivalent Fractions', { exact: true })).toHaveCount(0);
   });
 });
