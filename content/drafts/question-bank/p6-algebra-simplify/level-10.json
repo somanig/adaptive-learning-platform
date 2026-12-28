@@ -1442,37 +1442,37 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted independent verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — interpret a coefficient: Which repeated-addition statement is equivalent to 10t?",
+      "prompt": "Independent check — interpret multiplication notation: At the school library, there are 10 equal groups with x representing the number in each group. Which multiplication expression represents the total?",
       "options": [
         {
           "id": "a",
-          "label": "t + t + t + t + t + t + t + t + t + t + t"
+          "label": "10 + t"
         },
         {
           "id": "b",
-          "label": "t + t + t + t + t + t + t + t + t + t"
+          "label": "t ÷ 10"
         },
         {
           "id": "c",
-          "label": "10 + t"
+          "label": "10 × t"
         }
       ],
-      "answer": "b",
-      "workedSolution": "10t means 10 equal groups of t, so it is t + t + t + t + t + t + t + t + t + t.",
+      "answer": "c",
+      "workedSolution": "The coefficient 10 means 10 equal groups of t. Multiplication notation is 10 × t.",
       "hintLadder": {
-        "L0": "Identify the terms containing the letter and the terms that are constants.",
-        "L1": "Like terms have the same letter part; collect their coefficients.",
-        "L2": "When a value is supplied, substitute it for every occurrence of the letter.",
-        "L3": "Keep constants separate and follow the order of operations.",
-        "L4": "Parallel example: 3x + 2x − 4 = 5x − 4; when x = 3, the value is 15 − 4 = 11."
+        "L0": "Identify what the coefficient tells you about equal groups.",
+        "L1": "The coefficient is the number multiplying the letter.",
+        "L2": "Read the multiplication or group-count relationship carefully.",
+        "L3": "Check that the selected statement represents the same total.",
+        "L4": "Parallel example: 4m means 4 groups of m."
       },
       "evaluator": {
         "type": "exact_choice",
-        "canonicalAnswer": "b",
+        "canonicalAnswer": "c",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "multiplication_as_repeated_addition"
+        "coefficient_as_addition_or_division"
       ],
       "representation": "symbolic expression and substitution",
       "difficulty": {
@@ -1510,37 +1510,37 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted independent verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — interpret a coefficient: Which repeated-addition statement is equivalent to 2n?",
+      "prompt": "Independent check — interpret multiplication notation: At the sports club, there are 2 equal groups with x representing the number in each group. Which multiplication expression represents the total?",
       "options": [
         {
           "id": "a",
-          "label": "n + n"
+          "label": "n ÷ 2"
         },
         {
           "id": "b",
-          "label": "2 + n"
+          "label": "2 × n"
         },
         {
           "id": "c",
-          "label": "n + n + n"
+          "label": "2 + n"
         }
       ],
-      "answer": "a",
-      "workedSolution": "2n means 2 equal groups of n, so it is n + n.",
+      "answer": "b",
+      "workedSolution": "The coefficient 2 means 2 equal groups of n. Multiplication notation is 2 × n.",
       "hintLadder": {
-        "L0": "Identify the terms containing the letter and the terms that are constants.",
-        "L1": "Like terms have the same letter part; collect their coefficients.",
-        "L2": "When a value is supplied, substitute it for every occurrence of the letter.",
-        "L3": "Keep constants separate and follow the order of operations.",
-        "L4": "Parallel example: 3x + 2x − 4 = 5x − 4; when x = 3, the value is 15 − 4 = 11."
+        "L0": "Identify what the coefficient tells you about equal groups.",
+        "L1": "The coefficient is the number multiplying the letter.",
+        "L2": "Read the multiplication or group-count relationship carefully.",
+        "L3": "Check that the selected statement represents the same total.",
+        "L4": "Parallel example: 4m means 4 groups of m."
       },
       "evaluator": {
         "type": "exact_choice",
-        "canonicalAnswer": "a",
+        "canonicalAnswer": "b",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "multiplication_as_repeated_addition"
+        "coefficient_as_addition_or_division"
       ],
       "representation": "symbolic expression and substitution",
       "difficulty": {
@@ -1578,37 +1578,37 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted independent verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — interpret a coefficient: Which repeated-addition statement is equivalent to 3a?",
+      "prompt": "Independent check — interpret multiplication notation: At the class project, there are 3 equal groups with x representing the number in each group. Which multiplication expression represents the total?",
       "options": [
         {
           "id": "a",
-          "label": "3 + a"
+          "label": "3 × a"
         },
         {
           "id": "b",
-          "label": "a + a + a + a"
+          "label": "3 + a"
         },
         {
           "id": "c",
-          "label": "a + a + a"
+          "label": "a ÷ 3"
         }
       ],
-      "answer": "c",
-      "workedSolution": "3a means 3 equal groups of a, so it is a + a + a.",
+      "answer": "a",
+      "workedSolution": "The coefficient 3 means 3 equal groups of a. Multiplication notation is 3 × a.",
       "hintLadder": {
-        "L0": "Identify the terms containing the letter and the terms that are constants.",
-        "L1": "Like terms have the same letter part; collect their coefficients.",
-        "L2": "When a value is supplied, substitute it for every occurrence of the letter.",
-        "L3": "Keep constants separate and follow the order of operations.",
-        "L4": "Parallel example: 3x + 2x − 4 = 5x − 4; when x = 3, the value is 15 − 4 = 11."
+        "L0": "Identify what the coefficient tells you about equal groups.",
+        "L1": "The coefficient is the number multiplying the letter.",
+        "L2": "Read the multiplication or group-count relationship carefully.",
+        "L3": "Check that the selected statement represents the same total.",
+        "L4": "Parallel example: 4m means 4 groups of m."
       },
       "evaluator": {
         "type": "exact_choice",
-        "canonicalAnswer": "c",
+        "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "multiplication_as_repeated_addition"
+        "coefficient_as_addition_or_division"
       ],
       "representation": "symbolic expression and substitution",
       "difficulty": {
@@ -1646,37 +1646,37 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted independent verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — interpret a coefficient: Which repeated-addition statement is equivalent to 4p?",
+      "prompt": "Independent check — interpret multiplication notation: At the recycling drive, there are 4 equal groups with x representing the number in each group. Which multiplication expression represents the total?",
       "options": [
         {
           "id": "a",
-          "label": "p + p + p + p + p"
+          "label": "4 + p"
         },
         {
           "id": "b",
-          "label": "p + p + p + p"
+          "label": "p ÷ 4"
         },
         {
           "id": "c",
-          "label": "4 + p"
+          "label": "4 × p"
         }
       ],
-      "answer": "b",
-      "workedSolution": "4p means 4 equal groups of p, so it is p + p + p + p.",
+      "answer": "c",
+      "workedSolution": "The coefficient 4 means 4 equal groups of p. Multiplication notation is 4 × p.",
       "hintLadder": {
-        "L0": "Identify the terms containing the letter and the terms that are constants.",
-        "L1": "Like terms have the same letter part; collect their coefficients.",
-        "L2": "When a value is supplied, substitute it for every occurrence of the letter.",
-        "L3": "Keep constants separate and follow the order of operations.",
-        "L4": "Parallel example: 3x + 2x − 4 = 5x − 4; when x = 3, the value is 15 − 4 = 11."
+        "L0": "Identify what the coefficient tells you about equal groups.",
+        "L1": "The coefficient is the number multiplying the letter.",
+        "L2": "Read the multiplication or group-count relationship carefully.",
+        "L3": "Check that the selected statement represents the same total.",
+        "L4": "Parallel example: 4m means 4 groups of m."
       },
       "evaluator": {
         "type": "exact_choice",
-        "canonicalAnswer": "b",
+        "canonicalAnswer": "c",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "multiplication_as_repeated_addition"
+        "coefficient_as_addition_or_division"
       ],
       "representation": "symbolic expression and substitution",
       "difficulty": {
@@ -4162,37 +4162,37 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — retrieve notation meaning: Recall the meaning of 10t. Which statement describes it?",
+      "prompt": "Retention recall — retrieve coefficient meaning: A school library diagram shows 10t. How many equal groups of t are represented?",
       "options": [
         {
           "id": "a",
-          "label": "t divided into 10 parts."
+          "label": "t"
         },
         {
           "id": "b",
-          "label": "10 equal groups of t."
+          "label": "10 + t"
         },
         {
           "id": "c",
-          "label": "10 added to t."
+          "label": "10"
         }
       ],
-      "answer": "b",
-      "workedSolution": "A coefficient tells how many equal groups of the letter there are: 10t means 10 groups of t.",
+      "answer": "c",
+      "workedSolution": "The coefficient tells the number of equal groups. In 10t, there are 10 groups of t.",
       "hintLadder": {
-        "L0": "Identify the terms containing the letter and the terms that are constants.",
-        "L1": "Like terms have the same letter part; collect their coefficients.",
-        "L2": "When a value is supplied, substitute it for every occurrence of the letter.",
-        "L3": "Keep constants separate and follow the order of operations.",
-        "L4": "Parallel example: 3x + 2x − 4 = 5x − 4; when x = 3, the value is 15 − 4 = 11."
+        "L0": "Identify what the coefficient tells you about equal groups.",
+        "L1": "The coefficient is the number multiplying the letter.",
+        "L2": "Read the multiplication or group-count relationship carefully.",
+        "L3": "Check that the selected statement represents the same total.",
+        "L4": "Parallel example: 4m means 4 groups of m."
       },
       "evaluator": {
         "type": "exact_choice",
-        "canonicalAnswer": "b",
+        "canonicalAnswer": "c",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "recall_coefficient_meaning"
+        "coefficient_group_count"
       ],
       "representation": "symbolic expression and substitution",
       "difficulty": {
@@ -4230,37 +4230,37 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — retrieve notation meaning: Recall the meaning of 2n. Which statement describes it?",
+      "prompt": "Retention recall — retrieve coefficient meaning: A sports club diagram shows 2n. How many equal groups of n are represented?",
       "options": [
         {
           "id": "a",
-          "label": "2 equal groups of n."
+          "label": "2 + n"
         },
         {
           "id": "b",
-          "label": "2 added to n."
+          "label": "2"
         },
         {
           "id": "c",
-          "label": "n divided into 2 parts."
+          "label": "n"
         }
       ],
-      "answer": "a",
-      "workedSolution": "A coefficient tells how many equal groups of the letter there are: 2n means 2 groups of n.",
+      "answer": "b",
+      "workedSolution": "The coefficient tells the number of equal groups. In 2n, there are 2 groups of n.",
       "hintLadder": {
-        "L0": "Identify the terms containing the letter and the terms that are constants.",
-        "L1": "Like terms have the same letter part; collect their coefficients.",
-        "L2": "When a value is supplied, substitute it for every occurrence of the letter.",
-        "L3": "Keep constants separate and follow the order of operations.",
-        "L4": "Parallel example: 3x + 2x − 4 = 5x − 4; when x = 3, the value is 15 − 4 = 11."
+        "L0": "Identify what the coefficient tells you about equal groups.",
+        "L1": "The coefficient is the number multiplying the letter.",
+        "L2": "Read the multiplication or group-count relationship carefully.",
+        "L3": "Check that the selected statement represents the same total.",
+        "L4": "Parallel example: 4m means 4 groups of m."
       },
       "evaluator": {
         "type": "exact_choice",
-        "canonicalAnswer": "a",
+        "canonicalAnswer": "b",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "recall_coefficient_meaning"
+        "coefficient_group_count"
       ],
       "representation": "symbolic expression and substitution",
       "difficulty": {
@@ -4298,37 +4298,37 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — retrieve notation meaning: Recall the meaning of 3a. Which statement describes it?",
+      "prompt": "Retention recall — retrieve coefficient meaning: A class project diagram shows 3a. How many equal groups of a are represented?",
       "options": [
         {
           "id": "a",
-          "label": "3 added to a."
+          "label": "3"
         },
         {
           "id": "b",
-          "label": "a divided into 3 parts."
+          "label": "a"
         },
         {
           "id": "c",
-          "label": "3 equal groups of a."
+          "label": "3 + a"
         }
       ],
-      "answer": "c",
-      "workedSolution": "A coefficient tells how many equal groups of the letter there are: 3a means 3 groups of a.",
+      "answer": "a",
+      "workedSolution": "The coefficient tells the number of equal groups. In 3a, there are 3 groups of a.",
       "hintLadder": {
-        "L0": "Identify the terms containing the letter and the terms that are constants.",
-        "L1": "Like terms have the same letter part; collect their coefficients.",
-        "L2": "When a value is supplied, substitute it for every occurrence of the letter.",
-        "L3": "Keep constants separate and follow the order of operations.",
-        "L4": "Parallel example: 3x + 2x − 4 = 5x − 4; when x = 3, the value is 15 − 4 = 11."
+        "L0": "Identify what the coefficient tells you about equal groups.",
+        "L1": "The coefficient is the number multiplying the letter.",
+        "L2": "Read the multiplication or group-count relationship carefully.",
+        "L3": "Check that the selected statement represents the same total.",
+        "L4": "Parallel example: 4m means 4 groups of m."
       },
       "evaluator": {
         "type": "exact_choice",
-        "canonicalAnswer": "c",
+        "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "recall_coefficient_meaning"
+        "coefficient_group_count"
       ],
       "representation": "symbolic expression and substitution",
       "difficulty": {
@@ -4366,37 +4366,37 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — retrieve notation meaning: Recall the meaning of 4p. Which statement describes it?",
+      "prompt": "Retention recall — retrieve coefficient meaning: A recycling drive diagram shows 4p. How many equal groups of p are represented?",
       "options": [
         {
           "id": "a",
-          "label": "p divided into 4 parts."
+          "label": "p"
         },
         {
           "id": "b",
-          "label": "4 equal groups of p."
+          "label": "4 + p"
         },
         {
           "id": "c",
-          "label": "4 added to p."
+          "label": "4"
         }
       ],
-      "answer": "b",
-      "workedSolution": "A coefficient tells how many equal groups of the letter there are: 4p means 4 groups of p.",
+      "answer": "c",
+      "workedSolution": "The coefficient tells the number of equal groups. In 4p, there are 4 groups of p.",
       "hintLadder": {
-        "L0": "Identify the terms containing the letter and the terms that are constants.",
-        "L1": "Like terms have the same letter part; collect their coefficients.",
-        "L2": "When a value is supplied, substitute it for every occurrence of the letter.",
-        "L3": "Keep constants separate and follow the order of operations.",
-        "L4": "Parallel example: 3x + 2x − 4 = 5x − 4; when x = 3, the value is 15 − 4 = 11."
+        "L0": "Identify what the coefficient tells you about equal groups.",
+        "L1": "The coefficient is the number multiplying the letter.",
+        "L2": "Read the multiplication or group-count relationship carefully.",
+        "L3": "Check that the selected statement represents the same total.",
+        "L4": "Parallel example: 4m means 4 groups of m."
       },
       "evaluator": {
         "type": "exact_choice",
-        "canonicalAnswer": "b",
+        "canonicalAnswer": "c",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "recall_coefficient_meaning"
+        "coefficient_group_count"
       ],
       "representation": "symbolic expression and substitution",
       "difficulty": {
