@@ -528,3 +528,13 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Explicitly limits testing to synthetic data and prohibits entering real child or other sensitive information.
 - Explains known simulation, curriculum, SLP and cloud-security limitations.
 - Does not create test accounts, publish a staging link or authorise external access.
+
+
+## 10.26 Firestore publication and cloud session guards (PR #51 in progress)
+
+- Student reads of public question records require explicit `quarantineStatus: none` for both document get and list.
+- Cloud session restoration validates session type, stage and lifecycle status combinations.
+- Invalid or cross-type session records are ignored rather than used to reconstruct UI state.
+- Static regression assertions cover Firestore publication and session-stage restrictions.
+
+**Boundary:** these are source and static-test improvements. Firestore Emulator tests, live authorization verification and approved rules deployment remain mandatory before friend testing against shared Firebase resources.

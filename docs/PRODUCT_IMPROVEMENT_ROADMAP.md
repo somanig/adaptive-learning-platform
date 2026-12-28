@@ -119,3 +119,6 @@ Each milestone update must state: shipped change, product outcome, PR/commit, ex
 
 
 **Friend-testing preparation (PR #48 in progress):** added a practical guide for invited adult testers covering the synthetic learner journey, workspace-specific checks, reliability checks, feedback reporting and privacy boundaries. The guide is staged documentation only; no external testing link or account has been created.
+
+
+**Private-beta P0 security and session safeguards (PR #51 in progress):** Firestore public question reads require explicit non-quarantine metadata for both get and list. Cloud session reads accept only documented session type/stage/status combinations, rejecting malformed or cross-type state. Static regression tests cover these rules. This is source-level validation only; Firestore Emulator authorization tests and approved deployment remain release gates.

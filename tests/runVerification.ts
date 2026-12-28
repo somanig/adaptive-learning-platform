@@ -20,6 +20,7 @@ import {
 } from '../src/lib/adaptiveEngine';
 import { checkHintForAnswerLeak, runSafetyPreScreen } from '../src/lib/aiTutor';
 import { checkPrerequisiteCycles } from '../src/lib/curriculumValidation';
+import { isRestorableLearningSessionRecord } from '../src/lib/learningSessionValidation';
 import { defaultQuestionRepository, QuestionRepository, type QuestionBankClientAdapter, type QuestionRepository as QuestionRepositoryType } from '../src/lib/questionRepository';
 import {
   evaluateDeterministicAnswer,
@@ -117,6 +118,17 @@ test('question lifecycle: publication status is derived safely from approval sta
     publicationStatus: 'unpublished_draft',
     isActive: false,
   });
+});
+
+test('cloud session restoration: only known type, stage and status combinations are accepted', () => {
+  assert.equal(isRestorableLearningSessionRecord('lesson', 'guided', 'paused'), true);
+  assert.equal(isRestorableLearningSessionRecord('lesson', 'transfer', 'active'), true);
+  assert.equal(isRestorableLearningSessionRecord('diagnostic', 'diag_targeted', 'paused'), true);
+  assert.equal(isRestorableLearningSessionRecord('diagnostic', 'guided', 'paused'), false);
+  assert.equal(isRestorableLearningSessionRecord('lesson', 'diag_targeted', 'paused'), false);
+  assert.equal(isRestorableLearningSessionRecord('unknown', 'guided', 'paused'), false);
+  assert.equal(isRestorableLearningSessionRecord('lesson', 'guided', 'deleted'), false);
+  assert.equal(isRestorableLearningSessionRecord('lesson', null, 'paused'), false);
 });
 
 // ---------------- 1. Deterministic Math Evaluator (WS03 §9.2) ----------------
