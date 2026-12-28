@@ -42,9 +42,6 @@ jobs:
       - name: Run application verification suite
         run: bun run test
 
-      - name: Validate question authoring draft batches
-        run: bun run question-bank:validate-drafts
-
       - name: Build frontend and server
         env:
           VITE_APP_ENV: staging
@@ -89,3 +86,6 @@ jobs:
 
       - name: Run Firestore rules emulator tests
         run: npx firebase emulators:exec --only firestore --project demo-adaptive-learning-rules "npx tsx --test tests/firestoreRules.test.mjs"
+
+      - name: Validate question authoring draft batches
+        run: bun run question-bank:validate-drafts
