@@ -4,17 +4,18 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx server.ts",
+    "dev": "tsx scripts/generate-p6-question-bank.ts && tsx server.ts",
     "dev:vite": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build && esbuild server.ts --bundle --platform=node --format=esm --packages=external --outfile=server.js",
+    "build": "tsx scripts/generate-p6-question-bank.ts && vite build && esbuild server.ts --bundle --platform=node --format=esm --packages=external --outfile=server.js",
     "start": "node server.js",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit",
-    "test": "tsx tests/runVerification.ts",
+    "lint": "tsx scripts/generate-p6-question-bank.ts && tsc --noEmit",
+    "test": "tsx scripts/generate-p6-question-bank.ts && tsx tests/runVerification.ts",
     "question-bank:migrate": "tsx scripts/migrate-question-bank.ts",
     "question-bank:validate-drafts": "tsx scripts/validate-question-bank-drafts.ts",
-    "firestore:check": "tsx scripts/check-firestore.ts"
+    "firestore:check": "tsx scripts/check-firestore.ts",
+    "question-bank:generate-p6": "tsx scripts/generate-p6-question-bank.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
