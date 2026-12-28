@@ -662,15 +662,9 @@ export function runRecommendationPipeline(
   const targetDifficultyBand =
     sessionCtx.preferredDifficultyBand ?? inferTargetDifficultyBand(p);
 
-  const shouldCheckPrerequisites =
-    Boolean(p) &&
-    (
-      p!.misconceptionTags.length > 0 ||
-      p!.status === 'evidence_gathering' ||
-      p!.status === 'developing_with_support' ||
-      p!.status === 'approaching_independent'
-    );
-  const bridgeObj = shouldCheckPrerequisites ? missingPrerequisiteFor(targetObj) : undefined;
+  // Do not advance past a prerequisite that still has unresolved learning evidence,
+  // even when the target objective itself has no misconception tag yet.
+  const bridgeObj = missingPrerequisiteFor(targetObj);
   if (bridgeObj) {
     const bridgeSelection = repo.selectQuestionForContextSync({
       level: bridgeObj.level,
