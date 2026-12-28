@@ -243,6 +243,7 @@ export default function App() {
       new QuestionRepository({
         adapter: createHttpQuestionBankAdapter({
           getAuthToken: async () => (auth.currentUser ? auth.currentUser.getIdToken() : null),
+          allowAnonymousEvaluationForTests: import.meta.env.VITE_E2E_ALLOW_ANONYMOUS_EVALUATION === 'true',
         }),
       }),
     [],
