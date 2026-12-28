@@ -728,3 +728,22 @@ Product-owner decision: per-question manual review is not feasible. Replace manu
 ## 10.43 P5–P6 question-bank coverage baseline — 28 December 2026
 
 Taxonomy-derived official target: P5 33 microtopics × 800 = 26,400; P6 23 microtopics × 800 = 18,400; combined 44,800. P6 now has 6,400 source drafts across eight completed Standard microtopics; 15 microtopics (12,000) remain. P5 curriculum seed lessons exist, but no P5 comprehensive authoring batches were found in the expected draft-bank locations checked; P5 26,400-question production remains open. Current published/eligible student-delivery count remains 43. Canonical conversion, automated validation/publication, exact/semantic duplicate checks, hint/safety checks and CI evidence are required before release. No blanket status flips or live database writes.
+
+ 
+## Integrated bug and release-gap review — 29 December 2026
+
+| Area | Finding | Status | Next action |
+|---|---|---|---|
+| Cloud browser infrastructure | Chromium was absent from the shared cloud test workflow; local installation did not help ChatGPT/AI Studio. | Fixed on PR #70; earlier exact-head run installed Chromium and passed desktop/mobile smoke tests. | Keep GitHub Actions as the shared browser runner; verify latest exact head. |
+| Draft prompt uniqueness | Purpose labels were counted as distinct even though they are stripped before student delivery. | Fixed in validator and P6 Standard authoring data on PR #70. | Retain the normalized learner-facing stem gate for all future banks. |
+| P6 Standard content | Eight of fourteen Standard microtopics now have 800 questions each. | Implemented; earlier exact-head validation passed 6,400/6,400, 0 blocked. | Six Standard and nine Foundation microtopics remain. |
+| Client/server objective parity | Eight generated P6 Standard objectives were client-visible but absent from server curriculum lookup. | Fixed on PR #70; generated metadata is written to both catalogs. | Keep the parity test and regenerate before tests/build. |
+| Cross-account learner state | Role/workspace and cloud profiles/sessions could survive an account transition or stale async load. | Fixed on PR #70 with UID filtering and transition-generation checks. | Retain regression tests; complete server-side ownership matrix. |
+| Workspace navigation | Signed-in non-privileged users could navigate to Reviewer/Admin surfaces. | Fixed on PR #70; navigation is role-filtered. | Verify all roles end-to-end after staging provisioning. |
+| Answer evaluation auth | Staging/production evaluation endpoint lacked verified identity enforcement. | Fixed in current PR #70 branch; local dev remains anonymous for synthetic testing. | Verify latest exact-head auth tests and production config. |
+| Bootstrap admin rules | Firestore rules hard-code one admin email while server uses environment configuration. | Open security gap. | Replace with server-provisioned admin marker/custom claim and test in emulator. |
+| Firestore delivery | 6,400 questions are generated into static fallback; no live Firestore migration has occurred. | Open. | Run migration dry-run, then emulator/staging round-trip; no live write without approval. |
+| Client bundle performance | Static P6 question fallback increases the browser bundle and triggers a large-chunk warning. | Open. | Move to Firestore-backed paged delivery and/or split lazy-loaded question bundles. |
+| P5/P6 curriculum coverage | Only eight P6 Standard microtopics are complete in PR #70. | Partial. | Complete six P6 Standard, nine P6 Foundation and P5 pathways. |
+| P1 draft assurance | P1 draft corpus is not covered by PR #70's current `--scope=p5-p6` validator run. | Open. | Run full-corpus validator and resolve any duplicate/answer/hint issues. |
+| Hosting and friend testing | No isolated staging deployment, public test URL or authorised friend pilot exists. | Open release blocker. | Resolve hosting/runtime, staging, privacy and safeguarding gates first. |
