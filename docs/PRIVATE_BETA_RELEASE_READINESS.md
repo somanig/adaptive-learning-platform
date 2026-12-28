@@ -245,3 +245,14 @@ The immediate target is a single known learner (family use), with a preference f
 5. Run the full browser journey against the deployed URL, then permit the one learner account.
 
 **Do not shortcut isolation by pointing a hosted child-facing build at the repository's existing development Firebase project.** Local laptop mode remains a fallback for synthetic owner testing, not a reason to skip the same authentication and data-minimisation checks.
+
+
+## 11. CI failure diagnosis and remediation — 28 December 2026
+
+The failed workflow logs were retrieved and inspected (rather than inferred from red status alone):
+
+- **PR #69 browser smoke test:** typecheck, application verification and production build passed; 10 of 11 browser tests passed. The remaining diagnostic-to-SLP journey timed out while seeking the neutral skip action for a question format for which the test had not tried the single generic input. A test-only fallback was added for the unambiguous single-input case on branch `feat/private-beta-server-env-final2`, commit `536f685418c5f4da27457dbfea202696e7b47e33`. This is a test correction, not proof of a fixed learner-facing defect; exact-head CI is pending.
+- **PR #66 verified evaluation:** the failure is a contract mismatch in security tests after the branch made answer evaluation require a verified sign-in. Existing tests still expected an anonymous evaluation to succeed and expected an unauthenticated adapter to report `endpoint_unavailable` rather than `auth_required`. The implementation must not be weakened to satisfy stale tests. Test correction remains outstanding; no merge approval.
+- **PR #40 publication safety:** typecheck failure came from a test fixture using unsupported quarantine value `quarantined`; the actual enum uses explicit states such as `quarantined_hint_leak`. Updated the fixture on branch `test/question-publication-safety-contract`, commit `f56a4b47c5e86977b1050389a9c125f66ace2c2e`. CI has not yet appeared for that commit at the time of this checkpoint.
+
+**Release rule:** no failed PR is merged on the strength of a guessed fix. Recheck exact-head CI, inspect the full learning journey, and preserve verified-auth and fail-closed publication behaviour.
