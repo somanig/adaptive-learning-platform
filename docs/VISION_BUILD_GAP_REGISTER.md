@@ -538,3 +538,13 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Static regression assertions cover Firestore publication and session-stage restrictions.
 
 **Boundary:** these are source and static-test improvements. Firestore Emulator tests, live authorization verification and approved rules deployment remain mandatory before friend testing against shared Firebase resources.
+
+
+## 10.30 Firebase environment isolation guard (PR #58 in progress)
+
+- Client Firebase config supports explicit development/staging/production selection.
+- Staging/production builds require complete explicit client config and cannot reuse the repository's development project ID.
+- Environment variables are documented as public client configuration; server credentials remain server-side.
+- Unit tests cover development fallback, separate staging config and invalid/incomplete config.
+
+**Boundary:** no staging Firebase project or credentials have been provisioned, no OAuth domains have been changed, and no rules have been deployed. Emulator authorization tests and isolated staging validation remain release blockers.
