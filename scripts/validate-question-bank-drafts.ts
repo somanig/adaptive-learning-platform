@@ -1,0 +1,106 @@
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { PUBLIC_STUDENT_SAFE_QUESTIONS } from '../src/data/curriculumCatalog';
+import { SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG } from '../src/data/mathTopicCatalog';
+
+const ROOT = join(process.cwd(), 'content', 'drafts', 'question-bank');
+const PURPOSES = ['guided_practice', 'independent_check', 'transfer', 'retention_check'] as const;
+const TARGET_PER_PURPOSE = 20;
+const publishedIds = new Set(PUBLIC_STUDENT_SAFE_QUESTIONS.map((question) => question.questionId));
+const taxonomy = new Map(SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.map((topic) => [topic.id, topic]));
+const seenIds = new Set<string>();
+const seenPrompts = new Set<string>();
+let filesChecked = 0;
+let questionsChecked = 0;
+
+function collectJsonFiles(directory: string): string[] {
+  return readdirSync(directory).flatMap((entry) => {
+    const fullPath = join(directory, entry);
+    return statSync(fullPath).isDirectory()
+      ? collectJsonFiles(fullPath)
+      : fullPath.endsWith('.json') ? [fullPath] : [];
+  });
+}
+
+function fail(file: string, message: string): never {
+  throw new Error(`QUESTION_DRAFT_VALIDATION_FAILED [${relative(process.cwd(), file)}]: ${message}`);
+}
+
+if (!statSync(ROOT).isDirectory()) {
+  throw new Error(`Question draft directory not found: ${ROOT}`);
+}
+
+for (const file of collectJsonFiles(ROOT)) {
+  filesChecked += 1;
+  let batch: any;
+  try {
+    batch = JSON.parse(readFileSync(file, 'utf8'));
+  } catch {
+    fail(file, 'Invalid JSON.');
+  }
+
+  if (batch.schemaVersion !== 'question-authoring-draft-v1') fail(file, 'Unsupported schemaVersion.');
+  if (!Array.isArray(batch.questions)) fail(file, 'questions must be an array.');
+  const target = batch.target;
+  if (!target || !Number.isInteger(target.internalDifficultyLevel) || target.internalDifficultyLevel < 1 || target.internalDifficultyLevel > 10) {
+    fail(file, 'target.internalDifficultyLevel must be an integer from 1 to 10.');
+  }
+  const topic = taxonomy.get(target.microTopicId);
+  if (!topic) fail(file, `Unknown microTopicId ${String(target.microTopicId)}.`);
+  if (batch.questions.length !== PURPOSES.length * TARGET_PER_PURPOSE) {
+    fail(file, `Expected ${PURPOSES.length * TARGET_PER_PURPOSE} questions; found ${batch.questions.length}.`);
+  }
+
+  const purposeCounts = Object.fromEntries(PURPOSES.map((purpose) => [purpose, 0])) as Record<(typeof PURPOSES)[number], number>;
+  for (const question of batch.questions) {
+    questionsChecked += 1;
+    if (!PURPOSES.includes(question.purpose)) fail(file, `Unsupported purpose on ${question.questionId}.`);
+    purposeCounts[question.purpose as (typeof PURPOSES)[number]] += 1;
+    if (question.microTopicId !== topic.id) fail(file, `Question ${question.questionId} has a mismatched microTopicId.`);
+    if (question.difficultyLevel !== target.internalDifficultyLevel) fail(file, `Question ${question.questionId} has a mismatched difficultyLevel.`);
+    const expectedBand = question.difficultyLevel <= 3 ? 'Basic' : question.difficultyLevel <= 7 ? 'Medium' : 'Expert';
+    if (question.studentFacingDifficulty !== expectedBand) fail(file, `Question ${question.questionId} has an incorrect student-facing band.`);
+    if (question.grade !== topic.grade || question.pathway !== topic.pathway) fail(file, `Question ${question.questionId} has a grade/pathway mismatch.`);
+    if (topic.officialTopicId && question.officialTopicId !== topic.officialTopicId) fail(file, `Question ${question.questionId} has an officialTopicId mismatch.`);
+    if (!question.questionId || seenIds.has(question.questionId) || publishedIds.has(question.questionId)) fail(file, `Duplicate or missing questionId: ${String(question.questionId)}.`);
+    seenIds.add(question.questionId);
+    const normalizedPrompt = String(question.prompt ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    if (!normalizedPrompt || seenPrompts.has(normalizedPrompt)) fail(file, `Duplicate or empty prompt: ${question.questionId}.`);
+    seenPrompts.add(normalizedPrompt);
+    if (!question.answer || !question.workedSolution || !question.format) fail(file, `Missing answer, worked solution or format on ${question.questionId}.`);
+    if (!question.evaluator || question.evaluator.type !== 'deterministic_numeric' || question.evaluator.canonicalAnswer !== String(question.answer)) {
+      fail(file, `Deterministic numeric evaluator mismatch on ${question.questionId}.`);
+    }
+    for (const hintLevel of ['L0', 'L1', 'L2', 'L3']) {
+      if (typeof question.hintLadder?.[hintLevel] !== 'string' || !question.hintLadder[hintLevel].trim()) {
+        fail(file, `Missing ${hintLevel} hint on ${question.questionId}.`);
+      }
+    }
+    if (question.publicationStatus !== 'unpublished_draft' || question.requiresHumanReview !== true) {
+      fail(file, `Question ${question.questionId} must remain unpublished and require human review.`);
+    }
+    if (question.curriculumReviewStatus !== 'pending' || question.mathematicsReviewStatus !== 'pending' || question.hintLeakReviewStatus !== 'pending') {
+      fail(file, `Question ${question.questionId} has an invalid review state.`);
+    }
+    if ((question.purpose === 'independent_check' || question.purpose === 'retention_check') &&
+        !String(question.studentHintPolicy).toLowerCase().includes('unassisted')) {
+      fail(file, `Question ${question.questionId} must start unassisted.`);
+    }
+  }
+
+  for (const purpose of PURPOSES) {
+    if (purposeCounts[purpose] !== TARGET_PER_PURPOSE) {
+      fail(file, `Purpose ${purpose} requires exactly ${TARGET_PER_PURPOSE} questions; found ${purposeCounts[purpose]}.`);
+    }
+  }
+}
+
+console.log(JSON.stringify({
+  status: 'PASS',
+  filesChecked,
+  questionsChecked,
+  minimumQuestionsPerPurpose: TARGET_PER_PURPOSE,
+  purposes: PURPOSES,
+  internalDifficultyLevels: 10,
+  studentFacingBands: ['Basic', 'Medium', 'Expert'],
+}, null, 2));
