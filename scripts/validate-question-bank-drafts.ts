@@ -31,7 +31,17 @@ if (!statSync(ROOT).isDirectory()) {
   throw new Error(`Question draft directory not found: ${ROOT}`);
 }
 
-for (const file of collectJsonFiles(ROOT)) {
+const requestedScope = process.argv.find((arg) => arg.startsWith('--scope='))?.slice('--scope='.length) ?? 'all';
+if (!['all', 'p5-p6'].includes(requestedScope)) {
+  throw new Error(`Unsupported question-bank validation scope: ${requestedScope}`);
+}
+const allFiles = collectJsonFiles(ROOT);
+const filesToValidate = requestedScope === 'p5-p6'
+  ? allFiles.filter((file) => /^(?:p5|p6|sg-math-p5|sg-math-p6)/i.test(relative(ROOT, file).replace(/\\/g, '/')))
+  : allFiles;
+console.log(`Validating ${requestedScope} question-bank scope: ${filesToValidate.length} files.`);
+
+for (const file of filesToValidate) {
   filesChecked += 1;
   let batch: any;
   try {
