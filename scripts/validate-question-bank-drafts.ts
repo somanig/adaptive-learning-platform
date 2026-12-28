@@ -74,8 +74,8 @@ for (const file of collectJsonFiles(ROOT)) {
     if (!question.questionId || seenIds.has(question.questionId) || publishedIds.has(question.questionId)) fail(file, `Duplicate or missing questionId: ${String(question.questionId)}.`);
     seenIds.add(question.questionId);
     const normalizedPrompt = String(question.prompt ?? '').toLowerCase().replace(/^(guided practice|independent check|transfer challenge|retention recall)\s*[—-]\s*/i, '').replace(/□/g, ' blank ').replace(/−/g, ' minus ').replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/[^a-z0-9]+/g, ' ').trim();
-    const promptScopeKey = `${topic.id}:${target.internalDifficultyLevel}:${question.purpose}:${normalizedPrompt}`;
-    if (!normalizedPrompt || seenPrompts.has(promptScopeKey)) fail(file, `Duplicate or empty prompt within ${topic.id} level ${target.internalDifficultyLevel} ${question.purpose}: ${question.questionId}.`);
+    const promptScopeKey = `${topic.id}:${question.purpose}:${normalizedPrompt}`;
+    if (!normalizedPrompt || seenPrompts.has(promptScopeKey)) fail(file, `Duplicate or empty prompt across ${topic.id} ${question.purpose} difficulty levels: ${question.questionId}.`);
     seenPrompts.add(promptScopeKey);
     if (!question.answer || !question.workedSolution || !question.format) fail(file, `Missing answer, worked solution or format on ${question.questionId}.`);
     const expectedEvaluatorType = question.format === 'single_choice' ? 'exact_choice' : question.format === 'fraction_input' ? 'deterministic_fraction' : 'deterministic_numeric';
