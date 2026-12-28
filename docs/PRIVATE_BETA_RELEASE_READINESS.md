@@ -160,3 +160,14 @@ The product is **not production-ready for real children** until independent priv
 
 
 **Client restoration guard (PR #46):** the client now ignores cloud sessions whose type, stage and status are not a recognised combination. Diagnostic sessions can restore only diagnostic stages; lesson sessions can restore only lesson stages. Pure validation tests cover valid and invalid combinations. This is a defensive guard, not proof of cross-device Firestore persistence.
+
+
+## Environment isolation implementation (PR #58 in progress)
+
+- Client Firebase configuration now supports explicit `VITE_APP_ENV` and `VITE_FIREBASE_*` overrides.
+- Development can continue using the repository's current Firebase config.
+- Staging and production require all client Firebase settings explicitly and reject the repository's development project ID.
+- `.env.example` documents that VITE-prefixed Firebase settings are public browser configuration, not secrets.
+- Unit tests cover development fallback, a separate staging project, missing values, invalid environment names and attempts to reuse the development project.
+
+**Still required:** create/approve a separate Firebase staging project, populate its public client config and server-side credentials securely, configure OAuth authorised domains, run Firestore Emulator tests, deploy reviewed rules to staging and verify isolation. No environment has been created or deployed by this change.
