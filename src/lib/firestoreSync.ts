@@ -205,14 +205,14 @@ export async function loadCloudProgressForProfile(
         maxHintLevelUsed: Math.min(4, Math.max(0, Number(d.maxHintLevelUsed ?? 0))) as 0 | 1 | 2 | 3 | 4,
         confidence: d.confidence === 'strong' || d.confidence === 'moderate' ? d.confidence : 'low',
         misconceptionTags: Array.isArray(d.misconceptionTags) ? d.misconceptionTags.slice(0, 12) : [],
-        criteria: { ...EMPTY_CRITERIA },
+        criteria: d.criteria && typeof d.criteria === 'object' ? { ...EMPTY_CRITERIA, ...d.criteria } : { ...EMPTY_CRITERIA },
         evidenceGroupIds: Array.isArray(d.evidenceGroupIds) ? d.evidenceGroupIds.slice(0, 20) : [],
         hasHistoricalDemonstration:
           typeof d.hasHistoricalDemonstration === 'boolean'
             ? d.hasHistoricalDemonstration
             : status === 'demonstrated_independently',
         lastObservedAt: updatedIso,
-        stateHistory: [],
+        stateHistory: Array.isArray(d.stateHistory) ? d.stateHistory.slice(-20) : [],
         updatedAt: updatedIso,
       };
     });
@@ -244,11 +244,24 @@ export async function saveCloudProgressAndAttempt(
       attempts: clampNumber(progress.attempts, 0, 5000),
       guidedCorrect: clampNumber(progress.guidedCorrect, 0, 5000),
       guidedTotal: clampNumber(progress.guidedTotal, 0, 5000),
+      distinctEvidenceGroups: clampNumber(progress.distinctEvidenceGroups, 0, 5000),
+      transferCorrect: clampNumber(progress.transferCorrect, 0, 5000),
+      transferTotal: clampNumber(progress.transferTotal, 0, 5000),
+      retentionCorrect: clampNumber(progress.retentionCorrect, 0, 5000),
+      retentionTotal: clampNumber(progress.retentionTotal, 0, 5000),
+      skippedCount: clampNumber(progress.skippedCount, 0, 5000),
+      maxHintLevelUsed: clampNumber(progress.maxHintLevelUsed, 0, 4),
       independentCorrect: clampNumber(progress.independentCorrect, 0, 5000),
       independentTotal: clampNumber(progress.independentTotal, 0, 5000),
       hintsUsed: clampNumber(progress.hintsUsed, 0, 10000),
       confidence: progress.confidence,
       misconceptionTags: progress.misconceptionTags.slice(0, 12),
+      criteria: progress.criteria ?? EMPTY_CRITERIA,
+      evidenceGroupIds: (progress.evidenceGroupIds ?? []).slice(-20),
+      hasHistoricalDemonstration: Boolean(progress.hasHistoricalDemonstration),
+      nextReviewDueAt: progress.nextReviewDueAt ?? null,
+      lastObservedAt: progress.lastObservedAt,
+      stateHistory: (progress.stateHistory ?? []).slice(-20),
       updatedAt: serverTimestamp(),
     });
   } catch (error) {
