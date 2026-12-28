@@ -1,0 +1,4951 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "batch_sg_math_p1_number_words_l03",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-28",
+  "target": {
+    "microTopicId": "sg-math-p1-number-words",
+    "internalDifficultyLevel": 3,
+    "studentFacingDifficulty": "Basic",
+    "questionsPerPurpose": 20,
+    "totalQuestions": 80,
+    "purposeCounts": {
+      "guided_practice": 20,
+      "independent_check": 20,
+      "transfer": 20,
+      "retention_check": 20
+    }
+  },
+  "editorialRules": {
+    "originalContentOnly": true,
+    "withinP1NumbersTo100Scope": true,
+    "useHyphenForCompoundNumberNames": true,
+    "doNotCopyTextbookExercises": true,
+    "distinctQuestionIds": true,
+    "countEachQuestionInOnePurposeOnly": true,
+    "validateAnswersAndHintsBeforePublication": true,
+    "hintsNotShownForIndependentOrRetention": true
+  },
+  "questions": [
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_01",
+      "variantFamilyId": "vf_p1_words_l03_gp_01",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 21?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-one"
+        },
+        {
+          "id": "b",
+          "label": "twentyone"
+        },
+        {
+          "id": "c",
+          "label": "twenty-two"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "21 is written as twenty-one, with a hyphen.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_02",
+      "variantFamilyId": "vf_p1_words_l03_gp_02",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 22?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-two"
+        },
+        {
+          "id": "b",
+          "label": "twentytwo"
+        },
+        {
+          "id": "c",
+          "label": "twenty-three"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "22 is written as twenty-two.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_03",
+      "variantFamilyId": "vf_p1_words_l03_gp_03",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 23?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-three"
+        },
+        {
+          "id": "b",
+          "label": "twentythree"
+        },
+        {
+          "id": "c",
+          "label": "twenty-four"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "23 is written as twenty-three.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_04",
+      "variantFamilyId": "vf_p1_words_l03_gp_04",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 24?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-four"
+        },
+        {
+          "id": "b",
+          "label": "twentyfour"
+        },
+        {
+          "id": "c",
+          "label": "twenty-five"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "24 is written as twenty-four.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_05",
+      "variantFamilyId": "vf_p1_words_l03_gp_05",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 25?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-five"
+        },
+        {
+          "id": "b",
+          "label": "twentyfive"
+        },
+        {
+          "id": "c",
+          "label": "twenty-six"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "25 is written as twenty-five.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_06",
+      "variantFamilyId": "vf_p1_words_l03_gp_06",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 26?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-six"
+        },
+        {
+          "id": "b",
+          "label": "twentysix"
+        },
+        {
+          "id": "c",
+          "label": "twenty-seven"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "26 is written as twenty-six.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_07",
+      "variantFamilyId": "vf_p1_words_l03_gp_07",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 27?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-seven"
+        },
+        {
+          "id": "b",
+          "label": "twentyseven"
+        },
+        {
+          "id": "c",
+          "label": "twenty-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "27 is written as twenty-seven.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_08",
+      "variantFamilyId": "vf_p1_words_l03_gp_08",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 28?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-eight"
+        },
+        {
+          "id": "b",
+          "label": "twentyeight"
+        },
+        {
+          "id": "c",
+          "label": "twenty-nine"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "28 is written as twenty-eight.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_09",
+      "variantFamilyId": "vf_p1_words_l03_gp_09",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 29?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-nine"
+        },
+        {
+          "id": "b",
+          "label": "twentynine"
+        },
+        {
+          "id": "c",
+          "label": "twenty-ten"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "29 is written as twenty-nine.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_10",
+      "variantFamilyId": "vf_p1_words_l03_gp_10",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 30?",
+      "options": [
+        {
+          "id": "a",
+          "label": "thirty"
+        },
+        {
+          "id": "b",
+          "label": "threety"
+        },
+        {
+          "id": "c",
+          "label": "thirteen"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "30 is written as thirty.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_11",
+      "variantFamilyId": "vf_p1_words_l03_gp_11",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A number-word card says “twenty-one”. What numeral belongs on the card?",
+      "options": [],
+      "answer": "21",
+      "workedSolution": "Twenty-one is written as 21.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "21",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_12",
+      "variantFamilyId": "vf_p1_words_l03_gp_12",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A number-word card says “twenty-two”. What numeral belongs on the card?",
+      "options": [],
+      "answer": "22",
+      "workedSolution": "Twenty-two is written as 22.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "22",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_13",
+      "variantFamilyId": "vf_p1_words_l03_gp_13",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A label reads “twenty-three”. Write the matching numeral.",
+      "options": [],
+      "answer": "23",
+      "workedSolution": "Twenty-three is written as 23.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "23",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_14",
+      "variantFamilyId": "vf_p1_words_l03_gp_14",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A label reads “twenty-four”. Write the matching numeral.",
+      "options": [],
+      "answer": "24",
+      "workedSolution": "Twenty-four is written as 24.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "24",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_15",
+      "variantFamilyId": "vf_p1_words_l03_gp_15",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A card says “twenty-five”. What numeral should be written?",
+      "options": [],
+      "answer": "25",
+      "workedSolution": "Twenty-five is written as 25.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "25",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_16",
+      "variantFamilyId": "vf_p1_words_l03_gp_16",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A number-word card says “twenty-six”. What numeral belongs on the card?",
+      "options": [],
+      "answer": "26",
+      "workedSolution": "Twenty-six is written as 26.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "26",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_17",
+      "variantFamilyId": "vf_p1_words_l03_gp_17",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A label reads “twenty-seven”. Write the matching numeral.",
+      "options": [],
+      "answer": "27",
+      "workedSolution": "Twenty-seven is written as 27.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "27",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_18",
+      "variantFamilyId": "vf_p1_words_l03_gp_18",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A card says “twenty-eight”. What numeral should be written?",
+      "options": [],
+      "answer": "28",
+      "workedSolution": "Twenty-eight is written as 28.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "28",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_19",
+      "variantFamilyId": "vf_p1_words_l03_gp_19",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A number-word card says “twenty-nine”. What numeral belongs on the card?",
+      "options": [],
+      "answer": "29",
+      "workedSolution": "Twenty-nine is written as 29.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "29",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_gp_20",
+      "variantFamilyId": "vf_p1_words_l03_gp_20",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A label reads “thirty”. Write the matching numeral.",
+      "options": [],
+      "answer": "30",
+      "workedSolution": "Thirty is written as 30.",
+      "hintLadder": {
+        "L0": "Read the tens word first, then the ones word.",
+        "L1": "Compound numbers from twenty-one to ninety-nine use a hyphen.",
+        "L2": "Match the complete hyphenated name to the numeral.",
+        "L3": "Check the tens and ones in the number name."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "30",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_01",
+      "variantFamilyId": "vf_p1_words_l03_ic_01",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which number word matches 24?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-four"
+        },
+        {
+          "id": "b",
+          "label": "twentyfour"
+        },
+        {
+          "id": "c",
+          "label": "twenty-five"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "24 is written as twenty-four.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_02",
+      "variantFamilyId": "vf_p1_words_l03_ic_02",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “twenty-one”.",
+      "options": [],
+      "answer": "21",
+      "workedSolution": "Twenty-one is written as 21.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "21",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_03",
+      "variantFamilyId": "vf_p1_words_l03_ic_03",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 22?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-two"
+        },
+        {
+          "id": "b",
+          "label": "twentytwo"
+        },
+        {
+          "id": "c",
+          "label": "twenty too"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct spelling is twenty-two, with a hyphen.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_04",
+      "variantFamilyId": "vf_p1_words_l03_ic_04",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches “twenty-three”? ",
+      "options": [],
+      "answer": "23",
+      "workedSolution": "Twenty-three is written as 23.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "23",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_05",
+      "variantFamilyId": "vf_p1_words_l03_ic_05",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling is correct for 25?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-five"
+        },
+        {
+          "id": "b",
+          "label": "twentyfive"
+        },
+        {
+          "id": "c",
+          "label": "twenty-fiv"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct spelling is twenty-five.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_06",
+      "variantFamilyId": "vf_p1_words_l03_ic_06",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “twenty-six”.",
+      "options": [],
+      "answer": "26",
+      "workedSolution": "Twenty-six is written as 26.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "26",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_07",
+      "variantFamilyId": "vf_p1_words_l03_ic_07",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word matches the numeral 27?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-seven"
+        },
+        {
+          "id": "b",
+          "label": "twentyseven"
+        },
+        {
+          "id": "c",
+          "label": "twenty-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "27 is named twenty-seven.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_08",
+      "variantFamilyId": "vf_p1_words_l03_ic_08",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches “twenty-eight”? ",
+      "options": [],
+      "answer": "28",
+      "workedSolution": "Twenty-eight is written as 28.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "28",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_09",
+      "variantFamilyId": "vf_p1_words_l03_ic_09",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which number word names 29?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-nine"
+        },
+        {
+          "id": "b",
+          "label": "twentynine"
+        },
+        {
+          "id": "c",
+          "label": "twenty-ten"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "29 is written as twenty-nine.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_10",
+      "variantFamilyId": "vf_p1_words_l03_ic_10",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “thirty”.",
+      "options": [],
+      "answer": "30",
+      "workedSolution": "Thirty is written as 30.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "30",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_11",
+      "variantFamilyId": "vf_p1_words_l03_ic_11",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling is correct for the number 23?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-three"
+        },
+        {
+          "id": "b",
+          "label": "twentythree"
+        },
+        {
+          "id": "c",
+          "label": "twenty tree"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The number 23 is spelled twenty-three.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_12",
+      "variantFamilyId": "vf_p1_words_l03_ic_12",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches “twenty-four”? ",
+      "options": [],
+      "answer": "24",
+      "workedSolution": "Twenty-four is written as 24.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "24",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_13",
+      "variantFamilyId": "vf_p1_words_l03_ic_13",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word names 26?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-six"
+        },
+        {
+          "id": "b",
+          "label": "twentysix"
+        },
+        {
+          "id": "c",
+          "label": "twenty-sixty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "26 is written as twenty-six.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_14",
+      "variantFamilyId": "vf_p1_words_l03_ic_14",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “twenty-five”.",
+      "options": [],
+      "answer": "25",
+      "workedSolution": "Twenty-five is written as 25.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "25",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_15",
+      "variantFamilyId": "vf_p1_words_l03_ic_15",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 28?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-eight"
+        },
+        {
+          "id": "b",
+          "label": "twentyeight"
+        },
+        {
+          "id": "c",
+          "label": "twenty-eigth"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The number 28 is spelled twenty-eight.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_16",
+      "variantFamilyId": "vf_p1_words_l03_ic_16",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches “twenty-seven”? ",
+      "options": [],
+      "answer": "27",
+      "workedSolution": "Twenty-seven is written as 27.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "27",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_17",
+      "variantFamilyId": "vf_p1_words_l03_ic_17",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word matches the numeral 21?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-one"
+        },
+        {
+          "id": "b",
+          "label": "twentyone"
+        },
+        {
+          "id": "c",
+          "label": "twenty-two"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "21 is written as twenty-one.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_18",
+      "variantFamilyId": "vf_p1_words_l03_ic_18",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “twenty-nine”.",
+      "options": [],
+      "answer": "29",
+      "workedSolution": "Twenty-nine is written as 29.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "29",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_19",
+      "variantFamilyId": "vf_p1_words_l03_ic_19",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 30?",
+      "options": [
+        {
+          "id": "a",
+          "label": "thirty"
+        },
+        {
+          "id": "b",
+          "label": "threety"
+        },
+        {
+          "id": "c",
+          "label": "thirteen"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "30 is spelled thirty.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_ic_20",
+      "variantFamilyId": "vf_p1_words_l03_ic_20",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches “twenty-two”? ",
+      "options": [],
+      "answer": "22",
+      "workedSolution": "Twenty-two is written as 22.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "22",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_01",
+      "variantFamilyId": "vf_p1_words_l03_tr_01",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A game card spells the score as “twenty-four”. What numeral should be printed?",
+      "options": [],
+      "answer": "24",
+      "workedSolution": "Twenty-four is written as 24.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "24",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_02",
+      "variantFamilyId": "vf_p1_words_l03_tr_02",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A library label shows 22. Which word should be printed beside it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-two"
+        },
+        {
+          "id": "b",
+          "label": "twentytwo"
+        },
+        {
+          "id": "c",
+          "label": "twenty-three"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "22 is named twenty-two.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_03",
+      "variantFamilyId": "vf_p1_words_l03_tr_03",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A scoreboard spells the score as “twenty-eight”. What numeral is the score?",
+      "options": [],
+      "answer": "28",
+      "workedSolution": "Twenty-eight is written as 28.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "28",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_04",
+      "variantFamilyId": "vf_p1_words_l03_tr_04",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A classroom card shows 25. Which word belongs on the card?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-five"
+        },
+        {
+          "id": "b",
+          "label": "twentyfive"
+        },
+        {
+          "id": "c",
+          "label": "twenty-six"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "25 is named twenty-five.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_05",
+      "variantFamilyId": "vf_p1_words_l03_tr_05",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A page number is written as “twenty-seven”. What numeral is the page number?",
+      "options": [],
+      "answer": "27",
+      "workedSolution": "Twenty-seven is written as 27.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "27",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_06",
+      "variantFamilyId": "vf_p1_words_l03_tr_06",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A toy box label has the numeral 23. Which word matches it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-three"
+        },
+        {
+          "id": "b",
+          "label": "twentythree"
+        },
+        {
+          "id": "c",
+          "label": "twenty-four"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "23 is named twenty-three.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_07",
+      "variantFamilyId": "vf_p1_words_l03_tr_07",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A team badge says “twenty-one”. What numeral should be on the badge?",
+      "options": [],
+      "answer": "21",
+      "workedSolution": "Twenty-one is written as 21.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "21",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_08",
+      "variantFamilyId": "vf_p1_words_l03_tr_08",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A shelf marker shows 29. Which word label is correct?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-nine"
+        },
+        {
+          "id": "b",
+          "label": "twentynine"
+        },
+        {
+          "id": "c",
+          "label": "twenty-ten"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "29 is named twenty-nine.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_09",
+      "variantFamilyId": "vf_p1_words_l03_tr_09",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A bus ticket prints the word “twenty-two”. What numeral is on the ticket?",
+      "options": [],
+      "answer": "22",
+      "workedSolution": "Twenty-two is written as 22.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "22",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_10",
+      "variantFamilyId": "vf_p1_words_l03_tr_10",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A classroom chart shows 26. Which word should be written under it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-six"
+        },
+        {
+          "id": "b",
+          "label": "twentysix"
+        },
+        {
+          "id": "c",
+          "label": "twenty-seven"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "26 is named twenty-six.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_11",
+      "variantFamilyId": "vf_p1_words_l03_tr_11",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A team has a card marked “thirty”. What numeral is on the card?",
+      "options": [],
+      "answer": "30",
+      "workedSolution": "Thirty is written as 30.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "30",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_12",
+      "variantFamilyId": "vf_p1_words_l03_tr_12",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A picture label has the numeral 28. Which word should be used?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-eight"
+        },
+        {
+          "id": "b",
+          "label": "twentyeight"
+        },
+        {
+          "id": "c",
+          "label": "twenty-nine"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "28 is named twenty-eight.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_13",
+      "variantFamilyId": "vf_p1_words_l03_tr_13",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A page marker says “twenty-three”. What numeral should be shown?",
+      "options": [],
+      "answer": "23",
+      "workedSolution": "Twenty-three is written as 23.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "23",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_14",
+      "variantFamilyId": "vf_p1_words_l03_tr_14",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A shop shelf tag shows 24. Which word label matches it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-four"
+        },
+        {
+          "id": "b",
+          "label": "twentyfour"
+        },
+        {
+          "id": "c",
+          "label": "twenty-five"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "24 is named twenty-four.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_15",
+      "variantFamilyId": "vf_p1_words_l03_tr_15",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A score is written as “twenty-five”. What numeral should appear on the screen?",
+      "options": [],
+      "answer": "25",
+      "workedSolution": "Twenty-five is written as 25.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "25",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_16",
+      "variantFamilyId": "vf_p1_words_l03_tr_16",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A box has a label with 27. Which word belongs beside it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-seven"
+        },
+        {
+          "id": "b",
+          "label": "twentyseven"
+        },
+        {
+          "id": "c",
+          "label": "twenty-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "27 is named twenty-seven.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_17",
+      "variantFamilyId": "vf_p1_words_l03_tr_17",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A classroom poster spells the number as “twenty-nine”. What numeral is shown?",
+      "options": [],
+      "answer": "29",
+      "workedSolution": "Twenty-nine is written as 29.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "29",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_18",
+      "variantFamilyId": "vf_p1_words_l03_tr_18",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A game token has 21 printed on it. Which word names the token?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-one"
+        },
+        {
+          "id": "b",
+          "label": "twentyone"
+        },
+        {
+          "id": "c",
+          "label": "twenty-two"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "21 is named twenty-one.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_19",
+      "variantFamilyId": "vf_p1_words_l03_tr_19",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A book sticker says “twenty-six”. What numeral should be on the sticker?",
+      "options": [],
+      "answer": "26",
+      "workedSolution": "Twenty-six is written as 26.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "26",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_tr_20",
+      "variantFamilyId": "vf_p1_words_l03_tr_20",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A picture card shows 30. Which number word matches it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "thirty"
+        },
+        {
+          "id": "b",
+          "label": "threety"
+        },
+        {
+          "id": "c",
+          "label": "thirteen"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "30 is named thirty.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_01",
+      "variantFamilyId": "vf_p1_words_l03_rc_01",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card says “twenty-eight”. Write its numeral.",
+      "options": [],
+      "answer": "28",
+      "workedSolution": "Twenty-eight is written as 28.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "28",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_02",
+      "variantFamilyId": "vf_p1_words_l03_rc_02",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 25?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-five"
+        },
+        {
+          "id": "b",
+          "label": "twentyfive"
+        },
+        {
+          "id": "c",
+          "label": "twenty-six"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "25 is written as twenty-five.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_03",
+      "variantFamilyId": "vf_p1_words_l03_rc_03",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A number-word label says “twenty-two”. What numeral does it name?",
+      "options": [],
+      "answer": "22",
+      "workedSolution": "Twenty-two is written as 22.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "22",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_04",
+      "variantFamilyId": "vf_p1_words_l03_rc_04",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 23?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-three"
+        },
+        {
+          "id": "b",
+          "label": "twentythree"
+        },
+        {
+          "id": "c",
+          "label": "twenty tree"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct spelling is twenty-three.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_05",
+      "variantFamilyId": "vf_p1_words_l03_rc_05",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “twenty-one”.",
+      "options": [],
+      "answer": "21",
+      "workedSolution": "Twenty-one is written as 21.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "21",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_06",
+      "variantFamilyId": "vf_p1_words_l03_rc_06",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 29?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-nine"
+        },
+        {
+          "id": "b",
+          "label": "twentynine"
+        },
+        {
+          "id": "c",
+          "label": "twenty-ten"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "29 is named twenty-nine.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_07",
+      "variantFamilyId": "vf_p1_words_l03_rc_07",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A card says “twenty-seven”. What numeral should be written?",
+      "options": [],
+      "answer": "27",
+      "workedSolution": "Twenty-seven is written as 27.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "27",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_08",
+      "variantFamilyId": "vf_p1_words_l03_rc_08",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word matches the numeral 24?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-four"
+        },
+        {
+          "id": "b",
+          "label": "twentyfour"
+        },
+        {
+          "id": "c",
+          "label": "twenty-five"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "24 is named twenty-four.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_09",
+      "variantFamilyId": "vf_p1_words_l03_rc_09",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “thirty”.",
+      "options": [],
+      "answer": "30",
+      "workedSolution": "Thirty is written as 30.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "30",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_10",
+      "variantFamilyId": "vf_p1_words_l03_rc_10",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling names 28?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-eight"
+        },
+        {
+          "id": "b",
+          "label": "twentyeight"
+        },
+        {
+          "id": "c",
+          "label": "twenty-eigth"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The number 28 is spelled twenty-eight.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_11",
+      "variantFamilyId": "vf_p1_words_l03_rc_11",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A label says “twenty-six”. What numeral is it?",
+      "options": [],
+      "answer": "26",
+      "workedSolution": "Twenty-six is written as 26.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "26",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_12",
+      "variantFamilyId": "vf_p1_words_l03_rc_12",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word matches 22?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-two"
+        },
+        {
+          "id": "b",
+          "label": "twentytwo"
+        },
+        {
+          "id": "c",
+          "label": "twenty-three"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "22 is named twenty-two.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_13",
+      "variantFamilyId": "vf_p1_words_l03_rc_13",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “twenty-five”.",
+      "options": [],
+      "answer": "25",
+      "workedSolution": "Twenty-five is written as 25.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "25",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_14",
+      "variantFamilyId": "vf_p1_words_l03_rc_14",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 27?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-seven"
+        },
+        {
+          "id": "b",
+          "label": "twentyseven"
+        },
+        {
+          "id": "c",
+          "label": "twenty-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "27 is named twenty-seven.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_15",
+      "variantFamilyId": "vf_p1_words_l03_rc_15",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A card spells “twenty-three”. What numeral is represented?",
+      "options": [],
+      "answer": "23",
+      "workedSolution": "Twenty-three is written as 23.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "23",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_16",
+      "variantFamilyId": "vf_p1_words_l03_rc_16",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 26?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-six"
+        },
+        {
+          "id": "b",
+          "label": "twentysix"
+        },
+        {
+          "id": "c",
+          "label": "twenty-sixty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The number 26 is spelled twenty-six.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_17",
+      "variantFamilyId": "vf_p1_words_l03_rc_17",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “twenty-nine”.",
+      "options": [],
+      "answer": "29",
+      "workedSolution": "Twenty-nine is written as 29.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "29",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_18",
+      "variantFamilyId": "vf_p1_words_l03_rc_18",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word matches the numeral 21?",
+      "options": [
+        {
+          "id": "a",
+          "label": "twenty-one"
+        },
+        {
+          "id": "b",
+          "label": "twentyone"
+        },
+        {
+          "id": "c",
+          "label": "twenty-two"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "21 is named twenty-one.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_19",
+      "variantFamilyId": "vf_p1_words_l03_rc_19",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A label says “twenty-four”. Write its numeral.",
+      "options": [],
+      "answer": "24",
+      "workedSolution": "Twenty-four is written as 24.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "24",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a compound number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 3: reads and writes twenty-one to thirty, with explicit hyphenation and numeral-word matching.",
+      "questionId": "draft_p1_words_l03_rc_20",
+      "variantFamilyId": "vf_p1_words_l03_rc_20",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word matches the numeral 30?",
+      "options": [
+        {
+          "id": "a",
+          "label": "thirty"
+        },
+        {
+          "id": "b",
+          "label": "threety"
+        },
+        {
+          "id": "c",
+          "label": "thirteen"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "30 is named thirty.",
+      "hintLadder": {
+        "L0": "Read the complete compound number name.",
+        "L1": "Check the tens word and the ones word.",
+        "L2": "Use the hyphenated number name to identify the numeral or choose the correct spelling.",
+        "L3": "Check that the word names the intended number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "compound_number_word"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects a correct hyphenated compound number name.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}
