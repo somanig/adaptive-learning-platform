@@ -1150,7 +1150,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "single_choice",
-      "prompt": "Guided practice — identify the correct reverse method: A pupil knows that 120 represents 40% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Guided practice — a walking trail is 120 metres long so far, which is 40% of the full route. Which method finds the full route length?",
       "options": [
         {
           "id": "c",
@@ -1166,7 +1166,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "40% is 40/100 of the whole. Therefore the whole is 120 ÷ (40/100) = 120 × 100 ÷ 40 = 300.",
+      "workedSolution": "120 metres represents 40% of the route. The whole is 120 ÷ (40/100) = 120 × 100 ÷ 40 = 300 metres.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1217,7 +1217,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may cue the learner to identify the known part and convert the percentage into a fraction of 100.",
       "format": "single_choice",
-      "prompt": "Guided practice — identify the correct reverse method: A pupil knows that 360 represents 60% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Guided practice — a water tank contains 360 litres, which is 60% of its capacity. Which method finds the full capacity?",
       "options": [
         {
           "id": "c",
@@ -1233,7 +1233,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "60% is 60/100 of the whole. Therefore the whole is 360 ÷ (60/100) = 360 × 100 ÷ 60 = 600.",
+      "workedSolution": "360 litres represents 60% of the tank. The capacity is 360 ÷ (60/100) = 360 × 100 ÷ 60 = 600 litres.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2346,7 +2346,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — identify the correct reverse method: A pupil knows that 120 represents 40% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Independent check — a school has planted 120 seedlings, representing 40% of its planting target. Which method finds the full target?",
       "options": [
         {
           "id": "c",
@@ -2362,7 +2362,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "40% is 40/100 of the whole. Therefore the whole is 120 ÷ (40/100) = 120 × 100 ÷ 40 = 300.",
+      "workedSolution": "120 seedlings represents 40% of the target. The whole is 120 ÷ (40/100) = 120 × 100 ÷ 40 = 300 seedlings.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2413,7 +2413,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Independent check — identify the correct reverse method: A pupil knows that 360 represents 60% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Independent check — a library has catalogued 360 books, representing 60% of its collection. Which method finds the total collection size?",
       "options": [
         {
           "id": "c",
@@ -2429,7 +2429,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "60% is 60/100 of the whole. Therefore the whole is 360 ÷ (60/100) = 360 × 100 ÷ 60 = 600.",
+      "workedSolution": "360 books represents 60% of the collection. The total is 360 ÷ (60/100) = 360 × 100 ÷ 60 = 600 books.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3542,7 +3542,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — identify the correct reverse method: A pupil knows that 120 represents 40% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Transfer challenge — a cyclist has completed 120 kilometres, representing 40% of a planned journey. Which method finds the full journey distance?",
       "options": [
         {
           "id": "c",
@@ -3558,7 +3558,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "40% is 40/100 of the whole. Therefore the whole is 120 ÷ (40/100) = 120 × 100 ÷ 40 = 300.",
+      "workedSolution": "120 kilometres represents 40% of the journey. The full distance is 120 ÷ (40/100) = 120 × 100 ÷ 40 = 300 kilometres.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3609,7 +3609,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "single_choice",
-      "prompt": "Transfer challenge — identify the correct reverse method: A pupil knows that 360 represents 60% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Transfer challenge — a venue has sold 360 tickets, representing 60% of its capacity. Which method finds the full capacity?",
       "options": [
         {
           "id": "c",
@@ -3625,7 +3625,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "60% is 60/100 of the whole. Therefore the whole is 360 ÷ (60/100) = 360 × 100 ÷ 60 = 600.",
+      "workedSolution": "360 tickets represents 60% of capacity. The full capacity is 360 ÷ (60/100) = 360 × 100 ÷ 60 = 600 tickets.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4738,7 +4738,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — identify the correct reverse method: A pupil knows that 120 represents 40% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Retention recall — a class earned 120 points, which is 40% of the maximum score. Which method finds the maximum score?",
       "options": [
         {
           "id": "c",
@@ -4754,7 +4754,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "40% is 40/100 of the whole. Therefore the whole is 120 ÷ (40/100) = 120 × 100 ÷ 40 = 300.",
+      "workedSolution": "120 points represents 40% of the maximum. The maximum is 120 ÷ (40/100) = 120 × 100 ÷ 40 = 300 points.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -4805,7 +4805,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Retention recall — identify the correct reverse method: A pupil knows that 360 represents 60% of a whole. Which method correctly recovers the whole?",
+      "prompt": "Retention recall — a garden has 360 plants, which is 60% of its planned total. Which method finds the full target?",
       "options": [
         {
           "id": "c",
@@ -4821,7 +4821,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "60% is 60/100 of the whole. Therefore the whole is 360 ÷ (60/100) = 360 × 100 ÷ 60 = 600.",
+      "workedSolution": "360 plants represents 60% of the target. The full target is 360 ÷ (60/100) = 360 × 100 ÷ 60 = 600 plants.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
