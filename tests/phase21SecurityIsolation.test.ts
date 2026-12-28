@@ -550,6 +550,7 @@ test('5. Firestore-backed questionBankConfidential evaluates accurately and hide
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        Authorization: `Bearer ${studentToken}`,
       },
       body: JSON.stringify({ questionId: 'p1_nb_i1', rawInput: sentinelEq, isSkipped: false }),
     });
@@ -574,6 +575,33 @@ test('5. Firestore-backed questionBankConfidential evaluates accurately and hide
     });
     assert.equal(tooLong.status, 400);
   });
+
+  // Production/staging answer evaluation requires a verified Firebase identity.
+  const productionApp = createServerApp({
+    env: { ...TEST_ENV, isProduction: true },
+    apiOptions: {
+      authMiddleware: makeStudentAuthMiddleware(studentToken),
+      questionBankStore: fsStore,
+    },
+  });
+  await withServer(productionApp, async (baseUrl) => {
+    const anonymousEvaluation = await fetch(`${baseUrl}/api/question-bank/evaluate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ questionId: 'p1_nb_i1', rawInput: sentinelEq, isSkipped: false }),
+    });
+    assert.equal(anonymousEvaluation.status, 401);
+
+    const authenticatedEvaluation = await fetch(`${baseUrl}/api/question-bank/evaluate`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${studentToken}`,
+      },
+      body: JSON.stringify({ questionId: 'p1_nb_i1', rawInput: sentinelEq, isSkipped: false }),
+    });
+    assert.equal(authenticatedEvaluation.status, 200);
+  });
 });
 
 // 6. Unavailable server evaluator never fabricates verdicts or pollutes SLP evidence
@@ -592,7 +620,7 @@ test('6. offline / unauthenticated / failed evaluation returns unavailable and l
   assert.equal(resA.verified, false);
   assert.equal(resA.correctOptionId, null);
 
-  // Case B: HTTP adapter must attempt server evaluation without a sign-in token
+  // Case B: HTTP adapter must fail closed without a verified sign-in token
   const noTokenAdapter = createHttpQuestionBankAdapter({
     baseUrl: 'http://127.0.0.1:1/api/question-bank',
     getAuthToken: () => null,
@@ -605,7 +633,7 @@ test('6. offline / unauthenticated / failed evaluation returns unavailable and l
   });
   assert.equal(resB.outcome, 'unavailable');
   assert.equal(resB.verified, false);
-  assert.equal(resB.unavailableReason, 'endpoint_unavailable');
+  assert.equal(resB.unavailableReason, 'auth_required');
 
   // Case C: HTTP adapter receiving 503 Service Unavailable
   const err503Adapter = createHttpQuestionBankAdapter({
