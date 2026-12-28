@@ -11,6 +11,7 @@ import { DEFAULT_ADAPTIVE_CONFIG } from '../src/data/syntheticSeeds';
 import {
   evaluateEvidenceCriteria,
   runRecommendationPipeline,
+  studentFacingStateLabel,
   updateObjectiveLearningState,
 } from '../src/lib/adaptiveEngine';
 import { checkHintForAnswerLeak, runSafetyPreScreen } from '../src/lib/aiTutor';
@@ -189,6 +190,11 @@ test('safety: distress phrasing halts tutoring with calm trusted-adult message',
 });
 
 // ---------------- 4. WS02 8-State Transitions ----------------
+test('slp: student-facing progress copy does not expose internal mastery labels', () => {
+  assert.equal(studentFacingStateLabel('demonstrated_independently'), 'Great progress');
+  assert.notEqual(studentFacingStateLabel('demonstrated_independently'), 'Demonstrated independently');
+});
+
 test('slp: single correct diagnostic does not mark demonstrated_independently', () => {
   const p = updateObjectiveLearningState({
     existing: undefined,
