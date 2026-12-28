@@ -1882,10 +1882,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "In 77, what is the value of the left-hand digit 7?",
+      "prompt": "A number has 7 tens and 7 ones. What is its value?",
       "options": [],
-      "answer": "70",
-      "workedSolution": "The left-hand 7 is in the tens place, so its value is 70.",
+      "answer": "77",
+      "workedSolution": "7 tens are 70 and 7 ones are 7. 70 + 7 = 77.",
       "hintLadder": {
         "L0": "Read the place-value information carefully.",
         "L1": "Work out the value represented by each place.",
@@ -1894,13 +1894,13 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "70"
+        "canonicalAnswer": "77"
       },
       "misconceptionTags": [
-        "digit_value"
+        "compose_tens_ones"
       ],
-      "representation": "numeral",
-      "distinctnessNote": "Distinguishes identical digits by position.",
+      "representation": "verbal place-value description",
+      "distinctnessNote": "Composes a numeral from both place values.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 3,
