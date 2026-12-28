@@ -198,6 +198,12 @@ test.describe('diagnostic to provisional SLP and next activity', () => {
     await expect(page.getByRole('button', { name: 'Start activity' })).toBeVisible();
     expect(evaluationCalls).toBeGreaterThan(0);
 
+    await expect.poll(async () => page.evaluate(() => {
+      const state = JSON.parse(localStorage.getItem('mwa_sg_math_demo_state_v2') || '{}');
+      const learner = state.learners?.find((item) => item.profileId === 'demo_mei_p3');
+      return learner?.attempts?.filter((attempt) => attempt.mode === 'diagnostic').length ?? 0;
+    })).toBeGreaterThan(0);
+
     const state = await page.evaluate(() =>
       JSON.parse(localStorage.getItem('mwa_sg_math_demo_state_v2') || '{}'),
     );
