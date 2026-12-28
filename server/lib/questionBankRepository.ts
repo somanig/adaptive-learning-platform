@@ -981,6 +981,8 @@ export class QuestionBankRepository {
     normalizedValue: string;
     feedback: string;
     misconceptionCode: string;
+    /** Internal codes explicitly mapped to this task, returned only after a correct evaluation. */
+    resolvesMisconceptionCodes: string[];
     tutorNote: string;
     workingSummary: string;
     keyTakeaway: string;
@@ -1017,6 +1019,12 @@ export class QuestionBankRepository {
         feedback: evalRes.feedback,
         misconceptionCode:
           evalRes.outcome === 'correct' ? '' : matchedOption?.misconceptionCode ?? '',
+        // The confidential task mapping is the provenance for a targeted re-check.
+        // Never send resolution codes for an incorrect or skipped response.
+        resolvesMisconceptionCodes:
+          evalRes.outcome === 'correct' && !params.isSkipped
+            ? confidential.misconceptionIds.filter((code) => typeof code === 'string' && code.length > 0).slice(0, 8)
+            : [],
         tutorNote: matchedOption?.simulatedTutorNote ?? confidential.explanation,
         workingSummary: confidential.workedSolution,
         keyTakeaway: confidential.keyTakeaway,
@@ -1042,6 +1050,9 @@ export class QuestionBankRepository {
       normalizedValue: fallbackEval.normalizedValue,
       feedback: fallbackEval.feedback,
       misconceptionCode: fallbackEval.misconceptionCode,
+      // Static fallback records do not carry a separately verified confidential
+      // task-to-misconception mapping, so they cannot resolve an existing hypothesis.
+      resolvesMisconceptionCodes: [],
       tutorNote: fallbackEval.tutorNote,
       workingSummary: fallbackEval.workingSummary,
       keyTakeaway: fallbackEval.keyTakeaway,
