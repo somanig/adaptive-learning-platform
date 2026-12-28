@@ -258,3 +258,29 @@ The prioritised execution plan is now maintained in `docs/PRODUCT_IMPROVEMENT_RO
 
 
 **Workspace verification update (28 December 2026):** PR #37 Parent journey and PR #41 Reviewer/Admin journeys are merged after exact-head CI passed typecheck, verification suite, frontend/server build and desktop/mobile browser tests. PR #43 adds direct question-publication safety and lifecycle contract tests, including fail-closed handling of missing quarantine metadata; exact-head CI pending. This synthetic verification does not establish production guardian identity, consent persistence, server-enforced roles, immutable audit records or live safety efficacy.
+
+
+---
+
+## 11. Live repository checkpoint — 28 December 2026 (GitHub main)
+
+This checkpoint supersedes stale PR sequencing/status statements in earlier sections where they conflict. It is based on the repository's current `main` and pull-request records at the time of this update.
+
+- Repository: `somanig/adaptive-learning-platform`; default branch: `main`.
+- Main head observed: `c48e8a3353bd86a4dc65230479da3bd37141b79a`.
+- PRs #67, #61 and the earlier completed work in the PR history are merged. PR #67 records question-bank coverage and adaptive-recommendation proof for friend testing; PR #61 adds emulator-backed Firestore security regression tests.
+- PR #69 is open: staging/production Firebase configuration hardening. It adds explicit environment resolution, rejects silent use of the development Firebase project, checks client/server project and database alignment, and makes production server startup fail closed when required configuration/Admin credentials are missing. It has not been merged at this checkpoint.
+- PR #66 is open: verified sign-in required for answer evaluation. It sends Firebase ID tokens and returns an explicit unavailable/auth-required state when authentication is absent or rejected. It has not been merged at this checkpoint.
+- PR #40 is open: question publication safety contract tests. It tests active/published/non-quarantined eligibility, missing quarantine metadata, legacy quarantine IDs and lifecycle mapping. It has not been merged at this checkpoint.
+- The observed combined commit-status responses for the three open PR heads contained no status entries. Therefore this checkpoint does not claim their exact-head CI has passed. Recheck current workflow/check runs before merge decisions.
+
+### Immediate execution order
+
+1. Refresh exact-head workflow/check results for PRs #69, #66 and #40; do not merge on stale or absent status data.
+2. Review PR #69 for environment fail-closed behaviour and ensure no production credentials or secrets enter the repository/client bundle.
+3. Review PR #66 for server-side token verification and CI-only test bypass boundaries; confirm bypass cannot be enabled in staging/production.
+4. Merge only after each PR's exact-head required checks and code review pass; then update this document with merge commit SHAs.
+5. Continue with server-authoritative learner-state mutation, role/guardian ownership enforcement, Firestore emulator coverage, and objective/purpose-level question-bank coverage.
+6. Keep private beta blocked until isolated staging, identity/role controls, content review, safeguarding, recovery and release approval gates are evidenced.
+
+**Status discipline:** open PR is not merged; a merged PR is not automatically deployed; CI is not production security certification; synthetic browser success is not real learner effectiveness. No production deployment, production rules deployment, real child data or paid-service commitment is authorised by this checkpoint.
