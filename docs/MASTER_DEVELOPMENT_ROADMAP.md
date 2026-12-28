@@ -218,11 +218,11 @@ A PR is not complete merely because code compiles, a page renders, a mock passes
 
 **Repository evidence:** PRs #12 and #13 established CI verification and desktop/mobile workspace smoke tests. PR #16 improved evidence persistence, consistency gating and student-facing wording. PR #17 added cloud paused-session retrieval. PR #18 recorded progress and limitations in the gap register.
 
-**Still not established:** complete session snapshot/resume; complete student learning journey; verified 12-dimension SLP behaviour end-to-end; full question-bank readiness; live Firebase write/read and deployed rules; production auth and cross-account isolation; production AI quality; final hosting/API runtime; production deployment, backups, monitoring and cost controls; independent privacy/security/safeguarding approval.
+**Code-level session snapshot/resume:** implemented and CI-verified in PR #20, including exact diagnostic task sequence, exact lesson question version, draft/hint/session-state restoration and safe handling when the original version is unavailable. **Still not established:** Firestore emulator/live save-load and rules round-trip, refresh/cross-device recovery, complete student learning journey, verified 12-dimension SLP behaviour end-to-end, full question-bank readiness, live Firebase write/read and deployed rules, production auth and cross-account isolation, production AI quality, final hosting/API runtime, production deployment, backups, monitoring and cost controls, and independent privacy/security/safeguarding approval.
 
 **Question-bank dry-run snapshot (not live database counts):** 444 extracted questions; 43 marked published/student-safe; 401 unpublished drafts; 35 quarantined; 64 warning-bearing. These figures must be refreshed before any migration/publication decision. No production migration is authorised by this roadmap.
 
 ---
 
 **Roadmap maintenance owner:** Product/technical lead  
-**Next review trigger:** Completion of Sequence 1 or discovery of a material source-specification/architecture conflict.
+**Next review trigger:** Complete Firestore test-environment verification for Sequence 1, then begin Sequence 2: the complete synthetic student learning journey.
