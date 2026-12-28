@@ -18,6 +18,7 @@ import {
 import { evaluateServerStaticQuestionAnswer } from '../server/lib/questionBankStaticFallback';
 import { createAuthMiddleware } from '../server/middleware/auth';
 import { CURRICULUM_OBJECTIVES as CLIENT_CURRICULUM_OBJECTIVES } from '../src/data/curriculum';
+import { P6_STANDARD_GENERATED_OBJECTIVES } from '../src/data/generatedP6QuestionBank';
 import {
   PUBLIC_OBJECTIVE_CATALOG,
   PUBLIC_STUDENT_SAFE_QUESTIONS,
