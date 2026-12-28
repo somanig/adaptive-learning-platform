@@ -426,3 +426,13 @@ A focused deterministic pass found 80 unique normalized prompts per level, corre
 Completed 800 unpublished draft questions for each of `sg-math-p1-add-within20` and `sg-math-p1-sub-within20`. The first covers count-on, known facts, make-ten, doubles/near-doubles and adding three one-digit numbers; the second covers count-back, count-up, bridge-through-ten, inverse addition facts and missing-number equations. Both are aligned to MOE P1 Whole Numbers outcomes 2.3, 2.4 and 2.7 as applicable. Secondary publisher and IXL sources were used for instructional granularity only.
 
 Focused deterministic checks verified 80 questions per level, 20 per purpose, unique normalized prompts, numeric arithmetic/evaluator agreement and correct difficulty-band mapping. The repository Bun validator and human review remain outstanding. The first-pass P1 corpus now totals 8,800 unpublished drafts across 11 microtopics; the eligible catalogue remains 43.
+
+
+## 21. P1 two-digit operation batch and taxonomy refinement — 28 December 2026, 18:00 SGT
+
+
+Added 800 unpublished draft questions for `sg-math-p1-addsub-100` across ten levels and four purposes. The pool covers two-digit addition/subtraction within 100, renaming/non-renaming, tens-and-ones models, written algorithms and one-step contexts. Focused deterministic checks passed for per-level/purpose counts, unique normalized prompts, numeric arithmetic/evaluator agreement and difficulty-band mapping.
+
+The taxonomy now also separates `sg-math-p1-mental-2digit` for MOE outcome 2.7 (two-digit number with ones without renaming, and two-digit number with tens) from the 2.5–2.6 within-100 algorithms topic. The taxonomy is now 134 entries (129 MOE-aligned, 4 textbook-supported extensions, 1 enrichment candidate), implying a current planning estimate of 107,200 draft slots at 800 per microtopic. This estimate is dynamic. The new mental-two-digit topic has not yet been authored.
+
+Cumulative first-pass P1 corpus: 9,600 unpublished drafts across 12 microtopics. Published/eligible count remains 43. Repository Bun validation and human content approval remain outstanding.
