@@ -45,6 +45,64 @@ const TEST_ENV = loadServerEnv({
   FIREBASE_USE_ADC: 'false',
 });
 
+test('production server environment requires explicit isolated Firebase and bootstrap admin settings', () => {
+  const valid = {
+    NODE_ENV: 'production',
+    APP_URL: 'https://staging.example.com',
+    FIREBASE_PROJECT_ID: 'staging-project',
+    FIREBASE_DATABASE_ID: 'staging-db',
+    VITE_FIREBASE_PROJECT_ID: 'staging-project',
+    VITE_FIRESTORE_DATABASE_ID: 'staging-db',
+    BOOTSTRAP_ADMIN_EMAIL: 'owner@example.com',
+    VITE_BOOTSTRAP_ADMIN_EMAIL: 'owner@example.com',
+    FIREBASE_USE_ADC: 'true',
+  };
+  const env = loadServerEnv(valid);
+  assert.equal(env.isProduction, true);
+  assert.equal(env.firebaseProjectId, 'staging-project');
+  assert.equal(env.firebaseDatabaseId, 'staging-db');
+  assert.equal(env.clientFirebaseProjectId, 'staging-project');
+  assert.equal(env.clientFirebaseDatabaseId, 'staging-db');
+  assert.equal(env.bootstrapAdminEmail, 'owner@example.com');
+
+  assert.throws(
+    () => loadServerEnv({ ...valid, APP_URL: 'not-a-url' }),
+    /APP_URL must be a valid http\(s\) origin/,
+  );
+  assert.throws(
+    () => loadServerEnv({ ...valid, FIREBASE_PROJECT_ID: undefined }),
+    /FIREBASE_PROJECT_ID must be explicitly configured/,
+  );
+  assert.throws(
+    () => loadServerEnv({ ...valid, FIREBASE_DATABASE_ID: undefined }),
+    /FIREBASE_DATABASE_ID must be explicitly configured/,
+  );
+  assert.throws(
+    () => loadServerEnv({ ...valid, VITE_BOOTSTRAP_ADMIN_EMAIL: undefined }),
+    /VITE_BOOTSTRAP_ADMIN_EMAIL must be explicitly configured/,
+  );
+  assert.throws(
+    () => loadServerEnv({ ...valid, VITE_BOOTSTRAP_ADMIN_EMAIL: 'different@example.com' }),
+    /Client and server bootstrap admin emails must match/,
+  );
+  assert.throws(
+    () => loadServerEnv({ ...valid, BOOTSTRAP_ADMIN_EMAIL: undefined }),
+    /BOOTSTRAP_ADMIN_EMAIL must be explicitly configured/,
+  );
+  assert.throws(
+    () => loadServerEnv({ ...valid, VITE_FIREBASE_PROJECT_ID: 'different-client-project' }),
+    /Server and client Firebase project IDs must match/,
+  );
+  assert.throws(
+    () => loadServerEnv({ ...valid, VITE_FIRESTORE_DATABASE_ID: 'different-client-db' }),
+    /Server and client Firestore database IDs must match/,
+  );
+  assert.throws(
+    () => loadServerEnv({ ...valid, FIREBASE_PROJECT_ID: 'magnificent-era-14flp' }),
+    /must not use the repository development Firebase project/,
+  );
+});
+
 async function withServer(
   app: ReturnType<typeof createServerApp>,
   fn: (baseUrl: string) => Promise<void>,
