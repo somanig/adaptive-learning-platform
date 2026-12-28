@@ -1028,7 +1028,7 @@ export class QuestionBankRepository {
           ['independent_check', 'transfer', 'retention_check'].includes(pubLookup.item.purpose)
             ? (params.misconceptionCodesToRecheck ?? [])
                 .slice(0, 8)
-                .map((code, index) => confidential.misconceptionIds.includes(code) ? index : -1)
+                .map((code, index) => code.length > 0 && confidential.misconceptionIds.includes(code) ? index : -1)
                 .filter((index) => index >= 0)
             : [],
         tutorNote: matchedOption?.simulatedTutorNote ?? confidential.explanation,
