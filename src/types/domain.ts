@@ -587,7 +587,7 @@ export interface DiagnosticTaskReference {
 }
 
 export interface LearningSessionHint {
-  level: 0 | 1 | 2 | 3;
+  level: HintLevel;
   text: string;
   wasFallback: boolean;
 }
