@@ -268,17 +268,18 @@ export default function App() {
     const unsub = onAuthStateChanged(auth, async (nextUser) => {
       const transitionId = ++authTransitionRef.current;
       const nextUid = nextUser?.uid ?? null;
-      const cloudProfileId = nextUid ? `cloud_${nextUid}` : null;
+      const nextCloudProfileId = nextUid ? `cloud_${nextUid}` : null;
       setUser(nextUser);
       // Fail closed on every account transition; never carry a prior user's privileged workspace.
       setAssignedRole('student');
       setActivePersona('student');
       setLearners((prev) => retainAuthScopedLearners(prev, nextUid));
       setPausedSessions((prev) => retainAuthScopedSessions(prev, nextUid));
-      setSelectedLearnerId(cloudProfileId ?? INITIAL_SYNTHETIC_LEARNERS[0].profileId);
+      setSelectedLearnerId(nextCloudProfileId ?? INITIAL_SYNTHETIC_LEARNERS[0].profileId);
       setAuthBusy(false);
       setAuthReady(true);
       if (!nextUser) return;
+      const cloudProfileId = `cloud_${nextUser.uid}`;
       try {
         await ensureCloudUserRecord({
           uid: nextUser.uid,
