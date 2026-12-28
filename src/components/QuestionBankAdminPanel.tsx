@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, ChevronDown, ClipboardList, Eye, History, RefreshCw, Search } from 'lucide-react';
-import { buildQuestionBankAdminQuery, filterQuestionBankAdminRecords, type QuestionBankAdminFilters } from '../lib/questionBankAdmin';
+import { buildQuestionBankAdminQuery, filterQuestionBankAdminRecords, summarizeQuestionBankCoverage, type QuestionBankAdminFilters } from '../lib/questionBankAdmin';
+import type { PublicationStatus, QuarantineStatus } from '../types/questionBank';
 
 type QuestionRecord = Record<string, any> & {
   questionId: string;
@@ -8,9 +9,11 @@ type QuestionRecord = Record<string, any> & {
   cohort: string;
   purpose: string;
   stem: string;
-  publicationStatus: string;
+  publicationStatus: PublicationStatus;
   approvalStatus: string;
-  quarantineStatus: string;
+  quarantineStatus?: QuarantineStatus;
+  isActive?: boolean;
+  legacyItemId?: string;
 };
 type DraftRecord = Record<string, any> & {
   draftId: string;
@@ -127,6 +130,11 @@ export const QuestionBankAdminPanel: React.FC<Props> = ({ getAuthToken }) => {
     [records, searchText],
   );
 
+  const pageCoverage = useMemo(
+    () => summarizeQuestionBankCoverage(records, PURPOSES),
+    [records],
+  );
+
   const inspectQuestion = async (questionId: string) => {
     setSelectedId(questionId);
     setDetail(null);
@@ -235,6 +243,40 @@ export const QuestionBankAdminPanel: React.FC<Props> = ({ getAuthToken }) => {
             <p className="text-[11px] text-[#64748B]">Showing {visibleRecords.length} matching records from the current page{source ? ' · source: ' + source : ''}. Search filters the loaded page; use the server filters for full-catalog narrowing.</p>
           </div>
 
+          <section aria-label="Question bank coverage snapshot" className="rounded-2xl border border-[#D4C7FA] bg-gradient-to-r from-[#F5F0FF] to-[#FFF9E9] p-4 space-y-3">
+            <div>
+              <h3 className="text-sm font-bold text-[#182230]">Current page safety & purpose snapshot</h3>
+              <p className="mt-1 text-xs text-[#4B5B70]">These counts describe only the loaded page, not the full catalogue. Apply server filters and load more pages before drawing whole-catalogue conclusions.</p>
+            </div>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div className="rounded-xl border border-[#E5DED2] bg-white p-3">
+                <p className="text-[11px] font-semibold text-[#64748B]">Loaded records</p>
+                <p className="mt-1 text-xl font-bold tabular-nums text-[#182230]">{pageCoverage.total}</p>
+              </div>
+              <div className="rounded-xl border border-[#E5DED2] bg-white p-3">
+                <p className="text-[11px] font-semibold text-[#64748B]">Published</p>
+                <p className="mt-1 text-xl font-bold tabular-nums text-[#182230]">{pageCoverage.published}</p>
+              </div>
+              <div className="rounded-xl border border-[#B2EAE0] bg-white p-3">
+                <p className="text-[11px] font-semibold text-[#0A6355]">Student eligible</p>
+                <p className="mt-1 text-xl font-bold tabular-nums text-[#182230]">{pageCoverage.studentEligible}</p>
+              </div>
+              <div className="rounded-xl border border-[#F2B8AE] bg-white p-3">
+                <p className="text-[11px] font-semibold text-[#9B3D30]">Quarantined / missing status</p>
+                <p className="mt-1 text-xl font-bold tabular-nums text-[#182230]">{pageCoverage.quarantineHeld}</p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {pageCoverage.purposeCounts.map(({ purpose, count }) => (
+                <span key={purpose} className="rounded-full border border-[#D4C7FA] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#46329B]">
+                  {label(purpose)} · {count}
+                </span>
+              ))}
+            </div>
+          </section>
+
+          
+
           <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-12">
             <div className="space-y-2 xl:col-span-5">
               {visibleRecords.map((record) => (
@@ -245,7 +287,7 @@ export const QuestionBankAdminPanel: React.FC<Props> = ({ getAuthToken }) => {
                   </div>
                   <p className="mt-2 text-sm font-semibold leading-relaxed text-[#182230]">{record.stem}</p>
                   <p className="mt-1 text-xs text-[#64748B]">{record.cohort} · {record.objectiveId} · {label(record.purpose)}</p>
-                  <div className="mt-2 flex flex-wrap gap-1.5"><StatusPill value={record.approvalStatus} /><StatusPill value={record.quarantineStatus} /></div>
+                  <div className="mt-2 flex flex-wrap gap-1.5"><StatusPill value={record.approvalStatus} /><StatusPill value={record.quarantineStatus ?? 'missing'} /></div>
                 </button>
               ))}
               {!loading && visibleRecords.length === 0 && <div className={cardClass + ' text-sm text-[#64748B]'}>No question records match these filters. Check that Firestore contains question-bank records and adjust the filters.</div>}
