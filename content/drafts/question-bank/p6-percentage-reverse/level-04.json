@@ -1449,10 +1449,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted verification; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Independent check — recover the original whole: 240 is 40% of a quantity. What is the whole quantity?",
+      "prompt": "Independent check — a theatre has sold 240 tickets, which is 40% of its total seating capacity. What is the theatre's full seating capacity in tickets?",
       "options": [],
       "answer": "600",
-      "workedSolution": "40% of the whole is 240. One percent is 240 ÷ 40 = 6. The whole is 6 × 100 = 600.",
+      "workedSolution": "40% of the theatre's seating capacity is 240 tickets. One percent is 240 ÷ 40 = 6 tickets. The full capacity is 6 × 100 = 600 tickets.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -1463,7 +1463,7 @@
         "type": "deterministic_numeric",
         "canonicalAnswer": "600",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "tickets"
       },
       "misconceptionTags": [
         "find_whole_from_part_and_percentage"
@@ -2645,10 +2645,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt in a new context.",
       "format": "numeric_input",
-      "prompt": "Transfer challenge — recover the original whole: 240 is 40% of a quantity. What is the whole quantity?",
+      "prompt": "Transfer challenge — a concert venue has filled 240 seats, equal to 40% of its capacity. How many seats does the venue hold?",
       "options": [],
       "answer": "600",
-      "workedSolution": "40% of the whole is 240. One percent is 240 ÷ 40 = 6. The whole is 6 × 100 = 600.",
+      "workedSolution": "The 240 occupied seats are 40% of the venue's capacity. One percent is 240 ÷ 40 = 6 seats, so 100% is 6 × 100 = 600 seats.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -2659,7 +2659,7 @@
         "type": "deterministic_numeric",
         "canonicalAnswer": "600",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "seats"
       },
       "misconceptionTags": [
         "find_whole_from_part_and_percentage"
@@ -3841,10 +3841,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — recover the original whole: 240 is 40% of a quantity. What is the whole quantity?",
+      "prompt": "Retention recall — a hall has 240 seats in one section, representing 40% of its total seating. Find the total number of seats in the hall.",
       "options": [],
       "answer": "600",
-      "workedSolution": "40% of the whole is 240. One percent is 240 ÷ 40 = 6. The whole is 6 × 100 = 600.",
+      "workedSolution": "The 240 seats represent 40% of the hall. One percent is 240 ÷ 40 = 6 seats. The total is 6 × 100 = 600 seats.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3855,7 +3855,7 @@
         "type": "deterministic_numeric",
         "canonicalAnswer": "600",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "seats"
       },
       "misconceptionTags": [
         "find_whole_from_part_and_percentage"
