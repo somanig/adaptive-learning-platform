@@ -51,9 +51,9 @@
       "workedSolution": "The whole is 5. One part is 2, so the missing part is 3.",
       "hintLadder": {
         "L0": "Think of 5 counters altogether.",
-        "L1": "Show 2 counters first. How many spaces are left to make 5?",
-        "L2": "Count on from 2: 3, 4, 5.",
-        "L3": "2 + □ = 5. Fill the empty box."
+        "L1": "Show 2 counters first.",
+        "L2": "Count on from the known part until you reach the whole.",
+        "L3": "2 + □ = 5."
       },
       "misconceptionTags": [
         "counts_all_as_one_part"
@@ -95,8 +95,8 @@
       "workedSolution": "5 − 3 = 2. The missing part is 2.",
       "hintLadder": {
         "L0": "Imagine 5 birds in all.",
-        "L1": "3 are already on the branch. Find the part that is not there.",
-        "L2": "Count 2 more to make 5.",
+        "L1": "3 are already on the branch.",
+        "L2": "Use the whole and known part to find what is missing.",
         "L3": "3 + □ = 5."
       },
       "misconceptionTags": [
@@ -140,7 +140,7 @@
       "hintLadder": {
         "L0": "A five-frame has 5 spaces.",
         "L1": "Look at the 4 filled spaces.",
-        "L2": "One space remains empty.",
+        "L2": "Compare the filled spaces with all the spaces.",
         "L3": "4 + □ = 5."
       },
       "misconceptionTags": [
@@ -183,8 +183,8 @@
       "workedSolution": "1 + 3 = 4.",
       "hintLadder": {
         "L0": "The whole is 4.",
-        "L1": "Start at 1 and count up to 4.",
-        "L2": "2, 3, 4: that is 3 steps.",
+        "L1": "Start at 1.",
+        "L2": "Count up from the known part to the whole.",
         "L3": "1 + □ = 4."
       },
       "misconceptionTags": [
@@ -316,7 +316,7 @@
       "hintLadder": {
         "L0": "The whole is 4.",
         "L1": "Count from 3 to 4.",
-        "L2": "Only one more is needed.",
+        "L2": "Find how much is needed to reach the whole.",
         "L3": "3 + □ = 4."
       },
       "misconceptionTags": [
@@ -360,7 +360,7 @@
       "hintLadder": {
         "L0": "The whole is on the left.",
         "L1": "Find what goes with 1 to make 4.",
-        "L2": "Count 1, then 2, 3, 4.",
+        "L2": "Count on from the known part to the whole.",
         "L3": "1 + □ = 4."
       },
       "misconceptionTags": [
@@ -404,7 +404,7 @@
       "hintLadder": {
         "L0": "5 is the whole.",
         "L1": "Take away the known part 2.",
-        "L2": "The remaining part is 3.",
+        "L2": "Compare the whole with the known part.",
         "L3": "2 + □ = 5."
       },
       "misconceptionTags": [
@@ -492,8 +492,8 @@
       "hintLadder": {
         "L0": "Start with the whole 4.",
         "L1": "Find what must be removed to leave 1.",
-        "L2": "3 is removed because 4 has 3 and 1 as its parts.",
-        "L3": "3 + 1 = 4."
+        "L2": "Work out the missing part that was removed.",
+        "L3": "□ + 1 = 4."
       },
       "misconceptionTags": [
         "reverses_subtraction"
@@ -592,14 +592,14 @@
       "workedSolution": "2 + 3 = 5. The other pairs make 4.",
       "hintLadder": {
         "L0": "Look for a pair whose total is 5.",
-        "L1": "Check each pair by counting both parts.",
-        "L2": "2 and 3 make 5 altogether.",
-        "L3": "adds_only_larger_part"
+        "L1": "Check each pair by joining both parts.",
+        "L2": "Compare each total with 5.",
+        "L3": "Choose the pair that totals 5."
       },
       "misconceptionTags": [
-        "choice"
+        "adds_only_larger_part"
       ],
-      "representation": "Selects a correct bond among close distractors.",
+      "representation": "choice",
       "evaluator": {
         "type": "exact_choice",
         "canonicalAnswer": "b",
@@ -607,7 +607,8 @@
       },
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
+      "hintLeakReviewStatus": "pending",
+      "distinctnessNote": "Selects a correct bond among close distractors."
     },
     {
       "microTopicId": "sg-math-p1-number-bonds",
@@ -636,7 +637,7 @@
       "hintLadder": {
         "L0": "All 5 blocks make the whole.",
         "L1": "One block is already a cube.",
-        "L2": "The other 4 are balls.",
+        "L2": "The ball group is the part not in the cube category.",
         "L3": "1 + □ = 5."
       },
       "misconceptionTags": [
@@ -680,8 +681,8 @@
       "hintLadder": {
         "L0": "The total is 5.",
         "L1": "Find the part that goes with 2.",
-        "L2": "Count backwards from 5 by 2 steps.",
-        "L3": "5 − 2 = 3."
+        "L2": "Use the whole and known part to find the missing first part.",
+        "L3": "□ + 2 = 5."
       },
       "misconceptionTags": [
         "places_missing_part_wrong"
@@ -768,7 +769,7 @@
       "hintLadder": {
         "L0": "The whole is 5.",
         "L1": "One part is 4.",
-        "L2": "Only 1 is needed to complete 5.",
+        "L2": "Find the gap between the known part and the whole.",
         "L3": "4 + □ = 5."
       },
       "misconceptionTags": [
@@ -812,7 +813,7 @@
       "hintLadder": {
         "L0": "All 5 cars make the whole.",
         "L1": "3 cars are blue.",
-        "L2": "The remaining 2 are yellow.",
+        "L2": "Find the group that is not blue.",
         "L3": "3 + □ = 5."
       },
       "misconceptionTags": [
@@ -856,7 +857,7 @@
       "hintLadder": {
         "L0": "The frame has 5 spaces.",
         "L1": "One space is already filled.",
-        "L2": "Fill the other four spaces.",
+        "L2": "Count the spaces that are not filled yet.",
         "L3": "1 + □ = 5."
       },
       "misconceptionTags": [
@@ -900,8 +901,8 @@
       "hintLadder": {
         "L0": "5 is the starting whole.",
         "L1": "2 stickers leave the group.",
-        "L2": "The part remaining is 3.",
-        "L3": "2 + 3 = 5."
+        "L2": "Use the starting whole and the number given away to find what remains.",
+        "L3": "2 + □ = 5."
       },
       "misconceptionTags": [
         "adds_instead_of_subtracting"
@@ -2069,9 +2070,9 @@
       "workedSolution": "5 − 0 = 5.",
       "hintLadder": {
         "L0": "All 5 cups are on the tray.",
-        "L1": "No cups are cracked.",
-        "L2": "So all 5 are not cracked.",
-        "L3": "0 + 5 = 5."
+        "L1": "No cups are in the cracked group.",
+        "L2": "The whole is split into cracked and not-cracked groups.",
+        "L3": "0 + □ = 5."
       },
       "misconceptionTags": [
         "zero_subtraction_error"
@@ -2114,7 +2115,7 @@
       "hintLadder": {
         "L0": "All players make the whole.",
         "L1": "3 wear blue bibs.",
-        "L2": "The other 2 do not.",
+        "L2": "Find the group that is not wearing blue.",
         "L3": "3 + □ = 5."
       },
       "misconceptionTags": [
@@ -2202,7 +2203,7 @@
       "hintLadder": {
         "L0": "All buttons make the whole.",
         "L1": "One is a star.",
-        "L2": "The other four are round.",
+        "L2": "The other buttons belong to the round group.",
         "L3": "1 + □ = 5."
       },
       "misconceptionTags": [
@@ -2290,7 +2291,7 @@
       "hintLadder": {
         "L0": "The whole pond group has 5 fish.",
         "L1": "4 are near the rock.",
-        "L2": "One fish is elsewhere.",
+        "L2": "The fish not near the rock belong to the other part.",
         "L3": "4 + □ = 5."
       },
       "misconceptionTags": [
@@ -2422,8 +2423,8 @@
       "hintLadder": {
         "L0": "All 5 planes are the whole.",
         "L1": "One is in the far group.",
-        "L2": "The other part has 4 planes.",
-        "L3": "1 + 4 = 5."
+        "L2": "The nearby group is the other part.",
+        "L3": "1 + □ = 5."
       },
       "misconceptionTags": [
         "adds_unrelated_parts"
@@ -2466,7 +2467,7 @@
       "hintLadder": {
         "L0": "All carriages make 5.",
         "L1": "2 are green.",
-        "L2": "The remaining 3 are another colour.",
+        "L2": "Find the part that is not green.",
         "L3": "2 + □ = 5."
       },
       "misconceptionTags": [
@@ -2509,9 +2510,9 @@
       "workedSolution": "5 − 0 = 5.",
       "hintLadder": {
         "L0": "There are 5 shells altogether.",
-        "L1": "None are broken.",
-        "L2": "All 5 are whole.",
-        "L3": "0 + 5 = 5."
+        "L1": "None are in the broken group.",
+        "L2": "All shells belong to the whole or broken categories.",
+        "L3": "0 + □ = 5."
       },
       "misconceptionTags": [
         "zero_category_confusion"
@@ -2598,8 +2599,8 @@
       "hintLadder": {
         "L0": "The whole is 5 clips.",
         "L1": "4 are silver.",
-        "L2": "The remaining clip is gold.",
-        "L3": "4 + 1 = 5."
+        "L2": "Identify the part that is not silver.",
+        "L3": "4 + □ = 5."
       },
       "misconceptionTags": [
         "reports_complement_not_requested_part"
@@ -2642,7 +2643,7 @@
       "hintLadder": {
         "L0": "All 5 stones make the whole.",
         "L1": "One is covered.",
-        "L2": "The visible part is 4.",
+        "L2": "The stones that are not covered can be seen.",
         "L3": "1 + □ = 5."
       },
       "misconceptionTags": [
@@ -2686,7 +2687,7 @@
       "hintLadder": {
         "L0": "All animals make 5.",
         "L1": "2 are elephants.",
-        "L2": "The other 3 are not elephants.",
+        "L2": "Find the group that is not elephants.",
         "L3": "2 + □ = 5."
       },
       "misconceptionTags": [
