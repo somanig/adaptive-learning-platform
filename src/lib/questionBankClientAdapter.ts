@@ -26,9 +26,10 @@ export function createQuestionBankClientAdapter(): QuestionBankClientAdapter {
         .filter((record) => !filter.format || record.format === filter.format)
         .filter((record) => !filter.difficultyBand || record.difficultyBand === filter.difficultyBand)
         .sort((a, b) => a.questionId.localeCompare(b.questionId));
-      const start = filter.cursor
-        ? Math.max(0, records.findIndex((record) => record.questionId > filter.cursor!))
+      const cursorIndex = filter.cursor
+        ? records.findIndex((record) => record.questionId > filter.cursor!)
         : 0;
+      const start = filter.cursor && cursorIndex < 0 ? records.length : cursorIndex;
       const limit = Math.max(1, Math.min(50, Math.trunc(filter.limit ?? 20)));
       const items = records.slice(start, start + limit);
       const hasMore = start + items.length < records.length;
