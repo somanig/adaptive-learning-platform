@@ -108,3 +108,10 @@ The report enumerates all 133 granular taxonomy entries and reports coverage for
 Created `content/drafts/question-bank/sg-math-p1-number-bonds/level-01.json` with **80 original draft questions** for the P1 Number Bonds and Part-Whole Relationships microtopic at internal difficulty level 1 (student-facing Basic): 20 guided-practice, 20 independent-check, 20 transfer and 20 retention-check items. Every draft has a deterministic evaluator field, worked solution, four-level hint ladder, misconception tag, representation metadata and explicit pending review states. Independent and retention items are marked to start unassisted.
 
 The batch is intentionally `unpublished_draft` and requires curriculum, mathematics and hint-leak review. It does not increase the published/student-eligible question count. A validator script `scripts/validate-question-bank-drafts.ts` and command `bun run question-bank:validate-drafts` have been added; Cloud CI is configured to run this validation. The first batch is one of ten internal levels for one microtopic, not completion of that microtopic's 800-question target.
+
+
+## 10. P1 Number Bonds draft progress — 28 December 2026
+
+Six internal difficulty batches are now authored for `sg-math-p1-number-bonds`: Levels 1–3 (Basic) and Levels 4–6 (Medium). Each level has exactly 20 guided-practice, 20 independent-check, 20 transfer and 20 retention-check questions: **480 original draft items total**. The batch files are under `content/drafts/question-bank/sg-math-p1-number-bonds/`.
+
+A cross-batch manual validation pass confirmed 20 items in every purpose pool, no exact duplicate prompts under operator-preserving normalization, complete hint ladders, answer/evaluator consistency, and no direct numeric answer cue in guided/transfer hints under the draft leak heuristic. This is a content-authoring check, not independent mathematical/editorial approval. All 480 remain unpublished and require curriculum, mathematics and hint-leak review. The P1 Number Bonds microtopic still needs Levels 7–10 (320 further drafts) before its 800-item target is reached.
