@@ -204,7 +204,7 @@ service cloud.firestore {
         && isValidId(data.learnerId)
         && data.sessionType in ['diagnostic', 'lesson']
         && data.objectiveId is string && data.objectiveId.size() <= 80
-        && data.stage is string && data.stage.size() >= 1 && data.stage.size() <= 40
+        && data.stage in ['learn', 'worked', 'guided', 'independent', 'transfer', 'retention', 'summary', 'diag_broad', 'diag_targeted', 'diag_done']
         && data.status in ['active', 'paused', 'completed']
         && data.currentIndex is number && data.currentIndex >= 0 && data.currentIndex <= 200
         && (!('draftInput' in data) || (data.draftInput is string && data.draftInput.size() <= 2000))
