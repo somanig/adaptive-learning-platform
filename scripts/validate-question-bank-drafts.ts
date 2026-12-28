@@ -6,6 +6,7 @@ import { SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG } from '../src/data/mathTopicCatal
 const ROOT = join(process.cwd(), 'content', 'drafts', 'question-bank');
 const PURPOSES = ['guided_practice', 'independent_check', 'transfer', 'retention_check'] as const;
 const TARGET_PER_PURPOSE = 20;
+const DIFFICULTY_AXES = ['numberComplexity', 'steps', 'abstraction', 'representation', 'contextFamiliarity', 'reasoningDemand', 'languageLoad', 'scaffolding', 'transferDemand'] as const;
 const publishedIds = new Set(PUBLIC_STUDENT_SAFE_QUESTIONS.map((question) => question.questionId));
 const taxonomy = new Map(SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.map((topic) => [topic.id, topic]));
 const seenIds = new Set<string>();
@@ -58,6 +59,10 @@ for (const file of collectJsonFiles(ROOT)) {
     purposeCounts[question.purpose as (typeof PURPOSES)[number]] += 1;
     if (question.microTopicId !== topic.id) fail(file, `Question ${question.questionId} has a mismatched microTopicId.`);
     if (question.difficultyLevel !== target.internalDifficultyLevel) fail(file, `Question ${question.questionId} has a mismatched difficultyLevel.`);
+    if (!question.difficulty || DIFFICULTY_AXES.some((axis) => !Number.isInteger(question.difficulty[axis]) || question.difficulty[axis] < 1 || question.difficulty[axis] > 4)) {
+      fail(file, `Question ${question.questionId} must have a complete nine-axis difficulty vector with values from 1 to 4.`);
+    }
+    if (!String(question.difficultyCalibrationNote ?? '').trim()) fail(file, `Question ${question.questionId} is missing its difficulty calibration note.`);
     const expectedBand = question.difficultyLevel <= 3 ? 'Basic' : question.difficultyLevel <= 7 ? 'Medium' : 'Expert';
     if (question.studentFacingDifficulty !== expectedBand) fail(file, `Question ${question.questionId} has an incorrect student-facing band.`);
     if (question.grade !== topic.grade || question.pathway !== topic.pathway) fail(file, `Question ${question.questionId} has a grade/pathway mismatch.`);
