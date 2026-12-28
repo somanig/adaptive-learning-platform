@@ -1,0 +1,5081 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "batch_sg_math_p1_compare_l01",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-28",
+  "target": {
+    "microTopicId": "sg-math-p1-compare",
+    "internalDifficultyLevel": 1,
+    "studentFacingDifficulty": "Basic",
+    "questionsPerPurpose": 20,
+    "totalQuestions": 80,
+    "purposeCounts": {
+      "guided_practice": 20,
+      "independent_check": 20,
+      "transfer": 20,
+      "retention_check": 20
+    }
+  },
+  "editorialRules": {
+    "originalContentOnly": true,
+    "withinP1NumbersTo100Scope": true,
+    "includeSetsSymbolsAndOrdering": true,
+    "doNotCopyTextbookExercises": true,
+    "distinctQuestionIds": true,
+    "countEachQuestionInOnePurposeOnly": true,
+    "validateAnswersAndHintsBeforePublication": true,
+    "hintsNotShownForIndependentOrRetention": true
+  },
+  "questions": [
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_01",
+      "variantFamilyId": "vf_p1_compare_l01_gp_01",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "numeric_input",
+      "prompt": "Which number is greater: 1 or 4?",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "4 is greater because it is the larger of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "greater_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the greater of two numbers.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_02",
+      "variantFamilyId": "vf_p1_compare_l01_gp_02",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "numeric_input",
+      "prompt": "Which number is greater: 4 or 0?",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "4 is greater because it is the larger of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "greater_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the greater of two numbers.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_03",
+      "variantFamilyId": "vf_p1_compare_l01_gp_03",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "numeric_input",
+      "prompt": "Which number is greater: 7 or 8?",
+      "options": [],
+      "answer": "8",
+      "workedSolution": "8 is greater because it is the larger of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "8",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "greater_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the greater of two numbers.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_04",
+      "variantFamilyId": "vf_p1_compare_l01_gp_04",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "numeric_input",
+      "prompt": "Which number is greater: 10 or 3?",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "10 is greater because it is the larger of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "greater_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the greater of two numbers.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_05",
+      "variantFamilyId": "vf_p1_compare_l01_gp_05",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "numeric_input",
+      "prompt": "Which number is greater: 2 or 10?",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "10 is greater because it is the larger of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "greater_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the greater of two numbers.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_06",
+      "variantFamilyId": "vf_p1_compare_l01_gp_06",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Choose the correct symbol: 3 □ 3.",
+      "options": [
+        {
+          "id": "a",
+          "label": "="
+        },
+        {
+          "id": "b",
+          "label": ">"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "3 = 3 because 3 is equal to 3.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the correct comparison symbol.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_07",
+      "variantFamilyId": "vf_p1_compare_l01_gp_07",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Choose the correct symbol: 6 □ 3.",
+      "options": [
+        {
+          "id": "a",
+          "label": ">"
+        },
+        {
+          "id": "b",
+          "label": "<"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "6 > 3 because 6 is greater than 3.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the correct comparison symbol.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_08",
+      "variantFamilyId": "vf_p1_compare_l01_gp_08",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Choose the correct symbol: 9 □ 10.",
+      "options": [
+        {
+          "id": "a",
+          "label": "<"
+        },
+        {
+          "id": "b",
+          "label": "="
+        },
+        {
+          "id": "c",
+          "label": ">"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "9 < 10 because 9 is less than 10.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the correct comparison symbol.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_09",
+      "variantFamilyId": "vf_p1_compare_l01_gp_09",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Choose the correct symbol: 1 □ 6.",
+      "options": [
+        {
+          "id": "a",
+          "label": "<"
+        },
+        {
+          "id": "b",
+          "label": "="
+        },
+        {
+          "id": "c",
+          "label": ">"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "1 < 6 because 1 is less than 6.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the correct comparison symbol.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_10",
+      "variantFamilyId": "vf_p1_compare_l01_gp_10",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Choose the correct symbol: 4 □ 2.",
+      "options": [
+        {
+          "id": "a",
+          "label": ">"
+        },
+        {
+          "id": "b",
+          "label": "<"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "4 > 2 because 4 is greater than 2.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the correct comparison symbol.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_11",
+      "variantFamilyId": "vf_p1_compare_l01_gp_11",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Which list puts 3, 10, 4 in order from smallest to largest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "3, 4, 10"
+        },
+        {
+          "id": "b",
+          "label": "4, 3, 10"
+        },
+        {
+          "id": "c",
+          "label": "10, 4, 3"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From smallest to largest, the numbers are 3, 4, 10.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "ascending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from least to greatest.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_12",
+      "variantFamilyId": "vf_p1_compare_l01_gp_12",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Which list puts 5, 2, 9 in order from smallest to largest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "2, 5, 9"
+        },
+        {
+          "id": "b",
+          "label": "5, 2, 9"
+        },
+        {
+          "id": "c",
+          "label": "9, 5, 2"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From smallest to largest, the numbers are 2, 5, 9.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "ascending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from least to greatest.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_13",
+      "variantFamilyId": "vf_p1_compare_l01_gp_13",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Which list puts 7, 5, 3 in order from smallest to largest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "3, 5, 7"
+        },
+        {
+          "id": "b",
+          "label": "5, 3, 7"
+        },
+        {
+          "id": "c",
+          "label": "7, 5, 3"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From smallest to largest, the numbers are 3, 5, 7.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "ascending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from least to greatest.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_14",
+      "variantFamilyId": "vf_p1_compare_l01_gp_14",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Which list puts 9, 8, 10 in order from smallest to largest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "8, 9, 10"
+        },
+        {
+          "id": "b",
+          "label": "9, 8, 10"
+        },
+        {
+          "id": "c",
+          "label": "10, 9, 8"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From smallest to largest, the numbers are 8, 9, 10.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "ascending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from least to greatest.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_15",
+      "variantFamilyId": "vf_p1_compare_l01_gp_15",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Which list puts 0, 1, 2 in order from smallest to largest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "0, 1, 2"
+        },
+        {
+          "id": "b",
+          "label": "1, 0, 2"
+        },
+        {
+          "id": "c",
+          "label": "2, 1, 0"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From smallest to largest, the numbers are 0, 1, 2.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "ascending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from least to greatest.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_16",
+      "variantFamilyId": "vf_p1_compare_l01_gp_16",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Set A has 7 toy cars; Set B has 2 toy cars. Which set has more?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Set A has more because 7 is greater than 2.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "object sets",
+      "distinctnessNote": "Compares quantities in two sets using more/same language.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_17",
+      "variantFamilyId": "vf_p1_compare_l01_gp_17",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Set A has 10 shells; Set B has 9 shells. Which set has more?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Set A has more because 10 is greater than 9.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "object sets",
+      "distinctnessNote": "Compares quantities in two sets using more/same language.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_18",
+      "variantFamilyId": "vf_p1_compare_l01_gp_18",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Set A has 2 books; Set B has 5 books. Which set has more?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Set B has more because 5 is greater than 2.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "object sets",
+      "distinctnessNote": "Compares quantities in two sets using more/same language.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_19",
+      "variantFamilyId": "vf_p1_compare_l01_gp_19",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Set A has 5 flowers; Set B has 1 flowers. Which set has more?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Set A has more because 5 is greater than 1.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "object sets",
+      "distinctnessNote": "Compares quantities in two sets using more/same language.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_gp_20",
+      "variantFamilyId": "vf_p1_compare_l01_gp_20",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide comparison without revealing the relationship.",
+      "format": "single_choice",
+      "prompt": "Set A has 8 buttons; Set B has 9 buttons. Which set has more?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Set B has more because 9 is greater than 8.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "object sets",
+      "distinctnessNote": "Compares quantities in two sets using more/same language.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_01",
+      "variantFamilyId": "vf_p1_compare_l01_ic_01",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which number is smaller: 7 or 8?",
+      "options": [],
+      "answer": "7",
+      "workedSolution": "7 is smaller because it is the lesser of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "7",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "less_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the smaller of two numbers without hints.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_02",
+      "variantFamilyId": "vf_p1_compare_l01_ic_02",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which number is smaller: 10 or 3?",
+      "options": [],
+      "answer": "3",
+      "workedSolution": "3 is smaller because it is the lesser of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "less_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the smaller of two numbers without hints.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_03",
+      "variantFamilyId": "vf_p1_compare_l01_ic_03",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which number is smaller: 2 or 10?",
+      "options": [],
+      "answer": "2",
+      "workedSolution": "2 is smaller because it is the lesser of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "less_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the smaller of two numbers without hints.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_04",
+      "variantFamilyId": "vf_p1_compare_l01_ic_04",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which number is smaller: 5 or 6?",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "5 is smaller because it is the lesser of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "less_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the smaller of two numbers without hints.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_05",
+      "variantFamilyId": "vf_p1_compare_l01_ic_05",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which number is smaller: 8 or 2?",
+      "options": [],
+      "answer": "2",
+      "workedSolution": "2 is smaller because it is the lesser of the two numbers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "less_than"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Identifies the smaller of two numbers without hints.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_06",
+      "variantFamilyId": "vf_p1_compare_l01_ic_06",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Select the sign that makes this statement true: 9 □ 10.",
+      "options": [
+        {
+          "id": "a",
+          "label": "<"
+        },
+        {
+          "id": "b",
+          "label": "="
+        },
+        {
+          "id": "c",
+          "label": ">"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "9 < 10.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the true comparison statement independently.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_07",
+      "variantFamilyId": "vf_p1_compare_l01_ic_07",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Select the sign that makes this statement true: 1 □ 6.",
+      "options": [
+        {
+          "id": "a",
+          "label": "<"
+        },
+        {
+          "id": "b",
+          "label": "="
+        },
+        {
+          "id": "c",
+          "label": ">"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "1 < 6.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the true comparison statement independently.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_08",
+      "variantFamilyId": "vf_p1_compare_l01_ic_08",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Select the sign that makes this statement true: 4 □ 4.",
+      "options": [
+        {
+          "id": "a",
+          "label": "="
+        },
+        {
+          "id": "b",
+          "label": ">"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "4 = 4.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the true comparison statement independently.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_09",
+      "variantFamilyId": "vf_p1_compare_l01_ic_09",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Select the sign that makes this statement true: 7 □ 9.",
+      "options": [
+        {
+          "id": "a",
+          "label": "<"
+        },
+        {
+          "id": "b",
+          "label": "="
+        },
+        {
+          "id": "c",
+          "label": ">"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "7 < 9.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the true comparison statement independently.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_10",
+      "variantFamilyId": "vf_p1_compare_l01_ic_10",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Select the sign that makes this statement true: 10 □ 5.",
+      "options": [
+        {
+          "id": "a",
+          "label": ">"
+        },
+        {
+          "id": "b",
+          "label": "<"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "10 > 5.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "comparison_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Selects the true comparison statement independently.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_11",
+      "variantFamilyId": "vf_p1_compare_l01_ic_11",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which list shows 5, 6, 1 from greatest to smallest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "6, 5, 1"
+        },
+        {
+          "id": "b",
+          "label": "5, 6, 1"
+        },
+        {
+          "id": "c",
+          "label": "1, 5, 6"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From greatest to smallest, the numbers are 6, 5, 1.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "descending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from greatest to least.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_12",
+      "variantFamilyId": "vf_p1_compare_l01_ic_12",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which list shows 7, 8, 6 from greatest to smallest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "8, 7, 6"
+        },
+        {
+          "id": "b",
+          "label": "7, 8, 6"
+        },
+        {
+          "id": "c",
+          "label": "6, 7, 8"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From greatest to smallest, the numbers are 8, 7, 6.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "descending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from greatest to least.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_13",
+      "variantFamilyId": "vf_p1_compare_l01_ic_13",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which list shows 9, 0, 1 from greatest to smallest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "9, 1, 0"
+        },
+        {
+          "id": "b",
+          "label": "1, 9, 0"
+        },
+        {
+          "id": "c",
+          "label": "0, 1, 9"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From greatest to smallest, the numbers are 9, 1, 0.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "descending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from greatest to least.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_14",
+      "variantFamilyId": "vf_p1_compare_l01_ic_14",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which list shows 0, 3, 5 from greatest to smallest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "5, 3, 0"
+        },
+        {
+          "id": "b",
+          "label": "3, 5, 0"
+        },
+        {
+          "id": "c",
+          "label": "0, 3, 5"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From greatest to smallest, the numbers are 5, 3, 0.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "descending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from greatest to least.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_15",
+      "variantFamilyId": "vf_p1_compare_l01_ic_15",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which list shows 2, 6, 10 from greatest to smallest?",
+      "options": [
+        {
+          "id": "a",
+          "label": "10, 6, 2"
+        },
+        {
+          "id": "b",
+          "label": "6, 10, 2"
+        },
+        {
+          "id": "c",
+          "label": "2, 6, 10"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From greatest to smallest, the numbers are 10, 6, 2.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "descending_order"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Orders three numbers from greatest to least.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_16",
+      "variantFamilyId": "vf_p1_compare_l01_ic_16",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "On a number line, which of 0 and 8 would be farther to the right?",
+      "options": [],
+      "answer": "8",
+      "workedSolution": "8 is farther to the right because it is the greater number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "8",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_order"
+      ],
+      "representation": "number line",
+      "distinctnessNote": "Uses number-line position to compare numbers.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_17",
+      "variantFamilyId": "vf_p1_compare_l01_ic_17",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "On a number line, which of 3 and 4 would be farther to the right?",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "4 is farther to the right because it is the greater number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_order"
+      ],
+      "representation": "number line",
+      "distinctnessNote": "Uses number-line position to compare numbers.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_18",
+      "variantFamilyId": "vf_p1_compare_l01_ic_18",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "On a number line, which of 6 and 0 would be farther to the right?",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "6 is farther to the right because it is the greater number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_order"
+      ],
+      "representation": "number line",
+      "distinctnessNote": "Uses number-line position to compare numbers.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_19",
+      "variantFamilyId": "vf_p1_compare_l01_ic_19",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "On a number line, which of 9 and 7 would be farther to the right?",
+      "options": [],
+      "answer": "9",
+      "workedSolution": "9 is farther to the right because it is the greater number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "9",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_order"
+      ],
+      "representation": "number line",
+      "distinctnessNote": "Uses number-line position to compare numbers.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_ic_20",
+      "variantFamilyId": "vf_p1_compare_l01_ic_20",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "On a number line, which of 1 and 3 would be farther to the right?",
+      "options": [],
+      "answer": "3",
+      "workedSolution": "3 is farther to the right because it is the greater number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_order"
+      ],
+      "representation": "number line",
+      "distinctnessNote": "Uses number-line position to compare numbers.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_01",
+      "variantFamilyId": "vf_p1_compare_l01_tr_01",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "A shop display has 2 buttons on one shelf and 10 on another. How many are on the shelf with more?",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "The shelf with more has 10 buttons.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_greater"
+      ],
+      "representation": "shop display",
+      "distinctnessNote": "Transfers greater-than comparison to a familiar context.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_02",
+      "variantFamilyId": "vf_p1_compare_l01_tr_02",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "A shop display has 5 picture cards on one shelf and 6 on another. How many are on the shelf with more?",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "The shelf with more has 6 picture cards.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_greater"
+      ],
+      "representation": "shop display",
+      "distinctnessNote": "Transfers greater-than comparison to a familiar context.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_03",
+      "variantFamilyId": "vf_p1_compare_l01_tr_03",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "A shop display has 8 apples on one shelf and 2 on another. How many are on the shelf with more?",
+      "options": [],
+      "answer": "8",
+      "workedSolution": "The shelf with more has 8 apples.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "8",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_greater"
+      ],
+      "representation": "shop display",
+      "distinctnessNote": "Transfers greater-than comparison to a familiar context.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_04",
+      "variantFamilyId": "vf_p1_compare_l01_tr_04",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "A shop display has 0 counters on one shelf and 9 on another. How many are on the shelf with more?",
+      "options": [],
+      "answer": "9",
+      "workedSolution": "The shelf with more has 9 counters.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "9",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_greater"
+      ],
+      "representation": "shop display",
+      "distinctnessNote": "Transfers greater-than comparison to a familiar context.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_05",
+      "variantFamilyId": "vf_p1_compare_l01_tr_05",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "A shop display has 3 stickers on one shelf and 5 on another. How many are on the shelf with more?",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "The shelf with more has 5 stickers.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_greater"
+      ],
+      "representation": "shop display",
+      "distinctnessNote": "Transfers greater-than comparison to a familiar context.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_06",
+      "variantFamilyId": "vf_p1_compare_l01_tr_06",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "Model A has 0 tens and 4 ones. Model B has 0 tens and 2 ones. Which model shows the greater number?",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "4 is 0 tens and 4 ones; 2 is 0 tens and 2 ones. 4 is greater.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "base_ten_compare"
+      ],
+      "representation": "tens-and-ones models",
+      "distinctnessNote": "Compares two concrete tens-and-ones representations.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_07",
+      "variantFamilyId": "vf_p1_compare_l01_tr_07",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "Model A has 0 tens and 7 ones. Model B has 0 tens and 9 ones. Which model shows the greater number?",
+      "options": [],
+      "answer": "9",
+      "workedSolution": "7 is 0 tens and 7 ones; 9 is 0 tens and 9 ones. 9 is greater.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "9",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "base_ten_compare"
+      ],
+      "representation": "tens-and-ones models",
+      "distinctnessNote": "Compares two concrete tens-and-ones representations.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_08",
+      "variantFamilyId": "vf_p1_compare_l01_tr_08",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "Model A has 1 tens and 0 ones. Model B has 0 tens and 5 ones. Which model shows the greater number?",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "10 is 1 tens and 0 ones; 5 is 0 tens and 5 ones. 10 is greater.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "base_ten_compare"
+      ],
+      "representation": "tens-and-ones models",
+      "distinctnessNote": "Compares two concrete tens-and-ones representations.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_09",
+      "variantFamilyId": "vf_p1_compare_l01_tr_09",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "Model A has 0 tens and 2 ones. Model B has 0 tens and 1 ones. Which model shows the greater number?",
+      "options": [],
+      "answer": "2",
+      "workedSolution": "2 is 0 tens and 2 ones; 1 is 0 tens and 1 ones. 2 is greater.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "base_ten_compare"
+      ],
+      "representation": "tens-and-ones models",
+      "distinctnessNote": "Compares two concrete tens-and-ones representations.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_10",
+      "variantFamilyId": "vf_p1_compare_l01_tr_10",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "numeric_input",
+      "prompt": "Model A has 0 tens and 5 ones. Model B has 0 tens and 8 ones. Which model shows the greater number?",
+      "options": [],
+      "answer": "8",
+      "workedSolution": "5 is 0 tens and 5 ones; 8 is 0 tens and 8 ones. 8 is greater.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "8",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "base_ten_compare"
+      ],
+      "representation": "tens-and-ones models",
+      "distinctnessNote": "Compares two concrete tens-and-ones representations.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_11",
+      "variantFamilyId": "vf_p1_compare_l01_tr_11",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "A delivery list has 7, 0, 9 parcels. Which order puts the parcel counts from fewest to most?",
+      "options": [
+        {
+          "id": "a",
+          "label": "0, 7, 9"
+        },
+        {
+          "id": "b",
+          "label": "0, 9, 7"
+        },
+        {
+          "id": "c",
+          "label": "7, 0, 9"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From fewest to most, the counts are 0, 7, 9.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_ordering"
+      ],
+      "representation": "delivery count list",
+      "distinctnessNote": "Transfers ascending order to a delivery context.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_12",
+      "variantFamilyId": "vf_p1_compare_l01_tr_12",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "A delivery list has 9, 3, 4 parcels. Which order puts the parcel counts from fewest to most?",
+      "options": [
+        {
+          "id": "a",
+          "label": "3, 4, 9"
+        },
+        {
+          "id": "b",
+          "label": "3, 9, 4"
+        },
+        {
+          "id": "c",
+          "label": "4, 3, 9"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From fewest to most, the counts are 3, 4, 9.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_ordering"
+      ],
+      "representation": "delivery count list",
+      "distinctnessNote": "Transfers ascending order to a delivery context.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_13",
+      "variantFamilyId": "vf_p1_compare_l01_tr_13",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "A delivery list has 0, 6, 8 parcels. Which order puts the parcel counts from fewest to most?",
+      "options": [
+        {
+          "id": "a",
+          "label": "0, 6, 8"
+        },
+        {
+          "id": "b",
+          "label": "0, 8, 6"
+        },
+        {
+          "id": "c",
+          "label": "6, 0, 8"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From fewest to most, the counts are 0, 6, 8.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_ordering"
+      ],
+      "representation": "delivery count list",
+      "distinctnessNote": "Transfers ascending order to a delivery context.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_14",
+      "variantFamilyId": "vf_p1_compare_l01_tr_14",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "A delivery list has 2, 9, 3 parcels. Which order puts the parcel counts from fewest to most?",
+      "options": [
+        {
+          "id": "a",
+          "label": "2, 3, 9"
+        },
+        {
+          "id": "b",
+          "label": "2, 9, 3"
+        },
+        {
+          "id": "c",
+          "label": "3, 2, 9"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From fewest to most, the counts are 2, 3, 9.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_ordering"
+      ],
+      "representation": "delivery count list",
+      "distinctnessNote": "Transfers ascending order to a delivery context.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_15",
+      "variantFamilyId": "vf_p1_compare_l01_tr_15",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "A delivery list has 4, 1, 7 parcels. Which order puts the parcel counts from fewest to most?",
+      "options": [
+        {
+          "id": "a",
+          "label": "1, 4, 7"
+        },
+        {
+          "id": "b",
+          "label": "1, 7, 4"
+        },
+        {
+          "id": "c",
+          "label": "4, 1, 7"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "From fewest to most, the counts are 1, 4, 7.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_ordering"
+      ],
+      "representation": "delivery count list",
+      "distinctnessNote": "Transfers ascending order to a delivery context.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_16",
+      "variantFamilyId": "vf_p1_compare_l01_tr_16",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "Tray A has 4 books; Tray B has 3 books. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Tray A has more."
+        },
+        {
+          "id": "b",
+          "label": "Tray B has more."
+        },
+        {
+          "id": "c",
+          "label": "Both trays have the same number."
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Tray A has more because 4 is greater than 3.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "two trays",
+      "distinctnessNote": "Transfers quantity comparison to a new context.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_17",
+      "variantFamilyId": "vf_p1_compare_l01_tr_17",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "Tray A has 7 flowers; Tray B has 10 flowers. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Tray A has more."
+        },
+        {
+          "id": "b",
+          "label": "Tray B has more."
+        },
+        {
+          "id": "c",
+          "label": "Both trays have the same number."
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Tray B has more because 10 is greater than 7.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "two trays",
+      "distinctnessNote": "Transfers quantity comparison to a new context.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_18",
+      "variantFamilyId": "vf_p1_compare_l01_tr_18",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "Tray A has 10 buttons; Tray B has 6 buttons. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Tray A has more."
+        },
+        {
+          "id": "b",
+          "label": "Tray B has more."
+        },
+        {
+          "id": "c",
+          "label": "Both trays have the same number."
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Tray A has more because 10 is greater than 6.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "two trays",
+      "distinctnessNote": "Transfers quantity comparison to a new context.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_19",
+      "variantFamilyId": "vf_p1_compare_l01_tr_19",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "Tray A has 2 picture cards; Tray B has 3 picture cards. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Tray A has more."
+        },
+        {
+          "id": "b",
+          "label": "Tray B has more."
+        },
+        {
+          "id": "c",
+          "label": "Both trays have the same number."
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Tray B has more because 3 is greater than 2.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "two trays",
+      "distinctnessNote": "Transfers quantity comparison to a new context.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_tr_20",
+      "variantFamilyId": "vf_p1_compare_l01_tr_20",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
+      "format": "single_choice",
+      "prompt": "Tray A has 5 apples; Tray B has 9 apples. Which statement is correct?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Tray A has more."
+        },
+        {
+          "id": "b",
+          "label": "Tray B has more."
+        },
+        {
+          "id": "c",
+          "label": "Both trays have the same number."
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Tray B has more because 9 is greater than 5.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "set_quantity_compare"
+      ],
+      "representation": "two trays",
+      "distinctnessNote": "Transfers quantity comparison to a new context.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_01",
+      "variantFamilyId": "vf_p1_compare_l01_rc_01",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which is the greater number, 8 or 6?",
+      "options": [],
+      "answer": "8",
+      "workedSolution": "8 is greater than the other number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "8",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_greater"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Delayed greater-than retrieval.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_02",
+      "variantFamilyId": "vf_p1_compare_l01_rc_02",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which is the greater number, 0 or 2?",
+      "options": [],
+      "answer": "2",
+      "workedSolution": "2 is greater than the other number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_greater"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Delayed greater-than retrieval.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_03",
+      "variantFamilyId": "vf_p1_compare_l01_rc_03",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which is the greater number, 3 or 9?",
+      "options": [],
+      "answer": "9",
+      "workedSolution": "9 is greater than the other number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "9",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_greater"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Delayed greater-than retrieval.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_04",
+      "variantFamilyId": "vf_p1_compare_l01_rc_04",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which is the greater number, 6 or 5?",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "6 is greater than the other number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_greater"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Delayed greater-than retrieval.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_05",
+      "variantFamilyId": "vf_p1_compare_l01_rc_05",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Which is the greater number, 9 or 1?",
+      "options": [],
+      "answer": "9",
+      "workedSolution": "9 is greater than the other number.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "9",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_greater"
+      ],
+      "representation": "numeral comparison",
+      "distinctnessNote": "Delayed greater-than retrieval.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_06",
+      "variantFamilyId": "vf_p1_compare_l01_rc_06",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Complete the comparison: 10 □ 9.",
+      "options": [
+        {
+          "id": "a",
+          "label": ">"
+        },
+        {
+          "id": "b",
+          "label": "<"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "10 > 9.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Delayed comparison-symbol retrieval.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_07",
+      "variantFamilyId": "vf_p1_compare_l01_rc_07",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Complete the comparison: 2 □ 5.",
+      "options": [
+        {
+          "id": "a",
+          "label": "<"
+        },
+        {
+          "id": "b",
+          "label": "="
+        },
+        {
+          "id": "c",
+          "label": ">"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "2 < 5.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Delayed comparison-symbol retrieval.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_08",
+      "variantFamilyId": "vf_p1_compare_l01_rc_08",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Complete the comparison: 5 □ 1.",
+      "options": [
+        {
+          "id": "a",
+          "label": ">"
+        },
+        {
+          "id": "b",
+          "label": "<"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "5 > 1.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Delayed comparison-symbol retrieval.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_09",
+      "variantFamilyId": "vf_p1_compare_l01_rc_09",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Complete the comparison: 8 □ 9.",
+      "options": [
+        {
+          "id": "a",
+          "label": "<"
+        },
+        {
+          "id": "b",
+          "label": "="
+        },
+        {
+          "id": "c",
+          "label": ">"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "8 < 9.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Delayed comparison-symbol retrieval.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_10",
+      "variantFamilyId": "vf_p1_compare_l01_rc_10",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Complete the comparison: 0 □ 0.",
+      "options": [
+        {
+          "id": "a",
+          "label": "="
+        },
+        {
+          "id": "b",
+          "label": ">"
+        },
+        {
+          "id": "c",
+          "label": "="
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "0 = 0.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_symbol"
+      ],
+      "representation": "symbol choice",
+      "distinctnessNote": "Delayed comparison-symbol retrieval.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_11",
+      "variantFamilyId": "vf_p1_compare_l01_rc_11",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the correct smallest-to-largest order for 9, 6, 7.",
+      "options": [
+        {
+          "id": "a",
+          "label": "6, 7, 9"
+        },
+        {
+          "id": "b",
+          "label": "7, 6, 9"
+        },
+        {
+          "id": "c",
+          "label": "9, 6, 7"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct order is 6, 7, 9.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_ordering"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Delayed ordering retrieval.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_12",
+      "variantFamilyId": "vf_p1_compare_l01_rc_12",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the correct smallest-to-largest order for 0, 9, 1.",
+      "options": [
+        {
+          "id": "a",
+          "label": "0, 1, 9"
+        },
+        {
+          "id": "b",
+          "label": "1, 0, 9"
+        },
+        {
+          "id": "c",
+          "label": "9, 0, 1"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct order is 0, 1, 9.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_ordering"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Delayed ordering retrieval.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_13",
+      "variantFamilyId": "vf_p1_compare_l01_rc_13",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the correct smallest-to-largest order for 2, 1, 5.",
+      "options": [
+        {
+          "id": "a",
+          "label": "1, 2, 5"
+        },
+        {
+          "id": "b",
+          "label": "2, 1, 5"
+        },
+        {
+          "id": "c",
+          "label": "5, 1, 2"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct order is 1, 2, 5.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_ordering"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Delayed ordering retrieval.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_14",
+      "variantFamilyId": "vf_p1_compare_l01_rc_14",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the correct smallest-to-largest order for 4, 5, 10.",
+      "options": [
+        {
+          "id": "a",
+          "label": "4, 5, 10"
+        },
+        {
+          "id": "b",
+          "label": "5, 4, 10"
+        },
+        {
+          "id": "c",
+          "label": "10, 4, 5"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct order is 4, 5, 10.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_ordering"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Delayed ordering retrieval.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_15",
+      "variantFamilyId": "vf_p1_compare_l01_rc_15",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Choose the correct smallest-to-largest order for 6, 7, 4.",
+      "options": [
+        {
+          "id": "a",
+          "label": "4, 6, 7"
+        },
+        {
+          "id": "b",
+          "label": "6, 4, 7"
+        },
+        {
+          "id": "c",
+          "label": "7, 4, 6"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct order is 4, 6, 7.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_ordering"
+      ],
+      "representation": "ordered numeral list",
+      "distinctnessNote": "Delayed ordering retrieval.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_16",
+      "variantFamilyId": "vf_p1_compare_l01_rc_16",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "A set has 8 counters and B set has 9. Which set has fewer counters?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Set A has fewer counters.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_set_compare"
+      ],
+      "representation": "counter sets",
+      "distinctnessNote": "Delayed fewer-than comparison of sets.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_17",
+      "variantFamilyId": "vf_p1_compare_l01_rc_17",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "A set has 0 counters and B set has 5. Which set has fewer counters?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Set A has fewer counters.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_set_compare"
+      ],
+      "representation": "counter sets",
+      "distinctnessNote": "Delayed fewer-than comparison of sets.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_18",
+      "variantFamilyId": "vf_p1_compare_l01_rc_18",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "A set has 3 counters and B set has 1. Which set has fewer counters?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Set B has fewer counters.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_set_compare"
+      ],
+      "representation": "counter sets",
+      "distinctnessNote": "Delayed fewer-than comparison of sets.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_19",
+      "variantFamilyId": "vf_p1_compare_l01_rc_19",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "A set has 6 counters and B set has 8. Which set has fewer counters?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "Set A has fewer counters.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_set_compare"
+      ],
+      "representation": "counter sets",
+      "distinctnessNote": "Delayed fewer-than comparison of sets.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-compare",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Comparing and ordering numbers",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.4–1.5, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 comparison level 1: compares sets and numbers within 0–10, using quantity language, relational symbols, number-line position, tens/ones and ordering.",
+      "questionId": "draft_p1_compare_l01_rc_20",
+      "variantFamilyId": "vf_p1_compare_l01_rc_20",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "A set has 9 counters and B set has 4. Which set has fewer counters?",
+      "options": [
+        {
+          "id": "a",
+          "label": "Set A"
+        },
+        {
+          "id": "b",
+          "label": "Set B"
+        },
+        {
+          "id": "c",
+          "label": "They have the same number"
+        }
+      ],
+      "answer": "b",
+      "workedSolution": "Set B has fewer counters.",
+      "hintLadder": {
+        "L0": "Look at both quantities or numbers.",
+        "L1": "Decide whether the first is greater, smaller or equal.",
+        "L2": "For two-digit numbers, compare tens first and then ones.",
+        "L3": "Check the relationship or order carefully."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "b",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_set_compare"
+      ],
+      "representation": "counter sets",
+      "distinctnessNote": "Delayed fewer-than comparison of sets.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}
