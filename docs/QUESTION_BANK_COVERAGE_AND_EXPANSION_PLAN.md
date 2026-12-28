@@ -314,3 +314,14 @@ Since the P6-first checkpoint, six further P6 Standard microtopics have each rec
 Focused checks were run on all ten files for each completed bank. They verified 80 questions per level, 20 per purpose, unique normalized prompts, and deterministic answer/evaluator consistency. Ratio, percentage and algebra checks included topic-specific arithmetic/option-key tests. All are still unpublished drafts pending repository validation, semantic duplicate analysis, independent curriculum and mathematics review, hint-leak review and approval.
 
 Current draft totals: P1 12,400 (15 complete microtopics plus 400 questions in a partial P1 Money bank); P6 5,600 (7 complete microtopics); all-grade 18,000. Eligible published/student-deliverable catalogue remains 43.
+
+
+## 20. Automated publication policy — 28 December 2026
+
+The product owner has confirmed that manual question-by-question review is not feasible at this scale. Replace the previous manual-approval prerequisite with **automated quality gates and automatic publication of passing items**. This is not blanket publication and does not lower quality requirements.
+
+The current generated JSON format (question-authoring-draft-v1) is an authoring interchange format, not the canonical runtime PracticeItem/LearningObjective schema. A generated record must not be marked published merely by changing a status field. It must first be converted into canonical records with stable objective IDs, task/version lineage, exact MOE and microtopic mapping, supported interaction types, platform-compatible options/evaluators, L0–L4 hint ladder, worked solution/key takeaway, nine-axis difficulty and purpose metadata.
+
+The automated pipeline must run canonical validateQuestionInput and buildCanonicalQuestionBundle, deterministic evaluator smoke tests, hint-leak classification, age/safety and curriculum-scope checks, duplicate and near-duplicate checks across all imported and published content, and purpose/difficulty coverage reconciliation. Student-safe public records and confidential answer/evaluator records must remain separated. Only records passing all blocking checks are assigned approved_published, publicationStatus=published, isActive=true, quarantineStatus=none, and requiresHumanReview=false. Any failed/ambiguous item is automatically quarantined with a specific reason and excluded from delivery; the pipeline should attempt bounded automated repair and revalidate, never bypass a failed gate.
+
+Operationally, publication is automatic; human review is exception-based only (for systemic validator defects, disputed curriculum interpretations or recurring ambiguous quarantine classes), not a per-question task. No live Firestore write, paid provisioning, or production release is authorised by this content policy. The current 5,600 P6 source questions are not counted as published until conversion, validation, migration dry-run and student-delivery eligibility checks actually pass.
