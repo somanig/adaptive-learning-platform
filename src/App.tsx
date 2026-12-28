@@ -430,7 +430,7 @@ export default function App() {
       maxHintLevel: payload.hintLevelUsed,
       retries: payload.retries,
       misconceptionCode: payload.misconceptionCode,
-      resolvesMisconceptionCodes: payload.correct ? payload.resolvesMisconceptionCodes : [],
+      resolvesMisconceptionCodes: payload.correct ? payload.resolvesMisconceptionCodes ?? [] : [],
       evidenceGroupId: evidenceBundle.evidence.evidenceGroupId,
       spacedReviewDays: adaptiveConfig.spacedReviewDays,
       ruleVersion: adaptiveConfig.slpAlgorithmVersion,
