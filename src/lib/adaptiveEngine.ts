@@ -176,6 +176,8 @@ export interface StateUpdateInput {
   maxHintLevel?: HintLevel;
   retries?: number;
   misconceptionCode?: string;
+  /** Explicitly identified codes this independent response is designed to re-check. */
+  resolvesMisconceptionCodes?: string[];
   evidenceGroupId: string;
   spacedReviewDays?: number;
   ruleVersion?: string;
@@ -247,17 +249,20 @@ export function updateObjectiveLearningState(input: StateUpdateInput): Objective
   }
   const evidenceGroupIds = Array.from(groupSet);
 
-  const isGuidedOrSupported = input.mode === 'guided' || !isIndependentAttempt;
+  // This legacy counter represents guided OR supported evidence. Diagnostic sampling
+  // is a separate purpose and must never be folded into this support bucket.
+  const isGuidedOrSupported =
+    input.mode === 'guided' || (input.mode !== 'diagnostic' && !isIndependentAttempt);
 
   const guidedTotal = prev.guidedTotal + (isGuidedOrSupported ? 1 : 0);
   const guidedCorrect = prev.guidedCorrect + (isGuidedOrSupported && input.correct ? 1 : 0);
 
   const independentTotal =
     prev.independentTotal +
-    ((input.mode === 'independent' || input.mode === 'diagnostic') && isIndependentAttempt ? 1 : 0);
+    (input.mode === 'independent' && isIndependentAttempt ? 1 : 0);
   const independentCorrect =
     prev.independentCorrect +
-    ((input.mode === 'independent' || input.mode === 'diagnostic') && isIndependentAttempt && input.correct ? 1 : 0);
+    (input.mode === 'independent' && isIndependentAttempt && input.correct ? 1 : 0);
 
   const transferTotal = prev.transferTotal + (input.mode === 'transfer' && isIndependentAttempt ? 1 : 0);
   const transferCorrect =
@@ -272,14 +277,15 @@ export function updateObjectiveLearningState(input: StateUpdateInput): Objective
   const hintsUsed = prev.hintsUsed + Math.max(0, input.hintsUsed);
   const maxHintLevelUsed = Math.max(prev.maxHintLevelUsed, supportLevel) as HintLevel;
 
-  // Provisional misconception tracking (internal/adult only; never permanent)
+  // Misconception hypotheses remain provisional until a task explicitly re-checks
+  // the same code. An unrelated correct response must not silently clear a hypothesis.
   const tagSet = new Set(prev.misconceptionTags);
   if (!input.correct && input.misconceptionCode) {
     tagSet.add(input.misconceptionCode);
-  } else if (input.correct && isIndependentAttempt && tagSet.size > 0) {
-    // Independent success begins resolving prior provisional hypotheses
-    const first = tagSet.values().next().value;
-    if (first) tagSet.delete(first);
+  } else if (input.correct && isIndependentAttempt && input.resolvesMisconceptionCodes?.length) {
+    for (const code of input.resolvesMisconceptionCodes) {
+      if (typeof code === 'string' && code.length > 0) tagSet.delete(code);
+    }
   }
   const misconceptionTags = Array.from(tagSet).slice(0, 8);
 
@@ -328,9 +334,32 @@ export function updateObjectiveLearningState(input: StateUpdateInput): Objective
         ? 'Follow-up retention evidence suggests a brief refresher (prior demonstration preserved in history).'
         : 'Single uncertain revisit check noted; prior demonstration preserved pending follow-up.';
     }
-  } else if (attempts === 1 && input.mode === 'diagnostic') {
-    nextState = 'evidence_gathering';
-    transitionReason = 'Initial diagnostic observation logged; single response is provisional only.';
+  } else if (input.mode === 'diagnostic') {
+    // Diagnostics build a provisional starting map. They must not be reclassified
+    // as guided/supported practice or independently verified learning, even when repeated.
+    nextState =
+      prev.status === 'not_assessed' || prev.status === 'evidence_gathering'
+        ? 'evidence_gathering'
+        : prev.status;
+    transitionReason =
+      'Diagnostic evidence is provisional and does not count as guided practice or independent verification.';
+  } else if (
+    input.correct &&
+    supportLevel > 0 &&
+    (input.mode === 'independent' || input.mode === 'transfer' || input.mode === 'retention')
+  ) {
+    const establishedState = [
+      'approaching_independent',
+      'demonstrated_independently',
+      'retention_check_due',
+      'refresh_needed',
+    ].includes(prev.status);
+    nextState = establishedState ? prev.status : 'developing_with_support';
+    transitionReason =
+      'Correct response used task-specific support; record it as supported performance, not independent verification.';
+  } else if (prev.status === 'demonstrated_independently' && !isIndependentAttempt) {
+    nextState = prev.status;
+    transitionReason = 'Supported evidence does not revoke a prior independent demonstration.';
   } else if (
     criteria.sufficientEvidence &&
     criteria.independenceMet &&
@@ -360,10 +389,23 @@ export function updateObjectiveLearningState(input: StateUpdateInput): Objective
     transitionReason = 'Evidence gathering in progress; additional varied responses needed.';
   }
 
+  // Confidence describes the quality and consistency of the evidence picture,
+  // not the learner's ability. A single independent response is still provisional;
+  // unresolved contradictions keep confidence low regardless of attempt volume.
   let confidence: EvidenceConfidence = 'low';
-  if (evidenceGroupIds.length >= 3 && independentTotal >= 2) {
+  if (
+    evidenceGroupIds.length >= 3 &&
+    independentTotal >= 2 &&
+    criteria.consistencyMet &&
+    criteria.noUnresolvedContradiction
+  ) {
     confidence = 'strong';
-  } else if (evidenceGroupIds.length >= 2 || independentTotal >= 1) {
+  } else if (
+    evidenceGroupIds.length >= 2 &&
+    independentTotal >= 1 &&
+    criteria.consistencyMet &&
+    criteria.noUnresolvedContradiction
+  ) {
     confidence = 'moderate';
   }
 
@@ -621,7 +663,6 @@ export function runRecommendationPipeline(
   // Step 4: Score candidates using configurable proposal weights + published bank availability
   const scored = effectivePool.map((obj) => {
     const p = progressMap[obj.id];
-    const poolCoverage = repo.getObjectivePoolCoverageSync(obj.id, obj.level, obj.pathway);
     let score = 0;
     let ruleId = 'RULE_NEXT_NEW';
 
@@ -645,9 +686,10 @@ export function runRecommendationPipeline(
       ruleId = 'RULE_SPACED_REVISIT';
     }
 
-    // Prioritise objectives that have verified, published student-safe questions ready.
-    const eligibilityBoost = poolCoverage.hasAnyPublished ? 200 : 0;
-    return { obj, prog: p, score: score + eligibilityBoost, ruleId, poolCoverage };
+    // Keep objective priority evidence-led. Question availability is checked only after
+    // the target objective and pedagogical purpose are selected; content gaps must not
+    // cause the learner to be diverted to an easier-to-serve but lower-priority objective.
+    return { obj, prog: p, score, ruleId };
   });
 
   // Step 8 deterministic tie-breaking by score desc, then objective code asc
@@ -662,8 +704,7 @@ export function runRecommendationPipeline(
   const targetDifficultyBand =
     sessionCtx.preferredDifficultyBand ?? inferTargetDifficultyBand(p);
 
-  // Do not advance past a prerequisite that still has unresolved learning evidence,
-  // even when the target objective itself has no misconception tag yet.
+  // Do not advance past unresolved prerequisite evidence, even without a target misconception tag.
   const bridgeObj = missingPrerequisiteFor(targetObj);
   if (bridgeObj) {
     const bridgeSelection = repo.selectQuestionForContextSync({
