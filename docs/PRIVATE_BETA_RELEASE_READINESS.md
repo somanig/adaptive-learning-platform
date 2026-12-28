@@ -154,3 +154,6 @@ The product is **not production-ready for real children** until independent priv
 7. Prepare a staging deployment runbook, without deploying until the environment and permissions are approved.
 
 **Status discipline:** distinguish implemented, CI-verified, emulator-verified, deployed and independently reviewed. Never describe a feature as production-ready solely because it compiles or passes synthetic tests.
+
+
+**Additional session integrity correction (PR #46):** Firestore session writes now accept only the documented lesson/diagnostic stage values, rather than any arbitrary short string. A static security regression assertion covers this allowlist. This reduces malformed-state risk but does not replace emulator tests or exact restoration tests.
