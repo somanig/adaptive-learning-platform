@@ -84,7 +84,7 @@ export function studentFacingStateLabel(state: LearningState): string {
     case 'approaching_independent':
       return 'Building confidence';
     case 'demonstrated_independently':
-      return 'Demonstrated independently';
+      return 'Great progress';
     case 'retention_check_due':
     case 'refresh_needed':
       return 'Ready to revisit';
@@ -335,6 +335,7 @@ export function updateObjectiveLearningState(input: StateUpdateInput): Objective
     criteria.independenceMet &&
     criteria.varietyMet &&
     criteria.coverageMet &&
+    criteria.consistencyMet &&
     criteria.noUnresolvedContradiction &&
     (criteria.transferMet || evidenceGroupIds.length >= 3) &&
     input.correct &&

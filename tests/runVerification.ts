@@ -11,6 +11,7 @@ import { DEFAULT_ADAPTIVE_CONFIG } from '../src/data/syntheticSeeds';
 import {
   evaluateEvidenceCriteria,
   runRecommendationPipeline,
+  studentFacingStateLabel,
   updateObjectiveLearningState,
 } from '../src/lib/adaptiveEngine';
 import { checkHintForAnswerLeak, runSafetyPreScreen } from '../src/lib/aiTutor';
@@ -189,6 +190,11 @@ test('safety: distress phrasing halts tutoring with calm trusted-adult message',
 });
 
 // ---------------- 4. WS02 8-State Transitions ----------------
+test('slp: student-facing progress copy does not expose internal mastery labels', () => {
+  assert.equal(studentFacingStateLabel('demonstrated_independently'), 'Great progress');
+  assert.notEqual(studentFacingStateLabel('demonstrated_independently'), 'Demonstrated independently');
+});
+
 test('slp: single correct diagnostic does not mark demonstrated_independently', () => {
   const p = updateObjectiveLearningState({
     existing: undefined,
@@ -266,6 +272,53 @@ test('slp: correlated retries sharing evidenceGroupId do not inflate distinctEvi
   assert.equal(p.distinctEvidenceGroups, 1);
   assert.equal(evaluateEvidenceCriteria(p).sufficientEvidence, false);
   assert.notEqual(p.status, 'demonstrated_independently');
+});
+
+test('slp: mixed independent evidence blocks demonstration until consistency is restored', () => {
+  let p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'guided',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'consistency_guided',
+  });
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'consistency_independent_1',
+  });
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'independent',
+    correct: false,
+    hintsUsed: 0,
+    evidenceGroupId: 'consistency_independent_2',
+  });
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'transfer',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'consistency_transfer',
+  });
+  assert.equal(evaluateEvidenceCriteria(p).consistencyMet, false);
+  assert.notEqual(p.status, 'demonstrated_independently');
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'consistency_independent_3',
+  });
+  assert.equal(evaluateEvidenceCriteria(p).consistencyMet, true);
+  assert.equal(p.status, 'demonstrated_independently');
 });
 
 test('slp: varied independent + transfer reaches demonstrated_independently; failed retention preserves history', () => {

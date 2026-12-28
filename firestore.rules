@@ -142,20 +142,32 @@ service cloud.firestore {
     }
 
     function isValidObjectiveProgress(data) {
-      return data.keys().hasAll(['objectiveId', 'ownerId', 'status', 'evidenceScore', 'attempts', 'guidedCorrect', 'guidedTotal', 'independentCorrect', 'independentTotal', 'hintsUsed', 'confidence', 'misconceptionTags', 'updatedAt'])
-        && data.keys().hasOnly(['objectiveId', 'ownerId', 'status', 'evidenceScore', 'attempts', 'guidedCorrect', 'guidedTotal', 'independentCorrect', 'independentTotal', 'hintsUsed', 'confidence', 'misconceptionTags', 'updatedAt'])
+      return data.keys().hasAll(['objectiveId', 'ownerId', 'status', 'evidenceScore', 'attempts', 'distinctEvidenceGroups', 'guidedCorrect', 'guidedTotal', 'independentCorrect', 'independentTotal', 'transferCorrect', 'transferTotal', 'retentionCorrect', 'retentionTotal', 'skippedCount', 'hintsUsed', 'maxHintLevelUsed', 'confidence', 'misconceptionTags', 'criteria', 'evidenceGroupIds', 'hasHistoricalDemonstration', 'lastObservedAt', 'stateHistory', 'updatedAt'])
+        && data.keys().hasOnly(['objectiveId', 'ownerId', 'status', 'evidenceScore', 'attempts', 'distinctEvidenceGroups', 'guidedCorrect', 'guidedTotal', 'independentCorrect', 'independentTotal', 'transferCorrect', 'transferTotal', 'retentionCorrect', 'retentionTotal', 'skippedCount', 'hintsUsed', 'maxHintLevelUsed', 'confidence', 'misconceptionTags', 'criteria', 'evidenceGroupIds', 'hasHistoricalDemonstration', 'nextReviewDueAt', 'lastObservedAt', 'stateHistory', 'updatedAt'])
         && isValidObjId(data.objectiveId)
         && isValidId(data.ownerId)
         && isValidMasteryStatus(data.status)
         && data.evidenceScore is number && data.evidenceScore >= 0 && data.evidenceScore <= 1
         && data.attempts is number && data.attempts >= 0 && data.attempts <= 5000
+        && data.distinctEvidenceGroups is number && data.distinctEvidenceGroups >= 0 && data.distinctEvidenceGroups <= 5000
         && data.guidedCorrect is number && data.guidedCorrect >= 0 && data.guidedCorrect <= 5000
         && data.guidedTotal is number && data.guidedTotal >= 0 && data.guidedTotal <= 5000
         && data.independentCorrect is number && data.independentCorrect >= 0 && data.independentCorrect <= 5000
         && data.independentTotal is number && data.independentTotal >= 0 && data.independentTotal <= 5000
+        && data.transferCorrect is number && data.transferCorrect >= 0 && data.transferCorrect <= 5000
+        && data.transferTotal is number && data.transferTotal >= 0 && data.transferTotal <= 5000
+        && data.retentionCorrect is number && data.retentionCorrect >= 0 && data.retentionCorrect <= 5000
+        && data.retentionTotal is number && data.retentionTotal >= 0 && data.retentionTotal <= 5000
+        && data.skippedCount is number && data.skippedCount >= 0 && data.skippedCount <= 5000
         && data.hintsUsed is number && data.hintsUsed >= 0 && data.hintsUsed <= 10000
+        && data.maxHintLevelUsed is number && data.maxHintLevelUsed >= 0 && data.maxHintLevelUsed <= 4
         && isValidConfidence(data.confidence)
         && isBoundedStringList(data.misconceptionTags, 12)
+        && data.criteria is map
+        && data.evidenceGroupIds is list && data.evidenceGroupIds.size() <= 20
+        && data.hasHistoricalDemonstration is bool
+        && data.lastObservedAt is string && data.lastObservedAt.size() <= 40
+        && data.stateHistory is list && data.stateHistory.size() <= 20
         && data.updatedAt is timestamp;
     }
 
@@ -186,7 +198,7 @@ service cloud.firestore {
 
     function isValidLearningSession(data) {
       return data.keys().hasAll(['sessionId', 'ownerId', 'learnerId', 'sessionType', 'objectiveId', 'stage', 'status', 'currentIndex', 'updatedAt'])
-        && data.keys().hasOnly(['sessionId', 'ownerId', 'learnerId', 'sessionType', 'objectiveId', 'stage', 'status', 'currentIndex', 'updatedAt'])
+        && data.keys().hasOnly(['sessionId', 'ownerId', 'learnerId', 'sessionType', 'objectiveId', 'stage', 'status', 'currentIndex', 'draftInput', 'hintsRevealed', 'diagnosticAnswers', 'startedAt', 'updatedAt'])
         && isValidId(data.sessionId)
         && isValidId(data.ownerId)
         && isValidId(data.learnerId)
@@ -195,6 +207,10 @@ service cloud.firestore {
         && data.stage is string && data.stage.size() >= 1 && data.stage.size() <= 40
         && data.status in ['active', 'paused', 'completed']
         && data.currentIndex is number && data.currentIndex >= 0 && data.currentIndex <= 200
+        && (!('draftInput' in data) || (data.draftInput is string && data.draftInput.size() <= 2000))
+        && (!('hintsRevealed' in data) || (data.hintsRevealed is number && data.hintsRevealed >= 0 && data.hintsRevealed <= 10))
+        && (!('diagnosticAnswers' in data) || (data.diagnosticAnswers is map && data.diagnosticAnswers.size() <= 100))
+        && (!('startedAt' in data) || (data.startedAt is string && data.startedAt.size() <= 40))
         && data.updatedAt is timestamp;
     }
 
@@ -384,10 +400,10 @@ service cloud.firestore {
               && incoming().objectiveId == existing().objectiveId
               && incoming().updatedAt == request.time
               && ownsParentLearner(profileId)
-              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'evidenceScore', 'attempts', 'guidedCorrect', 'guidedTotal', 'independentCorrect', 'independentTotal', 'hintsUsed', 'confidence', 'misconceptionTags', 'updatedAt'])) ||
+              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'evidenceScore', 'attempts', 'distinctEvidenceGroups', 'guidedCorrect', 'guidedTotal', 'independentCorrect', 'independentTotal', 'transferCorrect', 'transferTotal', 'retentionCorrect', 'retentionTotal', 'skippedCount', 'hintsUsed', 'maxHintLevelUsed', 'confidence', 'misconceptionTags', 'criteria', 'evidenceGroupIds', 'hasHistoricalDemonstration', 'nextReviewDueAt', 'lastObservedAt', 'stateHistory', 'updatedAt'])) ||
             (isAdmin()
               && incoming().updatedAt == request.time
-              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'evidenceScore', 'attempts', 'guidedCorrect', 'guidedTotal', 'independentCorrect', 'independentTotal', 'hintsUsed', 'confidence', 'misconceptionTags', 'updatedAt']))
+              && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'evidenceScore', 'attempts', 'distinctEvidenceGroups', 'guidedCorrect', 'guidedTotal', 'independentCorrect', 'independentTotal', 'transferCorrect', 'transferTotal', 'retentionCorrect', 'retentionTotal', 'skippedCount', 'hintsUsed', 'maxHintLevelUsed', 'confidence', 'misconceptionTags', 'criteria', 'evidenceGroupIds', 'hasHistoricalDemonstration', 'nextReviewDueAt', 'lastObservedAt', 'stateHistory', 'updatedAt']))
           );
         allow delete: if isAdmin() && isValidId(profileId) && isValidObjId(objectiveId);
       }
@@ -441,10 +457,10 @@ service cloud.firestore {
           && incoming().sessionId == existing().sessionId
           && incoming().learnerId == existing().learnerId
           && incoming().updatedAt == request.time
-          && incoming().diff(existing()).affectedKeys().hasOnly(['objectiveId', 'stage', 'status', 'currentIndex', 'updatedAt'])) ||
+          && incoming().diff(existing()).affectedKeys().hasOnly(['objectiveId', 'stage', 'status', 'currentIndex', 'draftInput', 'hintsRevealed', 'diagnosticAnswers', 'startedAt', 'updatedAt'])) ||
         (isAdmin()
           && incoming().updatedAt == request.time
-          && incoming().diff(existing()).affectedKeys().hasOnly(['objectiveId', 'stage', 'status', 'currentIndex', 'updatedAt']))
+          && incoming().diff(existing()).affectedKeys().hasOnly(['objectiveId', 'stage', 'status', 'currentIndex', 'draftInput', 'hintsRevealed', 'diagnosticAnswers', 'startedAt', 'updatedAt']))
       );
       allow delete: if isVerified() && isValidId(sessionId) && (isAdmin() || existing().ownerId == request.auth.uid);
     }
