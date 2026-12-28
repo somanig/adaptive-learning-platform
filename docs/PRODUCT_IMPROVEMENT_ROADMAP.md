@@ -119,3 +119,6 @@ Each milestone update must state: shipped change, product outcome, PR/commit, ex
 
 
 **Friend-testing preparation (PR #48 in progress):** added a practical guide for invited adult testers covering the synthetic learner journey, workspace-specific checks, reliability checks, feedback reporting and privacy boundaries. The guide is staged documentation only; no external testing link or account has been created.
+
+
+**Feedback traceability (PR #54 in progress):** feedback reports now include the staging build identifier when `VITE_BUILD_ID` is configured, or explicitly state that the build did not supply one. This will help connect tester reports to a specific release without collecting personal data.
