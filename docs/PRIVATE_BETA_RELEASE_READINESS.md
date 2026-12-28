@@ -358,3 +358,10 @@ P6 is now the priority before lower-primary question authoring. The 23 official-
 
 
 P6 now has 5,600 unpublished drafts across seven of 23 official-syllabus-aligned microtopics. Six newly completed P6 Standard banks cover ratio notation/equivalence, ratio sharing, ratio relationships, reverse percentage, percentage change and algebra unknowns (800 each). Focused deterministic validation passed. The remaining 16 P6 microtopics, repository validation/schema integration, semantic duplicate review, independent educator review and content approval remain outstanding. Cross-grade draft count is 18,000; eligible published baseline remains 43. No draft bank is cleared for student delivery; private beta remains no-go.
+
+
+## 26. Automated question publication policy — 28 December 2026
+
+Manual question-by-question review is not feasible at the required scale and is not a routine publication prerequisite. The content pipeline must automatically convert, validate and publish passing questions; quarantine failures or ambiguous cases. Required checks include canonical schema compatibility, exact objective/MOE mapping, deterministic answer/evaluator consistency, hint-leak and child-safety checks, scope validation, duplicate detection, and public/confidential data separation. Student delivery remains fail-closed.
+
+The current 5,600 P6 generated questions are authoring-format source batches, not runtime records; changing their publicationStatus field would not publish them. Eligible catalogue remains 43. The canonical converter, integration tests, migration dry-run and end-to-end delivery verification are still required. No live Firestore write, production deployment or real learner-data use is authorised by this policy.
