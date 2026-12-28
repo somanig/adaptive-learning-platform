@@ -122,3 +122,6 @@ Each milestone update must state: shipped change, product outcome, PR/commit, ex
 
 
 **Private-beta P0 security and session safeguards (PR #51 in progress):** Firestore public question reads require explicit non-quarantine metadata for both get and list. Cloud session reads accept only documented session type/stage/status combinations, rejecting malformed or cross-type state. Static regression tests cover these rules. This is source-level validation only; Firestore Emulator authorization tests and approved deployment remain release gates.
+
+
+**Question-bank coverage snapshot (PR #55 in progress):** adds loaded-page counts for total, published, student-eligible and quarantined/missing-status records, plus all seven pedagogical purposes. The UI explicitly labels these as current-page counts; unit and reviewer-workspace browser tests cover the distinction. This does not claim full-catalogue coverage.
