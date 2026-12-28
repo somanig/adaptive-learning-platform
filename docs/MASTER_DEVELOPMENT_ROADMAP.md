@@ -2,7 +2,7 @@
 
 **Project:** Making Working Apps — Adaptive Learning Platform  
 **Document:** Master Development Roadmap  
-**Version:** 1.2  
+**Version:** 1.3  
 **Date:** 28 December 2026  
 **Status:** Working execution baseline — derived from the Workspace 00–10 specifications and current repository evidence  
 **Controlling reference:** Workspace 00 remains the master product authority. Specialist workspaces retain their domain authority. This roadmap coordinates implementation; it does not replace, merge, rename, or supersede any workspace specification.
@@ -237,3 +237,16 @@ A PR is not complete merely because code compiles, a page renders, a mock passes
 
 
 **Sequence 3 update (28 December 2026):** PR #33 is merged and exact-head CI passed. Task-provenanced misconception re-check metadata now flows through the question-bank evaluator, client adapter and lesson attempt into the SLP update using bounded opaque match indexes. The next validation slice adds an injected-store test against the actual server repository evaluator and a longitudinal synthetic SLP progression covering misconception observation, supported practice, independent re-check, transfer and retention. After this, prioritise a browser-level proof of API-to-SLP propagation and recommendation recalibration. The public evaluation endpoint's candidate-code inputs and need for server-authoritative learner state remain a security design gap; do not treat opaque indexes as a complete privacy boundary.
+
+
+## 12. Core product improvement roadmap — 28 December 2026
+
+The prioritised execution plan is now maintained in `docs/PRODUCT_IMPROVEMENT_ROADMAP.md`. It organises product work into five phases: (A) prove the adaptive learning loop; (B) strengthen the learning model and question-bank quality; (C) complete the four workspace journeys; (D) verify durable services, security and privacy; and (E) AI quality and controlled pilot readiness.
+
+**Current execution status:** PR #34 has now merged after exact-head CI run `52228427762` passed all steps, including typecheck, application verification, frontend/server build, Chromium installation and desktop/mobile browser smoke tests. PR #34 adds an injected-store test of the actual server question-bank evaluator and a longitudinal synthetic SLP progression. This is stronger server/engine contract evidence, but does not yet prove the complete browser API-to-SLP-to-recommendation path.
+
+**Next P0 slice:** browser-level proof that the evaluation response reaches the lesson attempt, only the matching misconception is cleared by an eligible unassisted response, and the updated SLP changes the next recommendation for an evidence-led reason. Add longitudinal recency, confidence and contradiction tests after this path is proven.
+
+**Parallel work:** question-bank coverage and quarantine audits, parent/reviewer journeys, and architecture/security documentation can proceed without waiting for laptop access. Firestore emulator/rules and cross-device recovery remain bounded workstreams, not a reason to pause synthetic product development.
+
+**Non-negotiable boundary:** synthetic data and deterministic test fixtures only. No production deployment, rules deployment, live migrations, paid services or real learner data.
