@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, ChevronDown, ClipboardList, Eye, History, RefreshCw, Search } from 'lucide-react';
-import { buildQuestionBankAdminQuery, filterQuestionBankAdminRecords, type QuestionBankAdminFilters } from '../lib/questionBankAdmin';
-import { isQuestionEligibleForStudentDelivery } from '../lib/questionBankPolicy';
+import { buildQuestionBankAdminQuery, filterQuestionBankAdminRecords, summarizeQuestionBankCoverage, type QuestionBankAdminFilters } from '../lib/questionBankAdmin';
 import type { QuarantineStatus } from '../types/questionBank';
 
 type QuestionRecord = Record<string, any> & {
@@ -131,21 +130,10 @@ export const QuestionBankAdminPanel: React.FC<Props> = ({ getAuthToken }) => {
     [records, searchText],
   );
 
-  const pageCoverage = useMemo(() => {
-    const purposeCounts = PURPOSES.map((purpose) => ({
-      purpose,
-      count: records.filter((record) => record.purpose === purpose).length,
-    }));
-    return {
-      total: records.length,
-      published: records.filter((record) => record.publicationStatus === 'published').length,
-      studentEligible: records.filter((record) => isQuestionEligibleForStudentDelivery(record)).length,
-      quarantineHeld: records.filter((record) => record.quarantineStatus !== 'none').length,
-      purposeCounts,
-    };
-  }, [records]);
-
-
+  const pageCoverage = useMemo(
+    () => summarizeQuestionBankCoverage(records, PURPOSES),
+    [records],
+  );
 
   const inspectQuestion = async (questionId: string) => {
     setSelectedId(questionId);
