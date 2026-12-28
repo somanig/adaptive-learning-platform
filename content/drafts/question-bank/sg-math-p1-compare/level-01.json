@@ -334,7 +334,7 @@
         },
         {
           "id": "c",
-          "label": "="
+          "label": "<"
         }
       ],
       "answer": "a",
@@ -1765,7 +1765,7 @@
         },
         {
           "id": "c",
-          "label": "="
+          "label": "<"
         }
       ],
       "answer": "a",
@@ -2847,7 +2847,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
       "format": "numeric_input",
-      "prompt": "Model A has 0 tens and 4 ones. Model B has 0 tens and 2 ones. Which model shows the greater number?",
+      "prompt": "Model A has 0 tens and 4 ones. Model B has 0 tens and 2 ones. What number is shown by the greater model?",
       "options": [],
       "answer": "4",
       "workedSolution": "4 is 0 tens and 4 ones; 2 is 0 tens and 2 ones. 4 is greater.",
@@ -2902,7 +2902,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
       "format": "numeric_input",
-      "prompt": "Model A has 0 tens and 7 ones. Model B has 0 tens and 9 ones. Which model shows the greater number?",
+      "prompt": "Model A has 0 tens and 7 ones. Model B has 0 tens and 9 ones. What number is shown by the greater model?",
       "options": [],
       "answer": "9",
       "workedSolution": "7 is 0 tens and 7 ones; 9 is 0 tens and 9 ones. 9 is greater.",
@@ -2957,7 +2957,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
       "format": "numeric_input",
-      "prompt": "Model A has 1 tens and 0 ones. Model B has 0 tens and 5 ones. Which model shows the greater number?",
+      "prompt": "Model A has 1 tens and 0 ones. Model B has 0 tens and 5 ones. What number is shown by the greater model?",
       "options": [],
       "answer": "10",
       "workedSolution": "10 is 1 tens and 0 ones; 5 is 0 tens and 5 ones. 10 is greater.",
@@ -3012,7 +3012,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
       "format": "numeric_input",
-      "prompt": "Model A has 0 tens and 2 ones. Model B has 0 tens and 1 ones. Which model shows the greater number?",
+      "prompt": "Model A has 0 tens and 2 ones. Model B has 0 tens and 1 ones. What number is shown by the greater model?",
       "options": [],
       "answer": "2",
       "workedSolution": "2 is 0 tens and 2 ones; 1 is 0 tens and 1 ones. 2 is greater.",
@@ -3067,7 +3067,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new context or representation.",
       "format": "numeric_input",
-      "prompt": "Model A has 0 tens and 5 ones. Model B has 0 tens and 8 ones. Which model shows the greater number?",
+      "prompt": "Model A has 0 tens and 5 ones. Model B has 0 tens and 8 ones. What number is shown by the greater model?",
       "options": [],
       "answer": "8",
       "workedSolution": "5 is 0 tens and 5 ones; 8 is 0 tens and 8 ones. 8 is greater.",
@@ -4361,7 +4361,7 @@
         },
         {
           "id": "c",
-          "label": "="
+          "label": "<"
         }
       ],
       "answer": "a",
