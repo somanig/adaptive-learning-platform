@@ -491,7 +491,13 @@ export const DiagnosticFlow: React.FC<DiagnosticFlowProps> = ({
             </div>
           </SurfaceCard>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-6">
+          <form
+            data-testid="diagnostic-question-form"
+            data-question-id={current.question.questionId}
+            data-question-format={current.question.format}
+            onSubmit={handleSubmit}
+            className="mt-6"
+          >
             <MetaLine
               items={[
                 `Activity ${index + 1} of ${tasks.length}`,
