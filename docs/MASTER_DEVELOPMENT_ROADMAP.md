@@ -454,3 +454,13 @@ First-pass P1 corpus: 11,200 unpublished drafts across 14 microtopics and 140 le
 Added 800 unpublished draft questions for `sg-math-p1-div-share`, covering equal sharing, equal grouping, pictorial situations and multiplication checks within 20. Research follows MOE P1 outcomes 3.1 and 3.4; publisher contents, IXL and an older NIE reference were used only as secondary subtopic aids.
 
 Focused deterministic checks passed for 80 unique normalized prompts per level, 20 questions per purpose, correct share-size/group-count answers, multiplication-check keys, option uniqueness and evaluator agreement. Repository Bun validation and human review remain open. The first-pass P1 corpus is now 12,000 unpublished drafts across 15 microtopics/150 level files; the eligible catalogue remains 43.
+
+
+## 24. P6-first authoring priority and first Standard fraction batch — 28 December 2026, 19:05 SGT
+
+
+The active content production priority is now P6 Standard and Foundation first. The 2021 MOE syllabus updated October 2025 applies to P6 from 2026. The platform taxonomy contains 14 P6 Standard and 9 P6 Foundation microtopics (23 total); at 800 drafts per microtopic, official P6 scope target is 18,400. The detailed sequence and scope map is in `docs/P6_QUESTION_BANK_RESEARCH_AND_COVERAGE_MAP.md`.
+
+Completed `p6s-fraction-division`: 800 unpublished drafts across ten internal levels, 20 per purpose per level (guided, independent, transfer, retention). Focused checks passed for counts, prompt uniqueness, deterministic fraction answer/evaluator agreement, multiple-choice reciprocal keys and operand-scope constraints. Repository Bun validation, schema integration, semantic duplicate review and independent educator review remain open.
+
+All-grade draft count at checkpoint: 13,200 (P1 12,400 including a 400-question partial P1 Money bank; P6 800). Published/eligible catalogue remains 43. No draft is approved for student delivery.
