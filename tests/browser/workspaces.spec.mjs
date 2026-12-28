@@ -243,6 +243,8 @@ test.describe('diagnostic to provisional SLP and next activity', () => {
     const sampledProgress = Object.values(learner.progress).filter((progress) => progress.attempts > 0);
     expect(sampledProgress.length).toBeGreaterThan(0);
     expect(sampledProgress.every((progress) => progress.status === 'evidence_gathering')).toBe(true);
+    expect(sampledProgress.every((progress) => progress.guidedTotal === 0)).toBe(true);
+    expect(sampledProgress.every((progress) => progress.guidedCorrect === 0)).toBe(true);
     expect(sampledProgress.every((progress) => progress.independentTotal === 0)).toBe(true);
 
     const recommendationHeadline = await page.locator('h1').first().innerText();
