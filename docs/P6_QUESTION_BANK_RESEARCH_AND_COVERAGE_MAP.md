@@ -136,3 +136,18 @@ All the following banks contain 800 unpublished drafts each (10 levels × 20 per
 Focused validation for each of these six banks found 80 items per level, exactly 20 per purpose, 80 unique normalized prompts per level, and correct answer/evaluator keys. For ratio banks, deterministic checks verified ratio order, common-factor simplification, scale factors, equal-part sharing and fraction/ratio conversion. For percentage banks, checks verified reverse-whole calculations, percentage-change arithmetic and original-base selection. For algebra, checks verified all multiple-choice keys and distinct options. These focused checks are not a substitute for repository validation or educator review.
 
 **P6 completion now: 7 of 23 microtopics (5,600 drafts); 16 remain (12,800 drafts).**
+
+
+## Automated publication decision — 28 December 2026
+
+The product owner has confirmed that routine manual review of thousands of generated questions is not feasible. Manual question-by-question approval is therefore **not a publication prerequisite**. The intended workflow is automated validation and automatic publication for every item that passes.
+
+This does not mean blanket publication. Generated JSON authoring batches are not yet canonical PracticeItem/LearningObjective records and must not be relabelled as published. Before any batch enters student delivery, an automated integration pipeline must:
+1. map each batch to a stable objective and the exact official MOE topic/outcome and microtopic;
+2. convert its item format into the platform's canonical interaction, option, evaluator, task-version, five-level hint, solution, misconception, and nine-axis difficulty structures;
+3. run the repository's canonical question validator and deterministic evaluator against the canonical answer and accepted forms;
+4. run answer-leak, age/safety, scope, option uniqueness, arithmetic, schema, ID collision, exact/near-duplicate, purpose, and difficulty checks;
+5. produce separate student-safe public and confidential answer/evaluator records;
+6. publish only passing items automatically; quarantine failing or ambiguous items with machine-readable reasons and a repair/retry queue.
+
+No blanket approval, no bypass of isQuestionEligibleForStudentDelivery, and no direct Firestore write is implied. The 5,600 P6 questions currently tracked remain generated source batches until this integration is implemented and executed. The published/eligible catalogue remains 43 until an actual canonical migration and delivery check proves otherwise.
