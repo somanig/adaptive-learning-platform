@@ -628,3 +628,14 @@ This additive checkpoint refreshes the current state from GitHub. It supersedes 
 
 
 **Follow-up (28 December 2026, 15:10 SGT):** PR #25 was updated with current-main versions of its two touched files plus the prerequisite bridge changes and regression test. Head is now `43df677d8ebf17ca7f8fdb40f4f004ce368df381`; mergeability remains false and no exact-head Cloud CI run is visible. This remains open and unverified. PR #40 and #66 likewise have no exact-head Actions run observed. The Cloud CI workflow declares pull-request and main-push triggers plus workflow_dispatch; no manual-dispatch connector action is available in this session.
+
+
+---
+
+## 10.32 Question-bank coverage gap — 28 December 2026
+
+The product owner requires at least 20 distinct eligible questions per official topic at each of the three bands (foundational/Basic, standard/Medium, stretch/Expert). The current syllabus catalogue contains 92 topics, so the minimum is 5,520 questions.
+
+Verified current baseline from `src/data/curriculumCatalog.ts`: 43 published, active, non-quarantined questions across 11 official topic IDs (12 foundational, 22 standard, 9 stretch). No topic meets the new minimum in all three bands; 81 official topic IDs currently have no eligible mapped questions. The full per-topic table and authoring/validation rules are in `docs/QUESTION_BANK_COVERAGE_AND_EXPANSION_PLAN.md`. The gap report is `scripts/report-question-bank-topic-coverage.ts`.
+
+This is a content-coverage blocker for broad curriculum testing. Do not present the 43-question catalogue as broad syllabus coverage. Build and validate one official topic at a time; do not auto-publish unreviewed AI-generated content. Preserve separate guided-practice, independent-check, transfer and retention evidence purposes.
