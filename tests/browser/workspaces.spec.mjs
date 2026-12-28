@@ -454,6 +454,8 @@ test.describe('targeted misconception re-check propagation', () => {
       localStorage.setItem(key, JSON.stringify(state));
     }, { learnerId, objectiveId, misconceptionCode });
     await page.reload();
+    const initialRecommendationHeadline = await page.locator('main h1').first().innerText();
+    expect(initialRecommendationHeadline.trim().length).toBeGreaterThan(0);
 
     let evaluationCalls = 0;
     const submittedCandidates = [];
@@ -551,6 +553,9 @@ test.describe('targeted misconception re-check propagation', () => {
     expect(evaluationCalls).toBe(2);
     expect(submittedCandidates[0]).toContain(misconceptionCode);
     expect(submittedCandidates[1]).toContain(misconceptionCode);
+
+    await page.getByRole('button', { name: 'Back to home', exact: true }).click();
+    await expect.poll(async () => page.locator('main h1').first().innerText()).not.toBe(initialRecommendationHeadline);
   });
 });
 
