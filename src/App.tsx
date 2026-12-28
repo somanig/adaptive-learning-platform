@@ -71,6 +71,7 @@ import type {
 import type { StudentDeliveredQuestion } from './types/questionBank';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { FeedbackDialog } from './components/FeedbackDialog';
+import { SYNTHETIC_CLOUD_LEARNER_ALIAS } from './lib/learnerIdentity';
 import { StudentWorkspace } from './components/StudentWorkspace';
 import { ParentWorkspace } from './components/ParentWorkspace';
 import { ReviewerWorkspace } from './components/ReviewerWorkspace';
@@ -286,7 +287,7 @@ export default function App() {
         await ensureCloudLearnerProfile(
           nextUser.uid,
           cloudProfileId,
-          `${nextUser.displayName?.split(' ')[0] ?? 'Learner'} (Cloud Synthetic)`,
+          SYNTHETIC_CLOUD_LEARNER_ALIAS,
           'P5',
           'Standard',
           20,
