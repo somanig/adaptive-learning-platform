@@ -88,7 +88,8 @@ test.describe('student learning journey and session recovery', () => {
     await expect(page.getByText(questionStem, { exact: true })).toBeVisible();
     await expect(page.getByLabel('Your numeric answer')).toHaveValue('6');
 
-    await page.locator('form').getByRole('button', { name: 'Check answer' }).click();
+    // Skip is intentionally neutral; the browser journey does not depend on a live answer-evaluation service.
+    await page.locator('form').getByRole('button', { name: 'Not sure yet — skip for now' }).click();
     const tryOnYourOwn = page.locator('form').getByRole('button', { name: 'Try on your own' });
     await expect(tryOnYourOwn).toBeVisible();
     await tryOnYourOwn.click();
