@@ -2,7 +2,7 @@
 
 **Product:** Adaptive Learning Platform  
 **Date:** 28 December 2026  
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** Active execution plan  
 **Authority:** Complements the Workspace 00–10 specifications and Master Development Roadmap. It does not silently replace approved workspace requirements.
 
