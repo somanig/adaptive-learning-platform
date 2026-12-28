@@ -424,7 +424,7 @@ The roadmap is a working execution baseline, not a claim that any additional cap
 
 **Implementation branch:** `feat/wire-targeted-misconception-rechecks`  
 **Roadmap sequence:** Master Development Roadmap §7 Sequence 3  
-**Status:** In development; exact-head CI pending. The API returns only opaque indexes into caller-supplied candidate hypotheses, not confidential misconception identifiers.
+**Status:** Merged in PR #33; exact-head CI passed. The API returns only opaque indexes into caller-supplied candidate hypotheses, not the confidential task mapping.
 
 | Area | Implementation | Acceptance / boundary |
 |---|---|---|
@@ -433,4 +433,20 @@ The roadmap is a working execution baseline, not a claim that any additional cap
 | Fallback behaviour | Static fallback evaluation returns no re-check codes because it has no separately verified confidential mapping. | A fallback task cannot silently clear a stored misconception. |
 | Verification | Added a deterministic verification test for propagation and sanitisation of opaque match indexes; existing engine tests cover exact-code clearing and unrelated-success preservation. | CI must pass on the exact PR head. Server-backed live Firestore evaluation and real learner data remain untested and out of scope. |
 
-**Remaining follow-up:** Validate the server response contract against the question-bank repository using an isolated test store, then run a synthetic longitudinal learner journey in which a misconception is observed, a matching independent task is delivered, and only its correct unassisted response clears the hypothesis. Do not use real learner data or deploy production services.
+**Follow-up:** PR #34 adds an isolated injected-store test of the actual server repository evaluator and a longitudinal SLP transition test. These tests verify the code contract; they do not replace a browser journey using real question-bank API semantics. Do not use real learner data or deploy production services.
+
+
+## 10.15 Server-to-SLP re-check contract and longitudinal evidence validation
+
+**Implementation branch:** `test/longitudinal-slp-recheck-journey`  
+**Roadmap sequence:** Master Development Roadmap §7 Sequence 3  
+**Status:** In development; exact-head CI pending.
+
+| Area | Implementation | Acceptance / boundary |
+|---|---|---|
+| Server evaluation contract | Exercise `QuestionBankRepository.evaluateQuestionSubmission` with the static synthetic corpus behind an injected store. | Correct independent-check task returns only indexes for matching candidate hypotheses. Incorrect, skipped and guided-practice responses return no indexes. |
+| Response privacy shape | Assert the result has no `resolvedMisconceptionCodes` field and only contains bounded indexes into the caller-provided candidate list. | This limits direct disclosure of task mappings. It is not a substitute for server-authoritative learner state or an authenticated per-learner evaluation policy; the endpoint remains a public deterministic evaluation route. |
+| Longitudinal SLP journey | Synthetic progression: misconception observation → supported practice → matching independent re-check → transfer → retention. | Misconception clears only after the correct unassisted re-check; guided evidence does not count as independent; independent, transfer and retention counters remain separate; evidence groups remain distinct. |
+| Verification boundary | Deterministic unit/integration-style checks using the static corpus and injected in-memory store. | No live Firestore, real learner data, production auth, live API deployment or learning-effectiveness claim. |
+
+**Next product priority:** add a browser-level synthetic test that proves the evaluation response is carried from the API adapter through the lesson attempt and into the persisted learner progress, then test recommendation recalibration after the updated SLP. Keep privacy review of public candidate-code inputs and server-authoritative SLP updates visible as a security design gap.
