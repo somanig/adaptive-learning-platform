@@ -119,6 +119,10 @@ test('question lifecycle: publication status is derived safely from approval sta
   });
 });
 
+test('cloud demo learner alias never incorporates a real sign-in display name', () => {
+  assert.equal(SYNTHETIC_CLOUD_LEARNER_ALIAS, 'Demo Learner (Synthetic)');
+});
+
 // ---------------- 1. Deterministic Math Evaluator (WS03 §9.2) ----------------
 test('math: 2/4 equals 1/2', () => {
   const res = evaluateDeterministicAnswer('2/4', makeEvalSpec({ canonicalAnswer: '1/2' }));
