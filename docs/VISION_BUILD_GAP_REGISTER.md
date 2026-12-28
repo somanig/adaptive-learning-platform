@@ -596,3 +596,8 @@ This checkpoint is additive and does not erase earlier gap history.
 | Child privacy | Synthetic test controls and prior guardrails exist | Minimise learner data and verify account/guardian ownership before real learner records |
 
 The immediate path is not to build every Workspace 00–10 capability. It is to close the above blockers for a tightly scoped one-learner release, while preserving the full product vision and keeping broader friend testing gated.
+
+
+## 6. CI blocker evidence — 28 December 2026
+
+Verified from GitHub Actions job logs: (1) PR #69: browser diagnostic journey cannot locate the skip action for one format; test now attempts the unambiguous single generic input first (commit 536f685418c5f4da27457dbfea202696e7b47e33); (2) PR #66: tests still expect anonymous answer evaluation to succeed despite the new verified-sign-in requirement; tests need alignment, not weaker authentication; (3) PR #40: invalid test fixture value `quarantined` corrected to `quarantined_hint_leak` (commit f56a4b47c5e86977b1050389a9c125f66ace2c2e). Exact-head CI pending. Hosted family MVP remains gated.
