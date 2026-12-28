@@ -79,6 +79,8 @@ test.describe('student learning journey and session recovery', () => {
     await answerInput.fill('6');
     await page.getByRole('button', { name: 'Pause & save' }).click();
 
+    await page.getByRole('tablist', { name: 'Student workspace views' })
+      .getByRole('tab', { name: 'Home', exact: true }).click();
     const continueButton = page.getByRole('button', { name: 'Continue', exact: true });
     await expect(continueButton).toBeVisible();
     await continueButton.click();
