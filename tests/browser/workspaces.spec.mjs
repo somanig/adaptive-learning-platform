@@ -395,7 +395,7 @@ test.describe('positive learning evidence and SLP update', () => {
 test.describe('targeted misconception re-check propagation', () => {
   test('only a mapped correct independent response clears the matching synthetic SLP hypothesis', async ({ page }) => {
     const objectiveId = 'p1_number_bonds_10';
-    const misconceptionCode = 'fraction_denominator_addition';
+    const misconceptionCode = 'added_instead_of_part';
 
     await page.goto('/');
     const learnerId = await page.evaluate(() => {
