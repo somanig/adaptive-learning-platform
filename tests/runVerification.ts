@@ -17,7 +17,7 @@ import {
 } from '../src/lib/adaptiveEngine';
 import { checkHintForAnswerLeak, runSafetyPreScreen } from '../src/lib/aiTutor';
 import { checkPrerequisiteCycles } from '../src/lib/curriculumValidation';
-import { defaultQuestionRepository, type QuestionRepository } from '../src/lib/questionRepository';
+import { defaultQuestionRepository, QuestionRepository, type QuestionBankClientAdapter, type QuestionRepository as QuestionRepositoryType } from '../src/lib/questionRepository';
 import {
   evaluateDeterministicAnswer,
   normalizeRatioString,
@@ -660,7 +660,7 @@ test('session recovery: diagnostic resumes the exact question IDs and order', as
   const mockRepository = {
     listEligibleSync: ({ objectiveId }: { objectiveId?: string }) =>
       eligible.filter((question) => question.objectiveId === objectiveId),
-  } as unknown as QuestionRepository;
+  } as unknown as QuestionRepositoryType;
 
   const restored = await restoreDiagnosticItems(
     refs,
@@ -682,7 +682,7 @@ test('session recovery: diagnostic refuses a changed task version instead of sub
   const mockRepository = {
     listEligibleSync: ({ objectiveId }: { objectiveId?: string }) =>
       eligible.filter((item) => item.objectiveId === objectiveId),
-  } as unknown as QuestionRepository;
+  } as unknown as QuestionRepositoryType;
   const restored = await restoreDiagnosticItems(
     [{
       questionId: question.questionId,
@@ -695,6 +695,49 @@ test('session recovery: diagnostic refuses a changed task version instead of sub
     mockRepository,
   );
   assert.equal(restored, null);
+});
+
+test('skip remains neutral when the remote answer evaluator is unavailable', async () => {
+  let evaluatorCalled = false;
+  const adapter = {
+    queryPublic: async () => ({
+      items: [],
+      totalMatched: 0,
+      pageSize: 50,
+      nextCursor: null,
+      hasMore: false,
+      source: 'firestore' as const,
+    }),
+    evaluateAnswer: async () => {
+      evaluatorCalled = true;
+      return {
+        outcome: 'unavailable' as const,
+        verified: false,
+        unavailableReason: 'endpoint_unavailable' as const,
+        score: 0,
+        normalizedValue: '',
+        feedback: 'Answer checking is temporarily unavailable.',
+        misconceptionCode: '',
+        tutorNote: '',
+        workingSummary: '',
+        keyTakeaway: '',
+        correctOptionId: null,
+        evaluatorVersion: 'unavailable',
+        source: 'unavailable' as const,
+      };
+    },
+  } as unknown as QuestionBankClientAdapter;
+  const repository = new QuestionRepository({ adapter });
+  const question = defaultQuestionRepository.listEligibleSync()[0];
+  const result = await repository.evaluateSubmittedAnswer({
+    question,
+    rawInput: '',
+    isSkipped: true,
+  });
+  assert.equal(result.outcome, 'skipped');
+  assert.equal(result.verified, true);
+  assert.equal(result.evaluatorVersion, 'skip-neutral-v1');
+  assert.equal(evaluatorCalled, false);
 });
 
 test('session recovery: legacy diagnostic snapshots without exact task references are not restored', async () => {
