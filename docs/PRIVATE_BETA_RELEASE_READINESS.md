@@ -328,3 +328,9 @@ A further 800 unpublished draft questions have been authored for P1 subtraction 
 
 
 Added 1,600 unpublished P1 drafts across mental addition and mental subtraction within 20. Focused deterministic checks passed for per-level/purpose counts, unique normalized prompts, numeric arithmetic/evaluator agreement and correct difficulty bands. The repository Bun validator, independent human review and publication approval remain outstanding. The total first-pass P1 corpus is 8,800 drafts across 11 microtopics; the 43-question published/eligible baseline is unchanged. These drafts are not cleared for child delivery.
+
+
+## 21. P1 within-100 operations and taxonomy update — 28 December 2026, 18:00 SGT
+
+
+A further 800 unpublished draft questions have been added for P1 two-digit addition/subtraction within 100. Focused deterministic checks passed for counts, prompt uniqueness within each level, arithmetic/evaluator agreement and difficulty bands. The working taxonomy has also been refined to separate the mental two-digit calculation outcome (MOE 2.7) into `sg-math-p1-mental-2digit`; that new topic is not yet authored. The taxonomy now has 134 entries and a dynamic 107,200-slot planning estimate. First-pass P1 corpus is 9,600 drafts across 12 microtopics. The 43-question published/eligible baseline is unchanged; all drafts remain unavailable for child delivery pending validator, independent review and approval.
