@@ -402,3 +402,11 @@ The P1 Mathematics authoring stream now has 5,600 unpublished draft questions ac
 This is an authoring count only. It does not change the 43-question published/eligible static catalogue baseline. The 5,600 draft items remain unpublished and are not available for student delivery. File presence, JSON parsing, per-file count and purpose counts were verified through repository file retrieval. The full Bun validator has not yet been run in a repository runtime; mathematical correctness, cross-file semantic uniqueness, curriculum fit, difficulty calibration, hint safety and human review remain outstanding.
 
 **Priority next:** run the repository validator in CI or a Bun-capable workspace; repair every finding without weakening the rules; add a semantic/near-duplicate review pass; independently verify answers, distractors, worked solutions and hints; then enrich the first seven microtopics where repeated templates or shallow level progression are found. Continue with the next P1 microtopic only after the first seven have had a quality review pass. Do not publish or count drafts as approved.
+
+
+## 18. P1 addition-concept batch — 28 December 2026, 16:40 SGT
+
+
+Added 800 draft questions for `sg-math-p1-add-concept` across Levels 1–10 (20 each in guided practice, independent check, transfer and retention). The batch is grounded in MOE P1 Whole Numbers outcomes 2.1–2.2 and uses publisher contents only to discover finer instructional distinctions. The authoring scope separates joining, adding-on, story-to-equation mapping and forward number-line movement; it does not absorb the separately mapped number-bond, mental-addition or algorithm objectives.
+
+A focused post-revision pass found 80 unique normalized prompts per level, correct equation arithmetic, numeric answer/evaluator agreement, unique answer-choice labels and complete hint ladders. The repository Bun validator and independent human review are still outstanding. The total first-pass P1 corpus is now 6,400 unpublished draft questions across eight microtopics. The published/eligible catalogue remains unchanged at 43.
