@@ -119,6 +119,17 @@ test('question lifecycle: publication status is derived safely from approval sta
   });
 });
 
+test('cloud session restoration: only known type, stage and status combinations are accepted', () => {
+  assert.equal(isRestorableLearningSessionRecord('lesson', 'guided', 'paused'), true);
+  assert.equal(isRestorableLearningSessionRecord('lesson', 'transfer', 'active'), true);
+  assert.equal(isRestorableLearningSessionRecord('diagnostic', 'diag_targeted', 'paused'), true);
+  assert.equal(isRestorableLearningSessionRecord('diagnostic', 'guided', 'paused'), false);
+  assert.equal(isRestorableLearningSessionRecord('lesson', 'diag_targeted', 'paused'), false);
+  assert.equal(isRestorableLearningSessionRecord('unknown', 'guided', 'paused'), false);
+  assert.equal(isRestorableLearningSessionRecord('lesson', 'guided', 'deleted'), false);
+  assert.equal(isRestorableLearningSessionRecord('lesson', null, 'paused'), false);
+});
+
 // ---------------- 1. Deterministic Math Evaluator (WS03 §9.2) ----------------
 test('math: 2/4 equals 1/2', () => {
   const res = evaluateDeterministicAnswer('2/4', makeEvalSpec({ canonicalAnswer: '1/2' }));
