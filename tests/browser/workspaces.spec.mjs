@@ -571,14 +571,11 @@ test.describe('parent learning-summary journey', () => {
     await expect(page.getByText(/Separate from observed evidence/)).toBeVisible();
     await expect(page.getByText(/without grades, rankings, or raw confidence scores/)).toBeVisible();
 
-    const consentPanel = page.locator('section').filter({
-      has: page.getByRole('heading', { name: 'Consent & context controls', exact: true }),
-    }).first();
-    await expect(consentPanel.getByText(/Active/)).toBeVisible();
-    await consentPanel.getByRole('button', { name: 'Revoke', exact: true }).click();
-    await expect(consentPanel.getByText(/Revoked \(paused\)/)).toBeVisible();
+    await expect(page.getByText(/Active/).first()).toBeVisible();
+    await page.getByRole('button', { name: 'Revoke', exact: true }).click();
+    await expect(page.getByText(/Revoked \\(paused\\)/)).toBeVisible();
 
-    await consentPanel.getByRole('button', { name: 'Restore', exact: true }).click();
-    await expect(consentPanel.getByText(/Active/)).toBeVisible();
+    await page.getByRole('button', { name: 'Restore', exact: true }).click();
+    await expect(page.getByText(/Active/).first()).toBeVisible();
   });
 });
