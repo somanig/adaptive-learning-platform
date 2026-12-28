@@ -144,14 +144,13 @@ test.describe('diagnostic to provisional SLP and next activity', () => {
       state.pausedSessions = [];
       localStorage.setItem(key, JSON.stringify(state));
     });
+    // Register before reload so no earlier preload can cache remote question data.
+    await page.route('**/api/question-bank/public**', (route) => route.abort());
     await page.reload();
 
     await expect(page.getByRole('button', { name: 'Try warm-up questions' })).toBeVisible();
 
-    // Force the vetted static question catalogue for this deterministic synthetic journey.
     // The answer evaluator below is a test fixture; neither service is live.
-    await page.route('**/api/question-bank/public**', (route) => route.abort());
-
     let evaluationCalls = 0;
     await page.route('**/api/question-bank/evaluate', async (route) => {
       const request = route.request().postDataJSON();
