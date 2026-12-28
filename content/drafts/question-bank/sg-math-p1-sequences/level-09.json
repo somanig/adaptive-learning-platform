@@ -103,10 +103,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Complete the sequence: 89, 87, 85, 83, __.",
+      "prompt": "Complete the sequence: 88, 86, 84, 82, __.",
       "options": [],
-      "answer": "81",
-      "workedSolution": "The pattern decreases by 2 each time, so the next number is 81.",
+      "answer": "80",
+      "workedSolution": "The pattern decreases by 2 each time, so the next number is 80.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -115,7 +115,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "81",
+        "canonicalAnswer": "80",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -158,10 +158,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Complete the sequence: 81, 84, 87, 90, __.",
+      "prompt": "Complete the sequence: 85, 88, 91, 94, __.",
       "options": [],
-      "answer": "93",
-      "workedSolution": "The pattern increases by 3 each time, so the next number is 93.",
+      "answer": "97",
+      "workedSolution": "The pattern increases by 3 each time, so the next number is 97.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -170,7 +170,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "93",
+        "canonicalAnswer": "97",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -213,10 +213,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Complete the sequence: 90, 85, 80, 75, __.",
+      "prompt": "Complete the sequence: 84, 79, 74, 69, __.",
       "options": [],
-      "answer": "70",
-      "workedSolution": "The pattern decreases by 5 each time, so the next number is 70.",
+      "answer": "64",
+      "workedSolution": "The pattern decreases by 5 each time, so the next number is 64.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -225,7 +225,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "70",
+        "canonicalAnswer": "64",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -268,10 +268,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Complete the sequence: 50, 60, 70, 80, __.",
+      "prompt": "Complete the sequence: 52, 62, 72, 82, __.",
       "options": [],
-      "answer": "90",
-      "workedSolution": "The pattern increases by 10 each time, so the next number is 90.",
+      "answer": "92",
+      "workedSolution": "The pattern increases by 10 each time, so the next number is 92.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -280,7 +280,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "90",
+        "canonicalAnswer": "92",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -323,10 +323,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 86, 87, __, 89.",
+      "prompt": "Find the missing middle number: 92, 93, __, 95.",
       "options": [],
-      "answer": "88",
-      "workedSolution": "The sequence increases by 1; the missing term is 88.",
+      "answer": "94",
+      "workedSolution": "The sequence increases by 1; the missing term is 94.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -335,7 +335,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "88",
+        "canonicalAnswer": "94",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -378,10 +378,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 89, 87, __, 83.",
+      "prompt": "Find the missing middle number: 77, 75, __, 71.",
       "options": [],
-      "answer": "85",
-      "workedSolution": "The sequence decreases by 2; the missing term is 85.",
+      "answer": "73",
+      "workedSolution": "The sequence decreases by 2; the missing term is 73.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -390,7 +390,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
+        "canonicalAnswer": "73",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -433,10 +433,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 81, 84, __, 90.",
+      "prompt": "Find the missing middle number: 73, 76, __, 82.",
       "options": [],
-      "answer": "87",
-      "workedSolution": "The sequence increases by 3; the missing term is 87.",
+      "answer": "79",
+      "workedSolution": "The sequence increases by 3; the missing term is 79.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -445,7 +445,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "87",
+        "canonicalAnswer": "79",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -488,10 +488,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 90, 85, __, 75.",
+      "prompt": "Find the missing middle number: 73, 68, __, 58.",
       "options": [],
-      "answer": "80",
-      "workedSolution": "The sequence decreases by 5; the missing term is 80.",
+      "answer": "63",
+      "workedSolution": "The sequence decreases by 5; the missing term is 63.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -500,7 +500,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "80",
+        "canonicalAnswer": "63",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -543,10 +543,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "Find the missing middle number: 50, 60, __, 80.",
+      "prompt": "Find the missing middle number: 41, 51, __, 71.",
       "options": [],
-      "answer": "70",
-      "workedSolution": "The sequence increases by 10; the missing term is 70.",
+      "answer": "61",
+      "workedSolution": "The sequence increases by 10; the missing term is 61.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -555,7 +555,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "70",
+        "canonicalAnswer": "61",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -598,7 +598,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 85, 86, 87, 88. Which rule describes it?",
+      "prompt": "A number pattern begins 74, 75, 76, 77. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -627,10 +627,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "identify_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change between terms.",
+      "representation": "identify_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -666,7 +666,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 89, 87, 85, 83. Which rule describes it?",
+      "prompt": "A number pattern begins 66, 64, 62, 60. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -695,10 +695,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "identify_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change between terms.",
+      "representation": "identify_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -734,7 +734,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 81, 84, 87, 90. Which rule describes it?",
+      "prompt": "A number pattern begins 62, 65, 68, 71. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -763,10 +763,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "identify_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change between terms.",
+      "representation": "identify_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -802,7 +802,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 90, 85, 80, 75. Which rule describes it?",
+      "prompt": "A number pattern begins 62, 57, 52, 47. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -831,10 +831,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "identify_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change between terms.",
+      "representation": "identify_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -870,7 +870,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "single_choice",
-      "prompt": "A number pattern begins 50, 60, 70, 80. Which rule describes it?",
+      "prompt": "A number pattern begins 30, 40, 50, 60. Which rule describes it?",
       "options": [
         {
           "id": "a",
@@ -899,10 +899,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "identify_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change between terms.",
+      "representation": "identify_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -938,10 +938,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "A number track displays 87, 86, 85, 84. What number should come next?",
+      "prompt": "A number track displays 90, 89, 88, 87. What number should come next?",
       "options": [],
-      "answer": "83",
-      "workedSolution": "The displayed pattern decreases by 1, so the next number is 83.",
+      "answer": "86",
+      "workedSolution": "The displayed pattern decreases by 1, so the next number is 86.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -950,7 +950,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "83",
+        "canonicalAnswer": "86",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -993,10 +993,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "A page-number strip displays 82, 84, 86, 88. What number should come next?",
+      "prompt": "A page-number strip displays 83, 85, 87, 89. What number should come next?",
       "options": [],
-      "answer": "90",
-      "workedSolution": "The displayed pattern increases by 2, so the next number is 90.",
+      "answer": "91",
+      "workedSolution": "The displayed pattern increases by 2, so the next number is 91.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1005,7 +1005,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "90",
+        "canonicalAnswer": "91",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1048,10 +1048,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "A seat-label row displays 90, 87, 84, 81. What number should come next?",
+      "prompt": "A seat-label row displays 86, 83, 80, 77. What number should come next?",
       "options": [],
-      "answer": "78",
-      "workedSolution": "The displayed pattern decreases by 3, so the next number is 78.",
+      "answer": "74",
+      "workedSolution": "The displayed pattern decreases by 3, so the next number is 74.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1060,7 +1060,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "78",
+        "canonicalAnswer": "74",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1103,10 +1103,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "A score board displays 70, 75, 80, 85. What number should come next?",
+      "prompt": "A score board displays 74, 79, 84, 89. What number should come next?",
       "options": [],
-      "answer": "90",
-      "workedSolution": "The displayed pattern increases by 5, so the next number is 90.",
+      "answer": "94",
+      "workedSolution": "The displayed pattern increases by 5, so the next number is 94.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1115,7 +1115,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "90",
+        "canonicalAnswer": "94",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1158,10 +1158,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide pattern discovery without revealing the next term.",
       "format": "numeric_input",
-      "prompt": "A collection chart displays 90, 80, 70, 60. What number should come next?",
+      "prompt": "A collection chart displays 82, 72, 62, 52. What number should come next?",
       "options": [],
-      "answer": "50",
-      "workedSolution": "The displayed pattern decreases by 10, so the next number is 50.",
+      "answer": "42",
+      "workedSolution": "The displayed pattern decreases by 10, so the next number is 42.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1170,7 +1170,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "42",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1213,10 +1213,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "What is the next term in this sequence: 85, 86, 87, 88, __?",
+      "prompt": "What is the next term in this sequence: 82, 83, 84, 85, __?",
       "options": [],
-      "answer": "89",
-      "workedSolution": "The pattern increases by 1 each time, so the next number is 89.",
+      "answer": "86",
+      "workedSolution": "The pattern increases by 1 each time, so the next number is 86.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1225,7 +1225,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "89",
+        "canonicalAnswer": "86",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1268,10 +1268,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "What is the next term in this sequence: 89, 87, 85, 83, __?",
+      "prompt": "What is the next term in this sequence: 87, 85, 83, 81, __?",
       "options": [],
-      "answer": "81",
-      "workedSolution": "The pattern decreases by 2 each time, so the next number is 81.",
+      "answer": "79",
+      "workedSolution": "The pattern decreases by 2 each time, so the next number is 79.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1280,7 +1280,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "81",
+        "canonicalAnswer": "79",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1323,10 +1323,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "What is the next term in this sequence: 81, 84, 87, 90, __?",
+      "prompt": "What is the next term in this sequence: 86, 89, 92, 95, __?",
       "options": [],
-      "answer": "93",
-      "workedSolution": "The pattern increases by 3 each time, so the next number is 93.",
+      "answer": "98",
+      "workedSolution": "The pattern increases by 3 each time, so the next number is 98.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1335,7 +1335,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "93",
+        "canonicalAnswer": "98",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1378,10 +1378,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "What is the next term in this sequence: 90, 85, 80, 75, __?",
+      "prompt": "What is the next term in this sequence: 83, 78, 73, 68, __?",
       "options": [],
-      "answer": "70",
-      "workedSolution": "The pattern decreases by 5 each time, so the next number is 70.",
+      "answer": "63",
+      "workedSolution": "The pattern decreases by 5 each time, so the next number is 63.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1390,7 +1390,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "70",
+        "canonicalAnswer": "63",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1433,10 +1433,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "What is the next term in this sequence: 50, 60, 70, 80, __?",
+      "prompt": "What is the next term in this sequence: 51, 61, 71, 81, __?",
       "options": [],
-      "answer": "90",
-      "workedSolution": "The pattern increases by 10 each time, so the next number is 90.",
+      "answer": "91",
+      "workedSolution": "The pattern increases by 10 each time, so the next number is 91.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1445,7 +1445,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "90",
+        "canonicalAnswer": "91",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1488,10 +1488,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the number pattern: 84, __, 86, 87.",
+      "prompt": "Complete the number pattern: 93, __, 95, 96.",
       "options": [],
-      "answer": "85",
-      "workedSolution": "The sequence increases by 1; the missing term is 85.",
+      "answer": "94",
+      "workedSolution": "The sequence increases by 1; the missing term is 94.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1500,7 +1500,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
+        "canonicalAnswer": "94",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1543,10 +1543,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the number pattern: 89, __, 85, 83.",
+      "prompt": "Complete the number pattern: 76, __, 72, 70.",
       "options": [],
-      "answer": "87",
-      "workedSolution": "The sequence decreases by 2; the missing term is 87.",
+      "answer": "74",
+      "workedSolution": "The sequence decreases by 2; the missing term is 74.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1555,7 +1555,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "87",
+        "canonicalAnswer": "74",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1598,10 +1598,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the number pattern: 81, __, 87, 90.",
+      "prompt": "Complete the number pattern: 72, __, 78, 81.",
       "options": [],
-      "answer": "84",
-      "workedSolution": "The sequence increases by 3; the missing term is 84.",
+      "answer": "75",
+      "workedSolution": "The sequence increases by 3; the missing term is 75.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1610,7 +1610,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "84",
+        "canonicalAnswer": "75",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1653,10 +1653,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the number pattern: 90, __, 80, 75.",
+      "prompt": "Complete the number pattern: 72, __, 62, 57.",
       "options": [],
-      "answer": "85",
-      "workedSolution": "The sequence decreases by 5; the missing term is 85.",
+      "answer": "67",
+      "workedSolution": "The sequence decreases by 5; the missing term is 67.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1665,7 +1665,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
+        "canonicalAnswer": "67",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1708,10 +1708,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Complete the number pattern: 50, __, 70, 80.",
+      "prompt": "Complete the number pattern: 40, __, 60, 70.",
       "options": [],
-      "answer": "60",
-      "workedSolution": "The sequence increases by 10; the missing term is 60.",
+      "answer": "50",
+      "workedSolution": "The sequence increases by 10; the missing term is 50.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -1720,7 +1720,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "60",
+        "canonicalAnswer": "50",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1763,7 +1763,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 83, 84, 85, 86?",
+      "prompt": "Which change is repeated in this sequence: 76, 77, 78, 79?",
       "options": [
         {
           "id": "a",
@@ -1794,8 +1794,8 @@
       "misconceptionTags": [
         "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change without hints.",
+      "representation": "pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -1831,7 +1831,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 89, 87, 85, 83?",
+      "prompt": "Which change is repeated in this sequence: 68, 66, 64, 62?",
       "options": [
         {
           "id": "a",
@@ -1862,8 +1862,8 @@
       "misconceptionTags": [
         "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change without hints.",
+      "representation": "pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -1899,7 +1899,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 81, 84, 87, 90?",
+      "prompt": "Which change is repeated in this sequence: 64, 67, 70, 73?",
       "options": [
         {
           "id": "a",
@@ -1930,8 +1930,8 @@
       "misconceptionTags": [
         "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change without hints.",
+      "representation": "pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -1967,7 +1967,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 90, 85, 80, 75?",
+      "prompt": "Which change is repeated in this sequence: 64, 59, 54, 49?",
       "options": [
         {
           "id": "a",
@@ -1998,8 +1998,8 @@
       "misconceptionTags": [
         "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change without hints.",
+      "representation": "pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -2035,7 +2035,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which change is repeated in this sequence: 50, 60, 70, 80?",
+      "prompt": "Which change is repeated in this sequence: 32, 42, 52, 62?",
       "options": [
         {
           "id": "a",
@@ -2066,8 +2066,8 @@
       "misconceptionTags": [
         "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Identifies the repeated change without hints.",
+      "representation": "pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -2158,10 +2158,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The page-number strip follows 82, 84, 86, 88. What is the next number?",
+      "prompt": "The page-number strip follows 84, 86, 88, 90. What is the next number?",
       "options": [],
-      "answer": "90",
-      "workedSolution": "The sequence increases by 2, so the next number is 90.",
+      "answer": "92",
+      "workedSolution": "The sequence increases by 2, so the next number is 92.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2170,7 +2170,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "90",
+        "canonicalAnswer": "92",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2213,10 +2213,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The seat-label row follows 90, 87, 84, 81. What is the next number?",
+      "prompt": "The seat-label row follows 85, 82, 79, 76. What is the next number?",
       "options": [],
-      "answer": "78",
-      "workedSolution": "The sequence decreases by 3, so the next number is 78.",
+      "answer": "73",
+      "workedSolution": "The sequence decreases by 3, so the next number is 73.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2225,7 +2225,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "78",
+        "canonicalAnswer": "73",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2268,10 +2268,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The score board follows 70, 75, 80, 85. What is the next number?",
+      "prompt": "The score board follows 73, 78, 83, 88. What is the next number?",
       "options": [],
-      "answer": "90",
-      "workedSolution": "The sequence increases by 5, so the next number is 90.",
+      "answer": "93",
+      "workedSolution": "The sequence increases by 5, so the next number is 93.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2280,7 +2280,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "90",
+        "canonicalAnswer": "93",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2323,10 +2323,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The collection chart follows 90, 80, 70, 60. What is the next number?",
+      "prompt": "The collection chart follows 81, 71, 61, 51. What is the next number?",
       "options": [],
-      "answer": "50",
-      "workedSolution": "The sequence decreases by 10, so the next number is 50.",
+      "answer": "41",
+      "workedSolution": "The sequence decreases by 10, so the next number is 41.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2335,7 +2335,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "41",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2433,10 +2433,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "On a page-number strip, the labels are 89, 87, 85, 83. What label should come next?",
+      "prompt": "On a page-number strip, the labels are 86, 84, 82, 80. What label should come next?",
       "options": [],
-      "answer": "81",
-      "workedSolution": "The labels go down by 2, so the next label is 81.",
+      "answer": "78",
+      "workedSolution": "The labels go down by 2, so the next label is 78.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2445,7 +2445,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "81",
+        "canonicalAnswer": "78",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2488,10 +2488,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "On a seat-label row, the labels are 81, 84, 87, 90. What label should come next?",
+      "prompt": "On a seat-label row, the labels are 87, 90, 93, 96. What label should come next?",
       "options": [],
-      "answer": "93",
-      "workedSolution": "The labels go up by 3, so the next label is 93.",
+      "answer": "99",
+      "workedSolution": "The labels go up by 3, so the next label is 99.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2500,7 +2500,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "93",
+        "canonicalAnswer": "99",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2543,10 +2543,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "On a score board, the labels are 90, 85, 80, 75. What label should come next?",
+      "prompt": "On a score board, the labels are 82, 77, 72, 67. What label should come next?",
       "options": [],
-      "answer": "70",
-      "workedSolution": "The labels go down by 5, so the next label is 70.",
+      "answer": "62",
+      "workedSolution": "The labels go down by 5, so the next label is 62.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2555,7 +2555,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "70",
+        "canonicalAnswer": "62",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2653,10 +2653,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 82, 83, __, 85. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 91, 92, __, 94. What number belongs in the gap?",
       "options": [],
-      "answer": "84",
-      "workedSolution": "The sequence increases by 1; the missing term is 84.",
+      "answer": "93",
+      "workedSolution": "The sequence increases by 1; the missing term is 93.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2665,7 +2665,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "84",
+        "canonicalAnswer": "93",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2708,10 +2708,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 89, 87, __, 83. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 78, 76, __, 72. What number belongs in the gap?",
       "options": [],
-      "answer": "85",
-      "workedSolution": "The sequence decreases by 2; the missing term is 85.",
+      "answer": "74",
+      "workedSolution": "The sequence decreases by 2; the missing term is 74.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2720,7 +2720,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
+        "canonicalAnswer": "74",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2763,65 +2763,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 81, 84, __, 90. What number belongs in the gap?",
-      "options": [],
-      "answer": "87",
-      "workedSolution": "The sequence increases by 3; the missing term is 87.",
-      "hintLadder": {
-        "L0": "Look at how each number changes to the next.",
-        "L1": "Check whether the numbers go up or down.",
-        "L2": "Find the amount added or taken away each time.",
-        "L3": "Apply the same rule once more and check the pattern."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "87",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "context_missing_term"
-      ],
-      "representation": "number strip",
-      "distinctnessNote": "Finds a missing term on a number strip.",
-      "difficulty": {
-        "numberComplexity": 3,
-        "steps": 3,
-        "abstraction": 3,
-        "representation": 3,
-        "contextFamiliarity": 3,
-        "reasoningDemand": 3,
-        "languageLoad": 3,
-        "scaffolding": 1,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sequences",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Numbers up to 100",
-      "microTopicTitle": "Simple number patterns and sequences",
-      "officialTopicId": "moe25_p1_wn_1",
-      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 9,
-      "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "P1 sequence level 9: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
-      "questionId": "draft_p1_sequences_l09_tr_09",
-      "variantFamilyId": "vf_p1_sequences_l09_tr_09",
-      "purpose": "transfer",
-      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
-      "format": "numeric_input",
-      "prompt": "A number strip has a gap: 90, 85, __, 75. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 74, 77, __, 83. What number belongs in the gap?",
       "options": [],
       "answer": "80",
-      "workedSolution": "The sequence decreases by 5; the missing term is 80.",
+      "workedSolution": "The sequence increases by 3; the missing term is 80.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2868,15 +2813,15 @@
       "difficultyLevel": 9,
       "studentFacingDifficulty": "Expert",
       "difficultyCalibrationNote": "P1 sequence level 9: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
-      "questionId": "draft_p1_sequences_l09_tr_10",
-      "variantFamilyId": "vf_p1_sequences_l09_tr_10",
+      "questionId": "draft_p1_sequences_l09_tr_09",
+      "variantFamilyId": "vf_p1_sequences_l09_tr_09",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A number strip has a gap: 50, 60, __, 80. What number belongs in the gap?",
+      "prompt": "A number strip has a gap: 74, 69, __, 59. What number belongs in the gap?",
       "options": [],
-      "answer": "70",
-      "workedSolution": "The sequence increases by 10; the missing term is 70.",
+      "answer": "64",
+      "workedSolution": "The sequence decreases by 5; the missing term is 64.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -2885,7 +2830,62 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "70",
+        "canonicalAnswer": "64",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_missing_term"
+      ],
+      "representation": "number strip",
+      "distinctnessNote": "Finds a missing term on a number strip.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sequences",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Simple number patterns and sequences",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 sequence level 9: continues and analyses increasing/decreasing number patterns within 0–100, including 1, 2, 3, 5 and 10 steps, missing terms and rules.",
+      "questionId": "draft_p1_sequences_l09_tr_10",
+      "variantFamilyId": "vf_p1_sequences_l09_tr_10",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A number strip has a gap: 42, 52, __, 72. What number belongs in the gap?",
+      "options": [],
+      "answer": "62",
+      "workedSolution": "The sequence increases by 10; the missing term is 62.",
+      "hintLadder": {
+        "L0": "Look at how each number changes to the next.",
+        "L1": "Check whether the numbers go up or down.",
+        "L2": "Find the amount added or taken away each time.",
+        "L3": "Apply the same rule once more and check the pattern."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "62",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2928,7 +2928,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 81, 82, 83, 84. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 75, 76, 77, 78. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -2957,10 +2957,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "context_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "game sequence",
-      "distinctnessNote": "Identifies the rule needed to continue a contextual sequence.",
+      "representation": "context_pattern_rule",
+      "distinctnessNote": "game sequence",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -2996,7 +2996,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 89, 87, 85, 83. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 67, 65, 63, 61. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -3025,10 +3025,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "context_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "game sequence",
-      "distinctnessNote": "Identifies the rule needed to continue a contextual sequence.",
+      "representation": "context_pattern_rule",
+      "distinctnessNote": "game sequence",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -3064,7 +3064,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 81, 84, 87, 90. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 63, 66, 69, 72. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -3093,10 +3093,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "context_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "game sequence",
-      "distinctnessNote": "Identifies the rule needed to continue a contextual sequence.",
+      "representation": "context_pattern_rule",
+      "distinctnessNote": "game sequence",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -3132,7 +3132,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 90, 85, 80, 75. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 63, 58, 53, 48. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -3161,10 +3161,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "context_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "game sequence",
-      "distinctnessNote": "Identifies the rule needed to continue a contextual sequence.",
+      "representation": "context_pattern_rule",
+      "distinctnessNote": "game sequence",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -3200,7 +3200,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "single_choice",
-      "prompt": "A game sequence shows 50, 60, 70, 80. Which instruction should the player follow to continue it?",
+      "prompt": "A game sequence shows 31, 41, 51, 61. Which instruction should the player follow to continue it?",
       "options": [
         {
           "id": "a",
@@ -3229,10 +3229,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "context_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "game sequence",
-      "distinctnessNote": "Identifies the rule needed to continue a contextual sequence.",
+      "representation": "context_pattern_rule",
+      "distinctnessNote": "game sequence",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -3268,10 +3268,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A display of numbered cards shows 85, 84, 83, 82. Which number card should be placed next?",
+      "prompt": "A display of numbered cards shows 88, 87, 86, 85. Which number card should be placed next?",
       "options": [],
-      "answer": "81",
-      "workedSolution": "The cards follow a decreasing pattern of 1, so 81 comes next.",
+      "answer": "84",
+      "workedSolution": "The cards follow a decreasing pattern of 1, so 84 comes next.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3280,7 +3280,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "81",
+        "canonicalAnswer": "84",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3323,10 +3323,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A display of numbered cards shows 82, 84, 86, 88. Which number card should be placed next?",
+      "prompt": "A display of numbered cards shows 85, 87, 89, 91. Which number card should be placed next?",
       "options": [],
-      "answer": "90",
-      "workedSolution": "The cards follow a increasing pattern of 2, so 90 comes next.",
+      "answer": "93",
+      "workedSolution": "The cards follow a increasing pattern of 2, so 93 comes next.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3335,7 +3335,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "90",
+        "canonicalAnswer": "93",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3378,10 +3378,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A display of numbered cards shows 90, 87, 84, 81. Which number card should be placed next?",
+      "prompt": "A display of numbered cards shows 84, 81, 78, 75. Which number card should be placed next?",
       "options": [],
-      "answer": "78",
-      "workedSolution": "The cards follow a decreasing pattern of 3, so 78 comes next.",
+      "answer": "72",
+      "workedSolution": "The cards follow a decreasing pattern of 3, so 72 comes next.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3390,7 +3390,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "78",
+        "canonicalAnswer": "72",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3433,10 +3433,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A display of numbered cards shows 70, 75, 80, 85. Which number card should be placed next?",
+      "prompt": "A display of numbered cards shows 72, 77, 82, 87. Which number card should be placed next?",
       "options": [],
-      "answer": "90",
-      "workedSolution": "The cards follow a increasing pattern of 5, so 90 comes next.",
+      "answer": "92",
+      "workedSolution": "The cards follow a increasing pattern of 5, so 92 comes next.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3445,7 +3445,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "90",
+        "canonicalAnswer": "92",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3488,10 +3488,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "A display of numbered cards shows 90, 80, 70, 60. Which number card should be placed next?",
+      "prompt": "A display of numbered cards shows 80, 70, 60, 50. Which number card should be placed next?",
       "options": [],
-      "answer": "50",
-      "workedSolution": "The cards follow a decreasing pattern of 10, so 50 comes next.",
+      "answer": "40",
+      "workedSolution": "The cards follow a decreasing pattern of 10, so 40 comes next.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3500,7 +3500,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "40",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3598,10 +3598,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, continue this pattern: 89, 87, 85, 83, __.",
+      "prompt": "After a break, continue this pattern: 88, 86, 84, 82, __.",
       "options": [],
-      "answer": "81",
-      "workedSolution": "The pattern decreases by 2 each time, so the next number is 81.",
+      "answer": "80",
+      "workedSolution": "The pattern decreases by 2 each time, so the next number is 80.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3610,7 +3610,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "81",
+        "canonicalAnswer": "80",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3653,10 +3653,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, continue this pattern: 81, 84, 87, 90, __.",
+      "prompt": "After a break, continue this pattern: 85, 88, 91, 94, __.",
       "options": [],
-      "answer": "93",
-      "workedSolution": "The pattern increases by 3 each time, so the next number is 93.",
+      "answer": "97",
+      "workedSolution": "The pattern increases by 3 each time, so the next number is 97.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3665,7 +3665,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "93",
+        "canonicalAnswer": "97",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3708,10 +3708,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, continue this pattern: 90, 85, 80, 75, __.",
+      "prompt": "After a break, continue this pattern: 84, 79, 74, 69, __.",
       "options": [],
-      "answer": "70",
-      "workedSolution": "The pattern decreases by 5 each time, so the next number is 70.",
+      "answer": "64",
+      "workedSolution": "The pattern decreases by 5 each time, so the next number is 64.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3720,7 +3720,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "70",
+        "canonicalAnswer": "64",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3763,10 +3763,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, continue this pattern: 50, 60, 70, 80, __.",
+      "prompt": "After a break, continue this pattern: 52, 62, 72, 82, __.",
       "options": [],
-      "answer": "90",
-      "workedSolution": "The pattern increases by 10 each time, so the next number is 90.",
+      "answer": "92",
+      "workedSolution": "The pattern increases by 10 each time, so the next number is 92.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3775,7 +3775,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "90",
+        "canonicalAnswer": "92",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3818,10 +3818,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 86, __, 88, 89.",
+      "prompt": "Find the missing number in this sequence: 92, __, 94, 95.",
       "options": [],
-      "answer": "87",
-      "workedSolution": "The sequence increases by 1; the missing term is 87.",
+      "answer": "93",
+      "workedSolution": "The sequence increases by 1; the missing term is 93.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3830,7 +3830,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "87",
+        "canonicalAnswer": "93",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3873,10 +3873,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 89, __, 85, 83.",
+      "prompt": "Find the missing number in this sequence: 77, __, 73, 71.",
       "options": [],
-      "answer": "87",
-      "workedSolution": "The sequence decreases by 2; the missing term is 87.",
+      "answer": "75",
+      "workedSolution": "The sequence decreases by 2; the missing term is 75.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3885,7 +3885,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "87",
+        "canonicalAnswer": "75",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3928,10 +3928,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 81, __, 87, 90.",
+      "prompt": "Find the missing number in this sequence: 73, __, 79, 82.",
       "options": [],
-      "answer": "84",
-      "workedSolution": "The sequence increases by 3; the missing term is 84.",
+      "answer": "76",
+      "workedSolution": "The sequence increases by 3; the missing term is 76.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3940,7 +3940,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "84",
+        "canonicalAnswer": "76",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3983,10 +3983,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 90, __, 80, 75.",
+      "prompt": "Find the missing number in this sequence: 73, __, 63, 58.",
       "options": [],
-      "answer": "85",
-      "workedSolution": "The sequence decreases by 5; the missing term is 85.",
+      "answer": "68",
+      "workedSolution": "The sequence decreases by 5; the missing term is 68.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -3995,7 +3995,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
+        "canonicalAnswer": "68",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4038,10 +4038,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number in this sequence: 50, __, 70, 80.",
+      "prompt": "Find the missing number in this sequence: 41, __, 61, 71.",
       "options": [],
-      "answer": "60",
-      "workedSolution": "The sequence increases by 10; the missing term is 60.",
+      "answer": "51",
+      "workedSolution": "The sequence increases by 10; the missing term is 51.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4050,7 +4050,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "60",
+        "canonicalAnswer": "51",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4093,7 +4093,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 85, 86, 87, 88?",
+      "prompt": "Which rule fits the sequence 74, 75, 76, 77?",
       "options": [
         {
           "id": "a",
@@ -4122,10 +4122,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Delayed retrieval of the sequence rule.",
+      "representation": "retrieval_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -4161,7 +4161,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 89, 87, 85, 83?",
+      "prompt": "Which rule fits the sequence 66, 64, 62, 60?",
       "options": [
         {
           "id": "a",
@@ -4190,10 +4190,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Delayed retrieval of the sequence rule.",
+      "representation": "retrieval_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -4229,7 +4229,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 81, 84, 87, 90?",
+      "prompt": "Which rule fits the sequence 62, 65, 68, 71?",
       "options": [
         {
           "id": "a",
@@ -4258,10 +4258,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Delayed retrieval of the sequence rule.",
+      "representation": "retrieval_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -4297,7 +4297,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 90, 85, 80, 75?",
+      "prompt": "Which rule fits the sequence 62, 57, 52, 47?",
       "options": [
         {
           "id": "a",
@@ -4326,10 +4326,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Delayed retrieval of the sequence rule.",
+      "representation": "retrieval_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -4365,7 +4365,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which rule fits the sequence 50, 60, 70, 80?",
+      "prompt": "Which rule fits the sequence 30, 40, 50, 60?",
       "options": [
         {
           "id": "a",
@@ -4394,10 +4394,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_pattern_rule"
+        "pattern_rule"
       ],
-      "representation": "rule selection",
-      "distinctnessNote": "Delayed retrieval of the sequence rule.",
+      "representation": "retrieval_pattern_rule",
+      "distinctnessNote": "rule selection",
       "difficulty": {
         "numberComplexity": 3,
         "steps": 3,
@@ -4433,10 +4433,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A seat-label row shows 87, 86, 85, 84. What number should come next?",
+      "prompt": "A seat-label row shows 90, 89, 88, 87. What number should come next?",
       "options": [],
-      "answer": "83",
-      "workedSolution": "The pattern decreases by 1, so the next number is 83.",
+      "answer": "86",
+      "workedSolution": "The pattern decreases by 1, so the next number is 86.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4445,7 +4445,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "83",
+        "canonicalAnswer": "86",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4488,10 +4488,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A score board shows 82, 84, 86, 88. What number should come next?",
+      "prompt": "A score board shows 83, 85, 87, 89. What number should come next?",
       "options": [],
-      "answer": "90",
-      "workedSolution": "The pattern increases by 2, so the next number is 90.",
+      "answer": "91",
+      "workedSolution": "The pattern increases by 2, so the next number is 91.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4500,7 +4500,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "90",
+        "canonicalAnswer": "91",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4543,10 +4543,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A collection chart shows 90, 87, 84, 81. What number should come next?",
+      "prompt": "A collection chart shows 86, 83, 80, 77. What number should come next?",
       "options": [],
-      "answer": "78",
-      "workedSolution": "The pattern decreases by 3, so the next number is 78.",
+      "answer": "74",
+      "workedSolution": "The pattern decreases by 3, so the next number is 74.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4555,7 +4555,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "78",
+        "canonicalAnswer": "74",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4598,10 +4598,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A house-number line shows 70, 75, 80, 85. What number should come next?",
+      "prompt": "A house-number line shows 74, 79, 84, 89. What number should come next?",
       "options": [],
-      "answer": "90",
-      "workedSolution": "The pattern increases by 5, so the next number is 90.",
+      "answer": "94",
+      "workedSolution": "The pattern increases by 5, so the next number is 94.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4610,7 +4610,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "90",
+        "canonicalAnswer": "94",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4653,10 +4653,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A bus-stop display shows 90, 80, 70, 60. What number should come next?",
+      "prompt": "A bus-stop display shows 82, 72, 62, 52. What number should come next?",
       "options": [],
-      "answer": "50",
-      "workedSolution": "The pattern decreases by 10, so the next number is 50.",
+      "answer": "42",
+      "workedSolution": "The pattern decreases by 10, so the next number is 42.",
       "hintLadder": {
         "L0": "Look at how each number changes to the next.",
         "L1": "Check whether the numbers go up or down.",
@@ -4665,7 +4665,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "42",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
