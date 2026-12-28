@@ -675,3 +675,9 @@ Next action is quality assurance and improvement of these first seven microtopic
 
 
 P1 `sg-math-p1-add-concept` now has 800 unpublished draft questions across ten internal levels and four separate purposes. The subtopic design was researched against MOE P1 outcomes 2.1–2.2 and cross-checked against publisher contents and an NIE teaching reference; MOE remains the only curriculum authority. A focused structural/arithmetic pass after revising repeated prompt frames found no exact normalized prompt duplicates within any level and no keyed equation arithmetic, numeric evaluator or option-label errors. This does not establish semantic uniqueness or human curriculum approval. Total first-pass draft corpus: 6,400 across eight P1 microtopics. Published/eligible question count remains 43.
+
+
+## 10.35 P1 subtraction-concept content update — 28 December 2026, 17:05 SGT
+
+
+P1 `sg-math-p1-sub-concept` now has 800 unpublished drafts across ten internal levels and four purposes. The research-led task taxonomy separates take-away, missing-part, comparison and backward number-line representations under MOE P1 Whole Numbers outcomes 2.1–2.3. Focused deterministic checks found no exact normalized prompt duplicates within each level and no numeric arithmetic, comparison-key, option-label or evaluator errors. Human curriculum/math/hint review and the repository Bun validator remain outstanding. Cumulative first-pass P1 corpus: 7,200 draft questions across nine microtopics; published/eligible count remains 43.
