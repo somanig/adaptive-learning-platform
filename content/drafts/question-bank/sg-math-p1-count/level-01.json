@@ -3826,10 +3826,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Count the stars: ★ ★ ★ ★ ★ ★ ★ ★ ★.",
+      "prompt": "A circular card has 9 stars arranged around its edge. How many stars are on the card?",
       "options": [],
       "answer": "9",
-      "workedSolution": "There are nine stars.",
+      "workedSolution": "There are nine stars on the card.",
       "hintLadder": {
         "L0": "Look carefully at the whole set.",
         "L1": "Choose a way to keep track so no object is counted twice or missed.",
@@ -3843,8 +3843,8 @@
       "misconceptionTags": [
         "retrieval_one_to_one"
       ],
-      "representation": "single row",
-      "distinctnessNote": "Delayed count of nine.",
+      "representation": "circular arrangement",
+      "distinctnessNote": "Counts a set arranged around a circle.",
       "difficulty": {
         "numberComplexity": 1,
         "steps": 1,
