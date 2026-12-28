@@ -3826,10 +3826,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A toy shop has 2 shelves with 29 toys on each shelf. How many toys are displayed?",
+      "prompt": "A toy shop has counted 58 toys. They are rearranged from two shelves into a display case. How many toys are still in the shop?",
       "options": [],
       "answer": "58",
-      "workedSolution": "29 + 29 = 58 toys.",
+      "workedSolution": "Rearranging the toys does not change the shop's total. There are still 58 toys.",
       "hintLadder": {
         "L0": "Choose an organised path through the objects.",
         "L1": "Count each row or group once.",
@@ -3841,10 +3841,10 @@
         "canonicalAnswer": "58"
       },
       "misconceptionTags": [
-        "retrieval_shelves"
+        "retrieval_cardinality"
       ],
-      "representation": "two shelves",
-      "distinctnessNote": "Delayed shelf count.",
+      "representation": "toy display case",
+      "distinctnessNote": "Tests conservation of quantity across locations.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 3,
@@ -4042,10 +4042,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A picture shows 14 red flowers, 15 yellow flowers and 16 white flowers. How many flowers are shown?",
+      "prompt": "A garden has 45 flowers. The flowers are sorted into red, yellow and white groups. How many flowers are in the garden altogether?",
       "options": [],
       "answer": "45",
-      "workedSolution": "14 + 15 + 16 = 45 flowers.",
+      "workedSolution": "Sorting the flowers into colour groups does not change the total. There are still 45 flowers.",
       "hintLadder": {
         "L0": "Choose an organised path through the objects.",
         "L1": "Count each row or group once.",
@@ -4057,10 +4057,10 @@
         "canonicalAnswer": "45"
       },
       "misconceptionTags": [
-        "retrieval_categories"
+        "retrieval_cardinality"
       ],
-      "representation": "three flower colours",
-      "distinctnessNote": "Delayed category count.",
+      "representation": "sorted flower groups",
+      "distinctnessNote": "Tests that sorting does not change the number.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 3,
@@ -4312,10 +4312,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A display contains 10 stars, 10 hearts, 10 circles, 10 squares, 10 triangles and 10 diamonds. How many shapes are displayed?",
+      "prompt": "A display has 60 shapes. The shapes are moved into six labelled panels. How many shapes are still on display?",
       "options": [],
       "answer": "60",
-      "workedSolution": "10 + 10 + 10 + 10 + 10 + 10 = 60 shapes.",
+      "workedSolution": "Moving the shapes into panels does not change the total. There are still 60 shapes.",
       "hintLadder": {
         "L0": "Choose an organised path through the objects.",
         "L1": "Count each row or group once.",
@@ -4327,10 +4327,10 @@
         "canonicalAnswer": "60"
       },
       "misconceptionTags": [
-        "retrieval_multi_group"
+        "retrieval_cardinality"
       ],
-      "representation": "six shape types",
-      "distinctnessNote": "Delayed count of six groups.",
+      "representation": "six display panels",
+      "distinctnessNote": "Tests cardinality across a new arrangement.",
       "difficulty": {
         "numberComplexity": 2,
         "steps": 3,
