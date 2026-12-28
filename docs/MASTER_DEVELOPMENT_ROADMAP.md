@@ -2,7 +2,7 @@
 
 **Project:** Making Working Apps — Adaptive Learning Platform  
 **Document:** Master Development Roadmap  
-**Version:** 1.2  
+**Version:** 1.3  
 **Date:** 28 December 2026  
 **Status:** Working execution baseline — derived from the Workspace 00–10 specifications and current repository evidence  
 **Controlling reference:** Workspace 00 remains the master product authority. Specialist workspaces retain their domain authority. This roadmap coordinates implementation; it does not replace, merge, rename, or supersede any workspace specification.
@@ -179,19 +179,20 @@ This is a dependency-led sequence, not a calendar promise. Routine implementatio
 
 ## 8. Immediate execution slice
 
-**Completed slices:** PR #20 implements exact diagnostic/lesson snapshots and deterministic restore tests; PR #22 verifies same-browser lesson resume and learning-purpose navigation; PR #24 verifies diagnostic evidence is recorded as provisional/non-independent, updates objective progress to `evidence_gathering`, and drives a matching “Continue” recommendation and next activity. The diagnostic task list is now stable while progress updates occur. All browser tests use synthetic data and test fixtures.
+**Completed slices:** PR #20 implements exact diagnostic/lesson snapshots and deterministic restore tests; PR #22 verifies same-browser lesson resume and learning-purpose navigation; PR #24 verifies diagnostic evidence is recorded as provisional/non-independent, updates objective progress to `evidence_gathering`, and drives a matching “Continue” recommendation and next activity. PR #27/#28 add the positive synthetic guided/independent/transfer/retention evidence journey, diagnostic browser stability, hint-assisted evidence and confidence/contradiction edge cases. PR #30 separates diagnostic observations from guided/independent counters, protects misconception hypotheses behind explicit same-code re-checks, and makes objective selection evidence-led rather than question-availability-led. All browser and engine tests use synthetic data and deterministic fixtures.
 
-**Current execution position — Sequence 3: validate SLP and adaptive decisions.**
+**Current execution position — Sequence 3: integrate task metadata with SLP evidence decisions.**
 
-Sequence 1 has code-level exact task snapshot/restore and a browser-verified same-browser lesson resume path (PR #20/#22); cloud/emulator and cross-device verification remain open. Sequence 2 now has a browser-verified diagnostic-to-provisional-SLP-to-next-activity path (PR #24) and a positive guided/independent/transfer/retention evidence journey (PR #27/#28). PR #28 also stabilises the diagnostic browser test and adds edge-case coverage for unavailable evaluation, hint-assisted evidence and contradictory evidence.
+Sequence 1 remains code-level implemented with same-browser lesson resume verified; Firestore emulator/live save-load, deployed rules and cross-device verification remain open. Sequence 2 has the synthetic diagnostic-to-provisional-SLP-to-next-activity path and positive evidence transitions verified in CI. Sequence 3 now has deterministic engine-level safeguards, but the application does not yet populate `resolvesMisconceptionCodes` from reviewed question/task metadata.
 
-**Next implementation slice: protect evidence interpretation and objective-first selection.**
+**Next implementation slice: wire reviewed misconception re-check metadata end-to-end.**
 
-1. Keep misconception hypotheses unresolved until a fresh independent task explicitly re-checks the same misconception code; unrelated correct answers must not clear them.
-2. Ensure objective priority is determined by learner evidence, prerequisites and curriculum sequence before question-bank availability is considered. A content gap must not divert the learner to a lower-priority objective.
-3. Add deterministic regression tests for targeted misconception resolution and objective-first selection when the highest-priority objective has no published task.
-4. Continue validating evidence groups, independent consistency, transfer/retention separation, confidence and recency without introducing universal numeric mastery thresholds.
-5. Update this roadmap and the gap register with exact code/test evidence; open a PR and merge only after all checks pass on the exact PR head.
+1. Extend the reviewed question/task metadata contract with explicit `resolvesMisconceptionCodes`; only a reviewer-approved task may declare which misconception code it is designed to re-check.
+2. Carry those codes through question selection and the lesson response pipeline into `updateObjectiveLearningState`, but only for verified independent responses with no task-specific hints.
+3. Ensure diagnostic, guided, hinted, partial, incorrect, skipped, paused and unavailable-evaluator outcomes cannot clear misconception hypotheses.
+4. Add an integrated synthetic lesson-to-SLP test: observe a misconception, attempt an unrelated independent task, verify it remains unresolved, then complete a specifically tagged re-check and verify only the matching code is cleared.
+5. Verify the objective-first recommendation still selects the highest-priority learner need when its question pool is empty, with a content-unavailable fallback instead of diversion.
+6. Update the roadmap and gap register with exact evidence; merge only after CI passes on the exact PR head.
 
 Do not widen this slice into hosting, live Firebase deployment, production AI-provider selection or real learner data.
 
@@ -219,13 +220,13 @@ A PR is not complete merely because code compiles, a page renders, a mock passes
 
 ## 11. Current baseline and known limitations (28 December 2026)
 
-**Repository evidence:** PRs #12 and #13 established CI verification and desktop/mobile workspace smoke tests. PR #16 improved evidence persistence, consistency gating and student-facing wording. PR #17 added cloud paused-session retrieval. PR #18 recorded progress and limitations in the gap register.
+**Repository evidence:** PRs #12 and #13 established CI verification and desktop/mobile workspace smoke tests. PR #16 improved evidence persistence, consistency gating and student-facing wording. PR #17 added cloud paused-session retrieval. PR #18 recorded progress and limitations in the gap register. PR #27/#28 added positive synthetic evidence progression and confidence/contradiction coverage. PR #30 separated diagnostic evidence from guided/independent evidence, protected misconception hypotheses behind explicit re-check codes, and removed question-availability bias from objective selection.
 
-**Code-level session snapshot/resume:** implemented and CI-verified in PR #20. PR #22 verifies same-browser lesson pause/resume, draft restoration and the learning-purpose stage path in a synthetic P1 example; PR #24 verifies diagnostic-to-provisional-SLP-to-next-activity wiring with a deterministic evaluator fixture and asserts diagnostic evidence remains non-independent. **Still not established:** positive guided/independent/transfer/retention evidence transitions end-to-end, longitudinal consistency/contradiction scenarios, SLP recalibration after those events, recommendation rationale across learner histories, Firestore emulator/live save-load and rules round-trip, refresh/cross-device recovery, verified 12-dimension SLP behaviour end-to-end, full question-bank readiness, live Firebase write/read and deployed rules, production auth and cross-account isolation, production AI quality, final hosting/API runtime, production deployment, backups, monitoring and cost controls, and independent privacy/security/safeguarding approval.
+**Synthetic student journey evidence:** PR #22 verifies same-browser lesson pause/resume and learning-purpose navigation; PR #24 verifies diagnostic-to-provisional-SLP-to-next-activity; PR #27/#28 verify positive guided, independent, transfer and retention evidence counters and related SLP transitions using deterministic fixtures. PR #30 verifies diagnostic-purpose separation, explicit misconception resolution logic and objective-first selection when content is unavailable. **Still not established:** application/task metadata does not yet populate `resolvesMisconceptionCodes`; full lesson-to-SLP targeted misconception re-check is not integrated; real evaluator correctness is not verified; Firestore emulator/live save-load and rules round-trip, refresh/cross-device recovery, complete 12-dimension SLP behaviour end-to-end, full question-bank readiness, live Firebase write/read and deployed rules, production auth and cross-account isolation, production AI quality, final hosting/API runtime, production deployment, backups, monitoring and cost controls, and independent privacy/security/safeguarding approval.
 
 **Question-bank dry-run snapshot (not live database counts):** 444 extracted questions; 43 marked published/student-safe; 401 unpublished drafts; 35 quarantined; 64 warning-bearing. These figures must be refreshed before any migration/publication decision. No production migration is authorised by this roadmap.
 
 ---
 
 **Sequence 3 note (28 December 2026):** PR #27/#28 complete the positive synthetic evidence path and stabilise the diagnostic browser journey. The active code slice now protects unresolved misconception hypotheses and prevents question-bank coverage from overriding learner-first objective priority. These are code-level checks only; no live learner data or production services are involved.\n\n**Roadmap maintenance owner:** Product/technical lead  
-**Next review trigger:** Verify positive guided/independent/transfer/retention evidence and subsequent SLP recalibration in a synthetic longitudinal journey; keep Firestore emulator/rules verification as a bounded parallel task.
+**Next review trigger:** Complete the reviewed task-metadata → targeted misconception re-check → SLP update integration test; keep Firestore emulator/rules verification as a bounded parallel task.
