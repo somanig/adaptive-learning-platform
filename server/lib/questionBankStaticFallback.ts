@@ -12,6 +12,8 @@ import type {
   WorkedExampleCatalogRecord,
 } from '../../src/types/questionBank';
 import { CURRICULUM_OBJECTIVES } from '../data/curriculum';
+import { P6_STANDARD_GENERATED_OBJECTIVES, P6_STANDARD_GENERATED_PUBLIC_QUESTIONS } from '../../src/data/generatedP6QuestionBank';
+import { P6_STANDARD_GENERATED_CONFIDENTIAL_QUESTIONS } from '../data/generatedP6QuestionBank.private';
 import {
   buildCanonicalQuestionBundle,
   buildWorkedExampleCatalogRecord,
@@ -91,6 +93,19 @@ export function getServerStaticFallbackCorpus(): ServerStaticFallbackCorpus {
         bundle.confidentialRecord,
       );
     }
+  }
+
+  // Generated P6 Standard banks are split into student-safe public records and server-only evaluators.
+  for (const objective of P6_STANDARD_GENERATED_OBJECTIVES) {
+    const workedExample = buildWorkedExampleCatalogRecord(objective, timestampIso);
+    if (workedExample) workedExamples.push(workedExample);
+  }
+  for (const pub of P6_STANDARD_GENERATED_PUBLIC_QUESTIONS) {
+    publicRecords.push(pub);
+    publicById.set(pub.questionId, pub);
+  }
+  for (const confidential of P6_STANDARD_GENERATED_CONFIDENTIAL_QUESTIONS) {
+    confidentialById.set(confidential.questionId, confidential);
   }
 
   publicRecords.sort((a, b) => a.questionId.localeCompare(b.questionId));
