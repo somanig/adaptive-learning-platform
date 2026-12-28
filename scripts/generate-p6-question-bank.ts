@@ -276,6 +276,7 @@ for (const [topicId, topicBatches] of batches) {
   }
 }
 if (objectives.length !== 8) throw new Error(`Expected 8 P6 Standard micro-topics; found ${objectives.length}`);
+if (publicRecords.length !== 6400) throw new Error(`P6 Standard publication gate withheld ${6400 - publicRecords.length} of 6400 questions; see blockedDetails in the generator report.`);
 for (const purpose of purposes) {
   if (!publicRecords.some((question) => question.purpose === purpose)) throw new Error(`No eligible P6 questions for ${purpose}`);
 }
