@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Pause, Sparkles } from 'lucide-react';
 import {
   selectDiagnosticItems,
   selectDiagnosticItemsAsync,
+  restoreDiagnosticItems,
   type DiagnosticTaskSelection,
 } from '../lib/adaptiveEngine';
 import {
@@ -96,48 +97,127 @@ export const DiagnosticFlow: React.FC<DiagnosticFlowProps> = ({
     [level, pathway, progressMap, repository, exposedQuestionIds, recentVariantFamilies],
   );
 
-  const [tasks, setTasks] = useState<DiagnosticTaskSelection[]>(initialTasks);
+  const parseDraft = (draft?: string) => {
+    if (!draft) return { choice: '', num: '', fracNum: '', fracDen: '' };
+    if (draft.startsWith('frac:')) {
+      const [fracNum = '', fracDen = ''] = draft.slice(5).split('/');
+      return { choice: '', num: '', fracNum, fracDen };
+    }
+    if (draft.startsWith('num:')) {
+      return { choice: '', num: draft.slice(4), fracNum: '', fracDen: '' };
+    }
+    if (draft.startsWith('choice:')) {
+      return { choice: draft.slice(7), num: '', fracNum: '', fracDen: '' };
+    }
+    return { choice: draft, num: draft, fracNum: '', fracDen: '' };
+  };
+  const restoredDraft = parseDraft(pausedSession?.draftInput);
+
+  const [tasks, setTasks] = useState<DiagnosticTaskSelection[]>(
+    pausedSession ? [] : initialTasks,
+  );
+  const [isRestoringSession, setIsRestoringSession] = useState(Boolean(pausedSession));
+  const [restoreError, setRestoreError] = useState<string | null>(null);
   const [sessionId] = useState(pausedSession?.sessionId ?? `sess_diag_${Date.now().toString(36)}`);
   const [startedAt] = useState(pausedSession?.startedAt ?? new Date().toISOString());
   const [index, setIndex] = useState(pausedSession?.currentIndex ?? 0);
-  const [selectedOption, setSelectedOption] = useState<string>('');
-  const [numInput, setNumInput] = useState('');
-  const [fracNum, setFracNum] = useState('');
-  const [fracDen, setFracDen] = useState('');
+  const [selectedOption, setSelectedOption] = useState<string>(restoredDraft.choice);
+  const [numInput, setNumInput] = useState(restoredDraft.num);
+  const [fracNum, setFracNum] = useState(restoredDraft.fracNum);
+  const [fracDen, setFracDen] = useState(restoredDraft.fracDen);
   const [inlineNotice, setInlineNotice] = useState<string | null>(null);
-  const [uncertaintyCount, setUncertaintyCount] = useState(0);
-  const [retries, setRetries] = useState(0);
+  const [uncertaintyCount, setUncertaintyCount] = useState(pausedSession?.uncertaintyCount ?? 0);
+  const [retries, setRetries] = useState(pausedSession?.retries ?? 0);
+  const [diagnosticAnswers, setDiagnosticAnswers] = useState(
+    pausedSession?.diagnosticAnswers ?? {},
+  );
   const [submitting, setSubmitting] = useState(false);
-  const [showBreakPrompt, setShowBreakPrompt] = useState(false);
-  const [deliveredAt, setDeliveredAt] = useState(() => new Date().toISOString());
+  const [showBreakPrompt, setShowBreakPrompt] = useState(pausedSession?.showBreakPrompt ?? false);
+  const [deliveredAt, setDeliveredAt] = useState(
+    () => pausedSession?.deliveredAt ?? new Date().toISOString(),
+  );
+  const didMountIndex = useRef(false);
 
   useEffect(() => {
-    setTasks(initialTasks);
-  }, [initialTasks]);
+    let active = true;
+    if (pausedSession) {
+      if (!pausedSession.diagnosticTaskRefs?.length) {
+        setRestoreError('This saved activity is from an older version and cannot be restored exactly. You can safely start a fresh activity.');
+        setIsRestoringSession(false);
+        return () => { active = false; };
+      }
+      setIsRestoringSession(true);
+      void restoreDiagnosticItems(
+        pausedSession.diagnosticTaskRefs,
+        level,
+        pathway,
+        repository,
+      ).then((restored) => {
+        if (!active) return;
+        if (!restored || pausedSession.currentIndex >= restored.length) {
+          setRestoreError('The exact saved questions are no longer available. You can safely start a fresh activity.');
+          setTasks([]);
+        } else {
+          setTasks(restored);
+          setRestoreError(null);
+        }
+        setIsRestoringSession(false);
+      }).catch(() => {
+        if (!active) return;
+        setRestoreError('We could not restore this saved activity. You can safely start a fresh activity.');
+        setIsRestoringSession(false);
+      });
+    } else {
+      setTasks(initialTasks);
+      setIsRestoringSession(false);
+      setRestoreError(null);
+    }
+    return () => { active = false; };
+  }, [pausedSession?.sessionId, initialTasks, level, pathway, repository]);
 
   useEffect(() => {
-    if (index > 0) return;
+    if (pausedSession || index > 0) return;
     let active = true;
     void selectDiagnosticItemsAsync(level, pathway, progressMap, 3, {
       repository,
       exposedQuestionIds,
       recentVariantFamilies,
     }).then((remoteTasks) => {
-      if (active && remoteTasks.length > 0) {
-        setTasks(remoteTasks);
-      }
+      if (active && remoteTasks.length > 0) setTasks(remoteTasks);
     });
-    return () => {
-      active = false;
-    };
-  }, [level, pathway, progressMap, repository, exposedQuestionIds, recentVariantFamilies, index]);
+    return () => { active = false; };
+  }, [pausedSession?.sessionId, level, pathway, progressMap, repository, exposedQuestionIds, recentVariantFamilies, index]);
 
   useEffect(() => {
+    if (!didMountIndex.current) {
+      didMountIndex.current = true;
+      return;
+    }
     setDeliveredAt(new Date().toISOString());
     setRetries(0);
+    setSelectedOption('');
+    setNumInput('');
+    setFracNum('');
+    setFracDen('');
   }, [index]);
 
   const current = tasks[index];
+
+  if (isRestoringSession) {
+    return <div className="mx-auto max-w-2xl py-10 text-center text-sm text-[#4B5B70]">Restoring your saved activity…</div>;
+  }
+
+  if (restoreError) {
+    return (
+      <div className="mx-auto max-w-2xl py-6">
+        <SurfaceCard tone="peach" padding="lg" className="space-y-4 text-center">
+          <h2 className="font-display text-xl font-bold text-[#182230]">Let’s start a fresh activity</h2>
+          <p className="text-sm text-[#5E3011]">{restoreError} Your previous learning evidence remains saved.</p>
+          <WorkspaceButton variant="primary" onClick={onExit}>Return to my learning</WorkspaceButton>
+        </SurfaceCard>
+      </div>
+    );
+  }
 
   if (!current) {
     const emptyPool = tasks.length === 0;
@@ -227,6 +307,14 @@ export const DiagnosticFlow: React.FC<DiagnosticFlowProps> = ({
         sessionId,
         misconceptionCode: '',
       });
+      setDiagnosticAnswers((prev) => ({
+        ...prev,
+        [current.question.questionId]: {
+          outcome: 'skipped',
+          objectiveId: current.objective.id,
+          isSkipped: true,
+        },
+      }));
       advanceOrFinish(true);
     } finally {
       setSubmitting(false);
@@ -296,6 +384,14 @@ export const DiagnosticFlow: React.FC<DiagnosticFlowProps> = ({
         sessionId,
         misconceptionCode: evalRes.misconceptionCode,
       });
+      setDiagnosticAnswers((prev) => ({
+        ...prev,
+        [question.questionId]: {
+          outcome: diagnosticOutcome,
+          objectiveId: current.objective.id,
+          isSkipped: false,
+        },
+      }));
       advanceOrFinish(evalRes.outcome === 'incorrect' || evalRes.outcome === 'partial');
     } finally {
       setSubmitting(false);
@@ -315,6 +411,22 @@ export const DiagnosticFlow: React.FC<DiagnosticFlowProps> = ({
       stage: current.stage === 'broad' ? 'diag_broad' : 'diag_targeted',
       status: 'paused',
       currentIndex: index,
+      draftInput: current.question.format === 'single_choice'
+        ? `choice:${selectedOption}`
+        : current.question.format === 'fraction_input'
+          ? `frac:${fracNum}/${fracDen}`
+          : `num:${numInput}`,
+      diagnosticTaskRefs: tasks.map((task) => ({
+        questionId: task.question.questionId,
+        taskVersionId: task.question.taskVersionId,
+        objectiveId: task.objective.id,
+        stage: task.stage,
+      })),
+      diagnosticAnswers,
+      retries,
+      uncertaintyCount,
+      deliveredAt,
+      showBreakPrompt,
       startedAt,
       updatedAt: new Date().toISOString(),
     });
