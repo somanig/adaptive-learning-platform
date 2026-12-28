@@ -754,7 +754,7 @@ test('pipeline: objective priority is not overridden by question-bank availabili
   assert.equal(recommendation.poolAvailability?.hasPublishedTasks, false);
 });
 
-test('pipeline: clearing a targeted misconception changes the next purpose from remediation to independent verification', () => {
+test('pipeline: clearing a targeted misconception changes the next purpose from remediation to transfer verification', () => {
   const target = CURRICULUM_OBJECTIVES.find(
     (obj) => obj.level === 'P5' && obj.pathway === 'Standard' && obj.commonMisconceptions.length > 0,
   );
@@ -828,8 +828,8 @@ test('pipeline: clearing a targeted misconception changes the next purpose from 
     DEFAULT_ADAPTIVE_CONFIG,
   );
   assert.equal(after.objective.id, target.id);
-  assert.equal(after.ruleId, 'RULE_INDEPENDENT_CHECK');
-  assert.equal(after.reasonType, 'independent_check');
+  assert.equal(after.ruleId, 'RULE_TRANSFER_CHECK');
+  assert.equal(after.reasonType, 'transfer_check');
 });
 
 test('pipeline: elapsedMinutes >= maxSuggestedMinutes triggers session_pause_prompt', () => {
