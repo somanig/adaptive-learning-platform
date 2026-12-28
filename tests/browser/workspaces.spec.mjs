@@ -551,6 +551,11 @@ test.describe('targeted misconception re-check propagation', () => {
     expect(evaluationCalls).toBe(2);
     expect(submittedCandidates[0]).toContain(misconceptionCode);
     expect(submittedCandidates[1]).toContain(misconceptionCode);
+
+    // Return to the student home and verify the refreshed recommendation reflects
+    // the resolved hypothesis rather than continuing to offer remediation.
+    await page.getByRole('button', { name: 'Back to home', exact: true }).click();
+    await expect(page.getByText('New challenge', { exact: true })).toBeVisible();
   });
 });
 
