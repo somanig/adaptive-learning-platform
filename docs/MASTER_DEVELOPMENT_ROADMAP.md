@@ -358,3 +358,6 @@ PR #31 and PR #69 were merged in the earlier checkpoint. The release-readiness d
 5. Continue the end-to-end recommendation recalibration and session-recovery work; then update the release gate evidence.
 
 **Release boundary unchanged:** no hosted staging URL, isolated family Firebase project, hosting/runtime decision, secrets, backup/restore proof or release-owner approval is established by this checkpoint. Do not invite children or enter real learner data.
+
+
+**Follow-up (28 December 2026, 15:10 SGT):** PR #25's two changed files were reconciled by rebuilding them from current `main` content and reapplying the prerequisite-state guard plus its synthetic regression test. New PR head: `43df677d8ebf17ca7f8fdb40f4f004ce368df381`. The PR still reports mergeable=false and no exact-head workflow run is yet visible. This is not a completed rebase or a passing validation; do not merge. The workflow file is configured for `pull_request` targeting main, `push` to main, and manual dispatch, so investigate why branch updates via the connected GitHub write path have not produced an Actions run. No manual dispatch action is currently exposed in the connected toolset.
