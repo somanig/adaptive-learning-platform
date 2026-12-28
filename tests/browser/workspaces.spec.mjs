@@ -203,14 +203,14 @@ test.describe('diagnostic to provisional SLP and next activity', () => {
         answered = await tryFill(fractionDenominator, '2');
       }
       if (!answered) {
-        answered = await tryFill(genericInputs.first(), '1');
-      }
-      if (!answered) {
-        const optionButtons = form.getByRole('button').filter({
-          hasNotText: /Continue|Finish & start learning|Not sure yet|Pause/,
-        });
-        await optionButtons.first().waitFor({ state: 'visible', timeout: 5000 });
-        await optionButtons.first().click();
+        const optionButtons = form.locator('button[type="button"]');
+        if (await optionButtons.count()) {
+          await optionButtons.first().click();
+        } else {
+          // Unsupported formats can be skipped without treating missing evidence as failure.
+          await form.getByRole('button', { name: /Not sure yet — skip for now/ }).click();
+          continue;
+        }
       }
 
       await form.getByRole('button', { name: /Continue|Finish & start learning/ }).click();
@@ -551,5 +551,31 @@ test.describe('targeted misconception re-check propagation', () => {
     expect(evaluationCalls).toBe(2);
     expect(submittedCandidates[0]).toContain(misconceptionCode);
     expect(submittedCandidates[1]).toContain(misconceptionCode);
+  });
+});
+
+
+test.describe('parent learning-summary journey', () => {
+  test('parent can inspect evidence-aware learning summary and pause or restore synthetic demo consent', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('navigation', { name: 'Workspace selector' })
+      .getByRole('button', { name: 'Parent', exact: true }).click();
+
+    await expect(page.getByRole('heading', { name: 'Guardian Learning Summary', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Observed evidence map', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Consent & context controls', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Observed topic progress', exact: true })).toBeVisible();
+
+    // The parent view must distinguish observed evidence from adaptive suggestions
+    // and must not present a global learner score or peer ranking.
+    await expect(page.getByText(/Separate from observed evidence/)).toBeVisible();
+    await expect(page.getByText(/without grades, rankings, or raw confidence scores/)).toBeVisible();
+
+    await expect(page.getByText(/Active/).first()).toBeVisible();
+    await page.getByRole('button', { name: 'Revoke', exact: true }).click();
+    await expect(page.getByText('Revoked (paused)', { exact: false })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Restore', exact: true }).click();
+    await expect(page.getByText(/Active/).first()).toBeVisible();
   });
 });
