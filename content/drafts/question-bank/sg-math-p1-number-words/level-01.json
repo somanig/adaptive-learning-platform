@@ -1,0 +1,4964 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "batch_sg_math_p1_number_words_l01",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-28",
+  "target": {
+    "microTopicId": "sg-math-p1-number-words",
+    "internalDifficultyLevel": 1,
+    "studentFacingDifficulty": "Basic",
+    "questionsPerPurpose": 20,
+    "totalQuestions": 80,
+    "purposeCounts": {
+      "guided_practice": 20,
+      "independent_check": 20,
+      "transfer": 20,
+      "retention_check": 20
+    }
+  },
+  "editorialRules": {
+    "originalContentOnly": true,
+    "withinP1NumbersTo100Scope": true,
+    "useStandardEnglishNumberWordSpelling": true,
+    "doNotCopyTextbookExercises": true,
+    "distinctQuestionIds": true,
+    "countEachQuestionInOnePurposeOnly": true,
+    "validateAnswersAndHintsBeforePublication": true,
+    "hintsNotShownForIndependentOrRetention": true
+  },
+  "questions": [
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_01",
+      "variantFamilyId": "vf_p1_words_l01_gp_01",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 0?",
+      "options": [
+        {
+          "id": "a",
+          "label": "zero"
+        },
+        {
+          "id": "b",
+          "label": "one"
+        },
+        {
+          "id": "c",
+          "label": "ten"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 0 is named zero.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_02",
+      "variantFamilyId": "vf_p1_words_l01_gp_02",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 1?",
+      "options": [
+        {
+          "id": "a",
+          "label": "one"
+        },
+        {
+          "id": "b",
+          "label": "two"
+        },
+        {
+          "id": "c",
+          "label": "three"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 1 is named one.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_03",
+      "variantFamilyId": "vf_p1_words_l01_gp_03",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 2?",
+      "options": [
+        {
+          "id": "a",
+          "label": "two"
+        },
+        {
+          "id": "b",
+          "label": "three"
+        },
+        {
+          "id": "c",
+          "label": "four"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 2 is named two.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_04",
+      "variantFamilyId": "vf_p1_words_l01_gp_04",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 3?",
+      "options": [
+        {
+          "id": "a",
+          "label": "three"
+        },
+        {
+          "id": "b",
+          "label": "four"
+        },
+        {
+          "id": "c",
+          "label": "five"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 3 is named three.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_05",
+      "variantFamilyId": "vf_p1_words_l01_gp_05",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 4?",
+      "options": [
+        {
+          "id": "a",
+          "label": "four"
+        },
+        {
+          "id": "b",
+          "label": "five"
+        },
+        {
+          "id": "c",
+          "label": "six"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 4 is named four.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_06",
+      "variantFamilyId": "vf_p1_words_l01_gp_06",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 5?",
+      "options": [
+        {
+          "id": "a",
+          "label": "five"
+        },
+        {
+          "id": "b",
+          "label": "four"
+        },
+        {
+          "id": "c",
+          "label": "seven"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 5 is named five.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_07",
+      "variantFamilyId": "vf_p1_words_l01_gp_07",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 6?",
+      "options": [
+        {
+          "id": "a",
+          "label": "six"
+        },
+        {
+          "id": "b",
+          "label": "seven"
+        },
+        {
+          "id": "c",
+          "label": "eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 6 is named six.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_08",
+      "variantFamilyId": "vf_p1_words_l01_gp_08",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 7?",
+      "options": [
+        {
+          "id": "a",
+          "label": "seven"
+        },
+        {
+          "id": "b",
+          "label": "six"
+        },
+        {
+          "id": "c",
+          "label": "nine"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 7 is named seven.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_09",
+      "variantFamilyId": "vf_p1_words_l01_gp_09",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 8?",
+      "options": [
+        {
+          "id": "a",
+          "label": "eight"
+        },
+        {
+          "id": "b",
+          "label": "seven"
+        },
+        {
+          "id": "c",
+          "label": "nine"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 8 is named eight.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_10",
+      "variantFamilyId": "vf_p1_words_l01_gp_10",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 9?",
+      "options": [
+        {
+          "id": "a",
+          "label": "nine"
+        },
+        {
+          "id": "b",
+          "label": "eight"
+        },
+        {
+          "id": "c",
+          "label": "ten"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 9 is named nine.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_11",
+      "variantFamilyId": "vf_p1_words_l01_gp_11",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 10?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ten"
+        },
+        {
+          "id": "b",
+          "label": "nine"
+        },
+        {
+          "id": "c",
+          "label": "two"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 10 is named ten.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_12",
+      "variantFamilyId": "vf_p1_words_l01_gp_12",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A number-word card says “zero”. What numeral belongs on the card?",
+      "options": [],
+      "answer": "0",
+      "workedSolution": "Zero is written as 0.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "0",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_13",
+      "variantFamilyId": "vf_p1_words_l01_gp_13",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A number-word card says “three”. What numeral belongs on the card?",
+      "options": [],
+      "answer": "3",
+      "workedSolution": "Three is written as 3.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_14",
+      "variantFamilyId": "vf_p1_words_l01_gp_14",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A number-word card says “five”. What numeral belongs on the card?",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "Five is written as 5.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_15",
+      "variantFamilyId": "vf_p1_words_l01_gp_15",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A number-word card says “seven”. What numeral belongs on the card?",
+      "options": [],
+      "answer": "7",
+      "workedSolution": "Seven is written as 7.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "7",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_16",
+      "variantFamilyId": "vf_p1_words_l01_gp_16",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A number-word card says “nine”. What numeral belongs on the card?",
+      "options": [],
+      "answer": "9",
+      "workedSolution": "Nine is written as 9.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "9",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_17",
+      "variantFamilyId": "vf_p1_words_l01_gp_17",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A number-word card says “ten”. What numeral belongs on the card?",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "Ten is written as 10.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_18",
+      "variantFamilyId": "vf_p1_words_l01_gp_18",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A label reads “one”. Write the matching numeral.",
+      "options": [],
+      "answer": "1",
+      "workedSolution": "One is written as 1.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "1",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_19",
+      "variantFamilyId": "vf_p1_words_l01_gp_19",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A label reads “two”. Write the matching numeral.",
+      "options": [],
+      "answer": "2",
+      "workedSolution": "Two is written as 2.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_gp_20",
+      "variantFamilyId": "vf_p1_words_l01_gp_20",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A label reads “four”. Write the matching numeral.",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "Four is written as 4.",
+      "hintLadder": {
+        "L0": "Read the numeral or number word carefully.",
+        "L1": "Say the number name slowly.",
+        "L2": "Match each part of the name to the number it represents.",
+        "L3": "Check that the word or numeral names the same number."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_01",
+      "variantFamilyId": "vf_p1_words_l01_ic_01",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which number word matches 6?",
+      "options": [
+        {
+          "id": "a",
+          "label": "six"
+        },
+        {
+          "id": "b",
+          "label": "seven"
+        },
+        {
+          "id": "c",
+          "label": "five"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "6 is written as six.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_02",
+      "variantFamilyId": "vf_p1_words_l01_ic_02",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “eight”.",
+      "options": [],
+      "answer": "8",
+      "workedSolution": "Eight is written as 8.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "8",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_03",
+      "variantFamilyId": "vf_p1_words_l01_ic_03",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word is the correct name for 0?",
+      "options": [
+        {
+          "id": "a",
+          "label": "zero"
+        },
+        {
+          "id": "b",
+          "label": "oh"
+        },
+        {
+          "id": "c",
+          "label": "one"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The number name for 0 is zero.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_04",
+      "variantFamilyId": "vf_p1_words_l01_ic_04",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the word “four”? ",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "Four is written as 4.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_05",
+      "variantFamilyId": "vf_p1_words_l01_ic_05",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 5?",
+      "options": [
+        {
+          "id": "a",
+          "label": "five"
+        },
+        {
+          "id": "b",
+          "label": "fiv"
+        },
+        {
+          "id": "c",
+          "label": "fife"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct spelling is five.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_06",
+      "variantFamilyId": "vf_p1_words_l01_ic_06",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “ten”.",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "Ten is written as 10.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_07",
+      "variantFamilyId": "vf_p1_words_l01_ic_07",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word matches the numeral 7?",
+      "options": [
+        {
+          "id": "a",
+          "label": "seven"
+        },
+        {
+          "id": "b",
+          "label": "sevan"
+        },
+        {
+          "id": "c",
+          "label": "siven"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 7 is named seven.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_08",
+      "variantFamilyId": "vf_p1_words_l01_ic_08",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches “two”? ",
+      "options": [],
+      "answer": "2",
+      "workedSolution": "Two is written as 2.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_09",
+      "variantFamilyId": "vf_p1_words_l01_ic_09",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which number word names 9?",
+      "options": [
+        {
+          "id": "a",
+          "label": "nine"
+        },
+        {
+          "id": "b",
+          "label": "nien"
+        },
+        {
+          "id": "c",
+          "label": "ninty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The number word for 9 is nine.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_10",
+      "variantFamilyId": "vf_p1_words_l01_ic_10",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “one”.",
+      "options": [],
+      "answer": "1",
+      "workedSolution": "One is written as 1.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "1",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_11",
+      "variantFamilyId": "vf_p1_words_l01_ic_11",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word names 3?",
+      "options": [
+        {
+          "id": "a",
+          "label": "three"
+        },
+        {
+          "id": "b",
+          "label": "tree"
+        },
+        {
+          "id": "c",
+          "label": "thre"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct number name is three.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_12",
+      "variantFamilyId": "vf_p1_words_l01_ic_12",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches “six”? ",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "Six is written as 6.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_13",
+      "variantFamilyId": "vf_p1_words_l01_ic_13",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling is correct for the number 8?",
+      "options": [
+        {
+          "id": "a",
+          "label": "eight"
+        },
+        {
+          "id": "b",
+          "label": "eigth"
+        },
+        {
+          "id": "c",
+          "label": "ate"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The number 8 is spelled eight.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_14",
+      "variantFamilyId": "vf_p1_words_l01_ic_14",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “zero”.",
+      "options": [],
+      "answer": "0",
+      "workedSolution": "Zero is written as 0.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "0",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_15",
+      "variantFamilyId": "vf_p1_words_l01_ic_15",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word names 10?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ten"
+        },
+        {
+          "id": "b",
+          "label": "teen"
+        },
+        {
+          "id": "c",
+          "label": "tin"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 10 is named ten.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_16",
+      "variantFamilyId": "vf_p1_words_l01_ic_16",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches “seven”? ",
+      "options": [],
+      "answer": "7",
+      "workedSolution": "Seven is written as 7.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "7",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_17",
+      "variantFamilyId": "vf_p1_words_l01_ic_17",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word matches the numeral 4?",
+      "options": [
+        {
+          "id": "a",
+          "label": "four"
+        },
+        {
+          "id": "b",
+          "label": "for"
+        },
+        {
+          "id": "c",
+          "label": "fore"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The number name for 4 is four.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_18",
+      "variantFamilyId": "vf_p1_words_l01_ic_18",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “five”.",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "Five is written as 5.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_19",
+      "variantFamilyId": "vf_p1_words_l01_ic_19",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 2?",
+      "options": [
+        {
+          "id": "a",
+          "label": "two"
+        },
+        {
+          "id": "b",
+          "label": "too"
+        },
+        {
+          "id": "c",
+          "label": "tow"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The number 2 is spelled two.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_ic_20",
+      "variantFamilyId": "vf_p1_words_l01_ic_20",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches “nine”? ",
+      "options": [],
+      "answer": "9",
+      "workedSolution": "Nine is written as 9.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "9",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_01",
+      "variantFamilyId": "vf_p1_words_l01_tr_01",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A game card is labelled “six”. What numeral should be printed on it?",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "Six is written as 6.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "label_to_numeral"
+      ],
+      "representation": "game card",
+      "distinctnessNote": "Reads a number word on a game card.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_02",
+      "variantFamilyId": "vf_p1_words_l01_tr_02",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A library label shows 4. Which word should be printed beside it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "four"
+        },
+        {
+          "id": "b",
+          "label": "five"
+        },
+        {
+          "id": "c",
+          "label": "three"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 4 is named four.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_03",
+      "variantFamilyId": "vf_p1_words_l01_tr_03",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A score board spells the score as “eight”. What numeral is the score?",
+      "options": [],
+      "answer": "8",
+      "workedSolution": "Eight is written as 8.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "8",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "score_word_to_numeral"
+      ],
+      "representation": "score board",
+      "distinctnessNote": "Reads a written score.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_04",
+      "variantFamilyId": "vf_p1_words_l01_tr_04",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A classroom card shows 0. Which word belongs on the card?",
+      "options": [
+        {
+          "id": "a",
+          "label": "zero"
+        },
+        {
+          "id": "b",
+          "label": "one"
+        },
+        {
+          "id": "c",
+          "label": "ten"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 0 is named zero.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_05",
+      "variantFamilyId": "vf_p1_words_l01_tr_05",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A page number is written as “ten”. What numeral is the page number?",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "Ten is written as 10.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "page_label"
+      ],
+      "representation": "book page",
+      "distinctnessNote": "Reads a number word in a book context.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_06",
+      "variantFamilyId": "vf_p1_words_l01_tr_06",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A toy box label has the numeral 3. Which word matches it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "three"
+        },
+        {
+          "id": "b",
+          "label": "tree"
+        },
+        {
+          "id": "c",
+          "label": "thirteen"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 3 is named three.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_07",
+      "variantFamilyId": "vf_p1_words_l01_tr_07",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A team badge says “one”. What numeral should be on the badge?",
+      "options": [],
+      "answer": "1",
+      "workedSolution": "One is written as 1.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "1",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "badge_label"
+      ],
+      "representation": "team badge",
+      "distinctnessNote": "Converts a word label to a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_08",
+      "variantFamilyId": "vf_p1_words_l01_tr_08",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A shelf marker shows 9. Which word label is correct?",
+      "options": [
+        {
+          "id": "a",
+          "label": "nine"
+        },
+        {
+          "id": "b",
+          "label": "five"
+        },
+        {
+          "id": "c",
+          "label": "six"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 9 is named nine.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_09",
+      "variantFamilyId": "vf_p1_words_l01_tr_09",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A bus ticket prints the word “two”. What numeral is on the ticket?",
+      "options": [],
+      "answer": "2",
+      "workedSolution": "Two is written as 2.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "ticket_label"
+      ],
+      "representation": "bus ticket",
+      "distinctnessNote": "Reads a number word on a ticket.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_10",
+      "variantFamilyId": "vf_p1_words_l01_tr_10",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A classroom chart shows 5. Which word should be written under it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "five"
+        },
+        {
+          "id": "b",
+          "label": "four"
+        },
+        {
+          "id": "c",
+          "label": "six"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 5 is named five.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_11",
+      "variantFamilyId": "vf_p1_words_l01_tr_11",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A team has a card marked “seven”. What numeral is on the card?",
+      "options": [],
+      "answer": "7",
+      "workedSolution": "Seven is written as 7.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "7",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "team_card"
+      ],
+      "representation": "team card",
+      "distinctnessNote": "Converts a number-word card.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_12",
+      "variantFamilyId": "vf_p1_words_l01_tr_12",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A picture label has the numeral 8. Which word should be used?",
+      "options": [
+        {
+          "id": "a",
+          "label": "eight"
+        },
+        {
+          "id": "b",
+          "label": "ate"
+        },
+        {
+          "id": "c",
+          "label": "eighty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 8 is named eight.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_13",
+      "variantFamilyId": "vf_p1_words_l01_tr_13",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A page marker says “three”. What numeral should be shown?",
+      "options": [],
+      "answer": "3",
+      "workedSolution": "Three is written as 3.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "page_marker"
+      ],
+      "representation": "page marker",
+      "distinctnessNote": "Reads a number word on a marker.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_14",
+      "variantFamilyId": "vf_p1_words_l01_tr_14",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A shop shelf tag shows 2. Which word label matches it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "two"
+        },
+        {
+          "id": "b",
+          "label": "too"
+        },
+        {
+          "id": "c",
+          "label": "ten"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 2 is named two.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_15",
+      "variantFamilyId": "vf_p1_words_l01_tr_15",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A score is written as “nine”. What numeral should appear on the screen?",
+      "options": [],
+      "answer": "9",
+      "workedSolution": "Nine is written as 9.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "9",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "score_screen"
+      ],
+      "representation": "score screen",
+      "distinctnessNote": "Converts a written score.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_16",
+      "variantFamilyId": "vf_p1_words_l01_tr_16",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A box has a label with 10. Which word belongs beside it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ten"
+        },
+        {
+          "id": "b",
+          "label": "two"
+        },
+        {
+          "id": "c",
+          "label": "one"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 10 is named ten.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_17",
+      "variantFamilyId": "vf_p1_words_l01_tr_17",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A classroom poster spells the number as “four”. What numeral is shown?",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "Four is written as 4.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "poster_label"
+      ],
+      "representation": "classroom poster",
+      "distinctnessNote": "Reads a number word on a poster.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_18",
+      "variantFamilyId": "vf_p1_words_l01_tr_18",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A game token has 6 printed on it. Which word names the token?",
+      "options": [
+        {
+          "id": "a",
+          "label": "six"
+        },
+        {
+          "id": "b",
+          "label": "seven"
+        },
+        {
+          "id": "c",
+          "label": "eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 6 is named six.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_19",
+      "variantFamilyId": "vf_p1_words_l01_tr_19",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A book sticker says “five”. What numeral should be on the sticker?",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "Five is written as 5.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "book_sticker"
+      ],
+      "representation": "book sticker",
+      "distinctnessNote": "Converts a written label.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_tr_20",
+      "variantFamilyId": "vf_p1_words_l01_tr_20",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "A picture card shows 1. Which number word matches it?",
+      "options": [
+        {
+          "id": "a",
+          "label": "one"
+        },
+        {
+          "id": "b",
+          "label": "won"
+        },
+        {
+          "id": "c",
+          "label": "two"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 1 is named one.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_01",
+      "variantFamilyId": "vf_p1_words_l01_rc_01",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card says “eight”. Write its numeral.",
+      "options": [],
+      "answer": "8",
+      "workedSolution": "Eight is written as 8.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "8",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "retrieval_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Delayed number-word retrieval.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_02",
+      "variantFamilyId": "vf_p1_words_l01_rc_02",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 5?",
+      "options": [
+        {
+          "id": "a",
+          "label": "five"
+        },
+        {
+          "id": "b",
+          "label": "four"
+        },
+        {
+          "id": "c",
+          "label": "six"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "5 is written as five.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_03",
+      "variantFamilyId": "vf_p1_words_l01_rc_03",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A number-word label says “two”. What numeral does it name?",
+      "options": [],
+      "answer": "2",
+      "workedSolution": "Two is written as 2.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_04",
+      "variantFamilyId": "vf_p1_words_l01_rc_04",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 9?",
+      "options": [
+        {
+          "id": "a",
+          "label": "nine"
+        },
+        {
+          "id": "b",
+          "label": "nien"
+        },
+        {
+          "id": "c",
+          "label": "nin"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The correct spelling is nine.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_05",
+      "variantFamilyId": "vf_p1_words_l01_rc_05",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “one”.",
+      "options": [],
+      "answer": "1",
+      "workedSolution": "One is written as 1.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "1",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_06",
+      "variantFamilyId": "vf_p1_words_l01_rc_06",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 0?",
+      "options": [
+        {
+          "id": "a",
+          "label": "zero"
+        },
+        {
+          "id": "b",
+          "label": "oh"
+        },
+        {
+          "id": "c",
+          "label": "ten"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 0 is named zero.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_07",
+      "variantFamilyId": "vf_p1_words_l01_rc_07",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A card says “seven”. What numeral should be written?",
+      "options": [],
+      "answer": "7",
+      "workedSolution": "Seven is written as 7.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "7",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_08",
+      "variantFamilyId": "vf_p1_words_l01_rc_08",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word matches the numeral 4?",
+      "options": [
+        {
+          "id": "a",
+          "label": "four"
+        },
+        {
+          "id": "b",
+          "label": "for"
+        },
+        {
+          "id": "c",
+          "label": "five"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 4 is named four.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_09",
+      "variantFamilyId": "vf_p1_words_l01_rc_09",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “ten”.",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "Ten is written as 10.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_10",
+      "variantFamilyId": "vf_p1_words_l01_rc_10",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling names 3?",
+      "options": [
+        {
+          "id": "a",
+          "label": "three"
+        },
+        {
+          "id": "b",
+          "label": "tree"
+        },
+        {
+          "id": "c",
+          "label": "free"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The number 3 is spelled three.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_11",
+      "variantFamilyId": "vf_p1_words_l01_rc_11",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A label says “six”. What numeral is it?",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "Six is written as 6.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_12",
+      "variantFamilyId": "vf_p1_words_l01_rc_12",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word names 8?",
+      "options": [
+        {
+          "id": "a",
+          "label": "eight"
+        },
+        {
+          "id": "b",
+          "label": "ate"
+        },
+        {
+          "id": "c",
+          "label": "eighty"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 8 is named eight.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_13",
+      "variantFamilyId": "vf_p1_words_l01_rc_13",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “zero”.",
+      "options": [],
+      "answer": "0",
+      "workedSolution": "Zero is written as 0.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "0",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_14",
+      "variantFamilyId": "vf_p1_words_l01_rc_14",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word matches 2?",
+      "options": [
+        {
+          "id": "a",
+          "label": "two"
+        },
+        {
+          "id": "b",
+          "label": "too"
+        },
+        {
+          "id": "c",
+          "label": "tow"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 2 is named two.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_15",
+      "variantFamilyId": "vf_p1_words_l01_rc_15",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A card spells “nine”. What numeral is represented?",
+      "options": [],
+      "answer": "9",
+      "workedSolution": "Nine is written as 9.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "9",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_16",
+      "variantFamilyId": "vf_p1_words_l01_rc_16",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 7?",
+      "options": [
+        {
+          "id": "a",
+          "label": "seven"
+        },
+        {
+          "id": "b",
+          "label": "sevan"
+        },
+        {
+          "id": "c",
+          "label": "six"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 7 is named seven.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_17",
+      "variantFamilyId": "vf_p1_words_l01_rc_17",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “four”.",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "Four is written as 4.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_18",
+      "variantFamilyId": "vf_p1_words_l01_rc_18",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 6?",
+      "options": [
+        {
+          "id": "a",
+          "label": "six"
+        },
+        {
+          "id": "b",
+          "label": "siks"
+        },
+        {
+          "id": "c",
+          "label": "sics"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The number 6 is spelled six.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_19",
+      "variantFamilyId": "vf_p1_words_l01_rc_19",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A label says “five”. Write its numeral.",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "Five is written as 5.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Translates a number word into a numeral.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 number words level 1: reads and writes zero to ten, including correct basic spellings and numeral-word matching.",
+      "questionId": "draft_p1_words_l01_rc_20",
+      "variantFamilyId": "vf_p1_words_l01_rc_20",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which word matches the numeral 10?",
+      "options": [
+        {
+          "id": "a",
+          "label": "ten"
+        },
+        {
+          "id": "b",
+          "label": "teen"
+        },
+        {
+          "id": "c",
+          "label": "two"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "The numeral 10 is named ten.",
+      "hintLadder": {
+        "L0": "Read the complete number name or numeral.",
+        "L1": "Pay attention to the exact spelling and word order.",
+        "L2": "Match the name to its numeral or the numeral to its name.",
+        "L3": "Check that the complete number is represented."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_matching"
+      ],
+      "representation": "number-word choice",
+      "distinctnessNote": "Selects the correct number name among plausible distractors.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 1,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}
