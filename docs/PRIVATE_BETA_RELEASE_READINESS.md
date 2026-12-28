@@ -256,3 +256,20 @@ The failed workflow logs were retrieved and inspected (rather than inferred from
 - **PR #40 publication safety:** typecheck failure came from a test fixture using unsupported quarantine value `quarantined`; the actual enum uses explicit states such as `quarantined_hint_leak`. Updated the fixture on branch `test/question-publication-safety-contract`, commit `f56a4b47c5e86977b1050389a9c125f66ace2c2e`. CI has not yet appeared for that commit at the time of this checkpoint.
 
 **Release rule:** no failed PR is merged on the strength of a guessed fix. Recheck exact-head CI, inspect the full learning journey, and preserve verified-auth and fail-closed publication behaviour.
+
+
+---
+
+## 12. Latest engineering status refresh — 28 December 2026, 15:05 SGT
+
+This section supersedes earlier PR-status statements where they conflict; prior entries remain as historical checkpoints.
+
+- **PR #25:** latest head `4a5dbab754738aae1d16c9a4f6dc73121785585e`; Cloud CI run 52223082578 passed. GitHub still reports a merge conflict/non-mergeable state. Prerequisite-aware recommendation code is not yet integrated into main.
+- **PR #32:** latest head `32fbbf5b67c52b7792dcb1b01d3c3fdda84df7db`; Cloud CI run 52226963540 passed. It is non-mergeable and its documentation snapshot is stale relative to later main changes.
+- **PR #40:** latest head `14821a079c97efe0d2b2fe83b1d9c3261fdf6c33`; no Actions run or combined status entry was returned for this exact head. Treat CI as pending, not passed.
+- **PR #66:** latest head `242756048ff5f6a162e5320fb1ddfa3ef2da82ea`; the stale security-test expectations have been corrected on the branch while preserving verified authentication. No Actions run or combined status entry was returned for this exact head. Treat CI as pending, not passed.
+- **PR #31 and #69:** merged in the earlier checkpoint. Their merge does not establish a deployed or friend-test-ready environment.
+
+### Immediate release-readiness consequence
+
+The latest PR status does not change the existing no-go decision. There is still no verified isolated hosted staging/family URL, no evidenced hosting/API runtime deployment, and no release-owner approval. Do not invite children or use real learner data. The next engineering work is to reconcile #25, diagnose absent Actions runs for #40/#66, obtain exact-head CI, and update this readiness record again after verified merges.
