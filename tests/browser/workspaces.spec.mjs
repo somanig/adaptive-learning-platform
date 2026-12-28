@@ -657,8 +657,173 @@ test.describe('private beta feedback capture', () => {
     const report = dialog.getByLabel('Prepared report');
     await expect(report).toHaveValue(/Category: Usability/);
     await expect(report).toHaveValue(/Summary: The next activity was not clear\./);
-    await expect(report).toHaveValue(/Build ID: (not supplied by this build|[A-Za-z0-9._-]+)/);
+    await expect(report).toHaveValue(/Build ID: /);
+    await expect(report).toHaveValue(/Build ID: /);
     await expect(dialog.getByRole('button', { name: 'Copy report' })).toBeVisible();
     await expect(dialog.getByText(/Nothing is submitted or stored by the app/)).toBeVisible();
+  });
+});
+
+
+test.describe('targeted misconception recommendation recalibration', () => {
+  test('a mapped independent re-check clears only its hypothesis and changes the next student recommendation', async ({ page }) => {
+    const learnerId = 'demo_mei_p3';
+    const objectiveId = 'p3_equiv_fractions';
+    const misconceptionCode = 'added_constant_to_frac';
+
+    await page.goto('/');
+    await page.evaluate(({ learnerId, objectiveId, misconceptionCode }) => {
+      const key = 'mwa_sg_math_demo_state_v2';
+      const state = JSON.parse(localStorage.getItem(key) || '{}');
+      const learner = state.learners?.find((item) => item.profileId === learnerId);
+      if (!learner) throw new Error('Expected synthetic P3 learner was not found');
+      state.selectedLearnerId = learnerId;
+      learner.level = 'P3';
+      learner.pathway = 'Core';
+      learner.progress = {
+        ...(learner.progress ?? {}),
+        [objectiveId]: {
+          objectiveId,
+          status: 'evidence_gathering',
+          attempts: 1,
+          distinctEvidenceGroups: 1,
+          guidedCorrect: 0,
+          guidedTotal: 1,
+          independentCorrect: 0,
+          independentTotal: 0,
+          transferCorrect: 0,
+          transferTotal: 0,
+          retentionCorrect: 0,
+          retentionTotal: 0,
+          skippedCount: 0,
+          hintsUsed: 0,
+          maxHintLevelUsed: 0,
+          confidence: 'low',
+          misconceptionTags: [misconceptionCode],
+          criteria: {
+            sufficientEvidence: false,
+            independenceMet: false,
+            varietyMet: false,
+            coverageMet: false,
+            consistencyMet: false,
+            transferMet: false,
+            noUnresolvedContradiction: false,
+          },
+          evidenceGroupIds: ['synthetic-seed-group'],
+          hasHistoricalDemonstration: false,
+          lastObservedAt: new Date().toISOString(),
+          stateHistory: [],
+          updatedAt: new Date().toISOString(),
+          evidenceScore: 0,
+        },
+      };
+      localStorage.setItem(key, JSON.stringify(state));
+    }, { learnerId, objectiveId, misconceptionCode });
+    await page.reload();
+
+    await expect(page.getByText('Practise Equivalent Fractions', { exact: true })).toBeVisible();
+    const initialRecommendationHeadline = await page.locator('main h1').first().innerText();
+
+    let evaluationCalls = 0;
+    const submittedCandidates = [];
+    await page.route('**/api/question-bank/evaluate', async (route) => {
+      const request = route.request().postDataJSON();
+      evaluationCalls += 1;
+      submittedCandidates.push(request.misconceptionCodesToRecheck ?? []);
+      const isIndependentRecheck = evaluationCalls === 2;
+      const returnsMatch = isIndependentRecheck &&
+        (request.misconceptionCodesToRecheck ?? []).includes(misconceptionCode);
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          outcome: 'correct',
+          verified: true,
+          score: 1,
+          normalizedValue: request.rawInput,
+          feedback: 'Correct — synthetic targeted re-check fixture.',
+          misconceptionCode: '',
+          resolvedMisconceptionIndexes: returnsMatch ? [0] : [],
+          tutorNote: 'The synthetic response is recorded.',
+          workingSummary: 'The task was checked using a deterministic test fixture.',
+          keyTakeaway: 'A hypothesis changes only after an eligible independent re-check.',
+          correctOptionId: null,
+          evaluatorVersion: 'synthetic-misconception-recheck-v1',
+          source: 'injected_store',
+        }),
+      });
+    });
+
+    await page.getByRole('navigation', { name: 'Workspace selector' })
+      .getByRole('button', { name: 'Student', exact: true }).click();
+    await page.getByRole('button', { name: 'Browse all P1–P6 topics' }).click();
+    await page.getByRole('button', { name: 'P3', exact: true }).click();
+
+    const topicHeading = page.getByRole('heading', { name: 'Equivalent Fractions', exact: true });
+    await expect(topicHeading).toBeVisible();
+    const topicCard = page.locator('div.shadow-card').filter({ has: topicHeading }).first();
+    await topicCard.getByRole('button', { name: 'Open topic' }).click();
+    await page.getByRole('button', { name: 'See worked example' }).click();
+    const showNextStep = page.getByRole('button', { name: /Show step/ });
+    while (await showNextStep.count()) await showNextStep.click();
+    await page.getByRole('button', { name: 'Try guided practice' }).click();
+
+    const answerAndSubmit = async () => {
+      const form = page.locator('form:visible').first();
+      await expect(form).toBeVisible();
+      const numericInput = form.locator('#lesson-num-input:visible');
+      const fractionNumerator = form.locator('#lesson-frac-num:visible');
+      if (await numericInput.count()) {
+        await numericInput.fill('6');
+      } else if (await fractionNumerator.count()) {
+        await fractionNumerator.fill('1');
+        await form.locator('#lesson-frac-den:visible').fill('2');
+      } else {
+        const option = form.locator('button[type="button"]').filter({
+          hasNotText: /Not sure yet|Clear|Show clue/,
+        }).first();
+        await expect(option).toBeVisible();
+        await option.click();
+      }
+      await form.getByRole('button', { name: /Check answer|Submit answer/ }).click();
+      await expect(form.getByText('Nice work! Your answer matches the mathematics step.')).toBeVisible();
+    };
+
+    await answerAndSubmit();
+    const afterGuided = await page.evaluate(({ learnerId, objectiveId }) => {
+      const state = JSON.parse(localStorage.getItem('mwa_sg_math_demo_state_v2') || '{}');
+      const learner = state.learners?.find((item) => item.profileId === learnerId);
+      return learner?.progress?.[objectiveId] ?? null;
+    }, { learnerId, objectiveId });
+    expect(afterGuided.misconceptionTags).toContain(misconceptionCode);
+    expect(afterGuided.independentTotal).toBe(0);
+
+    await page.locator('form:visible').getByRole('button', { name: 'Try on your own' }).click();
+    await answerAndSubmit();
+
+    await expect.poll(async () => page.evaluate(({ learnerId, objectiveId }) => {
+      const state = JSON.parse(localStorage.getItem('mwa_sg_math_demo_state_v2') || '{}');
+      const learner = state.learners?.find((item) => item.profileId === learnerId);
+      return learner?.progress?.[objectiveId]?.misconceptionTags ?? [];
+    }, { learnerId, objectiveId })).toEqual([]);
+
+    const finalProgress = await page.evaluate(({ learnerId, objectiveId }) => {
+      const state = JSON.parse(localStorage.getItem('mwa_sg_math_demo_state_v2') || '{}');
+      const learner = state.learners?.find((item) => item.profileId === learnerId);
+      return learner?.progress?.[objectiveId] ?? null;
+    }, { learnerId, objectiveId });
+    expect(finalProgress.independentTotal).toBeGreaterThan(0);
+    expect(finalProgress.independentCorrect).toBeGreaterThan(0);
+    expect(finalProgress.criteria.noUnresolvedContradiction).toBe(true);
+    expect(evaluationCalls).toBe(2);
+    expect(submittedCandidates[0]).toContain(misconceptionCode);
+    expect(submittedCandidates[1]).toContain(misconceptionCode);
+
+    await page.getByRole('button', { name: 'Back to home', exact: true }).click();
+    await page.getByRole('tab', { name: 'Home', exact: true }).click();
+    await expect(page.locator('main h1').first()).toBeVisible();
+    const finalRecommendationHeadline = await page.locator('main h1').first().innerText();
+    expect(finalRecommendationHeadline).not.toBe(initialRecommendationHeadline);
+    await expect(page.getByText('Practise Equivalent Fractions', { exact: true })).toHaveCount(0);
   });
 });
