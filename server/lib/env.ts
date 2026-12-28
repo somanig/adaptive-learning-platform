@@ -43,10 +43,10 @@ function readClientFirebaseDefaults(source: Record<string, string | undefined> =
     if (!fs.existsSync(configPath)) return {};
     const raw = JSON.parse(fs.readFileSync(configPath, 'utf8')) as ClientFirebaseDefaults;
     return {
-      projectId: (source.FIREBASE_CLIENT_PROJECT_ID ?? source.VITE_FIREBASE_PROJECT_ID ?? '').trim() ||
+      projectId: (source.VITE_FIREBASE_PROJECT_ID ?? source.FIREBASE_CLIENT_PROJECT_ID ?? '').trim() ||
         (typeof raw.projectId === 'string' && raw.projectId.trim() ? raw.projectId.trim() : undefined),
       firestoreDatabaseId:
-        (source.FIREBASE_CLIENT_DATABASE_ID ?? source.VITE_FIRESTORE_DATABASE_ID ?? '').trim() ||
+        (source.VITE_FIRESTORE_DATABASE_ID ?? source.FIREBASE_CLIENT_DATABASE_ID ?? '').trim() ||
         (typeof raw.firestoreDatabaseId === 'string' && raw.firestoreDatabaseId.trim()
           ? raw.firestoreDatabaseId.trim()
           : undefined),
