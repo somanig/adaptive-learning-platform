@@ -63,6 +63,7 @@ const makeEvalSpec = (overrides: Partial<EvaluatorSpec> = {}): EvaluatorSpec => 
 test('P6 Standard generated question banks are student-visible and server-evaluable', async () => {
   const generatedObjectives = CLIENT_CURRICULUM_OBJECTIVES.filter((objective) => objective.id.startsWith('p6s_bank_'));
   assert.equal(generatedObjectives.length, 8);
+  assert.equal(corpus.publicRecords.filter((record) => record.objectiveId.startsWith('p6s_bank_')).length, 6400);
   const corpus = getServerStaticFallbackCorpus();
   for (const objective of generatedObjectives) {
     const eligible = corpus.publicRecords.filter((record) =>
