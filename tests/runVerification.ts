@@ -20,6 +20,7 @@ import {
 } from '../src/lib/adaptiveEngine';
 import { checkHintForAnswerLeak, runSafetyPreScreen } from '../src/lib/aiTutor';
 import { checkPrerequisiteCycles } from '../src/lib/curriculumValidation';
+import { resolveFirebaseClientConfig } from '../src/lib/firebaseRuntimeConfig';
 import { isRestorableLearningSessionRecord } from '../src/lib/learningSessionValidation';
 import { defaultQuestionRepository, QuestionRepository, type QuestionBankClientAdapter, type QuestionRepository as QuestionRepositoryType } from '../src/lib/questionRepository';
 import {
@@ -129,6 +130,50 @@ test('cloud session restoration: only known type, stage and status combinations 
   assert.equal(isRestorableLearningSessionRecord('unknown', 'guided', 'paused'), false);
   assert.equal(isRestorableLearningSessionRecord('lesson', 'guided', 'deleted'), false);
   assert.equal(isRestorableLearningSessionRecord('lesson', null, 'paused'), false);
+});
+
+test('Firebase runtime config: staging and production require a separate explicit project', () => {
+  const base = {
+    projectId: 'development-project',
+    apiKey: 'development-key',
+    authDomain: 'development-project.firebaseapp.com',
+    appId: 'development-app',
+    storageBucket: 'development-project.appspot.com',
+    messagingSenderId: '123',
+    measurementId: '',
+    firestoreDatabaseId: 'development-db',
+  };
+  const dev = resolveFirebaseClientConfig(base, { VITE_APP_ENV: 'development' });
+  assert.equal(dev.firebaseConfig.projectId, 'development-project');
+  assert.equal(dev.firestoreDatabaseId, 'development-db');
+
+  const stagingEnv = {
+    VITE_APP_ENV: 'staging',
+    VITE_FIREBASE_API_KEY: 'staging-key',
+    VITE_FIREBASE_AUTH_DOMAIN: 'staging-project.firebaseapp.com',
+    VITE_FIREBASE_PROJECT_ID: 'staging-project',
+    VITE_FIREBASE_APP_ID: 'staging-app',
+    VITE_FIREBASE_STORAGE_BUCKET: 'staging-project.appspot.com',
+    VITE_FIREBASE_MESSAGING_SENDER_ID: '456',
+    VITE_FIRESTORE_DATABASE_ID: 'staging-db',
+  };
+  const staging = resolveFirebaseClientConfig(base, stagingEnv);
+  assert.equal(staging.environment, 'staging');
+  assert.equal(staging.firebaseConfig.projectId, 'staging-project');
+  assert.equal(staging.firestoreDatabaseId, 'staging-db');
+
+  assert.throws(
+    () => resolveFirebaseClientConfig(base, { ...stagingEnv, VITE_FIREBASE_PROJECT_ID: 'development-project' }),
+    /must use a Firebase project separate/,
+  );
+  assert.throws(
+    () => resolveFirebaseClientConfig(base, { VITE_APP_ENV: 'production' }),
+    /configuration is incomplete/,
+  );
+  assert.throws(
+    () => resolveFirebaseClientConfig(base, { VITE_APP_ENV: 'preview' }),
+    /must be development, staging or production/,
+  );
 });
 
 // ---------------- 1. Deterministic Math Evaluator (WS03 §9.2) ----------------
