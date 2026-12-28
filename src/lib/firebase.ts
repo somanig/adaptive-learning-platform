@@ -2,13 +2,16 @@ import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
+import { resolveFirebaseClientConfig, type FirebaseRuntimeEnvironment } from './firebaseRuntimeConfig';
 
-const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+const resolvedRuntime = resolveFirebaseClientConfig(firebaseConfig, import.meta.env as unknown as FirebaseRuntimeEnvironment);
+
+const app = initializeApp(resolvedRuntime.firebaseConfig);
+export const db = getFirestore(app, resolvedRuntime.firestoreDatabaseId);
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 
-export const BOOTSTRAP_ADMIN_EMAIL = 'gksomani@gmail.com';
+export const BOOTSTRAP_ADMIN_EMAIL = (import.meta.env.VITE_BOOTSTRAP_ADMIN_EMAIL?.trim().toLowerCase() || (resolvedRuntime.environment === 'development' ? 'gksomani@gmail.com' : ''));
 
 export enum OperationType {
   CREATE = 'create',

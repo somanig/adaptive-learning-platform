@@ -31,5 +31,16 @@ jobs:
           bun-version: 1.5.0
       - run: bun install --frozen-lockfile
       - run: bun run lint
-      - run: bun run build
+      - name: Build frontend and server with isolated test Firebase config
+        env:
+          VITE_APP_ENV: staging
+          VITE_FIREBASE_API_KEY: ci-public-placeholder-key
+          VITE_FIREBASE_AUTH_DOMAIN: adaptive-learning-ci.firebaseapp.com
+          VITE_FIREBASE_PROJECT_ID: adaptive-learning-ci
+          VITE_FIREBASE_APP_ID: 1:000000000000:web:ci
+          VITE_FIREBASE_STORAGE_BUCKET: adaptive-learning-ci.appspot.com
+          VITE_FIREBASE_MESSAGING_SENDER_ID: '000000000000'
+          VITE_FIRESTORE_DATABASE_ID: ci-test-db
+          VITE_BOOTSTRAP_ADMIN_EMAIL: ci-admin@example.test
+        run: bun run build
       - run: bunx tsx --test tests/phase5ReviewerWorkspace.test.ts tests/phase3dQuestionDraftReview.test.ts tests/phase21SecurityIsolation.test.ts

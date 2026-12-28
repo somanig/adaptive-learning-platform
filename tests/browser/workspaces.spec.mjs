@@ -202,6 +202,11 @@ test.describe('diagnostic to provisional SLP and next activity', () => {
       if (!answered && await tryFill(fractionNumerator, '1')) {
         answered = await tryFill(fractionDenominator, '2');
       }
+      // Some supported diagnostic formats render one generic input rather than
+      // the dedicated numeric/fraction IDs. Use it only when unambiguous.
+      if (!answered && await genericInputs.count() === 1) {
+        answered = await tryFill(genericInputs.first(), '1');
+      }
       if (!answered) {
         const optionButtons = form.locator('button[type="button"]');
         if (await optionButtons.count()) {
