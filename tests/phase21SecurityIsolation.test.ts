@@ -169,10 +169,14 @@ test('Firestore public question reads fail closed when quarantine metadata is mi
 });
 
 // 1. Static client separation and completeness preservation
-test('1. client catalog preserves 94 objectives + completeness metrics with zero practice answer keys', () => {
-  assert.equal(CLIENT_CURRICULUM_OBJECTIVES.length, 94);
+test('1. client and server catalogs share 94 source objectives plus 8 generated P6 Standard objectives', () => {
   assert.equal(PUBLIC_OBJECTIVE_CATALOG.length, 94);
-  assert.equal(SERVER_CURRICULUM_OBJECTIVES.length, 94);
+  assert.equal(P6_STANDARD_GENERATED_OBJECTIVES.length, 8);
+  assert.equal(CLIENT_CURRICULUM_OBJECTIVES.length, PUBLIC_OBJECTIVE_CATALOG.length + P6_STANDARD_GENERATED_OBJECTIVES.length);
+  assert.equal(SERVER_CURRICULUM_OBJECTIVES.length, CLIENT_CURRICULUM_OBJECTIVES.length);
+  for (const generatedObjective of P6_STANDARD_GENERATED_OBJECTIVES) {
+    assert.ok(SERVER_CURRICULUM_OBJECTIVES.some((objective) => objective.id === generatedObjective.id), `${generatedObjective.id} must be available to server-side SLP logic`);
+  }
   assert.equal(PUBLIC_STUDENT_SAFE_QUESTIONS.length, 43);
 
   for (const obj of CLIENT_CURRICULUM_OBJECTIVES) {
@@ -405,6 +409,7 @@ test('4. server static fallback evaluates deterministically when Firestore is un
     const adapter = createHttpQuestionBankAdapter({
       baseUrl: `${baseUrl}/api/question-bank`,
       getAuthToken: () => null,
+      allowAnonymousEvaluationForTests: true,
     });
     const repo = new QuestionRepository({ adapter });
     const qRes = await repo.retrievePublishedQuestions({ objectiveId: 'p1_number_bonds_10' });
