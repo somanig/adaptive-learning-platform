@@ -593,7 +593,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide position reasoning without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "The shell is in a line at the left-hand end of the classroom display. The line is train, shell, ball from left to right. What is the shell’s position from the left?",
+      "prompt": "The shell appears in the classroom display. The line is train, shell, ball from left to right. What is the shell’s position from the left?",
       "options": [],
       "answer": "2",
       "workedSolution": "The shell is the second item when counted from the left.",
@@ -648,7 +648,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide position reasoning without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "The boat is in a line at the left-hand end of the classroom display. The line is ball, boat, cup from left to right. What is the boat’s position from the left?",
+      "prompt": "The boat appears in the classroom display. The line is ball, boat, cup from left to right. What is the boat’s position from the left?",
       "options": [],
       "answer": "2",
       "workedSolution": "The boat is the second item when counted from the left.",
@@ -703,7 +703,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide position reasoning without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "The sock is in a line at the left-hand end of the classroom display. The line is cup, sock, key from left to right. What is the sock’s position from the left?",
+      "prompt": "The sock appears in the classroom display. The line is cup, sock, key from left to right. What is the sock’s position from the left?",
       "options": [],
       "answer": "2",
       "workedSolution": "The sock is the second item when counted from the left.",
@@ -758,7 +758,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide position reasoning without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "The ring is in a line at the left-hand end of the classroom display. The line is key, ring, car from left to right. What is the ring’s position from the left?",
+      "prompt": "The ring appears in the classroom display. The line is key, ring, car from left to right. What is the ring’s position from the left?",
       "options": [],
       "answer": "2",
       "workedSolution": "The ring is the second item when counted from the left.",
@@ -825,7 +825,7 @@
         },
         {
           "id": "c",
-          "label": "leaf"
+          "label": "shell"
         }
       ],
       "answer": "a",
@@ -893,7 +893,7 @@
         },
         {
           "id": "c",
-          "label": "ball"
+          "label": "sock"
         }
       ],
       "answer": "a",
@@ -961,7 +961,7 @@
         },
         {
           "id": "c",
-          "label": "flag"
+          "label": "boat"
         }
       ],
       "answer": "a",
@@ -1029,7 +1029,7 @@
         },
         {
           "id": "c",
-          "label": "cup"
+          "label": "ring"
         }
       ],
       "answer": "a",
@@ -1875,7 +1875,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The bird is in a line at the left-hand end of the library shelf. The line is bell, flag, bird from left to right. What is the bird’s position from the left?",
+      "prompt": "The bird appears in the library shelf. The line is bell, flag, bird from left to right. What is the bird’s position from the left?",
       "options": [],
       "answer": "3",
       "workedSolution": "The bird is the third item when counted from the left.",
@@ -1930,7 +1930,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The fish is in a line at the left-hand end of the library shelf. The line is bird, hat, fish from left to right. What is the fish’s position from the left?",
+      "prompt": "The fish appears in the library shelf. The line is bird, hat, fish from left to right. What is the fish’s position from the left?",
       "options": [],
       "answer": "3",
       "workedSolution": "The fish is the third item when counted from the left.",
@@ -1985,7 +1985,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The flower is in a line at the left-hand end of the library shelf. The line is fish, pencil, flower from left to right. What is the flower’s position from the left?",
+      "prompt": "The flower appears in the library shelf. The line is fish, pencil, flower from left to right. What is the flower’s position from the left?",
       "options": [],
       "answer": "3",
       "workedSolution": "The flower is the third item when counted from the left.",
@@ -2040,7 +2040,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The badge is in a line at the left-hand end of the library shelf. The line is flower, robot, badge from left to right. What is the badge’s position from the left?",
+      "prompt": "The badge appears in the library shelf. The line is flower, robot, badge from left to right. What is the badge’s position from the left?",
       "options": [],
       "answer": "3",
       "workedSolution": "The badge is the third item when counted from the left.",
@@ -2107,7 +2107,7 @@
         },
         {
           "id": "c",
-          "label": "leaf"
+          "label": "bird"
         }
       ],
       "answer": "a",
@@ -2175,7 +2175,7 @@
         },
         {
           "id": "c",
-          "label": "sock"
+          "label": "bell"
         }
       ],
       "answer": "a",
@@ -2243,7 +2243,7 @@
         },
         {
           "id": "c",
-          "label": "flag"
+          "label": "fish"
         }
       ],
       "answer": "a",
@@ -2311,7 +2311,7 @@
         },
         {
           "id": "c",
-          "label": "ring"
+          "label": "bird"
         }
       ],
       "answer": "a",
@@ -3157,7 +3157,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "The ring is in a line at the left-hand end of the toy parade line. The line is ring, car, clock from left to right. What is the ring’s position from the left?",
+      "prompt": "The ring appears in the toy parade line. The line is ring, car, clock from left to right. What is the ring’s position from the left?",
       "options": [],
       "answer": "1",
       "workedSolution": "The ring is the first item when counted from the left.",
@@ -3212,7 +3212,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "The clock is in a line at the left-hand end of the toy parade line. The line is clock, basket, spoon from left to right. What is the clock’s position from the left?",
+      "prompt": "The clock appears in the toy parade line. The line is clock, basket, spoon from left to right. What is the clock’s position from the left?",
       "options": [],
       "answer": "1",
       "workedSolution": "The clock is the first item when counted from the left.",
@@ -3267,7 +3267,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "The spoon is in a line at the left-hand end of the toy parade line. The line is spoon, paintbrush, globe from left to right. What is the spoon’s position from the left?",
+      "prompt": "The spoon appears in the toy parade line. The line is spoon, paintbrush, globe from left to right. What is the spoon’s position from the left?",
       "options": [],
       "answer": "1",
       "workedSolution": "The spoon is the first item when counted from the left.",
@@ -3322,7 +3322,7 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
       "format": "numeric_input",
-      "prompt": "The globe is in a line at the left-hand end of the toy parade line. The line is globe, drum, train from left to right. What is the globe’s position from the left?",
+      "prompt": "The globe appears in the toy parade line. The line is globe, drum, train from left to right. What is the globe’s position from the left?",
       "options": [],
       "answer": "1",
       "workedSolution": "The globe is the first item when counted from the left.",
@@ -3389,7 +3389,7 @@
         },
         {
           "id": "c",
-          "label": "bird"
+          "label": "cup"
         }
       ],
       "answer": "a",
@@ -3457,7 +3457,7 @@
         },
         {
           "id": "c",
-          "label": "sock"
+          "label": "car"
         }
       ],
       "answer": "a",
@@ -3525,7 +3525,7 @@
         },
         {
           "id": "c",
-          "label": "fish"
+          "label": "key"
         }
       ],
       "answer": "a",
@@ -3593,7 +3593,7 @@
         },
         {
           "id": "c",
-          "label": "ring"
+          "label": "basket"
         }
       ],
       "answer": "a",
@@ -4439,7 +4439,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The badge is in a line at the left-hand end of the garden marker row. The line is robot, badge, doll from left to right. What is the badge’s position from the left?",
+      "prompt": "The badge appears in the garden marker row. The line is robot, badge, doll from left to right. What is the badge’s position from the left?",
       "options": [],
       "answer": "2",
       "workedSolution": "The badge is the second item when counted from the left.",
@@ -4494,7 +4494,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The kite is in a line at the left-hand end of the garden marker row. The line is doll, kite, apple from left to right. What is the kite’s position from the left?",
+      "prompt": "The kite appears in the garden marker row. The line is doll, kite, apple from left to right. What is the kite’s position from the left?",
       "options": [],
       "answer": "2",
       "workedSolution": "The kite is the second item when counted from the left.",
@@ -4549,7 +4549,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The star is in a line at the left-hand end of the garden marker row. The line is apple, star, book from left to right. What is the star’s position from the left?",
+      "prompt": "The star appears in the garden marker row. The line is apple, star, book from left to right. What is the star’s position from the left?",
       "options": [],
       "answer": "2",
       "workedSolution": "The star is the second item when counted from the left.",
@@ -4604,7 +4604,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "The leaf is in a line at the left-hand end of the garden marker row. The line is book, leaf, bell from left to right. What is the leaf’s position from the left?",
+      "prompt": "The leaf appears in the garden marker row. The line is book, leaf, bell from left to right. What is the leaf’s position from the left?",
       "options": [],
       "answer": "2",
       "workedSolution": "The leaf is the second item when counted from the left.",
@@ -4671,7 +4671,7 @@
         },
         {
           "id": "c",
-          "label": "bird"
+          "label": "pencil"
         }
       ],
       "answer": "a",
@@ -4739,7 +4739,7 @@
         },
         {
           "id": "c",
-          "label": "car"
+          "label": "hat"
         }
       ],
       "answer": "a",
@@ -4807,7 +4807,7 @@
         },
         {
           "id": "c",
-          "label": "fish"
+          "label": "robot"
         }
       ],
       "answer": "a",
@@ -4875,7 +4875,7 @@
         },
         {
           "id": "c",
-          "label": "basket"
+          "label": "pencil"
         }
       ],
       "answer": "a",
