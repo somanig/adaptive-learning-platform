@@ -117,8 +117,8 @@ export interface StudentAnswerEvaluationOutput {
   normalizedValue: string;
   feedback: string;
   misconceptionCode: string;
-  /** Server-derived task mappings; never rendered in student-facing copy. */
-  resolvesMisconceptionCodes?: string[];
+  /** Opaque indexes into the learner's supplied hypothesis candidates. */
+  resolvedMisconceptionIndexes?: number[];
   tutorNote: string;
   workingSummary: string;
   keyTakeaway: string;
@@ -135,6 +135,7 @@ export interface QuestionBankClientAdapter {
     questionId: string;
     rawInput: string;
     isSkipped: boolean;
+    misconceptionCodesToRecheck?: string[];
   }): Promise<StudentAnswerEvaluationOutput | null>;
 }
 
@@ -605,6 +606,7 @@ export function createHttpQuestionBankAdapter(
       questionId,
       rawInput,
       isSkipped,
+      misconceptionCodesToRecheck = [],
     }): Promise<StudentAnswerEvaluationOutput | null> {
       const makeUnavailable = (
         unavailableReason: EvaluationUnavailableReason,
@@ -617,7 +619,7 @@ export function createHttpQuestionBankAdapter(
         normalizedValue: '',
         feedback,
         misconceptionCode: '',
-        resolvesMisconceptionCodes: [],
+        resolvedMisconceptionIndexes: [],
         tutorNote: '',
         workingSummary: '',
         keyTakeaway: '',
@@ -638,7 +640,7 @@ export function createHttpQuestionBankAdapter(
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ questionId, rawInput, isSkipped }),
+          body: JSON.stringify({ questionId, rawInput, isSkipped, misconceptionCodesToRecheck: misconceptionCodesToRecheck.slice(0, 8) }),
         });
 
         if (!res.ok) {
@@ -692,8 +694,8 @@ export function createHttpQuestionBankAdapter(
           normalizedValue: body.normalizedValue,
           feedback: body.feedback,
           misconceptionCode: body.misconceptionCode,
-          resolvesMisconceptionCodes: Array.isArray(body.resolvesMisconceptionCodes)
-            ? body.resolvesMisconceptionCodes.filter((code): code is string => typeof code === 'string' && code.length > 0).slice(0, 8)
+          resolvedMisconceptionIndexes: Array.isArray(body.resolvedMisconceptionIndexes)
+            ? body.resolvedMisconceptionIndexes.filter((index): index is number => Number.isInteger(index) && index >= 0 && index < 8).slice(0, 8)
             : [],
           tutorNote: body.tutorNote,
           workingSummary: body.workingSummary,
@@ -990,6 +992,7 @@ export class QuestionRepository {
     question: StudentDeliveredQuestion;
     rawInput: string;
     isSkipped: boolean;
+    misconceptionCodesToRecheck?: string[];
   }): Promise<StudentAnswerEvaluationOutput> {
     // A skip is a neutral learner choice, not an answer-evaluation request.
     // It must remain available even when the remote evaluator is unavailable.
@@ -1040,13 +1043,14 @@ export class QuestionRepository {
           questionId: params.question.questionId,
           rawInput: params.rawInput,
           isSkipped: params.isSkipped,
+          misconceptionCodesToRecheck: (params.misconceptionCodesToRecheck ?? []).slice(0, 8),
         });
         if (remoteEval) {
           return {
             ...remoteEval,
-            resolvesMisconceptionCodes: Array.isArray(remoteEval.resolvesMisconceptionCodes)
-              ? remoteEval.resolvesMisconceptionCodes
-                  .filter((code): code is string => typeof code === 'string' && code.length > 0)
+            resolvedMisconceptionIndexes: Array.isArray(remoteEval.resolvedMisconceptionIndexes)
+              ? remoteEval.resolvedMisconceptionIndexes
+                  .filter((index): index is number => Number.isInteger(index) && index >= 0 && index < 8)
                   .slice(0, 8)
               : [],
             verified:
