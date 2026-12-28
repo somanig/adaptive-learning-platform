@@ -302,3 +302,11 @@ An initial batch of 80 original draft questions has been added for P1 Number Bon
 ## 16. P1 Number Bonds authoring checkpoint — 28 December 2026
 
 480 original draft questions now exist for the P1 Number Bonds microtopic across internal Levels 1–6, with 20 each in guided practice, independent check, transfer and retention at every level. Cross-batch manual checks covered exact prompt duplicates, hint completeness, evaluator consistency and direct answer cues. These checks do not replace independent curriculum or mathematical review. All 480 remain unpublished drafts and do not increase the 43-question eligible catalogue count. Levels 7–10 remain to be authored. Broad curriculum testing remains gated by the much larger 133-microtopic target.
+
+
+## 17. Question-bank content checkpoint — 28 December 2026, 16:25 SGT
+
+
+The repository now contains 5,600 first-pass draft questions across seven P1 Mathematics microtopics (70 level files; 80 questions per file; 20 per each of four purposes). Exact microtopic inventory and the QA limitations are recorded in `docs/QUESTION_BANK_COVERAGE_AND_EXPANSION_PLAN.md`.
+
+All 5,600 remain unpublished drafts requiring review. They do not change the published/eligible static catalogue baseline of 43 and must not be served to children. Repository file retrieval confirmed the expected files and purpose counts, but the Bun draft validator has not yet been executed in a repository runtime. Mathematical correctness, duplicate/near-duplicate detection, curriculum fit, difficulty progression, hint safety and human approval are not yet established. The sequence bank needs a specific level-calibration review. This checkpoint does not alter the private-beta no-go decision or the need for a safe isolated hosted environment and full end-to-end release checks.
