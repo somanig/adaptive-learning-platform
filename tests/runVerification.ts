@@ -1,5 +1,12 @@
 import assert from 'node:assert/strict';
 import { CURRICULUM_OBJECTIVES } from '../server/data/curriculum';
+import { QuestionBankRepository, type QuestionBankBackingStore } from '../server/lib/questionBankRepository';
+import { getServerStaticFallbackCorpus } from '../server/lib/questionBankStaticFallback';
+import { deriveBasePublicationStatus, HUMAN_REVIEW_FLAGGED_QUESTION_IDS, isQuestionEligibleForStudentDelivery, QUARANTINED_QUESTION_IDS } from '../src/lib/questionBankPolicy';
+import { summarizeQuestionBankCoverage } from '../src/lib/questionBankAdmin';
+import { isRestorableLearningSessionRecord } from '../src/lib/learningSessionValidation';
+import { SYNTHETIC_CLOUD_LEARNER_ALIAS } from '../src/lib/learnerIdentity';
+import { resolveFirebaseClientConfig } from '../src/lib/firebaseRuntimeConfig';
 import {
   MOE_COHORTS,
   MOE_SYLLABUS_TOPICS,
@@ -51,6 +58,181 @@ const makeEvalSpec = (overrides: Partial<EvaluatorSpec> = {}): EvaluatorSpec => 
   allowEquivalentForms: true,
   requireSimplified: false,
   ...overrides,
+});
+
+// ---------------- Question publication safety contract ----------------
+test('question policy: only active published non-quarantined records reach students', () => {
+  const safeRecord = {
+    questionId: 'synthetic_safe_question',
+    publicationStatus: 'published' as const,
+    isActive: true,
+    quarantineStatus: 'none' as const,
+  };
+  assert.equal(isQuestionEligibleForStudentDelivery(safeRecord), true);
+  assert.equal(isQuestionEligibleForStudentDelivery({ ...safeRecord, publicationStatus: 'unpublished_draft' }), false);
+  assert.equal(isQuestionEligibleForStudentDelivery({ ...safeRecord, isActive: false }), false);
+  assert.equal(isQuestionEligibleForStudentDelivery({
+    questionId: 'synthetic_missing_quarantine_status',
+    publicationStatus: 'published',
+    isActive: true,
+  }), false);
+  assert.equal(isQuestionEligibleForStudentDelivery({ ...safeRecord, quarantineStatus: 'quarantined_hint_leak' }), false);
+  assert.equal(
+    isQuestionEligibleForStudentDelivery({ ...safeRecord, questionId: [...QUARANTINED_QUESTION_IDS][0] }),
+    false,
+  );
+  assert.equal(
+    isQuestionEligibleForStudentDelivery({
+      ...safeRecord,
+      questionId: 'synthetic_legacy_alias',
+      legacyItemId: [...QUARANTINED_QUESTION_IDS][0],
+    }),
+    false,
+  );
+});
+
+test('question policy: human-review monitoring is distinct from quarantine eligibility', () => {
+  const flaggedId = [...HUMAN_REVIEW_FLAGGED_QUESTION_IDS][0];
+  assert.ok(flaggedId);
+  assert.equal(
+    isQuestionEligibleForStudentDelivery({
+      questionId: flaggedId,
+      publicationStatus: 'published',
+      isActive: true,
+      quarantineStatus: 'none',
+    }),
+    true,
+  );
+});
+
+test('question lifecycle: publication status is derived safely from approval state', () => {
+  assert.deepEqual(deriveBasePublicationStatus('approved_published'), {
+    publicationStatus: 'published',
+    isActive: true,
+  });
+  assert.deepEqual(deriveBasePublicationStatus('retired'), {
+    publicationStatus: 'retired',
+    isActive: false,
+  });
+  assert.deepEqual(deriveBasePublicationStatus('superseded'), {
+    publicationStatus: 'superseded',
+    isActive: false,
+  });
+  assert.deepEqual(deriveBasePublicationStatus('draft'), {
+    publicationStatus: 'unpublished_draft',
+    isActive: false,
+  });
+});
+
+test('question bank coverage: purpose counts and student eligibility are separated', () => {
+  const snapshot = summarizeQuestionBankCoverage([
+    {
+      questionId: 'coverage_safe_guided',
+      purpose: 'guided_practice',
+      publicationStatus: 'published',
+      isActive: true,
+      quarantineStatus: 'none',
+    },
+    {
+      questionId: 'coverage_quarantined_independent',
+      purpose: 'independent_check',
+      publicationStatus: 'published',
+      isActive: true,
+      quarantineStatus: 'quarantined_hint_leak',
+    },
+    {
+      questionId: 'coverage_missing_status_transfer',
+      purpose: 'transfer',
+      publicationStatus: 'published',
+      isActive: true,
+    },
+    {
+      questionId: 'coverage_draft_guided',
+      purpose: 'guided_practice',
+      publicationStatus: 'unpublished_draft',
+      isActive: false,
+      quarantineStatus: 'none',
+    },
+  ], ['guided_practice', 'independent_check', 'transfer']);
+
+  assert.equal(snapshot.total, 4);
+  assert.equal(snapshot.published, 3);
+  assert.equal(snapshot.studentEligible, 1);
+  assert.equal(snapshot.quarantineHeld, 2);
+  assert.deepEqual(snapshot.purposeCounts, [
+    { purpose: 'guided_practice', count: 2 },
+    { purpose: 'independent_check', count: 1 },
+    { purpose: 'transfer', count: 1 },
+  ]);
+});
+
+
+test('cloud demo learner alias never incorporates a real sign-in display name', () => {
+  assert.equal(SYNTHETIC_CLOUD_LEARNER_ALIAS, 'Demo Learner (Synthetic)');
+});
+
+test('cloud session restoration: only known type, stage and status combinations are accepted', () => {
+  assert.equal(isRestorableLearningSessionRecord('lesson', 'guided', 'paused'), true);
+  assert.equal(isRestorableLearningSessionRecord('lesson', 'transfer', 'active'), true);
+  assert.equal(isRestorableLearningSessionRecord('diagnostic', 'diag_targeted', 'paused'), true);
+  assert.equal(isRestorableLearningSessionRecord('diagnostic', 'guided', 'paused'), false);
+  assert.equal(isRestorableLearningSessionRecord('lesson', 'diag_targeted', 'paused'), false);
+  assert.equal(isRestorableLearningSessionRecord('unknown', 'guided', 'paused'), false);
+  assert.equal(isRestorableLearningSessionRecord('lesson', 'guided', 'deleted'), false);
+  assert.equal(isRestorableLearningSessionRecord('lesson', null, 'paused'), false);
+});
+
+test('Firebase runtime config: staging and production require explicit isolated project and admin identity', () => {
+  const base = {
+    projectId: 'development-project',
+    apiKey: 'development-key',
+    authDomain: 'development-project.firebaseapp.com',
+    appId: 'development-app',
+    storageBucket: 'development-project.appspot.com',
+    messagingSenderId: '123',
+    measurementId: '',
+    firestoreDatabaseId: 'development-db',
+  };
+  const dev = resolveFirebaseClientConfig(base, { VITE_APP_ENV: 'development' });
+  assert.equal(dev.firebaseConfig.projectId, 'development-project');
+  assert.equal(dev.firestoreDatabaseId, 'development-db');
+
+  const stagingEnv = {
+    VITE_APP_ENV: 'staging',
+    VITE_FIREBASE_API_KEY: 'staging-key',
+    VITE_FIREBASE_AUTH_DOMAIN: 'staging-project.firebaseapp.com',
+    VITE_FIREBASE_PROJECT_ID: 'staging-project',
+    VITE_FIREBASE_APP_ID: 'staging-app',
+    VITE_FIREBASE_STORAGE_BUCKET: 'staging-project.appspot.com',
+    VITE_FIREBASE_MESSAGING_SENDER_ID: '456',
+    VITE_FIRESTORE_DATABASE_ID: 'staging-db',
+    VITE_BOOTSTRAP_ADMIN_EMAIL: 'owner@example.com',
+  };
+  const staging = resolveFirebaseClientConfig(base, stagingEnv);
+  assert.equal(staging.environment, 'staging');
+  assert.equal(staging.firebaseConfig.projectId, 'staging-project');
+  assert.equal(staging.firestoreDatabaseId, 'staging-db');
+
+  assert.throws(
+    () => resolveFirebaseClientConfig(base, { ...stagingEnv, VITE_FIREBASE_PROJECT_ID: 'development-project' }),
+    /must use a Firebase project separate/,
+  );
+  assert.throws(
+    () => resolveFirebaseClientConfig(base, { MODE: 'production' }),
+    /Production Vite builds must explicitly set VITE_APP_ENV/,
+  );
+  assert.throws(
+    () => resolveFirebaseClientConfig(base, { MODE: 'staging' }),
+    /Production Vite builds must explicitly set VITE_APP_ENV/,
+  );
+  assert.throws(
+    () => resolveFirebaseClientConfig(base, { VITE_APP_ENV: 'production' }),
+    /configuration is incomplete/,
+  );
+  assert.throws(
+    () => resolveFirebaseClientConfig(base, { VITE_APP_ENV: 'preview' }),
+    /must be development, staging or production/,
+  );
 });
 
 // ---------------- 1. Deterministic Math Evaluator (WS03 §9.2) ----------------
@@ -206,6 +388,252 @@ test('slp: student-facing progress copy does not expose internal mastery labels'
   assert.notEqual(studentFacingStateLabel('demonstrated_independently'), 'Demonstrated independently');
 });
 
+test('slp: confidence stays low after one independent observation and rises only with consistent grouped evidence', () => {
+  let p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'confidence_single',
+  });
+  assert.equal(p.confidence, 'low');
+
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'guided',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'confidence_guided',
+  });
+  assert.equal(p.confidence, 'moderate');
+});
+
+test('slp: unresolved contradictory evidence prevents moderate or strong confidence', () => {
+  let p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'guided',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'confidence_guided',
+  });
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'confidence_independent_1',
+  });
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'independent',
+    correct: false,
+    hintsUsed: 0,
+    misconceptionCode: 'fraction_denominator_addition',
+    evidenceGroupId: 'confidence_independent_2',
+  });
+  assert.equal(p.criteria.noUnresolvedContradiction, false);
+  assert.equal(p.confidence, 'low');
+});
+
+test('question evaluation: carries only explicit task-mapped misconception rechecks', async () => {
+  const question = defaultQuestionRepository.listEligibleSync({ level: 'P5', pathway: 'Standard' })[0];
+  assert.ok(question, 'Expected a synthetic eligible question fixture');
+  const adapter = {
+    queryPublic: async () => ({ items: [], totalMatched: 0, pageSize: 0, nextCursor: null, hasMore: false, source: 'injected_store' as const }),
+    evaluateAnswer: async () => ({
+      outcome: 'correct' as const,
+      verified: true,
+      score: 1,
+      normalizedValue: '1',
+      feedback: 'Correct.',
+      misconceptionCode: '',
+      resolvedMisconceptionIndexes: [0, 1, -1, 99],
+      tutorNote: '',
+      workingSummary: '',
+      keyTakeaway: '',
+      correctOptionId: null,
+      evaluatorVersion: 'test-v1',
+      source: 'injected_store' as const,
+    }),
+  } as unknown as QuestionBankClientAdapter;
+  const repository = new QuestionRepository({ adapter });
+  const result = await repository.evaluateSubmittedAnswer({ question, rawInput: '1', isSkipped: false });
+  assert.deepEqual(result.resolvedMisconceptionIndexes, [0, 1]);
+});
+
+test('server question-bank evaluation: only a correct mapped independent task returns opaque matching indexes', async () => {
+  const corpus = getServerStaticFallbackCorpus();
+  const independent = corpus.publicRecords.find((record) => {
+    const confidential = corpus.confidentialById.get(record.questionId);
+    return record.purpose === 'independent_check' && isQuestionEligibleForStudentDelivery(record) && Boolean(confidential?.misconceptionIds.length);
+  });
+  assert.ok(independent, 'Expected a synthetic independent-check task with a misconception mapping');
+  const confidential = corpus.confidentialById.get(independent.questionId);
+  assert.ok(confidential);
+  const mappedCode = confidential.misconceptionIds[0];
+  const unrelatedCode = 'synthetic_unrelated_hypothesis';
+
+  const store = {
+    sourceKind: 'injected_store' as const,
+    getPublicById: async (id: string) => corpus.publicById.get(id) ?? null,
+    getConfidentialById: async (id: string) => corpus.confidentialById.get(id) ?? null,
+  } as unknown as QuestionBankBackingStore;
+  const repository = new QuestionBankRepository({ store });
+
+  const matched = await repository.evaluateQuestionSubmission({
+    questionId: independent.questionId,
+    rawInput: confidential.evaluator.canonicalAnswer,
+    isSkipped: false,
+    misconceptionCodesToRecheck: [mappedCode, unrelatedCode],
+  });
+  assert.ok(matched);
+  assert.equal(matched.outcome, 'correct');
+  assert.deepEqual(matched.resolvedMisconceptionIndexes, [0]);
+  assert.equal(Object.hasOwn(matched, 'resolvedMisconceptionCodes'), false);
+
+  const incorrect = await repository.evaluateQuestionSubmission({
+    questionId: independent.questionId,
+    rawInput: '__deliberately_incorrect_synthetic_response__',
+    isSkipped: false,
+    misconceptionCodesToRecheck: [mappedCode],
+  });
+  assert.ok(incorrect);
+  assert.notEqual(incorrect.outcome, 'correct');
+  assert.deepEqual(incorrect.resolvedMisconceptionIndexes, []);
+
+  const skipped = await repository.evaluateQuestionSubmission({
+    questionId: independent.questionId,
+    rawInput: '',
+    isSkipped: true,
+    misconceptionCodesToRecheck: [mappedCode],
+  });
+  assert.ok(skipped);
+  assert.equal(skipped.outcome, 'skipped');
+  assert.deepEqual(skipped.resolvedMisconceptionIndexes, []);
+
+  const guided = corpus.publicRecords.find((record) => {
+    const mapped = corpus.confidentialById.get(record.questionId);
+    return record.purpose === 'guided_practice' && isQuestionEligibleForStudentDelivery(record) && Boolean(mapped?.misconceptionIds.length);
+  });
+  assert.ok(guided, 'Expected a synthetic guided-practice task with a misconception mapping');
+  const guidedConfidential = corpus.confidentialById.get(guided.questionId);
+  assert.ok(guidedConfidential);
+  const guidedResult = await repository.evaluateQuestionSubmission({
+    questionId: guided.questionId,
+    rawInput: guidedConfidential.evaluator.canonicalAnswer,
+    isSkipped: false,
+    misconceptionCodesToRecheck: guidedConfidential.misconceptionIds,
+  });
+  assert.ok(guidedResult);
+  assert.equal(guidedResult.outcome, 'correct');
+  assert.deepEqual(guidedResult.resolvedMisconceptionIndexes, []);
+});
+
+test('slp: unrelated independent success does not clear a misconception hypothesis; explicit re-check can', () => {
+  let p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'guided',
+    correct: false,
+    hintsUsed: 0,
+    misconceptionCode: 'fraction_denominator_addition',
+    evidenceGroupId: 'misconception_observed',
+  });
+  assert.deepEqual(p.misconceptionTags, ['fraction_denominator_addition']);
+
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'unrelated_independent_success',
+  });
+  assert.deepEqual(p.misconceptionTags, ['fraction_denominator_addition']);
+  assert.equal(p.criteria.noUnresolvedContradiction, false);
+
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    resolvesMisconceptionCodes: ['fraction_denominator_addition'],
+    evidenceGroupId: 'targeted_misconception_recheck',
+  });
+  assert.deepEqual(p.misconceptionTags, []);
+  assert.equal(p.criteria.noUnresolvedContradiction, true);
+});
+
+test('slp: longitudinal misconception re-check journey keeps evidence types separate', () => {
+  const misconception = 'fraction_denominator_addition';
+  let p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'guided',
+    correct: false,
+    hintsUsed: 0,
+    misconceptionCode: misconception,
+    evidenceGroupId: 'longitudinal_observation',
+  });
+  assert.deepEqual(p.misconceptionTags, [misconception]);
+
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'guided',
+    correct: true,
+    hintsUsed: 1,
+    maxHintLevel: 1,
+    evidenceGroupId: 'longitudinal_supported_practice',
+  });
+  assert.deepEqual(p.misconceptionTags, [misconception]);
+  assert.equal(p.independentTotal, 0);
+
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    resolvesMisconceptionCodes: [misconception],
+    evidenceGroupId: 'longitudinal_independent_recheck',
+  });
+  assert.deepEqual(p.misconceptionTags, []);
+  assert.equal(p.criteria.noUnresolvedContradiction, true);
+  assert.equal(p.independentTotal, 1);
+
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'transfer',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'longitudinal_transfer',
+  });
+  assert.equal(p.transferTotal, 1);
+  assert.equal(p.independentTotal, 1);
+
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'retention',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'longitudinal_retention',
+  });
+  assert.equal(p.retentionTotal, 1);
+  assert.equal(p.transferTotal, 1);
+  assert.equal(p.independentTotal, 1);
+  assert.equal(p.distinctEvidenceGroups, 5);
+  assert.equal(p.criteria.noUnresolvedContradiction, true);
+});
+
 test('slp: single correct diagnostic does not mark demonstrated_independently', () => {
   const p = updateObjectiveLearningState({
     existing: undefined,
@@ -217,6 +645,60 @@ test('slp: single correct diagnostic does not mark demonstrated_independently', 
   });
   assert.notEqual(p.status, 'demonstrated_independently');
   assert.equal(p.status, 'evidence_gathering');
+  assert.equal(p.guidedTotal, 0);
+  assert.equal(p.guidedCorrect, 0);
+  assert.equal(p.independentTotal, 0);
+});
+
+test('slp: repeated diagnostic observations remain provisional and do not count as guided practice', () => {
+  let p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p1_number_bonds_10',
+    mode: 'diagnostic',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'grp_diag_a',
+  });
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p1_number_bonds_10',
+    mode: 'diagnostic',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'grp_diag_b',
+  });
+  const criteria = evaluateEvidenceCriteria(p);
+  assert.equal(p.status, 'evidence_gathering');
+  assert.equal(p.guidedTotal, 0);
+  assert.equal(p.guidedCorrect, 0);
+  assert.equal(p.independentTotal, 0);
+  assert.equal(criteria.coverageMet, false);
+  assert.equal(criteria.varietyMet, false);
+  assert.equal(p.confidence, 'low');
+});
+
+test('slp: diagnostic plus one independent response does not satisfy evidence variety', () => {
+  let p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p1_number_bonds_10',
+    mode: 'diagnostic',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'grp_diag_only',
+  });
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p1_number_bonds_10',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'grp_independent_only',
+  });
+  const criteria = evaluateEvidenceCriteria(p);
+  assert.equal(p.guidedTotal, 0);
+  assert.equal(p.independentTotal, 1);
+  assert.equal(criteria.varietyMet, false);
+  assert.notEqual(p.status, 'demonstrated_independently');
 });
 
 test('slp: skip and invalid format never count as failure or inflate attempts', () => {
@@ -244,6 +726,58 @@ test('slp: skip and invalid format never count as failure or inflate attempts', 
   });
   assert.equal(p2.attempts, 0);
   assert.equal(p2.skippedCount, 1);
+});
+
+test('slp: unavailable evaluator leaves the existing learning profile unchanged', () => {
+  let existing = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'unavailable_baseline',
+  });
+  const before = structuredClone(existing);
+  const after = updateObjectiveLearningState({
+    existing,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'independent',
+    correct: false,
+    isUnavailable: true,
+    hintsUsed: 0,
+    misconceptionCode: 'unverified_error',
+    evidenceGroupId: 'unavailable_attempt',
+  });
+  assert.deepEqual(after, before);
+});
+
+test('slp: hint-assisted independent and transfer responses remain supported evidence', () => {
+  let p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 1,
+    maxHintLevel: 1,
+    evidenceGroupId: 'hinted_independent',
+  });
+  assert.equal(p.independentTotal, 0);
+  assert.equal(p.guidedTotal, 1);
+  assert.notEqual(p.status, 'demonstrated_independently');
+
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'transfer',
+    correct: true,
+    hintsUsed: 0,
+    maxHintLevel: 1,
+    evidenceGroupId: 'hinted_transfer',
+  });
+  assert.equal(p.transferTotal, 0);
+  assert.equal(p.independentTotal, 0);
+  assert.equal(p.guidedTotal, 2);
+  assert.notEqual(p.status, 'demonstrated_independently');
 });
 
 test('slp: hint use records supported performance rather than independent', () => {
@@ -332,6 +866,45 @@ test('slp: mixed independent evidence blocks demonstration until consistency is 
   assert.equal(p.status, 'demonstrated_independently');
 });
 
+test('slp: supported practice does not revoke a prior independent demonstration', () => {
+  let p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'guided',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'preserve_guided',
+  });
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'preserve_independent',
+  });
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'transfer',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'preserve_transfer',
+  });
+  assert.equal(p.status, 'demonstrated_independently');
+
+  const afterSupportedPractice = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'guided',
+    correct: false,
+    hintsUsed: 0,
+    evidenceGroupId: 'preserve_guided_followup',
+  });
+  assert.equal(afterSupportedPractice.status, 'demonstrated_independently');
+  assert.equal(afterSupportedPractice.hasHistoricalDemonstration, true);
+});
+
 test('slp: varied independent + transfer reaches demonstrated_independently; failed retention preserves history', () => {
   let p = updateObjectiveLearningState({
     existing: undefined,
@@ -394,6 +967,144 @@ test('pipeline: deterministic output includes provenance metadata', () => {
   assert.ok(rec.candidatesEvaluated >= 1);
 });
 
+test('pipeline: objective priority is not overridden by question-bank availability', () => {
+  const target = CURRICULUM_OBJECTIVES.find(
+    (obj) => obj.level === 'P5' && obj.pathway === 'Standard' && obj.commonMisconceptions.length > 0,
+  );
+  assert.ok(target, 'Expected a P5 Standard objective with a defined misconception');
+  const easierToServe = CURRICULUM_OBJECTIVES.find(
+    (obj) => obj.level === target.level && obj.pathway === target.pathway && obj.id !== target.id,
+  );
+  assert.ok(easierToServe, 'Expected a second objective in the same cohort');
+
+  const targetProgress = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: target.id,
+    mode: 'guided',
+    correct: false,
+    hintsUsed: 0,
+    misconceptionCode: target.commonMisconceptions[0].code,
+    evidenceGroupId: 'priority_misconception_group',
+  });
+
+  const coverageFor = (objectiveId: string) => ({
+    objectiveId,
+    totalPublished: objectiveId === easierToServe.id ? 1 : 0,
+    byPurpose: {
+      diagnostic_broad: 0,
+      diagnostic_targeted: 0,
+      teaching: 0,
+      guided_practice: 0,
+      independent_check: 0,
+      transfer: 0,
+      retention_check: 0,
+    },
+    hasAnyPublished: objectiveId === easierToServe.id,
+    hasGuided: false,
+    hasIndependent: false,
+    hasTransfer: false,
+    hasRetention: false,
+    questions: [],
+  });
+  const repository = {
+    getObjectivePoolCoverageSync: (objectiveId: string) => coverageFor(objectiveId),
+    selectQuestionForContextSync: ({ objectiveId }: { objectiveId: string }) => ({
+      question: null,
+      poolCoverage: coverageFor(objectiveId),
+      usedFallbackPurpose: false,
+      insufficientPoolReason: 'No reviewed student-safe question is available for this objective yet.',
+    }),
+  } as unknown as QuestionRepository;
+
+  const recommendation = runRecommendationPipeline(
+    { grade: target.level, pathway: target.pathway, repository },
+    { [target.id]: targetProgress },
+    DEFAULT_ADAPTIVE_CONFIG,
+  );
+
+  assert.equal(recommendation.objective.id, target.id);
+  assert.equal(recommendation.reasonType, 'remediation');
+  assert.equal(recommendation.poolAvailability?.hasPublishedTasks, false);
+});
+
+test('pipeline: clearing a targeted misconception changes the next purpose from remediation to transfer verification', () => {
+  const target = CURRICULUM_OBJECTIVES.find(
+    (obj) => obj.level === 'P5' && obj.pathway === 'Standard' && obj.commonMisconceptions.length > 0,
+  );
+  assert.ok(target, 'Expected a P5 Standard objective with a defined misconception');
+  const misconceptionCode = target.commonMisconceptions[0].code;
+
+  const guidedObservation = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: target.id,
+    mode: 'guided',
+    correct: false,
+    hintsUsed: 0,
+    misconceptionCode,
+    evidenceGroupId: 'recalibration_guided_group',
+  });
+
+  const coverage = {
+    objectiveId: target.id,
+    totalPublished: 0,
+    byPurpose: {
+      diagnostic_broad: 0,
+      diagnostic_targeted: 0,
+      teaching: 0,
+      guided_practice: 0,
+      independent_check: 0,
+      transfer: 0,
+      retention_check: 0,
+    },
+    hasAnyPublished: false,
+    hasGuided: false,
+    hasIndependent: false,
+    hasTransfer: false,
+    hasRetention: false,
+    questions: [],
+  };
+  const repository = {
+    getObjectivePoolCoverageSync: () => coverage,
+    selectQuestionForContextSync: () => ({
+      question: null,
+      poolCoverage: coverage,
+      usedFallbackPurpose: false,
+      insufficientPoolReason: 'Synthetic test: no published question is required to verify objective and purpose selection.',
+    }),
+  } as unknown as QuestionRepository;
+
+  const before = runRecommendationPipeline(
+    { grade: target.level, pathway: target.pathway, repository },
+    { [target.id]: guidedObservation },
+    DEFAULT_ADAPTIVE_CONFIG,
+  );
+  assert.equal(before.objective.id, target.id);
+  assert.equal(before.ruleId, 'RULE_MISCONCEPTION_INTERVENTION');
+  assert.equal(before.reasonType, 'remediation');
+
+  const independentlyRechecked = updateObjectiveLearningState({
+    existing: guidedObservation,
+    objectiveId: target.id,
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    misconceptionCode: '',
+    resolvesMisconceptionCodes: [misconceptionCode],
+    evidenceGroupId: 'recalibration_independent_group',
+  });
+  assert.deepEqual(independentlyRechecked.misconceptionTags, []);
+  assert.equal(independentlyRechecked.status, 'approaching_independent');
+
+  const after = runRecommendationPipeline(
+    { grade: target.level, pathway: target.pathway, repository },
+    { [target.id]: independentlyRechecked },
+    DEFAULT_ADAPTIVE_CONFIG,
+  );
+  assert.equal(after.objective.id, target.id);
+  assert.equal(after.ruleId, 'RULE_TRANSFER_CHECK');
+  assert.equal(after.reasonType, 'transfer_check');
+});
+
 test('pipeline: an unresolved direct prerequisite is recommended before a dependent objective', () => {
   const repo = defaultQuestionRepository;
   const target = CURRICULUM_OBJECTIVES.find((objective) =>
@@ -402,20 +1113,12 @@ test('pipeline: an unresolved direct prerequisite is recommended before a depend
       return Boolean(
         prerequisite &&
         (prerequisite.level !== objective.level || prerequisite.pathway !== objective.pathway) &&
-        repo.getObjectivePoolCoverageSync(
-          prerequisite.id,
-          prerequisite.level,
-          prerequisite.pathway,
-        ).hasAnyPublished &&
-        repo.getObjectivePoolCoverageSync(
-          objective.id,
-          objective.level,
-          objective.pathway,
-        ).hasAnyPublished,
+        repo.getObjectivePoolCoverageSync(prerequisite.id, prerequisite.level, prerequisite.pathway).hasAnyPublished &&
+        repo.getObjectivePoolCoverageSync(objective.id, objective.level, objective.pathway).hasAnyPublished,
       );
     }),
   );
-  assert.ok(target, 'Expected at least one dependent objective with published prerequisite and target questions');
+  assert.ok(target, 'Expected a dependent objective with published prerequisite and target questions');
   const prerequisiteId = target.prerequisites.find((id) => {
     const prerequisite = CURRICULUM_OBJECTIVES.find((item) => item.id === id);
     return Boolean(
