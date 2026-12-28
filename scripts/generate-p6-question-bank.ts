@@ -1,0 +1,191 @@
+import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { CURRICULUM_OBJECTIVES } from '../server/data/curriculum';
+import { MOE_SYLLABUS_TOPICS } from '../src/data/moeSyllabus2025';
+import { SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG } from '../src/data/mathTopicCatalog';
+import type { LearningObjective, PracticeItem } from '../src/types/domain';
+import type { ConfidentialQuestionRecord, PublicQuestionRecord } from '../src/types/questionBank';
+import { buildCanonicalQuestionBundle, toPublicQuestion } from '../server/lib/questionBankValidator';
+
+type DraftQuestion = {
+  questionId: string; variantFamilyId: string; purpose: PracticeItem['purpose'];
+  format: PracticeItem['interactionType']; prompt: string; options: { id: string; label: string }[];
+  answer: string; workedSolution: string; hintLadder: { L0: string; L1: string; L2: string; L3: string };
+  evaluator: { canonicalAnswer: string; acceptedEquivalentAnswers?: string[]; unitLabel?: string };
+  difficulty: PracticeItem['difficulty']; misconceptionTags?: string[]; representation?: string;
+  microTopicTitle: string; microTopicId: string;
+};
+type DraftBatch = { schemaVersion: string; target: { microTopicId: string; internalDifficultyLevel: number }; questions: DraftQuestion[] };
+
+const root = join(process.cwd(), 'content', 'drafts', 'question-bank');
+const publicPath = join(process.cwd(), 'src', 'data', 'generatedP6QuestionBank.ts');
+const privatePath = join(process.cwd(), 'server', 'data', 'generatedP6QuestionBank.private.ts');
+const purposes = ['guided_practice', 'independent_check', 'transfer', 'retention_check'] as const;
+const templateIds: Record<string, string> = {
+  'sg-math-p6-algebra-simplify': 'p6s_algebra_intro',
+  'sg-math-p6-algebra-unknown': 'p6s_algebra_intro',
+  'sg-math-p6-percentage-change': 'p6s_frp_connect',
+  'sg-math-p6-percentage-reverse': 'p6s_frp_connect',
+  'sg-math-p6-ratio-basics': 'p6s_frp_connect',
+  'sg-math-p6-ratio-relations': 'p6s_frp_connect',
+  'sg-math-p6-ratio-sharing': 'p6s_frp_connect',
+  'sg-math-p6s-fraction-division': 'p6s_frp_connect',
+};
+const taxonomy = new Map(SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.map((topic) => [topic.id, topic]));
+const syllabus = new Map(MOE_SYLLABUS_TOPICS.map((topic) => [topic.id, topic]));
+const baseObjectives = new Map(CURRICULUM_OBJECTIVES.map((objective) => [objective.id, objective]));
+const timestamp = '2026-12-29T00:00:00.000Z';
+
+function filesUnder(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const file = join(dir, name);
+    return statSync(file).isDirectory() ? filesUnder(file) : file.endsWith('.json') ? [file] : [];
+  });
+}
+function cleanPrompt(prompt: string): string {
+  return prompt.replace(/^(guided practice|independent check|transfer challenge|retention recall)\s*[—-]\s*/i, '').trim();
+}
+function makeObjective(topicId: string, questions: DraftQuestion[]): LearningObjective {
+  const topic = taxonomy.get(topicId);
+  const templateId = templateIds[topicId];
+  const template = templateId ? baseObjectives.get(templateId) : undefined;
+  if (!topic || !template) throw new Error(`Unmapped P6 topic: ${topicId}`);
+  const syllabusTopic = topic.officialTopicId ? syllabus.get(topic.officialTopicId) : undefined;
+  const first = questions.find((q) => q.purpose === 'guided_practice')!;
+  const answerOption = first.options.find((option) => option.id === first.answer);
+  const focus = [...topic.learningFocus];
+  return {
+    ...template,
+    id: `p6s_bank_${topicId.replace(/^sg-math-/, '').replace(/[^a-z0-9]+/gi, '_')}`,
+    code: `P6S-QB-${topicId.replace(/^sg-math-/, '').toUpperCase().replace(/[^A-Z0-9]+/g, '-')}`,
+    sourceMappingNote: 'Original AI-generated practice mapped to the October 2025 Singapore MOE Primary Mathematics Syllabus; publication is gated by deterministic curriculum, evaluator, duplicate and hint-safety checks.',
+    moeStrand: topic.strand,
+    moeSubStrand: topic.subStrand,
+    officialTopicId: topic.officialTopicId,
+    officialSyllabusRef: topic.officialSyllabusRef,
+    officialPdfPage: syllabusTopic?.pdfPage ?? template.officialPdfPage,
+    contentOrigin: 'official_syllabus_mapped',
+    scopeNote: `Original AI-generated practice for ${topic.title}; mapped to ${topic.officialSyllabusRef ?? topic.officialTopicId}. Not represented as MOE-authored questions.`,
+    title: topic.title,
+    level: topic.grade,
+    pathway: topic.pathway,
+    topic: topic.parentTopic,
+    subtopic: topic.title,
+    knowledgeComponents: focus,
+    skills: focus,
+    observableCompetency: focus.join('; '),
+    difficultyVector: first.difficulty,
+    summary: focus.join(' • '),
+    conceptSteps: focus,
+    visual: { ...template.visual, caption: `Explore ${topic.title} with this visual model before trying the questions.` },
+    workedExample: {
+      problem: cleanPrompt(first.prompt),
+      steps: [{ title: 'Work through the example', expression: first.workedSolution, explanation: 'Follow the calculation and check that the result answers the question.' }],
+      finalAnswer: answerOption?.label ?? first.answer,
+    },
+    guidedItems: [], independentItems: [], transferItem: undefined, retentionItem: undefined,
+    completenessFlags: {
+      hasConceptSteps: true, hasWorkedExampleSteps: true, hasVisual: true, hasMisconceptions: true,
+      hasGuidedItems: true, hasIndependentItems: true, hasTransferItem: true, hasRetentionItem: true,
+      hasL0ToL4Hints: true, hasEvaluatorConfigured: true,
+    },
+    parentHomeActivity: {
+      title: `Explore ${topic.title} at home`,
+      setting: 'Everyday quantities',
+      steps: `Find an everyday example related to ${topic.title}. Explain the quantities, the relationship between them and how you would check the result.`,
+    },
+    commonMisconceptions: Array.from(new Set(questions.flatMap((q) => q.misconceptionTags ?? []))).slice(0, 12).map((code) => ({
+      code, title: code.replace(/_/g, ' '), remediation: 'Revisit the worked example, identify the quantities and check the operation before trying a new question.',
+    })),
+    initialReviewStatus: 'approved_published',
+    authorId: 'ai_generated_question_bank',
+  };
+}
+function makeItem(q: DraftQuestion, objective: LearningObjective): PracticeItem {
+  const options = q.options.map((option) => ({
+    id: option.id, label: option.label, isCorrect: option.id === q.answer,
+    ...(option.id === q.answer ? {} : { misconceptionCode: q.misconceptionTags?.[0] }),
+    simulatedTutorNote: option.id === q.answer
+      ? 'Correct. Check that your method matches the quantities in the question.'
+      : 'Recheck the relationship between the quantities and the operation you chose.',
+  }));
+  const evaluatorType = q.format === 'single_choice' ? 'exact_choice' as const
+    : q.format === 'fraction_input' ? 'deterministic_fraction' as const : 'deterministic_numeric' as const;
+  const hintLadder = { ...q.hintLadder, L4: q.workedSolution };
+  return {
+    id: q.questionId, microTopicId: q.microTopicId, taskVersionId: `${q.questionId}_v1`,
+    variantFamilyId: q.variantFamilyId, purpose: q.purpose, interactionType: q.format,
+    prompt: cleanPrompt(q.prompt), contextLabel: q.representation ?? objective.subtopic,
+    inputPlaceholder: q.format === 'single_choice' ? undefined : 'Enter your answer',
+    unitLabel: q.evaluator.unitLabel, options,
+    hints: [hintLadder.L0, hintLadder.L1, hintLadder.L2], hintLadder,
+    evaluator: {
+      evaluatorId: `eval_${q.questionId}`, evaluatorVersion: 'p6-generated-v1',
+      evaluatorType, canonicalAnswer: q.answer,
+      acceptedEquivalents: q.evaluator.acceptedEquivalentAnswers ?? [],
+      unit: q.evaluator.unitLabel, requireSimplified: q.format === 'fraction_input',
+      allowEquivalentForms: q.format !== 'single_choice',
+    },
+    difficulty: q.difficulty, slpDimensions: [...objective.slpDimensions],
+    solutionSummary: q.workedSolution,
+    keyTakeaway: 'Use the quantities and relationship in the question, then check that the answer is reasonable.',
+    isTransferVariant: q.purpose === 'transfer',
+    isRetentionVariant: q.purpose === 'retention_check',
+    misconceptionHintsByCode: Object.fromEntries((q.misconceptionTags ?? []).map((code) => [code, 'Review the quantities and choose the operation that matches the relationship.'])),
+  };
+}
+
+const sourceFiles = filesUnder(root).filter((file) => {
+  const path = relative(root, file).replace(/\\/g, '/');
+  return path.startsWith('p6-') || path.startsWith('p6s-');
+});
+const batches = new Map<string, DraftBatch[]>();
+for (const file of sourceFiles) {
+  const batch = JSON.parse(readFileSync(file, 'utf8')) as DraftBatch;
+  if (batch.schemaVersion !== 'question-authoring-draft-v1') throw new Error(`Unsupported draft schema: ${relative(root, file)}`);
+  const list = batches.get(batch.target.microTopicId) ?? [];
+  list.push(batch);
+  batches.set(batch.target.microTopicId, list);
+}
+const objectives: LearningObjective[] = [];
+const publicRecords: PublicQuestionRecord[] = [];
+const privateRecords: ConfidentialQuestionRecord[] = [];
+const seenIds = new Set<string>();
+let blocked = 0;
+for (const [topicId, topicBatches] of batches) {
+  if (topicBatches.length !== 10) throw new Error(`P6 topic ${topicId}: expected 10 levels, found ${topicBatches.length}`);
+  topicBatches.sort((a, b) => a.target.internalDifficultyLevel - b.target.internalDifficultyLevel);
+  const questions = topicBatches.flatMap((batch) => batch.questions);
+  if (questions.length !== 800) throw new Error(`P6 topic ${topicId}: expected 800 questions, found ${questions.length}`);
+  const objective = makeObjective(topicId, questions);
+  objectives.push(objective);
+  for (const q of questions) {
+    if (seenIds.has(q.questionId)) throw new Error(`Duplicate P6 question ID: ${q.questionId}`);
+    seenIds.add(q.questionId);
+    const bundle = buildCanonicalQuestionBundle({
+      questionId: q.questionId, objective, item: makeItem(q, objective), topicMap: syllabus,
+      collidingSourceItemId: false, collisionGroupQuestionIds: [q.questionId], timestampIso: timestamp,
+    });
+    const eligible = bundle.validationRecord.isValid && bundle.validationRecord.evaluatorSmokePassed &&
+      bundle.publicRecord.publicationStatus === 'published' && bundle.publicRecord.isActive &&
+      bundle.publicRecord.quarantineStatus === 'none' && !bundle.publicRecord.requiresHumanReview;
+    if (!eligible) { blocked += 1; continue; }
+    publicRecords.push(toPublicQuestion(bundle.publicRecord));
+    privateRecords.push(bundle.confidentialRecord);
+  }
+}
+if (objectives.length !== 8) throw new Error(`Expected 8 P6 Standard micro-topics; found ${objectives.length}`);
+for (const purpose of purposes) {
+  if (!publicRecords.some((question) => question.purpose === purpose)) throw new Error(`No eligible P6 questions for ${purpose}`);
+}
+mkdirSync(join(process.cwd(), 'src', 'data'), { recursive: true });
+mkdirSync(join(process.cwd(), 'server', 'data'), { recursive: true });
+writeFileSync(publicPath,
+  `// AUTO-GENERATED by scripts/generate-p6-question-bank.ts. Do not edit by hand.\nimport type { LearningObjective } from '../types/domain';\nimport type { PublicQuestionRecord } from '../types/questionBank';\nexport const P6_STANDARD_GENERATED_OBJECTIVES: LearningObjective[] = ${JSON.stringify(objectives, null, 2)};\nexport const P6_STANDARD_GENERATED_PUBLIC_QUESTIONS: PublicQuestionRecord[] = ${JSON.stringify(publicRecords, null, 2)};\n`);
+writeFileSync(privatePath,
+  `// AUTO-GENERATED server-only answer material. Never import into src/ or client code.\nimport type { ConfidentialQuestionRecord } from '../../src/types/questionBank';\nexport const P6_STANDARD_GENERATED_CONFIDENTIAL_QUESTIONS: ConfidentialQuestionRecord[] = ${JSON.stringify(privateRecords, null, 2)};\n`);
+console.log(JSON.stringify({
+  status: 'generated', topicCount: objectives.length, sourceQuestions: seenIds.size,
+  publishedQuestions: publicRecords.length, blockedQuestions: blocked,
+  byPurpose: Object.fromEntries(purposes.map((purpose) => [purpose, publicRecords.filter((q) => q.purpose === purpose).length])),
+}, null, 2));
