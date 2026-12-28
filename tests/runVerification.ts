@@ -268,6 +268,53 @@ test('slp: correlated retries sharing evidenceGroupId do not inflate distinctEvi
   assert.notEqual(p.status, 'demonstrated_independently');
 });
 
+test('slp: mixed independent evidence blocks demonstration until consistency is restored', () => {
+  let p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'guided',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'consistency_guided',
+  });
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'consistency_independent_1',
+  });
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'independent',
+    correct: false,
+    hintsUsed: 0,
+    evidenceGroupId: 'consistency_independent_2',
+  });
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'transfer',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'consistency_transfer',
+  });
+  assert.equal(evaluateEvidenceCriteria(p).consistencyMet, false);
+  assert.notEqual(p.status, 'demonstrated_independently');
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'consistency_independent_3',
+  });
+  assert.equal(evaluateEvidenceCriteria(p).consistencyMet, true);
+  assert.equal(p.status, 'demonstrated_independently');
+});
+
 test('slp: varied independent + transfer reaches demonstrated_independently; failed retention preserves history', () => {
   let p = updateObjectiveLearningState({
     existing: undefined,
