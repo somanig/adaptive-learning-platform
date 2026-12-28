@@ -687,3 +687,11 @@ P1 `sg-math-p1-sub-concept` now has 800 unpublished drafts across ten internal l
 
 
 P1 mental addition and mental subtraction each now have 800 unpublished drafts across ten levels and four purposes. The addition pool covers count-on, known facts, make-ten, doubles/near-doubles and three one-digit addends. The subtraction pool covers count-back, count-up, bridge-through-ten, related addition facts and missing-number equations. Focused deterministic checks found 80 unique normalized prompts per level, correct arithmetic/evaluator agreement and correct difficulty bands. The repository Bun validator and human curriculum/math/hint review remain open. Total first-pass P1 draft corpus: 8,800 across 11 microtopics; eligible published count remains 43.
+
+
+## 10.37 P1 within-100 operations and taxonomy update — 28 December 2026, 18:00 SGT
+
+
+P1 `sg-math-p1-addsub-100` now has 800 unpublished drafts across ten levels and four purposes, with focused deterministic checks passing for per-level counts, unique normalized prompts, arithmetic/evaluator agreement and difficulty-band mapping. Research follows MOE outcomes 2.5–2.6 and uses publisher/IXL topic maps only as secondary granularity aids.
+
+Taxonomy refinement separated MOE outcome 2.7 mental calculation with a two-digit number and ones/tens into new microtopic `sg-math-p1-mental-2digit`; its question bank is still open. Working taxonomy now has 134 entries (129 MOE-aligned, 4 extensions, 1 enrichment), with a dynamic 107,200-slot estimate. First-pass P1 corpus is 9,600 unpublished drafts across 12 microtopics. The Bun validator, human review and publication approval remain open; eligible published count remains 43.
