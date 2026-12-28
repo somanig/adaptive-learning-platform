@@ -3786,10 +3786,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed retrieval; no hints before submission.",
       "format": "numeric_input",
-      "prompt": "Retention recall — recover the original whole: 40 is 10% of a quantity. What is the whole quantity?",
+      "prompt": "Retention recall — a school has 40 pupils in one group, representing 10% of its total enrolment. Find the school's total enrolment.",
       "options": [],
       "answer": "400",
-      "workedSolution": "10% of the whole is 40. One percent is 40 ÷ 10 = 4. The whole is 4 × 100 = 400.",
+      "workedSolution": "The 40 pupils represent 10% of the whole enrolment. One percent is 40 ÷ 10 = 4 pupils, so 100% is 4 × 100 = 400 pupils.",
       "hintLadder": {
         "L0": "Identify which amount is the known part and which amount is the unknown whole.",
         "L1": "Remember that the given percentage describes the part as a fraction of 100.",
@@ -3800,7 +3800,7 @@
         "type": "deterministic_numeric",
         "canonicalAnswer": "400",
         "acceptedEquivalentAnswers": [],
-        "unitLabel": "items"
+        "unitLabel": "pupils"
       },
       "misconceptionTags": [
         "find_whole_from_part_and_percentage"
