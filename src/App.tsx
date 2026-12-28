@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   ClipboardCheck,
@@ -72,6 +72,7 @@ import type { StudentDeliveredQuestion } from './types/questionBank';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { FeedbackDialog } from './components/FeedbackDialog';
 import { SYNTHETIC_CLOUD_LEARNER_ALIAS } from './lib/learnerIdentity';
+import { retainAuthScopedLearners, retainAuthScopedSessions } from './lib/authWorkspaceIsolation';
 import { StudentWorkspace } from './components/StudentWorkspace';
 import { ParentWorkspace } from './components/ParentWorkspace';
 import { ReviewerWorkspace } from './components/ReviewerWorkspace';
@@ -233,6 +234,7 @@ export default function App() {
   const [adaptiveConfig, setAdaptiveConfig] = useState<AdaptiveConfig>(initial.adaptiveConfig);
   const [roleDirectory, setRoleDirectory] = useState(initial.roleDirectory);
 
+  const authTransitionRef = useRef(0);
   const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [assignedRole, setAssignedRole] = useState<UserRole>('student');
@@ -264,10 +266,16 @@ export default function App() {
     });
     void testConnection();
     const unsub = onAuthStateChanged(auth, async (nextUser) => {
+      const transitionId = ++authTransitionRef.current;
+      const nextUid = nextUser?.uid ?? null;
+      const cloudProfileId = nextUid ? `cloud_${nextUid}` : null;
       setUser(nextUser);
       // Fail closed on every account transition; never carry a prior user's privileged workspace.
       setAssignedRole('student');
       setActivePersona('student');
+      setLearners((prev) => retainAuthScopedLearners(prev, nextUid));
+      setPausedSessions((prev) => retainAuthScopedSessions(prev, nextUid));
+      setSelectedLearnerId(cloudProfileId ?? INITIAL_SYNTHETIC_LEARNERS[0].profileId);
       setAuthBusy(false);
       setAuthReady(true);
       if (!nextUser) return;
@@ -277,13 +285,14 @@ export default function App() {
           email: nextUser.email ?? '',
           displayName: nextUser.displayName ?? 'Learner',
         });
+        if (transitionId !== authTransitionRef.current || auth.currentUser?.uid !== nextUser.uid) return;
         if (nextUser.emailVerified && nextUser.email?.trim().toLowerCase() === BOOTSTRAP_ADMIN_EMAIL) {
           setAssignedRole('admin');
         } else {
           const r = await fetchUserAssignedRole(nextUser.uid);
+          if (transitionId !== authTransitionRef.current || auth.currentUser?.uid !== nextUser.uid) return;
           if (r) setAssignedRole(r);
         }
-        const cloudProfileId = `cloud_${nextUser.uid}`;
         await ensureCloudLearnerProfile(
           nextUser.uid,
           cloudProfileId,
@@ -292,8 +301,11 @@ export default function App() {
           'Standard',
           20,
         );
+        if (transitionId !== authTransitionRef.current || auth.currentUser?.uid !== nextUser.uid) return;
         const cloudProgress = await loadCloudProgressForProfile(nextUser.uid, cloudProfileId);
+        if (transitionId !== authTransitionRef.current || auth.currentUser?.uid !== nextUser.uid) return;
         const cloudPausedSessions = await loadCloudPausedSessions(nextUser.uid, cloudProfileId);
+        if (transitionId !== authTransitionRef.current || auth.currentUser?.uid !== nextUser.uid) return;
         setPausedSessions((prev) => [
           ...cloudPausedSessions,
           ...prev.filter((session) => session.learnerId !== cloudProfileId),
@@ -310,7 +322,7 @@ export default function App() {
           return [
             {
               profileId: cloudProfileId,
-              alias: `${nextUser.displayName?.split(' ')[0] ?? 'Learner'} (Cloud Synthetic)`,
+              alias: SYNTHETIC_CLOUD_LEARNER_ALIAS,
               level: 'P5',
               pathway: 'Standard',
               contextStatus: 'provisional_unconfirmed',
@@ -334,7 +346,7 @@ export default function App() {
         });
         setSelectedLearnerId(cloudProfileId);
       } catch (err) {
-        console.error('Cloud bootstrap issue:', err);
+        if (transitionId === authTransitionRef.current) console.error('Cloud bootstrap issue:', err);
       }
     });
     return unsub;
