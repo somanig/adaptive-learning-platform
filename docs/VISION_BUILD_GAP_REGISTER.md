@@ -308,3 +308,24 @@ The current evidence establishes Firebase/Firestore as the active implementation
 | SESSION-GAP-001 | WS04 UX-AC-007 and screen STU-11 require a learner to pause, leave and restore the last saved session state under the WS05 persistence contract. | LearningSession in src/types/domain.ts includes draftInput, hintsRevealed, diagnosticAnswers and startedAt. saveCloudLearningSession in src/lib/firestoreSync.ts persists only session identity, learner, type, objective, stage, status, currentIndex and updatedAt. The reviewed sync module has no corresponding loadCloudLearningSession function. App.tsx keeps paused sessions in local application state and calls the cloud save function for cloud learners. | **Partially implemented — cloud recovery incomplete** | P0 | Define and implement a complete, authorised session save/load contract. Preserve the minimum state needed to resume accurately, including answer draft and diagnostic progress where applicable. Add tests for browser refresh, interrupted connection, sign-in on another device, and ownership isolation. Do not claim cross-device resume until verified. |
 
 **Risk:** A cloud pause record currently cannot, by itself, reconstruct all the state represented by the LearningSession type. Local browser storage may preserve a same-browser demo session, but that is not equivalent to durable cloud recovery or cross-device resume.
+
+### 10.8 Implementation progress — learning integrity and cloud session recovery
+
+**Assessment update:** 28 December 2026  
+**Evidence:** PR #16 and PR #17 merged into `main`; automated CI passed on each exact PR head.
+
+| ID | New implementation evidence | Updated assessment | Remaining limitation |
+|---|---|---|---|
+| PERSIST-GAP-001 | PR #16 expands cloud objective-progress writes/reads to include transfer and retention counters, evidence-group metadata, criteria, historical demonstration, review date and state history. Firestore source rules were expanded for these fields. | **Improved; still partially implemented and not live-verified.** | No live Firestore round-trip or deployed-rules test has been established. Confirm backward compatibility and every writer's schema. |
+| SLP-GAP-001 | PR #16 adds `criteria.consistencyMet` to the independent-demonstration transition gate and adds a regression test for mixed independent evidence. | **Code-level fix implemented; CI verified.** | Broader longitudinal and contradiction scenarios still need coverage. |
+| UX-GAP-001 | PR #16 changes the student-facing demonstrated state label to neutral wording and adds a regression test preventing the raw internal label from appearing. | **Code-level fix implemented; CI verified.** | Complete student-facing UI leakage audit remains. |
+| SESSION-GAP-001 | PR #16 adds cloud session fields and an owner-checked single-session loader. PR #17 adds owner-scoped retrieval of paused sessions and connects it to sign-in bootstrap in the student app. | **Partially implemented; code-level CI verified.** | Diagnostic pause currently does not capture all draft/answer state or the exact task set. Live Firestore rules, save/load round-trip, refresh and cross-device recovery remain unverified. |
+| B-003 | Session and progress persistence helpers are connected to application flows. | **Partially implemented; not live-verified.** | Firestore rules remain source-only and have not been deployed. No production data or production deployment. |
+
+**Merged changes:**
+- PR #16 — learning evidence integrity, expanded progress/session persistence fields, owner-checked session loading, Firestore source-rule updates, and regression tests.
+- PR #17 — owner-scoped paused-session retrieval and student-workspace restoration after sign-in.
+
+**Verification boundary:** Passing CI verifies the repository's automated checks, not live Firebase persistence, deployed Firestore rules, real cross-account isolation, or cross-device recovery. The application continues to use synthetic learner data for this work. No rules deployment, hosting deployment, paid service, or real-child-data migration was performed.
+
+**Next implementation priority:** complete the diagnostic and lesson session snapshot contract, including exact question/task identity and in-progress input state; add deterministic save/restore tests; then run Firebase Emulator rules and persistence tests without deploying production rules.
