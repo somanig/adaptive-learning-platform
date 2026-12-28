@@ -701,3 +701,9 @@ Taxonomy refinement separated MOE outcome 2.7 mental calculation with a two-digi
 
 
 P1 mental two-digit calculation (`sg-math-p1-mental-2digit`) and multiplication as equal groups (`sg-math-p1-mult-groups`) each now have 800 unpublished drafts across ten levels and four purposes. The first is aligned to MOE outcome 2.7; the second to 3.1–3.3. Focused checks found 80 unique normalized prompts per level, correct arithmetic/evaluator agreement, no-renaming compliance and multiplication products within 40. Human review and the repository Bun validator remain open. Cumulative P1 draft corpus: 11,200 across 14 microtopics/140 level files. Taxonomy: 134 entries, dynamic 107,200-slot estimate. Eligible published count remains 43.
+
+
+## 10.39 P1 division concept content update — 28 December 2026, 18:45 SGT
+
+
+P1 `sg-math-p1-div-share` now has 800 unpublished drafts across ten levels and four purposes. Scope separates equal sharing, grouping into equal-sized sets, pictorial interpretation and multiplication checks, with totals within 20 and no remainders in this introductory pool. Focused checks found unique normalized prompts per level and correct answer/evaluator/option keys. The repository Bun validator and human review remain outstanding. Cumulative P1 draft corpus: 12,000 across 15 microtopics/150 files; eligible published count remains 43.
