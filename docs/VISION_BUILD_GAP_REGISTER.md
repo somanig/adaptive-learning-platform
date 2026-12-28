@@ -519,3 +519,12 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Browser test covers report preparation and non-submission disclosure.
 
 **Boundary:** this is a manual feedback handoff, not a hosted ticketing or feedback backend. A build/version identifier and a secure central feedback service remain future work if needed.
+
+
+## 10.24 Friend tester guide (PR #48 in progress)
+
+- Adds a controlled private-beta guide for invited adult testers.
+- Covers first impressions, Student, Parent, Reviewer and Admin workspace checks, reliability and structured feedback.
+- Explicitly limits testing to synthetic data and prohibits entering real child or other sensitive information.
+- Explains known simulation, curriculum, SLP and cloud-security limitations.
+- Does not create test accounts, publish a staging link or authorise external access.
