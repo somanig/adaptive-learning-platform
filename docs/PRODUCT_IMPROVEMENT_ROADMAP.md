@@ -113,3 +113,9 @@ Independent workstreams may proceed in parallel where they do not create depende
 ## 6. Reporting format
 
 Each milestone update must state: shipped change, product outcome, PR/commit, exact-head CI result, tests and coverage, remaining risks, and the next highest-value slice. Keep verified, implemented-but-unverified and proposed capabilities clearly separated.
+
+## Production-readiness correction — Firestore publication rules
+
+**PR #46 in progress:** application-level publication policy already requires explicit `quarantineStatus: none`. Review found that Firestore public-question get/list rules still allowed missing quarantine metadata. The rules are now aligned to require the field explicitly, and a security regression test checks both read paths. This is a source-level correction; rules are not deployed and no live Firebase data was changed.
+
+**Private-beta release blocker:** Firestore emulator-backed authorization tests and an approved deployment of reviewed rules are still required before external accounts can use a shared live environment.
