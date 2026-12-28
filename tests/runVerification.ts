@@ -314,6 +314,23 @@ test('slp: hint use records supported performance rather than independent', () =
   assert.equal(p.hintsUsed, 2);
 });
 
+test('slp: hinted independent success is supported, not guided or independent evidence', () => {
+  const p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 1,
+    maxHintLevel: 1,
+    evidenceGroupId: 'grp_independent_hint',
+  });
+  assert.equal(p.status, 'developing_with_support');
+  assert.equal(p.guidedTotal, 0);
+  assert.equal(p.guidedCorrect, 0);
+  assert.equal(p.independentTotal, 0);
+  assert.equal(p.independentCorrect, 0);
+});
+
 test('slp: correlated retries sharing evidenceGroupId do not inflate distinctEvidenceGroups', () => {
   let p = updateObjectiveLearningState({
     existing: undefined,
@@ -417,6 +434,17 @@ test('slp: varied independent + transfer reaches demonstrated_independently; fai
   assert.equal(p.status, 'demonstrated_independently');
   assert.equal(p.hasHistoricalDemonstration, true);
   assert.ok(p.nextReviewDueAt);
+
+  const afterSupportedPractice = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p5s_add_sub_fractions',
+    mode: 'guided',
+    correct: false,
+    hintsUsed: 0,
+    evidenceGroupId: 'grp_g2_after_demo',
+  });
+  assert.equal(afterSupportedPractice.status, 'demonstrated_independently');
+  assert.equal(afterSupportedPractice.hasHistoricalDemonstration, true);
 
   const historyLenBefore = p.stateHistory.length;
   const afterMiss = updateObjectiveLearningState({
