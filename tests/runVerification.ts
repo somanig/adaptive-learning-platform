@@ -269,7 +269,7 @@ test('question evaluation: carries only explicit task-mapped misconception reche
       normalizedValue: '1',
       feedback: 'Correct.',
       misconceptionCode: '',
-      resolvesMisconceptionCodes: ['fraction_denominator_addition', ''],
+      resolvedMisconceptionIndexes: [0, 1, -1, 99],
       tutorNote: '',
       workingSummary: '',
       keyTakeaway: '',
@@ -280,7 +280,7 @@ test('question evaluation: carries only explicit task-mapped misconception reche
   } as unknown as QuestionBankClientAdapter;
   const repository = new QuestionRepository({ adapter });
   const result = await repository.evaluateSubmittedAnswer({ question, rawInput: '1', isSkipped: false });
-  assert.deepEqual(result.resolvesMisconceptionCodes, ['fraction_denominator_addition']);
+  assert.deepEqual(result.resolvedMisconceptionIndexes, [0, 1]);
 });
 
 test('slp: unrelated independent success does not clear a misconception hypothesis; explicit re-check can', () => {
