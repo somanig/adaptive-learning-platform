@@ -695,3 +695,9 @@ P1 mental addition and mental subtraction each now have 800 unpublished drafts a
 P1 `sg-math-p1-addsub-100` now has 800 unpublished drafts across ten levels and four purposes, with focused deterministic checks passing for per-level counts, unique normalized prompts, arithmetic/evaluator agreement and difficulty-band mapping. Research follows MOE outcomes 2.5–2.6 and uses publisher/IXL topic maps only as secondary granularity aids.
 
 Taxonomy refinement separated MOE outcome 2.7 mental calculation with a two-digit number and ones/tens into new microtopic `sg-math-p1-mental-2digit`; its question bank is still open. Working taxonomy now has 134 entries (129 MOE-aligned, 4 extensions, 1 enrichment), with a dynamic 107,200-slot estimate. First-pass P1 corpus is 9,600 unpublished drafts across 12 microtopics. The Bun validator, human review and publication approval remain open; eligible published count remains 43.
+
+
+## 10.38 P1 mental two-digit and multiplication content update — 28 December 2026, 18:20 SGT
+
+
+P1 mental two-digit calculation (`sg-math-p1-mental-2digit`) and multiplication as equal groups (`sg-math-p1-mult-groups`) each now have 800 unpublished drafts across ten levels and four purposes. The first is aligned to MOE outcome 2.7; the second to 3.1–3.3. Focused checks found 80 unique normalized prompts per level, correct arithmetic/evaluator agreement, no-renaming compliance and multiplication products within 40. Human review and the repository Bun validator remain open. Cumulative P1 draft corpus: 11,200 across 14 microtopics/140 level files. Taxonomy: 134 entries, dynamic 107,200-slot estimate. Eligible published count remains 43.
