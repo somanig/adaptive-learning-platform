@@ -30,14 +30,14 @@ The mapping is an initial presentation grouping, not a fixed judgement of a lear
 
 **Per microtopic target:** 10 internal levels × 4 purposes × 20 = **800 questions**.
 
-The previously researched working taxonomy contained 132 granular Mathematics entries: 128 MOE-aligned microtopics, 3 textbook-supported extensions, and 1 enrichment candidate. At that taxonomy size, the full planning target is:
+The source-controlled working taxonomy in `src/data/mathTopicCatalog.ts` contained 132 granular Mathematics entries: 128 MOE-aligned microtopics, 3 textbook-supported extensions, and 1 enrichment candidate. During legacy-question mapping, a distinct P5 Standard remaining-fraction/unit-method microtopic was identified and added as a fourth textbook-supported extension. The current taxonomy therefore contains 133 entries: 128 MOE-aligned, 4 textbook-supported extensions and 1 enrichment candidate. At that taxonomy size, the full planning target is:
 
 - MOE-aligned: 128 × 800 = **102,400 questions**.
 - Textbook-supported extensions: 3 × 800 = **2,400 questions**.
 - Enrichment candidate: 1 × 800 = **800 questions**.
-- **Full 132-entry working taxonomy: 105,600 questions.**
+- **Current 133-entry working taxonomy: 106,400 questions.**
 
-These are planning targets, not a claim that 132 approved microtopic records are currently stored in the repository. The current source-controlled official MOE catalogue contains 92 topic records with detailed official syllabus outcomes. The 132-entry research taxonomy must be reconstructed as a versioned, source-linked dataset before any 132-topic completion claim is made. Do not confuse official MOE topics, official outcome statements, platform-authored microtopics, textbook-supported extensions and enrichment.
+The current source-controlled taxonomy is present and versioned in `src/data/mathTopicCatalog.ts`; the source register and scope classifications are documented in `docs/singapore-primary-maths-topic-taxonomy.md`. The separate official MOE catalogue contains 92 topic records and detailed outcome statements. The taxonomy deliberately distinguishes MOE-aligned microtopics from textbook-supported extensions and enrichment. Do not confuse official MOE topics, official outcome statements, platform-authored microtopics, textbook-supported extensions and enrichment.
 
 ## 2. Research and curriculum authority
 
@@ -82,9 +82,9 @@ For each microtopic, difficulty must progress in the cognitive demand appropriat
 
 ## 6. Current repository baseline and limitations
 
-The current student-safe static catalogue has 43 published, active, non-quarantined question records across 11 official topic IDs. Purposes: 10 guided-practice, 11 independent-check, 11 transfer, 11 retention-check. All 43 records currently lack the explicit `difficultyLevel` 1–10 field, so **none can be credited to a specific internal difficulty cell** until calibrated and migrated. Existing band labels are not sufficient to infer the missing 1–10 calibration.
+The current student-safe static catalogue has 43 published, active, non-quarantined question records across 11 official topic IDs. Purposes: 10 guided-practice, 11 independent-check, 11 transfer, 11 retention-check. The catalogue now carries an explicit `difficultyLevel` derived from the existing nine-axis difficulty vector for the legacy records. These legacy calibrations are mechanically derived and should be re-reviewed before the bank is considered complete. All 43 records now have microtopic mappings, including the newly added P5 Standard unit-method extension.
 
-The current MOE catalogue in `src/data/moeSyllabus2025.ts` contains 92 official topic records and their official outcome statements. The 132-entry granular research taxonomy is not yet committed as a canonical machine-readable source. These are explicit content gaps, not hidden behind aggregate totals.
+The current MOE catalogue in `src/data/moeSyllabus2025.ts` contains 92 official topic records and their official outcome statements. The expanded 133-entry taxonomy is in `src/data/mathTopicCatalog.ts`. The question bank still has only 43 eligible items across 11 microtopics, so all microtopics remain materially below the new minimum.
 
 ## 7. Automated coverage report
 
@@ -92,7 +92,7 @@ Run:
 
 `bun run scripts/report-question-bank-topic-coverage.ts`
 
-The report enumerates every official MOE topic and its syllabus outcomes, then reports coverage for all ten internal difficulty levels and four required purposes. It does not credit missing difficulty levels, draft records, inactive records or quarantined records. The report is a gap calculation only; it does not certify content quality or educator approval.
+The report enumerates all 133 granular taxonomy entries and reports coverage for all ten internal difficulty levels and four required purposes. It does not credit missing difficulty levels, draft records, inactive records or quarantined records. The report is a gap calculation only; it does not certify content quality or educator approval.
 
 ## 8. Source register
 
