@@ -143,9 +143,14 @@ const batches = new Map<string, DraftBatch[]>();
 for (const file of sourceFiles) {
   const batch = JSON.parse(readFileSync(file, 'utf8')) as DraftBatch;
   if (batch.schemaVersion !== 'question-authoring-draft-v1') throw new Error(`Unsupported draft schema: ${relative(root, file)}`);
-  const list = batches.get(batch.target.microTopicId) ?? [];
+  const rawTopicId = batch.target.microTopicId;
+  const canonicalTopicId = taxonomy.has(rawTopicId) ? rawTopicId : `sg-math-${rawTopicId}`;
+  if (!taxonomy.has(canonicalTopicId)) throw new Error(`Unknown P6 micro-topic alias ${rawTopicId}`);
+  batch.target.microTopicId = canonicalTopicId;
+  batch.questions = batch.questions.map((question) => ({ ...question, microTopicId: canonicalTopicId }));
+  const list = batches.get(canonicalTopicId) ?? [];
   list.push(batch);
-  batches.set(batch.target.microTopicId, list);
+  batches.set(canonicalTopicId, list);
 }
 const objectives: LearningObjective[] = [];
 const publicRecords: PublicQuestionRecord[] = [];
