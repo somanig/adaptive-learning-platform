@@ -221,15 +221,15 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; each hint must preserve the answer.",
       "format": "numeric_input",
-      "prompt": "Complete: 10 − (2 + 3) = □.",
+      "prompt": "A ten-frame has 2 counters in the top row and 3 in the bottom row. How many spaces are empty?",
       "options": [],
       "answer": "5",
-      "workedSolution": "2 + 3 = 5, and 10 − 5 = 5.",
+      "workedSolution": "10 − 2 − 3 = 5 empty spaces.",
       "hintLadder": {
-        "L0": "The bracket shows one combined part.",
-        "L1": "Find the total inside the brackets.",
-        "L2": "Subtract that part from the whole.",
-        "L3": "10 − (2 + 3) = □."
+        "L0": "The frame has 10 spaces altogether.",
+        "L1": "Count the counters in both rows.",
+        "L2": "Find the spaces that are not filled.",
+        "L3": "2 + 3 + □ = 10."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -237,10 +237,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "bracketed_parts"
+        "frame_remaining"
       ],
-      "representation": "equation",
-      "distinctnessNote": "Two linked operations.",
+      "representation": "ten-frame",
+      "distinctnessNote": "Combines two filled rows to find the empty part.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -617,15 +617,15 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; each hint must preserve the answer.",
       "format": "numeric_input",
-      "prompt": "Complete: 10 − 2 − □ = 3.",
+      "prompt": "There are 9 counters. 2 are in the first box, 2 are in the second box and the rest are in the third. How many are in the third box?",
       "options": [],
       "answer": "5",
-      "workedSolution": "10 − 2 = 8, and 8 − 5 = 3.",
+      "workedSolution": "9 − 2 − 2 = 5.",
       "hintLadder": {
-        "L0": "Start with 10.",
-        "L1": "Remove the known part 2.",
-        "L2": "Find what must also be removed to leave 3.",
-        "L3": "2 + □ + 3 = 10."
+        "L0": "All counters make 9.",
+        "L1": "Two boxes have known amounts.",
+        "L2": "Find the amount in the box that completes the whole.",
+        "L3": "2 + 2 + □ = 9."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -633,10 +633,10 @@
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "two_step_subtraction"
+        "three_box_split"
       ],
-      "representation": "equation",
-      "distinctnessNote": "Two-step missing part.",
+      "representation": "box model",
+      "distinctnessNote": "Three containers with equal known parts.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -661,26 +661,26 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; each hint must preserve the answer.",
       "format": "numeric_input",
-      "prompt": "Complete: 5 + □ + 1 = 9.",
+      "prompt": "A number bond has whole 9. Two parts are 2 and 3. What is the third part?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "5 + 3 + 1 = 9.",
+      "answer": "4",
+      "workedSolution": "2 + 3 + 4 = 9.",
       "hintLadder": {
         "L0": "The whole is 9.",
-        "L1": "Two parts are 5 and 1.",
-        "L2": "Find the middle part that completes 9.",
-        "L3": "5 + □ + 1 = 9."
+        "L1": "Two parts are known.",
+        "L2": "Combine the known parts, then find what remains.",
+        "L3": "2 + 3 + □ = 9."
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "middle_part"
+        "three_part_bond"
       ],
-      "representation": "three-part equation",
-      "distinctnessNote": "Middle missing part.",
+      "representation": "number bond",
+      "distinctnessNote": "Third part from a known whole.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -837,26 +837,26 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; each hint must preserve the answer.",
       "format": "numeric_input",
-      "prompt": "Complete: 8 − □ = 3 + 2.",
+      "prompt": "Complete: 7 − 2 = 1 + □.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "3 + 2 = 5, so 8 − 3 = 5.",
+      "answer": "4",
+      "workedSolution": "7 − 2 = 5, so 1 + 4 = 5.",
       "hintLadder": {
-        "L0": "Find the total on the right.",
-        "L1": "The subtraction must leave that total.",
-        "L2": "Find what is removed from 8.",
-        "L3": "8 − □ = 3 + 2."
+        "L0": "Find the value on the left.",
+        "L1": "The right side must have the same total.",
+        "L2": "Find what goes with 1 to make that total.",
+        "L3": "1 + □ = 7 − 2."
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "missing_subtrahend"
+        "equation_balance"
       ],
-      "representation": "equation balance",
-      "distinctnessNote": "Balances two expressions.",
+      "representation": "balanced equation",
+      "distinctnessNote": "Balances a subtraction and an addition.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -1057,10 +1057,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before the learner submits.",
       "format": "numeric_input",
-      "prompt": "Complete: 7 + □ = 2 + 8.",
+      "prompt": "Complete: 9 − 3 = □ + 2.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "2 + 8 = 10, so 7 + 3 = 10.",
+      "answer": "4",
+      "workedSolution": "9 − 3 = 6, and 4 + 2 = 6.",
       "hintLadder": {
         "L0": "Identify the whole and the parts in the question.",
         "L1": "Look for the total and the parts that are already known.",
@@ -1069,14 +1069,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "equivalent_sum"
+        "equivalent_fact"
       ],
-      "representation": "equation",
-      "distinctnessNote": "Equivalent total.",
+      "representation": "equation balance",
+      "distinctnessNote": "Unassisted equivalence.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -1497,10 +1497,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before the learner submits.",
       "format": "numeric_input",
-      "prompt": "Complete: 8 − 2 = □ + 1.",
+      "prompt": "Complete: 10 − 5 = 2 + □.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "8 − 2 = 6, so 5 + 1 = 6.",
+      "answer": "3",
+      "workedSolution": "10 − 5 = 5, and 2 + 3 = 5.",
       "hintLadder": {
         "L0": "Identify the whole and the parts in the question.",
         "L1": "Look for the total and the parts that are already known.",
@@ -1509,14 +1509,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
         "equivalent_fact"
       ],
-      "representation": "equation",
-      "distinctnessNote": "Fact-family equivalence.",
+      "representation": "equation balance",
+      "distinctnessNote": "Unassisted subtraction-addition equivalence.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -2993,10 +2993,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "The parts are 2, 3 and 4. What is the whole?",
+      "prompt": "Complete: 8 = 1 + 2 + □.",
       "options": [],
-      "answer": "9",
-      "workedSolution": "2 + 3 + 4 = 9.",
+      "answer": "5",
+      "workedSolution": "1 + 2 + 5 = 8.",
       "hintLadder": {
         "L0": "Identify the whole and the parts in the question.",
         "L1": "Look for the total and the parts that are already known.",
@@ -3005,14 +3005,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "9",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_whole"
+        "retrieval_three_part"
       ],
-      "representation": "number bond",
-      "distinctnessNote": "Whole from three parts.",
+      "representation": "equation",
+      "distinctnessNote": "Delayed three-part recall.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -3301,10 +3301,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "Complete: 9 − □ = 2 + 3.",
+      "prompt": "Complete: 8 − 1 = 2 + □.",
       "options": [],
-      "answer": "4",
-      "workedSolution": "2 + 3 = 5, so 9 − 4 = 5.",
+      "answer": "5",
+      "workedSolution": "8 − 1 = 7, and 2 + 5 = 7.",
       "hintLadder": {
         "L0": "Identify the whole and the parts in the question.",
         "L1": "Look for the total and the parts that are already known.",
@@ -3313,14 +3313,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_missing_subtrahend"
+        "retrieval_equivalence"
       ],
-      "representation": "equation",
-      "distinctnessNote": "Missing subtrahend.",
+      "representation": "equation balance",
+      "distinctnessNote": "Delayed equation balance.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -3389,10 +3389,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "Complete: 7 + □ = 2 + 8.",
+      "prompt": "A box has 9 items. 3 are toys, 2 are books and the rest are cards. How many are cards?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "2 + 8 = 10, so 7 + 3 = 10.",
+      "answer": "4",
+      "workedSolution": "9 − 3 − 2 = 4.",
       "hintLadder": {
         "L0": "Identify the whole and the parts in the question.",
         "L1": "Look for the total and the parts that are already known.",
@@ -3401,14 +3401,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_equivalent_sum"
+        "retrieval_categories"
       ],
-      "representation": "equation",
-      "distinctnessNote": "Equivalent sum.",
+      "representation": "box sorting",
+      "distinctnessNote": "Delayed three-category retrieval.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
@@ -3521,10 +3521,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Delayed unassisted retrieval; do not penalise an interruption or one incorrect response.",
       "format": "numeric_input",
-      "prompt": "A whole of 10 is split into 2, 2 and □. Find the missing part.",
+      "prompt": "Complete: 9 = 4 + □ + 2.",
       "options": [],
-      "answer": "6",
-      "workedSolution": "2 + 2 + 6 = 10.",
+      "answer": "3",
+      "workedSolution": "4 + 3 + 2 = 9.",
       "hintLadder": {
         "L0": "Identify the whole and the parts in the question.",
         "L1": "Look for the total and the parts that are already known.",
@@ -3533,14 +3533,14 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
-        "retrieval_three_part"
+        "retrieval_middle_part"
       ],
-      "representation": "number bond",
-      "distinctnessNote": "Three-part recall.",
+      "representation": "equation",
+      "distinctnessNote": "Missing middle part.",
       "curriculumReviewStatus": "pending",
       "mathematicsReviewStatus": "pending",
       "hintLeakReviewStatus": "pending"
