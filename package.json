@@ -13,9 +13,10 @@
     "lint": "tsx scripts/generate-p6-question-bank.ts && tsc --noEmit",
     "test": "tsx scripts/generate-p6-question-bank.ts && tsx tests/runVerification.ts",
     "question-bank:migrate": "tsx scripts/migrate-question-bank.ts",
-    "question-bank:validate-drafts": "tsx scripts/validate-question-bank-drafts.ts",
+    "question-bank:validate-drafts": "tsx scripts/validate-question-bank-drafts.ts --scope=p5-p6",
     "firestore:check": "tsx scripts/check-firestore.ts",
-    "question-bank:generate-p6": "tsx scripts/generate-p6-question-bank.ts"
+    "question-bank:generate-p6": "tsx scripts/generate-p6-question-bank.ts",
+    "question-bank:validate-all-drafts": "tsx scripts/validate-question-bank-drafts.ts --scope=all"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
