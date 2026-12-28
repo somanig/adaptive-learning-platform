@@ -107,6 +107,7 @@ test('Firestore public question reads fail closed when quarantine metadata is mi
   assert.match(rules, /'quarantineStatus' in existing\(\) && existing\(\)\.quarantineStatus == 'none'/);
   assert.match(rules, /'quarantineStatus' in resource\.data && resource\.data\.quarantineStatus == 'none'/);
   assert.doesNotMatch(rules, /!\('quarantineStatus' in (?:existing\(\)|resource\.data)\)/);
+  assert.match(rules, /data\.stage in \['learn', 'worked', 'guided', 'independent', 'transfer', 'retention', 'summary', 'diag_broad', 'diag_targeted', 'diag_done'\]/);
 });
 
 // 1. Static client separation and completeness preservation
