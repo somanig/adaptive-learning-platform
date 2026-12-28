@@ -508,3 +508,9 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Exact-head CI pending.
 
 **Boundary:** no production publication changes or live data writes. This is an application policy and test improvement, not a replacement for server-side access controls or Firestore rules.
+
+## Production-readiness correction — Firestore publication rules
+
+**PR #46 in progress:** application-level publication policy already requires explicit `quarantineStatus: none`. Review found that Firestore public-question get/list rules still allowed missing quarantine metadata. The rules are now aligned to require the field explicitly, and a security regression test checks both read paths. This is a source-level correction; rules are not deployed and no live Firebase data was changed.
+
+**Private-beta release blocker:** Firestore emulator-backed authorization tests and an approved deployment of reviewed rules are still required before external accounts can use a shared live environment.
