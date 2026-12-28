@@ -548,3 +548,14 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Unit tests cover development fallback, separate staging config and invalid/incomplete config.
 
 **Boundary:** no staging Firebase project or credentials have been provisioned, no OAuth domains have been changed, and no rules have been deployed. Emulator authorization tests and isolated staging validation remain release blockers.
+
+
+## 10.31 Consolidated friend-testing foundation (PR #59 in progress)
+
+- Question Bank Control Centre exposes loaded-page counts for purpose and student eligibility without claiming full-catalogue completeness.
+- Targeted P3 misconception re-check browser journey verifies the SLP hypothesis clears only after a correct unassisted independent check and that the visible next recommendation changes.
+- Synthetic cloud learner alias no longer includes sign-in display name.
+- Feedback reports include a non-sensitive build ID when configured.
+- Private-beta release readiness and friend tester guide define synthetic-data-only use.
+
+**Remaining:** separate staging project and server credentials; Firestore Emulator authorization tests; approved staging rules deployment; exact cross-device session recovery; monitoring, rollback and backup; independent privacy/security/safeguarding review.
