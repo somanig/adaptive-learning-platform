@@ -3,6 +3,7 @@ import {
   BookOpen,
   ClipboardCheck,
   HeartHandshake,
+  MessageSquare,
   LogIn,
   LogOut,
   Menu,
@@ -69,6 +70,7 @@ import type {
 } from './types/domain';
 import type { StudentDeliveredQuestion } from './types/questionBank';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { FeedbackDialog } from './components/FeedbackDialog';
 import { StudentWorkspace } from './components/StudentWorkspace';
 import { ParentWorkspace } from './components/ParentWorkspace';
 import { ReviewerWorkspace } from './components/ReviewerWorkspace';
@@ -217,6 +219,7 @@ export default function App() {
   const initial = useMemo(() => loadInitialState(), []);
   const [activePersona, setActivePersona] = useState<UserRole>('student');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   const [learners, setLearners] = useState<SyntheticLearner[]>(initial.learners);
   const [selectedLearnerId, setSelectedLearnerId] = useState<string>(initial.selectedLearnerId);
@@ -929,6 +932,15 @@ export default function App() {
             </nav>
 
             <div className="flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setFeedbackOpen(true)}
+                aria-label="Send feedback"
+                className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#D9D0F3] bg-[#F5F0FF] px-3 text-sm font-semibold text-[#51409A] hover:bg-[#EEE8FF]"
+              >
+                <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden sm:inline">Feedback</span>
+              </button>
               {user ? (
                 <WorkspaceButton
                   variant="secondary"
@@ -1005,6 +1017,8 @@ export default function App() {
             </nav>
           )}
         </header>
+
+        {feedbackOpen && <FeedbackDialog onClose={() => setFeedbackOpen(false)} />}
 
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
           {authError && (
