@@ -101,8 +101,8 @@
       "format": "numeric_input",
       "prompt": "Two parts make 10. Their difference is 4. What is the smaller part?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "The unknown parts total 8; they are 3 and 5.",
+      "answer": "3",
+      "workedSolution": "The two parts are 3 and 7. The smaller part is 3.",
       "hintLadder": {
         "L0": "Look at the whole and identify the parts already known.",
         "L1": "Find the amount that remains after the known part or parts.",
@@ -111,7 +111,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5"
+        "canonicalAnswer": "3"
       },
       "misconceptionTags": [
         "difference_and_total"
@@ -2153,8 +2153,8 @@
       "format": "numeric_input",
       "prompt": "A bar has a total length of 9 units. Two sections are 1 and 5 units long. How long is the third section?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "9 − 2 − 3 = 4; the three parts are different.",
+      "answer": "3",
+      "workedSolution": "9 − 1 − 5 = 3; the three sections total 9.",
       "hintLadder": {
         "L0": "Start by identifying the total and the known parts.",
         "L1": "Represent the unknown parts with a simple part-whole model.",
@@ -2163,7 +2163,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4"
+        "canonicalAnswer": "3"
       },
       "misconceptionTags": [
         "distinct_parts"
@@ -3287,8 +3287,8 @@
       "format": "numeric_input",
       "prompt": "A whole of 10 is represented by three boxes. One box has 1; the other two boxes differ by 3. Find the larger of those two boxes.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "The unknown parts total 8; they are 3 and 5.",
+      "answer": "6",
+      "workedSolution": "The other two boxes total 9 and differ by 3; they are 3 and 6.",
       "hintLadder": {
         "L0": "Start by identifying the total and the known parts.",
         "L1": "Represent the unknown parts with a simple part-whole model.",
@@ -3297,7 +3297,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5"
+        "canonicalAnswer": "6"
       },
       "misconceptionTags": [
         "retrieval_difference"
@@ -3395,8 +3395,8 @@
       "format": "numeric_input",
       "prompt": "A whole of 9 has two equal parts that together make 6. What is the value of each equal part?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "9 − 1 = 8; each equal part is 4.",
+      "answer": "3",
+      "workedSolution": "The two equal parts together make 6, so each is 3.",
       "hintLadder": {
         "L0": "Start by identifying the total and the known parts.",
         "L1": "Represent the unknown parts with a simple part-whole model.",
@@ -3405,7 +3405,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4"
+        "canonicalAnswer": "3"
       },
       "misconceptionTags": [
         "retrieval_equal_parts"
@@ -3449,8 +3449,8 @@
       "format": "numeric_input",
       "prompt": "Which number completes this number bond? 9 = 2 + 3 + □.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "2 + 3 = 5, so the missing part is 5.",
+      "answer": "4",
+      "workedSolution": "2 + 3 = 5, and 9 − 5 = 4.",
       "hintLadder": {
         "L0": "Start by identifying the total and the known parts.",
         "L1": "Represent the unknown parts with a simple part-whole model.",
@@ -3459,7 +3459,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5"
+        "canonicalAnswer": "4"
       },
       "misconceptionTags": [
         "retrieval_equivalence"
@@ -3557,8 +3557,8 @@
       "format": "numeric_input",
       "prompt": "A whole of 8 is partitioned into three groups. The first group has 1, and the other groups differ by 3. Find the smaller of the last two groups.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "The remaining parts total 7; they are 2 and 5.",
+      "answer": "2",
+      "workedSolution": "The two remaining groups total 7 and differ by 3; they are 2 and 5. The smaller is 2.",
       "hintLadder": {
         "L0": "Start by identifying the total and the known parts.",
         "L1": "Represent the unknown parts with a simple part-whole model.",
@@ -3567,7 +3567,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5"
+        "canonicalAnswer": "2"
       },
       "misconceptionTags": [
         "retrieval_difference"
@@ -3611,8 +3611,8 @@
       "format": "numeric_input",
       "prompt": "How many unordered pairs of positive whole numbers make 8 if the parts are unequal?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "0+8, 1+7, 2+6 and 3+5.",
+      "answer": "3",
+      "workedSolution": "The unequal positive pairs are 1+7, 2+6 and 3+5.",
       "hintLadder": {
         "L0": "Start by identifying the total and the known parts.",
         "L1": "Represent the unknown parts with a simple part-whole model.",
@@ -3621,7 +3621,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4"
+        "canonicalAnswer": "3"
       },
       "misconceptionTags": [
         "retrieval_enumeration"
@@ -3719,8 +3719,8 @@
       "format": "numeric_input",
       "prompt": "Complete a three-part number bond to 10. Two parts are 2 and 5. Find the last part.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "9 − 1 − 3 = 5.",
+      "answer": "3",
+      "workedSolution": "10 − 2 − 5 = 3.",
       "hintLadder": {
         "L0": "Start by identifying the total and the known parts.",
         "L1": "Represent the unknown parts with a simple part-whole model.",
@@ -3729,7 +3729,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5"
+        "canonicalAnswer": "3"
       },
       "misconceptionTags": [
         "retrieval_distinct_parts"
@@ -3773,8 +3773,8 @@
       "format": "numeric_input",
       "prompt": "How many positive pairs make 10 when both parts are at least 4?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "2+7, 3+6 and 4+5.",
+      "answer": "2",
+      "workedSolution": "The pairs are 4+6 and 5+5.",
       "hintLadder": {
         "L0": "Start by identifying the total and the known parts.",
         "L1": "Represent the unknown parts with a simple part-whole model.",
@@ -3783,7 +3783,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3"
+        "canonicalAnswer": "2"
       },
       "misconceptionTags": [
         "retrieval_restricted_pairs"
@@ -3827,8 +3827,8 @@
       "format": "numeric_input",
       "prompt": "A whole of 10 has one part of 4. The two remaining parts differ by 2. Find the smaller remaining part.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "The remaining parts total 7; they are 3 and 4.",
+      "answer": "2",
+      "workedSolution": "The remaining parts total 6 and differ by 2; they are 2 and 4. The smaller is 2.",
       "hintLadder": {
         "L0": "Start by identifying the total and the known parts.",
         "L1": "Represent the unknown parts with a simple part-whole model.",
@@ -3837,7 +3837,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3"
+        "canonicalAnswer": "2"
       },
       "misconceptionTags": [
         "retrieval_difference"
@@ -4314,7 +4314,7 @@
       "prompt": "Two parts make 8. Their difference is 2. Find the smaller part.",
       "options": [],
       "answer": "3",
-      "workedSolution": "9 − 3 = 6; each part is 3.",
+      "workedSolution": "The two parts are 3 and 5; the smaller is 3.",
       "hintLadder": {
         "L0": "Start by identifying the total and the known parts.",
         "L1": "Represent the unknown parts with a simple part-whole model.",
