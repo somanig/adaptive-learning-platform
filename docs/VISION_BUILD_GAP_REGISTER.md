@@ -508,3 +508,14 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 - Exact-head CI pending.
 
 **Boundary:** no production publication changes or live data writes. This is an application policy and test improvement, not a replacement for server-side access controls or Firestore rules.
+
+
+## 10.23 Private-beta feedback capture (PR #47 in progress)
+
+- Adds a header entry point available across workspaces.
+- Captures bounded category, screen, summary, reproduction steps, expected result and actual result.
+- Warns testers not to include real children's or other personal information.
+- Generates a report locally; nothing is automatically transmitted or persisted.
+- Browser test covers report preparation and non-submission disclosure.
+
+**Boundary:** this is a manual feedback handoff, not a hosted ticketing or feedback backend. A build/version identifier and a secure central feedback service remain future work if needed.
