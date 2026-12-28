@@ -32,6 +32,7 @@ import {
   isQuestionEligibleForStudentDelivery,
   toCohortKey,
 } from './questionBankPolicy';
+import { createQuestionBankClientAdapter } from './questionBankClientAdapter';
 
 export type { StudentDeliveredQuestion };
 
@@ -1143,4 +1144,4 @@ export class QuestionRepository {
   }
 }
 
-export const defaultQuestionRepository = new QuestionRepository();
+export const defaultQuestionRepository = new QuestionRepository({ adapter: createQuestionBankClientAdapter() });
