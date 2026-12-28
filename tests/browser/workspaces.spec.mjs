@@ -657,6 +657,7 @@ test.describe('private beta feedback capture', () => {
     const report = dialog.getByLabel('Prepared report');
     await expect(report).toHaveValue(/Category: Usability/);
     await expect(report).toHaveValue(/Summary: The next activity was not clear\./);
+    await expect(report).toHaveValue(/Build ID: (not supplied by this build|[A-Za-z0-9._-]+)/);
     await expect(dialog.getByRole('button', { name: 'Copy report' })).toBeVisible();
     await expect(dialog.getByText(/Nothing is submitted or stored by the app/)).toBeVisible();
   });
