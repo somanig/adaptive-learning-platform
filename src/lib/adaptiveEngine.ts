@@ -516,8 +516,6 @@ export async function restoreDiagnosticItems(
 
     const page = await repository.retrievePublishedQuestions({
       objectiveId: ref.objectiveId,
-      level,
-      pathway,
       limit: 100,
     });
     const question = page.items.find(
