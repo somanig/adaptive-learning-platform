@@ -139,41 +139,36 @@ export const DiagnosticFlow: React.FC<DiagnosticFlowProps> = ({
   const didMountIndex = useRef(false);
 
   useEffect(() => {
+    if (!pausedSession) return;
     let active = true;
-    if (pausedSession) {
-      if (!pausedSession.diagnosticTaskRefs?.length) {
-        setRestoreError('This saved activity is from an older version and cannot be restored exactly. You can safely start a fresh activity.');
-        setIsRestoringSession(false);
-        return () => { active = false; };
-      }
-      setIsRestoringSession(true);
-      void restoreDiagnosticItems(
-        pausedSession.diagnosticTaskRefs,
-        level,
-        pathway,
-        repository,
-      ).then((restored) => {
-        if (!active) return;
-        if (!restored || pausedSession.currentIndex >= restored.length) {
-          setRestoreError('The exact saved questions are no longer available. You can safely start a fresh activity.');
-          setTasks([]);
-        } else {
-          setTasks(restored);
-          setRestoreError(null);
-        }
-        setIsRestoringSession(false);
-      }).catch(() => {
-        if (!active) return;
-        setRestoreError('We could not restore this saved activity. You can safely start a fresh activity.');
-        setIsRestoringSession(false);
-      });
-    } else {
-      setTasks(initialTasks);
+    if (!pausedSession.diagnosticTaskRefs?.length) {
+      setRestoreError('This saved activity is from an older version and cannot be restored exactly. You can safely start a fresh activity.');
       setIsRestoringSession(false);
-      setRestoreError(null);
+      return () => { active = false; };
     }
+    setIsRestoringSession(true);
+    void restoreDiagnosticItems(
+      pausedSession.diagnosticTaskRefs,
+      level,
+      pathway,
+      repository,
+    ).then((restored) => {
+      if (!active) return;
+      if (!restored || pausedSession.currentIndex >= restored.length) {
+        setRestoreError('The exact saved questions are no longer available. You can safely start a fresh activity.');
+        setTasks([]);
+      } else {
+        setTasks(restored);
+        setRestoreError(null);
+      }
+      setIsRestoringSession(false);
+    }).catch(() => {
+      if (!active) return;
+      setRestoreError('We could not restore this saved activity. You can safely start a fresh activity.');
+      setIsRestoringSession(false);
+    });
     return () => { active = false; };
-  }, [pausedSession?.sessionId, initialTasks, level, pathway, repository]);
+  }, [pausedSession?.sessionId, level, pathway, repository]);
 
   useEffect(() => {
     if (pausedSession || index > 0) return;
