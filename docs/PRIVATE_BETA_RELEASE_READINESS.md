@@ -172,3 +172,6 @@ The local feedback report now includes `VITE_BUILD_ID` when configured and the e
 A dedicated Firestore Emulator test suite exercises the checked-in rules without connecting to the configured Firebase project or changing remote data. It seeds synthetic records with rules disabled inside the emulator, then tests unauthenticated denial, owner isolation for learner/progress/session records, prevention of client-side role escalation, published/active/non-quarantined public question access, constrained public list queries, reviewer-only confidential access and client immutability of question-bank records.
 
 Cloud CI installs the emulator test tooling temporarily, starts only the local Firestore Emulator under a demo project ID, and runs the suite. This is an automated rules regression check; it does not deploy rules, prove production Firebase configuration, or replace a separate review of role assignment and server endpoint authorization.
+
+
+**CI build isolation:** CI now uses a clearly named dummy staging Firebase configuration for production-mode Vite builds. It does not connect to or create a Firebase project. This keeps automated build/browser verification separate from the development project and any future real staging project.
