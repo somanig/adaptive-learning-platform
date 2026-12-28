@@ -352,3 +352,9 @@ Added 800 unpublished P1 division concept drafts for equal sharing and grouping 
 
 
 P6 is now the priority before lower-primary question authoring. The 23 official-syllabus-aligned P6 taxonomy microtopics (14 Standard, 9 Foundation) have an 18,400-draft target at 800 per microtopic. One microtopic, P6 Standard fraction division, has 800 unpublished drafts. Focused deterministic checks passed; full repository validation, schema integration, semantic duplicate review, independent teacher/curriculum/hint review and publication approval remain outstanding. P6 drafts are not eligible for student delivery. Cross-grade draft count: 13,200; published/eligible catalogue remains 43. Private beta remains no-go until release and content safety gates pass.
+
+
+## 25. P6 content checkpoint — 28 December 2026, 20:10 SGT
+
+
+P6 now has 5,600 unpublished drafts across seven of 23 official-syllabus-aligned microtopics. Six newly completed P6 Standard banks cover ratio notation/equivalence, ratio sharing, ratio relationships, reverse percentage, percentage change and algebra unknowns (800 each). Focused deterministic validation passed. The remaining 16 P6 microtopics, repository validation/schema integration, semantic duplicate review, independent educator review and content approval remain outstanding. Cross-grade draft count is 18,000; eligible published baseline remains 43. No draft bank is cleared for student delivery; private beta remains no-go.
