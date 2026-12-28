@@ -150,6 +150,7 @@ function makeObjective(topicId: string, questions: DraftQuestion[]): LearningObj
     title: topic.title,
     level: topic.grade,
     pathway: topic.pathway,
+    prerequisites: [],
     topic: topic.parentTopic,
     subtopic: topic.title,
     knowledgeComponents: focus,
