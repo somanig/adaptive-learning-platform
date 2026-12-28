@@ -68,8 +68,14 @@ for (const file of collectJsonFiles(ROOT)) {
     if (!normalizedPrompt || seenPrompts.has(normalizedPrompt)) fail(file, `Duplicate or empty prompt: ${question.questionId}.`);
     seenPrompts.add(normalizedPrompt);
     if (!question.answer || !question.workedSolution || !question.format) fail(file, `Missing answer, worked solution or format on ${question.questionId}.`);
-    if (!question.evaluator || question.evaluator.type !== 'deterministic_numeric' || question.evaluator.canonicalAnswer !== String(question.answer)) {
-      fail(file, `Deterministic numeric evaluator mismatch on ${question.questionId}.`);
+    const expectedEvaluatorType = question.format === 'single_choice' ? 'exact_choice' : 'deterministic_numeric';
+    if (!question.evaluator || question.evaluator.type !== expectedEvaluatorType || question.evaluator.canonicalAnswer !== String(question.answer)) {
+      fail(file, `Evaluator mismatch on ${question.questionId}; expected ${expectedEvaluatorType}.`);
+    }
+    if (question.format === 'single_choice' &&
+        (!Array.isArray(question.options) || question.options.length < 2 ||
+         !question.options.some((option: { id: string }) => option.id === String(question.answer)))) {
+      fail(file, `Choice options do not contain the correct option for ${question.questionId}.`);
     }
     for (const hintLevel of ['L0', 'L1', 'L2', 'L3']) {
       if (typeof question.hintLadder?.[hintLevel] !== 'string' || !question.hintLadder[hintLevel].trim()) {
