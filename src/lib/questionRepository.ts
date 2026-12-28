@@ -117,6 +117,8 @@ export interface StudentAnswerEvaluationOutput {
   normalizedValue: string;
   feedback: string;
   misconceptionCode: string;
+  /** Server-derived task mappings; never rendered in student-facing copy. */
+  resolvesMisconceptionCodes: string[];
   tutorNote: string;
   workingSummary: string;
   keyTakeaway: string;
@@ -615,6 +617,7 @@ export function createHttpQuestionBankAdapter(
         normalizedValue: '',
         feedback,
         misconceptionCode: '',
+        resolvesMisconceptionCodes: [],
         tutorNote: '',
         workingSummary: '',
         keyTakeaway: '',
@@ -654,6 +657,7 @@ export function createHttpQuestionBankAdapter(
               normalizedValue: '',
               feedback: msg,
               misconceptionCode: '',
+              resolvesMisconceptionCodes: [],
               tutorNote: '',
               workingSummary: '',
               keyTakeaway: '',
@@ -688,6 +692,9 @@ export function createHttpQuestionBankAdapter(
           normalizedValue: body.normalizedValue,
           feedback: body.feedback,
           misconceptionCode: body.misconceptionCode,
+          resolvesMisconceptionCodes: Array.isArray(body.resolvesMisconceptionCodes)
+            ? body.resolvesMisconceptionCodes.filter((code): code is string => typeof code === 'string').slice(0, 8)
+            : [],
           tutorNote: body.tutorNote,
           workingSummary: body.workingSummary,
           keyTakeaway: body.keyTakeaway,
