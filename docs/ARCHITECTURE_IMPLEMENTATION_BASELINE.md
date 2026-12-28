@@ -111,3 +111,10 @@ The merged PR #61 provides Firestore Emulator rules regression coverage. This is
 3. Ensure learner evidence, misconception resolution and SLP transitions are server-authoritative and task-provenanced.
 4. Complete a route-by-route auth/role/ownership matrix and negative tests for cross-user access.
 5. Retain Firebase/Firestore as the working synthetic-data implementation direction; do not treat it as a final production architecture until the WS01 addendum and WS05/08/09/10 impacts are resolved.
+
+
+### Cloud browser test environment — 29 December 2026
+
+GitHub Actions is the authoritative shared cloud browser-test environment. The repository already contains `playwright.config.mjs` and `tests/browser/workspaces.spec.mjs`; `.github/workflows/cloud-ci.yml` installs Playwright 1.58.2 and Chromium on an Ubuntu runner. This does not install Chromium inside ChatGPT or Google AI Studio. Both can inspect the shared repository and GitHub Actions results, while browser execution occurs on the GitHub runner.
+
+The latest observed main-branch run (#884, commit `74852a7`) passed typecheck and 56 verification checks but failed before build/browser setup. The logged cause was a validator/catalog field mismatch: draft batches use `microTopicId` matching catalog `key`, while the validator incorrectly indexed `topic.id`. A correction is on branch `fix/cloud-ci-topic-key-validation`; browser execution remains unverified pending a successful rerun.
