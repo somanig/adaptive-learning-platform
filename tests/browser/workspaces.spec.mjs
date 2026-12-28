@@ -181,13 +181,35 @@ test.describe('diagnostic to provisional SLP and next activity', () => {
 
       const numericInput = form.locator('#diag-input');
       const fractionNumerator = form.locator('#diag-num');
+      const genericInputs = form.locator('input:not([type="hidden"])');
       if (await numericInput.count()) {
         await numericInput.fill('1');
       } else if (await fractionNumerator.count()) {
         await fractionNumerator.fill('1');
         await form.locator('#diag-den').fill('2');
+      } else if (await genericInputs.count()) {
+        await genericInputs.first().fill('1');
       } else {
-        await form.locator('button[type="button"]').first().click();
+        const optionButtons = form.getByRole('button').filter({
+          hasNotText: /Continue|Finish & start learning|Not sure yet|Pause/,
+        });
+        if (await optionButtons.count()) {
+          await optionButtons.first().click();
+        } else {
+          const details = await form.evaluate((element) => ({
+            text: element.innerText,
+            inputs: Array.from(element.querySelectorAll('input')).map((input) => ({
+              type: input.type,
+              id: input.id,
+              ariaLabel: input.getAttribute('aria-label'),
+            })),
+            buttons: Array.from(element.querySelectorAll('button')).map((button) => ({
+              type: button.type,
+              text: button.innerText,
+            })),
+          }));
+          throw new Error(`Diagnostic question has no supported answer control: ${JSON.stringify(details)}`);
+        }
       }
 
       await form.getByRole('button', { name: /Continue|Finish & start learning/ }).click();
