@@ -98,7 +98,6 @@ for (const file of filesToValidate) {
     } else {
       seenPrompts.set(normalizedPrompt, { file, questionId: question.questionId });
     }
-    seenPrompts.add(promptScopeKey);
     if (!question.answer || !question.workedSolution || !question.format) fail(file, `Missing answer, worked solution or format on ${question.questionId}.`);
     const expectedEvaluatorType = question.format === 'single_choice' ? 'exact_choice' : question.format === 'fraction_input' ? 'deterministic_fraction' : 'deterministic_numeric';
     if (!question.evaluator || question.evaluator.type !== expectedEvaluatorType || question.evaluator.canonicalAnswer !== String(question.answer)) {
