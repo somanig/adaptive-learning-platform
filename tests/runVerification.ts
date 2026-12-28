@@ -216,6 +216,59 @@ test('slp: single correct diagnostic does not mark demonstrated_independently', 
   });
   assert.notEqual(p.status, 'demonstrated_independently');
   assert.equal(p.status, 'evidence_gathering');
+  assert.equal(p.guidedTotal, 0);
+  assert.equal(p.guidedCorrect, 0);
+  assert.equal(p.independentTotal, 0);
+});
+
+test('slp: repeated diagnostic observations remain provisional and do not count as guided practice', () => {
+  let p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p1_number_bonds_10',
+    mode: 'diagnostic',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'grp_diag_a',
+  });
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p1_number_bonds_10',
+    mode: 'diagnostic',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'grp_diag_b',
+  });
+  const criteria = evaluateEvidenceCriteria(p);
+  assert.equal(p.status, 'evidence_gathering');
+  assert.equal(p.guidedTotal, 0);
+  assert.equal(p.guidedCorrect, 0);
+  assert.equal(p.independentTotal, 0);
+  assert.equal(criteria.coverageMet, false);
+  assert.equal(criteria.varietyMet, false);
+});
+
+test('slp: diagnostic plus one independent response does not satisfy evidence variety', () => {
+  let p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p1_number_bonds_10',
+    mode: 'diagnostic',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'grp_diag_only',
+  });
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p1_number_bonds_10',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'grp_independent_only',
+  });
+  const criteria = evaluateEvidenceCriteria(p);
+  assert.equal(p.guidedTotal, 0);
+  assert.equal(p.independentTotal, 1);
+  assert.equal(criteria.varietyMet, false);
+  assert.notEqual(p.status, 'demonstrated_independently');
 });
 
 test('slp: skip and invalid format never count as failure or inflate attempts', () => {
