@@ -713,3 +713,9 @@ P1 `sg-math-p1-div-share` now has 800 unpublished drafts across ten levels and f
 
 
 The user has prioritised P6 Standard and Foundation before lower-primary continuation. Current MOE October 2025 syllabus applies to P6 from 2026. Platform taxonomy has 23 official-syllabus-aligned P6 microtopics (14 Standard, 9 Foundation); target is 800 per microtopic = 18,400 drafts. One is complete: `p6s-fraction-division`, 800 unpublished drafts. Focused checks passed for 80 per level, 20 per purpose, unique prompts, deterministic answers/evaluators, reciprocal-choice keys and proper-fraction operand scope. Full Bun validation, semantic duplicate review and independent curriculum/mathematics/hint review remain gaps. Full P6 coverage map: `docs/P6_QUESTION_BANK_RESEARCH_AND_COVERAGE_MAP.md`. Cross-grade draft count 13,200; eligible published count remains 43.
+
+
+## 10.41 P6 Standard ratios, percentages and algebra draft completion — 28 December 2026, 20:10 SGT
+
+
+Six additional P6 Standard microtopics now each have 800 unpublished drafts: ratio notation/equivalence, ratio sharing, ratio relationships, reverse percentage, percentage change and algebra unknowns. Together with fraction division, 7/23 P6 microtopics are complete (5,600); 16 remain. Focused validation passed for all level files and topic-specific deterministic checks. Full repository validation, cross-topic semantic duplicate review, educator curriculum/mathematics review and hint-leak review remain open. P6 coverage map: `docs/P6_QUESTION_BANK_RESEARCH_AND_COVERAGE_MAP.md`. All-grade draft count is 18,000; eligible published count remains 43.
