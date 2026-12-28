@@ -601,7 +601,7 @@
       ],
       "representation": "Selects a correct bond among close distractors.",
       "evaluator": {
-        "type": "deterministic_numeric",
+        "type": "exact_choice",
         "canonicalAnswer": "b",
         "acceptedEquivalentAnswers": []
       },
@@ -1054,7 +1054,7 @@
       "representation": "number bond",
       "distinctnessNote": "Whole identification.",
       "evaluator": {
-        "type": "deterministic_numeric",
+        "type": "exact_choice",
         "canonicalAnswer": "b",
         "acceptedEquivalentAnswers": []
       },
@@ -1507,7 +1507,7 @@
       "representation": "equation choice",
       "distinctnessNote": "Recognises subtraction relationship.",
       "evaluator": {
-        "type": "deterministic_numeric",
+        "type": "exact_choice",
         "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": []
       },
