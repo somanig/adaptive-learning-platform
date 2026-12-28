@@ -489,3 +489,15 @@ The new product roadmap prioritises five phases: adaptive learning loop; learnin
 | Architecture and roadmap | Added Product Improvement Roadmap v1.0 and Architecture Implementation Baseline; Master Development Roadmap v1.3 and this register updated. | Documentation baseline established; formal WS01 architecture addendum remains open. |
 
 **Remaining security boundary:** the public deterministic evaluation endpoint still accepts caller-supplied candidate codes, and learner-state updates are not yet fully server-authoritative. Opaque indexes and browser tests do not resolve these issues. No real learner data or production services were used.
+
+## 10.18 Workspace governance and question-publication contract verification (in progress)
+
+**PR #37 — Parent workspace:** browser journey for evidence-aware guardian summary, observed evidence map, topic progress and synthetic consent revoke/restore. Typecheck, verification suite and build passed; browser checks running. No production guardian identity or consent persistence claim.
+
+**PR #38 — Reviewer workspace:** browser journey for official source registry, lifecycle review safeguards, no-MOE-approval-claim check, review acknowledgement and Question Bank Control Centre navigation. Typecheck, verification suite and build passed; browser checks running. UI copy does not prove enforced author/approver separation or immutable audit storage.
+
+**PR #39 — Admin workspace:** browser journey for no-self-rating, simulated-AI and no-MOE-approval safe defaults; RBAC/audit/provenance views; traceability and safety guardrail navigation. Typecheck, verification suite and build passed; browser checks running. Does not prove backend-enforced RBAC or live safety efficacy.
+
+**PR #40 — Question publication contract:** adds direct tests for active/published requirements, quarantine and legacy-ID blocking, human-review distinction and lifecycle-to-publication mapping. CI pending.
+
+All tests use synthetic/demo state. Exact-head CI must pass before merge. No live Firestore writes, real learner data, production deployment or rules deployment.
