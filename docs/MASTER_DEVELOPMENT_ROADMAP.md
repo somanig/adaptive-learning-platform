@@ -512,3 +512,11 @@ The first PR workflow run (#885, head `d74cf951`) exposed a second issue in the 
 - Investigation of all nine P6 Algebra Simplify difficulty batches found repeated prompt text across multiple levels (for example, level 01 vs level 04, level 02 vs level 05, and level 03 vs level 09). This is a real content-quality/calibration defect, not a validator wording problem.
 - Do not weaken or scope away the global duplicate-prompt check just to make CI green. The affected question batches need genuine varied prompts and mathematically correct answers/options/solutions consistent with their target difficulty.
 - Next work: audit all draft batches for cross-level prompt duplication, remediate repeated question variants with mathematically validated content, then rerun the complete cloud pipeline. Browser/Firestore checks remain unexecuted because the draft validation step fails first.
+
+
+### P6 Algebra Simplify duplicate-prompt remediation — 29 Dec 2026
+- Audited all nine P6 Algebra Simplify draft levels (720 questions) after cloud CI run #933 surfaced a cross-level duplicate prompt.
+- Reworded repeated prompt variants in levels 04–09 while preserving each item’s existing answer choices, answer key, worked solution, purpose, and curriculum mapping. The revised prompts retain the same mathematical task and use clearer alternative question framing; this is a wording-level remediation, not evidence that the underlying skill progression is fully calibrated.
+- Re-fetched all nine files from the PR branch and independently normalized their prompt text: **0 duplicate prompts across 720 questions**.
+- This focused audit does not establish repository-wide uniqueness across the other 230 draft files. Continue with the cloud validator, then broaden the content audit and review difficulty progression, answer correctness, distractor quality, and hint leakage before publication.
+- Status: prompt uniqueness verified for P6 Algebra Simplify levels 01–09; mathematical correctness and progression still require automated/content checks. Do not mark these drafts as published or human-reviewed.
