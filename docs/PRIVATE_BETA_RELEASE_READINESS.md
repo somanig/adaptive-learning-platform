@@ -340,3 +340,9 @@ A further 800 unpublished draft questions have been added for P1 two-digit addit
 
 
 Added 1,600 unpublished P1 drafts for mental two-digit calculation and multiplication as equal groups. Focused deterministic checks passed for per-level/purpose counts, unique normalized prompts, arithmetic/evaluator agreement, no-renaming compliance and multiplication products within 40. The P1 draft corpus is now 11,200 across 14 microtopics and 140 level files. The taxonomy has 134 entries with a dynamic 107,200-slot estimate. The 43-question published/eligible baseline is unchanged. Repository Bun validation, semantic near-duplicate review, independent human curriculum/mathematics review and publication approval remain outstanding. All drafts remain unavailable for student delivery; private beta remains no-go.
+
+
+## 23. P1 division concepts batch update — 28 December 2026, 18:45 SGT
+
+
+Added 800 unpublished P1 division concept drafts for equal sharing and grouping within 20. Focused deterministic checks passed for per-level/purpose counts, unique normalized prompts, answer/evaluator consistency and multiplication-check option keys. Repository Bun validation, semantic review and independent human approval remain outstanding. The P1 draft corpus is now 12,000 across 15 microtopics/150 level files; the 43-question published/eligible baseline is unchanged. No draft content is cleared for student delivery.
