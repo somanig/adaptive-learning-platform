@@ -553,3 +553,30 @@ test.describe('targeted misconception re-check propagation', () => {
     expect(submittedCandidates[1]).toContain(misconceptionCode);
   });
 });
+
+
+test.describe('reviewer content-governance journey', () => {
+  test('reviewer can inspect lifecycle safeguards and open question-bank controls', async ({ page }) => {
+    await page.goto('/');
+    const navigation = page.getByRole('navigation', { name: 'Workspace selector' });
+    await navigation.getByRole('button', { name: 'Reviewer', exact: true }).click();
+
+    await expect(page.getByRole('heading', { name: 'Curriculum Review & Authoring', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Official Source Registry', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Record lifecycle review decision', exact: true })).toBeVisible();
+    await expect(page.getByText(/Author .* ≠ Approver rule applies in production governance/)).toBeVisible();
+
+    const noApprovalClaim = page.getByRole('checkbox', { name: 'Verified no MOE approval claim' });
+    await expect(noApprovalClaim).toBeChecked();
+    await expect(page.getByRole('checkbox', { name: 'Flag misconception wording for check' })).toBeVisible();
+
+    const rationale = page.getByPlaceholder('Document hint clarity, evaluator accuracy, and synthetic content safety notes...');
+    await rationale.fill('Synthetic reviewer journey: confirm wording and evaluator clarity.');
+    await page.getByRole('button', { name: 'Save review decision', exact: true }).click();
+    await expect(page.getByText('Decision logged to audit trail', { exact: true })).toBeVisible();
+
+    await page.getByRole('tab', { name: 'Question bank admin' }).click();
+    await expect(page.getByRole('heading', { name: 'Question Bank Control Centre', exact: true })).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Search question bank records' })).toBeVisible();
+  });
+});
