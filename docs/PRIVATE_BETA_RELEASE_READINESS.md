@@ -160,3 +160,6 @@ The product is **not production-ready for real children** until independent priv
 
 
 **Client restoration guard (PR #46):** the client now ignores cloud sessions whose type, stage and status are not a recognised combination. Diagnostic sessions can restore only diagnostic stages; lesson sessions can restore only lesson stages. Pure validation tests cover valid and invalid combinations. This is a defensive guard, not proof of cross-device Firestore persistence.
+
+
+**Identity minimisation (PR #50):** the synthetic learner alias is a fixed non-identifying label and is never derived from a sign-in provider's display name. The authentication account still retains only the account metadata needed for sign-in; a broader privacy review remains required.
