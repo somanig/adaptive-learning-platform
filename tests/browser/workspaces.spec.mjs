@@ -113,3 +113,155 @@ test.describe('student learning journey and session recovery', () => {
     await expect(page.getByRole('button', { name: 'Start activity' })).toBeVisible();
   });
 });
+
+
+test.describe('diagnostic to provisional SLP and next activity', () => {
+  test('fresh synthetic learner completes diagnostic, records non-independent evidence and receives an evidence-led next activity', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('navigation', { name: 'Workspace selector' })
+      .getByRole('button', { name: 'Student', exact: true }).click();
+
+    await page.locator('select').first().selectOption('demo_mei_p3');
+    await expect.poll(async () => page.evaluate(() => {
+      const state = JSON.parse(localStorage.getItem('mwa_sg_math_demo_state_v2') || '{}');
+      return state.selectedLearnerId;
+    })).toBe('demo_mei_p3');
+
+    // Reset this synthetic profile only, so the test proves the first diagnostic-to-SLP path.
+    await page.evaluate(() => {
+      const key = 'mwa_sg_math_demo_state_v2';
+      const state = JSON.parse(localStorage.getItem(key) || '{}');
+      const learner = state.learners?.find((item) => item.profileId === 'demo_mei_p3');
+      if (!learner) throw new Error('Synthetic P3 learner was not found');
+      learner.hasCompletedInitialSampling = false;
+      learner.progress = {};
+      learner.attempts = [];
+      learner.studentResponses = [];
+      learner.responseEvents = [];
+      learner.evaluationResults = [];
+      learner.evidenceRecords = [];
+      learner.evidenceInterpretations = [];
+      state.pausedSessions = [];
+      localStorage.setItem(key, JSON.stringify(state));
+    });
+    // Register before reload so no earlier preload can cache remote question data.
+    await page.route('**/api/question-bank/public**', (route) => route.abort());
+    await page.reload();
+
+    await expect(page.getByRole('button', { name: 'Try warm-up questions' })).toBeVisible();
+
+    // The answer evaluator below is a test fixture; neither service is live.
+    let evaluationCalls = 0;
+    await page.route('**/api/question-bank/evaluate', async (route) => {
+      const request = route.request().postDataJSON();
+      evaluationCalls += 1;
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          outcome: 'correct',
+          verified: true,
+          score: 1,
+          normalizedValue: request.rawInput,
+          feedback: 'Correct — synthetic evaluation fixture.',
+          misconceptionCode: '',
+          tutorNote: 'The response is recorded for this synthetic test.',
+          workingSummary: 'A synthetic diagnostic response was evaluated.',
+          keyTakeaway: 'Diagnostic evidence remains provisional.',
+          correctOptionId: null,
+          evaluatorVersion: 'synthetic-e2e-fixture-v1',
+          source: 'injected_store',
+        }),
+      });
+    });
+
+    await page.getByRole('button', { name: 'Try warm-up questions' }).click();
+    await expect(page.locator('form:visible').first()).toBeVisible();
+
+    for (let index = 0; index < 8; index += 1) {
+      const form = page.locator('form:visible').first();
+      if (await page.locator('form:visible').count() === 0) break;
+
+      const numericInput = form.locator('#diag-input:visible');
+      const fractionNumerator = form.locator('#diag-num:visible');
+      const genericInputs = form.locator('input:visible:not([type="hidden"])');
+      if (await numericInput.isVisible().catch(() => false)) {
+        await numericInput.fill('1');
+      } else if (await fractionNumerator.isVisible().catch(() => false)) {
+        await fractionNumerator.fill('1');
+        await form.locator('#diag-den:visible').fill('2');
+      } else if (await genericInputs.first().isVisible().catch(() => false)) {
+        await genericInputs.first().fill('1');
+      } else {
+        const optionButtons = form.getByRole('button').filter({
+          hasNotText: /Continue|Finish & start learning|Not sure yet|Pause/,
+        });
+        const visibleOption = optionButtons.first();
+        if (await visibleOption.isVisible().catch(() => false)) {
+          await visibleOption.click();
+        } else {
+          await expect.poll(async () => ({
+            numeric: await numericInput.isVisible().catch(() => false),
+            fraction: await fractionNumerator.isVisible().catch(() => false),
+            generic: await genericInputs.first().isVisible().catch(() => false),
+            option: await visibleOption.isVisible().catch(() => false),
+          }), { timeout: 5000 }).not.toEqual({
+            numeric: false, fraction: false, generic: false, option: false,
+          });
+          if (await numericInput.isVisible().catch(() => false)) {
+            await numericInput.fill('1');
+          } else if (await fractionNumerator.isVisible().catch(() => false)) {
+            await fractionNumerator.fill('1');
+            await form.locator('#diag-den:visible').fill('2');
+          } else if (await genericInputs.first().isVisible().catch(() => false)) {
+            await genericInputs.first().fill('1');
+          } else {
+            await visibleOption.click();
+          }
+        }
+      }
+
+      await form.getByRole('button', { name: /Continue|Finish & start learning/ }).click();
+    }
+
+    await expect(page.locator('form:visible')).toHaveCount(0);
+    await page.getByRole('tablist', { name: 'Student workspace views' })
+      .getByRole('tab', { name: 'Home', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Try warm-up questions' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Start activity' })).toBeVisible();
+    expect(evaluationCalls).toBeGreaterThan(0);
+
+    await expect.poll(async () => page.evaluate(() => {
+      const state = JSON.parse(localStorage.getItem('mwa_sg_math_demo_state_v2') || '{}');
+      const learner = state.learners?.find((item) => item.profileId === 'demo_mei_p3');
+      return learner?.attempts?.filter((attempt) => attempt.mode === 'diagnostic').length ?? 0;
+    })).toBeGreaterThan(0);
+
+    const state = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem('mwa_sg_math_demo_state_v2') || '{}'),
+    );
+    const learner = state.learners.find((item) => item.profileId === 'demo_mei_p3');
+    expect(learner.hasCompletedInitialSampling).toBe(true);
+
+    const diagnosticAttempts = learner.attempts.filter((attempt) => attempt.mode === 'diagnostic');
+    expect(diagnosticAttempts.length).toBeGreaterThan(0);
+    expect(diagnosticAttempts.every((attempt) => attempt.correct === true)).toBe(true);
+    expect(diagnosticAttempts.every((attempt) => attempt.independenceFlag === false)).toBe(true);
+
+    const sampledProgress = Object.values(learner.progress).filter((progress) => progress.attempts > 0);
+    expect(sampledProgress.length).toBeGreaterThan(0);
+    expect(sampledProgress.every((progress) => progress.status === 'evidence_gathering')).toBe(true);
+    expect(sampledProgress.every((progress) => progress.independentTotal === 0)).toBe(true);
+
+    const recommendationHeadline = await page.locator('h1').first().innerText();
+    expect(recommendationHeadline).toMatch(/^Continue (Area and Perimeter of Rectangles|Equivalent Fractions)$/);
+    const recommendedTitle = recommendationHeadline.replace(/^Continue /, '');
+    const recommendedObjectiveId = recommendedTitle === 'Area and Perimeter of Rectangles'
+      ? 'p3_area_perimeter'
+      : 'p3_equiv_fractions';
+    expect(learner.progress[recommendedObjectiveId]?.status).toBe('evidence_gathering');
+
+    await page.getByRole('button', { name: 'Start activity' }).click();
+    await expect(page.getByRole('heading', { name: recommendedTitle, exact: true })).toBeVisible();
+  });
+});
