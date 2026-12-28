@@ -36,6 +36,9 @@ export function resolveFirebaseClientConfig<T extends Record<string, string>>(
     throw new Error('VITE_APP_ENV must be development, staging or production.');
   }
   const environment = rawEnvironment as AppRuntimeEnvironment;
+  if (env.MODE === 'production' && environment === 'development') {
+    throw new Error('Production Vite builds must explicitly set VITE_APP_ENV to staging or production.');
+  }
 
   const hasAnyOverride = REQUIRED_CLIENT_CONFIG_KEYS.some((key) => Boolean(env[key]?.trim()));
   if (environment === 'development' && !hasAnyOverride) {
