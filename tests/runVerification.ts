@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { CURRICULUM_OBJECTIVES } from '../server/data/curriculum';
+import { QuestionBankRepository, type QuestionBankBackingStore } from '../server/lib/questionBankRepository';
+import { getServerStaticFallbackCorpus } from '../server/lib/questionBankStaticFallback';
 import {
   MOE_COHORTS,
   MOE_SYLLABUS_TOPICS,
@@ -283,6 +285,74 @@ test('question evaluation: carries only explicit task-mapped misconception reche
   assert.deepEqual(result.resolvedMisconceptionIndexes, [0, 1]);
 });
 
+test('server question-bank evaluation: only a correct mapped independent task returns opaque matching indexes', async () => {
+  const corpus = getServerStaticFallbackCorpus();
+  const independent = corpus.publicRecords.find((record) => {
+    const confidential = corpus.confidentialById.get(record.questionId);
+    return record.purpose === 'independent_check' && Boolean(confidential?.misconceptionIds.length);
+  });
+  assert.ok(independent, 'Expected a synthetic independent-check task with a misconception mapping');
+  const confidential = corpus.confidentialById.get(independent.questionId);
+  assert.ok(confidential);
+  const mappedCode = confidential.misconceptionIds[0];
+  const unrelatedCode = 'synthetic_unrelated_hypothesis';
+
+  const store = {
+    sourceKind: 'injected_store' as const,
+    getPublicById: async (id: string) => corpus.publicById.get(id) ?? null,
+    getConfidentialById: async (id: string) => corpus.confidentialById.get(id) ?? null,
+  } as unknown as QuestionBankBackingStore;
+  const repository = new QuestionBankRepository({ store });
+
+  const matched = await repository.evaluateQuestionSubmission({
+    questionId: independent.questionId,
+    rawInput: confidential.evaluator.canonicalAnswer,
+    isSkipped: false,
+    misconceptionCodesToRecheck: [mappedCode, unrelatedCode],
+  });
+  assert.ok(matched);
+  assert.equal(matched.outcome, 'correct');
+  assert.deepEqual(matched.resolvedMisconceptionIndexes, [0]);
+  assert.equal(Object.hasOwn(matched, 'resolvedMisconceptionCodes'), false);
+
+  const incorrect = await repository.evaluateQuestionSubmission({
+    questionId: independent.questionId,
+    rawInput: '__deliberately_incorrect_synthetic_response__',
+    isSkipped: false,
+    misconceptionCodesToRecheck: [mappedCode],
+  });
+  assert.ok(incorrect);
+  assert.notEqual(incorrect.outcome, 'correct');
+  assert.deepEqual(incorrect.resolvedMisconceptionIndexes, []);
+
+  const skipped = await repository.evaluateQuestionSubmission({
+    questionId: independent.questionId,
+    rawInput: '',
+    isSkipped: true,
+    misconceptionCodesToRecheck: [mappedCode],
+  });
+  assert.ok(skipped);
+  assert.equal(skipped.outcome, 'skipped');
+  assert.deepEqual(skipped.resolvedMisconceptionIndexes, []);
+
+  const guided = corpus.publicRecords.find((record) => {
+    const mapped = corpus.confidentialById.get(record.questionId);
+    return record.purpose === 'guided_practice' && Boolean(mapped?.misconceptionIds.length);
+  });
+  assert.ok(guided, 'Expected a synthetic guided-practice task with a misconception mapping');
+  const guidedConfidential = corpus.confidentialById.get(guided.questionId);
+  assert.ok(guidedConfidential);
+  const guidedResult = await repository.evaluateQuestionSubmission({
+    questionId: guided.questionId,
+    rawInput: guidedConfidential.evaluator.canonicalAnswer,
+    isSkipped: false,
+    misconceptionCodesToRecheck: guidedConfidential.misconceptionIds,
+  });
+  assert.ok(guidedResult);
+  assert.equal(guidedResult.outcome, 'correct');
+  assert.deepEqual(guidedResult.resolvedMisconceptionIndexes, []);
+});
+
 test('slp: unrelated independent success does not clear a misconception hypothesis; explicit re-check can', () => {
   let p = updateObjectiveLearningState({
     existing: undefined,
@@ -316,6 +386,70 @@ test('slp: unrelated independent success does not clear a misconception hypothes
     evidenceGroupId: 'targeted_misconception_recheck',
   });
   assert.deepEqual(p.misconceptionTags, []);
+  assert.equal(p.criteria.noUnresolvedContradiction, true);
+});
+
+test('slp: longitudinal misconception re-check journey keeps evidence types separate', () => {
+  const misconception = 'fraction_denominator_addition';
+  let p = updateObjectiveLearningState({
+    existing: undefined,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'guided',
+    correct: false,
+    hintsUsed: 0,
+    misconceptionCode: misconception,
+    evidenceGroupId: 'longitudinal_observation',
+  });
+  assert.deepEqual(p.misconceptionTags, [misconception]);
+
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'guided',
+    correct: true,
+    hintsUsed: 1,
+    maxHintLevel: 1,
+    evidenceGroupId: 'longitudinal_supported_practice',
+  });
+  assert.deepEqual(p.misconceptionTags, [misconception]);
+  assert.equal(p.independentTotal, 0);
+
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'independent',
+    correct: true,
+    hintsUsed: 0,
+    resolvesMisconceptionCodes: [misconception],
+    evidenceGroupId: 'longitudinal_independent_recheck',
+  });
+  assert.deepEqual(p.misconceptionTags, []);
+  assert.equal(p.criteria.noUnresolvedContradiction, true);
+  assert.equal(p.independentTotal, 1);
+
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'transfer',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'longitudinal_transfer',
+  });
+  assert.equal(p.transferTotal, 1);
+  assert.equal(p.independentTotal, 1);
+
+  p = updateObjectiveLearningState({
+    existing: p,
+    objectiveId: 'p4_equiv_fractions',
+    mode: 'retention',
+    correct: true,
+    hintsUsed: 0,
+    evidenceGroupId: 'longitudinal_retention',
+  });
+  assert.equal(p.retentionTotal, 1);
+  assert.equal(p.transferTotal, 1);
+  assert.equal(p.independentTotal, 1);
+  assert.equal(p.distinctEvidenceGroups, 5);
   assert.equal(p.criteria.noUnresolvedContradiction, true);
 });
 
