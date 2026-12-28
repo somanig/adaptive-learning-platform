@@ -1,0 +1,4952 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "batch_sg_math_p1_number_words_l07",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-28",
+  "target": {
+    "microTopicId": "sg-math-p1-number-words",
+    "internalDifficultyLevel": 7,
+    "studentFacingDifficulty": "Medium",
+    "questionsPerPurpose": 20,
+    "totalQuestions": 80,
+    "purposeCounts": {
+      "guided_practice": 20,
+      "independent_check": 20,
+      "transfer": 20,
+      "retention_check": 20
+    }
+  },
+  "editorialRules": {
+    "originalContentOnly": true,
+    "withinP1NumbersTo100Scope": true,
+    "useStandardEnglishNumberWordSpelling": true,
+    "useHyphenForCompoundNumberNames": true,
+    "doNotCopyTextbookExercises": true,
+    "distinctQuestionIds": true,
+    "countEachQuestionInOnePurposeOnly": true,
+    "validateAnswersAndHintsBeforePublication": true,
+    "hintsNotShownForIndependentOrRetention": true
+  },
+  "questions": [
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_01",
+      "variantFamilyId": "vf_p1_words_l07_gp_01",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 61?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-one"
+        },
+        {
+          "id": "b",
+          "label": "sixtyone"
+        },
+        {
+          "id": "c",
+          "label": "sixty-two"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-one is written as 61.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_02",
+      "variantFamilyId": "vf_p1_words_l07_gp_02",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 62?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-two"
+        },
+        {
+          "id": "b",
+          "label": "sixtytwo"
+        },
+        {
+          "id": "c",
+          "label": "sixty-three"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-two is written as 62.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_03",
+      "variantFamilyId": "vf_p1_words_l07_gp_03",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 63?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-three"
+        },
+        {
+          "id": "b",
+          "label": "sixtythree"
+        },
+        {
+          "id": "c",
+          "label": "sixty-four"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-three is written as 63.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_04",
+      "variantFamilyId": "vf_p1_words_l07_gp_04",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 64?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-four"
+        },
+        {
+          "id": "b",
+          "label": "sixtyfour"
+        },
+        {
+          "id": "c",
+          "label": "sixty-five"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-four is written as 64.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_05",
+      "variantFamilyId": "vf_p1_words_l07_gp_05",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 65?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-five"
+        },
+        {
+          "id": "b",
+          "label": "sixtyfive"
+        },
+        {
+          "id": "c",
+          "label": "sixty-six"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-five is written as 65.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_06",
+      "variantFamilyId": "vf_p1_words_l07_gp_06",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 66?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-six"
+        },
+        {
+          "id": "b",
+          "label": "sixtysix"
+        },
+        {
+          "id": "c",
+          "label": "sixty-seven"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-six is written as 66.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_07",
+      "variantFamilyId": "vf_p1_words_l07_gp_07",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 67?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-seven"
+        },
+        {
+          "id": "b",
+          "label": "sixtyseven"
+        },
+        {
+          "id": "c",
+          "label": "sixty-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-seven is written as 67.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_08",
+      "variantFamilyId": "vf_p1_words_l07_gp_08",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 68?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-eight"
+        },
+        {
+          "id": "b",
+          "label": "sixtyeight"
+        },
+        {
+          "id": "c",
+          "label": "sixty-nine"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-eight is written as 68.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_09",
+      "variantFamilyId": "vf_p1_words_l07_gp_09",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 69?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-nine"
+        },
+        {
+          "id": "b",
+          "label": "sixtynine"
+        },
+        {
+          "id": "c",
+          "label": "sixty-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-nine is written as 69.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_10",
+      "variantFamilyId": "vf_p1_words_l07_gp_10",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "single_choice",
+      "prompt": "Which word names the numeral 70?",
+      "options": [
+        {
+          "id": "a",
+          "label": "seventy"
+        },
+        {
+          "id": "b",
+          "label": "seventen"
+        },
+        {
+          "id": "c",
+          "label": "seventeen"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "seventy is written as 70.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_name_recognition"
+      ],
+      "representation": "numeral-to-word choice",
+      "distinctnessNote": "Matches a numeral to its standard number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_11",
+      "variantFamilyId": "vf_p1_words_l07_gp_11",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “sixty-one”?",
+      "options": [],
+      "answer": "61",
+      "workedSolution": "sixty-one is written as 61.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "61",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_12",
+      "variantFamilyId": "vf_p1_words_l07_gp_12",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “sixty-two”?",
+      "options": [],
+      "answer": "62",
+      "workedSolution": "sixty-two is written as 62.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "62",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_13",
+      "variantFamilyId": "vf_p1_words_l07_gp_13",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “sixty-three”?",
+      "options": [],
+      "answer": "63",
+      "workedSolution": "sixty-three is written as 63.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "63",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_14",
+      "variantFamilyId": "vf_p1_words_l07_gp_14",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “sixty-four”?",
+      "options": [],
+      "answer": "64",
+      "workedSolution": "sixty-four is written as 64.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "64",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_15",
+      "variantFamilyId": "vf_p1_words_l07_gp_15",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “sixty-five”?",
+      "options": [],
+      "answer": "65",
+      "workedSolution": "sixty-five is written as 65.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "65",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_16",
+      "variantFamilyId": "vf_p1_words_l07_gp_16",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “sixty-six”?",
+      "options": [],
+      "answer": "66",
+      "workedSolution": "sixty-six is written as 66.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "66",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_17",
+      "variantFamilyId": "vf_p1_words_l07_gp_17",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “sixty-seven”?",
+      "options": [],
+      "answer": "67",
+      "workedSolution": "sixty-seven is written as 67.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "67",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_18",
+      "variantFamilyId": "vf_p1_words_l07_gp_18",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “sixty-eight”?",
+      "options": [],
+      "answer": "68",
+      "workedSolution": "sixty-eight is written as 68.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "68",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_19",
+      "variantFamilyId": "vf_p1_words_l07_gp_19",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “sixty-nine”?",
+      "options": [],
+      "answer": "69",
+      "workedSolution": "sixty-nine is written as 69.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "69",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_gp_20",
+      "variantFamilyId": "vf_p1_words_l07_gp_20",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support reading and matching without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What numeral matches the number word “seventy”?",
+      "options": [],
+      "answer": "70",
+      "workedSolution": "seventy is written as 70.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "70",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "number-word card",
+      "distinctnessNote": "Reads a number word and supplies its numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_01",
+      "variantFamilyId": "vf_p1_words_l07_ic_01",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “sixty-one”.",
+      "options": [],
+      "answer": "61",
+      "workedSolution": "sixty-one is written as 61.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "61",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_02",
+      "variantFamilyId": "vf_p1_words_l07_ic_02",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “sixty-two”.",
+      "options": [],
+      "answer": "62",
+      "workedSolution": "sixty-two is written as 62.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "62",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_03",
+      "variantFamilyId": "vf_p1_words_l07_ic_03",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “sixty-three”.",
+      "options": [],
+      "answer": "63",
+      "workedSolution": "sixty-three is written as 63.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "63",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_04",
+      "variantFamilyId": "vf_p1_words_l07_ic_04",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “sixty-four”.",
+      "options": [],
+      "answer": "64",
+      "workedSolution": "sixty-four is written as 64.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "64",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_05",
+      "variantFamilyId": "vf_p1_words_l07_ic_05",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “sixty-five”.",
+      "options": [],
+      "answer": "65",
+      "workedSolution": "sixty-five is written as 65.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "65",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_06",
+      "variantFamilyId": "vf_p1_words_l07_ic_06",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “sixty-six”.",
+      "options": [],
+      "answer": "66",
+      "workedSolution": "sixty-six is written as 66.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "66",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_07",
+      "variantFamilyId": "vf_p1_words_l07_ic_07",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “sixty-seven”.",
+      "options": [],
+      "answer": "67",
+      "workedSolution": "sixty-seven is written as 67.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "67",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_08",
+      "variantFamilyId": "vf_p1_words_l07_ic_08",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “sixty-eight”.",
+      "options": [],
+      "answer": "68",
+      "workedSolution": "sixty-eight is written as 68.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "68",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_09",
+      "variantFamilyId": "vf_p1_words_l07_ic_09",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “sixty-nine”.",
+      "options": [],
+      "answer": "69",
+      "workedSolution": "sixty-nine is written as 69.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "69",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_10",
+      "variantFamilyId": "vf_p1_words_l07_ic_10",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write the numeral for “seventy”.",
+      "options": [],
+      "answer": "70",
+      "workedSolution": "seventy is written as 70.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "70",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_to_numeral"
+      ],
+      "representation": "written number name",
+      "distinctnessNote": "Independently converts a number name to a numeral.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_11",
+      "variantFamilyId": "vf_p1_words_l07_ic_11",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 61?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-one"
+        },
+        {
+          "id": "b",
+          "label": "sixtyone"
+        },
+        {
+          "id": "c",
+          "label": "sixty-two"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-one is written as 61.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_12",
+      "variantFamilyId": "vf_p1_words_l07_ic_12",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 62?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-two"
+        },
+        {
+          "id": "b",
+          "label": "sixtytwo"
+        },
+        {
+          "id": "c",
+          "label": "sixty-three"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-two is written as 62.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_13",
+      "variantFamilyId": "vf_p1_words_l07_ic_13",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 63?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-three"
+        },
+        {
+          "id": "b",
+          "label": "sixtythree"
+        },
+        {
+          "id": "c",
+          "label": "sixty-four"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-three is written as 63.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_14",
+      "variantFamilyId": "vf_p1_words_l07_ic_14",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 64?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-four"
+        },
+        {
+          "id": "b",
+          "label": "sixtyfour"
+        },
+        {
+          "id": "c",
+          "label": "sixty-five"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-four is written as 64.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_15",
+      "variantFamilyId": "vf_p1_words_l07_ic_15",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 65?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-five"
+        },
+        {
+          "id": "b",
+          "label": "sixtyfive"
+        },
+        {
+          "id": "c",
+          "label": "sixty-six"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-five is written as 65.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_16",
+      "variantFamilyId": "vf_p1_words_l07_ic_16",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 66?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-six"
+        },
+        {
+          "id": "b",
+          "label": "sixtysix"
+        },
+        {
+          "id": "c",
+          "label": "sixty-seven"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-six is written as 66.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_17",
+      "variantFamilyId": "vf_p1_words_l07_ic_17",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 67?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-seven"
+        },
+        {
+          "id": "b",
+          "label": "sixtyseven"
+        },
+        {
+          "id": "c",
+          "label": "sixty-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-seven is written as 67.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_18",
+      "variantFamilyId": "vf_p1_words_l07_ic_18",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 68?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-eight"
+        },
+        {
+          "id": "b",
+          "label": "sixtyeight"
+        },
+        {
+          "id": "c",
+          "label": "sixty-nine"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-eight is written as 68.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_19",
+      "variantFamilyId": "vf_p1_words_l07_ic_19",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 69?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-nine"
+        },
+        {
+          "id": "b",
+          "label": "sixtynine"
+        },
+        {
+          "id": "c",
+          "label": "sixty-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-nine is written as 69.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_ic_20",
+      "variantFamilyId": "vf_p1_words_l07_ic_20",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which spelling correctly names 70?",
+      "options": [
+        {
+          "id": "a",
+          "label": "seventy"
+        },
+        {
+          "id": "b",
+          "label": "seventen"
+        },
+        {
+          "id": "c",
+          "label": "seventeen"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "seventy is written as 70.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_word_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Checks spelling and hyphenation.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_01",
+      "variantFamilyId": "vf_p1_words_l07_tr_01",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A game score card spells the number as “sixty-one”. What numeral should be shown?",
+      "options": [],
+      "answer": "61",
+      "workedSolution": "sixty-one is written as 61.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "61",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "score card",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_02",
+      "variantFamilyId": "vf_p1_words_l07_tr_02",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A library shelf label spells the number as “sixty-two”. What numeral should be shown?",
+      "options": [],
+      "answer": "62",
+      "workedSolution": "sixty-two is written as 62.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "62",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "library label",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_03",
+      "variantFamilyId": "vf_p1_words_l07_tr_03",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A bus ticket prints the number as “sixty-three”. What numeral should be shown?",
+      "options": [],
+      "answer": "63",
+      "workedSolution": "sixty-three is written as 63.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "63",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "bus ticket",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_04",
+      "variantFamilyId": "vf_p1_words_l07_tr_04",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A classroom chart writes the number as “sixty-four”. What numeral should be shown?",
+      "options": [],
+      "answer": "64",
+      "workedSolution": "sixty-four is written as 64.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "64",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "classroom chart",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_05",
+      "variantFamilyId": "vf_p1_words_l07_tr_05",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A toy-box tag spells the number as “sixty-five”. What numeral should be shown?",
+      "options": [],
+      "answer": "65",
+      "workedSolution": "sixty-five is written as 65.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "65",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "toy-box tag",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_06",
+      "variantFamilyId": "vf_p1_words_l07_tr_06",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A book page marker shows the number in words as “sixty-six”. What numeral should be shown?",
+      "options": [],
+      "answer": "66",
+      "workedSolution": "sixty-six is written as 66.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "66",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "page marker",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_07",
+      "variantFamilyId": "vf_p1_words_l07_tr_07",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A team badge writes the number as “sixty-seven”. What numeral should be shown?",
+      "options": [],
+      "answer": "67",
+      "workedSolution": "sixty-seven is written as 67.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "67",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "team badge",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_08",
+      "variantFamilyId": "vf_p1_words_l07_tr_08",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A museum label spells the number as “sixty-eight”. What numeral should be shown?",
+      "options": [],
+      "answer": "68",
+      "workedSolution": "sixty-eight is written as 68.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "68",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "museum label",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_09",
+      "variantFamilyId": "vf_p1_words_l07_tr_09",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A shop sign writes the number as “sixty-nine”. What numeral should be shown?",
+      "options": [],
+      "answer": "69",
+      "workedSolution": "sixty-nine is written as 69.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "69",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "shop sign",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_10",
+      "variantFamilyId": "vf_p1_words_l07_tr_10",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "numeric_input",
+      "prompt": "A sports scoreboard spells the number as “seventy”. What numeral should be shown?",
+      "options": [],
+      "answer": "70",
+      "workedSolution": "seventy is written as 70.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "70",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_word_to_numeral"
+      ],
+      "representation": "scoreboard",
+      "distinctnessNote": "Reads a number name in a practical label context.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_11",
+      "variantFamilyId": "vf_p1_words_l07_tr_11",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "classroom chart displays 61. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-one"
+        },
+        {
+          "id": "b",
+          "label": "sixtyone"
+        },
+        {
+          "id": "c",
+          "label": "sixty-two"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-one is written as 61.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "classroom chart",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_12",
+      "variantFamilyId": "vf_p1_words_l07_tr_12",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "toy-box tag displays 62. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-two"
+        },
+        {
+          "id": "b",
+          "label": "sixtytwo"
+        },
+        {
+          "id": "c",
+          "label": "sixty-three"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-two is written as 62.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "toy-box tag",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_13",
+      "variantFamilyId": "vf_p1_words_l07_tr_13",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "page marker displays 63. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-three"
+        },
+        {
+          "id": "b",
+          "label": "sixtythree"
+        },
+        {
+          "id": "c",
+          "label": "sixty-four"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-three is written as 63.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "page marker",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_14",
+      "variantFamilyId": "vf_p1_words_l07_tr_14",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "team badge displays 64. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-four"
+        },
+        {
+          "id": "b",
+          "label": "sixtyfour"
+        },
+        {
+          "id": "c",
+          "label": "sixty-five"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-four is written as 64.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "team badge",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_15",
+      "variantFamilyId": "vf_p1_words_l07_tr_15",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "museum label displays 65. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-five"
+        },
+        {
+          "id": "b",
+          "label": "sixtyfive"
+        },
+        {
+          "id": "c",
+          "label": "sixty-six"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-five is written as 65.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "museum label",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_16",
+      "variantFamilyId": "vf_p1_words_l07_tr_16",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "shop sign displays 66. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-six"
+        },
+        {
+          "id": "b",
+          "label": "sixtysix"
+        },
+        {
+          "id": "c",
+          "label": "sixty-seven"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-six is written as 66.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "shop sign",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_17",
+      "variantFamilyId": "vf_p1_words_l07_tr_17",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "scoreboard displays 67. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-seven"
+        },
+        {
+          "id": "b",
+          "label": "sixtyseven"
+        },
+        {
+          "id": "c",
+          "label": "sixty-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-seven is written as 67.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "scoreboard",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_18",
+      "variantFamilyId": "vf_p1_words_l07_tr_18",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "score card displays 68. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-eight"
+        },
+        {
+          "id": "b",
+          "label": "sixtyeight"
+        },
+        {
+          "id": "c",
+          "label": "sixty-nine"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-eight is written as 68.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "score card",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_19",
+      "variantFamilyId": "vf_p1_words_l07_tr_19",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "library label displays 69. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-nine"
+        },
+        {
+          "id": "b",
+          "label": "sixtynine"
+        },
+        {
+          "id": "c",
+          "label": "sixty-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-nine is written as 69.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "library label",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_tr_20",
+      "variantFamilyId": "vf_p1_words_l07_tr_20",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use a new everyday context or representation.",
+      "format": "single_choice",
+      "prompt": "bus ticket displays 70. Which number word should be printed?",
+      "options": [
+        {
+          "id": "a",
+          "label": "seventy"
+        },
+        {
+          "id": "b",
+          "label": "seventen"
+        },
+        {
+          "id": "c",
+          "label": "seventeen"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "seventy is written as 70.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "context_numeral_to_word"
+      ],
+      "representation": "bus ticket",
+      "distinctnessNote": "Chooses the matching number name for a practical label.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_01",
+      "variantFamilyId": "vf_p1_words_l07_rc_01",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “sixty-one”. Write its numeral.",
+      "options": [],
+      "answer": "61",
+      "workedSolution": "sixty-one is written as 61.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "61",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_02",
+      "variantFamilyId": "vf_p1_words_l07_rc_02",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “sixty-two”. Write its numeral.",
+      "options": [],
+      "answer": "62",
+      "workedSolution": "sixty-two is written as 62.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "62",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_03",
+      "variantFamilyId": "vf_p1_words_l07_rc_03",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “sixty-three”. Write its numeral.",
+      "options": [],
+      "answer": "63",
+      "workedSolution": "sixty-three is written as 63.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "63",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_04",
+      "variantFamilyId": "vf_p1_words_l07_rc_04",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “sixty-four”. Write its numeral.",
+      "options": [],
+      "answer": "64",
+      "workedSolution": "sixty-four is written as 64.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "64",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_05",
+      "variantFamilyId": "vf_p1_words_l07_rc_05",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “sixty-five”. Write its numeral.",
+      "options": [],
+      "answer": "65",
+      "workedSolution": "sixty-five is written as 65.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "65",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_06",
+      "variantFamilyId": "vf_p1_words_l07_rc_06",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “sixty-six”. Write its numeral.",
+      "options": [],
+      "answer": "66",
+      "workedSolution": "sixty-six is written as 66.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "66",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_07",
+      "variantFamilyId": "vf_p1_words_l07_rc_07",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “sixty-seven”. Write its numeral.",
+      "options": [],
+      "answer": "67",
+      "workedSolution": "sixty-seven is written as 67.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "67",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_08",
+      "variantFamilyId": "vf_p1_words_l07_rc_08",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “sixty-eight”. Write its numeral.",
+      "options": [],
+      "answer": "68",
+      "workedSolution": "sixty-eight is written as 68.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "68",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_09",
+      "variantFamilyId": "vf_p1_words_l07_rc_09",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “sixty-nine”. Write its numeral.",
+      "options": [],
+      "answer": "69",
+      "workedSolution": "sixty-nine is written as 69.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "69",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_10",
+      "variantFamilyId": "vf_p1_words_l07_rc_10",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, a card shows the number name “seventy”. Write its numeral.",
+      "options": [],
+      "answer": "70",
+      "workedSolution": "seventy is written as 70.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "70",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_word_to_numeral"
+      ],
+      "representation": "delayed number-word card",
+      "distinctnessNote": "Tests delayed retrieval from a written number name.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_11",
+      "variantFamilyId": "vf_p1_words_l07_rc_11",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 61?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-one"
+        },
+        {
+          "id": "b",
+          "label": "sixtyone"
+        },
+        {
+          "id": "c",
+          "label": "sixty-two"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-one is written as 61.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_12",
+      "variantFamilyId": "vf_p1_words_l07_rc_12",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 62?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-two"
+        },
+        {
+          "id": "b",
+          "label": "sixtytwo"
+        },
+        {
+          "id": "c",
+          "label": "sixty-three"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-two is written as 62.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_13",
+      "variantFamilyId": "vf_p1_words_l07_rc_13",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 63?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-three"
+        },
+        {
+          "id": "b",
+          "label": "sixtythree"
+        },
+        {
+          "id": "c",
+          "label": "sixty-four"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-three is written as 63.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_14",
+      "variantFamilyId": "vf_p1_words_l07_rc_14",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 64?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-four"
+        },
+        {
+          "id": "b",
+          "label": "sixtyfour"
+        },
+        {
+          "id": "c",
+          "label": "sixty-five"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-four is written as 64.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_15",
+      "variantFamilyId": "vf_p1_words_l07_rc_15",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 65?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-five"
+        },
+        {
+          "id": "b",
+          "label": "sixtyfive"
+        },
+        {
+          "id": "c",
+          "label": "sixty-six"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-five is written as 65.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_16",
+      "variantFamilyId": "vf_p1_words_l07_rc_16",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 66?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-six"
+        },
+        {
+          "id": "b",
+          "label": "sixtysix"
+        },
+        {
+          "id": "c",
+          "label": "sixty-seven"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-six is written as 66.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_17",
+      "variantFamilyId": "vf_p1_words_l07_rc_17",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 67?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-seven"
+        },
+        {
+          "id": "b",
+          "label": "sixtyseven"
+        },
+        {
+          "id": "c",
+          "label": "sixty-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-seven is written as 67.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_18",
+      "variantFamilyId": "vf_p1_words_l07_rc_18",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 68?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-eight"
+        },
+        {
+          "id": "b",
+          "label": "sixtyeight"
+        },
+        {
+          "id": "c",
+          "label": "sixty-nine"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-eight is written as 68.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_19",
+      "variantFamilyId": "vf_p1_words_l07_rc_19",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 69?",
+      "options": [
+        {
+          "id": "a",
+          "label": "sixty-nine"
+        },
+        {
+          "id": "b",
+          "label": "sixtynine"
+        },
+        {
+          "id": "c",
+          "label": "sixty-eight"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "sixty-nine is written as 69.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-number-words",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Numbers up to 100",
+      "microTopicTitle": "Reading and writing numbers in numerals and words",
+      "officialTopicId": "moe25_p1_wn_1",
+      "officialSyllabusRef": "P1 Whole Numbers 1.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 number words level 7: reads and writes 61 to 70, including tens-word spelling, compound hyphenation and numeral-word equivalence.",
+      "questionId": "draft_p1_words_l07_rc_20",
+      "variantFamilyId": "vf_p1_words_l07_rc_20",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "Which correctly spelled number name matches 70?",
+      "options": [
+        {
+          "id": "a",
+          "label": "seventy"
+        },
+        {
+          "id": "b",
+          "label": "seventen"
+        },
+        {
+          "id": "c",
+          "label": "seventeen"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "seventy is written as 70.",
+      "hintLadder": {
+        "L0": "Read the full number name or numeral carefully.",
+        "L1": "Identify the tens word and any ones word.",
+        "L2": "Check the standard spelling and hyphenation.",
+        "L3": "Match the complete name to the numeral."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "delayed_number_name_spelling"
+      ],
+      "representation": "spelling choice",
+      "distinctnessNote": "Tests delayed spelling and numeral-word matching.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}
