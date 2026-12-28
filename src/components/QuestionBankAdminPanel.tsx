@@ -135,11 +135,6 @@ export const QuestionBankAdminPanel: React.FC<Props> = ({ getAuthToken }) => {
     [records],
   );
 
-  const pageCoverage = useMemo(
-    () => summarizeQuestionBankCoverage(records, PURPOSES),
-    [records],
-  );
-
   const inspectQuestion = async (questionId: string) => {
     setSelectedId(questionId);
     setDetail(null);
