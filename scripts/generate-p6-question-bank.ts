@@ -157,6 +157,7 @@ const publicRecords: PublicQuestionRecord[] = [];
 const privateRecords: ConfidentialQuestionRecord[] = [];
 const seenIds = new Set<string>();
 let blocked = 0;
+const blockedDetails: Array<{ questionId: string; issueCodes: string[]; quarantineStatus: string; requiresHumanReview: boolean }> = [];
 for (const [topicId, topicBatches] of batches) {
   if (topicBatches.length !== 10) throw new Error(`P6 topic ${topicId}: expected 10 levels, found ${topicBatches.length}`);
   topicBatches.sort((a, b) => a.target.internalDifficultyLevel - b.target.internalDifficultyLevel);
@@ -175,7 +176,16 @@ for (const [topicId, topicBatches] of batches) {
     const eligible = bundle.validationRecord.isValid && bundle.validationRecord.evaluatorSmokePassed &&
       bundle.publicRecord.publicationStatus === 'published' && bundle.publicRecord.isActive &&
       bundle.publicRecord.quarantineStatus === 'none' && !bundle.publicRecord.requiresHumanReview;
-    if (!eligible) { blocked += 1; continue; }
+    if (!eligible) {
+      blocked += 1;
+      blockedDetails.push({
+        questionId: q.questionId,
+        issueCodes: bundle.validationRecord.issues.map((issue) => issue.code),
+        quarantineStatus: bundle.publicRecord.quarantineStatus,
+        requiresHumanReview: bundle.publicRecord.requiresHumanReview,
+      });
+      continue;
+    }
     const publicRecord = toPublicQuestion(bundle.publicRecord);
     // Internal 1–10 difficulty calibration is server-only; student DTO derives Basic/Medium/Expert.
     delete publicRecord.difficultyLevel;
@@ -199,6 +209,6 @@ writeFileSync(privatePath,
   `// AUTO-GENERATED server-only answer material. Never import into src/ or client code.\nimport type { ConfidentialQuestionRecord } from '../../src/types/questionBank';\nexport const P6_STANDARD_GENERATED_CONFIDENTIAL_QUESTIONS = JSON.parse(${JSON.stringify(JSON.stringify(privateRecords))}) as ConfidentialQuestionRecord[];\n`);
 console.log(JSON.stringify({
   status: 'generated', topicCount: objectives.length, sourceQuestions: seenIds.size,
-  publishedQuestions: publicRecords.length, blockedQuestions: blocked,
+  publishedQuestions: publicRecords.length, blockedQuestions: blocked, blockedDetails,
   byPurpose: Object.fromEntries(purposes.map((purpose) => [purpose, publicRecords.filter((q) => q.purpose === purpose).length])),
 }, null, 2));
