@@ -163,3 +163,15 @@ The product is **not production-ready for real children** until independent priv
 
 
 **Build traceability:** feedback reports include the configured `VITE_BUILD_ID`, or explicitly state when the build did not supply one. This is a non-sensitive build identifier, not a device or user fingerprint.
+
+
+## Production configuration hardening (PR #60 in progress)
+
+- Production Vite builds must explicitly declare staging or production mode; they cannot silently default to development.
+- Staging/production require complete client Firebase config and an explicit bootstrap-admin UI identity.
+- Server production startup requires an explicit app origin, Firebase project/database IDs and bootstrap admin email.
+- Production must not use the repository development Firebase project.
+- Server startup fails if Firebase Admin credentials cannot be configured and verified.
+- The friend-testing guide and environment template document that VITE-prefixed Firebase values are public client config, not secrets.
+
+**Still required:** provision a separate staging Firebase project, store server credentials in the host secret manager, configure OAuth domains, run Firestore Emulator tests, deploy reviewed rules to staging and verify role/owner isolation. No deployment is performed by PR #60.
