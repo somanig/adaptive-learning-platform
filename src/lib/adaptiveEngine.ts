@@ -514,11 +514,9 @@ export async function restoreDiagnosticItems(
     const objective = getObjectiveById(ref.objectiveId);
     if (!objective) return null;
 
-    const page = await repository.retrievePublishedQuestions({
+    const question = repository.listEligibleSync({
       objectiveId: ref.objectiveId,
-      limit: 100,
-    });
-    const question = page.items.find(
+    }).find(
       (item) =>
         item.questionId === ref.questionId &&
         item.taskVersionId === ref.taskVersionId &&
