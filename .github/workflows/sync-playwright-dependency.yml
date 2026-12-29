@@ -1,0 +1,51 @@
+name: Sync Playwright test dependency
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'playwright.config.mjs'
+      - '.github/workflows/sync-playwright-dependency.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-playwright-dependency
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Add Playwright as a locked development dependency
+        run: |
+          if bun pm ls | grep -q '@playwright/test'; then
+            echo "@playwright/test is already installed in the dependency graph."
+          else
+            bun add --dev @playwright/test@1.58.2
+          fi
+
+      - name: Commit package manifest and Bun lockfile
+        run: |
+          git add package.json bun.lock
+          if git diff --cached --quiet; then
+            echo "Playwright dependency and lockfile are already current."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: add Playwright test runner as dev dependency"
+            git push origin HEAD:main
+          fi
