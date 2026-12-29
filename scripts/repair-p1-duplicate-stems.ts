@@ -277,24 +277,27 @@ function subtractionConceptCandidates(question: DraftQuestion): Variant[] {
   }
   return variants;
 }
-function subtractionWithin20Candidates(question: DraftQuestion): Variant[] {
-  if (!/box has \d+ tokens[\s.,;:!?-]*after some are moved away[\s.,;:!?-]*\d+ remain/i.test(question.prompt)) {
-    throw new Error('Unsupported P1 subtraction-within-20 prompt template: ' + question.questionId);
-  }
+function subtractionWithin20Candidates(_question: DraftQuestion): Variant[] {
   const variants: Variant[] = [];
   const templates = [
-    (total: number, remain: number) => 'A box has ' + total + ' tokens. After some are moved away, ' + remain + ' remain. How many were moved?',
-    (total: number, remain: number) => 'There are ' + total + ' counters. ' + remain + ' counters are left after some are taken away. How many counters were taken away?',
-    (total: number, remain: number) => 'A basket has ' + total + ' apples. ' + remain + ' apples remain after some are removed. How many apples were removed?',
-    (total: number, remain: number) => total + ' stickers are on a page. ' + remain + ' stickers are left after some are peeled off. How many were peeled off?',
-    (total: number, remain: number) => 'There are ' + total + ' blocks. After removing some, ' + remain + ' blocks remain. How many blocks were removed?',
+    (total: number, remain: number, moved: number) => 'Find the missing number: ' + total + ' − __ = ' + remain + '.',
+    (total: number, remain: number, moved: number) => 'There are ' + total + ' counters. ' + remain + ' counters remain after some are taken away. How many were removed?',
+    (total: number, remain: number, moved: number) => 'What number must be added to ' + remain + ' to make ' + total + '?',
+    (total: number, remain: number, moved: number) => 'Count up from ' + remain + ' to ' + total + '. How many steps are needed?',
+    (total: number, remain: number, moved: number) => 'A number line starts at ' + total + '. Move back ' + moved + ' steps. What is the endpoint?',
+    (total: number, remain: number, moved: number) => 'Complete the related addition sentence: __ + ' + remain + ' = ' + total + '.',
+    (total: number, remain: number, moved: number) => 'A basket has ' + total + ' apples. ' + remain + ' apples are left. How many apples were taken?',
   ];
-  for (let total = 5; total <= 20; total += 1) {
+  for (let total = 2; total <= 20; total += 1) {
     for (let remain = 0; remain < total; remain += 1) {
       const moved = total - remain;
       for (const template of templates) {
-        variants.push({ promptNumbers: [total, remain], prompt: template(total, remain), answer: String(moved),
-          workedSolution: 'The missing number is ' + moved + ', because ' + total + ' − ' + moved + ' = ' + remain + '.' });
+        variants.push({
+          promptNumbers: [total, remain],
+          prompt: template(total, remain, moved),
+          answer: String(moved),
+          workedSolution: 'The missing number is ' + moved + ', because ' + total + ' − ' + moved + ' = ' + remain + '.',
+        });
       }
     }
   }
