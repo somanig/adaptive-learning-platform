@@ -74,7 +74,7 @@ async function run(): Promise<void> {
   });
 
   // 1. Source corpus verification & reconciliation
-  await test('Dry-run migration reconciles current objectives, 92 official topics, 444 legacy questions, and one worked example per objective', async () => {
+  await test('Dry-run migration reconciles all current objectives, 92 official topics, 444 legacy questions, and one worked example per objective', async () => {
     const { report, bundles, workedExamples } = prepareQuestionBankMigrationData({
       targetFirebaseProjectId: testEnv.firebaseProjectId,
       targetFirestoreDatabaseId: testEnv.firebaseDatabaseId,
@@ -192,7 +192,7 @@ async function run(): Promise<void> {
   });
 
   // 4. Idempotent migration execution (Run 1 creates 444; Run 2 creates 0 & updates 0)
-  await test('Idempotent migration creates 444 docs on Run 1 and skips all 444 unchanged docs on Run 2', async () => {
+  await test('Idempotent migration creates the 444 legacy question docs and skips them unchanged on Run 2', async () => {
     const store = new InMemoryQuestionBankStore();
 
     const run1 = await runQuestionBankMigration({
@@ -231,7 +231,7 @@ async function run(): Promise<void> {
       confidentialCount: 444,
       versionCount: 444,
       validationCount: 444,
-      workedExamplesCount: 94,
+      workedExamplesCount: CURRICULUM_OBJECTIVES.length,
       migrationsCount: 2,
     });
   });
@@ -382,7 +382,7 @@ async function run(): Promise<void> {
     });
 
     await withServer(app, async (baseUrl) => {
-      // Unauthenticated rejected 401
+      // Public student-safe reads are intentionally anonymous; confidential data remains server-only.
       const unauth = await fetch(`${baseUrl}/api/question-bank/public`);
       assert.equal(unauth.status, 200);
       const anonymousBody = await unauth.text();
