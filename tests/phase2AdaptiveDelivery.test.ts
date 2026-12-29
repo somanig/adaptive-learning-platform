@@ -819,6 +819,30 @@ test('16. zero confidential answers, evaluator specs, L4 hints, reviewer notes, 
     assert.equal(validBody.canonicalAnswer, undefined);
     assert.equal(validBody.acceptedEquivalents, undefined);
     assert.equal(validBody.evaluator, undefined);
+
+    const wrongEval = await fetch(`${baseUrl}/api/question-bank/evaluate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${studentToken}` },
+      body: JSON.stringify({ questionId: 'p1_nb_i1', rawInput: '3', isSkipped: false }),
+    });
+    assert.equal(wrongEval.status, 200);
+    const wrongBody = (await wrongEval.json()) as Record<string, unknown>;
+    assert.equal(wrongBody.outcome, 'incorrect');
+    assert.equal(wrongBody.canonicalAnswer, undefined);
+    assert.equal(wrongBody.evaluator, undefined);
+    assert.equal(wrongBody.workedSolution, undefined);
+
+    const skippedEval = await fetch(`${baseUrl}/api/question-bank/evaluate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${studentToken}` },
+      body: JSON.stringify({ questionId: 'p1_nb_i1', rawInput: '', isSkipped: true }),
+    });
+    assert.equal(skippedEval.status, 200);
+    const skippedBody = (await skippedEval.json()) as Record<string, unknown>;
+    assert.equal(skippedBody.outcome, 'skipped');
+    assert.equal(skippedBody.canonicalAnswer, undefined);
+    assert.equal(skippedBody.evaluator, undefined);
+    assert.equal(skippedBody.workedSolution, undefined);
   });
 });
 
