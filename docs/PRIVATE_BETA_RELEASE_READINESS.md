@@ -399,3 +399,21 @@ Use synthetic learner fixtures only until all gates are passed. Do not enter rea
 ## 2026-12-29: verified answer-evaluation boundary
 
 The deterministic answer-evaluation endpoint requires Firebase authentication and verified email in every environment. The browser client sends its Firebase ID token as a Bearer token and fails closed when no token is available. Anonymous evaluation is allowed only when the explicit `VITE_E2E_ALLOW_ANONYMOUS_EVALUATION` CI fixture flag is set; it is not enabled merely because the app is running in development. This does not certify the remaining identity, role-provisioning, learner-ownership, privacy or deployment controls.
+
+
+## 2026-12-29: latest exact-head verification and release decision
+
+**Current decision remains NO-GO for real learner data, public launch, or unsupervised child testing.** Main commit `0d7996c293c452cd81da0887ddb11162d8284f93`, Cloud CI run `52448669879`, passed:
+
+- TypeScript typecheck and all 63 application verification checks.
+- Production frontend and Node server build.
+- All TypeScript `tests/*.test.ts` suites.
+- 15/15 Chromium Playwright tests on desktop/mobile, running the built Node server via `npm run start` on port 3000. Coverage includes P5 Standard and P6 Standard delivery, L0-L3-only public hints, diagnostic-to-SLP flow, session recovery, targeted misconception re-checks, parent, reviewer and administrator journeys.
+- Firestore Rules emulator tests: 9/9.
+- P5/P6 draft validator: 80 files / 6,400 questions. These are the eight legacy P6 Standard microtopics; they are not evidence of a P5 draft corpus.
+
+The strict all-scope validator was separately executed on the same 240-file / 19,200-question repository snapshot and failed on 2,787 duplicate learner-facing prompts across 861 groups in P1. No guard was weakened and no duplicate records were deleted. The eight legacy P6 folders (6,400 records) still have no canonical comparison counterparts, so zero-loss parity counts cannot be claimed. The separate AI Studio 560-file / 44,800-question corpus and canonical publisher remain unsynced to this GitHub repository.
+
+The large P6 public and confidential question banks are now server-only JSON (`server/data/generatedP6QuestionBank.public.json`, 16,953,535 bytes; `server/data/generatedP6QuestionBank.private.json`, 18,544,901 bytes). The browser bundle no longer imports the 18 MB question-bank TypeScript monolith. Standard `dev`, `build`, `lint` and `test` commands no longer regenerate P6 data; generation is explicit and the runtime artifacts are refreshed by the dedicated workflow. The latest measured browser JavaScript is 1,690.86 kB (422.68 kB gzip), versus the prior 18,643.40 kB (1,050.42 kB gzip).
+
+Remaining release blockers include P1 source-level duplicate repair and all-scope validation, reconciliation of the missing canonical AI Studio corpus/publisher, field-by-field legacy P6 comparison, missing P2-P4/P5 Foundation coverage, isolated staging Firebase Admin credentials and role provisioning, verified guardian/learner ownership, consent/privacy and retention/deletion controls, backup/restore, incident response, monitoring/cost ceilings, and independent child-safety review. No live Firestore writes, rules deployments or production hosting deployments were performed.
