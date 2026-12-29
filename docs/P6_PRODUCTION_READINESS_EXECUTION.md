@@ -149,3 +149,31 @@ Do not equate generated `publicationStatus: published`, a successful build, or e
 4. **Operations:** no staging deployment, real staging sign-in, rate limiting, monitoring/alerts, backup/restore drill or rollback evidence is established. Cloud Run remains a candidate only and is not deployed under the no-billing constraint.
 
 P6 remains **NO-GO** for hosted production and real learner data. P5 remains paused.
+
+
+## P6 generator expansion — 29 December 2026
+
+- Branch `p6/question-bank-generator-all-topics` adds explicit template mappings for all 23 official P6 microtopics (14 Standard, 9 Foundation), using existing P6 lesson objectives as structural templates.
+- Generator metadata now derives the correct internal mathematics strand from the official catalogue; Statistics maps to Data Analysis and Measurement/Geometry stays separate from Ratio & Percentage.
+- Visual models are selected by topic family (algebra, fractions, ratio, percentage, area/volume, geometry, statistics).
+- Generated objective IDs/codes now distinguish P6 Standard (`p6s`) from Foundation (`p6f`); new worked examples cover simple equations, average and Foundation percentage.
+- Regression tests assert all 23 mappings resolve to existing source objectives and check strand, visual and ID/code mapping.
+- This is **generator readiness only**. It does not create or publish new P6 runtime banks; current verified coverage remains 8/14 Standard and 0/9 Foundation until question drafts are authored, validated and generated. Exact-head CI is pending.
+
+- Follow-up hardening in the same branch makes source discovery include `p6f-*` Foundation folders, replaces hard-coded 8-topic/6,400-record aggregate checks with fail-closed counts derived from the complete topic batches, and exposes the generated objective collection as `P6_GENERATED_OBJECTIVES` while retaining a deprecated compatibility alias.
+- The existing authoring validator still requires 20 questions per purpose per level (800 per topic). This is not yet reconciled with the product-owner target of 10–20 questions per topic per level. Do not author/publish the remaining topics until the volume policy is made consistent; no new runtime bank is claimed by this PR.
+- The first CI run caught a generated-artifact difference when the existing fraction template mapping was changed. That mapping has been restored to preserve the current 6,400-question runtime output; the next exact-head run verifies the corrected generator and committed artifacts.
+
+### P6 volume policy and release coverage gate
+
+New P6 batches target 16–20 original questions per microtopic per internal level,
+with 4–5 questions for each of the four purposes. The existing 80-item batches
+remain valid and are retained. This policy does not relax validation of content,
+scope, hints or duplicates.
+
+Run `npm run question-bank:check-p6-production` to inspect the runtime coverage
+matrix. It exits with a failure while any of the 23 official microtopics lacks
+a complete level/purpose distribution or has invalid public/private pairing.
+A coverage pass alone does not establish mathematical correctness, staging
+readiness or approval for real learner data. Existing runtime coverage remains
+8 Standard topics and zero Foundation topics until new validated banks are built.

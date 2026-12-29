@@ -134,3 +134,15 @@ Never describe a successful build, generated `published` status, or emulator run
 - Exact PR-head CI #1330 passed. Main-merge CI #1331 was still running at the time of this document update.
 - P6 remains NO-GO. Runtime question coverage is 8/14 Standard microtopics and 0/9 Foundation microtopics. Exact 1–10 difficulty metadata is preserved server-side but is not yet used for fine-grained selection. Guardian linkage is still synthetic/owner-only; no staging deployment, privacy/safeguarding sign-off, rate limits, monitoring, backup/restore or rollback evidence exists.
 - The public source-only alpha release is still the only published release; it is not a hosted service. Do not onboard real learners or enter real learner information.
+
+### Production API request limits
+
+Production mode applies bounded, per-process IP request windows to API traffic.
+Question evaluation, draft generation and generation-job processing have a
+separate, lower limit. Health and readiness probes remain available. Responses
+at the limit use HTTP 429 and include Retry-After.
+
+The hosting environment must restrict direct access to the application behind
+a trusted proxy and configure proxy headers correctly. Multiple instances need
+a shared edge or gateway limiter to enforce a global budget. Validate the limits
+and proxy configuration during staging load tests before release.

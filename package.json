@@ -15,6 +15,7 @@
     "question-bank:migrate": "tsx scripts/migrate-question-bank.ts",
     "question-bank:validate-drafts": "tsx scripts/validate-question-bank-drafts.ts --scope=p5-p6",
     "firestore:check": "tsx scripts/check-firestore.ts",
+    "question-bank:check-p6-production": "tsx scripts/check-p6-production-coverage.ts",
     "question-bank:generate-p6": "tsx scripts/generate-p6-question-bank.ts",
     "admin:provision-staging-bootstrap": "tsx scripts/provision-bootstrap-admin.ts",
     "question-bank:validate-all-drafts": "tsx scripts/validate-question-bank-drafts.ts --scope=all",
