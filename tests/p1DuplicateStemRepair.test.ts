@@ -219,3 +219,22 @@ test('single-choice distractors also respect explicit difficulty ceilings', () =
   assert.ok(values.length > 0);
   assert.ok(values.every((value) => value <= 5), 'prompt, answer, solution and distractors must respect the level ceiling');
 });
+
+
+test('make-ten duplicates may retain the invariant answer when the learner-facing prompt changes', () => {
+  const question = fixture({
+    microTopicId: 'sg-math-p1-add-within20',
+    difficultyLevel: 3,
+    prompt: 'Use a bond to make 10 first: what is 5 + 5?',
+    answer: '10',
+    workedSolution: '5 needs 5 to make 10. Split 5 into 5 and 0. Then 10 + 0 = 10.',
+    evaluator: { canonicalAnswer: '10' },
+  });
+  const variant = createP1DuplicateVariant(
+    question,
+    new Set([normalizeStudentFacingPrompt(question.prompt)]),
+  );
+  assert.notEqual(normalizeStudentFacingPrompt(variant.prompt), normalizeStudentFacingPrompt(question.prompt));
+  assert.equal(variant.answer, '10');
+  assert.match(variant.workedSolution, /\d+ \+ \d+ = 10\./);
+});
