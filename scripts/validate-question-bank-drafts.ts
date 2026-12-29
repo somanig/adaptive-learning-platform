@@ -38,13 +38,15 @@ if (!statSync(ROOT).isDirectory()) {
 }
 
 const requestedScope = process.argv.find((arg) => arg.startsWith('--scope='))?.slice('--scope='.length) ?? 'all';
-if (!['all', 'p5-p6'].includes(requestedScope)) {
+if (!['all', 'p1', 'p5-p6'].includes(requestedScope)) {
   throw new Error(`Unsupported question-bank validation scope: ${requestedScope}`);
 }
 const allFiles = collectJsonFiles(ROOT);
 const filesToValidate = requestedScope === 'p5-p6'
   ? allFiles.filter((file) => /^(?:p5|p6|sg-math-p5|sg-math-p6)/i.test(relative(ROOT, file).replace(/\\/g, '/')))
-  : allFiles;
+  : requestedScope === 'p1'
+    ? allFiles.filter((file) => /^(?:p1|sg-math-p1)/i.test(relative(ROOT, file).replace(/\\/g, '/')))
+    : allFiles;
 console.log(`Validating ${requestedScope} question-bank scope: ${filesToValidate.length} files.`);
 
 for (const file of filesToValidate) {
