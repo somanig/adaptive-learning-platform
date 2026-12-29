@@ -580,3 +580,7 @@ Do not merge PR #70 or #71 until every required check passes on the exact curren
 PR #71 head `94dc5e7` passed typecheck, application verification, build and Chromium installation; 10/11 browser tests passed. The only remaining browser failure was a localStorage assertion racing React's persistence effect. The test now waits for the persisted state before asserting (PR #71 commit `e7e8aac`); exact-head rerun is queued.
 
 PR #70 head `062e3a7` passed typecheck but application verification still found four stale completeness totals after the objective-count expectation was changed to 102. Those four totals were corrected in `37c0545`; the latest run includes that correction and is pending. The audit document tracks the exact run evidence and remaining gates.
+
+## 2026-12-29 follow-up: answer-evaluation auth boundary
+
+The earlier statement that answer evaluation was anonymous in local development is superseded by PR #73. The `/api/question-bank/evaluate` route now requires Firebase authentication and verified email in every environment, and the browser no longer enables anonymous evaluation merely because `import.meta.env.DEV` is true. The sole exception is the explicit `VITE_E2E_ALLOW_ANONYMOUS_EVALUATION` flag used by CI browser fixtures. This is a fail-closed application-level improvement; it does not yet prove production Firebase Admin configuration, secure role provisioning, learner/guardian ownership across all APIs, or deployment readiness. PR #73 requires exact-head full CI before merge.
