@@ -489,13 +489,7 @@ export async function resolveServerRole(
   decoded: DecodedIdToken,
   env: ServerEnvConfig = loadServerEnv(),
 ): Promise<ServerUserRole> {
-  const email = typeof decoded.email === 'string' ? decoded.email.trim().toLowerCase() : null;
   const emailVerified = decoded.email_verified === true;
-
-  if (emailVerified && email && email === env.bootstrapAdminEmail) {
-    return 'admin';
-  }
-
   const db = getAdminFirestore(env);
   if (!db) {
     return 'student';
@@ -511,7 +505,7 @@ export async function resolveServerRole(
   const roleSnap = await db.doc(`userRoles/${decoded.uid}`).get();
   if (roleSnap.exists) {
     const rawRole = roleSnap.data()?.role;
-    if (rawRole === 'admin' && emailVerified) return 'admin';
+    // Admin access requires the dedicated admins/{uid} marker above.
     if (rawRole === 'reviewer' && emailVerified) return 'reviewer';
     if (rawRole === 'parent') return 'parent';
     if (rawRole === 'student') return 'student';
