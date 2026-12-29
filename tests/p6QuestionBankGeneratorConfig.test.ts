@@ -6,6 +6,7 @@ import {
   getP6GeneratedObjectiveIdentity,
   getP6MathStrand,
   getP6VisualType,
+  isP6QuestionBankSourcePath,
   P6_QUESTION_BANK_TEMPLATE_IDS,
 } from '../scripts/p6QuestionBankConfig';
 import type { MathStrand, VisualModelType } from '../src/types/domain';
@@ -63,4 +64,11 @@ test('P6 topic-to-strand mapping keeps Statistics and Measurement/Geometry out o
   assert.equal(getP6VisualType(average, 'bar_model'), 'bar_model');
   assert.equal(getP6VisualType(circle, 'bar_model'), 'area_grid');
   assert.equal(getP6VisualType(foundationPie, 'angle_dial'), 'bar_model');
+});
+
+test('P6 question-bank source discovery includes Standard, legacy and Foundation folders', () => {
+  assert.equal(isP6QuestionBankSourcePath('p6-algebra-simplify/level-01.json'), true);
+  assert.equal(isP6QuestionBankSourcePath('p6s-fraction-division/level-01.json'), true);
+  assert.equal(isP6QuestionBankSourcePath('p6f-frac-div/level-01.json'), true);
+  assert.equal(isP6QuestionBankSourcePath('p5-standard/topic/level-01.json'), false);
 });
