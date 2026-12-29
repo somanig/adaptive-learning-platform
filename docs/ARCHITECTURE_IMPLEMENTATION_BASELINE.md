@@ -151,3 +151,7 @@ PR #70 now carries the P6 Standard question-bank generator and the following arc
 **Remaining architecture risk:** Firestore rules contain a hard-coded bootstrap-admin email while server role resolution is environment-driven. Before staging, replace this with a server-provisioned admin marker or custom claim and add emulator tests proving that only the configured bootstrap admin receives the role. Route-level learner/guardian ownership and reviewer/admin separation also require a complete negative-test matrix.
 
 **Verification freshness:** run #52409631558 passed the full Cloud CI pipeline on an earlier PR #70 head. Later changes are being revalidated on the current PR head; do not treat the earlier green run as approval to merge the newer head.
+
+## 2026-12-29 follow-up: answer-evaluation auth boundary
+
+The earlier statement that answer evaluation was anonymous in local development is superseded by PR #73. The `/api/question-bank/evaluate` route now requires Firebase authentication and verified email in every environment, and the browser no longer enables anonymous evaluation merely because `import.meta.env.DEV` is true. The sole exception is the explicit `VITE_E2E_ALLOW_ANONYMOUS_EVALUATION` flag used by CI browser fixtures. This is a fail-closed application-level improvement; it does not yet prove production Firebase Admin configuration, secure role provisioning, learner/guardian ownership across all APIs, or deployment readiness. PR #73 requires exact-head full CI before merge.
