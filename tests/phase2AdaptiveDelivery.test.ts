@@ -785,13 +785,13 @@ test('16. zero confidential answers, evaluator specs, L4 hints, reviewer notes, 
   });
 
   await withServer(app, async (baseUrl) => {
-    // Student-safe published question evaluation is intentionally available without sign-in.
+    // Evaluation is authoritative and server-side; even a student-safe question requires authentication.
     const unauthEval = await fetch(`${baseUrl}/api/question-bank/evaluate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ questionId: 'p1_nb_i1', rawInput: '2', isSkipped: false }),
     });
-    assert.equal(unauthEval.status, 200);
+    assert.equal(unauthEval.status, 401);
 
     // Student evaluating a quarantined question receives 404
     const quarantinedEval = await fetch(`${baseUrl}/api/question-bank/evaluate`, {
