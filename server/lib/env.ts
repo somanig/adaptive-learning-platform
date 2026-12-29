@@ -101,7 +101,7 @@ export function loadServerEnv(source: Record<string, string | undefined> = proce
 
   const bootstrapAdminEmailRaw = (source.BOOTSTRAP_ADMIN_EMAIL ?? '').trim().toLowerCase();
   if (nodeEnv === 'production') {
-    if (!appUrl) throw new Error('APP_URL must be a valid HTTPS origin in production.');
+    if (!appUrl) throw new Error('APP_URL must be a valid http(s) origin using HTTPS in production.');
     if (!(source.FIREBASE_PROJECT_ID ?? '').trim()) {
       throw new Error('FIREBASE_PROJECT_ID must be explicitly configured in production.');
     }
