@@ -22,7 +22,8 @@
     "question-bank:repair-p1-duplicates": "tsx scripts/repair-p1-duplicate-stems.ts --apply",
     "question-bank:repair-p1-duplicates:dry-run": "tsx scripts/repair-p1-duplicate-stems.ts --dry-run",
     "question-bank:validate-p1-drafts": "tsx scripts/validate-question-bank-drafts.ts --scope=p1",
-    "question-bank:fix-p1-grammar": "tsx scripts/fix-p1-duplicate-repair-grammar.ts"
+    "question-bank:fix-p1-grammar": "tsx scripts/fix-p1-duplicate-repair-grammar.ts",
+    "question-bank:review-p6": "tsx scripts/report-p6-content-review.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

@@ -1,3 +1,4 @@
+import { readP6SourceDigests, readP6ReviewManifest, p6ReviewDecision } from './p6ContentReview';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG } from '../src/data/mathTopicCatalog';
@@ -11,6 +12,15 @@ const publicRecords = readRecords<PublicQuestionRecord>('generatedP6QuestionBank
 const privateRecords = readRecords<ConfidentialQuestionRecord>('generatedP6QuestionBank.private.json');
 const privateById = new Map(privateRecords.map((record) => [record.questionId, record]));
 const failures: string[] = [];
+const reviewManifest = readP6ReviewManifest();
+const sourceDigests = readP6SourceDigests();
+for (const topic of topics) {
+  const digest = sourceDigests[topic.id];
+  if (!digest || p6ReviewDecision(topic.id, digest, reviewManifest) !== 'approved') {
+    failures.push('Independent content review missing or outdated: ' + topic.id);
+  }
+}
+
 const seen = new Set<string>();
 const cells = new Map<string, Record<string, number>>();
 const topicById = new Map(topics.map((topic) => [topic.id, topic]));

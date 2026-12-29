@@ -1,3 +1,4 @@
+import { readP6SourceDigests, readP6ReviewManifest, p6ReviewDecision } from './p6ContentReview';
 import { isValidPurposeDistribution } from '../src/lib/questionBankVolumePolicy';
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -242,6 +243,13 @@ function makeItem(q: DraftQuestion, objective: LearningObjective): PracticeItem 
     isRetentionVariant: q.purpose === 'retention_check',
     misconceptionHintsByCode: Object.fromEntries((q.misconceptionTags ?? []).map((code) => [code, 'Review the quantities and choose the operation that matches the relationship.'])),
   };
+}
+
+const reviewManifest = readP6ReviewManifest();
+for (const [topicId, digest] of Object.entries(readP6SourceDigests(root))) {
+  if (p6ReviewDecision(topicId, digest, reviewManifest) === 'blocked') {
+    throw new Error('P6 source requires recorded curriculum, mathematics and hint-safety review: ' + topicId);
+  }
 }
 
 const sourceFiles = filesUnder(root).filter((file) =>
