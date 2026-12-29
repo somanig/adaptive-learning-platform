@@ -1,0 +1,32 @@
+name: P1 duplicate-stem repair preflight
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/repair-p1-duplicate-stems.ts'
+      - 'tests/p1DuplicateStemRepair.test.ts'
+      - 'content/drafts/question-bank/sg-math-p1-*/**'
+      - '.github/workflows/repair-p1-duplicates.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    if: startsWith(github.head_ref, 'repair/p1-duplicate-question-variants')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+      - name: Test each P1 arithmetic variant template
+        run: bunx tsx --test tests/p1DuplicateStemRepair.test.ts
+      - name: Dry-run full P1 duplicate repair without writing files
+        run: bun run question-bank:repair-p1-duplicates:dry-run
