@@ -409,11 +409,11 @@ export const LessonPlayer: React.FC<Props> = ({
       recentVariantFamilies,
       recentFormats: sessionFormats,
     });
-    if (localSelection.question) return localSelection;
+    if (localSelection.question && objective.level !== 'P6') return localSelection;
     if (remoteQuestionSelection?.key === remoteSelectionKey) {
       return remoteQuestionSelection.selection;
     }
-    return localSelection;
+    return objective.level === 'P6' ? { ...localSelection, question: null } : localSelection;
   }, [
     desiredPurpose,
     useRestoredQuestion,

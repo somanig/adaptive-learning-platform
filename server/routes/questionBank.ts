@@ -1,3 +1,4 @@
+import { selectCalibratedP6Question } from '../services/p6CalibratedSelection';
 import express, { type Request, type RequestHandler, type Router } from 'express';
 import type { Query } from 'firebase-admin/firestore';
 import type { CohortKey, ContentLifecycleStatus, GradeLevel, Pathway } from '../../src/types/domain';
@@ -694,6 +695,41 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
     } catch (err) {
       next(err);
     }
+  });
+
+  // Select P6 practice using server-only authored calibration. No numeric level
+  // or confidential evaluator is included in the returned question.
+  router.post('/select-p6', async (req, res, next) => {
+    try {
+      const body = (req.body ?? {}) as Record<string, unknown>;
+      const objectiveId = typeof body.objectiveId === 'string' ? body.objectiveId : '';
+      const pathway = body.pathway;
+      const targetLevel = body.targetLevel;
+      const purpose = body.purpose;
+      const stringList = (value: unknown): string[] | null =>
+        Array.isArray(value) && value.length <= 100 && value.every((item) =>
+          typeof item === 'string' && item.length <= 128) ? value : null;
+      const exposedQuestionIds = stringList(body.exposedQuestionIds ?? []);
+      const recentVariantFamilies = stringList(body.recentVariantFamilies ?? []);
+      const recentFormats = stringList(body.recentFormats ?? []);
+      if (!VALID_ID_RE.test(objectiveId) || body.level !== 'P6' ||
+          (pathway !== 'Standard' && pathway !== 'Foundation') ||
+          !Number.isInteger(targetLevel) || Number(targetLevel) < 1 || Number(targetLevel) > 10 ||
+          (purpose !== undefined && !VALID_PURPOSES.has(purpose as QuestionPurpose)) ||
+          !exposedQuestionIds || !recentVariantFamilies || !recentFormats) {
+        next(new ApiError(400, 'INVALID_SELECTION_REQUEST', 'Invalid P6 selection request.'));
+        return;
+      }
+      const selected = await selectCalibratedP6Question({
+        objectiveId, level: 'P6', pathway, targetLevel: Number(targetLevel),
+        purpose: purpose as QuestionPurpose | undefined, exposedQuestionIds, recentVariantFamilies,
+        recentFormats, allowPurposeFallback: body.allowPurposeFallback === true,
+      }, repository);
+      res.json({
+        ok: true, question: selected ? toStudentDeliveryQuestion(selected.question) : null,
+        source: selected?.source ?? null,
+      });
+    } catch (err) { next(err); }
   });
 
   // Authenticated deterministic evaluation for published, student-safe questions only.
