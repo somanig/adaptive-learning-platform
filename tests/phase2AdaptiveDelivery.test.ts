@@ -397,6 +397,7 @@ test('9. all 3 retrieval paths enforce published + active + non-quarantined even
   const firestoreStore = new FirestoreQuestionBankStore(mockDb as never);
   const serverRepoFs = new QuestionBankRepository({ store: firestoreStore });
   const serverRepoStatic = new QuestionBankRepository({ env: TEST_ENV });
+  const expectedStaticSafeCount = getServerStaticFallbackCorpus().publicRecords.filter(isQuestionEligibleForStudentDelivery).length;
 
   for (const [label, sRepo] of [
     ['in_memory', serverRepoMem],
