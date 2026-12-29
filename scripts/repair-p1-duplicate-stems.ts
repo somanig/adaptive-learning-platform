@@ -402,6 +402,27 @@ function moneyCandidates(question: DraftQuestion): Variant[] {
       (values: number[]) => 'What is the total value of the coins ' + values.map((v) => v + '¢').join(', ') + ', measured in cents?',
     ];
 
+  if (dollars) {
+    templates.push(
+      (values: number[]) => 'A Singapore note is marked ' + values.join(', ') + ' dollars. State the total in dollars.',
+      (values: number[]) => 'One or more notes show ' + values.map((v) => '$' + v).join(' and ') + '. How many dollars is this?',
+      (values: number[]) => 'A note collector records ' + values.map((v) => '$' + v).join(', ') + '. Find the total value.',
+      (values: number[]) => 'Count the dollar value shown on these notes: ' + values.map((v) => '$' + v).join(', ') + '.',
+      (values: number[]) => 'A class display has notes worth ' + values.map((v) => '$' + v).join(', ') + '. What is their combined value?',
+      (values: number[]) => 'Write the total number of dollars represented by ' + values.map((v) => '$' + v).join(' and ') + '.',
+      (values: number[]) => 'A shop assistant counts notes of ' + values.map((v) => '$' + v).join(', ') + '. How much money is counted?',
+      (values: number[]) => 'The notes have values ' + values.map((v) => '$' + v).join(', ') + '. Calculate their total in dollars.',
+      (values: number[]) => 'A pupil reads these note values: ' + values.map((v) => '$' + v).join(', ') + '. What total should be written?',
+      (values: number[]) => 'A money box contains notes worth ' + values.map((v) => '$' + v).join(' and ') + '. Find the amount in dollars.',
+      (values: number[]) => 'The value printed on the note or notes is ' + values.map((v) => '$' + v).join(', ') + '. State the total.',
+      (values: number[]) => 'At a school activity, the notes collected are ' + values.map((v) => '$' + v).join(', ') + '. Find their total value.',
+      (values: number[]) => 'A cashier checks notes with values ' + values.map((v) => '$' + v).join(', ') + '. What is the sum in dollars?',
+      (values: number[]) => 'How many dollars are represented by the note values ' + values.map((v) => '$' + v).join(', ') + '?',
+      (values: number[]) => 'A wallet contains notes showing ' + values.map((v) => '$' + v).join(', ') + '. Work out the amount in dollars.',
+      (values: number[]) => 'Record the combined dollar value of notes marked ' + values.map((v) => '$' + v).join(', ') + '.',
+    );
+  }
+
   function build(current: number[], count: number): void {
     if (current.length === count) {
       const total = current.reduce((sum, value) => sum + value, 0);
