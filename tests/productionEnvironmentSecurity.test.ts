@@ -126,3 +126,32 @@ test('production readiness returns 503 when Admin is configured but Firestore ca
     });
   });
 });
+
+test('production readiness fails closed when the Firestore probe throws', async () => {
+  const env = loadServerEnv(productionConfig);
+  const app = createServerApp({
+    env,
+    apiOptions: {
+      getAdminStatus: () => ({
+        configured: true,
+        mode: 'application_default',
+        projectId: 'staging-project',
+        databaseId: 'staging-db',
+        message: 'Configured',
+      }),
+      checkFirestore: async () => {
+        throw new Error('synthetic transport failure');
+      },
+    },
+  });
+
+  await withServer(app, async (baseUrl) => {
+    const response = await fetch(`${baseUrl}/api/ready`);
+    assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), {
+      status: 'not_ready',
+      service: 'making-working-apps-api',
+      dependencies: { firebaseAdmin: 'available', firestore: 'unavailable' },
+    });
+  });
+});
