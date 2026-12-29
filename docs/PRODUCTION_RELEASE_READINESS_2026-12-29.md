@@ -125,3 +125,12 @@ Use only these evidence labels:
 - **Independently reviewed** — documented review exists.
 
 Never describe a successful build, generated `published` status, or emulator run as production readiness.
+
+
+## 29 December 2026 — post-alpha P6 hardening checkpoint
+
+- Current main merge commit: `d39931d558f769aa0161f40eb2d26e7e0c35708a`.
+- PR #90 merged production readiness hardening: `/api/ready` now verifies a read-only Firestore connection, and CI tests the P6 public HTTP response plus absence of P6 question content from production browser assets.
+- Exact PR-head CI #1330 passed. Main-merge CI #1331 was still running at the time of this document update.
+- P6 remains NO-GO. Runtime question coverage is 8/14 Standard microtopics and 0/9 Foundation microtopics. Exact 1–10 difficulty metadata is preserved server-side but is not yet used for fine-grained selection. Guardian linkage is still synthetic/owner-only; no staging deployment, privacy/safeguarding sign-off, rate limits, monitoring, backup/restore or rollback evidence exists.
+- The public source-only alpha release is still the only published release; it is not a hosted service. Do not onboard real learners or enter real learner information.
