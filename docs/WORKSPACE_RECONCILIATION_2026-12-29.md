@@ -76,3 +76,9 @@ Therefore, removing generation from `dev`, `build`, `lint` or `test` before migr
 7. Verify the 526 P1 quarantine records from the publisher report; that report is not present in this GitHub snapshot.
 8. Complete isolated staging verification of Firebase Admin credentials, bootstrap marker, learner/guardian ownership, privacy/retention/deletion, backup/restore, monitoring and the full learner journey.
 9. Complete missing curriculum cohorts and topics before claiming full P1–P6 MOE coverage.
+
+## 2026-12-29 update after PR #75 merge
+
+PR #75 is merged as `a12029082243d86c82535902640ed18ce53083e5`. Its exact-head Cloud CI passed, including Chromium desktop/mobile workspace tests, Firestore Rules emulator tests and the existing P5/P6 draft validator; the dedicated Phase 5 reviewer/admin validation also passed. The merge added the staging-only bootstrap script and removed client-side bootstrap-email configuration. No live Firestore write, rules deployment or hosting deployment was performed.
+
+The CI/documentation work from the former PR #76 branch is being re-based onto the post-PR-75 main as this PR. It adds all-scope draft validation, linear-time topic coverage, read-only legacy comparison, and the Node server startup smoke test. It does not claim that the missing AI Studio corpus has been recovered.
