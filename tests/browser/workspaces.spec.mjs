@@ -558,6 +558,13 @@ test.describe('targeted misconception re-check propagation', () => {
     };
 
     await answerAndSubmit();
+    // Wait for React's persisted learner-state effect before asserting the seeded hypothesis.
+    await expect.poll(async () => page.evaluate(({ learnerId, objectiveId }) => {
+      const state = JSON.parse(localStorage.getItem('mwa_sg_math_demo_state_v2') || '{}');
+      const learner = state.learners?.find((item) => item.profileId === learnerId);
+      return learner?.progress?.[objectiveId]?.misconceptionTags ?? [];
+    }, { learnerId, objectiveId })).toContain(misconceptionCode);
+
     const afterGuided = await page.evaluate(({ learnerId, objectiveId }) => {
       const state = JSON.parse(localStorage.getItem('mwa_sg_math_demo_state_v2') || '{}');
       const learner = state.learners?.find((item) => item.profileId === learnerId);
