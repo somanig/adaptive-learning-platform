@@ -15,10 +15,11 @@ import {
   QuestionBankRepository,
   QUESTION_BANK_COLLECTIONS,
 } from '../server/lib/questionBankRepository';
-import { evaluateServerStaticQuestionAnswer } from '../server/lib/questionBankStaticFallback';
+import { evaluateServerStaticQuestionAnswer, getServerStaticFallbackCorpus } from '../server/lib/questionBankStaticFallback';
 import { createAuthMiddleware } from '../server/middleware/auth';
 import { CURRICULUM_OBJECTIVES as CLIENT_CURRICULUM_OBJECTIVES } from '../src/data/curriculum';
-import { P6_STANDARD_GENERATED_OBJECTIVES, P6_STANDARD_GENERATED_PUBLIC_QUESTIONS } from '../src/data/generatedP6QuestionBank';
+import { P6_STANDARD_GENERATED_OBJECTIVES } from '../src/data/generatedP6Objectives';
+import { P6_STANDARD_GENERATED_PUBLIC_QUESTIONS } from '../server/data/generatedP6QuestionBank.public';
 import {
   PUBLIC_OBJECTIVE_CATALOG,
   PUBLIC_STUDENT_SAFE_QUESTIONS,
@@ -183,7 +184,9 @@ test('1. client and server catalogs share 94 source objectives plus 8 generated 
 
   // Client fallback public records remain strictly student-safe
   const fallback = getStaticFallbackPublicRecords();
-  assert.equal(fallback.length, 43 + P6_STANDARD_GENERATED_PUBLIC_QUESTIONS.length);
+  assert.equal(fallback.length, 43, 'the browser fallback must not bundle generated P6 questions');
+  const serverFallback = getServerStaticFallbackCorpus().publicRecords;
+  assert.equal(serverFallback.length, 43 + P6_STANDARD_GENERATED_PUBLIC_QUESTIONS.length, 'the server must retain the complete P6 public corpus');
   for (const rec of fallback) {
     assert.equal(isQuestionEligibleForStudentDelivery(rec), true);
     const json = JSON.stringify(rec);
