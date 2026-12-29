@@ -151,3 +151,10 @@ PR #70 now carries the P6 Standard question-bank generator and the following arc
 **Remaining architecture risk:** Firestore rules contain a hard-coded bootstrap-admin email while server role resolution is environment-driven. Before staging, replace this with a server-provisioned admin marker or custom claim and add emulator tests proving that only the configured bootstrap admin receives the role. Route-level learner/guardian ownership and reviewer/admin separation also require a complete negative-test matrix.
 
 **Verification freshness:** run #52409631558 passed the full Cloud CI pipeline on an earlier PR #70 head. Later changes are being revalidated on the current PR head; do not treat the earlier green run as approval to merge the newer head.
+
+
+## 2026-12-29 verification checkpoint
+
+PR #70 is merged after its exact-head Cloud CI passed. PR #71 then confirmed typecheck, application verification, production build and cloud Chromium installation, but its browser suite failed one of 11 tests. The failed test read localStorage before React's persistence effect had committed; PR #72 adds a wait for the expected persisted state and 14-day browser diagnostics retention. Full exact-head CI remains required.
+
+Production readiness is not established. Outstanding gates include server-authoritative authenticated learner-state mutation, trusted role provisioning, evaluator authentication, Firestore ownership/guardian/role rules, privacy and consent lifecycle, retention/deletion, backup/restore, incident response, and a formally selected hosting/API runtime with staging/production separation. No real learner data or production deployment until these are resolved and evidenced.
