@@ -130,11 +130,11 @@ test('P6 public HTTP delivery omits answer keys and exact internal difficulty', 
 
 test('generated P6 question-bank records are absent from production browser assets', () => {
   const assetsDirectory = new URL('../dist/assets/', import.meta.url);
-  const assetNames = readdirSync(assetsDirectory).filter((name) => /\\.(?:js|css)$/.test(name));
+  const assetNames = readdirSync(assetsDirectory).filter((name) => name.endsWith('.js') || name.endsWith('.css'));
   assert.ok(assetNames.length > 0, 'Production build assets must exist before this audit runs');
   const browserAssets = assetNames
     .map((name) => readFileSync(new URL(name, assetsDirectory), 'utf8'))
-    .join('\\n');
+    .join('');
 
   const sample = publicRecords[0];
   assert.ok(sample);
