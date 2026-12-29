@@ -26,7 +26,7 @@ interface ClientFirebaseDefaults {
 }
 
 const DEFAULT_GEMINI_MODEL = 'gemini-helium';
-const DEFAULT_BOOTSTRAP_ADMIN_EMAIL = 'gksomani@gmail.com';
+const DEFAULT_BOOTSTRAP_ADMIN_EMAIL = '';
 
 const DEPRECATED_MODELS = new Set([
   'gemini-1.5-flash',
@@ -109,13 +109,6 @@ export function loadServerEnv(source: Record<string, string | undefined> = proce
     }
     if (!bootstrapAdminEmailRaw) {
       throw new Error('BOOTSTRAP_ADMIN_EMAIL must be explicitly configured in production.');
-    }
-    const clientBootstrapAdminEmail = (source.VITE_BOOTSTRAP_ADMIN_EMAIL ?? '').trim().toLowerCase();
-    if (!clientBootstrapAdminEmail) {
-      throw new Error('VITE_BOOTSTRAP_ADMIN_EMAIL must be explicitly configured in production.');
-    }
-    if (clientBootstrapAdminEmail !== bootstrapAdminEmailRaw) {
-      throw new Error('Client and server bootstrap admin emails must match in production.');
     }
     if (!defaults.projectId || !defaults.firestoreDatabaseId) {
       throw new Error('Client Firebase project and database IDs must be explicitly configured in production.');
