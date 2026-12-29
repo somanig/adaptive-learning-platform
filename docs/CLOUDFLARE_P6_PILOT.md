@@ -1,0 +1,39 @@
+# Cloudflare P6 Mathematics pilot
+
+The pilot runs a separate P6 learning interface on Cloudflare Workers and D1. Firebase Authentication provides email/password sign-in. The existing application and Firestore workflows remain unchanged. Parent dashboards, the AI tutor and the full adaptive learning experience are outside this pilot.
+
+## Access and content
+
+Accounts must have a verified Firebase email and an enabled entry in the D1 `users` table. Create accounts in the Firebase Authentication console. Use the Firebase user UID to enroll each account with the appropriate role. Do not give students reviewer or administrator access.
+
+```sql
+INSERT INTO users(uid, role, enabled) VALUES ('FIREBASE_UID', 'admin', 1);
+```
+
+Use `student`, `reviewer` or `admin` as appropriate. To revoke access immediately, set `enabled=0` for the UID. The Worker checks this on each protected request. Do not put passwords or ID tokens in SQL or Git.
+
+The 8,800 source questions are private in D1. No topic is released by the seed. Each question needs approvals for curriculum, mathematics and hint safety from at least two distinct reviewers. An administrator can then publish the topic. Changing a review withdraws the topic. Students see only released questions and receive server-side answer feedback. Review and release actions are recorded in `review_events`.
+
+## Free plan usage
+
+A local D1 simulation used four fictional students, each browsing and answering 500 questions. It measured 23,996 rows read, 8,004 rows written, 10,000 SQL queries and 4,000 Worker requests. Browsing accounted for 6,000 reads and no writes. Answers accounted for 17,996 reads and 8,004 writes. Authentication was simulated and initial seeding was excluded. Actual traffic, retries, database query plans and Worker CPU can differ.
+
+Cloudflare currently lists free daily limits of 5 million D1 rows read, 100,000 rows written and 100,000 Worker requests. This scenario uses about 0.48%, 8.0% and 4.0% respectively. D1 writes include index and trigger effects. The initial remote seed wrote 35,269 rows and used about 51.43 MB. Free Worker CPU limits also apply. When free D1 daily limits are exceeded, queries can fail until the quota resets. Monitor usage in the Cloudflare dashboard before expanding the pilot.
+
+See [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/) and [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/). Firebase authentication has separate quotas and pricing. This setup does not enable paid plans.
+
+## Development and deployment
+
+Run `npm run lint`, `npm run cf:build`, `npm run cf:seed:generate` and `npm run cf:measure` from the repository root. The seed contains confidential answers and is generated under the ignored `.cloudflare` directory. Never serve or commit it.
+
+For a new deployment, create a D1 database and a separate Firebase identity project with email/password enabled. Set `CF_ACCOUNT_ID`, `CF_D1_DATABASE_ID`, `FIREBASE_PROJECT_ID` and `FIREBASE_WEB_CONFIG` to the public Firebase web configuration JSON. Set `CF_FREE_PLAN_CONFIRMED=yes` only after checking the Cloudflare account is on Workers Free. Run `npm run cf:config` to create the ignored `wrangler.local.jsonc`. The script refuses to overwrite an existing configuration.
+
+Apply the migration and import the generated seed using the same local configuration. Importing a changed revision withdraws affected topics. Back up and review the database before any later import.
+
+```powershell
+npx wrangler d1 migrations apply adaptive-p6-pilot --remote --config wrangler.local.jsonc
+npx wrangler d1 execute adaptive-p6-pilot --remote --config wrangler.local.jsonc --file .cloudflare/generated/p6-seed.sql
+npm run cf:deploy
+```
+
+After deployment, verify `/api/config`, sign-in, rejection of unenrolled accounts, review permissions, and an approved synthetic topic before enrolling learners. Firebase ID tokens can remain valid for up to about an hour after an identity change. Disable the D1 enrollment for immediate access removal. Keep the existing application available until the pilot passes end-to-end testing and the remaining workflows are migrated.

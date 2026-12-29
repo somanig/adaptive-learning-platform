@@ -4,6 +4,10 @@ A child-centred adaptive learning platform, initially focused on Singapore Prima
 
 **Version 0.1.0-alpha.1 — [published public source-only technical preview](https://github.com/somanig/adaptive-learning-platform/releases/tag/v0.1.0-alpha.1). Not a hosted product or production launch. Use synthetic data only; do not onboard children or enter real learner information.**
 
+## Cloudflare P6 pilot
+
+The separate [P6 pilot](https://adaptive-p6-pilot.gksomani.workers.dev) runs on Cloudflare Workers and D1 with Firebase Authentication. It is a restricted pilot, with no topics released by default. The existing application remains available in the repository. See the [pilot deployment and review guide](docs/CLOUDFLARE_P6_PILOT.md) for scope, access, usage measurements and release checks. Real learner onboarding still requires the child-safety and operational checks described below.
+
 ## Current release scope
 
 - Tracked authoring corpus: 240 JSON files / 19,200 questions.
