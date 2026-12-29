@@ -529,6 +529,14 @@ test.describe('targeted misconception re-check propagation', () => {
     };
 
     await answerAndSubmit();
+    // Parent state is persisted by an effect after React commits the learner update.
+    // Wait for that commit before reading localStorage rather than racing the write.
+    await expect.poll(async () => page.evaluate(({ learnerId, objectiveId }) => {
+      const state = JSON.parse(localStorage.getItem('mwa_sg_math_demo_state_v2') || '{}');
+      const learner = state.learners?.find((item) => item.profileId === learnerId);
+      return learner?.progress?.[objectiveId]?.misconceptionTags ?? [];
+    }, { learnerId, objectiveId })).toContain(misconceptionCode);
+
     const afterGuided = await page.evaluate(({ learnerId, objectiveId }) => {
       const state = JSON.parse(localStorage.getItem('mwa_sg_math_demo_state_v2') || '{}');
       const learner = state.learners?.find((item) => item.profileId === learnerId);
