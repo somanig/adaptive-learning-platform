@@ -50,6 +50,10 @@ test('Cloudflare pilot enforces independent review, release and idempotent stude
     assert.equal((await call('next?topic=topic','s1')).data.question,null);
     assert.equal((await call('review/topic?ordinal=0','s1')).status,403);
     assert.equal((await call('release/topic','a',{digest:'v1'})).status,409);
+    const queueBefore=await call('review-queue/topic?dimension=curriculum','r1');
+    assert.equal(queueBefore.status,200);
+    assert.equal(queueBefore.data.nextOrdinal,0);
+    assert.equal(queueBefore.data.remaining,1);
     // Each review area requires two distinct reviewers. A second reviewer
     // must be able to add a decision without overwriting the first.
     for (const dimension of ['curriculum','mathematics','hintSafety']) {
@@ -57,6 +61,9 @@ test('Cloudflare pilot enforces independent review, release and idempotent stude
       assert.equal((await call('release/topic','a',{digest:'v1'})).status,409);
       assert.equal((await call('review/topic/question','r2',{dimension,decision:'approve',note:'Second independent review',digest:'v1'})).status,200);
     }
+    const queueAfter=await call('review-queue/topic?dimension=curriculum','r1');
+    assert.equal(queueAfter.data.nextOrdinal,null);
+    assert.equal(queueAfter.data.remaining,0);
     const reviewPage=await call('review/topic?ordinal=0','r1');
     assert.equal(reviewPage.status,200);
     assert.equal(reviewPage.data.decisions.length,6);
