@@ -130,3 +130,22 @@ Do not equate generated `publicationStatus: published`, a successful build, or e
 
 - Expanded PR #90 verification coverage: a real local HTTP request to `/api/question-bank/public` now checks that P6 Standard delivery omits answer keys and exact internal difficulty; a post-build asset audit checks that a P6 question ID and prompt are not embedded in browser JS/CSS. These checks are implemented on the branch and await the updated exact-head CI run.
 - The readiness route also catches unexpected probe rejections and returns 503 without exposing transport details; a regression test covers this fail-closed path.
+
+
+## 29 December 2026 — PR #90 merged: readiness and P6 delivery boundary
+
+- PR #90 merged to `main` as `d39931d558f769aa0161f40eb2d26e7e0c35708a`.
+- Exact PR-head Cloud CI #1330 passed on `ced5ea17eb07591256e4c3d82cb4dab6556dfea5`: typecheck, application checks, production build, all TypeScript suites, Chromium desktop/mobile tests, Firestore Rules Emulator tests, legacy P6 audit and draft validation.
+- Main-merge Cloud CI #1331 is running on the merge commit at the time of this checkpoint; do not mark the merge commit CI-verified until that run completes.
+- Production `GET /api/ready` now requires Firebase Admin configuration and a successful read-only Firestore document read. The probe has a 3-second timeout, catches unexpected errors and fails closed with HTTP 503. Development mode remains available without cloud credentials.
+- The P6 production test now calls the real local `/api/question-bank/public` HTTP route and checks that answer keys, evaluator data and exact internal difficulty are omitted. A post-build asset audit checks that a P6 question ID and prompt are absent from browser JS/CSS.
+- The main branch remains unprotected; branch protection and required CI checks are still open.
+
+### Newly confirmed P6 gaps to resolve
+
+1. **Question selection calibration:** PR #85 preserves authored `internalDifficultyLevel` (1–10) in confidential server records, but the current public query and browser selection paths filter/rank using only the three broad `difficultyBand` values. Exact 1–10 metadata is preserved but is not yet shown to be used by the adaptive selection engine. Implement and test server-authoritative fine-grained selection without returning the numeric level to students.
+2. **Guardian relationship:** `GuardianOnboarding` is a synthetic demo consent flow. Firestore learner records and rules are owner-oriented (`ownerId`); no verified separate guardian-to-learner relationship is evidenced. Real child data remains blocked.
+3. **Curriculum bank:** only 8/14 Standard microtopics have runtime questions; 0/9 Foundation microtopics have runtime banks. Fifteen P6 microtopics remain to be populated and validated.
+4. **Operations:** no staging deployment, real staging sign-in, rate limiting, monitoring/alerts, backup/restore drill or rollback evidence is established. Cloud Run remains a candidate only and is not deployed under the no-billing constraint.
+
+P6 remains **NO-GO** for hosted production and real learner data. P5 remains paused.
