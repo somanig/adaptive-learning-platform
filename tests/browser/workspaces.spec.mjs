@@ -3,6 +3,8 @@ import { test, expect } from '@playwright/test';
 const workspaces = ['Student', 'Parent', 'Reviewer', 'Admin'];
 
 test('production Node server returns student-safe P6 questions as JSON', async ({ request }) => {
+  const health = await request.get('/api/health');
+  expect(health.status()).toBe(200);
   const response = await request.get('/api/question-bank/public?cohort=P6_Standard&limit=1');
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toContain('application/json');
