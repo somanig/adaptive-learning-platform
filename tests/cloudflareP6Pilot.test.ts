@@ -10,6 +10,7 @@ import { getP6ReviewCatalog } from '../server/services/p6CollaborativeReview';
 function database() {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec(readFileSync('cloudflare/migrations/0001_init.sql','utf8'));
+  sqlite.exec(readFileSync('cloudflare/migrations/0003_independent_reviewers.sql','utf8'));
   class Statement implements D1Statement {
     values: (string | number | null)[] = [];
     constructor(readonly sql:string) {}
@@ -49,10 +50,16 @@ test('Cloudflare pilot enforces independent review, release and idempotent stude
     assert.equal((await call('next?topic=topic','s1')).data.question,null);
     assert.equal((await call('review/topic?ordinal=0','s1')).status,403);
     assert.equal((await call('release/topic','a',{digest:'v1'})).status,409);
-    for (const [dimension,uid] of [['curriculum','r1'],['mathematics','r2'],['hintSafety','r1']]) {
-      assert.equal((await call('review/topic/question',uid,{dimension,decision:'approve',note:'',digest:'v1'})).status,200);
+    // Each review area requires two distinct reviewers. A second reviewer
+    // must be able to add a decision without overwriting the first.
+    for (const dimension of ['curriculum','mathematics','hintSafety']) {
+      assert.equal((await call('review/topic/question','r1',{dimension,decision:'approve',note:'First independent review',digest:'v1'})).status,200);
+      assert.equal((await call('release/topic','a',{digest:'v1'})).status,409);
+      assert.equal((await call('review/topic/question','r2',{dimension,decision:'approve',note:'Second independent review',digest:'v1'})).status,200);
     }
-    assert.equal((await call('review/topic/question','r2',{dimension:'curriculum',decision:'approve',note:'',digest:'v1'})).status,409);
+    const reviewPage=await call('review/topic?ordinal=0','r1');
+    assert.equal(reviewPage.status,200);
+    assert.equal(reviewPage.data.decisions.length,6);
     assert.equal((await call('release/topic','r1',{digest:'v1'})).status,403);
     assert.equal((await call('release/topic','a',{digest:'v1'})).status,200);
     const delivered=await call('next?topic=topic','s1');
