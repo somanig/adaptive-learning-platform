@@ -21,7 +21,7 @@ import { BATCH_P4_LESSONS } from './syllabusBatches/p4';
 import { BATCH_P5_STANDARD_LESSONS } from './syllabusBatches/p5Standard';
 import { BATCH_P5_FOUNDATION_LESSONS } from './syllabusBatches/p5Foundation';
 import { BATCH_P6_LESSONS } from './syllabusBatches/p6';
-import { P6_STANDARD_GENERATED_OBJECTIVES } from './generatedP6Objectives';
+import { P6_STANDARD_GENERATED_OBJECTIVES } from '../../src/data/generatedP6Objectives';
 
 interface RawPracticeItem {
   id: string;
