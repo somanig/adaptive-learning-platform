@@ -283,7 +283,7 @@ test('async question selection and coverage query each practice purpose in the s
     desiredPurpose: 'transfer',
     allowPurposeFallback: false,
   });
-  assert.deepEqual(observedPurposes, ['transfer']);
+  assert.deepEqual([...observedPurposes].sort(), [...purposes].sort());
   assert.equal(transfer.question?.purpose, 'transfer');
   assert.equal(transfer.question?.questionId, 'purpose_query_transfer');
 
