@@ -46,7 +46,7 @@ function hashString(value: string): number {
 }
 function candidateRespectsCalibration(question: DraftQuestion, candidate: Variant): boolean {
   const note = String(question.difficultyCalibrationNote ?? '');
-  const ceilings = [...note.matchAll(/(?:within|up to|at most|no more than|not exceed|maximum(?: of)?)\\s+(\\d+)/gi)]
+  const ceilings = [...note.matchAll(/(?:within|up to|at most|no more than|not exceed|maximum(?: of)?)\s+(\d+)/gi)]
     .map((match) => Number(match[1]))
     .filter((value) => Number.isFinite(value) && value >= 0);
   if (ceilings.length === 0) return true;
@@ -57,7 +57,7 @@ function candidateRespectsCalibration(question: DraftQuestion, candidate: Varian
     candidate.workedSolution,
     ...(candidate.options ?? []).map((option) => option.label),
   ].join(' ');
-  const values = checkedText.match(/\\d+/g)?.map(Number) ?? [];
+  const values = checkedText.match(/\d+/g)?.map(Number) ?? [];
   return values.every((value) => value <= ceiling);
 }
 function replacePromptNumbers(prompt: string, numbers: number[]): string {
