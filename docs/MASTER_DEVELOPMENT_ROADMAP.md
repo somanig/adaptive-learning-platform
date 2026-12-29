@@ -598,3 +598,7 @@ PR #70 head `062e3a7` passed typecheck but application verification still found 
 6. Curriculum and question-bank coverage/quality gates completed; generated source totals must not be represented as reviewed published content.
 
 Production deployment and real learner data remain blocked until these gates have evidence. Passing CI alone is not production certification.
+
+## 2026-12-29: verified answer-evaluation boundary
+
+The deterministic answer-evaluation endpoint requires Firebase authentication and verified email in every environment. The browser client sends its Firebase ID token as a Bearer token and fails closed when no token is available. Anonymous evaluation is allowed only when the explicit `VITE_E2E_ALLOW_ANONYMOUS_EVALUATION` CI fixture flag is set; it is not enabled merely because the app is running in development. This does not certify the remaining identity, role-provisioning, learner-ownership, privacy or deployment controls.

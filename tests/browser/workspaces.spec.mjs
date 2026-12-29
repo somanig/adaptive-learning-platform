@@ -237,16 +237,28 @@ test.describe('diagnostic to provisional SLP and next activity', () => {
         answered = await tryFill(genericInputs.first(), '1');
       }
       if (!answered) {
+        // The diagnostic may finish between the initial form count and this fallback.
+        if (await page.locator('form:visible').count() === 0) break;
+
         const optionButtons = form.locator('button[type="button"]');
         if (await optionButtons.count()) {
           await optionButtons.first().click();
         } else {
           // Unsupported formats can be skipped without treating missing evidence as failure.
-          await form.getByRole('button', { name: /Not sure yet — skip for now/ }).click();
+          const skipButton = form.getByRole('button', { name: /Not sure yet.*skip for now/i });
+          try {
+            await skipButton.waitFor({ state: 'visible', timeout: 1_000 });
+          } catch {
+            if (await page.locator('form:visible').count() === 0) break;
+            throw new Error('Diagnostic question has no answer control or visible skip action.');
+          }
+          await skipButton.click();
           continue;
         }
       }
 
+      // React can complete the diagnostic while an answer control is being resolved.
+      if (await page.locator('form:visible').count() === 0) break;
       await form.getByRole('button', { name: /Continue|Finish & start learning/ }).click();
     }
 

@@ -403,15 +403,16 @@ test('4. server static fallback evaluates deterministically when Firestore is un
     env: TEST_ENV,
     apiOptions: {
       // No questionBankStore -> simulates Firestore unavailable / unpopulated.
-      // Student evaluation is intentionally public for published items only.
+      // Inject a verified synthetic student identity so the test exercises the
+      // authenticated evaluation contract without contacting Firebase.
+      authMiddleware: makeStudentAuthMiddleware(),
     },
   });
 
   await withServer(app, async (baseUrl) => {
     const adapter = createHttpQuestionBankAdapter({
       baseUrl: `${baseUrl}/api/question-bank`,
-      getAuthToken: () => null,
-      allowAnonymousEvaluationForTests: true,
+      getAuthToken: () => 'hdr_stu.pay_stu.sig_stu',
     });
     const repo = new QuestionRepository({ adapter });
     const qRes = await repo.retrievePublishedQuestions({ objectiveId: 'p1_number_bonds_10' });

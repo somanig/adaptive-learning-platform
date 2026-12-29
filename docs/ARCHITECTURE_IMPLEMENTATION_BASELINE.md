@@ -158,3 +158,7 @@ PR #70 now carries the P6 Standard question-bank generator and the following arc
 PR #70 is merged after its exact-head Cloud CI passed. PR #71 then confirmed typecheck, application verification, production build and cloud Chromium installation, but its browser suite failed one of 11 tests. The failed test read localStorage before React's persistence effect had committed; PR #72 adds a wait for the expected persisted state and 14-day browser diagnostics retention. Full exact-head CI remains required.
 
 Production readiness is not established. Outstanding gates include server-authoritative authenticated learner-state mutation, trusted role provisioning, evaluator authentication, Firestore ownership/guardian/role rules, privacy and consent lifecycle, retention/deletion, backup/restore, incident response, and a formally selected hosting/API runtime with staging/production separation. No real learner data or production deployment until these are resolved and evidenced.
+
+## 2026-12-29: verified answer-evaluation boundary
+
+The deterministic answer-evaluation endpoint requires Firebase authentication and verified email in every environment. The browser client sends its Firebase ID token as a Bearer token and fails closed when no token is available. Anonymous evaluation is allowed only when the explicit `VITE_E2E_ALLOW_ANONYMOUS_EVALUATION` CI fixture flag is set; it is not enabled merely because the app is running in development. This does not certify the remaining identity, role-provisioning, learner-ownership, privacy or deployment controls.
