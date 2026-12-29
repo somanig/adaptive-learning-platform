@@ -112,3 +112,12 @@ Do not merge any PR solely because an earlier commit passed. Refresh checks on t
 6. Keep private-beta status **NO-GO** until the P0 and required P1 gates are satisfied.
 
 **Definition of readiness:** a green build alone is not a pilot. The exact learner journey, content quality and scope, answer secrecy, authentication/ownership, persistence, privacy and child-safety gates must all pass.
+
+
+## 8. Follow-up verification — 29 December 2026
+
+After the initial audit snapshot:
+
+- PR #71 run #1080 on `94dc5e7` completed typecheck, application verification and build successfully; Chromium installation also passed. Browser suite result was **10/11 passed**. The two app-level fixes were effective: the diagnostic warm-up selection and targeted independent misconception re-check tests passed. The sole remaining failure was a test timing issue: it read localStorage immediately after the guided response, before the React persistence effect had committed.
+- Updated that browser test to wait until the seeded misconception hypothesis is present in persisted local state before asserting it. Commit `e7e8aac7f3a5242596551e768fdf3d5c63511210`. Exact-head CI run is queued; do not call the browser suite fully green until it passes.
+- PR #70 run on the preceding head `062e3a7` exposed four more stale completeness totals after the objective-count assertion was corrected. Updated total teaching, practice, independent-verification and adaptive-integration expectations from 94 to 102 in commit `37c0545`. The newer run on head `05d16f9` includes that correction and is in progress; final results are pending.
