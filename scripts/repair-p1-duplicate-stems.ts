@@ -207,32 +207,71 @@ function mentalTwoDigitCandidates(question: DraftQuestion): Variant[] {
   return variants;
 }
 function moneyCandidates(question: DraftQuestion): Variant[] {
-  if (!/coin tray contains/i.test(question.prompt)) {
-    throw new Error('Unsupported P1 money prompt template: ' + question.questionId);
-  }
-  const count = (question.prompt.match(/\d+/g) ?? []).length;
-  const coins = [5, 10, 20, 50];
+  const dollars = /\$|dollar|note/i.test(question.prompt);
+  const singleCoin = !dollars && /(coin.*(?:marked|labelled)|denomination \d+ cents|read the denomination|recall the value of a coin)/i.test(question.prompt);
+  const denominations = dollars ? [2, 5, 10, 50, 100] : [5, 10, 20, 50];
   const variants: Variant[] = [];
-  const templates = [
-    (values: number[]) => 'A coin tray contains ' + values.join(' ') + '. Find the total amount in cents.',
-    (values: number[]) => 'Add these coins: ' + values.join(' cents, ') + ' cents. What is the total value in cents?',
-    (values: number[]) => 'A wallet contains coins worth ' + values.join(', ') + ' cents. How many cents is that altogether?',
-    (values: number[]) => 'The coins are ' + values.join(', ') + ' cents each. Find their combined value in cents.',
-  ];
-  function build(current: number[]): void {
+
+  if (singleCoin) {
+    const templates = [
+      (value: number) => 'A Singapore coin is marked ' + value + '¢. What is its value in cents?',
+      (value: number) => 'Read the denomination ' + value + ' cents. Write its value in cents.',
+      (value: number) => 'Recall the value of a coin marked ' + value + '¢.',
+      (value: number) => 'At the school fair, a coin is labelled ' + value + '¢. What amount does it represent in cents?',
+      (value: number) => 'A coin shows ' + value + '¢. How many cents is that?',
+      (value: number) => 'The coin has a value of ' + value + ' cents. Write the amount in cents.',
+      (value: number) => 'What is the denomination of a ' + value + '¢ coin, in cents?',
+      (value: number) => 'A coin at the shop is worth ' + value + '¢. State its value in cents.',
+    ];
+    for (const value of denominations) {
+      for (const template of templates) {
+        variants.push({ promptNumbers: [value], prompt: template(value), answer: String(value),
+          workedSolution: 'The coin is marked ' + value + ' cents, so its value is ' + value + ' cents.' });
+      }
+    }
+    return variants;
+  }
+
+  const originalCount = (question.prompt.match(/\d+/g) ?? []).length;
+  const counts = originalCount > 0 ? [originalCount] : [1, 2, 3, 4];
+  const templates = dollars
+    ? [
+      (values: number[]) => 'A note wallet contains ' + values.map((v) => '$' + v).join(', ') + '. Find the total amount in dollars.',
+      (values: number[]) => 'Count the dollar notes: ' + values.map((v) => '$' + v).join(', ') + '. What is the total in dollars?',
+      (values: number[]) => 'These notes are worth ' + values.map((v) => '$' + v).join(', ') + '. How many dollars are there altogether?',
+      (values: number[]) => 'Add the note values ' + values.map((v) => '$' + v).join(' + ') + '. What is the total amount in dollars?',
+      (values: number[]) => 'At the school fair, these notes are collected: ' + values.map((v) => '$' + v).join(', ') + '. How many dollars are there altogether?',
+      (values: number[]) => 'Recall the total value of these notes: ' + values.map((v) => '$' + v).join(', ') + '.',
+      (values: number[]) => 'A wallet holds notes worth ' + values.map((v) => '$' + v).join(', ') + '. Find the combined value in dollars.',
+      (values: number[]) => 'What is the total value of the notes ' + values.map((v) => '$' + v).join(', ') + ', measured in dollars?',
+    ]
+    : [
+      (values: number[]) => 'A coin tray contains ' + values.map((v) => v + '¢').join(', ') + '. Find the total amount in cents.',
+      (values: number[]) => 'Count the coins: ' + values.map((v) => v + '¢').join(', ') + '. What is the total in cents?',
+      (values: number[]) => 'These coins are worth ' + values.map((v) => v + '¢').join(', ') + '. How many cents are there altogether?',
+      (values: number[]) => 'Add the coin values ' + values.map((v) => v + '¢').join(' + ') + '. What is the total amount in cents?',
+      (values: number[]) => 'At the school fair, the coins collected are ' + values.map((v) => v + '¢').join(', ') + '. How many cents are there altogether?',
+      (values: number[]) => 'After a break, count this coin set: ' + values.map((v) => v + '¢').join(', ') + '. What is the total in cents?',
+      (values: number[]) => 'A purse holds ' + values.map((v) => v + '¢').join(', ') + ' in coins. Find the combined value in cents.',
+      (values: number[]) => 'What is the total value of the coins ' + values.map((v) => v + '¢').join(', ') + ', measured in cents?',
+    ];
+
+  function build(current: number[], count: number): void {
     if (current.length === count) {
       const total = current.reduce((sum, value) => sum + value, 0);
-      if (total <= 200) {
-        for (const template of templates) {
-          variants.push({ promptNumbers: current, prompt: template(current), answer: String(total),
-            workedSolution: 'Add the coin values: ' + current.join(' + ') + ' = ' + total + ' cents.' });
-        }
+      const maximum = dollars ? 100 : 100;
+      if (total > maximum) return;
+      for (const template of templates) {
+        variants.push({ promptNumbers: current, prompt: template(current), answer: String(total),
+          workedSolution: dollars
+            ? 'Add the note values: ' + current.map((v) => '$' + v).join(' + ') + ' = $' + total + '.'
+            : 'Add the coin values: ' + current.map((v) => v + '¢').join(' + ') + ' = ' + total + ' cents.' });
       }
       return;
     }
-    for (const coin of coins) build([...current, coin]);
+    for (const value of denominations) build([...current, value], count);
   }
-  build([]);
+  for (const count of counts) build([], count);
   return variants;
 }
 function multiplicationCandidates(question: DraftQuestion): Variant[] {
