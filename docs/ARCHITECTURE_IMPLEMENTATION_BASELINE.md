@@ -162,3 +162,7 @@ Production readiness is not established. Outstanding gates include server-author
 ## 2026-12-29: verified answer-evaluation boundary
 
 The deterministic answer-evaluation endpoint requires Firebase authentication and verified email in every environment. The browser client sends its Firebase ID token as a Bearer token and fails closed when no token is available. Anonymous evaluation is allowed only when the explicit `VITE_E2E_ALLOW_ANONYMOUS_EVALUATION` CI fixture flag is set; it is not enabled merely because the app is running in development. This does not certify the remaining identity, role-provisioning, learner-ownership, privacy or deployment controls.
+
+## 2026-12-29: CI validation expansion
+
+Cloud CI now starts the built Node server through the documented `npm run start` command and checks both `/api/health` and the app root on port 3000. Draft validation is expanded from the P5/P6 subset to `--scope=all` so P1 authoring data is included. Playwright preview startup uses the package's `npm run preview` script rather than invoking Bun directly.
