@@ -72,3 +72,15 @@
 - [P6 collaborative review specification](P6_COLLABORATIVE_REVIEW.md)
 - [Cloudflare P6 application and deployment notes](CLOUDFLARE_P6_PILOT.md)
 - [ADR 0002 — Cloudflare Workers / D1 canonical live backend](ADR-0002-cloudflare-workers-d1-canonical-live-backend.md)
+
+
+## 30 December 2026 — PR #105 merged
+
+- PR #105 was squash-merged to main as `82d0421309b043a5aedfe34b31de93aa6173a260`.
+- Exact PR-head Cloud CI #1380 passed on `eb282e8285ef3787528f804af71d86277c916353`: https://github.com/somanig/adaptive-learning-platform/actions/runs/52639149534.
+- The run completed the full Cloud CI job, including desktop/mobile browser smoke tests, Firestore emulator tests, legacy P6 draft audit and authoring-batch validation.
+- Added `.github/workflows/cloudflare-config-validation.yml`: manually triggered configuration validation, Cloudflare build and Wrangler dry-run only. It does not deploy or change D1.
+- The manual configuration workflow has not yet been dispatched; no successful configuration-validation run is claimed.
+- No live Worker deployment, D1 migration, backup, seed, topic release or real learner-data operation was performed.
+- Next: dispatch configuration validation on main; verify live Worker/D1/migrations/release state; back up D1 and verify restore; then separately apply migration 0003, deploy the matching Worker, and run synthetic end-to-end tests.
+- Production remains **NO-GO for real learner data** pending P6 content/review completion, guardian/consent/privacy controls and operational recovery evidence.
