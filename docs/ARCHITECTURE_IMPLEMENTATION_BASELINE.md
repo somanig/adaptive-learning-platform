@@ -14,7 +14,7 @@ This document records what the repository currently implements, distinguishes it
 |---|---|---|
 | Web client | React + TypeScript application generated through Google AI Studio and maintained in GitHub. | Repository code and CI builds verify the client. |
 | Styling and interaction | Component-based responsive UI with student, parent, reviewer and admin workspaces. | Workspace navigation has desktop/mobile browser smoke coverage; complete role journeys remain in progress. |
-| Source control | Private GitHub repository; main is the source-of-truth branch. | Repository state and PR history. |
+| Source control | Public GitHub repository; main is the source-of-truth branch. | Repository state and PR history. Public visibility currently exposes tracked confidential question/evaluator files; see the P6 production readiness audit. |
 | Authentication | Firebase Authentication integration code is present. | Local configuration and read-only connectivity have been exercised; production identity, role provisioning and account isolation are not established. |
 | Data | Firestore integration and persistence helpers are present. | Code-level contracts exist; no production rules deployment or real learner-data round-trip is claimed. |
 | Server/API | Repository contains server routes and server-side question-bank evaluation logic. | CI builds the server. Final production runtime and hosting are unresolved. |
@@ -178,3 +178,8 @@ PR #75 merged the dedicated server-provisioned admin marker/role hardening; PR #
 Strict all-scope P1 diagnostic found 861 duplicate normalized learner-facing prompt groups and 2,787 duplicate records beyond the first. These are substantive repeated question stems, often with the same answer, solution and hints across difficulty levels. The duplicate guard remains strict; P1 publication is blocked pending source-level generator repair/reconciliation. P2–P4 and P5 Foundation breadth also remain incomplete. Do not equate passing P5/P6-scope CI with complete curriculum validation.
 
 Production release remains blocked on end-to-end learner/guardian ownership and guardian linkage, consent/privacy lifecycle, retention/deletion, backup/restore, incident response, staging/production environment separation, hosting/API operations, monitoring/cost ceilings, and independent child-safety/security review. No production Firestore writes, rules deployment, or hosting deployment were performed.
+
+
+## 29 December 2026 — P6 production readiness correction
+
+P6 production readiness is now the top priority; P5 authoring is paused. The verified runtime has 6,400 P6 Standard questions across eight of 14 Standard micro-topics; all nine Foundation micro-topics have no runtime questions. The generator currently loses the exact authored 1–10 difficulty level. The repository is public and its tracked `server/data/generatedP6QuestionBank.private.json` plus question-authoring drafts expose canonical answers and evaluator details to repository readers. The browser bundle is clean, but the repository itself is not confidential. See `docs/P6_PRODUCTION_READINESS_AUDIT_2026-12-29.md` for the full NO-GO release gate.
