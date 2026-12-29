@@ -187,9 +187,9 @@ test('1. client and server catalogs share 94 source objectives plus 8 generated 
   assert.equal(fallback.length, 43, 'the browser fallback must not bundle generated P6 questions');
   const serverFallback = getServerStaticFallbackCorpus().publicRecords;
   assert.equal(serverFallback.length, 43 + P6_STANDARD_GENERATED_PUBLIC_QUESTIONS.length, 'the server must retain the complete P6 public corpus');
-  const serverP6Records = serverFallback.filter((record) => record.cohort === 'P6_Standard');
-  assert.equal(serverP6Records.length, 6400, 'all generated P6 Standard questions must remain server-deliverable');
-  assert.ok(serverP6Records.every(isQuestionEligibleForStudentDelivery), 'every generated P6 server record must pass the fail-closed eligibility policy');
+  const serverPublicIds = new Set(serverFallback.map((record) => record.questionId));
+  assert.equal(P6_STANDARD_GENERATED_PUBLIC_QUESTIONS.filter((record) => serverPublicIds.has(record.questionId)).length, 6400, 'all generated P6 Standard questions must remain server-deliverable');
+  assert.ok(P6_STANDARD_GENERATED_PUBLIC_QUESTIONS.every(isQuestionEligibleForStudentDelivery), 'every generated P6 server record must pass the fail-closed eligibility policy');
   for (const rec of fallback) {
     assert.equal(isQuestionEligibleForStudentDelivery(rec), true);
     const json = JSON.stringify(rec);
