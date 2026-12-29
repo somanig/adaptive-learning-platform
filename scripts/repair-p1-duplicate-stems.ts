@@ -132,7 +132,7 @@ function addWithin20Candidates(question: DraftQuestion): Variant[] {
       (a: number, b: number) => 'Use a number bond to make 10: what is ' + a + ' + ' + b + '?',
       (a: number, b: number) => 'Which two numbers make 10 when ' + a + ' is joined with ' + b + '?',
       (a: number, b: number) => 'Complete the pair that makes 10: ' + a + ' + ' + b + '.',
-      (a: number, b: number) => 'A ten-frame has ' + a + ' counters. How many more counters are needed to make 10?',
+      (a: number, b: number) => 'Which addition sentence shows that ' + a + ' + ' + b + ' makes 10?',
     ];
     for (let a = 1; a <= 9; a += 1) {
       const b = 10 - a;
@@ -483,7 +483,7 @@ function subtractionWithin20Candidates(_question: DraftQuestion): Variant[] {
     (total: number, remain: number, moved: number) => 'There are ' + total + ' counters. ' + remain + ' counters remain after some are taken away. How many were removed?',
     (total: number, remain: number, moved: number) => 'What number must be added to ' + remain + ' to make ' + total + '?',
     (total: number, remain: number, moved: number) => 'Count up from ' + remain + ' to ' + total + '. How many steps are needed?',
-    (total: number, remain: number, moved: number) => 'A number line starts at ' + total + '. Move back ' + moved + ' steps. What is the endpoint?',
+    (total: number, remain: number, moved: number) => 'A number line starts at ' + total + '. The endpoint is ' + remain + '. How many steps were moved back?',
     (total: number, remain: number, moved: number) => 'Complete the related addition sentence: __ + ' + remain + ' = ' + total + '.',
     (total: number, remain: number, moved: number) => 'A basket has ' + total + ' apples. ' + remain + ' apples are left. How many apples were taken?',
   ];
@@ -629,7 +629,7 @@ function makeMoneyCombinations(denominations: number[], total: number): number[]
       combinations.push(current);
       return;
     }
-    if (current.length >= 4) return;
+    if (current.length >= 6) return;
     for (let i = start; i < denominations.length; i += 1) {
       const value = denominations[i];
       if (value > remaining) continue;
@@ -653,7 +653,7 @@ function moneyChoiceCandidates(question: DraftQuestion): Variant[] {
       (n: number) => 'Select the set of notes whose values total $' + n + '.',
       (n: number) => 'A wallet contains notes. Which set is worth $' + n + '?',
       (n: number) => 'Find the note combination that totals $' + n + '.',
-      (n: number) => 'Which group of notes gives exactly $' + n + '?',
+      (n: number) => 'Which group of notes gives exactly 
     ]
     : [
       (n: number) => 'Which set of coins has a total value of ' + n + ' cents?',
@@ -664,6 +664,1104 @@ function moneyChoiceCandidates(question: DraftQuestion): Variant[] {
       (n: number) => 'A coin purse contains coins. Which set is worth ' + n + ' cents?',
       (n: number) => 'Find the coin combination that totals ' + n + ' cents.',
       (n: number) => 'Which group of coins gives exactly ' + n + ' cents?',
+      (n: number) => 'Find a set of coins worth exactly ' + n + ' cents.',
+      (n: number) => 'A shopkeeper counts coins with a total of ' + n + ' cents. Which set matches?',
+      (n: number) => 'Choose the coin values that combine to make ' + n + ' cents.',
+      (n: number) => 'Which collection of coins is equal to ' + n + ' cents?',
+    ];
+  const format = (values: number[]) => dollars
+    ? values.map((value) => '$' + value).join(' + ')
+    : values.map((value) => value + '¢').join(' + ');
+  for (let target = 5; target <= 100; target += 5) {
+    const correctSets = makeMoneyCombinations(denominations, target);
+    if (correctSets.length === 0) continue;
+    const lower = target > 5 ? target - 5 : target + 10;
+    const upper = target < 100 ? target + 5 : target - 10;
+    const wrongOneSets = makeMoneyCombinations(denominations, lower);
+    const wrongTwoSets = makeMoneyCombinations(denominations, upper);
+    if (!wrongOneSets.length || !wrongTwoSets.length) continue;
+    const seed = hashString(question.questionId + ':' + target);
+    const correct = correctSets[seed % correctSets.length];
+    const wrongOne = wrongOneSets[(seed + 1) % wrongOneSets.length];
+    const wrongTwo = wrongTwoSets[(seed + 2) % wrongTwoSets.length];
+    const options = [
+      { id: 'a', label: format(correct) },
+      { id: 'b', label: format(wrongOne) },
+      { id: 'c', label: format(wrongTwo) },
+    ];
+    const solution = 'The values in the correct set add to ' + target + ' ' + unit + ': ' + format(correct) + '.';
+    for (const template of templates) {
+      variants.push({ promptNumbers: [target], prompt: template(target), answer: 'a', options, workedSolution: solution });
+    }
+  }
+  return variants;
+}
+function choiceCandidatesFor(question: DraftQuestion): Variant[] {
+  switch (question.microTopicId) {
+    case 'sg-math-p1-add-concept': return addConceptChoiceCandidates(question);
+    case 'sg-math-p1-div-share': return divisionChoiceCandidates(question);
+    case 'sg-math-p1-mult-groups': return multiplicationChoiceCandidates(question);
+    case 'sg-math-p1-sub-concept': return subtractionConceptChoiceCandidates(question);
+    case 'sg-math-p1-money': return moneyChoiceCandidates(question);
+    default: throw new Error('No deterministic single-choice P1 duplicate repair exists for ' + question.microTopicId + '.');
+  }
+}
+export function createP1DuplicateVariant(
+  question: DraftQuestion,
+  usedNormalizedPrompts: ReadonlySet<string>,
+): { prompt: string; answer: string; workedSolution: string; options?: Array<{ id: string; label: string }> } {
+  if (!question.evaluator || question.evaluator.canonicalAnswer !== question.answer) {
+    throw new Error('P1 answer/evaluator mismatch before repair: ' + question.questionId);
+  }
+  let candidates: Variant[];
+  if (question.format === 'numeric_input') {
+    if ((question.options?.length ?? 0) !== 0) {
+      throw new Error('Numeric-input P1 records must not contain options: ' + question.questionId);
+    }
+    candidates = candidatesFor(question);
+  } else if (question.format === 'single_choice') {
+    if ((question.options?.length ?? 0) < 2 || question.evaluator.type !== 'exact_choice') {
+      throw new Error('Single-choice P1 records require exact-choice evaluation and options: ' + question.questionId);
+    }
+    candidates = choiceCandidatesFor(question);
+  } else {
+    throw new Error('Unsupported P1 duplicate question format: ' + question.questionId + ' (' + question.format + ')');
+  }
+  if (candidates.length === 0) throw new Error('No candidate variants generated for ' + question.questionId + '.');
+  const start = hashString(question.questionId) % candidates.length;
+  for (let offset = 0; offset < candidates.length; offset += 1) {
+    const candidate = candidates[(start + offset) % candidates.length];
+    if (question.format === 'numeric_input' && candidate.answer === question.answer) continue;
+    const prompt = candidate.prompt ?? replacePromptNumbers(question.prompt, candidate.promptNumbers);
+    const normalized = normalizeStudentFacingPrompt(prompt);
+    if (!normalized || usedNormalizedPrompts.has(normalized)) continue;
+    if (question.format === 'single_choice') {
+      if (!candidate.options || candidate.options.length !== 3 || candidate.options[0].id !== 'a' || candidate.answer !== 'a') {
+        throw new Error('Generated single-choice variant has an invalid option set: ' + question.questionId);
+      }
+      const labels = candidate.options.map((option) => option.label);
+      if (new Set(labels).size !== labels.length) {
+        throw new Error('Generated single-choice variant has duplicate options: ' + question.questionId);
+      }
+    }
+    return { prompt, answer: candidate.answer, workedSolution: candidate.workedSolution, options: candidate.options };
+  }
+  throw new Error('Could not find a unique mathematically valid variant for ' + question.questionId + '.');
+}
+function auditFields(question: DraftQuestion) {
+  return {
+    questionId: question.questionId,
+    normalizedPrompt: normalizeStudentFacingPrompt(question.prompt),
+    prompt: question.prompt,
+    canonicalAnswer: question.evaluator.canonicalAnswer,
+    acceptedEquivalents: question.evaluator.acceptedEquivalentAnswers ?? [],
+    options: question.options,
+    hintLadder: question.hintLadder,
+    workedSolution: question.workedSolution,
+    difficulty: question.difficulty,
+    purpose: question.purpose,
+  };
+}
+function buildRepairPlan(files: string[]): {
+  fileBatches: FileBatch[];
+  auditRecords: Array<Record<string, unknown>>;
+  summary: Record<string, number>;
+} {
+  const fileBatches: FileBatch[] = files.map((path) => ({
+    path, batch: JSON.parse(readFileSync(path, 'utf8')) as DraftBatch, changed: false,
+  }));
+  const groups = new Map<string, Array<{ file: FileBatch; question: DraftQuestion }>>();
+  const allQuestions: DraftQuestion[] = [];
+  for (const file of fileBatches) {
+    for (const question of file.batch.questions ?? []) {
+      allQuestions.push(question);
+      const normalized = normalizeStudentFacingPrompt(question.prompt);
+      if (!normalized) continue;
+      const group = groups.get(normalized) ?? [];
+      group.push({ file, question });
+      groups.set(normalized, group);
+    }
+  }
+  const duplicateGroups = [...groups.entries()].filter(([, records]) => records.length > 1).sort(([a], [b]) => a.localeCompare(b));
+  const used = new Set(groups.keys());
+  const auditRecords: Array<Record<string, unknown>> = [];
+  const byTopic = new Map<string, number>();
+  for (const records of duplicateGroups.map(([, values]) => values)) {
+    const first = records[0].question;
+    for (const record of records) {
+      if (record.question.microTopicId !== first.microTopicId) {
+        throw new Error('Cross-topic duplicate stem cannot be repaired safely: ' + first.questionId + ' / ' + record.question.questionId);
+      }
+      if (record.question.answer !== first.answer || record.question.workedSolution !== first.workedSolution) {
+        throw new Error('Duplicate group contains different answer/solution content; source reconciliation required: ' + record.question.questionId);
+      }
+    }
+    for (const record of records.slice(1)) {
+      const question = record.question;
+      const before = auditFields(question);
+      const variant = createP1DuplicateVariant(question, used);
+      question.prompt = variant.prompt;
+      question.answer = variant.answer;
+      question.evaluator.canonicalAnswer = variant.answer;
+      question.workedSolution = variant.workedSolution;
+      if (variant.options) question.options = variant.options;
+      used.add(normalizeStudentFacingPrompt(variant.prompt));
+      record.file.changed = true;
+      byTopic.set(question.microTopicId, (byTopic.get(question.microTopicId) ?? 0) + 1);
+      auditRecords.push({
+        sourceFile: relative(process.cwd(), record.file.path).replace(/\\/g, '/'),
+        before,
+        after: auditFields(question),
+      });
+    }
+  }
+  const finalPrompts = new Set<string>();
+  for (const question of allQuestions) {
+    const normalized = normalizeStudentFacingPrompt(question.prompt);
+    if (!normalized || finalPrompts.has(normalized)) {
+      throw new Error('P1 duplicate repair plan still has an empty or duplicate prompt at ' + question.questionId + '.');
+    }
+    finalPrompts.add(normalized);
+    if (question.answer !== question.evaluator.canonicalAnswer) {
+      throw new Error('P1 answer/evaluator mismatch after repair: ' + question.questionId);
+    }
+  }
+  return {
+    fileBatches, auditRecords,
+    summary: {
+      filesChecked: fileBatches.length,
+      questionsChecked: allQuestions.length,
+      uniquePromptsAfterRepair: finalPrompts.size,
+      duplicateGroupsBeforeRepair: duplicateGroups.length,
+      duplicateRecordsRepaired: auditRecords.length,
+      filesChanged: fileBatches.filter((file) => file.changed).length,
+      ...Object.fromEntries([...byTopic.entries()].sort(([a], [b]) => a.localeCompare(b))),
+    },
+  };
+}
+function run(): void {
+  const apply = process.argv.includes('--apply');
+  if (apply && process.argv.includes('--dry-run')) throw new Error('Choose either --apply or --dry-run, not both.');
+  if (!existsSync(ROOT)) throw new Error('Question draft directory not found: ' + ROOT);
+  const files = collectJsonFiles(ROOT).filter((path) =>
+    /^sg-math-p1-[^/]+\/level-\d+\.json$/.test(relative(ROOT, path).replace(/\\/g, '/')),
+  );
+  const plan = buildRepairPlan(files);
+  if (plan.summary.duplicateRecordsRepaired !== 2787) {
+    throw new Error('Expected 2,787 P1 duplicate records to repair; planned ' + plan.summary.duplicateRecordsRepaired + '.');
+  }
+  if (apply) {
+    for (const file of plan.fileBatches) {
+      if (file.changed) writeFileSync(file.path, JSON.stringify(file.batch, null, 2) + '\n', 'utf8');
+    }
+    mkdirSync(join(process.cwd(), 'content', 'reports'), { recursive: true });
+    writeFileSync(AUDIT_PATH, JSON.stringify({
+      schemaVersion: 'p1-duplicate-stem-repair-audit-v1',
+      summary: plan.summary,
+      records: plan.auditRecords,
+      destructiveActionsPerformed: false,
+    }, null, 2) + '\n', 'utf8');
+  }
+  console.log(JSON.stringify({
+    status: apply ? 'APPLIED' : 'DRY_RUN_OK',
+    writesPerformed: apply,
+    auditPath: apply ? relative(process.cwd(), AUDIT_PATH) : null,
+    ...plan.summary,
+    sampleRepairs: plan.auditRecords.slice(0, 8),
+  }, null, 2));
+}
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) run();
+ + n + '?',
+      (n: number) => 'Find a set of notes worth exactly 
+    ]
+    : [
+      (n: number) => 'Which set of coins has a total value of ' + n + ' cents?',
+      (n: number) => 'At the school fair, which coin set makes ' + n + ' cents?',
+      (n: number) => 'Choose the coins that add up to ' + n + ' cents.',
+      (n: number) => 'Which combination of coins is worth ' + n + ' cents altogether?',
+      (n: number) => 'Select the set of coins whose values total ' + n + ' cents.',
+      (n: number) => 'A coin purse contains coins. Which set is worth ' + n + ' cents?',
+      (n: number) => 'Find the coin combination that totals ' + n + ' cents.',
+      (n: number) => 'Which group of coins gives exactly ' + n + ' cents?',
+      (n: number) => 'Find a set of coins worth exactly ' + n + ' cents.',
+      (n: number) => 'A shopkeeper counts coins with a total of ' + n + ' cents. Which set matches?',
+      (n: number) => 'Choose the coin values that combine to make ' + n + ' cents.',
+      (n: number) => 'Which collection of coins is equal to ' + n + ' cents?',
+    ];
+  const format = (values: number[]) => dollars
+    ? values.map((value) => '$' + value).join(' + ')
+    : values.map((value) => value + '¢').join(' + ');
+  for (let target = 5; target <= 100; target += 5) {
+    const correctSets = makeMoneyCombinations(denominations, target);
+    if (correctSets.length === 0) continue;
+    const lower = target > 5 ? target - 5 : target + 10;
+    const upper = target < 100 ? target + 5 : target - 10;
+    const wrongOneSets = makeMoneyCombinations(denominations, lower);
+    const wrongTwoSets = makeMoneyCombinations(denominations, upper);
+    if (!wrongOneSets.length || !wrongTwoSets.length) continue;
+    const seed = hashString(question.questionId + ':' + target);
+    const correct = correctSets[seed % correctSets.length];
+    const wrongOne = wrongOneSets[(seed + 1) % wrongOneSets.length];
+    const wrongTwo = wrongTwoSets[(seed + 2) % wrongTwoSets.length];
+    const options = [
+      { id: 'a', label: format(correct) },
+      { id: 'b', label: format(wrongOne) },
+      { id: 'c', label: format(wrongTwo) },
+    ];
+    const solution = 'The values in the correct set add to ' + target + ' ' + unit + ': ' + format(correct) + '.';
+    for (const template of templates) {
+      variants.push({ promptNumbers: [target], prompt: template(target), answer: 'a', options, workedSolution: solution });
+    }
+  }
+  return variants;
+}
+function choiceCandidatesFor(question: DraftQuestion): Variant[] {
+  switch (question.microTopicId) {
+    case 'sg-math-p1-add-concept': return addConceptChoiceCandidates(question);
+    case 'sg-math-p1-div-share': return divisionChoiceCandidates(question);
+    case 'sg-math-p1-mult-groups': return multiplicationChoiceCandidates(question);
+    case 'sg-math-p1-sub-concept': return subtractionConceptChoiceCandidates(question);
+    case 'sg-math-p1-money': return moneyChoiceCandidates(question);
+    default: throw new Error('No deterministic single-choice P1 duplicate repair exists for ' + question.microTopicId + '.');
+  }
+}
+export function createP1DuplicateVariant(
+  question: DraftQuestion,
+  usedNormalizedPrompts: ReadonlySet<string>,
+): { prompt: string; answer: string; workedSolution: string; options?: Array<{ id: string; label: string }> } {
+  if (!question.evaluator || question.evaluator.canonicalAnswer !== question.answer) {
+    throw new Error('P1 answer/evaluator mismatch before repair: ' + question.questionId);
+  }
+  let candidates: Variant[];
+  if (question.format === 'numeric_input') {
+    if ((question.options?.length ?? 0) !== 0) {
+      throw new Error('Numeric-input P1 records must not contain options: ' + question.questionId);
+    }
+    candidates = candidatesFor(question);
+  } else if (question.format === 'single_choice') {
+    if ((question.options?.length ?? 0) < 2 || question.evaluator.type !== 'exact_choice') {
+      throw new Error('Single-choice P1 records require exact-choice evaluation and options: ' + question.questionId);
+    }
+    candidates = choiceCandidatesFor(question);
+  } else {
+    throw new Error('Unsupported P1 duplicate question format: ' + question.questionId + ' (' + question.format + ')');
+  }
+  if (candidates.length === 0) throw new Error('No candidate variants generated for ' + question.questionId + '.');
+  const start = hashString(question.questionId) % candidates.length;
+  for (let offset = 0; offset < candidates.length; offset += 1) {
+    const candidate = candidates[(start + offset) % candidates.length];
+    if (question.format === 'numeric_input' && candidate.answer === question.answer) continue;
+    const prompt = candidate.prompt ?? replacePromptNumbers(question.prompt, candidate.promptNumbers);
+    const normalized = normalizeStudentFacingPrompt(prompt);
+    if (!normalized || usedNormalizedPrompts.has(normalized)) continue;
+    if (question.format === 'single_choice') {
+      if (!candidate.options || candidate.options.length !== 3 || candidate.options[0].id !== 'a' || candidate.answer !== 'a') {
+        throw new Error('Generated single-choice variant has an invalid option set: ' + question.questionId);
+      }
+      const labels = candidate.options.map((option) => option.label);
+      if (new Set(labels).size !== labels.length) {
+        throw new Error('Generated single-choice variant has duplicate options: ' + question.questionId);
+      }
+    }
+    return { prompt, answer: candidate.answer, workedSolution: candidate.workedSolution, options: candidate.options };
+  }
+  throw new Error('Could not find a unique mathematically valid variant for ' + question.questionId + '.');
+}
+function auditFields(question: DraftQuestion) {
+  return {
+    questionId: question.questionId,
+    normalizedPrompt: normalizeStudentFacingPrompt(question.prompt),
+    prompt: question.prompt,
+    canonicalAnswer: question.evaluator.canonicalAnswer,
+    acceptedEquivalents: question.evaluator.acceptedEquivalentAnswers ?? [],
+    options: question.options,
+    hintLadder: question.hintLadder,
+    workedSolution: question.workedSolution,
+    difficulty: question.difficulty,
+    purpose: question.purpose,
+  };
+}
+function buildRepairPlan(files: string[]): {
+  fileBatches: FileBatch[];
+  auditRecords: Array<Record<string, unknown>>;
+  summary: Record<string, number>;
+} {
+  const fileBatches: FileBatch[] = files.map((path) => ({
+    path, batch: JSON.parse(readFileSync(path, 'utf8')) as DraftBatch, changed: false,
+  }));
+  const groups = new Map<string, Array<{ file: FileBatch; question: DraftQuestion }>>();
+  const allQuestions: DraftQuestion[] = [];
+  for (const file of fileBatches) {
+    for (const question of file.batch.questions ?? []) {
+      allQuestions.push(question);
+      const normalized = normalizeStudentFacingPrompt(question.prompt);
+      if (!normalized) continue;
+      const group = groups.get(normalized) ?? [];
+      group.push({ file, question });
+      groups.set(normalized, group);
+    }
+  }
+  const duplicateGroups = [...groups.entries()].filter(([, records]) => records.length > 1).sort(([a], [b]) => a.localeCompare(b));
+  const used = new Set(groups.keys());
+  const auditRecords: Array<Record<string, unknown>> = [];
+  const byTopic = new Map<string, number>();
+  for (const records of duplicateGroups.map(([, values]) => values)) {
+    const first = records[0].question;
+    for (const record of records) {
+      if (record.question.microTopicId !== first.microTopicId) {
+        throw new Error('Cross-topic duplicate stem cannot be repaired safely: ' + first.questionId + ' / ' + record.question.questionId);
+      }
+      if (record.question.answer !== first.answer || record.question.workedSolution !== first.workedSolution) {
+        throw new Error('Duplicate group contains different answer/solution content; source reconciliation required: ' + record.question.questionId);
+      }
+    }
+    for (const record of records.slice(1)) {
+      const question = record.question;
+      const before = auditFields(question);
+      const variant = createP1DuplicateVariant(question, used);
+      question.prompt = variant.prompt;
+      question.answer = variant.answer;
+      question.evaluator.canonicalAnswer = variant.answer;
+      question.workedSolution = variant.workedSolution;
+      if (variant.options) question.options = variant.options;
+      used.add(normalizeStudentFacingPrompt(variant.prompt));
+      record.file.changed = true;
+      byTopic.set(question.microTopicId, (byTopic.get(question.microTopicId) ?? 0) + 1);
+      auditRecords.push({
+        sourceFile: relative(process.cwd(), record.file.path).replace(/\\/g, '/'),
+        before,
+        after: auditFields(question),
+      });
+    }
+  }
+  const finalPrompts = new Set<string>();
+  for (const question of allQuestions) {
+    const normalized = normalizeStudentFacingPrompt(question.prompt);
+    if (!normalized || finalPrompts.has(normalized)) {
+      throw new Error('P1 duplicate repair plan still has an empty or duplicate prompt at ' + question.questionId + '.');
+    }
+    finalPrompts.add(normalized);
+    if (question.answer !== question.evaluator.canonicalAnswer) {
+      throw new Error('P1 answer/evaluator mismatch after repair: ' + question.questionId);
+    }
+  }
+  return {
+    fileBatches, auditRecords,
+    summary: {
+      filesChecked: fileBatches.length,
+      questionsChecked: allQuestions.length,
+      uniquePromptsAfterRepair: finalPrompts.size,
+      duplicateGroupsBeforeRepair: duplicateGroups.length,
+      duplicateRecordsRepaired: auditRecords.length,
+      filesChanged: fileBatches.filter((file) => file.changed).length,
+      ...Object.fromEntries([...byTopic.entries()].sort(([a], [b]) => a.localeCompare(b))),
+    },
+  };
+}
+function run(): void {
+  const apply = process.argv.includes('--apply');
+  if (apply && process.argv.includes('--dry-run')) throw new Error('Choose either --apply or --dry-run, not both.');
+  if (!existsSync(ROOT)) throw new Error('Question draft directory not found: ' + ROOT);
+  const files = collectJsonFiles(ROOT).filter((path) =>
+    /^sg-math-p1-[^/]+\/level-\d+\.json$/.test(relative(ROOT, path).replace(/\\/g, '/')),
+  );
+  const plan = buildRepairPlan(files);
+  if (plan.summary.duplicateRecordsRepaired !== 2787) {
+    throw new Error('Expected 2,787 P1 duplicate records to repair; planned ' + plan.summary.duplicateRecordsRepaired + '.');
+  }
+  if (apply) {
+    for (const file of plan.fileBatches) {
+      if (file.changed) writeFileSync(file.path, JSON.stringify(file.batch, null, 2) + '\n', 'utf8');
+    }
+    mkdirSync(join(process.cwd(), 'content', 'reports'), { recursive: true });
+    writeFileSync(AUDIT_PATH, JSON.stringify({
+      schemaVersion: 'p1-duplicate-stem-repair-audit-v1',
+      summary: plan.summary,
+      records: plan.auditRecords,
+      destructiveActionsPerformed: false,
+    }, null, 2) + '\n', 'utf8');
+  }
+  console.log(JSON.stringify({
+    status: apply ? 'APPLIED' : 'DRY_RUN_OK',
+    writesPerformed: apply,
+    auditPath: apply ? relative(process.cwd(), AUDIT_PATH) : null,
+    ...plan.summary,
+    sampleRepairs: plan.auditRecords.slice(0, 8),
+  }, null, 2));
+}
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) run();
+ + n + '.',
+      (n: number) => 'A cashier counts notes with a total of 
+    ]
+    : [
+      (n: number) => 'Which set of coins has a total value of ' + n + ' cents?',
+      (n: number) => 'At the school fair, which coin set makes ' + n + ' cents?',
+      (n: number) => 'Choose the coins that add up to ' + n + ' cents.',
+      (n: number) => 'Which combination of coins is worth ' + n + ' cents altogether?',
+      (n: number) => 'Select the set of coins whose values total ' + n + ' cents.',
+      (n: number) => 'A coin purse contains coins. Which set is worth ' + n + ' cents?',
+      (n: number) => 'Find the coin combination that totals ' + n + ' cents.',
+      (n: number) => 'Which group of coins gives exactly ' + n + ' cents?',
+      (n: number) => 'Find a set of coins worth exactly ' + n + ' cents.',
+      (n: number) => 'A shopkeeper counts coins with a total of ' + n + ' cents. Which set matches?',
+      (n: number) => 'Choose the coin values that combine to make ' + n + ' cents.',
+      (n: number) => 'Which collection of coins is equal to ' + n + ' cents?',
+    ];
+  const format = (values: number[]) => dollars
+    ? values.map((value) => '$' + value).join(' + ')
+    : values.map((value) => value + '¢').join(' + ');
+  for (let target = 5; target <= 100; target += 5) {
+    const correctSets = makeMoneyCombinations(denominations, target);
+    if (correctSets.length === 0) continue;
+    const lower = target > 5 ? target - 5 : target + 10;
+    const upper = target < 100 ? target + 5 : target - 10;
+    const wrongOneSets = makeMoneyCombinations(denominations, lower);
+    const wrongTwoSets = makeMoneyCombinations(denominations, upper);
+    if (!wrongOneSets.length || !wrongTwoSets.length) continue;
+    const seed = hashString(question.questionId + ':' + target);
+    const correct = correctSets[seed % correctSets.length];
+    const wrongOne = wrongOneSets[(seed + 1) % wrongOneSets.length];
+    const wrongTwo = wrongTwoSets[(seed + 2) % wrongTwoSets.length];
+    const options = [
+      { id: 'a', label: format(correct) },
+      { id: 'b', label: format(wrongOne) },
+      { id: 'c', label: format(wrongTwo) },
+    ];
+    const solution = 'The values in the correct set add to ' + target + ' ' + unit + ': ' + format(correct) + '.';
+    for (const template of templates) {
+      variants.push({ promptNumbers: [target], prompt: template(target), answer: 'a', options, workedSolution: solution });
+    }
+  }
+  return variants;
+}
+function choiceCandidatesFor(question: DraftQuestion): Variant[] {
+  switch (question.microTopicId) {
+    case 'sg-math-p1-add-concept': return addConceptChoiceCandidates(question);
+    case 'sg-math-p1-div-share': return divisionChoiceCandidates(question);
+    case 'sg-math-p1-mult-groups': return multiplicationChoiceCandidates(question);
+    case 'sg-math-p1-sub-concept': return subtractionConceptChoiceCandidates(question);
+    case 'sg-math-p1-money': return moneyChoiceCandidates(question);
+    default: throw new Error('No deterministic single-choice P1 duplicate repair exists for ' + question.microTopicId + '.');
+  }
+}
+export function createP1DuplicateVariant(
+  question: DraftQuestion,
+  usedNormalizedPrompts: ReadonlySet<string>,
+): { prompt: string; answer: string; workedSolution: string; options?: Array<{ id: string; label: string }> } {
+  if (!question.evaluator || question.evaluator.canonicalAnswer !== question.answer) {
+    throw new Error('P1 answer/evaluator mismatch before repair: ' + question.questionId);
+  }
+  let candidates: Variant[];
+  if (question.format === 'numeric_input') {
+    if ((question.options?.length ?? 0) !== 0) {
+      throw new Error('Numeric-input P1 records must not contain options: ' + question.questionId);
+    }
+    candidates = candidatesFor(question);
+  } else if (question.format === 'single_choice') {
+    if ((question.options?.length ?? 0) < 2 || question.evaluator.type !== 'exact_choice') {
+      throw new Error('Single-choice P1 records require exact-choice evaluation and options: ' + question.questionId);
+    }
+    candidates = choiceCandidatesFor(question);
+  } else {
+    throw new Error('Unsupported P1 duplicate question format: ' + question.questionId + ' (' + question.format + ')');
+  }
+  if (candidates.length === 0) throw new Error('No candidate variants generated for ' + question.questionId + '.');
+  const start = hashString(question.questionId) % candidates.length;
+  for (let offset = 0; offset < candidates.length; offset += 1) {
+    const candidate = candidates[(start + offset) % candidates.length];
+    if (question.format === 'numeric_input' && candidate.answer === question.answer) continue;
+    const prompt = candidate.prompt ?? replacePromptNumbers(question.prompt, candidate.promptNumbers);
+    const normalized = normalizeStudentFacingPrompt(prompt);
+    if (!normalized || usedNormalizedPrompts.has(normalized)) continue;
+    if (question.format === 'single_choice') {
+      if (!candidate.options || candidate.options.length !== 3 || candidate.options[0].id !== 'a' || candidate.answer !== 'a') {
+        throw new Error('Generated single-choice variant has an invalid option set: ' + question.questionId);
+      }
+      const labels = candidate.options.map((option) => option.label);
+      if (new Set(labels).size !== labels.length) {
+        throw new Error('Generated single-choice variant has duplicate options: ' + question.questionId);
+      }
+    }
+    return { prompt, answer: candidate.answer, workedSolution: candidate.workedSolution, options: candidate.options };
+  }
+  throw new Error('Could not find a unique mathematically valid variant for ' + question.questionId + '.');
+}
+function auditFields(question: DraftQuestion) {
+  return {
+    questionId: question.questionId,
+    normalizedPrompt: normalizeStudentFacingPrompt(question.prompt),
+    prompt: question.prompt,
+    canonicalAnswer: question.evaluator.canonicalAnswer,
+    acceptedEquivalents: question.evaluator.acceptedEquivalentAnswers ?? [],
+    options: question.options,
+    hintLadder: question.hintLadder,
+    workedSolution: question.workedSolution,
+    difficulty: question.difficulty,
+    purpose: question.purpose,
+  };
+}
+function buildRepairPlan(files: string[]): {
+  fileBatches: FileBatch[];
+  auditRecords: Array<Record<string, unknown>>;
+  summary: Record<string, number>;
+} {
+  const fileBatches: FileBatch[] = files.map((path) => ({
+    path, batch: JSON.parse(readFileSync(path, 'utf8')) as DraftBatch, changed: false,
+  }));
+  const groups = new Map<string, Array<{ file: FileBatch; question: DraftQuestion }>>();
+  const allQuestions: DraftQuestion[] = [];
+  for (const file of fileBatches) {
+    for (const question of file.batch.questions ?? []) {
+      allQuestions.push(question);
+      const normalized = normalizeStudentFacingPrompt(question.prompt);
+      if (!normalized) continue;
+      const group = groups.get(normalized) ?? [];
+      group.push({ file, question });
+      groups.set(normalized, group);
+    }
+  }
+  const duplicateGroups = [...groups.entries()].filter(([, records]) => records.length > 1).sort(([a], [b]) => a.localeCompare(b));
+  const used = new Set(groups.keys());
+  const auditRecords: Array<Record<string, unknown>> = [];
+  const byTopic = new Map<string, number>();
+  for (const records of duplicateGroups.map(([, values]) => values)) {
+    const first = records[0].question;
+    for (const record of records) {
+      if (record.question.microTopicId !== first.microTopicId) {
+        throw new Error('Cross-topic duplicate stem cannot be repaired safely: ' + first.questionId + ' / ' + record.question.questionId);
+      }
+      if (record.question.answer !== first.answer || record.question.workedSolution !== first.workedSolution) {
+        throw new Error('Duplicate group contains different answer/solution content; source reconciliation required: ' + record.question.questionId);
+      }
+    }
+    for (const record of records.slice(1)) {
+      const question = record.question;
+      const before = auditFields(question);
+      const variant = createP1DuplicateVariant(question, used);
+      question.prompt = variant.prompt;
+      question.answer = variant.answer;
+      question.evaluator.canonicalAnswer = variant.answer;
+      question.workedSolution = variant.workedSolution;
+      if (variant.options) question.options = variant.options;
+      used.add(normalizeStudentFacingPrompt(variant.prompt));
+      record.file.changed = true;
+      byTopic.set(question.microTopicId, (byTopic.get(question.microTopicId) ?? 0) + 1);
+      auditRecords.push({
+        sourceFile: relative(process.cwd(), record.file.path).replace(/\\/g, '/'),
+        before,
+        after: auditFields(question),
+      });
+    }
+  }
+  const finalPrompts = new Set<string>();
+  for (const question of allQuestions) {
+    const normalized = normalizeStudentFacingPrompt(question.prompt);
+    if (!normalized || finalPrompts.has(normalized)) {
+      throw new Error('P1 duplicate repair plan still has an empty or duplicate prompt at ' + question.questionId + '.');
+    }
+    finalPrompts.add(normalized);
+    if (question.answer !== question.evaluator.canonicalAnswer) {
+      throw new Error('P1 answer/evaluator mismatch after repair: ' + question.questionId);
+    }
+  }
+  return {
+    fileBatches, auditRecords,
+    summary: {
+      filesChecked: fileBatches.length,
+      questionsChecked: allQuestions.length,
+      uniquePromptsAfterRepair: finalPrompts.size,
+      duplicateGroupsBeforeRepair: duplicateGroups.length,
+      duplicateRecordsRepaired: auditRecords.length,
+      filesChanged: fileBatches.filter((file) => file.changed).length,
+      ...Object.fromEntries([...byTopic.entries()].sort(([a], [b]) => a.localeCompare(b))),
+    },
+  };
+}
+function run(): void {
+  const apply = process.argv.includes('--apply');
+  if (apply && process.argv.includes('--dry-run')) throw new Error('Choose either --apply or --dry-run, not both.');
+  if (!existsSync(ROOT)) throw new Error('Question draft directory not found: ' + ROOT);
+  const files = collectJsonFiles(ROOT).filter((path) =>
+    /^sg-math-p1-[^/]+\/level-\d+\.json$/.test(relative(ROOT, path).replace(/\\/g, '/')),
+  );
+  const plan = buildRepairPlan(files);
+  if (plan.summary.duplicateRecordsRepaired !== 2787) {
+    throw new Error('Expected 2,787 P1 duplicate records to repair; planned ' + plan.summary.duplicateRecordsRepaired + '.');
+  }
+  if (apply) {
+    for (const file of plan.fileBatches) {
+      if (file.changed) writeFileSync(file.path, JSON.stringify(file.batch, null, 2) + '\n', 'utf8');
+    }
+    mkdirSync(join(process.cwd(), 'content', 'reports'), { recursive: true });
+    writeFileSync(AUDIT_PATH, JSON.stringify({
+      schemaVersion: 'p1-duplicate-stem-repair-audit-v1',
+      summary: plan.summary,
+      records: plan.auditRecords,
+      destructiveActionsPerformed: false,
+    }, null, 2) + '\n', 'utf8');
+  }
+  console.log(JSON.stringify({
+    status: apply ? 'APPLIED' : 'DRY_RUN_OK',
+    writesPerformed: apply,
+    auditPath: apply ? relative(process.cwd(), AUDIT_PATH) : null,
+    ...plan.summary,
+    sampleRepairs: plan.auditRecords.slice(0, 8),
+  }, null, 2));
+}
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) run();
+ + n + '. Which set matches?',
+      (n: number) => 'Choose the note values that combine to make 
+    ]
+    : [
+      (n: number) => 'Which set of coins has a total value of ' + n + ' cents?',
+      (n: number) => 'At the school fair, which coin set makes ' + n + ' cents?',
+      (n: number) => 'Choose the coins that add up to ' + n + ' cents.',
+      (n: number) => 'Which combination of coins is worth ' + n + ' cents altogether?',
+      (n: number) => 'Select the set of coins whose values total ' + n + ' cents.',
+      (n: number) => 'A coin purse contains coins. Which set is worth ' + n + ' cents?',
+      (n: number) => 'Find the coin combination that totals ' + n + ' cents.',
+      (n: number) => 'Which group of coins gives exactly ' + n + ' cents?',
+      (n: number) => 'Find a set of coins worth exactly ' + n + ' cents.',
+      (n: number) => 'A shopkeeper counts coins with a total of ' + n + ' cents. Which set matches?',
+      (n: number) => 'Choose the coin values that combine to make ' + n + ' cents.',
+      (n: number) => 'Which collection of coins is equal to ' + n + ' cents?',
+    ];
+  const format = (values: number[]) => dollars
+    ? values.map((value) => '$' + value).join(' + ')
+    : values.map((value) => value + '¢').join(' + ');
+  for (let target = 5; target <= 100; target += 5) {
+    const correctSets = makeMoneyCombinations(denominations, target);
+    if (correctSets.length === 0) continue;
+    const lower = target > 5 ? target - 5 : target + 10;
+    const upper = target < 100 ? target + 5 : target - 10;
+    const wrongOneSets = makeMoneyCombinations(denominations, lower);
+    const wrongTwoSets = makeMoneyCombinations(denominations, upper);
+    if (!wrongOneSets.length || !wrongTwoSets.length) continue;
+    const seed = hashString(question.questionId + ':' + target);
+    const correct = correctSets[seed % correctSets.length];
+    const wrongOne = wrongOneSets[(seed + 1) % wrongOneSets.length];
+    const wrongTwo = wrongTwoSets[(seed + 2) % wrongTwoSets.length];
+    const options = [
+      { id: 'a', label: format(correct) },
+      { id: 'b', label: format(wrongOne) },
+      { id: 'c', label: format(wrongTwo) },
+    ];
+    const solution = 'The values in the correct set add to ' + target + ' ' + unit + ': ' + format(correct) + '.';
+    for (const template of templates) {
+      variants.push({ promptNumbers: [target], prompt: template(target), answer: 'a', options, workedSolution: solution });
+    }
+  }
+  return variants;
+}
+function choiceCandidatesFor(question: DraftQuestion): Variant[] {
+  switch (question.microTopicId) {
+    case 'sg-math-p1-add-concept': return addConceptChoiceCandidates(question);
+    case 'sg-math-p1-div-share': return divisionChoiceCandidates(question);
+    case 'sg-math-p1-mult-groups': return multiplicationChoiceCandidates(question);
+    case 'sg-math-p1-sub-concept': return subtractionConceptChoiceCandidates(question);
+    case 'sg-math-p1-money': return moneyChoiceCandidates(question);
+    default: throw new Error('No deterministic single-choice P1 duplicate repair exists for ' + question.microTopicId + '.');
+  }
+}
+export function createP1DuplicateVariant(
+  question: DraftQuestion,
+  usedNormalizedPrompts: ReadonlySet<string>,
+): { prompt: string; answer: string; workedSolution: string; options?: Array<{ id: string; label: string }> } {
+  if (!question.evaluator || question.evaluator.canonicalAnswer !== question.answer) {
+    throw new Error('P1 answer/evaluator mismatch before repair: ' + question.questionId);
+  }
+  let candidates: Variant[];
+  if (question.format === 'numeric_input') {
+    if ((question.options?.length ?? 0) !== 0) {
+      throw new Error('Numeric-input P1 records must not contain options: ' + question.questionId);
+    }
+    candidates = candidatesFor(question);
+  } else if (question.format === 'single_choice') {
+    if ((question.options?.length ?? 0) < 2 || question.evaluator.type !== 'exact_choice') {
+      throw new Error('Single-choice P1 records require exact-choice evaluation and options: ' + question.questionId);
+    }
+    candidates = choiceCandidatesFor(question);
+  } else {
+    throw new Error('Unsupported P1 duplicate question format: ' + question.questionId + ' (' + question.format + ')');
+  }
+  if (candidates.length === 0) throw new Error('No candidate variants generated for ' + question.questionId + '.');
+  const start = hashString(question.questionId) % candidates.length;
+  for (let offset = 0; offset < candidates.length; offset += 1) {
+    const candidate = candidates[(start + offset) % candidates.length];
+    if (question.format === 'numeric_input' && candidate.answer === question.answer) continue;
+    const prompt = candidate.prompt ?? replacePromptNumbers(question.prompt, candidate.promptNumbers);
+    const normalized = normalizeStudentFacingPrompt(prompt);
+    if (!normalized || usedNormalizedPrompts.has(normalized)) continue;
+    if (question.format === 'single_choice') {
+      if (!candidate.options || candidate.options.length !== 3 || candidate.options[0].id !== 'a' || candidate.answer !== 'a') {
+        throw new Error('Generated single-choice variant has an invalid option set: ' + question.questionId);
+      }
+      const labels = candidate.options.map((option) => option.label);
+      if (new Set(labels).size !== labels.length) {
+        throw new Error('Generated single-choice variant has duplicate options: ' + question.questionId);
+      }
+    }
+    return { prompt, answer: candidate.answer, workedSolution: candidate.workedSolution, options: candidate.options };
+  }
+  throw new Error('Could not find a unique mathematically valid variant for ' + question.questionId + '.');
+}
+function auditFields(question: DraftQuestion) {
+  return {
+    questionId: question.questionId,
+    normalizedPrompt: normalizeStudentFacingPrompt(question.prompt),
+    prompt: question.prompt,
+    canonicalAnswer: question.evaluator.canonicalAnswer,
+    acceptedEquivalents: question.evaluator.acceptedEquivalentAnswers ?? [],
+    options: question.options,
+    hintLadder: question.hintLadder,
+    workedSolution: question.workedSolution,
+    difficulty: question.difficulty,
+    purpose: question.purpose,
+  };
+}
+function buildRepairPlan(files: string[]): {
+  fileBatches: FileBatch[];
+  auditRecords: Array<Record<string, unknown>>;
+  summary: Record<string, number>;
+} {
+  const fileBatches: FileBatch[] = files.map((path) => ({
+    path, batch: JSON.parse(readFileSync(path, 'utf8')) as DraftBatch, changed: false,
+  }));
+  const groups = new Map<string, Array<{ file: FileBatch; question: DraftQuestion }>>();
+  const allQuestions: DraftQuestion[] = [];
+  for (const file of fileBatches) {
+    for (const question of file.batch.questions ?? []) {
+      allQuestions.push(question);
+      const normalized = normalizeStudentFacingPrompt(question.prompt);
+      if (!normalized) continue;
+      const group = groups.get(normalized) ?? [];
+      group.push({ file, question });
+      groups.set(normalized, group);
+    }
+  }
+  const duplicateGroups = [...groups.entries()].filter(([, records]) => records.length > 1).sort(([a], [b]) => a.localeCompare(b));
+  const used = new Set(groups.keys());
+  const auditRecords: Array<Record<string, unknown>> = [];
+  const byTopic = new Map<string, number>();
+  for (const records of duplicateGroups.map(([, values]) => values)) {
+    const first = records[0].question;
+    for (const record of records) {
+      if (record.question.microTopicId !== first.microTopicId) {
+        throw new Error('Cross-topic duplicate stem cannot be repaired safely: ' + first.questionId + ' / ' + record.question.questionId);
+      }
+      if (record.question.answer !== first.answer || record.question.workedSolution !== first.workedSolution) {
+        throw new Error('Duplicate group contains different answer/solution content; source reconciliation required: ' + record.question.questionId);
+      }
+    }
+    for (const record of records.slice(1)) {
+      const question = record.question;
+      const before = auditFields(question);
+      const variant = createP1DuplicateVariant(question, used);
+      question.prompt = variant.prompt;
+      question.answer = variant.answer;
+      question.evaluator.canonicalAnswer = variant.answer;
+      question.workedSolution = variant.workedSolution;
+      if (variant.options) question.options = variant.options;
+      used.add(normalizeStudentFacingPrompt(variant.prompt));
+      record.file.changed = true;
+      byTopic.set(question.microTopicId, (byTopic.get(question.microTopicId) ?? 0) + 1);
+      auditRecords.push({
+        sourceFile: relative(process.cwd(), record.file.path).replace(/\\/g, '/'),
+        before,
+        after: auditFields(question),
+      });
+    }
+  }
+  const finalPrompts = new Set<string>();
+  for (const question of allQuestions) {
+    const normalized = normalizeStudentFacingPrompt(question.prompt);
+    if (!normalized || finalPrompts.has(normalized)) {
+      throw new Error('P1 duplicate repair plan still has an empty or duplicate prompt at ' + question.questionId + '.');
+    }
+    finalPrompts.add(normalized);
+    if (question.answer !== question.evaluator.canonicalAnswer) {
+      throw new Error('P1 answer/evaluator mismatch after repair: ' + question.questionId);
+    }
+  }
+  return {
+    fileBatches, auditRecords,
+    summary: {
+      filesChecked: fileBatches.length,
+      questionsChecked: allQuestions.length,
+      uniquePromptsAfterRepair: finalPrompts.size,
+      duplicateGroupsBeforeRepair: duplicateGroups.length,
+      duplicateRecordsRepaired: auditRecords.length,
+      filesChanged: fileBatches.filter((file) => file.changed).length,
+      ...Object.fromEntries([...byTopic.entries()].sort(([a], [b]) => a.localeCompare(b))),
+    },
+  };
+}
+function run(): void {
+  const apply = process.argv.includes('--apply');
+  if (apply && process.argv.includes('--dry-run')) throw new Error('Choose either --apply or --dry-run, not both.');
+  if (!existsSync(ROOT)) throw new Error('Question draft directory not found: ' + ROOT);
+  const files = collectJsonFiles(ROOT).filter((path) =>
+    /^sg-math-p1-[^/]+\/level-\d+\.json$/.test(relative(ROOT, path).replace(/\\/g, '/')),
+  );
+  const plan = buildRepairPlan(files);
+  if (plan.summary.duplicateRecordsRepaired !== 2787) {
+    throw new Error('Expected 2,787 P1 duplicate records to repair; planned ' + plan.summary.duplicateRecordsRepaired + '.');
+  }
+  if (apply) {
+    for (const file of plan.fileBatches) {
+      if (file.changed) writeFileSync(file.path, JSON.stringify(file.batch, null, 2) + '\n', 'utf8');
+    }
+    mkdirSync(join(process.cwd(), 'content', 'reports'), { recursive: true });
+    writeFileSync(AUDIT_PATH, JSON.stringify({
+      schemaVersion: 'p1-duplicate-stem-repair-audit-v1',
+      summary: plan.summary,
+      records: plan.auditRecords,
+      destructiveActionsPerformed: false,
+    }, null, 2) + '\n', 'utf8');
+  }
+  console.log(JSON.stringify({
+    status: apply ? 'APPLIED' : 'DRY_RUN_OK',
+    writesPerformed: apply,
+    auditPath: apply ? relative(process.cwd(), AUDIT_PATH) : null,
+    ...plan.summary,
+    sampleRepairs: plan.auditRecords.slice(0, 8),
+  }, null, 2));
+}
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) run();
+ + n + '.',
+      (n: number) => 'Which collection of notes is equal to 
+    ]
+    : [
+      (n: number) => 'Which set of coins has a total value of ' + n + ' cents?',
+      (n: number) => 'At the school fair, which coin set makes ' + n + ' cents?',
+      (n: number) => 'Choose the coins that add up to ' + n + ' cents.',
+      (n: number) => 'Which combination of coins is worth ' + n + ' cents altogether?',
+      (n: number) => 'Select the set of coins whose values total ' + n + ' cents.',
+      (n: number) => 'A coin purse contains coins. Which set is worth ' + n + ' cents?',
+      (n: number) => 'Find the coin combination that totals ' + n + ' cents.',
+      (n: number) => 'Which group of coins gives exactly ' + n + ' cents?',
+      (n: number) => 'Find a set of coins worth exactly ' + n + ' cents.',
+      (n: number) => 'A shopkeeper counts coins with a total of ' + n + ' cents. Which set matches?',
+      (n: number) => 'Choose the coin values that combine to make ' + n + ' cents.',
+      (n: number) => 'Which collection of coins is equal to ' + n + ' cents?',
+    ];
+  const format = (values: number[]) => dollars
+    ? values.map((value) => '$' + value).join(' + ')
+    : values.map((value) => value + '¢').join(' + ');
+  for (let target = 5; target <= 100; target += 5) {
+    const correctSets = makeMoneyCombinations(denominations, target);
+    if (correctSets.length === 0) continue;
+    const lower = target > 5 ? target - 5 : target + 10;
+    const upper = target < 100 ? target + 5 : target - 10;
+    const wrongOneSets = makeMoneyCombinations(denominations, lower);
+    const wrongTwoSets = makeMoneyCombinations(denominations, upper);
+    if (!wrongOneSets.length || !wrongTwoSets.length) continue;
+    const seed = hashString(question.questionId + ':' + target);
+    const correct = correctSets[seed % correctSets.length];
+    const wrongOne = wrongOneSets[(seed + 1) % wrongOneSets.length];
+    const wrongTwo = wrongTwoSets[(seed + 2) % wrongTwoSets.length];
+    const options = [
+      { id: 'a', label: format(correct) },
+      { id: 'b', label: format(wrongOne) },
+      { id: 'c', label: format(wrongTwo) },
+    ];
+    const solution = 'The values in the correct set add to ' + target + ' ' + unit + ': ' + format(correct) + '.';
+    for (const template of templates) {
+      variants.push({ promptNumbers: [target], prompt: template(target), answer: 'a', options, workedSolution: solution });
+    }
+  }
+  return variants;
+}
+function choiceCandidatesFor(question: DraftQuestion): Variant[] {
+  switch (question.microTopicId) {
+    case 'sg-math-p1-add-concept': return addConceptChoiceCandidates(question);
+    case 'sg-math-p1-div-share': return divisionChoiceCandidates(question);
+    case 'sg-math-p1-mult-groups': return multiplicationChoiceCandidates(question);
+    case 'sg-math-p1-sub-concept': return subtractionConceptChoiceCandidates(question);
+    case 'sg-math-p1-money': return moneyChoiceCandidates(question);
+    default: throw new Error('No deterministic single-choice P1 duplicate repair exists for ' + question.microTopicId + '.');
+  }
+}
+export function createP1DuplicateVariant(
+  question: DraftQuestion,
+  usedNormalizedPrompts: ReadonlySet<string>,
+): { prompt: string; answer: string; workedSolution: string; options?: Array<{ id: string; label: string }> } {
+  if (!question.evaluator || question.evaluator.canonicalAnswer !== question.answer) {
+    throw new Error('P1 answer/evaluator mismatch before repair: ' + question.questionId);
+  }
+  let candidates: Variant[];
+  if (question.format === 'numeric_input') {
+    if ((question.options?.length ?? 0) !== 0) {
+      throw new Error('Numeric-input P1 records must not contain options: ' + question.questionId);
+    }
+    candidates = candidatesFor(question);
+  } else if (question.format === 'single_choice') {
+    if ((question.options?.length ?? 0) < 2 || question.evaluator.type !== 'exact_choice') {
+      throw new Error('Single-choice P1 records require exact-choice evaluation and options: ' + question.questionId);
+    }
+    candidates = choiceCandidatesFor(question);
+  } else {
+    throw new Error('Unsupported P1 duplicate question format: ' + question.questionId + ' (' + question.format + ')');
+  }
+  if (candidates.length === 0) throw new Error('No candidate variants generated for ' + question.questionId + '.');
+  const start = hashString(question.questionId) % candidates.length;
+  for (let offset = 0; offset < candidates.length; offset += 1) {
+    const candidate = candidates[(start + offset) % candidates.length];
+    if (question.format === 'numeric_input' && candidate.answer === question.answer) continue;
+    const prompt = candidate.prompt ?? replacePromptNumbers(question.prompt, candidate.promptNumbers);
+    const normalized = normalizeStudentFacingPrompt(prompt);
+    if (!normalized || usedNormalizedPrompts.has(normalized)) continue;
+    if (question.format === 'single_choice') {
+      if (!candidate.options || candidate.options.length !== 3 || candidate.options[0].id !== 'a' || candidate.answer !== 'a') {
+        throw new Error('Generated single-choice variant has an invalid option set: ' + question.questionId);
+      }
+      const labels = candidate.options.map((option) => option.label);
+      if (new Set(labels).size !== labels.length) {
+        throw new Error('Generated single-choice variant has duplicate options: ' + question.questionId);
+      }
+    }
+    return { prompt, answer: candidate.answer, workedSolution: candidate.workedSolution, options: candidate.options };
+  }
+  throw new Error('Could not find a unique mathematically valid variant for ' + question.questionId + '.');
+}
+function auditFields(question: DraftQuestion) {
+  return {
+    questionId: question.questionId,
+    normalizedPrompt: normalizeStudentFacingPrompt(question.prompt),
+    prompt: question.prompt,
+    canonicalAnswer: question.evaluator.canonicalAnswer,
+    acceptedEquivalents: question.evaluator.acceptedEquivalentAnswers ?? [],
+    options: question.options,
+    hintLadder: question.hintLadder,
+    workedSolution: question.workedSolution,
+    difficulty: question.difficulty,
+    purpose: question.purpose,
+  };
+}
+function buildRepairPlan(files: string[]): {
+  fileBatches: FileBatch[];
+  auditRecords: Array<Record<string, unknown>>;
+  summary: Record<string, number>;
+} {
+  const fileBatches: FileBatch[] = files.map((path) => ({
+    path, batch: JSON.parse(readFileSync(path, 'utf8')) as DraftBatch, changed: false,
+  }));
+  const groups = new Map<string, Array<{ file: FileBatch; question: DraftQuestion }>>();
+  const allQuestions: DraftQuestion[] = [];
+  for (const file of fileBatches) {
+    for (const question of file.batch.questions ?? []) {
+      allQuestions.push(question);
+      const normalized = normalizeStudentFacingPrompt(question.prompt);
+      if (!normalized) continue;
+      const group = groups.get(normalized) ?? [];
+      group.push({ file, question });
+      groups.set(normalized, group);
+    }
+  }
+  const duplicateGroups = [...groups.entries()].filter(([, records]) => records.length > 1).sort(([a], [b]) => a.localeCompare(b));
+  const used = new Set(groups.keys());
+  const auditRecords: Array<Record<string, unknown>> = [];
+  const byTopic = new Map<string, number>();
+  for (const records of duplicateGroups.map(([, values]) => values)) {
+    const first = records[0].question;
+    for (const record of records) {
+      if (record.question.microTopicId !== first.microTopicId) {
+        throw new Error('Cross-topic duplicate stem cannot be repaired safely: ' + first.questionId + ' / ' + record.question.questionId);
+      }
+      if (record.question.answer !== first.answer || record.question.workedSolution !== first.workedSolution) {
+        throw new Error('Duplicate group contains different answer/solution content; source reconciliation required: ' + record.question.questionId);
+      }
+    }
+    for (const record of records.slice(1)) {
+      const question = record.question;
+      const before = auditFields(question);
+      const variant = createP1DuplicateVariant(question, used);
+      question.prompt = variant.prompt;
+      question.answer = variant.answer;
+      question.evaluator.canonicalAnswer = variant.answer;
+      question.workedSolution = variant.workedSolution;
+      if (variant.options) question.options = variant.options;
+      used.add(normalizeStudentFacingPrompt(variant.prompt));
+      record.file.changed = true;
+      byTopic.set(question.microTopicId, (byTopic.get(question.microTopicId) ?? 0) + 1);
+      auditRecords.push({
+        sourceFile: relative(process.cwd(), record.file.path).replace(/\\/g, '/'),
+        before,
+        after: auditFields(question),
+      });
+    }
+  }
+  const finalPrompts = new Set<string>();
+  for (const question of allQuestions) {
+    const normalized = normalizeStudentFacingPrompt(question.prompt);
+    if (!normalized || finalPrompts.has(normalized)) {
+      throw new Error('P1 duplicate repair plan still has an empty or duplicate prompt at ' + question.questionId + '.');
+    }
+    finalPrompts.add(normalized);
+    if (question.answer !== question.evaluator.canonicalAnswer) {
+      throw new Error('P1 answer/evaluator mismatch after repair: ' + question.questionId);
+    }
+  }
+  return {
+    fileBatches, auditRecords,
+    summary: {
+      filesChecked: fileBatches.length,
+      questionsChecked: allQuestions.length,
+      uniquePromptsAfterRepair: finalPrompts.size,
+      duplicateGroupsBeforeRepair: duplicateGroups.length,
+      duplicateRecordsRepaired: auditRecords.length,
+      filesChanged: fileBatches.filter((file) => file.changed).length,
+      ...Object.fromEntries([...byTopic.entries()].sort(([a], [b]) => a.localeCompare(b))),
+    },
+  };
+}
+function run(): void {
+  const apply = process.argv.includes('--apply');
+  if (apply && process.argv.includes('--dry-run')) throw new Error('Choose either --apply or --dry-run, not both.');
+  if (!existsSync(ROOT)) throw new Error('Question draft directory not found: ' + ROOT);
+  const files = collectJsonFiles(ROOT).filter((path) =>
+    /^sg-math-p1-[^/]+\/level-\d+\.json$/.test(relative(ROOT, path).replace(/\\/g, '/')),
+  );
+  const plan = buildRepairPlan(files);
+  if (plan.summary.duplicateRecordsRepaired !== 2787) {
+    throw new Error('Expected 2,787 P1 duplicate records to repair; planned ' + plan.summary.duplicateRecordsRepaired + '.');
+  }
+  if (apply) {
+    for (const file of plan.fileBatches) {
+      if (file.changed) writeFileSync(file.path, JSON.stringify(file.batch, null, 2) + '\n', 'utf8');
+    }
+    mkdirSync(join(process.cwd(), 'content', 'reports'), { recursive: true });
+    writeFileSync(AUDIT_PATH, JSON.stringify({
+      schemaVersion: 'p1-duplicate-stem-repair-audit-v1',
+      summary: plan.summary,
+      records: plan.auditRecords,
+      destructiveActionsPerformed: false,
+    }, null, 2) + '\n', 'utf8');
+  }
+  console.log(JSON.stringify({
+    status: apply ? 'APPLIED' : 'DRY_RUN_OK',
+    writesPerformed: apply,
+    auditPath: apply ? relative(process.cwd(), AUDIT_PATH) : null,
+    ...plan.summary,
+    sampleRepairs: plan.auditRecords.slice(0, 8),
+  }, null, 2));
+}
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) run();
+ + n + '?',
+    ]
+    : [
+      (n: number) => 'Which set of coins has a total value of ' + n + ' cents?',
+      (n: number) => 'At the school fair, which coin set makes ' + n + ' cents?',
+      (n: number) => 'Choose the coins that add up to ' + n + ' cents.',
+      (n: number) => 'Which combination of coins is worth ' + n + ' cents altogether?',
+      (n: number) => 'Select the set of coins whose values total ' + n + ' cents.',
+      (n: number) => 'A coin purse contains coins. Which set is worth ' + n + ' cents?',
+      (n: number) => 'Find the coin combination that totals ' + n + ' cents.',
+      (n: number) => 'Which group of coins gives exactly ' + n + ' cents?',
+      (n: number) => 'Find a set of coins worth exactly ' + n + ' cents.',
+      (n: number) => 'A shopkeeper counts coins with a total of ' + n + ' cents. Which set matches?',
+      (n: number) => 'Choose the coin values that combine to make ' + n + ' cents.',
+      (n: number) => 'Which collection of coins is equal to ' + n + ' cents?',
     ];
   const format = (values: number[]) => dollars
     ? values.map((value) => '$' + value).join(' + ')
