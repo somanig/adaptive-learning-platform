@@ -15,6 +15,8 @@ type DraftQuestion = {
   evaluator: { canonicalAnswer: string; acceptedEquivalentAnswers?: string[]; unitLabel?: string };
   difficulty: PracticeItem['difficulty']; misconceptionTags?: string[]; representation?: string;
   microTopicTitle: string; microTopicId: string;
+  /** Authored source level (1–10); retained only in server-side runtime metadata. */
+  internalDifficultyLevel?: number;
 };
 type DraftBatch = { schemaVersion: string; target: { microTopicId: string; internalDifficultyLevel: number }; questions: DraftQuestion[] };
 
@@ -242,8 +244,14 @@ let blocked = 0;
 const blockedDetails: Array<{ questionId: string; issueCodes: string[]; quarantineStatus: string; requiresHumanReview: boolean }> = [];
 for (const [topicId, topicBatches] of batches) {
   if (topicBatches.length !== 10) throw new Error(`P6 topic ${topicId}: expected 10 levels, found ${topicBatches.length}`);
+  const authoredLevels = topicBatches.map((batch) => batch.target.internalDifficultyLevel);
+  if (authoredLevels.some((level) => !Number.isInteger(level) || level < 1 || level > 10) || new Set(authoredLevels).size !== 10) {
+    throw new Error(`P6 topic ${topicId}: expected exactly one source batch for each internal difficulty level 1–10`);
+  }
   topicBatches.sort((a, b) => a.target.internalDifficultyLevel - b.target.internalDifficultyLevel);
-  const questions = topicBatches.flatMap((batch) => batch.questions);
+  const questions = topicBatches.flatMap((batch) =>
+    batch.questions.map((question) => ({ ...question, internalDifficultyLevel: batch.target.internalDifficultyLevel })),
+  );
   if (questions.length !== 800) throw new Error(`P6 topic ${topicId}: expected 800 questions, found ${questions.length}`);
   const objective = makeObjective(topicId, questions);
   objectives.push(objective);
@@ -277,9 +285,11 @@ for (const [topicId, topicBatches] of batches) {
       });
       continue;
     }
+    // Preserve the authored 1–10 level in server-side runtime metadata. The student
+    // delivery DTO strips this field; the UI continues to show only Basic/Medium/Expert.
+    bundle.publicRecord.difficultyLevel = q.internalDifficultyLevel;
+    bundle.confidentialRecord.internalDifficultyLevel = q.internalDifficultyLevel;
     const publicRecord = toPublicQuestion(bundle.publicRecord);
-    // Internal 1–10 difficulty calibration is server-only; student DTO derives Basic/Medium/Expert.
-    delete publicRecord.difficultyLevel;
     publicRecords.push(publicRecord);
     privateRecords.push(bundle.confidentialRecord);
     publishedPurposeCounts[q.purpose as (typeof purposes)[number]] += 1;
