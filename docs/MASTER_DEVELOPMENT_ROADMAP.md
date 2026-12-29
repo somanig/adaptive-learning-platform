@@ -673,3 +673,13 @@ No workflow or question data was changed as part of this diagnosis. Do not switc
 Repository visibility is now public (confirmed by GitHub API). The hosted-runner allocation issue is resolved: workflow jobs are now assigned runners and execute setup/checkout. First execution surfaced a genuine TypeScript syntax error in the P1 duplicate repair script at the dollar-note prompt template (around line 674), which also caused Cloud CI typecheck to stop. The latest branch fix is commit `ed4e0c7`; its exact-head CI is awaiting verification. Earlier failures are code-level failures, not runner provisioning failures.
 
 PR #84 stays open and unmerged. Do not write or publish question-bank changes until the P1 template tests, 2,787-record dry-run, field-level review and strict all-scope validation pass. No question JSON or Firestore data has been changed by this repair work. Public-repository secret review so far is limited to current default-branch tracked files; continue monitoring GitHub secret scanning and inspect history if any credential is flagged.
+
+### 29 December 2026 — runner recovery and full CI verification
+
+Repository visibility is public; GitHub-hosted runner allocation is working again. PR #84 head `dab8015` passed the P1 repair preflight (run #63): 6/6 targeted tests passed and a non-writing dry-run checked 12,800 questions, planning 2,787 repairs across 861 duplicate groups. The plan yields 12,800 unique prompts and would change 69 files. No question JSON was written.
+
+Cloud CI run #1284 passed end to end: 73 application verification checks, typecheck, build, all TypeScript test suites, Playwright runner verification, Chromium installation, 15 desktop/mobile Playwright tests, 9 Firestore rules emulator tests, and P5–P6 draft validation (6,400 questions across 80 files, minimum 20 per purpose).
+
+Important remaining P6 blocker: the legacy audit found 6,400 questions in 80 files across eight topics, but all eight canonical folders are missing. Comparison is incomplete, no legacy topic is safe to archive, and the legacy files remain untouched. Do not treat the P5–P6 schema/purpose validator as proof of canonical migration.
+
+Next: produce/apply the P1 repair only with a full field-level audit artifact, run strict all-scope validation to confirm zero duplicates, then merge PR #84 after review. Separately reconcile the eight legacy P6 topic folders to canonical topic IDs without loss; no archival/deletion until exact field-level comparison is complete. No live Firestore writes or production deployment occurred.
