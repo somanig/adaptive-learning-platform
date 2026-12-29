@@ -14,7 +14,7 @@ This README describes the **GitHub repository snapshot**, not a separate Google 
 
 ## Development
 
-Prerequisites: Bun and Node.js 24.
+Prerequisites: Bun and Node.js 24. `.env.example` lists the server runtime, Firebase Admin and browser Firebase configuration variables; fill local secrets only in an untracked `.env` and configure production secrets in the hosting secret manager.
 
 ```bash
 bun install --frozen-lockfile
