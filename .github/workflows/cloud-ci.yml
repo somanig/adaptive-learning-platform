@@ -58,6 +58,19 @@ jobs:
       - name: Run every TypeScript node:test suite
         run: bunx tsx --test tests/*.test.ts
 
+      - name: Diagnose duplicate question stems (read-only)
+        run: bunx tsx scripts/report-question-bank-duplicate-stems.ts
+
+      - name: Report question-bank topic coverage
+        run: bunx tsx scripts/report-question-bank-topic-coverage.ts
+
+      - name: Audit legacy P6 drafts against canonical folders (read-only)
+        run: bunx tsx scripts/audit-legacy-p6-drafts.ts
+
+      - name: Validate all question authoring draft batches (P1-P6)
+        run: bun run question-bank:validate-all-drafts
+
+
       - name: Smoke-test the built Node server entrypoint
         env:
           NODE_ENV: test
@@ -120,16 +133,5 @@ jobs:
       - name: Report P1 duplicate stem distribution (read-only)
         run: bunx tsx scripts/report-p1-duplicate-stems.ts
 
-      - name: Diagnose duplicate question stems (read-only)
-        run: bunx tsx scripts/report-question-bank-duplicate-stems.ts
-
-      - name: Validate all question authoring draft batches (P1-P6)
-        run: bun run question-bank:validate-all-drafts
-
-      - name: Report question-bank topic coverage
-        run: bunx tsx scripts/report-question-bank-topic-coverage.ts
-
-      - name: Audit legacy P6 drafts against canonical folders (read-only)
-        run: bunx tsx scripts/audit-legacy-p6-drafts.ts
 
 
