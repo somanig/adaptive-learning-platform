@@ -107,9 +107,6 @@ export function loadServerEnv(source: Record<string, string | undefined> = proce
     if (!(source.FIREBASE_DATABASE_ID ?? '').trim()) {
       throw new Error('FIREBASE_DATABASE_ID must be explicitly configured in production.');
     }
-    if (!bootstrapAdminEmailRaw) {
-      throw new Error('BOOTSTRAP_ADMIN_EMAIL must be explicitly configured in production.');
-    }
     if (!defaults.projectId || !defaults.firestoreDatabaseId) {
       throw new Error('Client Firebase project and database IDs must be explicitly configured in production.');
     }
