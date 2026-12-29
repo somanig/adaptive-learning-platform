@@ -162,3 +162,9 @@ Production readiness is not established. Outstanding gates include server-author
 ## 2026-12-29: verified answer-evaluation boundary
 
 The deterministic answer-evaluation endpoint requires Firebase authentication and verified email in every environment. The browser client sends its Firebase ID token as a Bearer token and fails closed when no token is available. Anonymous evaluation is allowed only when the explicit `VITE_E2E_ALLOW_ANONYMOUS_EVALUATION` CI fixture flag is set; it is not enabled merely because the app is running in development. This does not certify the remaining identity, role-provisioning, learner-ownership, privacy or deployment controls.
+
+## 2026-12-29: full-suite and server startup validation expansion
+
+A refreshed CI branch adds `bunx tsx --test tests/*.test.ts` to execute every TypeScript node:test suite, a built-server smoke test using `npm run start` on port 3000 (`/api/health` plus `/`), all-scope draft validation, a topic coverage report, and a read-only legacy P6 field-level audit. Playwright preview startup uses `npm run preview`. The new branch is based on the latest `main` after PR #77 (prerequisite evidence bridge) and PR #75 (server-provisioned administrator markers) were merged. Exact-head CI is required before merging the refreshed validation workflow.
+
+The generation batch daily request ceiling is reduced from 100 to 25. Its tests now derive expected limits from the policy constant rather than hard-coding stale values. Question-delivery tests are being aligned to assert complete paginated eligible corpus delivery, current objective counts, and authentication on answer evaluation, while preserving anonymous access only to the student-safe public projection. These changes do not relax answer-leak, quarantine, or eligibility checks.
