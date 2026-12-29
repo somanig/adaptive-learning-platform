@@ -289,6 +289,8 @@ for (const [topicId, topicBatches] of batches) {
     // delivery DTO strips this field; the UI continues to show only Basic/Medium/Expert.
     bundle.confidentialRecord.internalDifficultyLevel = q.internalDifficultyLevel;
     const publicRecord = toPublicQuestion(bundle.publicRecord);
+    // Public runtime records contain only difficulty bands/vectors; exact 1–10 is confidential server metadata.
+    delete publicRecord.difficultyLevel;
     publicRecords.push(publicRecord);
     privateRecords.push(bundle.confidentialRecord);
     publishedPurposeCounts[q.purpose as (typeof purposes)[number]] += 1;
