@@ -49,6 +49,7 @@ test('production readiness returns 503 when Firebase Admin is unavailable', asyn
   const app = createServerApp({
     env,
     apiOptions: {
+      checkFirestore: async () => false,
       getAdminStatus: () => ({
         configured: false,
         mode: 'not_configured',
@@ -66,7 +67,7 @@ test('production readiness returns 503 when Firebase Admin is unavailable', asyn
     assert.deepEqual(await response.json(), {
       status: 'not_ready',
       service: 'making-working-apps-api',
-      dependencies: { firebaseAdmin: 'unavailable' },
+      dependencies: { firebaseAdmin: 'unavailable', firestore: 'unavailable' },
     });
   });
 });
@@ -76,6 +77,7 @@ test('production readiness returns 200 when Firebase Admin is available', async 
   const app = createServerApp({
     env,
     apiOptions: {
+      checkFirestore: async () => true,
       getAdminStatus: () => ({
         configured: true,
         mode: 'application_default',
@@ -92,7 +94,35 @@ test('production readiness returns 200 when Firebase Admin is available', async 
     assert.deepEqual(await response.json(), {
       status: 'ready',
       service: 'making-working-apps-api',
-      dependencies: { firebaseAdmin: 'available' },
+      dependencies: { firebaseAdmin: 'available', firestore: 'available' },
+    });
+  });
+});
+
+test('production readiness returns 503 when Admin is configured but Firestore cannot be reached', async () => {
+  const env = loadServerEnv(productionConfig);
+  const app = createServerApp({
+    env,
+    apiOptions: {
+      getAdminStatus: () => ({
+        configured: true,
+        mode: 'application_default',
+        projectId: 'staging-project',
+        databaseId: 'staging-db',
+        message: 'Configured',
+      }),
+      checkFirestore: async () => false,
+    },
+  });
+
+  await withServer(app, async (baseUrl) => {
+    const response = await fetch(`${baseUrl}/api/ready`);
+    assert.equal(response.status, 503);
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+    assert.deepEqual(await response.json(), {
+      status: 'not_ready',
+      service: 'making-working-apps-api',
+      dependencies: { firebaseAdmin: 'available', firestore: 'unavailable' },
     });
   });
 });
