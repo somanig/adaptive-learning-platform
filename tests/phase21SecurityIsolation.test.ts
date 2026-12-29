@@ -259,6 +259,11 @@ test('3. built client bundle (dist/) excludes all question-bank answers, isCorre
   assert.ok(jsFiles.length > 0, 'dist/ must contain built JS bundles');
   const totalJsBytes = jsFiles.reduce((sum, file) => sum + fs.statSync(file).size, 0);
   assert.ok(totalJsBytes < 8 * 1024 * 1024, `Client JS bundles must stay below 8 MiB; found ${(totalJsBytes / 1024 / 1024).toFixed(2)} MiB`);
+  const serverBundlePath = path.resolve('server.js');
+  assert.equal(fs.existsSync(serverBundlePath), true, 'server.js must exist after the production build');
+  const serverBundleBytes = fs.statSync(serverBundlePath).size;
+  assert.ok(serverBundleBytes < 8 * 1024 * 1024, `server.js must load large question JSON at runtime instead of embedding it; found ${(serverBundleBytes / 1024 / 1024).toFixed(2)} MiB`);
+
   assert.equal(mapFiles.length, 0, 'Production dist/ must not expose .map source maps');
 
   const combinedBundle = jsFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
