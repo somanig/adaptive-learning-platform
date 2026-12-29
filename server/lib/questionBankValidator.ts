@@ -224,6 +224,7 @@ export function toStudentDeliveryQuestion(
   bundleOrPublic: PublicQuestionRecord,
 ): StudentDeliveryQuestion {
   const { difficultyLevel: _internalDifficultyLevel, ...studentQuestion } = toPublicQuestion(bundleOrPublic);
+  void _internalDifficultyLevel;
   return studentQuestion;
 }
 
