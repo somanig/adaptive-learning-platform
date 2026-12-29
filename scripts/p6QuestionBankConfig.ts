@@ -9,7 +9,7 @@ import type { MathStrand, Pathway, VisualModelType } from '../src/types/domain';
  */
 export const P6_QUESTION_BANK_TEMPLATE_IDS: Readonly<Record<string, string>> = {
   // P6 Standard — Number and Algebra
-  'sg-math-p6-fraction-divide': 'p6s_frac_division_ops',
+  'sg-math-p6-fraction-divide': 'p6s_frp_connect',
   'sg-math-p6-percentage-reverse': 'p6s_frp_connect',
   'sg-math-p6-percentage-change': 'p6s_frp_connect',
   'sg-math-p6-ratio-basics': 'p6s_frp_connect',
@@ -75,4 +75,10 @@ export function getP6GeneratedObjectiveIdentity(
     id: `${prefix}_bank_${slug}`,
     code: `${prefix.toUpperCase()}-QB-${codeSlug}`,
   };
+}
+
+/** Recognise all supported P6 authoring folder prefixes, including Foundation. */
+export function isP6QuestionBankSourcePath(relativePath: string): boolean {
+  const normalized = relativePath.replace(/\\\\/g, '/');
+  return normalized.startsWith('p6-') || normalized.startsWith('p6s-') || normalized.startsWith('p6f-');
 }
