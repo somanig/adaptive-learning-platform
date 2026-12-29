@@ -1,0 +1,398 @@
+import {
+  existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync,
+} from 'node:fs';
+import { join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { normalizeStudentFacingPrompt } from '../src/lib/questionBankPrompt';
+
+type DraftQuestion = {
+  questionId: string;
+  microTopicId: string;
+  difficultyLevel: number;
+  purpose: string;
+  format: string;
+  prompt: string;
+  answer: string;
+  workedSolution: string;
+  hintLadder: Record<string, string>;
+  evaluator: { canonicalAnswer: string; acceptedEquivalentAnswers?: string[]; [key: string]: unknown };
+  options: unknown[];
+  difficulty: Record<string, number>;
+  [key: string]: unknown;
+};
+type DraftBatch = { questions: DraftQuestion[]; [key: string]: unknown };
+type Variant = { promptNumbers: number[]; answer: string; workedSolution: string };
+type FileBatch = { path: string; batch: DraftBatch; changed: boolean };
+
+const ROOT = join(process.cwd(), 'content', 'drafts', 'question-bank');
+const AUDIT_PATH = join(process.cwd(), 'content', 'reports', 'p1-duplicate-stem-repair-audit.json');
+
+function collectJsonFiles(directory: string): string[] {
+  return readdirSync(directory).sort().flatMap((entry) => {
+    const fullPath = join(directory, entry);
+    return statSync(fullPath).isDirectory()
+      ? collectJsonFiles(fullPath)
+      : fullPath.endsWith('.json') ? [fullPath] : [];
+  });
+}
+function hashString(value: string): number {
+  let hash = 2166136261;
+  for (let i = 0; i < value.length; i += 1) {
+    hash ^= value.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+function replacePromptNumbers(prompt: string, numbers: number[]): string {
+  let index = 0;
+  const replaced = prompt.replace(/\d+/g, () => {
+    const value = numbers[index++];
+    if (value === undefined) throw new Error('Prompt number replacement overflow.');
+    return String(value);
+  });
+  if (index !== numbers.length) {
+    throw new Error('Expected ' + numbers.length + ' prompt numbers but replaced ' + index + '.');
+  }
+  return replaced;
+}
+function addConceptCandidates(question: DraftQuestion): Variant[] {
+  const prompt = question.prompt;
+  const limit = question.difficultyLevel <= 3 ? 10 : question.difficultyLevel <= 7 ? 15 : 20;
+  const variants: Variant[] = [];
+  if (/starts on space \d+ and moves \d+ spaces forward/i.test(prompt)) {
+    for (let start = 0; start < limit; start += 1) {
+      for (let move = 1; move <= limit - start; move += 1) {
+        const total = start + move;
+        variants.push({ promptNumbers: [start, move], answer: String(total),
+          workedSolution: 'Start at ' + start + ' and move forward ' + move + ' steps. You land on ' + total + '.' });
+      }
+    }
+    return variants;
+  }
+  if (/one group has \d+.*other has \d+/i.test(prompt)) {
+    for (let first = 0; first <= limit; first += 1) {
+      for (let second = 0; second <= limit - first; second += 1) {
+        if (first + second === 0) continue;
+        const total = first + second;
+        variants.push({ promptNumbers: [first, second], answer: String(total),
+          workedSolution: first + ' + ' + second + ' = ' + total + '. Joining the two groups gives ' + total + '.' });
+      }
+    }
+    return variants;
+  }
+  throw new Error('Unsupported P1 addition-concept prompt template: ' + question.questionId);
+}
+function addWithin20Candidates(question: DraftQuestion): Variant[] {
+  if (!/number card shows \d+ add \d+ by counting on/i.test(question.prompt)) {
+    throw new Error('Unsupported P1 addition-within-20 prompt template: ' + question.questionId);
+  }
+  const limit = question.difficultyLevel <= 3 ? 10 : 20;
+  const variants: Variant[] = [];
+  for (let first = 1; first < limit; first += 1) {
+    for (let second = 1; first + second <= limit; second += 1) {
+      const total = first + second;
+      variants.push({ promptNumbers: [first, second], answer: String(total),
+        workedSolution: 'Start with ' + first + ' and count on ' + second + ': ' + first + ' + ' + second + ' = ' + total + '.' });
+    }
+  }
+  return variants;
+}
+function addSub100Candidates(question: DraftQuestion): Variant[] {
+  const match = question.prompt.match(/base ten model shows \d+ as \d+ tens and \d+ ones (add|take away) \d+/i);
+  if (!match) throw new Error('Unsupported P1 addition/subtraction-within-100 prompt template: ' + question.questionId);
+  const operation = match[1].toLowerCase();
+  const variants: Variant[] = [];
+  for (let tens = 1; tens <= 9; tens += 1) {
+    for (let ones = 0; ones <= 9; ones += 1) {
+      const base = tens * 10 + ones;
+      for (let amount = 1; amount <= 9; amount += 1) {
+        if (operation === 'add') {
+          const result = base + amount;
+          if (result > 100 || (question.difficultyLevel <= 3 && ones + amount >= 10)) continue;
+          variants.push({ promptNumbers: [base, tens, ones, amount], answer: String(result),
+            workedSolution: 'Use the base-ten model: ' + base + ' + ' + amount + ' = ' + result + '.' });
+        } else {
+          if (base < amount || (question.difficultyLevel <= 3 && ones < amount)) continue;
+          const result = base - amount;
+          variants.push({ promptNumbers: [base, tens, ones, amount], answer: String(result),
+            workedSolution: 'Use the base-ten model: ' + base + ' − ' + amount + ' = ' + result + '.' });
+        }
+      }
+    }
+  }
+  return variants;
+}
+function divisionCandidates(question: DraftQuestion): Variant[] {
+  const shared = /(\d+) counters are shared equally among (\d+) groups/i.test(question.prompt);
+  const grouped = /(\d+) objects are arranged in equal groups of (\d+)/i.test(question.prompt);
+  if (!shared && !grouped) throw new Error('Unsupported P1 division prompt template: ' + question.questionId);
+  const variants: Variant[] = [];
+  if (shared) {
+    for (let groups = 2; groups <= 5; groups += 1) {
+      for (let each = 1; each <= 10; each += 1) {
+        const total = groups * each;
+        if (total > 20) continue;
+        variants.push({ promptNumbers: [total, groups], answer: String(each),
+          workedSolution: 'Share ' + total + ' objects equally among ' + groups + ' groups. Each group receives ' + each + ', because ' + groups + ' groups of ' + each + ' make ' + total + '.' });
+      }
+    }
+  } else {
+    for (let size = 2; size <= 5; size += 1) {
+      for (let groups = 2; groups <= 10; groups += 1) {
+        const total = size * groups;
+        if (total > 20) continue;
+        variants.push({ promptNumbers: [total, size], answer: String(groups),
+          workedSolution: 'Make groups of ' + size + ' from the ' + total + ' objects. You can make ' + groups + ' groups, because ' + groups + ' groups of ' + size + ' make ' + total + '.' });
+      }
+    }
+  }
+  return variants;
+}
+function mentalTwoDigitCandidates(question: DraftQuestion): Variant[] {
+  const match = question.prompt.match(/calculate \d+ (plus|minus) \d+ mentally/i);
+  if (!match) throw new Error('Unsupported P1 mental two-digit prompt template: ' + question.questionId);
+  const operation = match[1].toLowerCase();
+  const variants: Variant[] = [];
+  if (operation === 'plus') {
+    for (let first = 10; first <= 90; first += 10) {
+      for (const second of [...Array.from({ length: 9 }, (_, i) => i + 1), 10, 20, 30, 40]) {
+        const total = first + second;
+        if (total > 100) continue;
+        variants.push({ promptNumbers: [first, second], answer: String(total),
+          workedSolution: 'Calculate mentally: ' + first + ' + ' + second + ' = ' + total + '.' });
+      }
+    }
+  } else {
+    for (let first = 20; first <= 99; first += 1) {
+      for (const second of [...Array.from({ length: 9 }, (_, i) => i + 1), 10, 20, 30, 40]) {
+        if (second >= first) continue;
+        const result = first - second;
+        variants.push({ promptNumbers: [first, second], answer: String(result),
+          workedSolution: 'Calculate mentally: ' + first + ' − ' + second + ' = ' + result + '.' });
+      }
+    }
+  }
+  return variants;
+}
+function moneyCandidates(question: DraftQuestion): Variant[] {
+  if (!/coin tray contains[\d\s]+find the total amount in cents/i.test(question.prompt)) {
+    throw new Error('Unsupported P1 money prompt template: ' + question.questionId);
+  }
+  const count = (question.prompt.match(/\d+/g) ?? []).length;
+  const coins = [5, 10, 20, 50];
+  const variants: Variant[] = [];
+  function build(current: number[]): void {
+    if (current.length === count) {
+      const total = current.reduce((sum, value) => sum + value, 0);
+      if (total <= 200) variants.push({ promptNumbers: current, answer: String(total),
+        workedSolution: 'Add the coin values: ' + current.join(' + ') + ' = ' + total + ' cents.' });
+      return;
+    }
+    for (const coin of coins) build([...current, coin]);
+  }
+  build([]);
+  return variants;
+}
+function multiplicationCandidates(question: DraftQuestion): Variant[] {
+  if (!/prepares \d+ identical packs each pack contains \d+/i.test(question.prompt)) {
+    throw new Error('Unsupported P1 multiplication-groups prompt template: ' + question.questionId);
+  }
+  const variants: Variant[] = [];
+  const max = question.difficultyLevel <= 3 ? 3 : question.difficultyLevel <= 7 ? 4 : 5;
+  for (let groups = 2; groups <= max; groups += 1) {
+    for (let each = 2; each <= max; each += 1) {
+      const total = groups * each;
+      variants.push({ promptNumbers: [groups, each], answer: String(total),
+        workedSolution: 'Multiply the number of groups by the number in each group: ' + groups + ' × ' + each + ' = ' + total + '.' });
+    }
+  }
+  return variants;
+}
+function subtractionConceptCandidates(question: DraftQuestion): Variant[] {
+  if (!/on space \d+ and moves back \d+ spaces/i.test(question.prompt)) {
+    throw new Error('Unsupported P1 subtraction-concept prompt template: ' + question.questionId);
+  }
+  const limit = question.difficultyLevel <= 3 ? 10 : question.difficultyLevel <= 7 ? 15 : 20;
+  const variants: Variant[] = [];
+  for (let start = 2; start <= limit; start += 1) {
+    for (let move = 1; move < start; move += 1) {
+      const result = start - move;
+      variants.push({ promptNumbers: [start, move], answer: String(result),
+        workedSolution: 'Start at ' + start + ' and count back ' + move + ' steps. You land on ' + result + '.' });
+    }
+  }
+  return variants;
+}
+function subtractionWithin20Candidates(question: DraftQuestion): Variant[] {
+  if (!/box has \d+ tokens after some are moved away \d+ remain/i.test(question.prompt)) {
+    throw new Error('Unsupported P1 subtraction-within-20 prompt template: ' + question.questionId);
+  }
+  const variants: Variant[] = [];
+  for (let total = 5; total <= 20; total += 1) {
+    for (let remain = 0; remain < total; remain += 1) {
+      const moved = total - remain;
+      variants.push({ promptNumbers: [total, remain], answer: String(moved),
+        workedSolution: 'The missing number is ' + moved + ', because ' + total + ' − ' + moved + ' = ' + remain + '.' });
+    }
+  }
+  return variants;
+}
+function candidatesFor(question: DraftQuestion): Variant[] {
+  switch (question.microTopicId) {
+    case 'sg-math-p1-add-concept': return addConceptCandidates(question);
+    case 'sg-math-p1-add-within20': return addWithin20Candidates(question);
+    case 'sg-math-p1-addsub-100': return addSub100Candidates(question);
+    case 'sg-math-p1-div-share': return divisionCandidates(question);
+    case 'sg-math-p1-mental-2digit': return mentalTwoDigitCandidates(question);
+    case 'sg-math-p1-money': return moneyCandidates(question);
+    case 'sg-math-p1-mult-groups': return multiplicationCandidates(question);
+    case 'sg-math-p1-sub-concept': return subtractionConceptCandidates(question);
+    case 'sg-math-p1-sub-within20': return subtractionWithin20Candidates(question);
+    default: throw new Error('No deterministic P1 duplicate repair exists for ' + question.microTopicId + '.');
+  }
+}
+export function createP1DuplicateVariant(
+  question: DraftQuestion,
+  usedNormalizedPrompts: ReadonlySet<string>,
+): { prompt: string; answer: string; workedSolution: string } {
+  if (question.format !== 'numeric_input' || (question.options?.length ?? 0) !== 0) {
+    throw new Error('P1 duplicate repair only supports numeric-input records without options: ' + question.questionId);
+  }
+  if (!question.evaluator || question.evaluator.canonicalAnswer !== question.answer) {
+    throw new Error('P1 answer/evaluator mismatch before repair: ' + question.questionId);
+  }
+  const candidates = candidatesFor(question);
+  if (candidates.length === 0) throw new Error('No candidate variants generated for ' + question.questionId + '.');
+  const start = hashString(question.questionId) % candidates.length;
+  for (let offset = 0; offset < candidates.length; offset += 1) {
+    const candidate = candidates[(start + offset) % candidates.length];
+    if (candidate.answer === question.answer) continue;
+    const prompt = replacePromptNumbers(question.prompt, candidate.promptNumbers);
+    const normalized = normalizeStudentFacingPrompt(prompt);
+    if (!normalized || usedNormalizedPrompts.has(normalized)) continue;
+    return { prompt, answer: candidate.answer, workedSolution: candidate.workedSolution };
+  }
+  throw new Error('Could not find a unique mathematically valid variant for ' + question.questionId + '.');
+}
+function auditFields(question: DraftQuestion) {
+  return {
+    questionId: question.questionId,
+    normalizedPrompt: normalizeStudentFacingPrompt(question.prompt),
+    prompt: question.prompt,
+    canonicalAnswer: question.evaluator.canonicalAnswer,
+    acceptedEquivalents: question.evaluator.acceptedEquivalentAnswers ?? [],
+    options: question.options,
+    hintLadder: question.hintLadder,
+    workedSolution: question.workedSolution,
+    difficulty: question.difficulty,
+    purpose: question.purpose,
+  };
+}
+function buildRepairPlan(files: string[]): {
+  fileBatches: FileBatch[];
+  auditRecords: Array<Record<string, unknown>>;
+  summary: Record<string, number>;
+} {
+  const fileBatches: FileBatch[] = files.map((path) => ({
+    path, batch: JSON.parse(readFileSync(path, 'utf8')) as DraftBatch, changed: false,
+  }));
+  const groups = new Map<string, Array<{ file: FileBatch; question: DraftQuestion }>>();
+  const allQuestions: DraftQuestion[] = [];
+  for (const file of fileBatches) {
+    for (const question of file.batch.questions ?? []) {
+      allQuestions.push(question);
+      const normalized = normalizeStudentFacingPrompt(question.prompt);
+      if (!normalized) continue;
+      const group = groups.get(normalized) ?? [];
+      group.push({ file, question });
+      groups.set(normalized, group);
+    }
+  }
+  const duplicateGroups = [...groups.entries()].filter(([, records]) => records.length > 1).sort(([a], [b]) => a.localeCompare(b));
+  const used = new Set(groups.keys());
+  const auditRecords: Array<Record<string, unknown>> = [];
+  const byTopic = new Map<string, number>();
+  for (const records of duplicateGroups.map(([, values]) => values)) {
+    const first = records[0].question;
+    for (const record of records) {
+      if (record.question.microTopicId !== first.microTopicId) {
+        throw new Error('Cross-topic duplicate stem cannot be repaired safely: ' + first.questionId + ' / ' + record.question.questionId);
+      }
+      if (record.question.answer !== first.answer || record.question.workedSolution !== first.workedSolution) {
+        throw new Error('Duplicate group contains different answer/solution content; source reconciliation required: ' + record.question.questionId);
+      }
+    }
+    for (const record of records.slice(1)) {
+      const question = record.question;
+      const before = auditFields(question);
+      const variant = createP1DuplicateVariant(question, used);
+      question.prompt = variant.prompt;
+      question.answer = variant.answer;
+      question.evaluator.canonicalAnswer = variant.answer;
+      question.workedSolution = variant.workedSolution;
+      used.add(normalizeStudentFacingPrompt(variant.prompt));
+      record.file.changed = true;
+      byTopic.set(question.microTopicId, (byTopic.get(question.microTopicId) ?? 0) + 1);
+      auditRecords.push({
+        sourceFile: relative(process.cwd(), record.file.path).replace(/\\/g, '/'),
+        before,
+        after: auditFields(question),
+      });
+    }
+  }
+  const finalPrompts = new Set<string>();
+  for (const question of allQuestions) {
+    const normalized = normalizeStudentFacingPrompt(question.prompt);
+    if (!normalized || finalPrompts.has(normalized)) {
+      throw new Error('P1 duplicate repair plan still has an empty or duplicate prompt at ' + question.questionId + '.');
+    }
+    finalPrompts.add(normalized);
+    if (question.answer !== question.evaluator.canonicalAnswer) {
+      throw new Error('P1 answer/evaluator mismatch after repair: ' + question.questionId);
+    }
+  }
+  return {
+    fileBatches, auditRecords,
+    summary: {
+      filesChecked: fileBatches.length,
+      questionsChecked: allQuestions.length,
+      uniquePromptsAfterRepair: finalPrompts.size,
+      duplicateGroupsBeforeRepair: duplicateGroups.length,
+      duplicateRecordsRepaired: auditRecords.length,
+      filesChanged: fileBatches.filter((file) => file.changed).length,
+      ...Object.fromEntries([...byTopic.entries()].sort(([a], [b]) => a.localeCompare(b))),
+    },
+  };
+}
+function run(): void {
+  const apply = process.argv.includes('--apply');
+  if (apply && process.argv.includes('--dry-run')) throw new Error('Choose either --apply or --dry-run, not both.');
+  if (!existsSync(ROOT)) throw new Error('Question draft directory not found: ' + ROOT);
+  const files = collectJsonFiles(ROOT).filter((path) =>
+    /^sg-math-p1-[^/]+\/level-\d+\.json$/.test(relative(ROOT, path).replace(/\\/g, '/')),
+  );
+  const plan = buildRepairPlan(files);
+  if (plan.summary.duplicateRecordsRepaired !== 2787) {
+    throw new Error('Expected 2,787 P1 duplicate records to repair; planned ' + plan.summary.duplicateRecordsRepaired + '.');
+  }
+  if (apply) {
+    for (const file of plan.fileBatches) {
+      if (file.changed) writeFileSync(file.path, JSON.stringify(file.batch, null, 2) + '\n', 'utf8');
+    }
+    mkdirSync(join(process.cwd(), 'content', 'reports'), { recursive: true });
+    writeFileSync(AUDIT_PATH, JSON.stringify({
+      schemaVersion: 'p1-duplicate-stem-repair-audit-v1',
+      summary: plan.summary,
+      records: plan.auditRecords,
+      destructiveActionsPerformed: false,
+    }, null, 2) + '\n', 'utf8');
+  }
+  console.log(JSON.stringify({
+    status: apply ? 'APPLIED' : 'DRY_RUN_OK',
+    writesPerformed: apply,
+    auditPath: apply ? relative(process.cwd(), AUDIT_PATH) : null,
+    ...plan.summary,
+    sampleRepairs: plan.auditRecords.slice(0, 8),
+  }, null, 2));
+}
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) run();
