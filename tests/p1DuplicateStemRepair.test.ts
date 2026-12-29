@@ -171,3 +171,29 @@ test('generated variants respect explicit numeric ceilings in the source difficu
   assert.ok(values.length > 0);
   assert.ok(values.every((value) => value <= 5), 'all generated operands and results must respect the level ceiling');
 });
+test('repair fails closed when evaluator aliases or hints could become stale', () => {
+  const withEquivalent = fixture({
+    microTopicId: 'sg-math-p1-add-concept',
+    prompt: 'There are 1 shell and 1 shell. How many are there altogether?',
+    answer: '2',
+    workedSolution: '1 + 1 = 2.',
+    evaluator: { canonicalAnswer: '2', acceptedEquivalentAnswers: ['two'] },
+  });
+  assert.throws(
+    () => createP1DuplicateVariant(withEquivalent, new Set()),
+    /accepted-equivalent answers/,
+  );
+
+  const withOperandHint = fixture({
+    microTopicId: 'sg-math-p1-add-concept',
+    prompt: 'There are 1 shell and 1 shell. How many are there altogether?',
+    answer: '2',
+    workedSolution: '1 + 1 = 2.',
+    evaluator: { canonicalAnswer: '2' },
+    hintLadder: { L0: 'Look at 1 shell.', L1: 'Join the groups.', L2: 'Write an addition sentence.', L3: 'Check the total.' },
+  });
+  assert.throws(
+    () => createP1DuplicateVariant(withOperandHint, new Set()),
+    /operand-specific hints/,
+  );
+});
