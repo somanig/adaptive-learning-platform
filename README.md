@@ -72,3 +72,5 @@ Production readiness is not yet certified. Do not use real learner data until is
 - docs/PRIVATE_BETA_RELEASE_READINESS.md
 - docs/ADMIN_ROLE_PROVISIONING.md
 - docs/WORKSPACE_RECONCILIATION_2026-12-29.md
+
+**Workspace authorization note:** the workspace switcher is currently a demo/navigation affordance, not an identity boundary. Server-side API and Firestore rules enforce privileged operations, but role-aware workspace visibility and authenticated parent/learner linking still require end-to-end staging verification before production.
