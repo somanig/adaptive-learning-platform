@@ -59,3 +59,16 @@ The Cloudflare pilot has 8,800 seeded questions. If all are in scope and each of
 - Production content release: **NO-GO** until review evidence and topic releases are completed and verified.
 
 Do not use bulk operations to bypass independent review. No child learner data should be used for this unfinished approval exercise.
+
+## Architecture decision — 30 December 2026
+
+**Decision: Cloudflare Workers / D1 is the canonical backend for the live platform and all forward P6 production work.** This is an explicit product-owner decision, not a proposal to launch a separate pilot.
+
+- Treat the currently live Cloudflare Workers/D1 application as the production baseline.
+- Keep question content, users, reviewer identities, approval records, release state and audit history in the Cloudflare/D1 path.
+- Do not extend Firebase/Firestore as a parallel production path, and do not migrate live users or content to Firebase.
+- Port or reimplement any useful Firebase/Firestore review behaviour in the Cloudflare/D1 application only where the live implementation lacks it. Preserve existing live data and verify schema compatibility before any migration.
+- PR #99's zero-released-topic figure describes its recorded seed/deployment checkpoint only. It is not a statement about the current live platform. Current live topic-release state must be read from the live D1 database and deployment, not inferred from that historical PR summary.
+- The remaining task is to inspect the live Cloudflare implementation and current D1 release records, then complete and verify the review/release workflow there.
+
+This decision supersedes the earlier open-ended instruction to choose between Cloudflare/D1 and Firebase/Firestore.
