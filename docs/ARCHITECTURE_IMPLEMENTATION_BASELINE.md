@@ -162,3 +162,9 @@ Production readiness is not established. Outstanding gates include server-author
 ## 2026-12-29: verified answer-evaluation boundary
 
 The deterministic answer-evaluation endpoint requires Firebase authentication and verified email in every environment. The browser client sends its Firebase ID token as a Bearer token and fails closed when no token is available. Anonymous evaluation is allowed only when the explicit `VITE_E2E_ALLOW_ANONYMOUS_EVALUATION` CI fixture flag is set; it is not enabled merely because the app is running in development. This does not certify the remaining identity, role-provisioning, learner-ownership, privacy or deployment controls.
+
+## 2026-12-29: comprehensive CI and content reconciliation
+
+Cloud CI has been expanded to run all TypeScript node:test suites after build, smoke-test the built `npm run start` server on port 3000, run desktop/mobile Chromium tests, execute Firestore Rules emulator tests, validate every tracked draft batch, report topic coverage, and run a read-only field-level legacy P6 audit. The full TypeScript suite passed 63/63 and the server startup smoke test passed on the validation branch; browser, emulator, all-scope validation and audit results remain gated on the exact current-head run.
+
+The GitHub snapshot currently differs materially from the separate Google AI Studio workspace report: 240 draft JSON files are present, while the 560-file / 44,800-question canonical corpus and the publisher/report pipeline are absent. The eight legacy P6 folders are preserved; no field-level comparison is claimed while canonical counterparts are missing. Large generated question-bank modules and their four consumers remain an explicit migration blocker, so generator invocations must not be removed until server-only runtime data is committed and clean-checkout tests prove zero data loss.
