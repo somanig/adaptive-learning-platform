@@ -2,7 +2,7 @@
 
 **Project:** Making Working Apps — Adaptive Learning Platform  
 **Document:** Master Development Roadmap  
-**Version:** 1.7  
+**Version:** 1.8  
 **Date:** 29 December 2026  
 **Status:** Working execution baseline — v0.1.0-alpha.1 source pre-release published; P6 hosted production remains NO-GO  
 **Controlling reference:** Workspace 00 remains the master product authority. Specialist workspaces retain their domain authority. This roadmap coordinates implementation; it does not replace, merge, rename, or supersede any workspace specification.
@@ -17,6 +17,16 @@
 - ADR 0001 accepts the existing Firebase/Express stack for the alpha and next controlled pilot; Cloudflare/Hono/Supabase migration is deferred pending evidence.
 - Cloud Run Singapore is the preferred hosting candidate, but no deployment is authorised under the strict no-billing constraint.
 - P6 production remains NO-GO: 8/14 Standard and 0/9 Foundation microtopics have runtime coverage; staging, guardian access, privacy, safeguarding, backups and operational gates remain open.
+
+## P6 production-readiness checkpoint — 29 December 2026
+
+- PR #90 merged as `d39931d558f769aa0161f40eb2d26e7e0c35708a`; exact PR-head Cloud CI #1330 passed.
+- Production readiness now includes a real read-only Firestore connectivity probe behind `/api/ready`; P6 HTTP delivery and post-build browser asset boundary tests were added.
+- Main-merge Cloud CI #1331 was still running when this checkpoint was written.
+- P6 remains NO-GO: 8/14 Standard and 0/9 Foundation microtopics have runtime banks; 15 microtopics remain.
+- Exact authored difficulty 1–10 is stored server-side, but current adaptive selection still uses broad difficulty bands; fine-grained server-side selection is open.
+- Guardian onboarding remains synthetic-only; no verified guardian-to-learner link exists. Staging, privacy/safeguarding, rate limiting, monitoring, backup/restore and rollback remain open.
+- P5 work stays paused until the P6 acceptance gates are satisfied.
 
 ## 1. Purpose and decision rule
 
