@@ -78,14 +78,15 @@ test('P6 Standard generated question banks are student-visible and server-evalua
       assert.ok(eligible.some((record) => record.purpose === purpose), `Missing ${purpose} for ${objective.id}`);
     }
   }
-  const delivered = await defaultQuestionRepository.retrievePublishedQuestions({
+  const serverRepository = new QuestionBankRepository();
+  const delivered = await serverRepository.queryPublicQuestions({
     objectiveId: generatedObjectives[0].id,
     level: 'P6',
     pathway: 'Standard',
     purpose: 'guided_practice',
     limit: 5,
   });
-  assert.ok(delivered.items.length > 0, 'Default student repository did not retrieve generated Guided Practice questions.');
+  assert.ok(delivered.items.length > 0, 'Server question repository did not retrieve generated Guided Practice questions.');
   assert.equal(delivered.source, 'static_fallback');
   const guided = corpus.publicRecords.find((record) =>
     record.objectiveId === generatedObjectives[0].id &&
