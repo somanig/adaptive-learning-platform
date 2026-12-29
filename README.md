@@ -51,8 +51,14 @@ This repository snapshot is **not production-ready**. Before any real learner da
 1. Repair P1 duplicate stems and pass strict all-scope validation without weakening guards.
 2. Reconcile all eight legacy P6 folders against canonical `sg-math-p6-*` folders using the required field-by-field diff. No historical files have been deleted; canonical counterparts are currently absent from this GitHub snapshot.
 3. Reconcile or restore the canonical validated-draft publisher from the AI Studio workspace.
-4. Remove P6 generation from normal commands only after generated JSON artifacts are committed and clean-checkout build/test/start checks pass.
+4. Keep the verified server-only P6 JSON runtime artifacts and explicit generation workflow; the generator has already been removed from normal `dev`, `build`, `lint`, and `test` commands. Preserve this fast-path architecture.
 5. Complete learner privacy/consent, retention/deletion, backup/restore, incident response, monitoring, cost ceilings and isolated staging deployment verification.
 6. Complete missing curriculum coverage, including P2–P4, P5 Foundation and remaining P1 topics.
+
+## Latest exact-head verification (29 December 2026)
+
+Main commit `0d7996c293c452cd81da0887ddb11162d8284f93` passed Cloud CI run `52448669879`: TypeScript typecheck, 63/63 application verification checks, production frontend/server build, all `tests/*.test.ts` suites, 15/15 Chromium Playwright tests (including the real Node server on port 3000, P5/P6 question delivery, diagnostic/SLP journey and all four workspaces), 9/9 Firestore Rules emulator tests, and P5/P6 draft validation (80 files / 6,400 P6 questions). The CI scope does not validate all P1 drafts. A strict all-scope run on the same 240-file repository corpus failed with 2,787 duplicate learner-facing records across 861 prompt groups; the validator remains strict and P1 is not publishable.
+
+The eight legacy P6 folders (80 files / 6,400 questions) have no canonical `sg-math-p6-*` counterparts in this GitHub snapshot. Their identical/modified/unique counts are therefore not computable; no files were deleted or archived. The 560-file / 44,800-question corpus and canonical publisher reported from the separate AI Studio workspace remain unreconciled here.
 
 No production Firestore writes, rules deployments or production hosting deployments are performed by the development workflow.
