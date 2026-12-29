@@ -510,23 +510,42 @@ function choiceCandidatesFor(question: DraftQuestion): Variant[] {
 export function createP1DuplicateVariant(
   question: DraftQuestion,
   usedNormalizedPrompts: ReadonlySet<string>,
-): { prompt: string; answer: string; workedSolution: string } {
-  if (question.format !== 'numeric_input' || (question.options?.length ?? 0) !== 0) {
-    throw new Error('P1 duplicate repair only supports numeric-input records without options: ' + question.questionId);
-  }
+): { prompt: string; answer: string; workedSolution: string; options?: Array<{ id: string; label: string }> } {
   if (!question.evaluator || question.evaluator.canonicalAnswer !== question.answer) {
     throw new Error('P1 answer/evaluator mismatch before repair: ' + question.questionId);
   }
-  const candidates = candidatesFor(question);
+  let candidates: Variant[];
+  if (question.format === 'numeric_input') {
+    if ((question.options?.length ?? 0) !== 0) {
+      throw new Error('Numeric-input P1 records must not contain options: ' + question.questionId);
+    }
+    candidates = candidatesFor(question);
+  } else if (question.format === 'single_choice') {
+    if ((question.options?.length ?? 0) < 2 || question.evaluator.type !== 'exact_choice') {
+      throw new Error('Single-choice P1 records require exact-choice evaluation and options: ' + question.questionId);
+    }
+    candidates = choiceCandidatesFor(question);
+  } else {
+    throw new Error('Unsupported P1 duplicate question format: ' + question.questionId + ' (' + question.format + ')');
+  }
   if (candidates.length === 0) throw new Error('No candidate variants generated for ' + question.questionId + '.');
   const start = hashString(question.questionId) % candidates.length;
   for (let offset = 0; offset < candidates.length; offset += 1) {
     const candidate = candidates[(start + offset) % candidates.length];
-    if (candidate.answer === question.answer) continue;
+    if (question.format === 'numeric_input' && candidate.answer === question.answer) continue;
     const prompt = candidate.prompt ?? replacePromptNumbers(question.prompt, candidate.promptNumbers);
     const normalized = normalizeStudentFacingPrompt(prompt);
     if (!normalized || usedNormalizedPrompts.has(normalized)) continue;
-    return { prompt, answer: candidate.answer, workedSolution: candidate.workedSolution };
+    if (question.format === 'single_choice') {
+      if (!candidate.options || candidate.options.length !== 3 || candidate.options[0].id !== 'a' || candidate.answer !== 'a') {
+        throw new Error('Generated single-choice variant has an invalid option set: ' + question.questionId);
+      }
+      const labels = candidate.options.map((option) => option.label);
+      if (new Set(labels).size !== labels.length) {
+        throw new Error('Generated single-choice variant has duplicate options: ' + question.questionId);
+      }
+    }
+    return { prompt, answer: candidate.answer, workedSolution: candidate.workedSolution, options: candidate.options };
   }
   throw new Error('Could not find a unique mathematically valid variant for ' + question.questionId + '.');
 }
