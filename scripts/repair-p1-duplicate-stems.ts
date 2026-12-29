@@ -601,22 +601,23 @@ function subtractionConceptChoiceCandidates(question: DraftQuestion): Variant[] 
   const limit = question.difficultyLevel <= 3 ? 5 : question.difficultyLevel <= 7 ? 10 : 20;
   const variants: Variant[] = [];
   const templates = [
-    (a: number, b: number) => 'Compare two groups: Group A has ' + a + ' items and Group B has ' + b + ' items. Which statement is true?',
-    (a: number, b: number) => 'Group A contains ' + a + ' objects and Group B contains ' + b + ' objects. Select the correct comparison.',
-    (a: number, b: number) => 'Team A collects ' + a + ' items and Team B collects ' + b + ' items. Which team has more, or do they have the same number?',
-    (a: number, b: number) => 'Which statement describes the quantities: Group A has ' + a + ' and Group B has ' + b + '?',
+    (a: number, b: number) => 'Group A has ' + a + ' items and Group B has ' + b + ' items. Which group has more?',
+    (a: number, b: number) => 'Compare two groups: one has ' + a + ' objects and the other has ' + b + '. Which group is larger?',
+    (a: number, b: number) => 'How many more items are in Group A with ' + a + ' than in Group B with ' + b + '?',
+    (a: number, b: number) => 'A has ' + a + ' objects and B has ' + b + ' objects. Select the correct comparison.',
+    (a: number, b: number) => 'The larger collection has ' + a + ' items and the smaller has ' + b + '. Which statement is true?',
   ];
-  for (let a = 0; a <= limit; a += 1) {
-    for (let b = 0; b <= limit; b += 1) {
-      const correct = a > b ? 'Group A has more.' : b > a ? 'Group B has more.' : 'Both groups have the same number.';
-      const options = a > b
-        ? [{ id: 'a', label: correct }, { id: 'b', label: 'Group B has more.' }, { id: 'c', label: 'Both groups have the same number.' }]
-        : b > a
-          ? [{ id: 'a', label: correct }, { id: 'b', label: 'Group A has more.' }, { id: 'c', label: 'Both groups have the same number.' }]
-          : [{ id: 'a', label: correct }, { id: 'b', label: 'Group A has more.' }, { id: 'c', label: 'Group B has more.' }];
+  for (let a = 1; a <= limit; a += 1) {
+    for (let b = 0; b < a; b += 1) {
+      const correct = 'Group A has more.';
+      const options = [
+        { id: 'a', label: correct },
+        { id: 'b', label: 'Group B has more.' },
+        { id: 'c', label: 'Both groups have the same number.' },
+      ];
       for (const template of templates) {
         variants.push({ promptNumbers: [a, b], prompt: template(a, b), answer: 'a', options,
-          workedSolution: 'Group A has ' + a + ' and Group B has ' + b + '. ' + correct });
+          workedSolution: 'Group A has ' + a + ' and Group B has ' + b + '. Group A has ' + (a - b) + ' more.' });
       }
     }
   }
