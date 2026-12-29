@@ -17,6 +17,7 @@ type DraftQuestion = {
   hintLadder: Record<string, string>;
   evaluator: { canonicalAnswer: string; acceptedEquivalentAnswers?: string[]; [key: string]: unknown };
   options: unknown[];
+  misconceptionTags?: string[];
   difficulty: Record<string, number>;
   [key: string]: unknown;
 };
@@ -56,51 +57,107 @@ function replacePromptNumbers(prompt: string, numbers: number[]): string {
   return replaced;
 }
 function addConceptCandidates(question: DraftQuestion): Variant[] {
-  const prompt = question.prompt;
   const limit = question.difficultyLevel <= 3 ? 10 : question.difficultyLevel <= 7 ? 15 : 20;
+  const numberLine = /number line|forward|counting forward|starts on space|begin at/i.test(question.prompt);
   const variants: Variant[] = [];
-  if (/starts on space \d+ and moves \d+ spaces? forward/i.test(prompt)) {
-    for (let start = 0; start < limit; start += 1) {
-      for (let move = 1; move <= limit - start; move += 1) {
-        const total = start + move;
-        variants.push({ promptNumbers: [start, move], answer: String(total),
-          workedSolution: 'Start at ' + start + ' and move forward ' + move + ' steps. You land on ' + total + '.' });
+  if (numberLine) {
+    const templates = [
+      (a: number, b: number) => 'On a number line, start at ' + a + ' and move forward ' + b + ' steps. Where do you land?',
+      (a: number, b: number) => 'A token starts on space ' + a + ' and moves forward ' + b + ' spaces. Which space does it reach?',
+      (a: number, b: number) => 'Begin at ' + a + '. Count on ' + b + ' steps. What is the endpoint?',
+      (a: number, b: number) => 'What number do you reach when you count forward ' + b + ' from ' + a + '?',
+      (a: number, b: number) => 'Start from ' + a + ' and make ' + b + ' one-step jumps. What is the final number?',
+    ];
+    for (let a = 0; a <= limit; a += 1) {
+      for (let b = 0; a + b <= limit; b += 1) {
+        if (a + b === 0) continue;
+        for (const template of templates) {
+          const total = a + b;
+          variants.push({ promptNumbers: [a, b], prompt: template(a, b), answer: String(total),
+            workedSolution: 'Start at ' + a + ' and move forward ' + b + ' steps. You land on ' + total + '.' });
+        }
       }
     }
-    return variants;
-  }
-  if (/one group has \d+.*other has \d+/i.test(prompt)) {
-    for (let first = 0; first <= limit; first += 1) {
-      for (let second = 0; second <= limit - first; second += 1) {
-        if (first + second === 0) continue;
-        const total = first + second;
-        variants.push({ promptNumbers: [first, second], answer: String(total),
-          workedSolution: first + ' + ' + second + ' = ' + total + '. Joining the two groups gives ' + total + '.' });
+  } else {
+    const templates = [
+      (a: number, b: number) => 'There are ' + a + ' objects in one group and ' + b + ' in another. How many are there altogether?',
+      (a: number, b: number) => 'A tray has ' + a + ' counters. Add ' + b + ' more counters. How many are there now?',
+      (a: number, b: number) => 'Join ' + a + ' shells with ' + b + ' shells. What is the total?',
+      (a: number, b: number) => 'A collection has ' + a + ' items and receives ' + b + ' more. Find the new total.',
+      (a: number, b: number) => 'A class collects ' + a + ' books and ' + b + ' more books. How many books are collected?',
+      (a: number, b: number) => 'A toy shelf holds ' + a + ' cars and ' + b + ' buses. How many vehicles are there altogether?',
+      (a: number, b: number) => 'What is the total when ' + a + ' and ' + b + ' are joined?',
+      (a: number, b: number) => 'Find the sum of ' + a + ' and ' + b + '.',
+    ];
+    for (let a = 0; a <= limit; a += 1) {
+      for (let b = 0; a + b <= limit; b += 1) {
+        if (a + b === 0) continue;
+        for (const template of templates) {
+          const total = a + b;
+          variants.push({ promptNumbers: [a, b], prompt: template(a, b), answer: String(total),
+            workedSolution: 'Join the two parts: ' + a + ' + ' + b + ' = ' + total + '. The total is ' + total + '.' });
+        }
       }
     }
-    return variants;
   }
-  throw new Error('Unsupported P1 addition-concept prompt template: ' + question.questionId);
+  return variants;
 }
 function addWithin20Candidates(question: DraftQuestion): Variant[] {
-  if (!/number card shows \d+ add \d+ by counting on/i.test(question.prompt)) {
-    throw new Error('Unsupported P1 addition-within-20 prompt template: ' + question.questionId);
-  }
   const limit = question.difficultyLevel <= 3 ? 10 : 20;
   const variants: Variant[] = [];
-  const templates = [
-    (a: number, b: number) => 'A number card shows ' + a + ' add ' + b + ' by counting on. What is the sum?',
-    (a: number, b: number) => 'Start with ' + a + ' and count on ' + b + '. What number do you reach?',
-    (a: number, b: number) => 'There are ' + a + ' counters. ' + b + ' more counters are added. How many counters are there now?',
-    (a: number, b: number) => 'A basket has ' + a + ' apples. ' + b + ' more apples are put in. How many apples are there altogether?',
-  ];
-  for (let first = 1; first < limit; first += 1) {
-    for (let second = 1; first + second <= limit; second += 1) {
-      const total = first + second;
-      for (const template of templates) {
-        variants.push({ promptNumbers: [first, second], prompt: template(first, second), answer: String(total),
-          workedSolution: 'Start with ' + first + ' and count on ' + second + ': ' + first + ' + ' + second + ' = ' + total + '.' });
+  const threeNumbers = /three|three groups|three one-digit numbers/i.test(question.prompt);
+  const makeTen = /make 10|making 10|bond to make 10/i.test(question.prompt);
+
+  if (threeNumbers) {
+    const templates = [
+      (a: number, b: number, d: number) => 'Add these three numbers: ' + a + ' + ' + b + ' + ' + d + '.',
+      (a: number, b: number, d: number) => 'Find the total of ' + a + ', ' + b + ' and ' + d + '.',
+      (a: number, b: number, d: number) => 'Three groups have ' + a + ', ' + b + ' and ' + d + ' items. How many items are there altogether?',
+      (a: number, b: number, d: number) => 'A class collects ' + a + ', ' + b + ' and ' + d + ' cards. How many cards are collected?',
+    ];
+    for (let a = 1; a <= limit; a += 1) {
+      for (let b = 1; a + b < limit; b += 1) {
+        for (let d = 1; a + b + d <= limit; d += 1) {
+          const total = a + b + d;
+          for (const template of templates) variants.push({ promptNumbers: [a, b, d], prompt: template(a, b, d), answer: String(total),
+            workedSolution: 'Add the three numbers: ' + a + ' + ' + b + ' + ' + d + ' = ' + total + '.' });
+        }
       }
+    }
+    return variants;
+  }
+
+  if (makeTen) {
+    const templates = [
+      (a: number, b: number) => 'Use a number bond to make 10: what is ' + a + ' + ' + b + '?',
+      (a: number, b: number) => 'Which two numbers make 10 when ' + a + ' is joined with ' + b + '?',
+      (a: number, b: number) => 'Complete the pair that makes 10: ' + a + ' + ' + b + '.',
+      (a: number, b: number) => 'A ten-frame has ' + a + ' counters. How many more counters are needed to make 10?',
+    ];
+    for (let a = 1; a <= 9; a += 1) {
+      const b = 10 - a;
+      for (const template of templates) variants.push({ promptNumbers: [a, b], prompt: template(a, b), answer: '10',
+        workedSolution: a + ' + ' + b + ' = 10. These two numbers make 10.' });
+    }
+    return variants;
+  }
+
+  const templates = [
+    (a: number, b: number) => 'Start at ' + a + ' and count on ' + b + ' more. What total do you reach?',
+    (a: number, b: number) => 'Use a known addition fact to find the total of ' + a + ' and ' + b + '.',
+    (a: number, b: number) => 'Use a doubles or near-doubles fact to work out ' + a + ' + ' + b + '.',
+    (a: number, b: number) => 'A number card shows ' + a + '. Add ' + b + ' by counting on. What is the sum?',
+    (a: number, b: number) => 'Which total is made by combining ' + a + ' and ' + b + '?',
+    (a: number, b: number) => 'Find ' + a + ' + ' + b + ' using a doubles fact or a nearby doubles fact.',
+    (a: number, b: number) => 'At the school fair, ' + a + ' objects are joined with ' + b + ' more. Find the total.',
+    (a: number, b: number) => 'Two trays contain ' + a + ' and ' + b + ' tokens. What is the combined total?',
+    (a: number, b: number) => 'Recall the addition fact: what is ' + a + ' + ' + b + '?',
+  ];
+  for (let a = 1; a < limit; a += 1) {
+    for (let b = 1; a + b <= limit; b += 1) {
+      const total = a + b;
+      for (const template of templates) variants.push({ promptNumbers: [a, b], prompt: template(a, b), answer: String(total),
+        workedSolution: 'Start with ' + a + ' and count on ' + b + ': ' + a + ' + ' + b + ' = ' + total + '.' });
     }
   }
   return variants;
