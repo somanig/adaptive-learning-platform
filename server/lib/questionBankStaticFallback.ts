@@ -12,7 +12,8 @@ import type {
   WorkedExampleCatalogRecord,
 } from '../../src/types/questionBank';
 import { CURRICULUM_OBJECTIVES } from '../data/curriculum';
-import { P6_STANDARD_GENERATED_OBJECTIVES, P6_STANDARD_GENERATED_PUBLIC_QUESTIONS } from '../../src/data/generatedP6QuestionBank';
+import { P6_STANDARD_GENERATED_OBJECTIVES } from '../data/generatedP6Objectives';
+import { P6_STANDARD_GENERATED_PUBLIC_QUESTIONS } from '../data/generatedP6QuestionBank.public';
 import { P6_STANDARD_GENERATED_CONFIDENTIAL_QUESTIONS } from '../data/generatedP6QuestionBank.private';
 import {
   buildCanonicalQuestionBundle,
