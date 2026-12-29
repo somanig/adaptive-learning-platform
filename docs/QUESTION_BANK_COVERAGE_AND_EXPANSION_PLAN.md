@@ -402,3 +402,11 @@ No workflow or question data was changed as part of this diagnosis. Do not switc
 The P1 duplicate repair remains blocked pending validation. Once GitHub hosted runners became available after the repository was made public, CI actually ran and exposed a syntax defect in the repair script's P1 dollar-note template. The latest proposed correction is commit `ed4e0c7` on PR #84; its test and dry-run results are not yet verified. Earlier runs failed before completing the preflight, and no question records were written.
 
 The expected 2,787 duplicate records across 861 prompt groups remain a diagnostic target, not a completed repair. Keep the duplicate guard strict. Do not modify question JSON or Firestore until the deterministic template tests, full-corpus dry-run, evaluator/hint field audit and strict all-scope validator all pass.
+
+### 29 December 2026 — P1 duplicate repair preflight and P6 canonical gap
+
+P1 duplicate-repair preflight run #63 passed on PR #84 head `dab8015`: all 6 targeted tests passed; read-only dry-run covered 160 files / 12,800 questions, identifying 861 duplicate prompt groups and 2,787 records to repair. The planned result has 12,800 unique normalized prompts and 69 files affected. No question JSON writes occurred. These are planned repairs, not yet applied or published.
+
+Cloud CI run #1284 passed, including the P5–P6 draft validator over 80 files / 6,400 questions with at least 20 questions for each required purpose. This validates the current draft batch structure and purpose counts, not complete curriculum or canonical folder coverage.
+
+P6 remains blocked on data reconciliation: 6,400 legacy questions remain in 80 files across eight topics, while the corresponding eight canonical topic folders are absent. The audit reports `canonical_folders_missing_comparison_incomplete`, zero duplicate legacy IDs, and no safe-to-archive topics. Preserve all legacy files. Next create/reconcile canonical topic folders and compare question IDs, normalized prompts, answers, aliases, options, hints, worked solutions, difficulty and purpose before any archival or publication decision.
