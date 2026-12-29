@@ -405,11 +405,12 @@ test('9. all 3 retrieval paths enforce published + active + non-quarantined even
     // Querying all published items MUST NOT return any quarantined ID or unpublished record
     const allPublished: PublicQuestionRecord[] = [];
     let cursor: string | null = null;
-    let expectedTotal: number | null = null;
+    const expectedTotal = label === 'static_fallback'
+      ? getServerStaticFallbackCorpus().publicRecords.filter((question) => isQuestionEligibleForStudentDelivery(question)).length
+      : 43;
     let pageCount = 0;
     while (true) {
       const page = await sRepo.queryPublicQuestions({ limit: 50, cursor }, false);
-      expectedTotal ??= page.totalMatched;
       allPublished.push(...page.items);
       pageCount += 1;
       if (!page.hasMore) break;
