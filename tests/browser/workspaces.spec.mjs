@@ -194,6 +194,36 @@ test.describe('generated P6 Standard question-bank delivery', () => {
 });
 
 
+
+test.describe('P5 Standard question-bank delivery', () => {
+  test('Bar Models for Fraction Word Problems opens a real P5 Guided Practice question', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('navigation', { name: 'Workspace selector' })
+      .getByRole('button', { name: 'Student', exact: true }).click();
+
+    await page.getByRole('button', { name: 'Browse all P1–P6 topics' }).click();
+    await page.getByRole('button', { name: 'P5', exact: true }).click();
+
+    const topicHeading = page.getByRole('heading', { name: 'Bar Models for Fraction Word Problems', exact: true });
+    await expect(topicHeading).toBeVisible();
+    const topicCard = page.locator('div.shadow-card').filter({ has: topicHeading }).first();
+    await topicCard.getByRole('button', { name: 'Open topic' }).click();
+
+    await page.getByRole('button', { name: 'See worked example' }).click();
+    const showNextStep = page.getByRole('button', { name: /Show step/ });
+    while (await showNextStep.count()) {
+      await showNextStep.click();
+    }
+
+    await page.getByRole('button', { name: 'Try guided practice' }).click();
+    await expect(page.getByText(
+      'Ben used 3/7 of his savings and had $32 left. How much did he have at first?',
+      { exact: true },
+    )).toBeVisible();
+    await expect(page.getByText(/Practice questions for this topic are being prepared/i)).toHaveCount(0);
+  });
+});
+
 test.describe('diagnostic to provisional SLP and next activity', () => {
   test('fresh synthetic learner completes diagnostic, records non-independent evidence and receives an evidence-led next activity', async ({ page }) => {
     await page.goto('/');
