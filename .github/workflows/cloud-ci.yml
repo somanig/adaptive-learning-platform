@@ -59,7 +59,7 @@ jobs:
         run: bunx tsx --test tests/*.test.ts
 
       - name: Diagnose duplicate question stems (read-only)
-        run: bunx tsx scripts/report-question-bank-duplicate-stems.ts
+        run: bunx tsx scripts/report-duplicate-draft-prompts.ts
 
       - name: Report question-bank topic coverage
         run: bunx tsx scripts/report-question-bank-topic-coverage.ts
@@ -127,11 +127,6 @@ jobs:
       - name: Run Firestore rules emulator tests
         run: npx firebase emulators:exec --only firestore --project demo-adaptive-learning-rules "npx tsx --test tests/firestoreRules.test.mjs"
 
-      - name: Report duplicate draft prompt groups (read-only)
-        run: bunx tsx scripts/report-duplicate-draft-prompts.ts
-
-      - name: Report P1 duplicate stem distribution (read-only)
-        run: bunx tsx scripts/report-p1-duplicate-stems.ts
 
 
 
