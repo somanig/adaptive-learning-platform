@@ -172,7 +172,7 @@ function Pilot() {
       <p>Answer · {review.question.answer}</p><p>{review.question.workedSolution}</p><pre>{JSON.stringify(review.question.hintLadder,null,2)}</pre>
       <details><summary>Teaching content</summary><pre>{JSON.stringify(review.objective,null,2)}</pre></details>
       <p><strong>Independent approvals required:</strong> {dimensions.map((d) => {
-        const count=new Set(review.decisions.filter((r) => r.dimension===d && r.decision==='approve' && r.digest===review.digest).map((r) => r.uid)).size;
+        const count=new Set(review.decisions.filter((r) => r.dimension===d && r.decision==='approve').map((r) => r.uid)).size;
         return `${d}: ${Math.min(count,2)}/2`;
       }).join(' · ')}</p>
       <ul>{review.decisions.map((d) => <li key={d.dimension+':'+d.uid}>{d.dimension} · {d.decision} · reviewer {d.uid} · {d.note}</li>)}</ul>
