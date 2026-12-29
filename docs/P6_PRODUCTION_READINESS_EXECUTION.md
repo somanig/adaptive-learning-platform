@@ -195,3 +195,20 @@ flag. The server still requires authentication.
 This change does not complete the remaining 15 microtopics, verified guardian
 relationships, staging security and operations evidence, or the production
 release review. P6 remains **NO-GO** for real learner data.
+
+## Content review gate
+
+The eight existing P6 banks are pinned by source digest as a technical preview.
+They have no recorded independent approval. New or changed topic batches cannot
+be generated into the runtime bank until the manifest records curriculum,
+mathematics and hint-safety reviews for the exact source digest, with at least
+two distinct reviewers. Review evidence must be recorded by the actual reviewers.
+The source digest covers all ten levels and their complete draft content.
+
+The production coverage check also requires approved reviews for every official
+P6 topic, including the existing preview. A preview entry never satisfies that
+requirement. Review records are stored in
+`server/data/p6ContentReviewManifest.json`. Obtain current digests with
+`npm run question-bank:review-p6`. Never populate approval records without
+completed human review. GitHub review and protected branches should control
+changes to the manifest.
