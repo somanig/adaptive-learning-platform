@@ -8,14 +8,25 @@ export default defineConfig({
   timeout: 30_000,
   expect: { timeout: 8_000 },
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: 'http://127.0.0.1:3000',
     trace: 'retain-on-failure',
     ...devices['Desktop Chrome'],
   },
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
-    url: 'http://127.0.0.1:4173',
+    // Vite preview serves only the SPA and turns /api/* into index.html.
+    // Run the production Node entrypoint so browser tests exercise real APIs.
+    command: 'npm run start',
+    url: 'http://127.0.0.1:3000/api/health',
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,
+    env: {
+      NODE_ENV: 'test',
+      PORT: '3000',
+      HOST: '127.0.0.1',
+      APP_URL: 'http://127.0.0.1:3000',
+      DISABLE_HMR: 'true',
+      FIREBASE_USE_ADC: 'false',
+      GEMINI_USE_MOCK: 'true',
+    },
   },
 });
