@@ -188,11 +188,15 @@ function addSub100Candidates(question: DraftQuestion): Variant[] {
   return variants;
 }
 function divisionCandidates(question: DraftQuestion): Variant[] {
-  const shared = /share(?:d)? equally (?:among|between) \d+/i.test(question.prompt);
-  const grouped = /equal groups of \d+|each group (?:has|contains|uses) \d+|groups of \d+|bags of \d+|packs of \d+|into bags of \d+|into packs of \d+/i.test(question.prompt);
+  const tags = question.misconceptionTags ?? [];
+  const shared = tags.some((tag) => /sharing/i.test(tag))
+    || /share|shared|each child|each pupil|each person|how many on each/i.test(question.prompt);
+  const grouped = tags.some((tag) => /grouping/i.test(tag))
+    || /groups of|bags of|packs of|how many groups|how many bags|how many plates|put \d+ on each/i.test(question.prompt);
+  const useSharing = shared && !grouped ? true : grouped && !shared ? false : shared;
   if (!shared && !grouped) throw new Error('Unsupported P1 division prompt template: ' + question.questionId);
   const variants: Variant[] = [];
-  if (shared) {
+  if (useSharing) {
     const templates = [
       (total: number, groups: number, each: number) => 'Share ' + total + ' counters equally among ' + groups + ' groups. How many counters go in each group?',
       (total: number, groups: number, each: number) => total + ' counters are shared equally among ' + groups + ' children. How many counters does each child get?',
