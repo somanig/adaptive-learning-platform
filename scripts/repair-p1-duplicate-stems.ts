@@ -224,7 +224,7 @@ function subtractionConceptCandidates(question: DraftQuestion): Variant[] {
   return variants;
 }
 function subtractionWithin20Candidates(question: DraftQuestion): Variant[] {
-  if (!/box has \d+ tokens[\s.,;:!?-]*after some are moved away \d+ remain/i.test(question.prompt)) {
+  if (!/box has \d+ tokens[\s.,;:!?-]*after some are moved away[\s.,;:!?-]*\d+ remain/i.test(question.prompt)) {
     throw new Error('Unsupported P1 subtraction-within-20 prompt template: ' + question.questionId);
   }
   const variants: Variant[] = [];
