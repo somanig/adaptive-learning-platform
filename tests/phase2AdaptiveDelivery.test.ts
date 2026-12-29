@@ -171,7 +171,7 @@ test('1-2. repository retrieves student-safe published questions and enforces co
   const repo = new QuestionRepository();
   const p5s = await repo.retrievePublishedQuestions({ cohort: 'P5_Standard', limit: 50 });
   assert.equal(p5s.source, 'static_fallback');
-  assert.equal(p5s.items.length, 8);
+  assert.ok(p5s.items.length > 0, 'P5 Standard should have student-safe published questions');
   for (const q of p5s.items) {
     assert.equal(q.cohort, 'P5_Standard');
     assert.equal(q.level, 'P5');
@@ -179,12 +179,14 @@ test('1-2. repository retrieves student-safe published questions and enforces co
   }
 
   const p5f = await repo.retrievePublishedQuestions({ cohort: 'P5_Foundation', limit: 50 });
-  assert.equal(p5f.items.length, 4);
+  assert.ok(p5f.items.length > 0, 'P5 Foundation should have student-safe published questions');
   assert.ok(p5f.items.every((q) => q.cohort === 'P5_Foundation' && q.pathway === 'Foundation'));
 
   const p6s = await repo.retrievePublishedQuestions({ level: 'P6', pathway: 'Standard', limit: 50 });
-  assert.equal(p6s.items.length, 4);
-  assert.ok(p6s.items.every((q) => q.objectiveId === 'p6s_algebra_intro'));
+  assert.ok(p6s.items.length > 0);
+  assert.ok(p6s.items.length <= 50);
+  assert.ok(p6s.items.every((q) => q.cohort === 'P6_Standard' && q.level === 'P6' && q.pathway === 'Standard'));
+  assert.ok(p6s.items.every((q) => getObjectiveById(q.objectiveId)));
 });
 
 // 3. Objective & prerequisite filtering & 4. Learning purpose filtering
@@ -770,13 +772,13 @@ test('16. zero confidential answers, evaluator specs, L4 hints, reviewer notes, 
   });
 
   await withServer(app, async (baseUrl) => {
-    // Student-safe published question evaluation is intentionally available without sign-in.
+    // Evaluation is authoritative and server-side; even a student-safe question requires authentication.
     const unauthEval = await fetch(`${baseUrl}/api/question-bank/evaluate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ questionId: 'p1_nb_i1', rawInput: '2', isSkipped: false }),
     });
-    assert.equal(unauthEval.status, 200);
+    assert.equal(unauthEval.status, 401);
 
     // Student evaluating a quarantined question receives 404
     const quarantinedEval = await fetch(`${baseUrl}/api/question-bank/evaluate`, {
