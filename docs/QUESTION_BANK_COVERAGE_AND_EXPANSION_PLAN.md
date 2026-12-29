@@ -410,3 +410,11 @@ P1 duplicate-repair preflight run #63 passed on PR #84 head `dab8015`: all 6 tar
 Cloud CI run #1284 passed, including the P5–P6 draft validator over 80 files / 6,400 questions with at least 20 questions for each required purpose. This validates the current draft batch structure and purpose counts, not complete curriculum or canonical folder coverage.
 
 P6 remains blocked on data reconciliation: 6,400 legacy questions remain in 80 files across eight topics, while the corresponding eight canonical topic folders are absent. The audit reports `canonical_folders_missing_comparison_incomplete`, zero duplicate legacy IDs, and no safe-to-archive topics. Preserve all legacy files. Next create/reconcile canonical topic folders and compare question IDs, normalized prompts, answers, aliases, options, hints, worked solutions, difficulty and purpose before any archival or publication decision.
+
+### P1 duplicate repair — applied and validated on PR branch
+
+The 2,787-record P1 duplicate repair has been applied on PR #84's branch, with a complete before/after field-level report at `content/reports/p1-duplicate-stem-repair-audit.json`. It covers 861 duplicate groups across nine microtopics and changes 69 P1 question files. P1 now has 12,800 unique normalized prompts across 160 files.
+
+Post-apply gates passed: 6/6 arithmetic repair tests, 5/5 grammar tests, P1 strict validator (12,800 questions), and strict all-scope validator (19,200 questions across 240 files). A grammar pass corrected 163 singular/plural prompt issues in 38 files. The P1 changes are draft content in an unmerged PR; they are not yet in main or published to students.
+
+P6 remains unreconciled: 6,400 legacy questions across 80 files in eight legacy topics; all eight canonical folders are absent. Preserve legacy content; create/reconcile canonical folders and compare IDs, prompts, answers, aliases, options, hints, worked solutions, difficulty and purpose before any archive or publication.
