@@ -1,0 +1,900 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "p6-composite-angles_l2",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-29",
+  "target": {
+    "microTopicId": "sg-math-p6-composite-angles",
+    "internalDifficultyLevel": 2,
+    "studentFacingDifficulty": "Basic",
+    "questionsPerPurpose": 4,
+    "totalQuestions": 16,
+    "purposeCounts": {
+      "guided_practice": 4,
+      "independent_check": 4,
+      "transfer": 4,
+      "retention_check": 4
+    }
+  },
+  "researchBasis": {
+    "official": "P6 Standard Geometry 1.1, p.44",
+    "researchUse": "Original draft mapped to the official topic catalogue. Independent review required."
+  },
+  "subtopicCoverage": [
+    {
+      "outcome": "Combine properties of squares, rectangles and triangles"
+    },
+    {
+      "outcome": "Use parallelogram, rhombus and trapezium properties"
+    },
+    {
+      "outcome": "Build multi-step angle arguments without auxiliary construction"
+    }
+  ],
+  "questions": [
+    {
+      "microTopicId": "sg-math-p6-composite-angles",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Special Quadrilaterals",
+      "microTopicTitle": "Unknown angles in composite geometric figures",
+      "officialTopicId": "moe25_p6s_geo_1",
+      "officialSyllabusRef": "P6 Standard Geometry 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 2 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_angles_l02_0_0",
+      "variantFamilyId": "vf_p6_composite_angles_skill_0",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A triangle has angles 27° and 5°. Find the third angle in degrees.",
+      "options": [],
+      "answer": "148",
+      "workedSolution": "Angles in a triangle total 180°; subtract 27 and 5.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the shape properties that determine the total or equal angles.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "148",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Special Quadrilaterals",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-angles",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Special Quadrilaterals",
+      "microTopicTitle": "Unknown angles in composite geometric figures",
+      "officialTopicId": "moe25_p6s_geo_1",
+      "officialSyllabusRef": "P6 Standard Geometry 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 2 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_angles_l02_0_1",
+      "variantFamilyId": "vf_p6_composite_angles_skill_1",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "One angle of a parallelogram is 28°. Find the adjacent angle in degrees.",
+      "options": [],
+      "answer": "152",
+      "workedSolution": "Adjacent angles in a parallelogram add to 180°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the shape properties that determine the total or equal angles.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "152",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Special Quadrilaterals",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-angles",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Special Quadrilaterals",
+      "microTopicTitle": "Unknown angles in composite geometric figures",
+      "officialTopicId": "moe25_p6s_geo_1",
+      "officialSyllabusRef": "P6 Standard Geometry 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 2 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_angles_l02_0_2",
+      "variantFamilyId": "vf_p6_composite_angles_skill_2",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A diagonal divides a square corner into angles of 14.5° and x°. Find x in degrees.",
+      "options": [],
+      "answer": "75.5",
+      "workedSolution": "The two angles make a right angle, so subtract the given angle from 90°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the shape properties that determine the total or equal angles.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "75.5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Special Quadrilaterals",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-angles",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Special Quadrilaterals",
+      "microTopicTitle": "Unknown angles in composite geometric figures",
+      "officialTopicId": "moe25_p6s_geo_1",
+      "officialSyllabusRef": "P6 Standard Geometry 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 2 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_angles_l02_0_3",
+      "variantFamilyId": "vf_p6_composite_angles_skill_3",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A quadrilateral has angles 30°, 90° and 90°. Find the remaining angle in degrees.",
+      "options": [],
+      "answer": "150",
+      "workedSolution": "The four angles total 360°; subtract the three known angles.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the shape properties that determine the total or equal angles.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "150",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Special Quadrilaterals",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-angles",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Special Quadrilaterals",
+      "microTopicTitle": "Unknown angles in composite geometric figures",
+      "officialTopicId": "moe25_p6s_geo_1",
+      "officialSyllabusRef": "P6 Standard Geometry 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 2 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_angles_l02_1_0",
+      "variantFamilyId": "vf_p6_composite_angles_skill_0",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A triangle has angles 31° and 5°. Find the third angle in degrees.",
+      "options": [],
+      "answer": "144",
+      "workedSolution": "Angles in a triangle total 180°; subtract 31 and 5.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the shape properties that determine the total or equal angles.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "144",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Special Quadrilaterals",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-angles",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Special Quadrilaterals",
+      "microTopicTitle": "Unknown angles in composite geometric figures",
+      "officialTopicId": "moe25_p6s_geo_1",
+      "officialSyllabusRef": "P6 Standard Geometry 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 2 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_angles_l02_1_1",
+      "variantFamilyId": "vf_p6_composite_angles_skill_1",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "One angle of a parallelogram is 32°. Find the adjacent angle in degrees.",
+      "options": [],
+      "answer": "148",
+      "workedSolution": "Adjacent angles in a parallelogram add to 180°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the shape properties that determine the total or equal angles.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "148",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Special Quadrilaterals",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-angles",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Special Quadrilaterals",
+      "microTopicTitle": "Unknown angles in composite geometric figures",
+      "officialTopicId": "moe25_p6s_geo_1",
+      "officialSyllabusRef": "P6 Standard Geometry 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 2 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_angles_l02_1_2",
+      "variantFamilyId": "vf_p6_composite_angles_skill_2",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A diagonal divides a square corner into angles of 16.5° and x°. Find x in degrees.",
+      "options": [],
+      "answer": "73.5",
+      "workedSolution": "The two angles make a right angle, so subtract the given angle from 90°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the shape properties that determine the total or equal angles.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "73.5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Special Quadrilaterals",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-angles",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Special Quadrilaterals",
+      "microTopicTitle": "Unknown angles in composite geometric figures",
+      "officialTopicId": "moe25_p6s_geo_1",
+      "officialSyllabusRef": "P6 Standard Geometry 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 2 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_angles_l02_1_3",
+      "variantFamilyId": "vf_p6_composite_angles_skill_3",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A quadrilateral has angles 34°, 90° and 90°. Find the remaining angle in degrees.",
+      "options": [],
+      "answer": "146",
+      "workedSolution": "The four angles total 360°; subtract the three known angles.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the shape properties that determine the total or equal angles.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "146",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Special Quadrilaterals",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-angles",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Special Quadrilaterals",
+      "microTopicTitle": "Unknown angles in composite geometric figures",
+      "officialTopicId": "moe25_p6s_geo_1",
+      "officialSyllabusRef": "P6 Standard Geometry 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 2 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_angles_l02_2_0",
+      "variantFamilyId": "vf_p6_composite_angles_skill_0",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A triangle has angles 35° and 5°. Find the third angle in degrees.",
+      "options": [],
+      "answer": "140",
+      "workedSolution": "Angles in a triangle total 180°; subtract 35 and 5.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the shape properties that determine the total or equal angles.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "140",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Special Quadrilaterals",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-angles",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Special Quadrilaterals",
+      "microTopicTitle": "Unknown angles in composite geometric figures",
+      "officialTopicId": "moe25_p6s_geo_1",
+      "officialSyllabusRef": "P6 Standard Geometry 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 2 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_angles_l02_2_1",
+      "variantFamilyId": "vf_p6_composite_angles_skill_1",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "One angle of a parallelogram is 36°. Find the adjacent angle in degrees.",
+      "options": [],
+      "answer": "144",
+      "workedSolution": "Adjacent angles in a parallelogram add to 180°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the shape properties that determine the total or equal angles.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "144",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Special Quadrilaterals",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-angles",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Special Quadrilaterals",
+      "microTopicTitle": "Unknown angles in composite geometric figures",
+      "officialTopicId": "moe25_p6s_geo_1",
+      "officialSyllabusRef": "P6 Standard Geometry 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 2 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_angles_l02_2_2",
+      "variantFamilyId": "vf_p6_composite_angles_skill_2",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A diagonal divides a square corner into angles of 18.5° and x°. Find x in degrees.",
+      "options": [],
+      "answer": "71.5",
+      "workedSolution": "The two angles make a right angle, so subtract the given angle from 90°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the shape properties that determine the total or equal angles.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "71.5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Special Quadrilaterals",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-angles",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Special Quadrilaterals",
+      "microTopicTitle": "Unknown angles in composite geometric figures",
+      "officialTopicId": "moe25_p6s_geo_1",
+      "officialSyllabusRef": "P6 Standard Geometry 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 2 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_angles_l02_2_3",
+      "variantFamilyId": "vf_p6_composite_angles_skill_3",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A quadrilateral has angles 38°, 90° and 90°. Find the remaining angle in degrees.",
+      "options": [],
+      "answer": "142",
+      "workedSolution": "The four angles total 360°; subtract the three known angles.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the shape properties that determine the total or equal angles.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "142",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Special Quadrilaterals",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-angles",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Special Quadrilaterals",
+      "microTopicTitle": "Unknown angles in composite geometric figures",
+      "officialTopicId": "moe25_p6s_geo_1",
+      "officialSyllabusRef": "P6 Standard Geometry 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 2 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_angles_l02_3_0",
+      "variantFamilyId": "vf_p6_composite_angles_skill_0",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A triangle has angles 39° and 5°. Find the third angle in degrees.",
+      "options": [],
+      "answer": "136",
+      "workedSolution": "Angles in a triangle total 180°; subtract 39 and 5.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the shape properties that determine the total or equal angles.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "136",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Special Quadrilaterals",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-angles",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Special Quadrilaterals",
+      "microTopicTitle": "Unknown angles in composite geometric figures",
+      "officialTopicId": "moe25_p6s_geo_1",
+      "officialSyllabusRef": "P6 Standard Geometry 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 2 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_angles_l02_3_1",
+      "variantFamilyId": "vf_p6_composite_angles_skill_1",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "One angle of a parallelogram is 40°. Find the adjacent angle in degrees.",
+      "options": [],
+      "answer": "140",
+      "workedSolution": "Adjacent angles in a parallelogram add to 180°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the shape properties that determine the total or equal angles.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "140",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Special Quadrilaterals",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-angles",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Special Quadrilaterals",
+      "microTopicTitle": "Unknown angles in composite geometric figures",
+      "officialTopicId": "moe25_p6s_geo_1",
+      "officialSyllabusRef": "P6 Standard Geometry 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 2 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_angles_l02_3_2",
+      "variantFamilyId": "vf_p6_composite_angles_skill_2",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A diagonal divides a square corner into angles of 20.5° and x°. Find x in degrees.",
+      "options": [],
+      "answer": "69.5",
+      "workedSolution": "The two angles make a right angle, so subtract the given angle from 90°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the shape properties that determine the total or equal angles.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "69.5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Special Quadrilaterals",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-angles",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Special Quadrilaterals",
+      "microTopicTitle": "Unknown angles in composite geometric figures",
+      "officialTopicId": "moe25_p6s_geo_1",
+      "officialSyllabusRef": "P6 Standard Geometry 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 2 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_angles_l02_3_3",
+      "variantFamilyId": "vf_p6_composite_angles_skill_3",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A quadrilateral has angles 42°, 90° and 90°. Find the remaining angle in degrees.",
+      "options": [],
+      "answer": "138",
+      "workedSolution": "The four angles total 360°; subtract the three known angles.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the shape properties that determine the total or equal angles.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "138",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Special Quadrilaterals",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}

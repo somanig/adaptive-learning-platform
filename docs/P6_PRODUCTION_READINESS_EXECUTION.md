@@ -221,3 +221,20 @@ Firestore availability. The generated evidence is verified by CI against the
 source batches and review manifest. The current preview intentionally reports
 `not_ready` in production. Development remains available for synthetic testing.
 Readiness must be enforced by the hosting platform before routing traffic.
+
+## Remaining-topic draft package
+
+The 15 previously missing official microtopics now have 2,400 unpublished
+questions across 150 batches. Each level has four questions per purpose.
+The deterministic draft script is `scripts/draft-remaining-p6-topics.ts`.
+Its default mode is a dry run and `--write` refuses to overwrite existing
+folders. The generated questions are provisional and require independent
+curriculum, mathematics, hint-safety and difficulty review.
+
+The drafts use a small set of task structures with shared variant families.
+Reviewers should assess diversity, language, scope, difficulty progression and
+independence before approval. The runtime generator excludes unapproved new
+topics. Existing preview banks remain pinned, and changes to those banks
+require review. Run the review report for current digests and decisions.
+Production readiness remains blocked until approved content is generated and
+the other release gates are satisfied.

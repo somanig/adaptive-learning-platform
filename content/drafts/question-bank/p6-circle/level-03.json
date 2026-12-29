@@ -1,0 +1,900 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "p6-circle_l3",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-29",
+  "target": {
+    "microTopicId": "sg-math-p6-circle",
+    "internalDifficultyLevel": 3,
+    "studentFacingDifficulty": "Basic",
+    "questionsPerPurpose": 4,
+    "totalQuestions": 16,
+    "purposeCounts": {
+      "guided_practice": 4,
+      "independent_check": 4,
+      "transfer": 4,
+      "retention_check": 4
+    }
+  },
+  "researchBasis": {
+    "official": "P6 Standard Area and Circumference 1.1, p.44",
+    "researchUse": "Original draft mapped to the official topic catalogue. Independent review required."
+  },
+  "subtopicCoverage": [
+    {
+      "outcome": "Identify radius and diameter"
+    },
+    {
+      "outcome": "Use circle area and circumference relationships"
+    },
+    {
+      "outcome": "Interpret dimensions and units in circle problems"
+    }
+  ],
+  "questions": [
+    {
+      "microTopicId": "sg-math-p6-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Circle area and circumference",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_circle_l03_0_0",
+      "variantFamilyId": "vf_p6_circle_skill_0",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A circle has radius 238 cm. Using π = 22/7, find its circumference in cm.",
+      "options": [],
+      "answer": "1496",
+      "workedSolution": "Circumference = 2 × 22/7 × 238 = 1496 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the relationship between radius, diameter, circumference and area.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "1496",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Circle area and circumference",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_circle_l03_0_1",
+      "variantFamilyId": "vf_p6_circle_skill_1",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Using π = 22/7, find the area in cm² of a circle with radius 245 cm.",
+      "options": [],
+      "answer": "188650",
+      "workedSolution": "Area = 22/7 × 245² = 188650 cm².",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the relationship between radius, diameter, circumference and area.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "188650",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Circle area and circumference",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_circle_l03_0_2",
+      "variantFamilyId": "vf_p6_circle_skill_2",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A circular plate has diameter 504 cm. What is its radius in cm?",
+      "options": [],
+      "answer": "252",
+      "workedSolution": "Radius = diameter ÷ 2 = 252 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the relationship between radius, diameter, circumference and area.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "252",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Circle area and circumference",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_circle_l03_0_3",
+      "variantFamilyId": "vf_p6_circle_skill_3",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A circle has circumference 1628 cm. Using π = 22/7, find its diameter in cm.",
+      "options": [],
+      "answer": "518",
+      "workedSolution": "Diameter = circumference ÷ π = 518 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the relationship between radius, diameter, circumference and area.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "518",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Circle area and circumference",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_circle_l03_1_0",
+      "variantFamilyId": "vf_p6_circle_skill_0",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A circle has radius 266 cm. Using π = 22/7, find its circumference in cm.",
+      "options": [],
+      "answer": "1672",
+      "workedSolution": "Circumference = 2 × 22/7 × 266 = 1672 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the relationship between radius, diameter, circumference and area.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "1672",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Circle area and circumference",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_circle_l03_1_1",
+      "variantFamilyId": "vf_p6_circle_skill_1",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Using π = 22/7, find the area in cm² of a circle with radius 273 cm.",
+      "options": [],
+      "answer": "234234",
+      "workedSolution": "Area = 22/7 × 273² = 234234 cm².",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the relationship between radius, diameter, circumference and area.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "234234",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Circle area and circumference",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_circle_l03_1_2",
+      "variantFamilyId": "vf_p6_circle_skill_2",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A circular plate has diameter 560 cm. What is its radius in cm?",
+      "options": [],
+      "answer": "280",
+      "workedSolution": "Radius = diameter ÷ 2 = 280 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the relationship between radius, diameter, circumference and area.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "280",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Circle area and circumference",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_circle_l03_1_3",
+      "variantFamilyId": "vf_p6_circle_skill_3",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A circle has circumference 1804 cm. Using π = 22/7, find its diameter in cm.",
+      "options": [],
+      "answer": "574",
+      "workedSolution": "Diameter = circumference ÷ π = 574 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the relationship between radius, diameter, circumference and area.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "574",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Circle area and circumference",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_circle_l03_2_0",
+      "variantFamilyId": "vf_p6_circle_skill_0",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A circle has radius 294 cm. Using π = 22/7, find its circumference in cm.",
+      "options": [],
+      "answer": "1848",
+      "workedSolution": "Circumference = 2 × 22/7 × 294 = 1848 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the relationship between radius, diameter, circumference and area.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "1848",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Circle area and circumference",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_circle_l03_2_1",
+      "variantFamilyId": "vf_p6_circle_skill_1",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Using π = 22/7, find the area in cm² of a circle with radius 301 cm.",
+      "options": [],
+      "answer": "284746",
+      "workedSolution": "Area = 22/7 × 301² = 284746 cm².",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the relationship between radius, diameter, circumference and area.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "284746",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Circle area and circumference",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_circle_l03_2_2",
+      "variantFamilyId": "vf_p6_circle_skill_2",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A circular plate has diameter 616 cm. What is its radius in cm?",
+      "options": [],
+      "answer": "308",
+      "workedSolution": "Radius = diameter ÷ 2 = 308 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the relationship between radius, diameter, circumference and area.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "308",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Circle area and circumference",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_circle_l03_2_3",
+      "variantFamilyId": "vf_p6_circle_skill_3",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A circle has circumference 1980 cm. Using π = 22/7, find its diameter in cm.",
+      "options": [],
+      "answer": "630",
+      "workedSolution": "Diameter = circumference ÷ π = 630 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the relationship between radius, diameter, circumference and area.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "630",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Circle area and circumference",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_circle_l03_3_0",
+      "variantFamilyId": "vf_p6_circle_skill_0",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A circle has radius 322 cm. Using π = 22/7, find its circumference in cm.",
+      "options": [],
+      "answer": "2024",
+      "workedSolution": "Circumference = 2 × 22/7 × 322 = 2024 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the relationship between radius, diameter, circumference and area.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2024",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Circle area and circumference",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_circle_l03_3_1",
+      "variantFamilyId": "vf_p6_circle_skill_1",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Using π = 22/7, find the area in cm² of a circle with radius 329 cm.",
+      "options": [],
+      "answer": "340186",
+      "workedSolution": "Area = 22/7 × 329² = 340186 cm².",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the relationship between radius, diameter, circumference and area.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "340186",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Circle area and circumference",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_circle_l03_3_2",
+      "variantFamilyId": "vf_p6_circle_skill_2",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A circular plate has diameter 672 cm. What is its radius in cm?",
+      "options": [],
+      "answer": "336",
+      "workedSolution": "Radius = diameter ÷ 2 = 336 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the relationship between radius, diameter, circumference and area.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "336",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Circle area and circumference",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.1, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_circle_l03_3_3",
+      "variantFamilyId": "vf_p6_circle_skill_3",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A circle has circumference 2156 cm. Using π = 22/7, find its diameter in cm.",
+      "options": [],
+      "answer": "686",
+      "workedSolution": "Diameter = circumference ÷ π = 686 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the relationship between radius, diameter, circumference and area.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "686",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}

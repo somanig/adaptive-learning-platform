@@ -1,0 +1,900 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "p6f-pie_l3",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-29",
+  "target": {
+    "microTopicId": "sg-math-p6f-pie",
+    "internalDifficultyLevel": 3,
+    "studentFacingDifficulty": "Basic",
+    "questionsPerPurpose": 4,
+    "totalQuestions": 16,
+    "purposeCounts": {
+      "guided_practice": 4,
+      "independent_check": 4,
+      "transfer": 4,
+      "retention_check": 4
+    }
+  },
+  "researchBasis": {
+    "official": "P6 Foundation Statistics 1.1, p.50",
+    "researchUse": "Original draft mapped to the official topic catalogue. Independent review required."
+  },
+  "subtopicCoverage": [
+    {
+      "outcome": "Interpret sectors as parts of a whole"
+    },
+    {
+      "outcome": "Compare categories"
+    },
+    {
+      "outcome": "Relate a sector to the data represented"
+    }
+  ],
+  "questions": [
+    {
+      "microTopicId": "sg-math-p6f-pie",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Pie Charts",
+      "microTopicTitle": "Reading and interpreting pie charts",
+      "officialTopicId": "moe25_p6f_stat_1",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_pie_l03_0_0",
+      "variantFamilyId": "vf_p6f_pie_skill_0",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A pie chart represents 408 pupils. A sector of 90° represents one group. How many pupils are in that group?",
+      "options": [],
+      "answer": "102",
+      "workedSolution": "A right-angle sector represents one quarter of the total.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A sector represents the same fraction of the total as its angle of a full turn.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "102",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Pie Charts",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-pie",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Pie Charts",
+      "microTopicTitle": "Reading and interpreting pie charts",
+      "officialTopicId": "moe25_p6f_stat_1",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_pie_l03_0_1",
+      "variantFamilyId": "vf_p6f_pie_skill_1",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A pie chart represents 420 books. One category is one third of the chart. How many books are in that category?",
+      "options": [],
+      "answer": "140",
+      "workedSolution": "Divide the total by three.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A sector represents the same fraction of the total as its angle of a full turn.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "140",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Pie Charts",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-pie",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Pie Charts",
+      "microTopicTitle": "Reading and interpreting pie charts",
+      "officialTopicId": "moe25_p6f_stat_1",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_pie_l03_0_2",
+      "variantFamilyId": "vf_p6f_pie_skill_2",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A pie chart represents 432 votes. A category has 72 votes. What is its sector angle in degrees?",
+      "options": [],
+      "answer": "60",
+      "workedSolution": "The category is one sixth of the total, so take one sixth of 360°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A sector represents the same fraction of the total as its angle of a full turn.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "60",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Pie Charts",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-pie",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Pie Charts",
+      "microTopicTitle": "Reading and interpreting pie charts",
+      "officialTopicId": "moe25_p6f_stat_1",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_pie_l03_0_3",
+      "variantFamilyId": "vf_p6f_pie_skill_3",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A pie chart represents 444 tickets. Two sectors measure 90° and 60°. How many tickets do the two sectors represent altogether?",
+      "options": [],
+      "answer": "185",
+      "workedSolution": "Add the sector angles, divide by 360° and multiply by the total.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A sector represents the same fraction of the total as its angle of a full turn.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "185",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Pie Charts",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-pie",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Pie Charts",
+      "microTopicTitle": "Reading and interpreting pie charts",
+      "officialTopicId": "moe25_p6f_stat_1",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_pie_l03_1_0",
+      "variantFamilyId": "vf_p6f_pie_skill_0",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A pie chart represents 456 pupils. A sector of 90° represents one group. How many pupils are in that group?",
+      "options": [],
+      "answer": "114",
+      "workedSolution": "A right-angle sector represents one quarter of the total.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A sector represents the same fraction of the total as its angle of a full turn.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "114",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Pie Charts",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-pie",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Pie Charts",
+      "microTopicTitle": "Reading and interpreting pie charts",
+      "officialTopicId": "moe25_p6f_stat_1",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_pie_l03_1_1",
+      "variantFamilyId": "vf_p6f_pie_skill_1",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A pie chart represents 468 books. One category is one third of the chart. How many books are in that category?",
+      "options": [],
+      "answer": "156",
+      "workedSolution": "Divide the total by three.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A sector represents the same fraction of the total as its angle of a full turn.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "156",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Pie Charts",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-pie",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Pie Charts",
+      "microTopicTitle": "Reading and interpreting pie charts",
+      "officialTopicId": "moe25_p6f_stat_1",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_pie_l03_1_2",
+      "variantFamilyId": "vf_p6f_pie_skill_2",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A pie chart represents 480 votes. A category has 80 votes. What is its sector angle in degrees?",
+      "options": [],
+      "answer": "60",
+      "workedSolution": "The category is one sixth of the total, so take one sixth of 360°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A sector represents the same fraction of the total as its angle of a full turn.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "60",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Pie Charts",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-pie",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Pie Charts",
+      "microTopicTitle": "Reading and interpreting pie charts",
+      "officialTopicId": "moe25_p6f_stat_1",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_pie_l03_1_3",
+      "variantFamilyId": "vf_p6f_pie_skill_3",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A pie chart represents 492 tickets. Two sectors measure 90° and 60°. How many tickets do the two sectors represent altogether?",
+      "options": [],
+      "answer": "205",
+      "workedSolution": "Add the sector angles, divide by 360° and multiply by the total.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A sector represents the same fraction of the total as its angle of a full turn.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "205",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Pie Charts",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-pie",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Pie Charts",
+      "microTopicTitle": "Reading and interpreting pie charts",
+      "officialTopicId": "moe25_p6f_stat_1",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_pie_l03_2_0",
+      "variantFamilyId": "vf_p6f_pie_skill_0",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A pie chart represents 504 pupils. A sector of 90° represents one group. How many pupils are in that group?",
+      "options": [],
+      "answer": "126",
+      "workedSolution": "A right-angle sector represents one quarter of the total.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A sector represents the same fraction of the total as its angle of a full turn.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "126",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Pie Charts",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-pie",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Pie Charts",
+      "microTopicTitle": "Reading and interpreting pie charts",
+      "officialTopicId": "moe25_p6f_stat_1",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_pie_l03_2_1",
+      "variantFamilyId": "vf_p6f_pie_skill_1",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A pie chart represents 516 books. One category is one third of the chart. How many books are in that category?",
+      "options": [],
+      "answer": "172",
+      "workedSolution": "Divide the total by three.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A sector represents the same fraction of the total as its angle of a full turn.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "172",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Pie Charts",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-pie",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Pie Charts",
+      "microTopicTitle": "Reading and interpreting pie charts",
+      "officialTopicId": "moe25_p6f_stat_1",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_pie_l03_2_2",
+      "variantFamilyId": "vf_p6f_pie_skill_2",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A pie chart represents 528 votes. A category has 88 votes. What is its sector angle in degrees?",
+      "options": [],
+      "answer": "60",
+      "workedSolution": "The category is one sixth of the total, so take one sixth of 360°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A sector represents the same fraction of the total as its angle of a full turn.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "60",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Pie Charts",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-pie",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Pie Charts",
+      "microTopicTitle": "Reading and interpreting pie charts",
+      "officialTopicId": "moe25_p6f_stat_1",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_pie_l03_2_3",
+      "variantFamilyId": "vf_p6f_pie_skill_3",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A pie chart represents 540 tickets. Two sectors measure 90° and 60°. How many tickets do the two sectors represent altogether?",
+      "options": [],
+      "answer": "225",
+      "workedSolution": "Add the sector angles, divide by 360° and multiply by the total.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A sector represents the same fraction of the total as its angle of a full turn.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "225",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Pie Charts",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-pie",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Pie Charts",
+      "microTopicTitle": "Reading and interpreting pie charts",
+      "officialTopicId": "moe25_p6f_stat_1",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_pie_l03_3_0",
+      "variantFamilyId": "vf_p6f_pie_skill_0",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A pie chart represents 552 pupils. A sector of 90° represents one group. How many pupils are in that group?",
+      "options": [],
+      "answer": "138",
+      "workedSolution": "A right-angle sector represents one quarter of the total.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A sector represents the same fraction of the total as its angle of a full turn.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "138",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Pie Charts",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-pie",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Pie Charts",
+      "microTopicTitle": "Reading and interpreting pie charts",
+      "officialTopicId": "moe25_p6f_stat_1",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_pie_l03_3_1",
+      "variantFamilyId": "vf_p6f_pie_skill_1",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A pie chart represents 564 books. One category is one third of the chart. How many books are in that category?",
+      "options": [],
+      "answer": "188",
+      "workedSolution": "Divide the total by three.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A sector represents the same fraction of the total as its angle of a full turn.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "188",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Pie Charts",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-pie",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Pie Charts",
+      "microTopicTitle": "Reading and interpreting pie charts",
+      "officialTopicId": "moe25_p6f_stat_1",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_pie_l03_3_2",
+      "variantFamilyId": "vf_p6f_pie_skill_2",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A pie chart represents 576 votes. A category has 96 votes. What is its sector angle in degrees?",
+      "options": [],
+      "answer": "60",
+      "workedSolution": "The category is one sixth of the total, so take one sixth of 360°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A sector represents the same fraction of the total as its angle of a full turn.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "60",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Pie Charts",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-pie",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Pie Charts",
+      "microTopicTitle": "Reading and interpreting pie charts",
+      "officialTopicId": "moe25_p6f_stat_1",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_pie_l03_3_3",
+      "variantFamilyId": "vf_p6f_pie_skill_3",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A pie chart represents 588 tickets. Two sectors measure 90° and 60°. How many tickets do the two sectors represent altogether?",
+      "options": [],
+      "answer": "245",
+      "workedSolution": "Add the sector angles, divide by 360° and multiply by the total.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A sector represents the same fraction of the total as its angle of a full turn.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "245",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Pie Charts",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}

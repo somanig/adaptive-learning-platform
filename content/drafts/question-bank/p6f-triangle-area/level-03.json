@@ -1,0 +1,900 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "p6f-triangle-area_l3",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-29",
+  "target": {
+    "microTopicId": "sg-math-p6f-triangle-area",
+    "internalDifficultyLevel": 3,
+    "studentFacingDifficulty": "Basic",
+    "questionsPerPurpose": 4,
+    "totalQuestions": 16,
+    "purposeCounts": {
+      "guided_practice": 4,
+      "independent_check": 4,
+      "transfer": 4,
+      "retention_check": 4
+    }
+  },
+  "researchBasis": {
+    "official": "P6 Foundation Area of Triangle 1.1–1.3, p.49",
+    "researchUse": "Original draft mapped to the official topic catalogue. Independent review required."
+  },
+  "subtopicCoverage": [
+    {
+      "outcome": "Identify base and height"
+    },
+    {
+      "outcome": "Calculate triangle area"
+    },
+    {
+      "outcome": "Combine triangles with squares and rectangles"
+    }
+  ],
+  "questions": [
+    {
+      "microTopicId": "sg-math-p6f-triangle-area",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area of Triangle",
+      "microTopicTitle": "Triangle area and composite rectilinear/triangle figures",
+      "officialTopicId": "moe25_p6f_av_1",
+      "officialSyllabusRef": "P6 Foundation Area of Triangle 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_area_l03_0_0",
+      "variantFamilyId": "vf_p6f_triangle_area_skill_0",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A triangle has base 70 cm and perpendicular height 6 cm. Find its area in cm².",
+      "options": [],
+      "answer": "210",
+      "workedSolution": "Area = base × height ÷ 2 = 210 cm².",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the perpendicular height when finding the area of a triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "210",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area of Triangle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-area",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area of Triangle",
+      "microTopicTitle": "Triangle area and composite rectilinear/triangle figures",
+      "officialTopicId": "moe25_p6f_av_1",
+      "officialSyllabusRef": "P6 Foundation Area of Triangle 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_area_l03_0_1",
+      "variantFamilyId": "vf_p6f_triangle_area_skill_1",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A triangle has area 216 cm² and base 72 cm. Find its perpendicular height in cm.",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "Height = twice the area ÷ base = 6 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the perpendicular height when finding the area of a triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area of Triangle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-area",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area of Triangle",
+      "microTopicTitle": "Triangle area and composite rectilinear/triangle figures",
+      "officialTopicId": "moe25_p6f_av_1",
+      "officialSyllabusRef": "P6 Foundation Area of Triangle 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_area_l03_0_2",
+      "variantFamilyId": "vf_p6f_triangle_area_skill_2",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A rectangle is 74 cm long and 6 cm wide. A diagonal cuts it into two triangles. Find the area of one triangle in cm².",
+      "options": [],
+      "answer": "222",
+      "workedSolution": "Each triangle is half the rectangle area.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the perpendicular height when finding the area of a triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "222",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area of Triangle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-area",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area of Triangle",
+      "microTopicTitle": "Triangle area and composite rectilinear/triangle figures",
+      "officialTopicId": "moe25_p6f_av_1",
+      "officialSyllabusRef": "P6 Foundation Area of Triangle 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_area_l03_0_3",
+      "variantFamilyId": "vf_p6f_triangle_area_skill_3",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A shape consists of a rectangle 76 cm by 6 cm and a triangle with base 76 cm and perpendicular height 6 cm, with no overlap. Find the total area in cm².",
+      "options": [],
+      "answer": "684",
+      "workedSolution": "Add the rectangle area and the triangle area.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the perpendicular height when finding the area of a triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "684",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area of Triangle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-area",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area of Triangle",
+      "microTopicTitle": "Triangle area and composite rectilinear/triangle figures",
+      "officialTopicId": "moe25_p6f_av_1",
+      "officialSyllabusRef": "P6 Foundation Area of Triangle 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_area_l03_1_0",
+      "variantFamilyId": "vf_p6f_triangle_area_skill_0",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A triangle has base 78 cm and perpendicular height 6 cm. Find its area in cm².",
+      "options": [],
+      "answer": "234",
+      "workedSolution": "Area = base × height ÷ 2 = 234 cm².",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the perpendicular height when finding the area of a triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "234",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area of Triangle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-area",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area of Triangle",
+      "microTopicTitle": "Triangle area and composite rectilinear/triangle figures",
+      "officialTopicId": "moe25_p6f_av_1",
+      "officialSyllabusRef": "P6 Foundation Area of Triangle 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_area_l03_1_1",
+      "variantFamilyId": "vf_p6f_triangle_area_skill_1",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A triangle has area 240 cm² and base 80 cm. Find its perpendicular height in cm.",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "Height = twice the area ÷ base = 6 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the perpendicular height when finding the area of a triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area of Triangle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-area",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area of Triangle",
+      "microTopicTitle": "Triangle area and composite rectilinear/triangle figures",
+      "officialTopicId": "moe25_p6f_av_1",
+      "officialSyllabusRef": "P6 Foundation Area of Triangle 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_area_l03_1_2",
+      "variantFamilyId": "vf_p6f_triangle_area_skill_2",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A rectangle is 82 cm long and 6 cm wide. A diagonal cuts it into two triangles. Find the area of one triangle in cm².",
+      "options": [],
+      "answer": "246",
+      "workedSolution": "Each triangle is half the rectangle area.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the perpendicular height when finding the area of a triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "246",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area of Triangle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-area",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area of Triangle",
+      "microTopicTitle": "Triangle area and composite rectilinear/triangle figures",
+      "officialTopicId": "moe25_p6f_av_1",
+      "officialSyllabusRef": "P6 Foundation Area of Triangle 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_area_l03_1_3",
+      "variantFamilyId": "vf_p6f_triangle_area_skill_3",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A shape consists of a rectangle 84 cm by 6 cm and a triangle with base 84 cm and perpendicular height 6 cm, with no overlap. Find the total area in cm².",
+      "options": [],
+      "answer": "756",
+      "workedSolution": "Add the rectangle area and the triangle area.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the perpendicular height when finding the area of a triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "756",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area of Triangle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-area",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area of Triangle",
+      "microTopicTitle": "Triangle area and composite rectilinear/triangle figures",
+      "officialTopicId": "moe25_p6f_av_1",
+      "officialSyllabusRef": "P6 Foundation Area of Triangle 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_area_l03_2_0",
+      "variantFamilyId": "vf_p6f_triangle_area_skill_0",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A triangle has base 86 cm and perpendicular height 6 cm. Find its area in cm².",
+      "options": [],
+      "answer": "258",
+      "workedSolution": "Area = base × height ÷ 2 = 258 cm².",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the perpendicular height when finding the area of a triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "258",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area of Triangle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-area",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area of Triangle",
+      "microTopicTitle": "Triangle area and composite rectilinear/triangle figures",
+      "officialTopicId": "moe25_p6f_av_1",
+      "officialSyllabusRef": "P6 Foundation Area of Triangle 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_area_l03_2_1",
+      "variantFamilyId": "vf_p6f_triangle_area_skill_1",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A triangle has area 264 cm² and base 88 cm. Find its perpendicular height in cm.",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "Height = twice the area ÷ base = 6 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the perpendicular height when finding the area of a triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area of Triangle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-area",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area of Triangle",
+      "microTopicTitle": "Triangle area and composite rectilinear/triangle figures",
+      "officialTopicId": "moe25_p6f_av_1",
+      "officialSyllabusRef": "P6 Foundation Area of Triangle 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_area_l03_2_2",
+      "variantFamilyId": "vf_p6f_triangle_area_skill_2",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A rectangle is 90 cm long and 6 cm wide. A diagonal cuts it into two triangles. Find the area of one triangle in cm².",
+      "options": [],
+      "answer": "270",
+      "workedSolution": "Each triangle is half the rectangle area.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the perpendicular height when finding the area of a triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "270",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area of Triangle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-area",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area of Triangle",
+      "microTopicTitle": "Triangle area and composite rectilinear/triangle figures",
+      "officialTopicId": "moe25_p6f_av_1",
+      "officialSyllabusRef": "P6 Foundation Area of Triangle 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_area_l03_2_3",
+      "variantFamilyId": "vf_p6f_triangle_area_skill_3",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A shape consists of a rectangle 92 cm by 6 cm and a triangle with base 92 cm and perpendicular height 6 cm, with no overlap. Find the total area in cm².",
+      "options": [],
+      "answer": "828",
+      "workedSolution": "Add the rectangle area and the triangle area.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the perpendicular height when finding the area of a triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "828",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area of Triangle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-area",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area of Triangle",
+      "microTopicTitle": "Triangle area and composite rectilinear/triangle figures",
+      "officialTopicId": "moe25_p6f_av_1",
+      "officialSyllabusRef": "P6 Foundation Area of Triangle 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_area_l03_3_0",
+      "variantFamilyId": "vf_p6f_triangle_area_skill_0",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A triangle has base 94 cm and perpendicular height 6 cm. Find its area in cm².",
+      "options": [],
+      "answer": "282",
+      "workedSolution": "Area = base × height ÷ 2 = 282 cm².",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the perpendicular height when finding the area of a triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "282",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area of Triangle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-area",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area of Triangle",
+      "microTopicTitle": "Triangle area and composite rectilinear/triangle figures",
+      "officialTopicId": "moe25_p6f_av_1",
+      "officialSyllabusRef": "P6 Foundation Area of Triangle 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_area_l03_3_1",
+      "variantFamilyId": "vf_p6f_triangle_area_skill_1",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A triangle has area 288 cm² and base 96 cm. Find its perpendicular height in cm.",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "Height = twice the area ÷ base = 6 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the perpendicular height when finding the area of a triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area of Triangle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-area",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area of Triangle",
+      "microTopicTitle": "Triangle area and composite rectilinear/triangle figures",
+      "officialTopicId": "moe25_p6f_av_1",
+      "officialSyllabusRef": "P6 Foundation Area of Triangle 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_area_l03_3_2",
+      "variantFamilyId": "vf_p6f_triangle_area_skill_2",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A rectangle is 98 cm long and 6 cm wide. A diagonal cuts it into two triangles. Find the area of one triangle in cm².",
+      "options": [],
+      "answer": "294",
+      "workedSolution": "Each triangle is half the rectangle area.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the perpendicular height when finding the area of a triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "294",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area of Triangle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-area",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area of Triangle",
+      "microTopicTitle": "Triangle area and composite rectilinear/triangle figures",
+      "officialTopicId": "moe25_p6f_av_1",
+      "officialSyllabusRef": "P6 Foundation Area of Triangle 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 3 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_area_l03_3_3",
+      "variantFamilyId": "vf_p6f_triangle_area_skill_3",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A shape consists of a rectangle 100 cm by 6 cm and a triangle with base 100 cm and perpendicular height 6 cm, with no overlap. Find the total area in cm².",
+      "options": [],
+      "answer": "900",
+      "workedSolution": "Add the rectangle area and the triangle area.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the perpendicular height when finding the area of a triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "900",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area of Triangle",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}

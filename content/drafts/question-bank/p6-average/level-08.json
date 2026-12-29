@@ -1,0 +1,900 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "p6-average_l8",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-29",
+  "target": {
+    "microTopicId": "sg-math-p6-average",
+    "internalDifficultyLevel": 8,
+    "studentFacingDifficulty": "Expert",
+    "questionsPerPurpose": 4,
+    "totalQuestions": 16,
+    "purposeCounts": {
+      "guided_practice": 4,
+      "independent_check": 4,
+      "transfer": 4,
+      "retention_check": 4
+    }
+  },
+  "researchBasis": {
+    "official": "P6 Standard Statistics 1.1–1.2, p.44",
+    "researchUse": "Original draft mapped to the official topic catalogue. Independent review required."
+  },
+  "subtopicCoverage": [
+    {
+      "outcome": "Calculate average as total divided by number of data"
+    },
+    {
+      "outcome": "Find missing total or number of data"
+    },
+    {
+      "outcome": "Solve average problems with changing data sets"
+    }
+  ],
+  "questions": [
+    {
+      "microTopicId": "sg-math-p6-average",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Mean average, total value and number of data",
+      "officialTopicId": "moe25_p6s_stat_1",
+      "officialSyllabusRef": "P6 Standard Statistics 1.1–1.2, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_average_l08_0_0",
+      "variantFamilyId": "vf_p6_average_skill_0",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "The scores for three days are 117, 119 and 121. Find the average.",
+      "options": [],
+      "answer": "119",
+      "workedSolution": "Add the three values and divide by three.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "119",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-average",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Mean average, total value and number of data",
+      "officialTopicId": "moe25_p6s_stat_1",
+      "officialSyllabusRef": "P6 Standard Statistics 1.1–1.2, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_average_l08_0_1",
+      "variantFamilyId": "vf_p6_average_skill_1",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "The average of four scores is 118. Find their total.",
+      "options": [],
+      "answer": "472",
+      "workedSolution": "Total = average × number of values = 472.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "472",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-average",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Mean average, total value and number of data",
+      "officialTopicId": "moe25_p6s_stat_1",
+      "officialSyllabusRef": "P6 Standard Statistics 1.1–1.2, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_average_l08_0_2",
+      "variantFamilyId": "vf_p6_average_skill_2",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Five scores have average 119. Four values total 592. Find the missing value.",
+      "options": [],
+      "answer": "3",
+      "workedSolution": "The total is 595; subtract the four known values.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-average",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Mean average, total value and number of data",
+      "officialTopicId": "moe25_p6s_stat_1",
+      "officialSyllabusRef": "P6 Standard Statistics 1.1–1.2, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_average_l08_0_3",
+      "variantFamilyId": "vf_p6_average_skill_3",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "The total of some scores is 720 and their average is 120. How many values are there?",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "Number of values = total ÷ average = 6.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-average",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Mean average, total value and number of data",
+      "officialTopicId": "moe25_p6s_stat_1",
+      "officialSyllabusRef": "P6 Standard Statistics 1.1–1.2, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_average_l08_1_0",
+      "variantFamilyId": "vf_p6_average_skill_0",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "The scores for three days are 121, 123 and 125. Find the average.",
+      "options": [],
+      "answer": "123",
+      "workedSolution": "Add the three values and divide by three.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "123",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-average",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Mean average, total value and number of data",
+      "officialTopicId": "moe25_p6s_stat_1",
+      "officialSyllabusRef": "P6 Standard Statistics 1.1–1.2, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_average_l08_1_1",
+      "variantFamilyId": "vf_p6_average_skill_1",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "The average of four scores is 122. Find their total.",
+      "options": [],
+      "answer": "488",
+      "workedSolution": "Total = average × number of values = 488.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "488",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-average",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Mean average, total value and number of data",
+      "officialTopicId": "moe25_p6s_stat_1",
+      "officialSyllabusRef": "P6 Standard Statistics 1.1–1.2, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_average_l08_1_2",
+      "variantFamilyId": "vf_p6_average_skill_2",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Five scores have average 123. Four values total 612. Find the missing value.",
+      "options": [],
+      "answer": "3",
+      "workedSolution": "The total is 615; subtract the four known values.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-average",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Mean average, total value and number of data",
+      "officialTopicId": "moe25_p6s_stat_1",
+      "officialSyllabusRef": "P6 Standard Statistics 1.1–1.2, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_average_l08_1_3",
+      "variantFamilyId": "vf_p6_average_skill_3",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "The total of some scores is 744 and their average is 124. How many values are there?",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "Number of values = total ÷ average = 6.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-average",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Mean average, total value and number of data",
+      "officialTopicId": "moe25_p6s_stat_1",
+      "officialSyllabusRef": "P6 Standard Statistics 1.1–1.2, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_average_l08_2_0",
+      "variantFamilyId": "vf_p6_average_skill_0",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "The scores for three days are 125, 127 and 129. Find the average.",
+      "options": [],
+      "answer": "127",
+      "workedSolution": "Add the three values and divide by three.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "127",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-average",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Mean average, total value and number of data",
+      "officialTopicId": "moe25_p6s_stat_1",
+      "officialSyllabusRef": "P6 Standard Statistics 1.1–1.2, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_average_l08_2_1",
+      "variantFamilyId": "vf_p6_average_skill_1",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "The average of four scores is 126. Find their total.",
+      "options": [],
+      "answer": "504",
+      "workedSolution": "Total = average × number of values = 504.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "504",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-average",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Mean average, total value and number of data",
+      "officialTopicId": "moe25_p6s_stat_1",
+      "officialSyllabusRef": "P6 Standard Statistics 1.1–1.2, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_average_l08_2_2",
+      "variantFamilyId": "vf_p6_average_skill_2",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Five scores have average 127. Four values total 632. Find the missing value.",
+      "options": [],
+      "answer": "3",
+      "workedSolution": "The total is 635; subtract the four known values.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-average",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Mean average, total value and number of data",
+      "officialTopicId": "moe25_p6s_stat_1",
+      "officialSyllabusRef": "P6 Standard Statistics 1.1–1.2, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_average_l08_2_3",
+      "variantFamilyId": "vf_p6_average_skill_3",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "The total of some scores is 768 and their average is 128. How many values are there?",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "Number of values = total ÷ average = 6.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-average",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Mean average, total value and number of data",
+      "officialTopicId": "moe25_p6s_stat_1",
+      "officialSyllabusRef": "P6 Standard Statistics 1.1–1.2, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_average_l08_3_0",
+      "variantFamilyId": "vf_p6_average_skill_0",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "The scores for three days are 129, 131 and 133. Find the average.",
+      "options": [],
+      "answer": "131",
+      "workedSolution": "Add the three values and divide by three.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "131",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-average",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Mean average, total value and number of data",
+      "officialTopicId": "moe25_p6s_stat_1",
+      "officialSyllabusRef": "P6 Standard Statistics 1.1–1.2, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_average_l08_3_1",
+      "variantFamilyId": "vf_p6_average_skill_1",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "The average of four scores is 130. Find their total.",
+      "options": [],
+      "answer": "520",
+      "workedSolution": "Total = average × number of values = 520.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "520",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-average",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Mean average, total value and number of data",
+      "officialTopicId": "moe25_p6s_stat_1",
+      "officialSyllabusRef": "P6 Standard Statistics 1.1–1.2, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_average_l08_3_2",
+      "variantFamilyId": "vf_p6_average_skill_2",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Five scores have average 131. Four values total 652. Find the missing value.",
+      "options": [],
+      "answer": "3",
+      "workedSolution": "The total is 655; subtract the four known values.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-average",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Mean average, total value and number of data",
+      "officialTopicId": "moe25_p6s_stat_1",
+      "officialSyllabusRef": "P6 Standard Statistics 1.1–1.2, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_average_l08_3_3",
+      "variantFamilyId": "vf_p6_average_skill_3",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "The total of some scores is 792 and their average is 132. How many values are there?",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "Number of values = total ÷ average = 6.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}

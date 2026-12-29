@@ -1,0 +1,900 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "p6f-triangle-geometry_l9",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-29",
+  "target": {
+    "microTopicId": "sg-math-p6f-triangle-geometry",
+    "internalDifficultyLevel": 9,
+    "studentFacingDifficulty": "Expert",
+    "questionsPerPurpose": 4,
+    "totalQuestions": 16,
+    "purposeCounts": {
+      "guided_practice": 4,
+      "independent_check": 4,
+      "transfer": 4,
+      "retention_check": 4
+    }
+  },
+  "researchBasis": {
+    "official": "P6 Foundation Geometry 1.1–1.3, p.49",
+    "researchUse": "Original draft mapped to the official topic catalogue. Independent review required."
+  },
+  "subtopicCoverage": [
+    {
+      "outcome": "Classify isosceles, equilateral and right triangles"
+    },
+    {
+      "outcome": "Use the angle sum of a triangle"
+    },
+    {
+      "outcome": "Solve unknown angles in composite figures"
+    }
+  ],
+  "questions": [
+    {
+      "microTopicId": "sg-math-p6f-triangle-geometry",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Rectangle, Square and Triangle",
+      "microTopicTitle": "Triangle properties, angle sum and composite unknown angles",
+      "officialTopicId": "moe25_p6f_geo_1",
+      "officialSyllabusRef": "P6 Foundation Geometry 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 9 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_geometry_l09_0_0",
+      "variantFamilyId": "vf_p6f_triangle_geometry_skill_0",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A triangle has angles 74.5° and 20°. Find the third angle in degrees.",
+      "options": [],
+      "answer": "85.5",
+      "workedSolution": "Subtract the two known angles from 180°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the angle sum and any equal angles in the triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "85.5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Rectangle, Square and Triangle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-geometry",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Rectangle, Square and Triangle",
+      "microTopicTitle": "Triangle properties, angle sum and composite unknown angles",
+      "officialTopicId": "moe25_p6f_geo_1",
+      "officialSyllabusRef": "P6 Foundation Geometry 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 9 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_geometry_l09_0_1",
+      "variantFamilyId": "vf_p6f_triangle_geometry_skill_1",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "An isosceles triangle has a vertex angle of 75°. Find each base angle in degrees.",
+      "options": [],
+      "answer": "52.5",
+      "workedSolution": "Subtract the vertex angle from 180° and divide by two.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the angle sum and any equal angles in the triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "52.5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Rectangle, Square and Triangle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-geometry",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Rectangle, Square and Triangle",
+      "microTopicTitle": "Triangle properties, angle sum and composite unknown angles",
+      "officialTopicId": "moe25_p6f_geo_1",
+      "officialSyllabusRef": "P6 Foundation Geometry 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 9 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_geometry_l09_0_2",
+      "variantFamilyId": "vf_p6f_triangle_geometry_skill_2",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A right triangle has an acute angle of 37.75°. Find the other acute angle in degrees.",
+      "options": [],
+      "answer": "52.25",
+      "workedSolution": "The two acute angles total 90°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the angle sum and any equal angles in the triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "52.25",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Rectangle, Square and Triangle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-geometry",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Rectangle, Square and Triangle",
+      "microTopicTitle": "Triangle properties, angle sum and composite unknown angles",
+      "officialTopicId": "moe25_p6f_geo_1",
+      "officialSyllabusRef": "P6 Foundation Geometry 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 9 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_geometry_l09_0_3",
+      "variantFamilyId": "vf_p6f_triangle_geometry_skill_3",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Two angles of a triangle are 76° and 30°. What is the sum of the third angle and 10°, in degrees?",
+      "options": [],
+      "answer": "84",
+      "workedSolution": "First subtract the known angles from 180°, then add 10°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the angle sum and any equal angles in the triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "84",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Rectangle, Square and Triangle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-geometry",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Rectangle, Square and Triangle",
+      "microTopicTitle": "Triangle properties, angle sum and composite unknown angles",
+      "officialTopicId": "moe25_p6f_geo_1",
+      "officialSyllabusRef": "P6 Foundation Geometry 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 9 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_geometry_l09_1_0",
+      "variantFamilyId": "vf_p6f_triangle_geometry_skill_0",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A triangle has angles 76.5° and 20°. Find the third angle in degrees.",
+      "options": [],
+      "answer": "83.5",
+      "workedSolution": "Subtract the two known angles from 180°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the angle sum and any equal angles in the triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "83.5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Rectangle, Square and Triangle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-geometry",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Rectangle, Square and Triangle",
+      "microTopicTitle": "Triangle properties, angle sum and composite unknown angles",
+      "officialTopicId": "moe25_p6f_geo_1",
+      "officialSyllabusRef": "P6 Foundation Geometry 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 9 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_geometry_l09_1_1",
+      "variantFamilyId": "vf_p6f_triangle_geometry_skill_1",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "An isosceles triangle has a vertex angle of 77°. Find each base angle in degrees.",
+      "options": [],
+      "answer": "51.5",
+      "workedSolution": "Subtract the vertex angle from 180° and divide by two.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the angle sum and any equal angles in the triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "51.5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Rectangle, Square and Triangle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-geometry",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Rectangle, Square and Triangle",
+      "microTopicTitle": "Triangle properties, angle sum and composite unknown angles",
+      "officialTopicId": "moe25_p6f_geo_1",
+      "officialSyllabusRef": "P6 Foundation Geometry 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 9 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_geometry_l09_1_2",
+      "variantFamilyId": "vf_p6f_triangle_geometry_skill_2",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A right triangle has an acute angle of 38.75°. Find the other acute angle in degrees.",
+      "options": [],
+      "answer": "51.25",
+      "workedSolution": "The two acute angles total 90°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the angle sum and any equal angles in the triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "51.25",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Rectangle, Square and Triangle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-geometry",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Rectangle, Square and Triangle",
+      "microTopicTitle": "Triangle properties, angle sum and composite unknown angles",
+      "officialTopicId": "moe25_p6f_geo_1",
+      "officialSyllabusRef": "P6 Foundation Geometry 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 9 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_geometry_l09_1_3",
+      "variantFamilyId": "vf_p6f_triangle_geometry_skill_3",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Two angles of a triangle are 78° and 30°. What is the sum of the third angle and 10°, in degrees?",
+      "options": [],
+      "answer": "82",
+      "workedSolution": "First subtract the known angles from 180°, then add 10°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the angle sum and any equal angles in the triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "82",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Rectangle, Square and Triangle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-geometry",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Rectangle, Square and Triangle",
+      "microTopicTitle": "Triangle properties, angle sum and composite unknown angles",
+      "officialTopicId": "moe25_p6f_geo_1",
+      "officialSyllabusRef": "P6 Foundation Geometry 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 9 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_geometry_l09_2_0",
+      "variantFamilyId": "vf_p6f_triangle_geometry_skill_0",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A triangle has angles 78.5° and 20°. Find the third angle in degrees.",
+      "options": [],
+      "answer": "81.5",
+      "workedSolution": "Subtract the two known angles from 180°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the angle sum and any equal angles in the triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "81.5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Rectangle, Square and Triangle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-geometry",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Rectangle, Square and Triangle",
+      "microTopicTitle": "Triangle properties, angle sum and composite unknown angles",
+      "officialTopicId": "moe25_p6f_geo_1",
+      "officialSyllabusRef": "P6 Foundation Geometry 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 9 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_geometry_l09_2_1",
+      "variantFamilyId": "vf_p6f_triangle_geometry_skill_1",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "An isosceles triangle has a vertex angle of 79°. Find each base angle in degrees.",
+      "options": [],
+      "answer": "50.5",
+      "workedSolution": "Subtract the vertex angle from 180° and divide by two.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the angle sum and any equal angles in the triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "50.5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Rectangle, Square and Triangle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-geometry",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Rectangle, Square and Triangle",
+      "microTopicTitle": "Triangle properties, angle sum and composite unknown angles",
+      "officialTopicId": "moe25_p6f_geo_1",
+      "officialSyllabusRef": "P6 Foundation Geometry 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 9 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_geometry_l09_2_2",
+      "variantFamilyId": "vf_p6f_triangle_geometry_skill_2",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A right triangle has an acute angle of 39.75°. Find the other acute angle in degrees.",
+      "options": [],
+      "answer": "50.25",
+      "workedSolution": "The two acute angles total 90°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the angle sum and any equal angles in the triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "50.25",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Rectangle, Square and Triangle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-geometry",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Rectangle, Square and Triangle",
+      "microTopicTitle": "Triangle properties, angle sum and composite unknown angles",
+      "officialTopicId": "moe25_p6f_geo_1",
+      "officialSyllabusRef": "P6 Foundation Geometry 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 9 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_geometry_l09_2_3",
+      "variantFamilyId": "vf_p6f_triangle_geometry_skill_3",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Two angles of a triangle are 80° and 30°. What is the sum of the third angle and 10°, in degrees?",
+      "options": [],
+      "answer": "80",
+      "workedSolution": "First subtract the known angles from 180°, then add 10°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the angle sum and any equal angles in the triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "80",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Rectangle, Square and Triangle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-geometry",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Rectangle, Square and Triangle",
+      "microTopicTitle": "Triangle properties, angle sum and composite unknown angles",
+      "officialTopicId": "moe25_p6f_geo_1",
+      "officialSyllabusRef": "P6 Foundation Geometry 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 9 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_geometry_l09_3_0",
+      "variantFamilyId": "vf_p6f_triangle_geometry_skill_0",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A triangle has angles 80.5° and 20°. Find the third angle in degrees.",
+      "options": [],
+      "answer": "79.5",
+      "workedSolution": "Subtract the two known angles from 180°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the angle sum and any equal angles in the triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "79.5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Rectangle, Square and Triangle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-geometry",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Rectangle, Square and Triangle",
+      "microTopicTitle": "Triangle properties, angle sum and composite unknown angles",
+      "officialTopicId": "moe25_p6f_geo_1",
+      "officialSyllabusRef": "P6 Foundation Geometry 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 9 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_geometry_l09_3_1",
+      "variantFamilyId": "vf_p6f_triangle_geometry_skill_1",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "An isosceles triangle has a vertex angle of 81°. Find each base angle in degrees.",
+      "options": [],
+      "answer": "49.5",
+      "workedSolution": "Subtract the vertex angle from 180° and divide by two.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the angle sum and any equal angles in the triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "49.5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Rectangle, Square and Triangle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-geometry",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Rectangle, Square and Triangle",
+      "microTopicTitle": "Triangle properties, angle sum and composite unknown angles",
+      "officialTopicId": "moe25_p6f_geo_1",
+      "officialSyllabusRef": "P6 Foundation Geometry 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 9 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_geometry_l09_3_2",
+      "variantFamilyId": "vf_p6f_triangle_geometry_skill_2",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A right triangle has an acute angle of 40.75°. Find the other acute angle in degrees.",
+      "options": [],
+      "answer": "49.25",
+      "workedSolution": "The two acute angles total 90°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the angle sum and any equal angles in the triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "49.25",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Rectangle, Square and Triangle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-triangle-geometry",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Rectangle, Square and Triangle",
+      "microTopicTitle": "Triangle properties, angle sum and composite unknown angles",
+      "officialTopicId": "moe25_p6f_geo_1",
+      "officialSyllabusRef": "P6 Foundation Geometry 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 9 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_triangle_geometry_l09_3_3",
+      "variantFamilyId": "vf_p6f_triangle_geometry_skill_3",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Two angles of a triangle are 82° and 30°. What is the sum of the third angle and 10°, in degrees?",
+      "options": [],
+      "answer": "78",
+      "workedSolution": "First subtract the known angles from 180°, then add 10°.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use the angle sum and any equal angles in the triangle.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "78",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Rectangle, Square and Triangle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}

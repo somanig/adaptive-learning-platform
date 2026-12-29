@@ -1,0 +1,900 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "p6-algebra-equations_l4",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-29",
+  "target": {
+    "microTopicId": "sg-math-p6-algebra-equations",
+    "internalDifficultyLevel": 4,
+    "studentFacingDifficulty": "Medium",
+    "questionsPerPurpose": 4,
+    "totalQuestions": 16,
+    "purposeCounts": {
+      "guided_practice": 4,
+      "independent_check": 4,
+      "transfer": 4,
+      "retention_check": 4
+    }
+  },
+  "researchBasis": {
+    "official": "P6 Standard Algebra 1.5, p.43",
+    "researchUse": "Original draft mapped to the official topic catalogue. Independent review required."
+  },
+  "subtopicCoverage": [
+    {
+      "outcome": "Interpret equality as balance"
+    },
+    {
+      "outcome": "Solve simple linear equations with whole-number coefficients"
+    },
+    {
+      "outcome": "Check a solution by substitution"
+    }
+  ],
+  "questions": [
+    {
+      "microTopicId": "sg-math-p6-algebra-equations",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Number and Algebra",
+      "parentTopic": "Algebra",
+      "microTopicTitle": "Solving simple linear equations",
+      "officialTopicId": "moe25_p6s_alg_1",
+      "officialSyllabusRef": "P6 Standard Algebra 1.5, p.43",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 4 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_algebra_equations_l04_0_0",
+      "variantFamilyId": "vf_p6_algebra_equations_skill_0",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Solve x + 52 = 103. Find x.",
+      "options": [],
+      "answer": "51",
+      "workedSolution": "103 − 52 = 51.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Keep the equation balanced by applying the same operation to both sides.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "51",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Algebra",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 3,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-algebra-equations",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Number and Algebra",
+      "parentTopic": "Algebra",
+      "microTopicTitle": "Solving simple linear equations",
+      "officialTopicId": "moe25_p6s_alg_1",
+      "officialSyllabusRef": "P6 Standard Algebra 1.5, p.43",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 4 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_algebra_equations_l04_0_1",
+      "variantFamilyId": "vf_p6_algebra_equations_skill_1",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Solve 2x = 104. Find x.",
+      "options": [],
+      "answer": "52",
+      "workedSolution": "Divide both sides by 2 to obtain x = 52.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Keep the equation balanced by applying the same operation to both sides.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "52",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Algebra",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 3,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-algebra-equations",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Number and Algebra",
+      "parentTopic": "Algebra",
+      "microTopicTitle": "Solving simple linear equations",
+      "officialTopicId": "moe25_p6s_alg_1",
+      "officialSyllabusRef": "P6 Standard Algebra 1.5, p.43",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 4 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_algebra_equations_l04_0_2",
+      "variantFamilyId": "vf_p6_algebra_equations_skill_2",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Find x in 3x + 54 = 213.",
+      "options": [],
+      "answer": "53",
+      "workedSolution": "Subtract 54 and divide by 3 to get 53.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Keep the equation balanced by applying the same operation to both sides.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "53",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Algebra",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 3,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-algebra-equations",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Number and Algebra",
+      "parentTopic": "Algebra",
+      "microTopicTitle": "Solving simple linear equations",
+      "officialTopicId": "moe25_p6s_alg_1",
+      "officialSyllabusRef": "P6 Standard Algebra 1.5, p.43",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 4 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_algebra_equations_l04_0_3",
+      "variantFamilyId": "vf_p6_algebra_equations_skill_3",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A number is multiplied by 4 and then decreased by 55. The result is 161. What is the number?",
+      "options": [],
+      "answer": "54",
+      "workedSolution": "Add 55 to the result, then divide by 4: 54.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Keep the equation balanced by applying the same operation to both sides.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "54",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Algebra",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 3,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-algebra-equations",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Number and Algebra",
+      "parentTopic": "Algebra",
+      "microTopicTitle": "Solving simple linear equations",
+      "officialTopicId": "moe25_p6s_alg_1",
+      "officialSyllabusRef": "P6 Standard Algebra 1.5, p.43",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 4 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_algebra_equations_l04_1_0",
+      "variantFamilyId": "vf_p6_algebra_equations_skill_0",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Solve x + 56 = 111. Find x.",
+      "options": [],
+      "answer": "55",
+      "workedSolution": "111 − 56 = 55.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Keep the equation balanced by applying the same operation to both sides.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "55",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Algebra",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 3,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-algebra-equations",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Number and Algebra",
+      "parentTopic": "Algebra",
+      "microTopicTitle": "Solving simple linear equations",
+      "officialTopicId": "moe25_p6s_alg_1",
+      "officialSyllabusRef": "P6 Standard Algebra 1.5, p.43",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 4 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_algebra_equations_l04_1_1",
+      "variantFamilyId": "vf_p6_algebra_equations_skill_1",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Solve 6x = 336. Find x.",
+      "options": [],
+      "answer": "56",
+      "workedSolution": "Divide both sides by 6 to obtain x = 56.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Keep the equation balanced by applying the same operation to both sides.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "56",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Algebra",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 3,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-algebra-equations",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Number and Algebra",
+      "parentTopic": "Algebra",
+      "microTopicTitle": "Solving simple linear equations",
+      "officialTopicId": "moe25_p6s_alg_1",
+      "officialSyllabusRef": "P6 Standard Algebra 1.5, p.43",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 4 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_algebra_equations_l04_1_2",
+      "variantFamilyId": "vf_p6_algebra_equations_skill_2",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Find x in 2x + 58 = 172.",
+      "options": [],
+      "answer": "57",
+      "workedSolution": "Subtract 58 and divide by 2 to get 57.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Keep the equation balanced by applying the same operation to both sides.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "57",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Algebra",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 3,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-algebra-equations",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Number and Algebra",
+      "parentTopic": "Algebra",
+      "microTopicTitle": "Solving simple linear equations",
+      "officialTopicId": "moe25_p6s_alg_1",
+      "officialSyllabusRef": "P6 Standard Algebra 1.5, p.43",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 4 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_algebra_equations_l04_1_3",
+      "variantFamilyId": "vf_p6_algebra_equations_skill_3",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A number is multiplied by 3 and then decreased by 59. The result is 115. What is the number?",
+      "options": [],
+      "answer": "58",
+      "workedSolution": "Add 59 to the result, then divide by 3: 58.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Keep the equation balanced by applying the same operation to both sides.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "58",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Algebra",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 3,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-algebra-equations",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Number and Algebra",
+      "parentTopic": "Algebra",
+      "microTopicTitle": "Solving simple linear equations",
+      "officialTopicId": "moe25_p6s_alg_1",
+      "officialSyllabusRef": "P6 Standard Algebra 1.5, p.43",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 4 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_algebra_equations_l04_2_0",
+      "variantFamilyId": "vf_p6_algebra_equations_skill_0",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Solve x + 60 = 119. Find x.",
+      "options": [],
+      "answer": "59",
+      "workedSolution": "119 − 60 = 59.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Keep the equation balanced by applying the same operation to both sides.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "59",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Algebra",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 3,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-algebra-equations",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Number and Algebra",
+      "parentTopic": "Algebra",
+      "microTopicTitle": "Solving simple linear equations",
+      "officialTopicId": "moe25_p6s_alg_1",
+      "officialSyllabusRef": "P6 Standard Algebra 1.5, p.43",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 4 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_algebra_equations_l04_2_1",
+      "variantFamilyId": "vf_p6_algebra_equations_skill_1",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Solve 5x = 300. Find x.",
+      "options": [],
+      "answer": "60",
+      "workedSolution": "Divide both sides by 5 to obtain x = 60.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Keep the equation balanced by applying the same operation to both sides.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "60",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Algebra",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 3,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-algebra-equations",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Number and Algebra",
+      "parentTopic": "Algebra",
+      "microTopicTitle": "Solving simple linear equations",
+      "officialTopicId": "moe25_p6s_alg_1",
+      "officialSyllabusRef": "P6 Standard Algebra 1.5, p.43",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 4 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_algebra_equations_l04_2_2",
+      "variantFamilyId": "vf_p6_algebra_equations_skill_2",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Find x in 6x + 62 = 428.",
+      "options": [],
+      "answer": "61",
+      "workedSolution": "Subtract 62 and divide by 6 to get 61.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Keep the equation balanced by applying the same operation to both sides.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "61",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Algebra",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 3,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-algebra-equations",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Number and Algebra",
+      "parentTopic": "Algebra",
+      "microTopicTitle": "Solving simple linear equations",
+      "officialTopicId": "moe25_p6s_alg_1",
+      "officialSyllabusRef": "P6 Standard Algebra 1.5, p.43",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 4 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_algebra_equations_l04_2_3",
+      "variantFamilyId": "vf_p6_algebra_equations_skill_3",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A number is multiplied by 2 and then decreased by 63. The result is 61. What is the number?",
+      "options": [],
+      "answer": "62",
+      "workedSolution": "Add 63 to the result, then divide by 2: 62.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Keep the equation balanced by applying the same operation to both sides.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "62",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Algebra",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 3,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-algebra-equations",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Number and Algebra",
+      "parentTopic": "Algebra",
+      "microTopicTitle": "Solving simple linear equations",
+      "officialTopicId": "moe25_p6s_alg_1",
+      "officialSyllabusRef": "P6 Standard Algebra 1.5, p.43",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 4 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_algebra_equations_l04_3_0",
+      "variantFamilyId": "vf_p6_algebra_equations_skill_0",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Solve x + 64 = 127. Find x.",
+      "options": [],
+      "answer": "63",
+      "workedSolution": "127 − 64 = 63.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Keep the equation balanced by applying the same operation to both sides.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "63",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Algebra",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 3,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-algebra-equations",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Number and Algebra",
+      "parentTopic": "Algebra",
+      "microTopicTitle": "Solving simple linear equations",
+      "officialTopicId": "moe25_p6s_alg_1",
+      "officialSyllabusRef": "P6 Standard Algebra 1.5, p.43",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 4 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_algebra_equations_l04_3_1",
+      "variantFamilyId": "vf_p6_algebra_equations_skill_1",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Solve 4x = 256. Find x.",
+      "options": [],
+      "answer": "64",
+      "workedSolution": "Divide both sides by 4 to obtain x = 64.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Keep the equation balanced by applying the same operation to both sides.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "64",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Algebra",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 3,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-algebra-equations",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Number and Algebra",
+      "parentTopic": "Algebra",
+      "microTopicTitle": "Solving simple linear equations",
+      "officialTopicId": "moe25_p6s_alg_1",
+      "officialSyllabusRef": "P6 Standard Algebra 1.5, p.43",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 4 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_algebra_equations_l04_3_2",
+      "variantFamilyId": "vf_p6_algebra_equations_skill_2",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Find x in 5x + 66 = 391.",
+      "options": [],
+      "answer": "65",
+      "workedSolution": "Subtract 66 and divide by 5 to get 65.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Keep the equation balanced by applying the same operation to both sides.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "65",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Algebra",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 3,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-algebra-equations",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Number and Algebra",
+      "parentTopic": "Algebra",
+      "microTopicTitle": "Solving simple linear equations",
+      "officialTopicId": "moe25_p6s_alg_1",
+      "officialSyllabusRef": "P6 Standard Algebra 1.5, p.43",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 4 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_algebra_equations_l04_3_3",
+      "variantFamilyId": "vf_p6_algebra_equations_skill_3",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A number is multiplied by 6 and then decreased by 67. The result is 329. What is the number?",
+      "options": [],
+      "answer": "66",
+      "workedSolution": "Add 67 to the result, then divide by 6: 66.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Keep the equation balanced by applying the same operation to both sides.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "66",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Algebra",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 3,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}
