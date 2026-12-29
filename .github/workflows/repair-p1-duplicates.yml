@@ -80,7 +80,7 @@ jobs:
           set -o pipefail
           bun run question-bank:validate-p1-drafts 2>&1 | tee p1-repair-validation.log
       - name: Commit verified P1 question repairs to this PR branch
-        if: success() && steps.repair_state.outputs.applied != 'true'
+        if: success()
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
