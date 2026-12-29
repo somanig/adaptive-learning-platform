@@ -396,3 +396,9 @@ This makes the repository owner's Actions included-compute allowance / billing b
 Owner verification path: GitHub avatar → Settings → Billing & licensing → Usage; inspect Actions compute usage and included allowance. Then open Budgets and alerts and inspect any Actions budget with “stop usage when budget limit is reached”. Separately inspect repository Settings → Actions → General for Actions permissions. The repository's Settings → Actions → Runners page is for registered self-hosted runners; it will not list GitHub's shared hosted `ubuntu-24.04` pool.
 
 No workflow or question data was changed as part of this diagnosis. Do not switch to self-hosted runners on the end-user laptop. Once the billing/permissions cause is resolved, rerun the existing preflight and Cloud CI workflows.
+
+### P1 duplicate-stem repair status — 29 December 2026
+
+The P1 duplicate repair remains blocked pending validation. Once GitHub hosted runners became available after the repository was made public, CI actually ran and exposed a syntax defect in the repair script's P1 dollar-note template. The latest proposed correction is commit `ed4e0c7` on PR #84; its test and dry-run results are not yet verified. Earlier runs failed before completing the preflight, and no question records were written.
+
+The expected 2,787 duplicate records across 861 prompt groups remain a diagnostic target, not a completed repair. Keep the duplicate guard strict. Do not modify question JSON or Firestore until the deterministic template tests, full-corpus dry-run, evaluator/hint field audit and strict all-scope validator all pass.
