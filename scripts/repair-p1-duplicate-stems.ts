@@ -337,7 +337,7 @@ function mentalTwoDigitCandidates(question: DraftQuestion): Variant[] {
 function moneyCandidates(question: DraftQuestion): Variant[] {
   const dollars = /\$|dollar|note/i.test(question.prompt);
   const singleCoin = !dollars && /(coin.*(?:marked|labelled)|denomination \d+ cents|read the denomination|recall the value of a coin)/i.test(question.prompt);
-  const denominations = dollars ? [2, 5, 10, 50, 100] : [5, 10, 20, 50];
+  const denominations = dollars ? [2, 5, 10, 50, 100] : [5, 10, 20, 50, 100];
   const variants: Variant[] = [];
 
   if (singleCoin) {
@@ -351,6 +351,24 @@ function moneyCandidates(question: DraftQuestion): Variant[] {
       (value: number) => 'What is the denomination of a ' + value + '¢ coin, in cents?',
       (value: number) => 'A coin at the shop is worth ' + value + '¢. State its value in cents.',
     ];
+    templates.push(
+      (value: number) => 'A Singapore coin shows ' + value + ' cents. Write its value in cents.',
+      (value: number) => 'How many cents does a coin worth ' + value + ' cents represent?',
+      (value: number) => 'A pupil finds a coin worth ' + value + ' cents. What value should be recorded?',
+      (value: number) => 'The printed denomination on a coin is ' + value + '¢. State its value in cents.',
+      (value: number) => 'A shopkeeper receives one coin marked ' + value + '¢. How much is it worth in cents?',
+      (value: number) => 'The number ' + value + '¢ is printed on a coin. What is its value?',
+      (value: number) => 'Express the value of a ' + value + '¢ coin in cents.',
+      (value: number) => 'A coin in a collection is labelled ' + value + ' cents. How many cents is that?',
+      (value: number) => 'A coin at the school fair is worth ' + value + '¢. Record its value in cents.',
+      (value: number) => 'A child has one ' + value + '¢ coin. What amount does the coin show?',
+      (value: number) => 'One coin has a value of ' + value + ' cents. Write the amount using the unit cents.',
+      (value: number) => 'Read the value on this Singapore coin: ' + value + '¢. How many cents is shown?',
+      (value: number) => 'A coin is marked with the denomination ' + value + ' cents. State the amount.',
+      (value: number) => 'A museum display shows a Singapore coin worth ' + value + '¢. What is its value in cents?',
+      (value: number) => 'The coin counter reads ' + value + '¢ for one coin. Write this value in cents.',
+      (value: number) => 'A single coin is worth ' + value + ' cents. What number of cents does it show?',
+    );
     for (const value of denominations) {
       for (const template of templates) {
         variants.push({ promptNumbers: [value], prompt: template(value), answer: String(value),
