@@ -353,3 +353,74 @@ Typecheck and the 58 application verification checks passed in the last complete
 ### Release-scope clarification
 
 The CI draft validator now runs with `--scope=p5-p6`, so the release gate covers P5/P6 banks rather than unrelated P1 authoring material. The explicit `question-bank:validate-all-drafts` command remains available for the wider repository audit. Existing P1 draft banks are not part of this P6 publication and have not passed the all-drafts audit; they remain unpublished. The current P6 Standard release contains eight topic banks (6,400 questions). P5 question-bank authoring is not yet represented in this branch and remains a separate next phase; P6 totals must not be presented as P5/P6 combined coverage.
+
+
+### 29 December 2026 — P1 duplicate repair remains blocked
+
+PR #84 adds a deterministic repair approach for the 2,787 repeated P1 records across 861 normalized-prompt groups. During code review, the broad difficulty-level candidate buckets were found capable of generating values above a source batch's explicit calibration ceiling. The script now filters candidates against numeric ceilings extracted from each question's `difficultyCalibrationNote`, including worked solutions and single-choice options, and has a targeted regression test. This is **implemented, not yet verified**.
+
+The exact-head P1 preflight and Cloud CI runs #29 and #1250 failed before any runner step executed (`runner_id=0`, empty step lists, no artifacts; job-log downloads return `BlobNotFound`). Retrying did not provision a runner. Therefore these runs provide no evidence that the new tests, full-corpus dry-run, browser suite, emulator tests or global validator executed. Restore Actions runner availability before claiming verification.
+
+No P1 question JSON has been modified. Keep the duplicate guard strict; do not apply or merge until the full dry-run proposes exactly the expected repair count, all generated content and metadata are validated, and the independent all-scope validator passes.
+
+
+### Exact-head follow-up — 29 December 2026, commit `44cb1b3`
+
+The P1 repair now has two additional fail-closed safeguards:
+- Reject any record with non-empty `acceptedEquivalentAnswers`, because the canonical answer is changed and old aliases cannot be assumed valid for the new problem.
+- Reject records with missing/empty L0–L3 hints or hints containing numeric operands, rather than silently carrying operand-specific guidance to a new question.
+
+The calibration-ceiling filter remains in place and checks generated prompt text, worked solution and all regenerated choice labels against explicit numeric bounds in the source calibration note. Targeted tests cover the ceiling rule and both fail-closed metadata conditions. These changes are **implemented but unverified**.
+
+The latest exact-head runs (#33 P1 preflight and #1254 Cloud CI) again ended within seconds with `runner_id=0` and empty job-step lists. No test or build command ran; no logs or artifacts were created. Treat this as an unresolved GitHub Actions runner/provisioning or account-capacity issue, not as a code-level test failure. PR #84 remains unmerged. The changed-file list contains no question-bank JSON; no content writes or Firestore operations occurred.
+
+
+### Latest exact-head checkpoint — 29 December 2026, `f70635f`
+
+The calibration filter now includes the canonical answer as well as prompt, worked solution and choice labels. A further regression test explicitly checks that single-choice distractors also remain within the source-level numeric ceiling. The fail-closed checks for non-empty evaluator aliases and operand-specific/missing hints remain enabled.
+
+Exact-head P1 preflight run #35 and Cloud CI run #1256 again failed before runner setup: both jobs have `runner_id=0`, zero steps and no artifacts. The failure remains outside the executed test/build steps; code correctness is therefore still unverified. No question JSON was changed. Keep PR #84 open and unmerged until GitHub Actions provisions a runner and all required checks pass.
+
+
+### Runner retry confirmation — 29 December 2026
+
+A further exact-head attempt on the documentation-updated PR head produced P1 preflight run #37 and Cloud CI run #1258. Both again failed in approximately three seconds with `runner_id=0` and zero steps. This confirms the blocker persists after code and documentation commits; it still does not provide a test result. GitHub's billing documentation states that standard hosted runners for private repositories draw from the repository owner's included compute usage and can be blocked after that usage is consumed without a valid payment method. The actual cause is not visible in the connected job metadata; inspect the run-summary annotations and the repository owner's Actions billing/usage and Actions policy before changing workflow code.
+
+
+### Billing and public-status diagnosis — 29 December 2026
+
+A fresh GitHub repository API check confirms `somanig/adaptive-learning-platform` is **private** and uses the standard GitHub-hosted `ubuntu-24.04` label. GitHub's official status page currently reports Actions operational and no incident for 29 December 2026. The latest jobs still show `runner_id=0` and zero steps.
+
+This makes the repository owner's Actions included-compute allowance / billing budget the first account-level check. GitHub documents that standard hosted runners for private repositories consume the owner's shared included compute usage; if that allowance is exhausted and there is no valid payment method, usage is blocked. If a payment method exists, a budget configured to stop usage can also block it. This is a **leading hypothesis, not a confirmed root cause**: the connected GitHub interface cannot read the owner's billing dashboard or private Actions usage endpoint.
+
+Owner verification path: GitHub avatar → Settings → Billing & licensing → Usage; inspect Actions compute usage and included allowance. Then open Budgets and alerts and inspect any Actions budget with “stop usage when budget limit is reached”. Separately inspect repository Settings → Actions → General for Actions permissions. The repository's Settings → Actions → Runners page is for registered self-hosted runners; it will not list GitHub's shared hosted `ubuntu-24.04` pool.
+
+No workflow or question data was changed as part of this diagnosis. Do not switch to self-hosted runners on the end-user laptop. Once the billing/permissions cause is resolved, rerun the existing preflight and Cloud CI workflows.
+
+### P1 duplicate-stem repair status — 29 December 2026
+
+The P1 duplicate repair remains blocked pending validation. Once GitHub hosted runners became available after the repository was made public, CI actually ran and exposed a syntax defect in the repair script's P1 dollar-note template. The latest proposed correction is commit `ed4e0c7` on PR #84; its test and dry-run results are not yet verified. Earlier runs failed before completing the preflight, and no question records were written.
+
+The expected 2,787 duplicate records across 861 prompt groups remain a diagnostic target, not a completed repair. Keep the duplicate guard strict. Do not modify question JSON or Firestore until the deterministic template tests, full-corpus dry-run, evaluator/hint field audit and strict all-scope validator all pass.
+
+### 29 December 2026 — P1 duplicate repair preflight and P6 canonical gap
+
+P1 duplicate-repair preflight run #63 passed on PR #84 head `dab8015`: all 6 targeted tests passed; read-only dry-run covered 160 files / 12,800 questions, identifying 861 duplicate prompt groups and 2,787 records to repair. The planned result has 12,800 unique normalized prompts and 69 files affected. No question JSON writes occurred. These are planned repairs, not yet applied or published.
+
+Cloud CI run #1284 passed, including the P5–P6 draft validator over 80 files / 6,400 questions with at least 20 questions for each required purpose. This validates the current draft batch structure and purpose counts, not complete curriculum or canonical folder coverage.
+
+P6 remains blocked on data reconciliation: 6,400 legacy questions remain in 80 files across eight topics, while the corresponding eight canonical topic folders are absent. The audit reports `canonical_folders_missing_comparison_incomplete`, zero duplicate legacy IDs, and no safe-to-archive topics. Preserve all legacy files. Next create/reconcile canonical topic folders and compare question IDs, normalized prompts, answers, aliases, options, hints, worked solutions, difficulty and purpose before any archival or publication decision.
+
+### P1 duplicate repair — applied and validated on PR branch
+
+The 2,787-record P1 duplicate repair has been applied on PR #84's branch, with a complete before/after field-level report at `content/reports/p1-duplicate-stem-repair-audit.json`. It covers 861 duplicate groups across nine microtopics and changes 69 P1 question files. P1 now has 12,800 unique normalized prompts across 160 files.
+
+Post-apply gates passed: 6/6 arithmetic repair tests, 5/5 grammar tests, P1 strict validator (12,800 questions), and strict all-scope validator (19,200 questions across 240 files). A grammar pass corrected 163 singular/plural prompt issues in 38 files. The P1 changes are draft content in an unmerged PR; they are not yet in main or published to students.
+
+P6 remains unreconciled: 6,400 legacy questions across 80 files in eight legacy topics; all eight canonical folders are absent. Preserve legacy content; create/reconcile canonical folders and compare IDs, prompts, answers, aliases, options, hints, worked solutions, difficulty and purpose before any archive or publication.
+
+### P6 Standard runtime publication verified — 29 December 2026
+
+The generated public runtime file `server/data/generatedP6QuestionBank.public.json` contains 6,400 P6 Standard questions: eight canonical micro-topics with 800 questions each. Verification found 6,400 unique IDs, 6,400 unique normalized prompts, 6,400 published and active records, zero human-review flags, and zero quarantined records.
+
+The eight legacy source folders remain the generator input. `scripts/generate-p6-question-bank.ts` maps their legacy IDs to canonical `sg-math-p6-*` IDs when generating runtime records. The audit finding that canonical source folders are absent is a non-blocking organisation/migration debt; it does not mean P6 runtime questions are missing or unpublished. Preserve the source folders; no duplicate copies or archive operation is needed for student availability.

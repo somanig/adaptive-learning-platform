@@ -4097,23 +4097,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall how addition combines groups: which number sentence shows 0 items joined with 11 items?",
+      "prompt": "Which addition sentence shows 1 item joined with 6 items?",
       "options": [
         {
           "id": "a",
-          "label": "0 + 11 = 11"
+          "label": "1 + 6 = 7"
         },
         {
           "id": "b",
-          "label": "0 + 12 = 12"
+          "label": "1 + 7 = 8"
         },
         {
           "id": "c",
-          "label": "0 + 10 = 10"
+          "label": "2 + 7 = 9"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 0 and 11. The matching addition sentence is 0 + 11 = 11.",
+      "workedSolution": "The two groups contain 1 and 6. The matching addition sentence is 1 + 6 = 7.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4165,23 +4165,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall how addition combines groups: which number sentence shows 0 items joined with 12 items?",
+      "prompt": "Two collections contain 3 and 7 items. Which number sentence finds the total?",
       "options": [
         {
           "id": "a",
-          "label": "0 + 12 = 12"
+          "label": "3 + 7 = 10"
         },
         {
           "id": "b",
-          "label": "0 + 13 = 13"
+          "label": "3 + 8 = 11"
         },
         {
           "id": "c",
-          "label": "0 + 11 = 11"
+          "label": "4 + 8 = 12"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 0 and 12. The matching addition sentence is 0 + 12 = 12.",
+      "workedSolution": "The two groups contain 3 and 7. The matching addition sentence is 3 + 7 = 10.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",

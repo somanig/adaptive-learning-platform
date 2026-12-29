@@ -53,10 +53,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 41 + 19.",
+      "prompt": "Calculate 78 + 4. Show the correct place-value columns in your working.",
       "options": [],
-      "answer": "60",
-      "workedSolution": "41 + 19 = 60. Add the ones: 1 + 9 = 10. Exchange 10 ones for 1 ten, then combine the tens and ones to make 60.",
+      "answer": "82",
+      "workedSolution": "78 + 4 = 82. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -65,7 +65,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "60",
+        "canonicalAnswer": "82",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -108,10 +108,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 41 + 29.",
+      "prompt": "Use place value to work out the result of 22 + 1.",
       "options": [],
-      "answer": "70",
-      "workedSolution": "41 + 29 = 70. Add the ones: 1 + 9 = 10. Exchange 10 ones for 1 ten, then combine the tens and ones to make 70.",
+      "answer": "23",
+      "workedSolution": "22 + 1 = 23. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -120,7 +120,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "70",
+        "canonicalAnswer": "23",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -163,10 +163,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 41 + 39.",
+      "prompt": "There are 46 items. 9 more are added. How many are there altogether?",
       "options": [],
-      "answer": "80",
-      "workedSolution": "41 + 39 = 80. Add the ones: 1 + 9 = 10. Exchange 10 ones for 1 ten, then combine the tens and ones to make 80.",
+      "answer": "55",
+      "workedSolution": "46 + 9 = 55. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -175,7 +175,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "80",
+        "canonicalAnswer": "55",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -218,10 +218,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 41 + 49.",
+      "prompt": "Use the tens and ones columns to work out 73 + 20.",
       "options": [],
-      "answer": "90",
-      "workedSolution": "41 + 49 = 90. Add the ones: 1 + 9 = 10. Exchange 10 ones for 1 ten, then combine the tens and ones to make 90.",
+      "answer": "93",
+      "workedSolution": "73 + 20 = 93. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -230,7 +230,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "90",
+        "canonicalAnswer": "93",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -273,10 +273,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 42 + 18.",
+      "prompt": "A number card shows 18. Add 9 using tens and ones. What is the result?",
       "options": [],
-      "answer": "60",
-      "workedSolution": "42 + 18 = 60. Add the ones: 2 + 8 = 10. Exchange 10 ones for 1 ten, then combine the tens and ones to make 60.",
+      "answer": "27",
+      "workedSolution": "18 + 9 = 27. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -285,7 +285,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "60",
+        "canonicalAnswer": "27",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -328,10 +328,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 50 − 11.",
+      "prompt": "A collection has 73 items and 10 are used. Find the amount left.",
       "options": [],
-      "answer": "39",
-      "workedSolution": "50 − 11 = 39. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 39.",
+      "answer": "63",
+      "workedSolution": "73 − 10 = 63. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -340,7 +340,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "39",
+        "canonicalAnswer": "63",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -383,10 +383,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 50 − 12.",
+      "prompt": "A base-ten model shows 86. Take away 6. What number does the model show?",
       "options": [],
-      "answer": "38",
-      "workedSolution": "50 − 12 = 38. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 38.",
+      "answer": "80",
+      "workedSolution": "86 − 6 = 80. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -395,7 +395,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "38",
+        "canonicalAnswer": "80",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -438,10 +438,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 50 − 13.",
+      "prompt": "A collection has 60 items and 50 are used. Find the amount left.",
       "options": [],
-      "answer": "37",
-      "workedSolution": "50 − 13 = 37. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 37.",
+      "answer": "10",
+      "workedSolution": "60 − 50 = 10. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -450,7 +450,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "37",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -493,10 +493,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 50 − 14.",
+      "prompt": "A base-ten model shows 73. Take away 10. What number does the model show?",
       "options": [],
-      "answer": "36",
-      "workedSolution": "50 − 14 = 36. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 36.",
+      "answer": "63",
+      "workedSolution": "73 − 10 = 63. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -505,7 +505,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "36",
+        "canonicalAnswer": "63",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -548,10 +548,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 50 − 15.",
+      "prompt": "Calculate 95 − 2. Show the correct place-value columns in your working.",
       "options": [],
-      "answer": "35",
-      "workedSolution": "50 − 15 = 35. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 35.",
+      "answer": "93",
+      "workedSolution": "95 − 2 = 93. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -560,7 +560,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "35",
+        "canonicalAnswer": "93",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -603,10 +603,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "A base-ten model shows 42 as 4 tens and 2 ones. Add 19. What number does the model show?",
+      "prompt": "A base-ten model shows 46. Add 6. What number does the model show?",
       "options": [],
-      "answer": "61",
-      "workedSolution": "42 + 19 = 61. Add the ones: 2 + 9 = 11. Exchange 10 ones for 1 ten, then combine the tens and ones to make 61.",
+      "answer": "52",
+      "workedSolution": "46 + 6 = 52. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -615,7 +615,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "61",
+        "canonicalAnswer": "52",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -658,10 +658,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "A base-ten model shows 50 as 5 tens and 0 ones. Take away 17. What number does the model show?",
+      "prompt": "A collection has 69 items and 10 are used. Find the amount left.",
       "options": [],
-      "answer": "33",
-      "workedSolution": "50 − 17 = 33. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 33.",
+      "answer": "59",
+      "workedSolution": "69 − 10 = 59. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -670,7 +670,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "33",
+        "canonicalAnswer": "59",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -713,10 +713,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "A base-ten model shows 42 as 4 tens and 2 ones. Add 29. What number does the model show?",
+      "prompt": "A number card shows 77. Add 20 using tens and ones. What is the result?",
       "options": [],
-      "answer": "71",
-      "workedSolution": "42 + 29 = 71. Add the ones: 2 + 9 = 11. Exchange 10 ones for 1 ten, then combine the tens and ones to make 71.",
+      "answer": "97",
+      "workedSolution": "77 + 20 = 97. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -725,7 +725,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "71",
+        "canonicalAnswer": "97",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -768,10 +768,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "A base-ten model shows 50 as 5 tens and 0 ones. Take away 19. What number does the model show?",
+      "prompt": "A number card shows 63. Take away 5 using tens and ones. What is the result?",
       "options": [],
-      "answer": "31",
-      "workedSolution": "50 − 19 = 31. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 31.",
+      "answer": "58",
+      "workedSolution": "63 − 5 = 58. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -780,7 +780,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "31",
+        "canonicalAnswer": "58",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -823,10 +823,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "A base-ten model shows 42 as 4 tens and 2 ones. Add 39. What number does the model show?",
+      "prompt": "Use the tens and ones columns to work out 69 + 6.",
       "options": [],
-      "answer": "81",
-      "workedSolution": "42 + 39 = 81. Add the ones: 2 + 9 = 11. Exchange 10 ones for 1 ten, then combine the tens and ones to make 81.",
+      "answer": "75",
+      "workedSolution": "69 + 6 = 75. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -835,7 +835,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "81",
+        "canonicalAnswer": "75",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1153,10 +1153,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 41 + 19. Show the renaming in your working.",
+      "prompt": "Use the tens and ones columns to work out 64 + 7.",
       "options": [],
-      "answer": "60",
-      "workedSolution": "41 + 19 = 60. Add the ones: 1 + 9 = 10. Exchange 10 ones for 1 ten, then combine the tens and ones to make 60.",
+      "answer": "71",
+      "workedSolution": "64 + 7 = 71. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1165,7 +1165,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "60",
+        "canonicalAnswer": "71",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1208,10 +1208,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 41 + 29. Show the renaming in your working.",
+      "prompt": "There are 38 items. 20 more are added. How many are there altogether?",
       "options": [],
-      "answer": "70",
-      "workedSolution": "41 + 29 = 70. Add the ones: 1 + 9 = 10. Exchange 10 ones for 1 ten, then combine the tens and ones to make 70.",
+      "answer": "58",
+      "workedSolution": "38 + 20 = 58. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1220,7 +1220,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "70",
+        "canonicalAnswer": "58",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1263,10 +1263,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 41 + 39. Show the renaming in your working.",
+      "prompt": "Use place value to work out the result of 14 + 3.",
       "options": [],
-      "answer": "80",
-      "workedSolution": "41 + 39 = 80. Add the ones: 1 + 9 = 10. Exchange 10 ones for 1 ten, then combine the tens and ones to make 80.",
+      "answer": "17",
+      "workedSolution": "14 + 3 = 17. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1275,7 +1275,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "80",
+        "canonicalAnswer": "17",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1318,10 +1318,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 41 + 49. Show the renaming in your working.",
+      "prompt": "Calculate 68 + 7. Show the correct place-value columns in your working.",
       "options": [],
-      "answer": "90",
-      "workedSolution": "41 + 49 = 90. Add the ones: 1 + 9 = 10. Exchange 10 ones for 1 ten, then combine the tens and ones to make 90.",
+      "answer": "75",
+      "workedSolution": "68 + 7 = 75. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1330,7 +1330,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "90",
+        "canonicalAnswer": "75",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1373,10 +1373,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 42 + 18. Show the renaming in your working.",
+      "prompt": "A base-ten model shows 42. Add 3. What number does the model show?",
       "options": [],
-      "answer": "60",
-      "workedSolution": "42 + 18 = 60. Add the ones: 2 + 8 = 10. Exchange 10 ones for 1 ten, then combine the tens and ones to make 60.",
+      "answer": "45",
+      "workedSolution": "42 + 3 = 45. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1385,7 +1385,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "60",
+        "canonicalAnswer": "45",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1428,10 +1428,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 50 − 11. Show where one ten is exchanged for ten ones.",
+      "prompt": "A collection has 70 items and 5 are used. Find the amount left.",
       "options": [],
-      "answer": "39",
-      "workedSolution": "50 − 11 = 39. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 39.",
+      "answer": "65",
+      "workedSolution": "70 − 5 = 65. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1440,7 +1440,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "39",
+        "canonicalAnswer": "65",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1483,10 +1483,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 50 − 12. Show where one ten is exchanged for ten ones.",
+      "prompt": "A number card shows 57. Take away 9 using tens and ones. What is the result?",
       "options": [],
-      "answer": "38",
-      "workedSolution": "50 − 12 = 38. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 38.",
+      "answer": "48",
+      "workedSolution": "57 − 9 = 48. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1495,7 +1495,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "38",
+        "canonicalAnswer": "48",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1538,10 +1538,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 50 − 13. Show where one ten is exchanged for ten ones.",
+      "prompt": "A collection has 83 items and 1 are used. Find the amount left.",
       "options": [],
-      "answer": "37",
-      "workedSolution": "50 − 13 = 37. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 37.",
+      "answer": "82",
+      "workedSolution": "83 − 1 = 82. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1550,7 +1550,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "37",
+        "canonicalAnswer": "82",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1593,10 +1593,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 50 − 14. Show where one ten is exchanged for ten ones.",
+      "prompt": "A number card shows 70. Take away 5 using tens and ones. What is the result?",
       "options": [],
-      "answer": "36",
-      "workedSolution": "50 − 14 = 36. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 36.",
+      "answer": "65",
+      "workedSolution": "70 − 5 = 65. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1605,7 +1605,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "36",
+        "canonicalAnswer": "65",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1648,10 +1648,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 50 − 15. Show where one ten is exchanged for ten ones.",
+      "prompt": "Calculate 54 − 6. Show the correct place-value columns in your working.",
       "options": [],
-      "answer": "35",
-      "workedSolution": "50 − 15 = 35. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 35.",
+      "answer": "48",
+      "workedSolution": "54 − 6 = 48. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1660,7 +1660,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "35",
+        "canonicalAnswer": "48",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1703,10 +1703,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Show 42 and 19 with tens rods and ones. Work out 42 + 19.",
+      "prompt": "Use place value to work out the result of 89 + 3.",
       "options": [],
-      "answer": "61",
-      "workedSolution": "42 + 19 = 61. Add the ones: 2 + 9 = 11. Exchange 10 ones for 1 ten, then combine the tens and ones to make 61.",
+      "answer": "92",
+      "workedSolution": "89 + 3 = 92. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1715,7 +1715,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "61",
+        "canonicalAnswer": "92",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1758,10 +1758,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Show 50 and 17 with tens rods and ones. Work out 50 − 17.",
+      "prompt": "There are 79 items. 20 are taken away. How many remain?",
       "options": [],
-      "answer": "33",
-      "workedSolution": "50 − 17 = 33. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 33.",
+      "answer": "59",
+      "workedSolution": "79 − 20 = 59. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1770,7 +1770,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "33",
+        "canonicalAnswer": "59",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1813,10 +1813,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Show 42 and 29 with tens rods and ones. Work out 42 + 29.",
+      "prompt": "Use the tens and ones columns to work out 54 + 40.",
       "options": [],
-      "answer": "71",
-      "workedSolution": "42 + 29 = 71. Add the ones: 2 + 9 = 11. Exchange 10 ones for 1 ten, then combine the tens and ones to make 71.",
+      "answer": "94",
+      "workedSolution": "54 + 40 = 94. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1825,7 +1825,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "71",
+        "canonicalAnswer": "94",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1868,10 +1868,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Show 50 and 19 with tens rods and ones. Work out 50 − 19.",
+      "prompt": "Use the tens and ones columns to work out 86 − 2.",
       "options": [],
-      "answer": "31",
-      "workedSolution": "50 − 19 = 31. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 31.",
+      "answer": "84",
+      "workedSolution": "86 − 2 = 84. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1880,7 +1880,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "31",
+        "canonicalAnswer": "84",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1923,10 +1923,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Show 42 and 39 with tens rods and ones. Work out 42 + 39.",
+      "prompt": "A number card shows 62. Add 5 using tens and ones. What is the result?",
       "options": [],
-      "answer": "81",
-      "workedSolution": "42 + 39 = 81. Add the ones: 2 + 9 = 11. Exchange 10 ones for 1 ten, then combine the tens and ones to make 81.",
+      "answer": "67",
+      "workedSolution": "62 + 5 = 67. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1935,7 +1935,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "81",
+        "canonicalAnswer": "67",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2803,10 +2803,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the operation and apply place-value reasoning in the new context.",
       "format": "numeric_input",
-      "prompt": "At the school fair stall, a number card shows 42. Add 19 using tens and ones. What is the result?",
+      "prompt": "Use place value to work out the result of 30 + 2.",
       "options": [],
-      "answer": "61",
-      "workedSolution": "42 + 19 = 61. Add the ones: 2 + 9 = 11. Exchange 10 ones for 1 ten, then combine the tens and ones to make 61.",
+      "answer": "32",
+      "workedSolution": "30 + 2 = 32. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -2815,7 +2815,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "61",
+        "canonicalAnswer": "32",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2858,10 +2858,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the operation and apply place-value reasoning in the new context.",
       "format": "numeric_input",
-      "prompt": "At the museum display, a number card shows 50. remove 17 using tens and ones. What is the result?",
+      "prompt": "A collection has 57 items and 40 are used. Find the amount left.",
       "options": [],
-      "answer": "33",
-      "workedSolution": "50 − 17 = 33. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 33.",
+      "answer": "17",
+      "workedSolution": "57 − 40 = 17. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -2870,7 +2870,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "33",
+        "canonicalAnswer": "17",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2913,10 +2913,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the operation and apply place-value reasoning in the new context.",
       "format": "numeric_input",
-      "prompt": "At the garden store, a number card shows 42. Add 29 using tens and ones. What is the result?",
+      "prompt": "A base-ten model shows 58. Add 9. What number does the model show?",
       "options": [],
-      "answer": "71",
-      "workedSolution": "42 + 29 = 71. Add the ones: 2 + 9 = 11. Exchange 10 ones for 1 ten, then combine the tens and ones to make 71.",
+      "answer": "67",
+      "workedSolution": "58 + 9 = 67. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -2925,7 +2925,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "71",
+        "canonicalAnswer": "67",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2968,10 +2968,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the operation and apply place-value reasoning in the new context.",
       "format": "numeric_input",
-      "prompt": "At the sports event, a number card shows 50. remove 19 using tens and ones. What is the result?",
+      "prompt": "A number card shows 51. Take away 8 using tens and ones. What is the result?",
       "options": [],
-      "answer": "31",
-      "workedSolution": "50 − 19 = 31. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 31.",
+      "answer": "43",
+      "workedSolution": "51 − 8 = 43. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -2980,7 +2980,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "31",
+        "canonicalAnswer": "43",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3023,10 +3023,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the operation and apply place-value reasoning in the new context.",
       "format": "numeric_input",
-      "prompt": "At the community library, a number card shows 42. Add 39 using tens and ones. What is the result?",
+      "prompt": "A collection has 51 items and receives 4 more. Find the new total.",
       "options": [],
-      "answer": "81",
-      "workedSolution": "42 + 39 = 81. Add the ones: 2 + 9 = 11. Exchange 10 ones for 1 ten, then combine the tens and ones to make 81.",
+      "answer": "55",
+      "workedSolution": "51 + 4 = 55. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3035,7 +3035,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "81",
+        "canonicalAnswer": "55",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3353,10 +3353,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to add two two-digit quantities: what is 41 + 19?",
+      "prompt": "Use place value to work out the result of 60 + 4.",
       "options": [],
-      "answer": "60",
-      "workedSolution": "41 + 19 = 60. Add the ones: 1 + 9 = 10. Exchange 10 ones for 1 ten, then combine the tens and ones to make 60.",
+      "answer": "64",
+      "workedSolution": "60 + 4 = 64. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3365,7 +3365,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "60",
+        "canonicalAnswer": "64",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3408,10 +3408,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to add two two-digit quantities: what is 41 + 29?",
+      "prompt": "There are 91 items. 5 more are added. How many are there altogether?",
       "options": [],
-      "answer": "70",
-      "workedSolution": "41 + 29 = 70. Add the ones: 1 + 9 = 10. Exchange 10 ones for 1 ten, then combine the tens and ones to make 70.",
+      "answer": "96",
+      "workedSolution": "91 + 5 = 96. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3420,7 +3420,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "70",
+        "canonicalAnswer": "96",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3463,10 +3463,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to add two two-digit quantities: what is 41 + 39?",
+      "prompt": "Use the tens and ones columns to work out 31 + 10.",
       "options": [],
-      "answer": "80",
-      "workedSolution": "41 + 39 = 80. Add the ones: 1 + 9 = 10. Exchange 10 ones for 1 ten, then combine the tens and ones to make 80.",
+      "answer": "41",
+      "workedSolution": "31 + 10 = 41. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3475,7 +3475,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "80",
+        "canonicalAnswer": "41",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3518,10 +3518,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to add two two-digit quantities: what is 41 + 49?",
+      "prompt": "A number card shows 56. Add 8 using tens and ones. What is the result?",
       "options": [],
-      "answer": "90",
-      "workedSolution": "41 + 49 = 90. Add the ones: 1 + 9 = 10. Exchange 10 ones for 1 ten, then combine the tens and ones to make 90.",
+      "answer": "64",
+      "workedSolution": "56 + 8 = 64. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3530,7 +3530,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "90",
+        "canonicalAnswer": "64",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3573,10 +3573,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to add two two-digit quantities: what is 42 + 18?",
+      "prompt": "A collection has 86 items and receives 7 more. Find the new total.",
       "options": [],
-      "answer": "60",
-      "workedSolution": "42 + 18 = 60. Add the ones: 2 + 8 = 10. Exchange 10 ones for 1 ten, then combine the tens and ones to make 60.",
+      "answer": "93",
+      "workedSolution": "86 + 7 = 93. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3585,7 +3585,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "60",
+        "canonicalAnswer": "93",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3628,10 +3628,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to subtract two two-digit quantities: what is 50 − 11?",
+      "prompt": "A base-ten model shows 97. Take away 9. What number does the model show?",
       "options": [],
-      "answer": "39",
-      "workedSolution": "50 − 11 = 39. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 39.",
+      "answer": "88",
+      "workedSolution": "97 − 9 = 88. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3640,7 +3640,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "39",
+        "canonicalAnswer": "88",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3683,10 +3683,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to subtract two two-digit quantities: what is 50 − 12?",
+      "prompt": "Calculate 24 − 3. Show the correct place-value columns in your working.",
       "options": [],
-      "answer": "38",
-      "workedSolution": "50 − 12 = 38. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 38.",
+      "answer": "21",
+      "workedSolution": "24 − 3 = 21. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3695,7 +3695,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "38",
+        "canonicalAnswer": "21",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3738,10 +3738,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to subtract two two-digit quantities: what is 50 − 13?",
+      "prompt": "A base-ten model shows 84. Take away 40. What number does the model show?",
       "options": [],
-      "answer": "37",
-      "workedSolution": "50 − 13 = 37. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 37.",
+      "answer": "44",
+      "workedSolution": "84 − 40 = 44. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3750,7 +3750,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "37",
+        "canonicalAnswer": "44",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3793,10 +3793,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to subtract two two-digit quantities: what is 50 − 14?",
+      "prompt": "Calculate 97 − 9. Show the correct place-value columns in your working.",
       "options": [],
-      "answer": "36",
-      "workedSolution": "50 − 14 = 36. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 36.",
+      "answer": "88",
+      "workedSolution": "97 − 9 = 88. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3805,7 +3805,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "36",
+        "canonicalAnswer": "88",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3848,10 +3848,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to subtract two two-digit quantities: what is 50 − 15?",
+      "prompt": "A number card shows 28. Take away 4 using tens and ones. What is the result?",
       "options": [],
-      "answer": "35",
-      "workedSolution": "50 − 15 = 35. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 35.",
+      "answer": "24",
+      "workedSolution": "28 − 4 = 24. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3860,7 +3860,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "35",
+        "canonicalAnswer": "24",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3903,10 +3903,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Use place value to recall the result of 42 + 19.",
+      "prompt": "Use the tens and ones columns to work out 40 + 5.",
       "options": [],
-      "answer": "61",
-      "workedSolution": "42 + 19 = 61. Add the ones: 2 + 9 = 11. Exchange 10 ones for 1 ten, then combine the tens and ones to make 61.",
+      "answer": "45",
+      "workedSolution": "40 + 5 = 45. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3915,7 +3915,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "61",
+        "canonicalAnswer": "45",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3958,10 +3958,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Use place value to recall the result of 50 − 17.",
+      "prompt": "There are 88 items. 3 are taken away. How many remain?",
       "options": [],
-      "answer": "33",
-      "workedSolution": "50 − 17 = 33. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 33.",
+      "answer": "85",
+      "workedSolution": "88 − 3 = 85. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3970,7 +3970,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "33",
+        "canonicalAnswer": "85",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4013,10 +4013,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Use place value to recall the result of 42 + 29.",
+      "prompt": "Use place value to work out the result of 70 + 4.",
       "options": [],
-      "answer": "71",
-      "workedSolution": "42 + 29 = 71. Add the ones: 2 + 9 = 11. Exchange 10 ones for 1 ten, then combine the tens and ones to make 71.",
+      "answer": "74",
+      "workedSolution": "70 + 4 = 74. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -4025,7 +4025,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "71",
+        "canonicalAnswer": "74",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4068,10 +4068,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Use place value to recall the result of 50 − 19.",
+      "prompt": "Use place value to work out the result of 81 − 30.",
       "options": [],
-      "answer": "31",
-      "workedSolution": "50 − 19 = 31. Exchange 1 ten from 5 tens for 10 ones. Subtract the ones, then subtract the tens to make 31.",
+      "answer": "51",
+      "workedSolution": "81 − 30 = 51. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -4080,7 +4080,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "31",
+        "canonicalAnswer": "51",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4123,10 +4123,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Use place value to recall the result of 42 + 39.",
+      "prompt": "Calculate 62 + 5. Show the correct place-value columns in your working.",
       "options": [],
-      "answer": "81",
-      "workedSolution": "42 + 39 = 81. Add the ones: 2 + 9 = 11. Exchange 10 ones for 1 ten, then combine the tens and ones to make 81.",
+      "answer": "67",
+      "workedSolution": "62 + 5 = 67. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -4135,7 +4135,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "81",
+        "canonicalAnswer": "67",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [

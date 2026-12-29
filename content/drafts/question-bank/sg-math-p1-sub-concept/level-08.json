@@ -942,120 +942,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide subtraction reasoning without stating the difference.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 5. Count back 1 step, one at a time. Where do you land?",
-      "options": [],
-      "answer": "4",
-      "workedSolution": "Start at 5 and count back 1 step. You land on 4.",
-      "hintLadder": {
-        "L0": "Identify the whole amount and what is being taken away, known or compared.",
-        "L1": "Decide whether the story asks for what remains, a missing part or the difference.",
-        "L2": "Represent the relationship with objects, a part-whole model or counting back.",
-        "L3": "Check that the subtraction answers the question being asked."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "counting_back_subtraction"
-      ],
-      "representation": "backward number-line movement",
-      "distinctnessNote": "Represents subtraction as moving backwards on a number line.",
-      "difficulty": {
-        "numberComplexity": 3,
-        "steps": 3,
-        "abstraction": 3,
-        "representation": 4,
-        "contextFamiliarity": 3,
-        "reasoningDemand": 3,
-        "languageLoad": 3,
-        "scaffolding": 4,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sub-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of subtraction as taking away and comparison",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 8,
-      "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "P1 subtraction concept level 8: Reasons across story, set, equation and number-line representations while staying within 20.",
-      "questionId": "draft_p1_subconcept_l08_gp_17",
-      "variantFamilyId": "vf_p1_subconcept_l08_gp_17",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they guide subtraction reasoning without stating the difference.",
-      "format": "numeric_input",
-      "prompt": "A number line starts at 5. Count back 2 steps, one at a time. Where do you land?",
-      "options": [],
-      "answer": "3",
-      "workedSolution": "Start at 5 and count back 2 steps. You land on 3.",
-      "hintLadder": {
-        "L0": "Identify the whole amount and what is being taken away, known or compared.",
-        "L1": "Decide whether the story asks for what remains, a missing part or the difference.",
-        "L2": "Represent the relationship with objects, a part-whole model or counting back.",
-        "L3": "Check that the subtraction answers the question being asked."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "counting_back_subtraction"
-      ],
-      "representation": "backward number-line movement",
-      "distinctnessNote": "Represents subtraction as moving backwards on a number line.",
-      "difficulty": {
-        "numberComplexity": 3,
-        "steps": 3,
-        "abstraction": 3,
-        "representation": 4,
-        "contextFamiliarity": 3,
-        "reasoningDemand": 3,
-        "languageLoad": 3,
-        "scaffolding": 4,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sub-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of subtraction as taking away and comparison",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 8,
-      "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "P1 subtraction concept level 8: Reasons across story, set, equation and number-line representations while staying within 20.",
-      "questionId": "draft_p1_subconcept_l08_gp_18",
-      "variantFamilyId": "vf_p1_subconcept_l08_gp_18",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they guide subtraction reasoning without stating the difference.",
-      "format": "numeric_input",
-      "prompt": "A number line starts at 5. Count back 3 steps, one at a time. Where do you land?",
+      "prompt": "What number do you reach when you count backwards 15 from 17?",
       "options": [],
       "answer": "2",
-      "workedSolution": "Start at 5 and count back 3 steps. You land on 2.",
+      "workedSolution": "Start at 17 and count back 15 steps. You land on 2.",
       "hintLadder": {
         "L0": "Identify the whole amount and what is being taken away, known or compared.",
         "L1": "Decide whether the story asks for what remains, a missing part or the difference.",
@@ -1102,15 +992,15 @@
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
       "difficultyCalibrationNote": "P1 subtraction concept level 8: Reasons across story, set, equation and number-line representations while staying within 20.",
-      "questionId": "draft_p1_subconcept_l08_gp_19",
-      "variantFamilyId": "vf_p1_subconcept_l08_gp_19",
+      "questionId": "draft_p1_subconcept_l08_gp_17",
+      "variantFamilyId": "vf_p1_subconcept_l08_gp_17",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide subtraction reasoning without stating the difference.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 5. Count back 4 steps, one at a time. Where do you land?",
+      "prompt": "Begin at 13. Move back 7 one-step jumps. What is the endpoint?",
       "options": [],
-      "answer": "1",
-      "workedSolution": "Start at 5 and count back 4 steps. You land on 1.",
+      "answer": "6",
+      "workedSolution": "Start at 13 and count back 7 steps. You land on 6.",
       "hintLadder": {
         "L0": "Identify the whole amount and what is being taken away, known or compared.",
         "L1": "Decide whether the story asks for what remains, a missing part or the difference.",
@@ -1119,7 +1009,117 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "counting_back_subtraction"
+      ],
+      "representation": "backward number-line movement",
+      "distinctnessNote": "Represents subtraction as moving backwards on a number line.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 4,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sub-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of subtraction as taking away and comparison",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 subtraction concept level 8: Reasons across story, set, equation and number-line representations while staying within 20.",
+      "questionId": "draft_p1_subconcept_l08_gp_18",
+      "variantFamilyId": "vf_p1_subconcept_l08_gp_18",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide subtraction reasoning without stating the difference.",
+      "format": "numeric_input",
+      "prompt": "A number line begins at 16. Move back 8 steps. What is the final number?",
+      "options": [],
+      "answer": "8",
+      "workedSolution": "Start at 16 and count back 8 steps. You land on 8.",
+      "hintLadder": {
+        "L0": "Identify the whole amount and what is being taken away, known or compared.",
+        "L1": "Decide whether the story asks for what remains, a missing part or the difference.",
+        "L2": "Represent the relationship with objects, a part-whole model or counting back.",
+        "L3": "Check that the subtraction answers the question being asked."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "8",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "counting_back_subtraction"
+      ],
+      "representation": "backward number-line movement",
+      "distinctnessNote": "Represents subtraction as moving backwards on a number line.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 4,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sub-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of subtraction as taking away and comparison",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 subtraction concept level 8: Reasons across story, set, equation and number-line representations while staying within 20.",
+      "questionId": "draft_p1_subconcept_l08_gp_19",
+      "variantFamilyId": "vf_p1_subconcept_l08_gp_19",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they guide subtraction reasoning without stating the difference.",
+      "format": "numeric_input",
+      "prompt": "What number do you reach when you count backwards 7 from 11?",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "Start at 11 and count back 7 steps. You land on 4.",
+      "hintLadder": {
+        "L0": "Identify the whole amount and what is being taken away, known or compared.",
+        "L1": "Decide whether the story asks for what remains, a missing part or the difference.",
+        "L2": "Represent the relationship with objects, a part-whole model or counting back.",
+        "L3": "Check that the subtraction answers the question being asked."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1162,10 +1162,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they guide subtraction reasoning without stating the difference.",
       "format": "numeric_input",
-      "prompt": "A number line starts at 5. Count back 5 steps, one at a time. Where do you land?",
+      "prompt": "Begin at 13. Move back 11 one-step jumps. What is the endpoint?",
       "options": [],
-      "answer": "0",
-      "workedSolution": "Start at 5 and count back 5 steps. You land on 0.",
+      "answer": "2",
+      "workedSolution": "Start at 13 and count back 11 steps. You land on 2.",
       "hintLadder": {
         "L0": "Identify the whole amount and what is being taken away, known or compared.",
         "L1": "Decide whether the story asks for what remains, a missing part or the difference.",
@@ -1174,7 +1174,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "0",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3272,175 +3272,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; interpret the new context and select a subtraction model.",
       "format": "numeric_input",
-      "prompt": "A game marker is on space 5 and moves back 1 space at the museum tray. Which space does it reach?",
-      "options": [],
-      "answer": "4",
-      "workedSolution": "Start at 5 and count back 1 step. You land on 4.",
-      "hintLadder": {
-        "L0": "Identify the whole amount and what is being taken away, known or compared.",
-        "L1": "Decide whether the story asks for what remains, a missing part or the difference.",
-        "L2": "Represent the relationship with objects, a part-whole model or counting back.",
-        "L3": "Check that the subtraction answers the question being asked."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "counting_back_subtraction"
-      ],
-      "representation": "backward number-line movement",
-      "distinctnessNote": "Represents subtraction as moving backwards on a number line.",
-      "difficulty": {
-        "numberComplexity": 3,
-        "steps": 3,
-        "abstraction": 3,
-        "representation": 4,
-        "contextFamiliarity": 4,
-        "reasoningDemand": 3,
-        "languageLoad": 3,
-        "scaffolding": 1,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sub-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of subtraction as taking away and comparison",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 8,
-      "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "P1 subtraction concept level 8: Reasons across story, set, equation and number-line representations while staying within 20.",
-      "questionId": "draft_p1_subconcept_l08_tr_17",
-      "variantFamilyId": "vf_p1_subconcept_l08_tr_17",
-      "purpose": "transfer",
-      "studentHintPolicy": "Unassisted first attempt; interpret the new context and select a subtraction model.",
-      "format": "numeric_input",
-      "prompt": "A game marker is on space 5 and moves back 2 spaces at the library return box. Which space does it reach?",
-      "options": [],
-      "answer": "3",
-      "workedSolution": "Start at 5 and count back 2 steps. You land on 3.",
-      "hintLadder": {
-        "L0": "Identify the whole amount and what is being taken away, known or compared.",
-        "L1": "Decide whether the story asks for what remains, a missing part or the difference.",
-        "L2": "Represent the relationship with objects, a part-whole model or counting back.",
-        "L3": "Check that the subtraction answers the question being asked."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "counting_back_subtraction"
-      ],
-      "representation": "backward number-line movement",
-      "distinctnessNote": "Represents subtraction as moving backwards on a number line.",
-      "difficulty": {
-        "numberComplexity": 3,
-        "steps": 3,
-        "abstraction": 3,
-        "representation": 4,
-        "contextFamiliarity": 4,
-        "reasoningDemand": 3,
-        "languageLoad": 3,
-        "scaffolding": 1,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sub-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of subtraction as taking away and comparison",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 8,
-      "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "P1 subtraction concept level 8: Reasons across story, set, equation and number-line representations while staying within 20.",
-      "questionId": "draft_p1_subconcept_l08_tr_18",
-      "variantFamilyId": "vf_p1_subconcept_l08_tr_18",
-      "purpose": "transfer",
-      "studentHintPolicy": "Unassisted first attempt; interpret the new context and select a subtraction model.",
-      "format": "numeric_input",
-      "prompt": "A game marker is on space 5 and moves back 3 spaces at the sports equipment shelf. Which space does it reach?",
-      "options": [],
-      "answer": "2",
-      "workedSolution": "Start at 5 and count back 3 steps. You land on 2.",
-      "hintLadder": {
-        "L0": "Identify the whole amount and what is being taken away, known or compared.",
-        "L1": "Decide whether the story asks for what remains, a missing part or the difference.",
-        "L2": "Represent the relationship with objects, a part-whole model or counting back.",
-        "L3": "Check that the subtraction answers the question being asked."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "counting_back_subtraction"
-      ],
-      "representation": "backward number-line movement",
-      "distinctnessNote": "Represents subtraction as moving backwards on a number line.",
-      "difficulty": {
-        "numberComplexity": 3,
-        "steps": 3,
-        "abstraction": 3,
-        "representation": 4,
-        "contextFamiliarity": 4,
-        "reasoningDemand": 3,
-        "languageLoad": 3,
-        "scaffolding": 1,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sub-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of subtraction as taking away and comparison",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 8,
-      "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "P1 subtraction concept level 8: Reasons across story, set, equation and number-line representations while staying within 20.",
-      "questionId": "draft_p1_subconcept_l08_tr_19",
-      "variantFamilyId": "vf_p1_subconcept_l08_tr_19",
-      "purpose": "transfer",
-      "studentHintPolicy": "Unassisted first attempt; interpret the new context and select a subtraction model.",
-      "format": "numeric_input",
-      "prompt": "A game marker is on space 5 and moves back 4 spaces at the garden basket. Which space does it reach?",
+      "prompt": "A token is on space 13 and moves back 12 spaces. Which space does it reach?",
       "options": [],
       "answer": "1",
-      "workedSolution": "Start at 5 and count back 4 steps. You land on 1.",
+      "workedSolution": "Start at 13 and count back 12 steps. You land on 1.",
       "hintLadder": {
         "L0": "Identify the whole amount and what is being taken away, known or compared.",
         "L1": "Decide whether the story asks for what remains, a missing part or the difference.",
@@ -3487,15 +3322,15 @@
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
       "difficultyCalibrationNote": "P1 subtraction concept level 8: Reasons across story, set, equation and number-line representations while staying within 20.",
-      "questionId": "draft_p1_subconcept_l08_tr_20",
-      "variantFamilyId": "vf_p1_subconcept_l08_tr_20",
+      "questionId": "draft_p1_subconcept_l08_tr_17",
+      "variantFamilyId": "vf_p1_subconcept_l08_tr_17",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; interpret the new context and select a subtraction model.",
       "format": "numeric_input",
-      "prompt": "A game marker is on space 5 and moves back 5 spaces at the toy shop display. Which space does it reach?",
+      "prompt": "Begin at 18. Move back 3 one-step jumps. What is the endpoint?",
       "options": [],
-      "answer": "0",
-      "workedSolution": "Start at 5 and count back 5 steps. You land on 0.",
+      "answer": "15",
+      "workedSolution": "Start at 18 and count back 3 steps. You land on 15.",
       "hintLadder": {
         "L0": "Identify the whole amount and what is being taken away, known or compared.",
         "L1": "Decide whether the story asks for what remains, a missing part or the difference.",
@@ -3504,7 +3339,172 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "0",
+        "canonicalAnswer": "15",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "counting_back_subtraction"
+      ],
+      "representation": "backward number-line movement",
+      "distinctnessNote": "Represents subtraction as moving backwards on a number line.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sub-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of subtraction as taking away and comparison",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 subtraction concept level 8: Reasons across story, set, equation and number-line representations while staying within 20.",
+      "questionId": "draft_p1_subconcept_l08_tr_18",
+      "variantFamilyId": "vf_p1_subconcept_l08_tr_18",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; interpret the new context and select a subtraction model.",
+      "format": "numeric_input",
+      "prompt": "Start at 19 on a number line and count back 6 steps. Where do you land?",
+      "options": [],
+      "answer": "13",
+      "workedSolution": "Start at 19 and count back 6 steps. You land on 13.",
+      "hintLadder": {
+        "L0": "Identify the whole amount and what is being taken away, known or compared.",
+        "L1": "Decide whether the story asks for what remains, a missing part or the difference.",
+        "L2": "Represent the relationship with objects, a part-whole model or counting back.",
+        "L3": "Check that the subtraction answers the question being asked."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "13",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "counting_back_subtraction"
+      ],
+      "representation": "backward number-line movement",
+      "distinctnessNote": "Represents subtraction as moving backwards on a number line.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sub-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of subtraction as taking away and comparison",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 subtraction concept level 8: Reasons across story, set, equation and number-line representations while staying within 20.",
+      "questionId": "draft_p1_subconcept_l08_tr_19",
+      "variantFamilyId": "vf_p1_subconcept_l08_tr_19",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; interpret the new context and select a subtraction model.",
+      "format": "numeric_input",
+      "prompt": "A token is on space 8 and moves back 5 spaces. Which space does it reach?",
+      "options": [],
+      "answer": "3",
+      "workedSolution": "Start at 8 and count back 5 steps. You land on 3.",
+      "hintLadder": {
+        "L0": "Identify the whole amount and what is being taken away, known or compared.",
+        "L1": "Decide whether the story asks for what remains, a missing part or the difference.",
+        "L2": "Represent the relationship with objects, a part-whole model or counting back.",
+        "L3": "Check that the subtraction answers the question being asked."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "counting_back_subtraction"
+      ],
+      "representation": "backward number-line movement",
+      "distinctnessNote": "Represents subtraction as moving backwards on a number line.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sub-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of subtraction as taking away and comparison",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 subtraction concept level 8: Reasons across story, set, equation and number-line representations while staying within 20.",
+      "questionId": "draft_p1_subconcept_l08_tr_20",
+      "variantFamilyId": "vf_p1_subconcept_l08_tr_20",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; interpret the new context and select a subtraction model.",
+      "format": "numeric_input",
+      "prompt": "Start at 17 on a number line and count back 16 steps. Where do you land?",
+      "options": [],
+      "answer": "1",
+      "workedSolution": "Start at 17 and count back 16 steps. You land on 1.",
+      "hintLadder": {
+        "L0": "Identify the whole amount and what is being taken away, known or compared.",
+        "L1": "Decide whether the story asks for what remains, a missing part or the difference.",
+        "L2": "Represent the relationship with objects, a part-whole model or counting back.",
+        "L3": "Check that the subtraction answers the question being asked."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "1",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4097,7 +4097,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall the comparison: Group A has 4 items and Group B has 1 items. Which statement describes their quantities?",
+      "prompt": "Group A has 16 items and Group B has 13 items. Which group has more?",
       "options": [
         {
           "id": "a",
@@ -4113,7 +4113,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The larger group has 4 and the smaller has 1. The difference is 4 − 1 = 3.",
+      "workedSolution": "Group A has 16 and Group B has 13. Group A has 3 more.",
       "hintLadder": {
         "L0": "Identify the whole amount and what is being taken away, known or compared.",
         "L1": "Decide whether the story asks for what remains, a missing part or the difference.",
@@ -4165,7 +4165,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall the comparison: Group A has 2 items and Group B has 4 items. Which statement describes their quantities?",
+      "prompt": "The larger collection has 12 items and the smaller has 0. Which statement is true?",
       "options": [
         {
           "id": "a",
@@ -4180,8 +4180,8 @@
           "label": "Both groups have the same number."
         }
       ],
-      "answer": "b",
-      "workedSolution": "The larger group has 4 and the smaller has 2. The difference is 4 − 2 = 2.",
+      "answer": "a",
+      "workedSolution": "Group A has 12 and Group B has 0. Group A has 12 more.",
       "hintLadder": {
         "L0": "Identify the whole amount and what is being taken away, known or compared.",
         "L1": "Decide whether the story asks for what remains, a missing part or the difference.",
@@ -4190,7 +4190,7 @@
       },
       "evaluator": {
         "type": "exact_choice",
-        "canonicalAnswer": "b",
+        "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4233,7 +4233,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall the comparison: Group A has 4 items and Group B has 3 items. Which statement describes their quantities?",
+      "prompt": "A has 1 object and B has 0 objects. Select the correct comparison.",
       "options": [
         {
           "id": "a",
@@ -4249,7 +4249,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The larger group has 4 and the smaller has 3. The difference is 4 − 3 = 1.",
+      "workedSolution": "Group A has 1 and Group B has 0. Group A has 1 more.",
       "hintLadder": {
         "L0": "Identify the whole amount and what is being taken away, known or compared.",
         "L1": "Decide whether the story asks for what remains, a missing part or the difference.",
@@ -4301,7 +4301,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall the comparison: Group A has 4 items and Group B has 4 items. Which statement describes their quantities?",
+      "prompt": "How many more items are in Group A with 17 than in Group B with 8?",
       "options": [
         {
           "id": "a",
@@ -4316,8 +4316,8 @@
           "label": "Both groups have the same number."
         }
       ],
-      "answer": "c",
-      "workedSolution": "Both groups have the same number, so the difference is 0.",
+      "answer": "a",
+      "workedSolution": "Group A has 17 and Group B has 8. Group A has 9 more.",
       "hintLadder": {
         "L0": "Identify the whole amount and what is being taken away, known or compared.",
         "L1": "Decide whether the story asks for what remains, a missing part or the difference.",
@@ -4326,7 +4326,7 @@
       },
       "evaluator": {
         "type": "exact_choice",
-        "canonicalAnswer": "c",
+        "canonicalAnswer": "a",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4369,7 +4369,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall the comparison: Group A has 5 items and Group B has 0 items. Which statement describes their quantities?",
+      "prompt": "Compare two groups: one has 13 objects and the other has 0. Which group is larger?",
       "options": [
         {
           "id": "a",
@@ -4385,7 +4385,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "The larger group has 5 and the smaller has 0. The difference is 5 − 0 = 5.",
+      "workedSolution": "Group A has 13 and Group B has 0. Group A has 13 more.",
       "hintLadder": {
         "L0": "Identify the whole amount and what is being taken away, known or compared.",
         "L1": "Decide whether the story asks for what remains, a missing part or the difference.",

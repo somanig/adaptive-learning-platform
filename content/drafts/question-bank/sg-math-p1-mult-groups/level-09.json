@@ -328,23 +328,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to identify equal groups without giving the product.",
       "format": "single_choice",
-      "prompt": "The repeated addition is 2 + 2 + 2 + 2 + 2 + 2. Which multiplication sentence represents the same groups?",
+      "prompt": "A teacher puts 3 blocks into each of 5 bags. Choose the multiplication sentence.",
       "options": [
         {
           "id": "a",
-          "label": "6 × 2 = 12"
+          "label": "5 × 3 = 15"
         },
         {
           "id": "b",
-          "label": "6 + 2 = 8"
+          "label": "5 × 4 = 20"
         },
         {
           "id": "c",
-          "label": "2 × 7 = 14"
+          "label": "6 × 3 = 18"
         }
       ],
       "answer": "a",
-      "workedSolution": "2 + 2 + 2 + 2 + 2 + 2 has 6 equal addends of 2. This is written as 6 × 2 = 12.",
+      "workedSolution": "5 groups of 3 make 15. The matching multiplication sentence is 5 × 3 = 15.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -396,23 +396,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to identify equal groups without giving the product.",
       "format": "single_choice",
-      "prompt": "The repeated addition is 3 + 3 + 3 + 3 + 3 + 3. Which multiplication sentence represents the same groups?",
+      "prompt": "A shelf has 9 rows with 1 toy in each row. Which multiplication sentence is correct?",
       "options": [
         {
           "id": "a",
-          "label": "6 × 3 = 18"
+          "label": "9 × 1 = 9"
         },
         {
           "id": "b",
-          "label": "6 + 3 = 9"
+          "label": "9 × 2 = 18"
         },
         {
           "id": "c",
-          "label": "3 × 7 = 21"
+          "label": "10 × 1 = 10"
         }
       ],
       "answer": "a",
-      "workedSolution": "3 + 3 + 3 + 3 + 3 + 3 has 6 equal addends of 3. This is written as 6 × 3 = 18.",
+      "workedSolution": "9 groups of 1 make 9. The matching multiplication sentence is 9 × 1 = 9.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -464,23 +464,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to identify equal groups without giving the product.",
       "format": "single_choice",
-      "prompt": "The repeated addition is 4 + 4 + 4 + 4 + 4 + 4. Which multiplication sentence represents the same groups?",
+      "prompt": "A pupil draws 2 circles with 6 dots in each. Which equation counts all the dots?",
       "options": [
         {
           "id": "a",
-          "label": "6 × 4 = 24"
+          "label": "2 × 6 = 12"
         },
         {
           "id": "b",
-          "label": "6 + 4 = 10"
+          "label": "2 × 7 = 14"
         },
         {
           "id": "c",
-          "label": "4 × 7 = 28"
+          "label": "3 × 6 = 18"
         }
       ],
       "answer": "a",
-      "workedSolution": "4 + 4 + 4 + 4 + 4 + 4 has 6 equal addends of 4. This is written as 6 × 4 = 24.",
+      "workedSolution": "2 groups of 6 make 12. The matching multiplication sentence is 2 × 6 = 12.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -532,23 +532,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to identify equal groups without giving the product.",
       "format": "single_choice",
-      "prompt": "The repeated addition is 2 + 2 + 2 + 2 + 2 + 2 + 2. Which multiplication sentence represents the same groups?",
+      "prompt": "Which multiplication sentence represents 3 groups, each containing 5 objects?",
       "options": [
         {
           "id": "a",
-          "label": "7 × 2 = 14"
+          "label": "3 × 5 = 15"
         },
         {
           "id": "b",
-          "label": "7 + 2 = 9"
+          "label": "3 × 6 = 18"
         },
         {
           "id": "c",
-          "label": "2 × 8 = 16"
+          "label": "4 × 5 = 20"
         }
       ],
       "answer": "a",
-      "workedSolution": "2 + 2 + 2 + 2 + 2 + 2 + 2 has 7 equal addends of 2. This is written as 7 × 2 = 14.",
+      "workedSolution": "3 groups of 5 make 15. The matching multiplication sentence is 3 × 5 = 15.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -943,7 +943,117 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to identify equal groups without giving the product.",
       "format": "numeric_input",
-      "prompt": "A class prepares 8 identical packs. Each pack contains 2 marbles. How many marbles are needed?",
+      "prompt": "A classroom sets out 9 trays with 1 pencil on each tray. How many pencils are there altogether?",
+      "options": [],
+      "answer": "9",
+      "workedSolution": "Multiply the number of groups by the number in each group: 9 × 1 = 9.",
+      "hintLadder": {
+        "L0": "Check how many equal groups there are.",
+        "L1": "Check how many objects are in each group or row.",
+        "L2": "Add the same group size repeatedly or use the multiplication symbol.",
+        "L3": "Check that every group has the same number and that the total matches the groups."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "9",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "multiplication_story"
+      ],
+      "representation": "one-step equal-group story",
+      "distinctnessNote": "Applies multiplication to an everyday equal-group situation.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 3,
+        "representation": 4,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 4,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-mult-groups",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Multiplication as equal groups and repeated addition",
+      "officialTopicId": "moe25_p1_wn_3",
+      "officialSyllabusRef": "P1 Whole Numbers 3.1–3.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 equal-groups multiplication level 9: Interprets less direct equal-group contexts and checks the multiplication total within 40.",
+      "questionId": "draft_p1_multgroups_l09_gp_17",
+      "variantFamilyId": "vf_p1_multgroups_l09_gp_17",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to identify equal groups without giving the product.",
+      "format": "numeric_input",
+      "prompt": "There are 3 equal groups with 6 objects in each group. How many objects are there altogether?",
+      "options": [],
+      "answer": "18",
+      "workedSolution": "Multiply the number of groups by the number in each group: 3 × 6 = 18.",
+      "hintLadder": {
+        "L0": "Check how many equal groups there are.",
+        "L1": "Check how many objects are in each group or row.",
+        "L2": "Add the same group size repeatedly or use the multiplication symbol.",
+        "L3": "Check that every group has the same number and that the total matches the groups."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "18",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "multiplication_story"
+      ],
+      "representation": "one-step equal-group story",
+      "distinctnessNote": "Applies multiplication to an everyday equal-group situation.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 4,
+        "abstraction": 3,
+        "representation": 4,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 4,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-mult-groups",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Multiplication as equal groups and repeated addition",
+      "officialTopicId": "moe25_p1_wn_3",
+      "officialSyllabusRef": "P1 Whole Numbers 3.1–3.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 9,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 equal-groups multiplication level 9: Interprets less direct equal-group contexts and checks the multiplication total within 40.",
+      "questionId": "draft_p1_multgroups_l09_gp_18",
+      "variantFamilyId": "vf_p1_multgroups_l09_gp_18",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to identify equal groups without giving the product.",
+      "format": "numeric_input",
+      "prompt": "A classroom sets out 8 trays with 2 pencils on each tray. How many pencils are there altogether?",
       "options": [],
       "answer": "16",
       "workedSolution": "Multiply the number of groups by the number in each group: 8 × 2 = 16.",
@@ -993,125 +1103,15 @@
       "difficultyLevel": 9,
       "studentFacingDifficulty": "Expert",
       "difficultyCalibrationNote": "P1 equal-groups multiplication level 9: Interprets less direct equal-group contexts and checks the multiplication total within 40.",
-      "questionId": "draft_p1_multgroups_l09_gp_17",
-      "variantFamilyId": "vf_p1_multgroups_l09_gp_17",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively to identify equal groups without giving the product.",
-      "format": "numeric_input",
-      "prompt": "A class prepares 8 identical packs. Each pack contains 3 buttons. How many buttons are needed?",
-      "options": [],
-      "answer": "24",
-      "workedSolution": "Multiply the number of groups by the number in each group: 8 × 3 = 24.",
-      "hintLadder": {
-        "L0": "Check how many equal groups there are.",
-        "L1": "Check how many objects are in each group or row.",
-        "L2": "Add the same group size repeatedly or use the multiplication symbol.",
-        "L3": "Check that every group has the same number and that the total matches the groups."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "24",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "multiplication_story"
-      ],
-      "representation": "one-step equal-group story",
-      "distinctnessNote": "Applies multiplication to an everyday equal-group situation.",
-      "difficulty": {
-        "numberComplexity": 3,
-        "steps": 4,
-        "abstraction": 3,
-        "representation": 4,
-        "contextFamiliarity": 3,
-        "reasoningDemand": 4,
-        "languageLoad": 3,
-        "scaffolding": 4,
-        "transferDemand": 4
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-mult-groups",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Multiplication and Division",
-      "microTopicTitle": "Multiplication as equal groups and repeated addition",
-      "officialTopicId": "moe25_p1_wn_3",
-      "officialSyllabusRef": "P1 Whole Numbers 3.1–3.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 9,
-      "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "P1 equal-groups multiplication level 9: Interprets less direct equal-group contexts and checks the multiplication total within 40.",
-      "questionId": "draft_p1_multgroups_l09_gp_18",
-      "variantFamilyId": "vf_p1_multgroups_l09_gp_18",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively to identify equal groups without giving the product.",
-      "format": "numeric_input",
-      "prompt": "A class prepares 8 identical packs. Each pack contains 4 shells. How many shells are needed?",
-      "options": [],
-      "answer": "32",
-      "workedSolution": "Multiply the number of groups by the number in each group: 8 × 4 = 32.",
-      "hintLadder": {
-        "L0": "Check how many equal groups there are.",
-        "L1": "Check how many objects are in each group or row.",
-        "L2": "Add the same group size repeatedly or use the multiplication symbol.",
-        "L3": "Check that every group has the same number and that the total matches the groups."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "32",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "multiplication_story"
-      ],
-      "representation": "one-step equal-group story",
-      "distinctnessNote": "Applies multiplication to an everyday equal-group situation.",
-      "difficulty": {
-        "numberComplexity": 3,
-        "steps": 4,
-        "abstraction": 3,
-        "representation": 4,
-        "contextFamiliarity": 3,
-        "reasoningDemand": 4,
-        "languageLoad": 3,
-        "scaffolding": 4,
-        "transferDemand": 4
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-mult-groups",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Multiplication and Division",
-      "microTopicTitle": "Multiplication as equal groups and repeated addition",
-      "officialTopicId": "moe25_p1_wn_3",
-      "officialSyllabusRef": "P1 Whole Numbers 3.1–3.3, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 9,
-      "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "P1 equal-groups multiplication level 9: Interprets less direct equal-group contexts and checks the multiplication total within 40.",
       "questionId": "draft_p1_multgroups_l09_gp_19",
       "variantFamilyId": "vf_p1_multgroups_l09_gp_19",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to identify equal groups without giving the product.",
       "format": "numeric_input",
-      "prompt": "A class prepares 9 identical packs. Each pack contains 2 picture cards. How many picture cards are needed?",
+      "prompt": "There are 3 equal groups with 5 objects in each group. How many objects are there altogether?",
       "options": [],
-      "answer": "18",
-      "workedSolution": "Multiply the number of groups by the number in each group: 9 × 2 = 18.",
+      "answer": "15",
+      "workedSolution": "Multiply the number of groups by the number in each group: 3 × 5 = 15.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -1120,7 +1120,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "18",
+        "canonicalAnswer": "15",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1218,10 +1218,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A model shows 5 equal groups with 2 marbles in every group. Find the total number of marbles.",
+      "prompt": "A shelf has 2 boxes. Each box contains 9 books. How many books are on the shelf?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "There are 5 groups with 2 in each group. Add 2 repeatedly 5 times: 2 + 2 + 2 + 2 + 2 = 10.",
+      "answer": "18",
+      "workedSolution": "Multiply the number of groups by the number in each group: 2 × 9 = 18.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -1230,7 +1230,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "18",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1273,10 +1273,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A model shows 5 equal groups with 3 buttons in every group. Find the total number of buttons.",
+      "prompt": "A garden has 6 rows with 2 flowers in each row. How many flowers are there?",
       "options": [],
-      "answer": "15",
-      "workedSolution": "There are 5 groups with 3 in each group. Add 3 repeatedly 5 times: 3 + 3 + 3 + 3 + 3 = 15.",
+      "answer": "12",
+      "workedSolution": "Multiply the number of groups by the number in each group: 6 × 2 = 12.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -1285,7 +1285,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "15",
+        "canonicalAnswer": "12",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1328,10 +1328,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A model shows 5 equal groups with 4 shells in every group. Find the total number of shells.",
+      "prompt": "A shop packs 2 packets with 9 stickers in each packet. How many stickers are packed?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "There are 5 groups with 4 in each group. Add 4 repeatedly 5 times: 4 + 4 + 4 + 4 + 4 = 20.",
+      "answer": "18",
+      "workedSolution": "Multiply the number of groups by the number in each group: 2 × 9 = 18.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -1340,7 +1340,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "18",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1383,10 +1383,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A model shows 6 equal groups with 2 picture cards in every group. Find the total number of picture cards.",
+      "prompt": "There are 6 equal groups with 3 objects in each group. How many objects are there altogether?",
       "options": [],
-      "answer": "12",
-      "workedSolution": "There are 6 groups with 2 in each group. Add 2 repeatedly 6 times: 2 + 2 + 2 + 2 + 2 + 2 = 12.",
+      "answer": "18",
+      "workedSolution": "Multiply the number of groups by the number in each group: 6 × 3 = 18.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -1395,7 +1395,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "12",
+        "canonicalAnswer": "18",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1493,23 +1493,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which multiplication sentence matches 6 groups with 2 in each group?",
+      "prompt": "A teacher sets up 3 trays with 4 pencils on each tray. Which multiplication sentence shows the total?",
       "options": [
         {
           "id": "a",
-          "label": "6 × 2 = 12"
+          "label": "3 × 4 = 12"
         },
         {
           "id": "b",
-          "label": "6 + 2 = 8"
+          "label": "3 × 5 = 15"
         },
         {
           "id": "c",
-          "label": "2 × 7 = 14"
+          "label": "4 × 4 = 16"
         }
       ],
       "answer": "a",
-      "workedSolution": "2 + 2 + 2 + 2 + 2 + 2 has 6 equal addends of 2. This is written as 6 × 2 = 12.",
+      "workedSolution": "3 groups of 4 make 12. The matching multiplication sentence is 3 × 4 = 12.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -1561,23 +1561,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which multiplication sentence matches 6 groups with 3 in each group?",
+      "prompt": "At the school fair, 2 baskets each hold 5 shells. Which multiplication sentence represents the total?",
       "options": [
         {
           "id": "a",
-          "label": "6 × 3 = 18"
+          "label": "2 × 5 = 10"
         },
         {
           "id": "b",
-          "label": "6 + 3 = 9"
+          "label": "2 × 6 = 12"
         },
         {
           "id": "c",
-          "label": "3 × 7 = 21"
+          "label": "3 × 5 = 15"
         }
       ],
       "answer": "a",
-      "workedSolution": "3 + 3 + 3 + 3 + 3 + 3 has 6 equal addends of 3. This is written as 6 × 3 = 18.",
+      "workedSolution": "2 groups of 5 make 10. The matching multiplication sentence is 2 × 5 = 10.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -1629,23 +1629,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which multiplication sentence matches 6 groups with 4 in each group?",
+      "prompt": "There are 8 packets containing 1 sticker each. Choose the equation for all the stickers.",
       "options": [
         {
           "id": "a",
-          "label": "6 × 4 = 24"
+          "label": "8 × 1 = 8"
         },
         {
           "id": "b",
-          "label": "6 + 4 = 10"
+          "label": "8 × 2 = 16"
         },
         {
           "id": "c",
-          "label": "4 × 7 = 28"
+          "label": "9 × 1 = 9"
         }
       ],
       "answer": "a",
-      "workedSolution": "4 + 4 + 4 + 4 + 4 + 4 has 6 equal addends of 4. This is written as 6 × 4 = 24.",
+      "workedSolution": "8 groups of 1 make 8. The matching multiplication sentence is 8 × 1 = 8.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -1697,23 +1697,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which multiplication sentence matches 7 groups with 2 in each group?",
+      "prompt": "At the school fair, 5 baskets each hold 2 shells. Which multiplication sentence represents the total?",
       "options": [
         {
           "id": "a",
-          "label": "7 × 2 = 14"
+          "label": "5 × 2 = 10"
         },
         {
           "id": "b",
-          "label": "7 + 2 = 9"
+          "label": "5 × 3 = 15"
         },
         {
           "id": "c",
-          "label": "2 × 8 = 16"
+          "label": "6 × 2 = 12"
         }
       ],
       "answer": "a",
-      "workedSolution": "2 + 2 + 2 + 2 + 2 + 2 + 2 has 7 equal addends of 2. This is written as 7 × 2 = 14.",
+      "workedSolution": "5 groups of 2 make 10. The matching multiplication sentence is 5 × 2 = 10.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -1833,10 +1833,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A rectangular array shows 7 rows and 2 objects in each row. Find the total.",
+      "prompt": "A teacher makes 9 rows of 2 chairs. How many chairs are there?",
       "options": [],
-      "answer": "14",
-      "workedSolution": "There are 7 rows with 2 in each row. 7 × 2 = 14.",
+      "answer": "18",
+      "workedSolution": "Multiply the number of groups by the number in each group: 9 × 2 = 18.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -1845,7 +1845,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "14",
+        "canonicalAnswer": "18",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1888,10 +1888,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A rectangular array shows 7 rows and 3 objects in each row. Find the total.",
+      "prompt": "A shop packs 3 packets with 6 stickers in each packet. How many stickers are packed?",
       "options": [],
-      "answer": "21",
-      "workedSolution": "There are 7 rows with 3 in each row. 7 × 3 = 21.",
+      "answer": "18",
+      "workedSolution": "Multiply the number of groups by the number in each group: 3 × 6 = 18.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -1900,7 +1900,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "21",
+        "canonicalAnswer": "18",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1943,10 +1943,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A rectangular array shows 7 rows and 4 objects in each row. Find the total.",
+      "prompt": "A garden has 9 rows with 2 flowers in each row. How many flowers are there?",
       "options": [],
-      "answer": "28",
-      "workedSolution": "There are 7 rows with 4 in each row. 7 × 4 = 28.",
+      "answer": "18",
+      "workedSolution": "Multiply the number of groups by the number in each group: 9 × 2 = 18.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -1955,7 +1955,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "28",
+        "canonicalAnswer": "18",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1998,10 +1998,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A rectangular array shows 8 rows and 2 objects in each row. Find the total.",
+      "prompt": "A shelf has 3 boxes. Each box contains 6 books. How many books are on the shelf?",
       "options": [],
-      "answer": "16",
-      "workedSolution": "There are 8 rows with 2 in each row. 8 × 2 = 16.",
+      "answer": "18",
+      "workedSolution": "Multiply the number of groups by the number in each group: 3 × 6 = 18.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -2010,7 +2010,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "16",
+        "canonicalAnswer": "18",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2108,10 +2108,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A shop puts 2 marbles into each of 8 identical bags. How many marbles are packed?",
+      "prompt": "There are 4 equal groups with 1 object in each group. How many objects are there altogether?",
       "options": [],
-      "answer": "16",
-      "workedSolution": "Multiply the number of groups by the number in each group: 8 × 2 = 16.",
+      "answer": "4",
+      "workedSolution": "Multiply the number of groups by the number in each group: 4 × 1 = 4.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -2120,7 +2120,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "16",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2163,10 +2163,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A shop puts 3 buttons into each of 8 identical bags. How many buttons are packed?",
+      "prompt": "A classroom sets out 9 trays with 2 pencils on each tray. How many pencils are there altogether?",
       "options": [],
-      "answer": "24",
-      "workedSolution": "Multiply the number of groups by the number in each group: 8 × 3 = 24.",
+      "answer": "18",
+      "workedSolution": "Multiply the number of groups by the number in each group: 9 × 2 = 18.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -2175,7 +2175,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "24",
+        "canonicalAnswer": "18",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2218,10 +2218,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A shop puts 4 shells into each of 8 identical bags. How many shells are packed?",
+      "prompt": "Put 1 block in each of 4 boxes. How many blocks are needed?",
       "options": [],
-      "answer": "32",
-      "workedSolution": "Multiply the number of groups by the number in each group: 8 × 4 = 32.",
+      "answer": "4",
+      "workedSolution": "Multiply the number of groups by the number in each group: 4 × 1 = 4.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -2230,7 +2230,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "32",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2273,10 +2273,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A shop puts 2 picture cards into each of 9 identical bags. How many picture cards are packed?",
+      "prompt": "A model shows 10 equal groups with 1 counter in every group. Find the total number of counters.",
       "options": [],
-      "answer": "18",
-      "workedSolution": "Multiply the number of groups by the number in each group: 9 × 2 = 18.",
+      "answer": "10",
+      "workedSolution": "Multiply the number of groups by the number in each group: 10 × 1 = 10.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -2285,7 +2285,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "18",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3548,10 +3548,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the total for 5 equal groups of 2 marbles.",
+      "prompt": "A classroom sets out 4 trays with 3 pencils on each tray. How many pencils are there altogether?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "There are 5 groups with 2 in each group. Add 2 repeatedly 5 times: 2 + 2 + 2 + 2 + 2 = 10.",
+      "answer": "12",
+      "workedSolution": "Multiply the number of groups by the number in each group: 4 × 3 = 12.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -3560,7 +3560,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "12",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3603,10 +3603,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the total for 5 equal groups of 3 buttons.",
+      "prompt": "Put 2 blocks in each of 2 boxes. How many blocks are needed?",
       "options": [],
-      "answer": "15",
-      "workedSolution": "There are 5 groups with 3 in each group. Add 3 repeatedly 5 times: 3 + 3 + 3 + 3 + 3 = 15.",
+      "answer": "4",
+      "workedSolution": "Multiply the number of groups by the number in each group: 2 × 2 = 4.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -3615,7 +3615,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "15",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3658,10 +3658,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the total for 5 equal groups of 4 shells.",
+      "prompt": "Put 4 blocks in each of 4 boxes. How many blocks are needed?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "There are 5 groups with 4 in each group. Add 4 repeatedly 5 times: 4 + 4 + 4 + 4 + 4 = 20.",
+      "answer": "16",
+      "workedSolution": "Multiply the number of groups by the number in each group: 4 × 4 = 16.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -3670,7 +3670,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "16",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3713,10 +3713,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the total for 6 equal groups of 2 picture cards.",
+      "prompt": "A garden has 2 rows with 2 flowers in each row. How many flowers are there?",
       "options": [],
-      "answer": "12",
-      "workedSolution": "There are 6 groups with 2 in each group. Add 2 repeatedly 6 times: 2 + 2 + 2 + 2 + 2 + 2 = 12.",
+      "answer": "4",
+      "workedSolution": "Multiply the number of groups by the number in each group: 2 × 2 = 4.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -3725,7 +3725,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "12",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3823,23 +3823,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall the multiplication sentence for 6 groups of 2. Choose the matching equation.",
+      "prompt": "A teacher puts 1 block into each of 2 bags. Choose the multiplication sentence.",
       "options": [
         {
           "id": "a",
-          "label": "6 × 2 = 12"
+          "label": "2 × 1 = 2"
         },
         {
           "id": "b",
-          "label": "6 + 2 = 8"
+          "label": "2 × 2 = 4"
         },
         {
           "id": "c",
-          "label": "2 × 7 = 14"
+          "label": "3 × 1 = 3"
         }
       ],
       "answer": "a",
-      "workedSolution": "2 + 2 + 2 + 2 + 2 + 2 has 6 equal addends of 2. This is written as 6 × 2 = 12.",
+      "workedSolution": "2 groups of 1 make 2. The matching multiplication sentence is 2 × 1 = 2.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -3891,23 +3891,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall the multiplication sentence for 6 groups of 3. Choose the matching equation.",
+      "prompt": "A shelf has 2 rows with 10 toys in each row. Which multiplication sentence is correct?",
       "options": [
         {
           "id": "a",
-          "label": "6 × 3 = 18"
+          "label": "2 × 10 = 20"
         },
         {
           "id": "b",
-          "label": "6 + 3 = 9"
+          "label": "2 × 11 = 22"
         },
         {
           "id": "c",
-          "label": "3 × 7 = 21"
+          "label": "3 × 10 = 30"
         }
       ],
       "answer": "a",
-      "workedSolution": "3 + 3 + 3 + 3 + 3 + 3 has 6 equal addends of 3. This is written as 6 × 3 = 18.",
+      "workedSolution": "2 groups of 10 make 20. The matching multiplication sentence is 2 × 10 = 20.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -3959,23 +3959,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall the multiplication sentence for 6 groups of 4. Choose the matching equation.",
+      "prompt": "At the school fair, 4 baskets each hold 3 shells. Which multiplication sentence represents the total?",
       "options": [
         {
           "id": "a",
-          "label": "6 × 4 = 24"
+          "label": "4 × 3 = 12"
         },
         {
           "id": "b",
-          "label": "6 + 4 = 10"
+          "label": "4 × 4 = 16"
         },
         {
           "id": "c",
-          "label": "4 × 7 = 28"
+          "label": "5 × 3 = 15"
         }
       ],
       "answer": "a",
-      "workedSolution": "4 + 4 + 4 + 4 + 4 + 4 has 6 equal addends of 4. This is written as 6 × 4 = 24.",
+      "workedSolution": "4 groups of 3 make 12. The matching multiplication sentence is 4 × 3 = 12.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -4027,23 +4027,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall the multiplication sentence for 7 groups of 2. Choose the matching equation.",
+      "prompt": "At the school fair, 6 baskets each hold 3 shells. Which multiplication sentence represents the total?",
       "options": [
         {
           "id": "a",
-          "label": "7 × 2 = 14"
+          "label": "6 × 3 = 18"
         },
         {
           "id": "b",
-          "label": "7 + 2 = 9"
+          "label": "6 × 4 = 24"
         },
         {
           "id": "c",
-          "label": "2 × 8 = 16"
+          "label": "7 × 3 = 21"
         }
       ],
       "answer": "a",
-      "workedSolution": "2 + 2 + 2 + 2 + 2 + 2 + 2 has 7 equal addends of 2. This is written as 7 × 2 = 14.",
+      "workedSolution": "6 groups of 3 make 18. The matching multiplication sentence is 6 × 3 = 18.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -4163,10 +4163,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A picture array has 7 rows of 2. What is the total number of objects?",
+      "prompt": "There are 2 equal groups with 5 objects in each group. How many objects are there altogether?",
       "options": [],
-      "answer": "14",
-      "workedSolution": "There are 7 rows with 2 in each row. 7 × 2 = 14.",
+      "answer": "10",
+      "workedSolution": "Multiply the number of groups by the number in each group: 2 × 5 = 10.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -4175,7 +4175,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "14",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4218,10 +4218,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A picture array has 7 rows of 3. What is the total number of objects?",
+      "prompt": "5 children each hold 1 card. How many cards are held altogether?",
       "options": [],
-      "answer": "21",
-      "workedSolution": "There are 7 rows with 3 in each row. 7 × 3 = 21.",
+      "answer": "5",
+      "workedSolution": "Multiply the number of groups by the number in each group: 5 × 1 = 5.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -4230,7 +4230,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "21",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4273,10 +4273,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A picture array has 7 rows of 4. What is the total number of objects?",
+      "prompt": "A shelf has 2 boxes. Each box contains 4 books. How many books are on the shelf?",
       "options": [],
-      "answer": "28",
-      "workedSolution": "There are 7 rows with 4 in each row. 7 × 4 = 28.",
+      "answer": "8",
+      "workedSolution": "Multiply the number of groups by the number in each group: 2 × 4 = 8.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -4285,7 +4285,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "28",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4328,10 +4328,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A picture array has 8 rows of 2. What is the total number of objects?",
+      "prompt": "A shop packs 5 packets with 1 sticker in each packet. How many stickers are packed?",
       "options": [],
-      "answer": "16",
-      "workedSolution": "There are 8 rows with 2 in each row. 8 × 2 = 16.",
+      "answer": "5",
+      "workedSolution": "Multiply the number of groups by the number in each group: 5 × 1 = 5.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -4340,7 +4340,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "16",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4438,10 +4438,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, work out the total in 8 equal groups of 2 marbles.",
+      "prompt": "A teacher makes 5 rows of 1 chairs. How many chairs are there?",
       "options": [],
-      "answer": "16",
-      "workedSolution": "Multiply the number of groups by the number in each group: 8 × 2 = 16.",
+      "answer": "5",
+      "workedSolution": "Multiply the number of groups by the number in each group: 5 × 1 = 5.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -4450,7 +4450,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "16",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4493,10 +4493,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, work out the total in 8 equal groups of 3 buttons.",
+      "prompt": "A shop packs 2 packets with 4 stickers in each packet. How many stickers are packed?",
       "options": [],
-      "answer": "24",
-      "workedSolution": "Multiply the number of groups by the number in each group: 8 × 3 = 24.",
+      "answer": "8",
+      "workedSolution": "Multiply the number of groups by the number in each group: 2 × 4 = 8.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -4505,7 +4505,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "24",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4548,10 +4548,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, work out the total in 8 equal groups of 4 shells.",
+      "prompt": "5 children each hold 2 cards. How many cards are held altogether?",
       "options": [],
-      "answer": "32",
-      "workedSolution": "Multiply the number of groups by the number in each group: 8 × 4 = 32.",
+      "answer": "10",
+      "workedSolution": "Multiply the number of groups by the number in each group: 5 × 2 = 10.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -4560,7 +4560,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "32",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4603,10 +4603,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, work out the total in 9 equal groups of 2 picture cards.",
+      "prompt": "A shelf has 2 boxes. Each box contains 5 books. How many books are on the shelf?",
       "options": [],
-      "answer": "18",
-      "workedSolution": "Multiply the number of groups by the number in each group: 9 × 2 = 18.",
+      "answer": "10",
+      "workedSolution": "Multiply the number of groups by the number in each group: 2 × 5 = 10.",
       "hintLadder": {
         "L0": "Check how many equal groups there are.",
         "L1": "Check how many objects are in each group or row.",
@@ -4615,7 +4615,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "18",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [

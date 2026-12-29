@@ -17,7 +17,11 @@
     "firestore:check": "tsx scripts/check-firestore.ts",
     "question-bank:generate-p6": "tsx scripts/generate-p6-question-bank.ts",
     "admin:provision-staging-bootstrap": "tsx scripts/provision-bootstrap-admin.ts",
-    "question-bank:validate-all-drafts": "tsx scripts/validate-question-bank-drafts.ts --scope=all"
+    "question-bank:validate-all-drafts": "tsx scripts/validate-question-bank-drafts.ts --scope=all",
+    "question-bank:repair-p1-duplicates": "tsx scripts/repair-p1-duplicate-stems.ts --apply",
+    "question-bank:repair-p1-duplicates:dry-run": "tsx scripts/repair-p1-duplicate-stems.ts --dry-run",
+    "question-bank:validate-p1-drafts": "tsx scripts/validate-question-bank-drafts.ts --scope=p1",
+    "question-bank:fix-p1-grammar": "tsx scripts/fix-p1-duplicate-repair-grammar.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

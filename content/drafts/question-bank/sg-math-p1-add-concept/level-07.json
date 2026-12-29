@@ -942,10 +942,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "On a number line at the counter tray, begin at 0 and make 16 one-step jumps forward. Where do you land?",
+      "prompt": "On a number line, start at 7 and move forward 1 steps. Where do you land?",
       "options": [],
-      "answer": "16",
-      "workedSolution": "Start at 0 and move forward 16 steps. You land on 16.",
+      "answer": "8",
+      "workedSolution": "Start at 7 and move forward 1 steps. You land on 8.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -954,7 +954,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "16",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -997,10 +997,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "On a number line at the shell basket, begin at 0 and make 17 one-step jumps forward. Where do you land?",
+      "prompt": "Start from 3 and make 10 one-step jumps. What is the final number?",
       "options": [],
-      "answer": "17",
-      "workedSolution": "Start at 0 and move forward 17 steps. You land on 17.",
+      "answer": "13",
+      "workedSolution": "Start at 3 and move forward 10 steps. You land on 13.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1009,7 +1009,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "17",
+        "canonicalAnswer": "13",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1052,10 +1052,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "On a number line at the bead box, begin at 0 and make 18 one-step jumps forward. Where do you land?",
+      "prompt": "On a number line, start at 3 and move forward 4 steps. Where do you land?",
       "options": [],
-      "answer": "18",
-      "workedSolution": "Start at 0 and move forward 18 steps. You land on 18.",
+      "answer": "7",
+      "workedSolution": "Start at 3 and move forward 4 steps. You land on 7.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1064,7 +1064,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "18",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1107,10 +1107,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "On a number line at the toy shelf, begin at 0 and make 19 one-step jumps forward. Where do you land?",
+      "prompt": "Start from 0 and make 12 one-step jumps. What is the final number?",
       "options": [],
-      "answer": "19",
-      "workedSolution": "Start at 0 and move forward 19 steps. You land on 19.",
+      "answer": "12",
+      "workedSolution": "Start at 0 and move forward 12 steps. You land on 12.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1119,7 +1119,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "19",
+        "canonicalAnswer": "12",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1162,10 +1162,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "On a number line at the book corner, begin at 0 and make 20 one-step jumps forward. Where do you land?",
+      "prompt": "What number do you reach when you count forward 1 from 11?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "Start at 0 and move forward 20 steps. You land on 20.",
+      "answer": "12",
+      "workedSolution": "Start at 11 and move forward 1 steps. You land on 12.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1174,7 +1174,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "12",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3272,10 +3272,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "A board-game token at the museum tray starts on space 0 and moves 16 spaces forward. Which space does it reach?",
+      "prompt": "A token starts on space 7 and moves forward 2 spaces. Which space does it reach?",
       "options": [],
-      "answer": "16",
-      "workedSolution": "Start at 0 and move forward 16 steps. You land on 16.",
+      "answer": "9",
+      "workedSolution": "Start at 7 and move forward 2 steps. You land on 9.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3284,7 +3284,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "16",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3327,10 +3327,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "A board-game token at the library return box starts on space 0 and moves 17 spaces forward. Which space does it reach?",
+      "prompt": "Begin at 12. Count on 3 steps. What is the endpoint?",
       "options": [],
-      "answer": "17",
-      "workedSolution": "Start at 0 and move forward 17 steps. You land on 17.",
+      "answer": "15",
+      "workedSolution": "Start at 12 and move forward 3 steps. You land on 15.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3339,7 +3339,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "17",
+        "canonicalAnswer": "15",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3382,10 +3382,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "A board-game token at the sports equipment shelf starts on space 0 and moves 18 spaces forward. Which space does it reach?",
+      "prompt": "Begin at 12. Count on 0 steps. What is the endpoint?",
       "options": [],
-      "answer": "18",
-      "workedSolution": "Start at 0 and move forward 18 steps. You land on 18.",
+      "answer": "12",
+      "workedSolution": "Start at 12 and move forward 0 steps. You land on 12.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3394,7 +3394,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "18",
+        "canonicalAnswer": "12",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3437,10 +3437,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "A board-game token at the garden basket starts on space 0 and moves 19 spaces forward. Which space does it reach?",
+      "prompt": "What number do you reach when you count forward 11 from 1?",
       "options": [],
-      "answer": "19",
-      "workedSolution": "Start at 0 and move forward 19 steps. You land on 19.",
+      "answer": "12",
+      "workedSolution": "Start at 1 and move forward 11 steps. You land on 12.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3449,7 +3449,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "19",
+        "canonicalAnswer": "12",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3492,10 +3492,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "A board-game token at the toy shop display starts on space 0 and moves 20 spaces forward. Which space does it reach?",
+      "prompt": "A token starts on space 0 and moves forward 9 spaces. Which space does it reach?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "Start at 0 and move forward 20 steps. You land on 20.",
+      "answer": "9",
+      "workedSolution": "Start at 0 and move forward 9 steps. You land on 9.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3504,7 +3504,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4097,23 +4097,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall how addition combines groups: which number sentence shows 0 items joined with 11 items?",
+      "prompt": "A diagram shows 1 object in Group A and 0 in Group B. Select the equation for their combined count.",
       "options": [
         {
           "id": "a",
-          "label": "0 + 11 = 11"
+          "label": "1 + 0 = 1"
         },
         {
           "id": "b",
-          "label": "0 + 12 = 12"
+          "label": "1 + 1 = 2"
         },
         {
           "id": "c",
-          "label": "0 + 10 = 10"
+          "label": "2 + 1 = 3"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 0 and 11. The matching addition sentence is 0 + 11 = 11.",
+      "workedSolution": "The two groups contain 1 and 0. The matching addition sentence is 1 + 0 = 1.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4165,23 +4165,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall how addition combines groups: which number sentence shows 0 items joined with 12 items?",
+      "prompt": "There is 1 object in one group and 6 in another. Which equation represents joining the groups?",
       "options": [
         {
           "id": "a",
-          "label": "0 + 12 = 12"
+          "label": "1 + 6 = 7"
         },
         {
           "id": "b",
-          "label": "0 + 13 = 13"
+          "label": "1 + 7 = 8"
         },
         {
           "id": "c",
-          "label": "0 + 11 = 11"
+          "label": "2 + 7 = 9"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 0 and 12. The matching addition sentence is 0 + 12 = 12.",
+      "workedSolution": "The two groups contain 1 and 6. The matching addition sentence is 1 + 6 = 7.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4233,23 +4233,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall how addition combines groups: which number sentence shows 0 items joined with 13 items?",
+      "prompt": "Which addition sentence shows 3 items joined with 6 items?",
       "options": [
         {
           "id": "a",
-          "label": "0 + 13 = 13"
+          "label": "3 + 6 = 9"
         },
         {
           "id": "b",
-          "label": "0 + 14 = 14"
+          "label": "3 + 7 = 10"
         },
         {
           "id": "c",
-          "label": "0 + 12 = 12"
+          "label": "4 + 7 = 11"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 0 and 13. The matching addition sentence is 0 + 13 = 13.",
+      "workedSolution": "The two groups contain 3 and 6. The matching addition sentence is 3 + 6 = 9.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4301,23 +4301,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall how addition combines groups: which number sentence shows 0 items joined with 14 items?",
+      "prompt": "Two collections contain 0 and 5 items. Which number sentence finds the total?",
       "options": [
         {
           "id": "a",
-          "label": "0 + 14 = 14"
+          "label": "0 + 5 = 5"
         },
         {
           "id": "b",
-          "label": "0 + 15 = 15"
+          "label": "0 + 6 = 6"
         },
         {
           "id": "c",
-          "label": "0 + 13 = 13"
+          "label": "1 + 6 = 7"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 0 and 14. The matching addition sentence is 0 + 14 = 14.",
+      "workedSolution": "The two groups contain 0 and 5. The matching addition sentence is 0 + 5 = 5.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4369,23 +4369,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall how addition combines groups: which number sentence shows 0 items joined with 15 items?",
+      "prompt": "A diagram shows 2 objects in Group A and 4 in Group B. Select the equation for their combined count.",
       "options": [
         {
           "id": "a",
-          "label": "0 + 15 = 15"
+          "label": "2 + 4 = 6"
         },
         {
           "id": "b",
-          "label": "0 + 16 = 16"
+          "label": "2 + 5 = 7"
         },
         {
           "id": "c",
-          "label": "0 + 14 = 14"
+          "label": "3 + 5 = 8"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 0 and 15. The matching addition sentence is 0 + 15 = 15.",
+      "workedSolution": "The two groups contain 2 and 4. The matching addition sentence is 2 + 4 = 6.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",

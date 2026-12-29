@@ -879,23 +879,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to make equal shares or equal groups without giving the answer.",
       "format": "single_choice",
-      "prompt": "There are 5 equal groups with 4 in each group. Which multiplication sentence checks that there are 20 objects altogether?",
+      "prompt": "Choose the multiplication fact that represents 3 equal groups containing 3 each.",
       "options": [
         {
           "id": "a",
-          "label": "5 × 4 = 20"
+          "label": "3 × 3 = 9"
         },
         {
           "id": "b",
-          "label": "5 × 5 = 25"
+          "label": "3 × 4 = 12"
         },
         {
           "id": "c",
-          "label": "6 × 4 = 24"
+          "label": "4 × 3 = 12"
         }
       ],
       "answer": "a",
-      "workedSolution": "5 groups with 4 in each make 20: 5 × 4 = 20.",
+      "workedSolution": "3 groups with 3 in each make 9: 3 × 3 = 9.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -947,75 +947,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to make equal shares or equal groups without giving the answer.",
       "format": "single_choice",
-      "prompt": "There are 2 equal groups with 2 in each group. Which multiplication sentence checks that there are 4 objects altogether?",
-      "options": [
-        {
-          "id": "a",
-          "label": "2 × 2 = 4"
-        },
-        {
-          "id": "b",
-          "label": "2 × 3 = 6"
-        },
-        {
-          "id": "c",
-          "label": "3 × 2 = 6"
-        }
-      ],
-      "answer": "a",
-      "workedSolution": "2 groups with 2 in each make 4: 2 × 2 = 4.",
-      "hintLadder": {
-        "L0": "Find the total number of objects and the equal-group condition.",
-        "L1": "Decide whether the number of groups is known or the number in each group is known.",
-        "L2": "Share one at a time or make groups of the stated size.",
-        "L3": "Check that all objects are used and every group is equal."
-      },
-      "evaluator": {
-        "type": "exact_choice",
-        "canonicalAnswer": "a",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "multiplication_check_for_division"
-      ],
-      "representation": "inverse multiplication check",
-      "distinctnessNote": "Checks an equal-sharing/grouping result with multiplication.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 3,
-        "abstraction": 2,
-        "representation": 3,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 3,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-div-share",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Multiplication and Division",
-      "microTopicTitle": "Division as equal sharing and grouping",
-      "officialTopicId": "moe25_p1_wn_3",
-      "officialSyllabusRef": "P1 Whole Numbers 3.1 and 3.4, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 5,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 equal-sharing and grouping level 5: Connects sharing and grouping stories to equal groups and multiplication checks within 20.",
-      "questionId": "draft_p1_divshare_l05_gp_18",
-      "variantFamilyId": "vf_p1_divshare_l05_gp_18",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively to make equal shares or equal groups without giving the answer.",
-      "format": "single_choice",
-      "prompt": "There are 2 equal groups with 3 in each group. Which multiplication sentence checks that there are 6 objects altogether?",
+      "prompt": "A class packs 6 items into 2 bags with 3 in each. Which equation checks the packing?",
       "options": [
         {
           "id": "a",
@@ -1078,28 +1010,96 @@
       "difficultyLevel": 5,
       "studentFacingDifficulty": "Medium",
       "difficultyCalibrationNote": "P1 equal-sharing and grouping level 5: Connects sharing and grouping stories to equal groups and multiplication checks within 20.",
+      "questionId": "draft_p1_divshare_l05_gp_18",
+      "variantFamilyId": "vf_p1_divshare_l05_gp_18",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to make equal shares or equal groups without giving the answer.",
+      "format": "single_choice",
+      "prompt": "There are 3 objects altogether in 3 equal groups. Each group has 1. Select the check.",
+      "options": [
+        {
+          "id": "a",
+          "label": "3 × 1 = 3"
+        },
+        {
+          "id": "b",
+          "label": "3 × 2 = 6"
+        },
+        {
+          "id": "c",
+          "label": "4 × 1 = 4"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "3 groups with 1 in each make 3: 3 × 1 = 3.",
+      "hintLadder": {
+        "L0": "Find the total number of objects and the equal-group condition.",
+        "L1": "Decide whether the number of groups is known or the number in each group is known.",
+        "L2": "Share one at a time or make groups of the stated size.",
+        "L3": "Check that all objects are used and every group is equal."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "multiplication_check_for_division"
+      ],
+      "representation": "inverse multiplication check",
+      "distinctnessNote": "Checks an equal-sharing/grouping result with multiplication.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 2,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-div-share",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Division as equal sharing and grouping",
+      "officialTopicId": "moe25_p1_wn_3",
+      "officialSyllabusRef": "P1 Whole Numbers 3.1 and 3.4, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 5,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 equal-sharing and grouping level 5: Connects sharing and grouping stories to equal groups and multiplication checks within 20.",
       "questionId": "draft_p1_divshare_l05_gp_19",
       "variantFamilyId": "vf_p1_divshare_l05_gp_19",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to make equal shares or equal groups without giving the answer.",
       "format": "single_choice",
-      "prompt": "There are 2 equal groups with 4 in each group. Which multiplication sentence checks that there are 8 objects altogether?",
+      "prompt": "A teacher puts 3 pencils on each of 5 tables. Which multiplication fact gives 15?",
       "options": [
         {
           "id": "a",
-          "label": "2 × 4 = 8"
+          "label": "5 × 3 = 15"
         },
         {
           "id": "b",
-          "label": "2 × 5 = 10"
+          "label": "5 × 4 = 20"
         },
         {
           "id": "c",
-          "label": "3 × 4 = 12"
+          "label": "6 × 3 = 18"
         }
       ],
       "answer": "a",
-      "workedSolution": "2 groups with 4 in each make 8: 2 × 4 = 8.",
+      "workedSolution": "5 groups with 3 in each make 15: 5 × 3 = 15.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -1151,23 +1151,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to make equal shares or equal groups without giving the answer.",
       "format": "single_choice",
-      "prompt": "There are 2 equal groups with 5 in each group. Which multiplication sentence checks that there are 10 objects altogether?",
+      "prompt": "A teacher arranges 6 counters in 3 equal groups. Each group has 2. Which multiplication sentence is correct?",
       "options": [
         {
           "id": "a",
-          "label": "2 × 5 = 10"
+          "label": "3 × 2 = 6"
         },
         {
           "id": "b",
-          "label": "2 × 6 = 12"
+          "label": "3 × 3 = 9"
         },
         {
           "id": "c",
-          "label": "3 × 5 = 15"
+          "label": "4 × 2 = 8"
         }
       ],
       "answer": "a",
-      "workedSolution": "2 groups with 5 in each make 10: 2 × 5 = 10.",
+      "workedSolution": "3 groups with 2 in each make 6: 3 × 2 = 6.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -1219,65 +1219,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "9 counters are shared equally among 3 groups. How many counters are in each group?",
-      "options": [],
-      "answer": "3",
-      "workedSolution": "Share the 9 objects into 3 equal groups. Each group receives 3, because 3 groups of 3 make 9.",
-      "hintLadder": {
-        "L0": "Find the total number of objects and the equal-group condition.",
-        "L1": "Decide whether the number of groups is known or the number in each group is known.",
-        "L2": "Share one at a time or make groups of the stated size.",
-        "L3": "Check that all objects are used and every group is equal."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "equal_sharing"
-      ],
-      "representation": "sharing model",
-      "distinctnessNote": "Finds the number in each share when the number of groups is known.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 3,
-        "abstraction": 2,
-        "representation": 3,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 3,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-div-share",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Multiplication and Division",
-      "microTopicTitle": "Division as equal sharing and grouping",
-      "officialTopicId": "moe25_p1_wn_3",
-      "officialSyllabusRef": "P1 Whole Numbers 3.1 and 3.4, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 5,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 equal-sharing and grouping level 5: Connects sharing and grouping stories to equal groups and multiplication checks within 20.",
-      "questionId": "draft_p1_divshare_l05_ic_02",
-      "variantFamilyId": "vf_p1_divshare_l05_ic_02",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "12 counters are shared equally among 3 groups. How many counters are in each group?",
+      "prompt": "Divide 16 shells equally between 4 bags. How many shells are in each bag?",
       "options": [],
       "answer": "4",
-      "workedSolution": "Share the 12 objects into 3 equal groups. Each group receives 4, because 3 groups of 4 make 12.",
+      "workedSolution": "Share 16 objects equally among 4 groups. Each group receives 4, because 4 groups of 4 make 16.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -1324,15 +1269,15 @@
       "difficultyLevel": 5,
       "studentFacingDifficulty": "Medium",
       "difficultyCalibrationNote": "P1 equal-sharing and grouping level 5: Connects sharing and grouping stories to equal groups and multiplication checks within 20.",
-      "questionId": "draft_p1_divshare_l05_ic_03",
-      "variantFamilyId": "vf_p1_divshare_l05_ic_03",
+      "questionId": "draft_p1_divshare_l05_ic_02",
+      "variantFamilyId": "vf_p1_divshare_l05_ic_02",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "15 counters are shared equally among 3 groups. How many counters are in each group?",
+      "prompt": "A teacher shares 4 pencils equally among 2 tables. How many pencils does each table get?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Share the 15 objects into 3 equal groups. Each group receives 5, because 3 groups of 5 make 15.",
+      "answer": "2",
+      "workedSolution": "Share 4 objects equally among 2 groups. Each group receives 2, because 2 groups of 2 make 4.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -1341,7 +1286,62 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "2",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equal_sharing"
+      ],
+      "representation": "sharing model",
+      "distinctnessNote": "Finds the number in each share when the number of groups is known.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 2,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-div-share",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Division as equal sharing and grouping",
+      "officialTopicId": "moe25_p1_wn_3",
+      "officialSyllabusRef": "P1 Whole Numbers 3.1 and 3.4, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 5,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 equal-sharing and grouping level 5: Connects sharing and grouping stories to equal groups and multiplication checks within 20.",
+      "questionId": "draft_p1_divshare_l05_ic_03",
+      "variantFamilyId": "vf_p1_divshare_l05_ic_03",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "There are 20 stickers for 5 children. If shared equally, how many stickers does each child receive?",
+      "options": [],
+      "answer": "4",
+      "workedSolution": "Share 20 objects equally among 5 groups. Each group receives 4, because 5 groups of 4 make 20.",
+      "hintLadder": {
+        "L0": "Find the total number of objects and the equal-group condition.",
+        "L1": "Decide whether the number of groups is known or the number in each group is known.",
+        "L2": "Share one at a time or make groups of the stated size.",
+        "L3": "Check that all objects are used and every group is equal."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1384,10 +1384,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "8 counters are shared equally among 4 groups. How many counters are in each group?",
+      "prompt": "Divide 9 shells equally between 3 bags. How many shells are in each bag?",
       "options": [],
-      "answer": "2",
-      "workedSolution": "Share the 8 objects into 4 equal groups. Each group receives 2, because 4 groups of 2 make 8.",
+      "answer": "3",
+      "workedSolution": "Share 9 objects equally among 3 groups. Each group receives 3, because 3 groups of 3 make 9.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -1396,7 +1396,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1494,10 +1494,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "8 objects are arranged in equal groups of 2. How many groups are there?",
+      "prompt": "There are 10 blocks. Put 2 blocks in each group. How many groups are there?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Make groups of 2 from the 8 objects. You can make 4 groups, because 4 groups of 2 make 8.",
+      "answer": "5",
+      "workedSolution": "Make groups of 2 from the 10 objects. You can make 5 groups, because 5 groups of 2 make 10.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -1506,7 +1506,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1549,10 +1549,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "12 objects are arranged in equal groups of 3. How many groups are there?",
+      "prompt": "A class has 18 cards. Each set contains 2 cards. How many sets can the class make?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Make groups of 3 from the 12 objects. You can make 4 groups, because 4 groups of 3 make 12.",
+      "answer": "9",
+      "workedSolution": "Make groups of 2 from the 18 objects. You can make 9 groups, because 9 groups of 2 make 18.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -1561,7 +1561,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1604,10 +1604,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "16 objects are arranged in equal groups of 4. How many groups are there?",
+      "prompt": "6 toy cars are parked with 3 cars in each row. How many rows are needed?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Make groups of 4 from the 16 objects. You can make 4 groups, because 4 groups of 4 make 16.",
+      "answer": "2",
+      "workedSolution": "Make groups of 3 from the 6 objects. You can make 2 groups, because 2 groups of 3 make 6.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -1616,7 +1616,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1659,10 +1659,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "20 objects are arranged in equal groups of 5. How many groups are there?",
+      "prompt": "A tray has 8 shells. Each group uses 4 shells. How many groups can be formed?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Make groups of 5 from the 20 objects. You can make 4 groups, because 4 groups of 5 make 20.",
+      "answer": "2",
+      "workedSolution": "Make groups of 4 from the 8 objects. You can make 2 groups, because 2 groups of 4 make 8.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -1671,7 +1671,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1714,10 +1714,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "10 objects are arranged in equal groups of 2. How many groups are there?",
+      "prompt": "A class has 6 cards. Each set contains 3 cards. How many sets can the class make?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Make groups of 2 from the 10 objects. You can make 5 groups, because 5 groups of 2 make 10.",
+      "answer": "2",
+      "workedSolution": "Make groups of 3 from the 6 objects. You can make 2 groups, because 2 groups of 3 make 6.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -1726,7 +1726,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1824,10 +1824,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A class packs 10 items into bags of 2. Find the number of bags.",
+      "prompt": "Make equal groups of 5 from 15 objects. How many groups can be made?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "10 arranged in groups of 2 gives 5 groups.",
+      "answer": "3",
+      "workedSolution": "Make groups of 5 from the 15 objects. You can make 3 groups, because 3 groups of 5 make 15.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -1836,7 +1836,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1879,10 +1879,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A class has 15 items to share equally among 5 pupils. Find the number each pupil gets.",
+      "prompt": "16 counters are shared equally among 4 children. How many counters does each child get?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "15 shared among 5 equal groups gives 3 in each group.",
+      "answer": "4",
+      "workedSolution": "Share 16 objects equally among 4 groups. Each group receives 4, because 4 groups of 4 make 16.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -1891,7 +1891,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1989,10 +1989,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A class has 4 items to share equally among 2 pupils. Find the number each pupil gets.",
+      "prompt": "A teacher shares 16 pencils equally among 2 tables. How many pencils does each table get?",
       "options": [],
-      "answer": "2",
-      "workedSolution": "4 shared among 2 equal groups gives 2 in each group.",
+      "answer": "8",
+      "workedSolution": "Share 16 objects equally among 2 groups. Each group receives 8, because 2 groups of 8 make 16.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -2001,7 +2001,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2044,23 +2044,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which multiplication sentence checks that 20 objects can be shared equally among 5 groups with 4 in each?",
+      "prompt": "A pupil makes 5 equal groups of 1 counter. Which equation checks the number of counters?",
       "options": [
         {
           "id": "a",
-          "label": "5 × 4 = 20"
+          "label": "5 × 1 = 5"
         },
         {
           "id": "b",
-          "label": "5 × 5 = 25"
+          "label": "5 × 2 = 10"
         },
         {
           "id": "c",
-          "label": "6 × 4 = 24"
+          "label": "6 × 1 = 6"
         }
       ],
       "answer": "a",
-      "workedSolution": "5 groups with 4 in each make 20: 5 × 4 = 20.",
+      "workedSolution": "5 groups with 1 in each make 5: 5 × 1 = 5.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -2112,23 +2112,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which multiplication sentence checks that 4 objects can be shared equally among 2 groups with 2 in each?",
+      "prompt": "There are 2 equal groups with 5 in each group. Which multiplication sentence checks the total of 10?",
       "options": [
         {
           "id": "a",
-          "label": "2 × 2 = 4"
+          "label": "2 × 5 = 10"
         },
         {
           "id": "b",
-          "label": "2 × 3 = 6"
+          "label": "2 × 6 = 12"
         },
         {
           "id": "c",
-          "label": "3 × 2 = 6"
+          "label": "3 × 5 = 15"
         }
       ],
       "answer": "a",
-      "workedSolution": "2 groups with 2 in each make 4: 2 × 2 = 4.",
+      "workedSolution": "2 groups with 5 in each make 10: 2 × 5 = 10.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -2180,75 +2180,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which multiplication sentence checks that 6 objects can be shared equally among 2 groups with 3 in each?",
-      "options": [
-        {
-          "id": "a",
-          "label": "2 × 3 = 6"
-        },
-        {
-          "id": "b",
-          "label": "2 × 4 = 8"
-        },
-        {
-          "id": "c",
-          "label": "3 × 3 = 9"
-        }
-      ],
-      "answer": "a",
-      "workedSolution": "2 groups with 3 in each make 6: 2 × 3 = 6.",
-      "hintLadder": {
-        "L0": "Find the total number of objects and the equal-group condition.",
-        "L1": "Decide whether the number of groups is known or the number in each group is known.",
-        "L2": "Share one at a time or make groups of the stated size.",
-        "L3": "Check that all objects are used and every group is equal."
-      },
-      "evaluator": {
-        "type": "exact_choice",
-        "canonicalAnswer": "a",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "multiplication_check_for_division"
-      ],
-      "representation": "inverse multiplication check",
-      "distinctnessNote": "Checks an equal-sharing/grouping result with multiplication.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 3,
-        "abstraction": 2,
-        "representation": 3,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 3,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-div-share",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Multiplication and Division",
-      "microTopicTitle": "Division as equal sharing and grouping",
-      "officialTopicId": "moe25_p1_wn_3",
-      "officialSyllabusRef": "P1 Whole Numbers 3.1 and 3.4, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 5,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 equal-sharing and grouping level 5: Connects sharing and grouping stories to equal groups and multiplication checks within 20.",
-      "questionId": "draft_p1_divshare_l05_ic_19",
-      "variantFamilyId": "vf_p1_divshare_l05_ic_19",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "single_choice",
-      "prompt": "Which multiplication sentence checks that 8 objects can be shared equally among 2 groups with 4 in each?",
+      "prompt": "Choose the multiplication fact that represents 2 equal groups containing 4 each.",
       "options": [
         {
           "id": "a",
@@ -2311,28 +2243,96 @@
       "difficultyLevel": 5,
       "studentFacingDifficulty": "Medium",
       "difficultyCalibrationNote": "P1 equal-sharing and grouping level 5: Connects sharing and grouping stories to equal groups and multiplication checks within 20.",
+      "questionId": "draft_p1_divshare_l05_ic_19",
+      "variantFamilyId": "vf_p1_divshare_l05_ic_19",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "single_choice",
+      "prompt": "At a class activity, 3 teams receive 5 cards each. Which equation shows the total of 15 cards?",
+      "options": [
+        {
+          "id": "a",
+          "label": "3 × 5 = 15"
+        },
+        {
+          "id": "b",
+          "label": "3 × 6 = 18"
+        },
+        {
+          "id": "c",
+          "label": "4 × 5 = 20"
+        }
+      ],
+      "answer": "a",
+      "workedSolution": "3 groups with 5 in each make 15: 3 × 5 = 15.",
+      "hintLadder": {
+        "L0": "Find the total number of objects and the equal-group condition.",
+        "L1": "Decide whether the number of groups is known or the number in each group is known.",
+        "L2": "Share one at a time or make groups of the stated size.",
+        "L3": "Check that all objects are used and every group is equal."
+      },
+      "evaluator": {
+        "type": "exact_choice",
+        "canonicalAnswer": "a",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "multiplication_check_for_division"
+      ],
+      "representation": "inverse multiplication check",
+      "distinctnessNote": "Checks an equal-sharing/grouping result with multiplication.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 2,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-div-share",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Division as equal sharing and grouping",
+      "officialTopicId": "moe25_p1_wn_3",
+      "officialSyllabusRef": "P1 Whole Numbers 3.1 and 3.4, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 5,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 equal-sharing and grouping level 5: Connects sharing and grouping stories to equal groups and multiplication checks within 20.",
       "questionId": "draft_p1_divshare_l05_ic_20",
       "variantFamilyId": "vf_p1_divshare_l05_ic_20",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Which multiplication sentence checks that 10 objects can be shared equally among 2 groups with 5 in each?",
+      "prompt": "For a maths game, 4 players each collect 4 tokens. Which equation shows the total 16?",
       "options": [
         {
           "id": "a",
-          "label": "2 × 5 = 10"
+          "label": "4 × 4 = 16"
         },
         {
           "id": "b",
-          "label": "2 × 6 = 12"
+          "label": "4 × 5 = 20"
         },
         {
           "id": "c",
-          "label": "3 × 5 = 15"
+          "label": "5 × 4 = 20"
         }
       ],
       "answer": "a",
-      "workedSolution": "2 groups with 5 in each make 10: 2 × 5 = 10.",
+      "workedSolution": "4 groups with 4 in each make 16: 4 × 4 = 16.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -3549,10 +3549,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the equal share when 9 books are shared among 3 groups.",
+      "prompt": "3 counters are shared equally among 3 children. How many counters does each child get?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Share the 9 objects into 3 equal groups. Each group receives 3, because 3 groups of 3 make 9.",
+      "answer": "1",
+      "workedSolution": "Share 3 objects equally among 3 groups. Each group receives 1, because 3 groups of 1 make 3.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -3561,7 +3561,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "1",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3604,65 +3604,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the equal share when 12 flowers are shared among 3 groups.",
-      "options": [],
-      "answer": "4",
-      "workedSolution": "Share the 12 objects into 3 equal groups. Each group receives 4, because 3 groups of 4 make 12.",
-      "hintLadder": {
-        "L0": "Find the total number of objects and the equal-group condition.",
-        "L1": "Decide whether the number of groups is known or the number in each group is known.",
-        "L2": "Share one at a time or make groups of the stated size.",
-        "L3": "Check that all objects are used and every group is equal."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "equal_sharing"
-      ],
-      "representation": "sharing model",
-      "distinctnessNote": "Finds the number in each share when the number of groups is known.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 3,
-        "abstraction": 2,
-        "representation": 3,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 3,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-div-share",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Multiplication and Division",
-      "microTopicTitle": "Division as equal sharing and grouping",
-      "officialTopicId": "moe25_p1_wn_3",
-      "officialSyllabusRef": "P1 Whole Numbers 3.1 and 3.4, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 5,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 equal-sharing and grouping level 5: Connects sharing and grouping stories to equal groups and multiplication checks within 20.",
-      "questionId": "draft_p1_divshare_l05_rc_03",
-      "variantFamilyId": "vf_p1_divshare_l05_rc_03",
-      "purpose": "retention_check",
-      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Recall the equal share when 15 blocks are shared among 3 groups.",
+      "prompt": "Share 10 counters equally among 2 groups. How many counters go in each group?",
       "options": [],
       "answer": "5",
-      "workedSolution": "Share the 15 objects into 3 equal groups. Each group receives 5, because 3 groups of 5 make 15.",
+      "workedSolution": "Share 10 objects equally among 2 groups. Each group receives 5, because 2 groups of 5 make 10.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -3709,15 +3654,15 @@
       "difficultyLevel": 5,
       "studentFacingDifficulty": "Medium",
       "difficultyCalibrationNote": "P1 equal-sharing and grouping level 5: Connects sharing and grouping stories to equal groups and multiplication checks within 20.",
-      "questionId": "draft_p1_divshare_l05_rc_04",
-      "variantFamilyId": "vf_p1_divshare_l05_rc_04",
+      "questionId": "draft_p1_divshare_l05_rc_03",
+      "variantFamilyId": "vf_p1_divshare_l05_rc_03",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the equal share when 8 stickers are shared among 4 groups.",
+      "prompt": "A teacher shares 12 pencils equally among 2 tables. How many pencils does each table get?",
       "options": [],
-      "answer": "2",
-      "workedSolution": "Share the 8 objects into 4 equal groups. Each group receives 2, because 4 groups of 2 make 8.",
+      "answer": "6",
+      "workedSolution": "Share 12 objects equally among 2 groups. Each group receives 6, because 2 groups of 6 make 12.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -3726,7 +3671,62 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "equal_sharing"
+      ],
+      "representation": "sharing model",
+      "distinctnessNote": "Finds the number in each share when the number of groups is known.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 2,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-div-share",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Division as equal sharing and grouping",
+      "officialTopicId": "moe25_p1_wn_3",
+      "officialSyllabusRef": "P1 Whole Numbers 3.1 and 3.4, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 5,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 equal-sharing and grouping level 5: Connects sharing and grouping stories to equal groups and multiplication checks within 20.",
+      "questionId": "draft_p1_divshare_l05_rc_04",
+      "variantFamilyId": "vf_p1_divshare_l05_rc_04",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Share 12 counters equally among 4 groups. How many counters go in each group?",
+      "options": [],
+      "answer": "3",
+      "workedSolution": "Share 12 objects equally among 4 groups. Each group receives 3, because 4 groups of 3 make 12.",
+      "hintLadder": {
+        "L0": "Find the total number of objects and the equal-group condition.",
+        "L1": "Decide whether the number of groups is known or the number in each group is known.",
+        "L2": "Share one at a time or make groups of the stated size.",
+        "L3": "Check that all objects are used and every group is equal."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3824,10 +3824,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how many groups of 2 can be made from 8 books.",
+      "prompt": "Put 16 pencils into bundles of 2. How many bundles can be made?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Make groups of 2 from the 8 objects. You can make 4 groups, because 4 groups of 2 make 8.",
+      "answer": "8",
+      "workedSolution": "Make groups of 2 from the 16 objects. You can make 8 groups, because 8 groups of 2 make 16.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -3836,7 +3836,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3879,10 +3879,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how many groups of 3 can be made from 12 flowers.",
+      "prompt": "6 toy cars are parked with 2 cars in each row. How many rows are needed?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Make groups of 3 from the 12 objects. You can make 4 groups, because 4 groups of 3 make 12.",
+      "answer": "3",
+      "workedSolution": "Make groups of 2 from the 6 objects. You can make 3 groups, because 3 groups of 2 make 6.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -3891,7 +3891,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3934,10 +3934,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how many groups of 4 can be made from 16 blocks.",
+      "prompt": "There are 4 blocks. Put 2 blocks in each group. How many groups are there?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Make groups of 4 from the 16 objects. You can make 4 groups, because 4 groups of 4 make 16.",
+      "answer": "2",
+      "workedSolution": "Make groups of 2 from the 4 objects. You can make 2 groups, because 2 groups of 2 make 4.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -3946,7 +3946,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3989,10 +3989,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how many groups of 5 can be made from 20 stickers.",
+      "prompt": "Pack 20 stickers with 4 stickers in each pack. How many packs are filled?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Make groups of 5 from the 20 objects. You can make 4 groups, because 4 groups of 5 make 20.",
+      "answer": "5",
+      "workedSolution": "Make groups of 4 from the 20 objects. You can make 5 groups, because 5 groups of 4 make 20.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -4001,7 +4001,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4154,10 +4154,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, make groups of 2 from 10 objects. How many groups can be made?",
+      "prompt": "Put 12 pencils into bundles of 3. How many bundles can be made?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "10 arranged in groups of 2 gives 5 groups.",
+      "answer": "4",
+      "workedSolution": "Make groups of 3 from the 12 objects. You can make 4 groups, because 4 groups of 3 make 12.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -4166,7 +4166,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4209,10 +4209,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, share 15 objects equally among 5 groups. How many objects are in each group?",
+      "prompt": "There are 6 stickers for 3 children. If shared equally, how many stickers does each child receive?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "15 shared among 5 equal groups gives 3 in each group.",
+      "answer": "2",
+      "workedSolution": "Share 6 objects equally among 3 groups. Each group receives 2, because 3 groups of 2 make 6.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -4221,7 +4221,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4319,10 +4319,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, share 4 objects equally among 2 groups. How many objects are in each group?",
+      "prompt": "15 counters are shared equally among 5 children. How many counters does each child get?",
       "options": [],
-      "answer": "2",
-      "workedSolution": "4 shared among 2 equal groups gives 2 in each group.",
+      "answer": "3",
+      "workedSolution": "Share 15 objects equally among 5 groups. Each group receives 3, because 5 groups of 3 make 15.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -4331,7 +4331,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4374,23 +4374,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall the equal-group check: 5 groups of 4 make 20. Choose the matching multiplication sentence.",
+      "prompt": "A tray holds 3 groups of 3 shells. Which multiplication sentence shows all 9 shells?",
       "options": [
         {
           "id": "a",
-          "label": "5 × 4 = 20"
+          "label": "3 × 3 = 9"
         },
         {
           "id": "b",
-          "label": "5 × 5 = 25"
+          "label": "3 × 4 = 12"
         },
         {
           "id": "c",
-          "label": "6 × 4 = 24"
+          "label": "4 × 3 = 12"
         }
       ],
       "answer": "a",
-      "workedSolution": "5 groups with 4 in each make 20: 5 × 4 = 20.",
+      "workedSolution": "3 groups with 3 in each make 9: 3 × 3 = 9.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -4442,23 +4442,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall the equal-group check: 2 groups of 2 make 4. Choose the matching multiplication sentence.",
+      "prompt": "There are 2 equal groups with 3 in each group. Which multiplication sentence checks the total of 6?",
       "options": [
         {
           "id": "a",
-          "label": "2 × 2 = 4"
-        },
-        {
-          "id": "b",
           "label": "2 × 3 = 6"
         },
         {
+          "id": "b",
+          "label": "2 × 4 = 8"
+        },
+        {
           "id": "c",
-          "label": "3 × 2 = 6"
+          "label": "3 × 3 = 9"
         }
       ],
       "answer": "a",
-      "workedSolution": "2 groups with 2 in each make 4: 2 × 2 = 4.",
+      "workedSolution": "2 groups with 3 in each make 6: 2 × 3 = 6.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -4510,7 +4510,7 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall the equal-group check: 2 groups of 3 make 6. Choose the matching multiplication sentence.",
+      "prompt": "Which equation proves that 2 groups of 3 contain 6 objects?",
       "options": [
         {
           "id": "a",
@@ -4578,23 +4578,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall the equal-group check: 2 groups of 4 make 8. Choose the matching multiplication sentence.",
+      "prompt": "A garden has 4 rows of 3 plants. Which equation checks the total number of 12 plants?",
       "options": [
         {
           "id": "a",
-          "label": "2 × 4 = 8"
+          "label": "4 × 3 = 12"
         },
         {
           "id": "b",
-          "label": "2 × 5 = 10"
+          "label": "4 × 4 = 16"
         },
         {
           "id": "c",
-          "label": "3 × 4 = 12"
+          "label": "5 × 3 = 15"
         }
       ],
       "answer": "a",
-      "workedSolution": "2 groups with 4 in each make 8: 2 × 4 = 8.",
+      "workedSolution": "4 groups with 3 in each make 12: 4 × 3 = 12.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",
@@ -4646,23 +4646,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall the equal-group check: 2 groups of 5 make 10. Choose the matching multiplication sentence.",
+      "prompt": "A pupil makes 2 equal groups of 3 counters. Which equation checks the number of counters?",
       "options": [
         {
           "id": "a",
-          "label": "2 × 5 = 10"
+          "label": "2 × 3 = 6"
         },
         {
           "id": "b",
-          "label": "2 × 6 = 12"
+          "label": "2 × 4 = 8"
         },
         {
           "id": "c",
-          "label": "3 × 5 = 15"
+          "label": "3 × 3 = 9"
         }
       ],
       "answer": "a",
-      "workedSolution": "2 groups with 5 in each make 10: 2 × 5 = 10.",
+      "workedSolution": "2 groups with 3 in each make 6: 2 × 3 = 6.",
       "hintLadder": {
         "L0": "Find the total number of objects and the equal-group condition.",
         "L1": "Decide whether the number of groups is known or the number in each group is known.",

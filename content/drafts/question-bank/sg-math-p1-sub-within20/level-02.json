@@ -53,10 +53,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "Start at 1 and count back 0 steps at the counter mat. What number do you reach?",
+      "prompt": "Find the missing number: 9 − __ = 3.",
       "options": [],
-      "answer": "1",
-      "workedSolution": "Start at 1 and count back 0: 1 − 0 = 1.",
+      "answer": "6",
+      "workedSolution": "The missing number is 6, because 9 − 6 = 3.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -65,7 +65,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -108,10 +108,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "Start at 1 and count back 1 step at the number-card table. What number do you reach?",
+      "prompt": "What number must be added to 1 to make 7?",
       "options": [],
-      "answer": "0",
-      "workedSolution": "Start at 1 and count back 1: 1 − 1 = 0.",
+      "answer": "6",
+      "workedSolution": "The missing number is 6, because 7 − 6 = 1.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -120,7 +120,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "0",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -163,10 +163,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "Start at 2 and count back 0 steps at the bead tray. What number do you reach?",
+      "prompt": "There are 5 counters. 1 counter remains after some are taken away. How many were removed?",
       "options": [],
-      "answer": "2",
-      "workedSolution": "Start at 2 and count back 0: 2 − 0 = 2.",
+      "answer": "4",
+      "workedSolution": "The missing number is 4, because 5 − 4 = 1.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -175,7 +175,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -218,10 +218,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "Start at 2 and count back 1 step at the classroom board. What number do you reach?",
+      "prompt": "There are 2 counters. 0 counters remain after some are taken away. How many were removed?",
       "options": [],
-      "answer": "1",
-      "workedSolution": "Start at 2 and count back 1: 2 − 1 = 1.",
+      "answer": "2",
+      "workedSolution": "The missing number is 2, because 2 − 2 = 0.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -230,7 +230,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -273,10 +273,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "Start at 2 and count back 2 steps at the game station. What number do you reach?",
+      "prompt": "What number must be added to 5 to make 9?",
       "options": [],
-      "answer": "0",
-      "workedSolution": "Start at 2 and count back 2: 2 − 2 = 0.",
+      "answer": "4",
+      "workedSolution": "The missing number is 4, because 9 − 4 = 5.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -285,7 +285,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "0",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -328,10 +328,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "Use the related addition fact to work out 3 − 0.",
+      "prompt": "Complete the related addition sentence: __ + 5 = 7.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Think of 0 + 3 = 3. Therefore 3 − 0 = 3.",
+      "answer": "2",
+      "workedSolution": "The missing number is 2, because 7 − 2 = 5.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -340,7 +340,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -383,10 +383,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "Use the related addition fact to work out 3 − 1.",
+      "prompt": "Complete the related addition sentence: __ + 2 = 5.",
       "options": [],
-      "answer": "2",
-      "workedSolution": "Think of 1 + 2 = 3. Therefore 3 − 1 = 2.",
+      "answer": "3",
+      "workedSolution": "The missing number is 3, because 5 − 3 = 2.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -395,7 +395,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -438,10 +438,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "Use the related addition fact to work out 3 − 2.",
+      "prompt": "A basket has 10 apples. 3 apples are left. How many apples were taken?",
       "options": [],
-      "answer": "1",
-      "workedSolution": "Think of 2 + 1 = 3. Therefore 3 − 2 = 1.",
+      "answer": "7",
+      "workedSolution": "The missing number is 7, because 10 − 7 = 3.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -450,7 +450,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -493,10 +493,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "Use the related addition fact to work out 3 − 3.",
+      "prompt": "Find the missing number: 8 − __ = 5.",
       "options": [],
-      "answer": "0",
-      "workedSolution": "Think of 3 + 0 = 3. Therefore 3 − 3 = 0.",
+      "answer": "3",
+      "workedSolution": "The missing number is 3, because 8 − 3 = 5.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -505,7 +505,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "0",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -548,10 +548,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "Use the related addition fact to work out 4 − 0.",
+      "prompt": "Find the missing number: 7 − __ = 0.",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Think of 0 + 4 = 4. Therefore 4 − 0 = 4.",
+      "answer": "7",
+      "workedSolution": "The missing number is 7, because 7 − 7 = 0.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -560,7 +560,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -603,65 +603,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "Count up from 1 to 4. How many steps are needed?",
-      "options": [],
-      "answer": "3",
-      "workedSolution": "Count on from 1 to 4. The difference is 4 − 1 = 3.",
-      "hintLadder": {
-        "L0": "Identify the starting number and the amount or distance being removed.",
-        "L1": "Think about counting back, counting up or using a related addition fact.",
-        "L2": "Use a number line or a known fact to work out the difference.",
-        "L3": "Check that your answer makes the subtraction or related addition sentence true."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "count_up_difference"
-      ],
-      "representation": "forward number line",
-      "distinctnessNote": "Uses count-up to find the difference.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sub-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental subtraction within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 2,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
-      "questionId": "draft_p1_sub20_l02_gp_12",
-      "variantFamilyId": "vf_p1_sub20_l02_gp_12",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
-      "format": "numeric_input",
-      "prompt": "Count up from 2 to 4. How many steps are needed?",
+      "prompt": "A number line starts at 8. The endpoint is 6. How many steps were moved back?",
       "options": [],
       "answer": "2",
-      "workedSolution": "Count on from 2 to 4. The difference is 4 − 2 = 2.",
+      "workedSolution": "The missing number is 2, because 8 − 2 = 6.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -708,15 +653,15 @@
       "difficultyLevel": 2,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
-      "questionId": "draft_p1_sub20_l02_gp_13",
-      "variantFamilyId": "vf_p1_sub20_l02_gp_13",
+      "questionId": "draft_p1_sub20_l02_gp_12",
+      "variantFamilyId": "vf_p1_sub20_l02_gp_12",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "Count up from 3 to 4. How many steps are needed?",
+      "prompt": "Complete the related addition sentence: __ + 4 = 10.",
       "options": [],
-      "answer": "1",
-      "workedSolution": "Count on from 3 to 4. The difference is 4 − 3 = 1.",
+      "answer": "6",
+      "workedSolution": "The missing number is 6, because 10 − 6 = 4.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -725,7 +670,62 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_up_difference"
+      ],
+      "representation": "forward number line",
+      "distinctnessNote": "Uses count-up to find the difference.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sub-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental subtraction within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
+      "questionId": "draft_p1_sub20_l02_gp_13",
+      "variantFamilyId": "vf_p1_sub20_l02_gp_13",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "A number line starts at 4. The endpoint is 2. How many steps were moved back?",
+      "options": [],
+      "answer": "2",
+      "workedSolution": "The missing number is 2, because 4 − 2 = 2.",
+      "hintLadder": {
+        "L0": "Identify the starting number and the amount or distance being removed.",
+        "L1": "Think about counting back, counting up or using a related addition fact.",
+        "L2": "Use a number line or a known fact to work out the difference.",
+        "L3": "Check that your answer makes the subtraction or related addition sentence true."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -768,10 +768,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "Count up from 4 to 4. How many steps are needed?",
+      "prompt": "A basket has 6 apples. 2 apples are left. How many apples were taken?",
       "options": [],
-      "answer": "0",
-      "workedSolution": "Count on from 4 to 4. The difference is 4 − 4 = 0.",
+      "answer": "4",
+      "workedSolution": "The missing number is 4, because 6 − 4 = 2.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -780,7 +780,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "0",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -823,10 +823,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "Count up from 0 to 5. How many steps are needed?",
+      "prompt": "A number line starts at 8. The endpoint is 2. How many steps were moved back?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Count on from 0 to 5. The difference is 5 − 0 = 5.",
+      "answer": "6",
+      "workedSolution": "The missing number is 6, because 8 − 6 = 2.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -835,7 +835,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -878,7 +878,117 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "Complete the number sentence: 5 − □ = 4.",
+      "prompt": "Count up from 1 to 10. How many steps are needed?",
+      "options": [],
+      "answer": "9",
+      "workedSolution": "The missing number is 9, because 10 − 9 = 1.",
+      "hintLadder": {
+        "L0": "Identify the starting number and the amount or distance being removed.",
+        "L1": "Think about counting back, counting up or using a related addition fact.",
+        "L2": "Use a number line or a known fact to work out the difference.",
+        "L3": "Check that your answer makes the subtraction or related addition sentence true."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "9",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "missing_number_subtraction_fact"
+      ],
+      "representation": "missing-number equation",
+      "distinctnessNote": "Finds an unknown number using a related subtraction or addition sentence.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sub-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental subtraction within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
+      "questionId": "draft_p1_sub20_l02_gp_17",
+      "variantFamilyId": "vf_p1_sub20_l02_gp_17",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "What number must be added to 2 to make 3?",
+      "options": [],
+      "answer": "1",
+      "workedSolution": "The missing number is 1, because 3 − 1 = 2.",
+      "hintLadder": {
+        "L0": "Identify the starting number and the amount or distance being removed.",
+        "L1": "Think about counting back, counting up or using a related addition fact.",
+        "L2": "Use a number line or a known fact to work out the difference.",
+        "L3": "Check that your answer makes the subtraction or related addition sentence true."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "1",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "missing_number_subtraction_fact"
+      ],
+      "representation": "missing-number equation",
+      "distinctnessNote": "Finds an unknown number using a related subtraction or addition sentence.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sub-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental subtraction within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
+      "questionId": "draft_p1_sub20_l02_gp_18",
+      "variantFamilyId": "vf_p1_sub20_l02_gp_18",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
+      "format": "numeric_input",
+      "prompt": "Complete the related addition sentence: __ + 4 = 5.",
       "options": [],
       "answer": "1",
       "workedSolution": "The missing number is 1, because 5 − 1 = 4.",
@@ -928,125 +1038,15 @@
       "difficultyLevel": 2,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
-      "questionId": "draft_p1_sub20_l02_gp_17",
-      "variantFamilyId": "vf_p1_sub20_l02_gp_17",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
-      "format": "numeric_input",
-      "prompt": "Complete the related addition sentence: □ + 2 = 5.",
-      "options": [],
-      "answer": "3",
-      "workedSolution": "3 + 2 = 5, so the missing addend is 3.",
-      "hintLadder": {
-        "L0": "Identify the starting number and the amount or distance being removed.",
-        "L1": "Think about counting back, counting up or using a related addition fact.",
-        "L2": "Use a number line or a known fact to work out the difference.",
-        "L3": "Check that your answer makes the subtraction or related addition sentence true."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "missing_number_subtraction_fact"
-      ],
-      "representation": "missing-number equation",
-      "distinctnessNote": "Finds an unknown number using a related subtraction or addition sentence.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sub-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental subtraction within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 2,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
-      "questionId": "draft_p1_sub20_l02_gp_18",
-      "variantFamilyId": "vf_p1_sub20_l02_gp_18",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
-      "format": "numeric_input",
-      "prompt": "Complete the number sentence: 5 − □ = 2.",
-      "options": [],
-      "answer": "3",
-      "workedSolution": "The missing number is 3, because 5 − 3 = 2.",
-      "hintLadder": {
-        "L0": "Identify the starting number and the amount or distance being removed.",
-        "L1": "Think about counting back, counting up or using a related addition fact.",
-        "L2": "Use a number line or a known fact to work out the difference.",
-        "L3": "Check that your answer makes the subtraction or related addition sentence true."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "missing_number_subtraction_fact"
-      ],
-      "representation": "missing-number equation",
-      "distinctnessNote": "Finds an unknown number using a related subtraction or addition sentence.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sub-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental subtraction within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 2,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
       "questionId": "draft_p1_sub20_l02_gp_19",
       "variantFamilyId": "vf_p1_sub20_l02_gp_19",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "Complete the related addition sentence: □ + 4 = 5.",
+      "prompt": "What number must be added to 0 to make 8?",
       "options": [],
-      "answer": "1",
-      "workedSolution": "1 + 4 = 5, so the missing addend is 1.",
+      "answer": "8",
+      "workedSolution": "The missing number is 8, because 8 − 8 = 0.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -1055,7 +1055,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1098,10 +1098,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a subtraction strategy without revealing the answer.",
       "format": "numeric_input",
-      "prompt": "Complete the number sentence: 5 − □ = 0.",
+      "prompt": "What number must be added to 4 to make 8?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "The missing number is 5, because 5 − 5 = 0.",
+      "answer": "4",
+      "workedSolution": "The missing number is 4, because 8 − 4 = 4.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -1110,7 +1110,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1153,120 +1153,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A number line begins at 1. Move back 0 steps. What is the endpoint?",
-      "options": [],
-      "answer": "1",
-      "workedSolution": "Start at 1 and count back 0: 1 − 0 = 1.",
-      "hintLadder": {
-        "L0": "Identify the starting number and the amount or distance being removed.",
-        "L1": "Think about counting back, counting up or using a related addition fact.",
-        "L2": "Use a number line or a known fact to work out the difference.",
-        "L3": "Check that your answer makes the subtraction or related addition sentence true."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "count_back_subtraction"
-      ],
-      "representation": "backward number line",
-      "distinctnessNote": "Uses counting back to subtract.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sub-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental subtraction within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 2,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
-      "questionId": "draft_p1_sub20_l02_ic_02",
-      "variantFamilyId": "vf_p1_sub20_l02_ic_02",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "A number line begins at 1. Move back 1 step. What is the endpoint?",
-      "options": [],
-      "answer": "0",
-      "workedSolution": "Start at 1 and count back 1: 1 − 1 = 0.",
-      "hintLadder": {
-        "L0": "Identify the starting number and the amount or distance being removed.",
-        "L1": "Think about counting back, counting up or using a related addition fact.",
-        "L2": "Use a number line or a known fact to work out the difference.",
-        "L3": "Check that your answer makes the subtraction or related addition sentence true."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "0",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "count_back_subtraction"
-      ],
-      "representation": "backward number line",
-      "distinctnessNote": "Uses counting back to subtract.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sub-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental subtraction within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 2,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
-      "questionId": "draft_p1_sub20_l02_ic_03",
-      "variantFamilyId": "vf_p1_sub20_l02_ic_03",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "A number line begins at 2. Move back 0 steps. What is the endpoint?",
+      "prompt": "Complete the related addition sentence: __ + 7 = 9.",
       "options": [],
       "answer": "2",
-      "workedSolution": "Start at 2 and count back 0: 2 − 0 = 2.",
+      "workedSolution": "The missing number is 2, because 9 − 2 = 7.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -1313,15 +1203,15 @@
       "difficultyLevel": 2,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
-      "questionId": "draft_p1_sub20_l02_ic_04",
-      "variantFamilyId": "vf_p1_sub20_l02_ic_04",
+      "questionId": "draft_p1_sub20_l02_ic_02",
+      "variantFamilyId": "vf_p1_sub20_l02_ic_02",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A number line begins at 2. Move back 1 step. What is the endpoint?",
+      "prompt": "A number line starts at 3. The endpoint is 2. How many steps were moved back?",
       "options": [],
       "answer": "1",
-      "workedSolution": "Start at 2 and count back 1: 2 − 1 = 1.",
+      "workedSolution": "The missing number is 1, because 3 − 1 = 2.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -1368,15 +1258,15 @@
       "difficultyLevel": 2,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
-      "questionId": "draft_p1_sub20_l02_ic_05",
-      "variantFamilyId": "vf_p1_sub20_l02_ic_05",
+      "questionId": "draft_p1_sub20_l02_ic_03",
+      "variantFamilyId": "vf_p1_sub20_l02_ic_03",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A number line begins at 2. Move back 2 steps. What is the endpoint?",
+      "prompt": "What number must be added to 3 to make 6?",
       "options": [],
-      "answer": "0",
-      "workedSolution": "Start at 2 and count back 2: 2 − 2 = 0.",
+      "answer": "3",
+      "workedSolution": "The missing number is 3, because 6 − 3 = 3.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -1385,7 +1275,117 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "0",
+        "canonicalAnswer": "3",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_back_subtraction"
+      ],
+      "representation": "backward number line",
+      "distinctnessNote": "Uses counting back to subtract.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sub-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental subtraction within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
+      "questionId": "draft_p1_sub20_l02_ic_04",
+      "variantFamilyId": "vf_p1_sub20_l02_ic_04",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Find the missing number: 8 − __ = 0.",
+      "options": [],
+      "answer": "8",
+      "workedSolution": "The missing number is 8, because 8 − 8 = 0.",
+      "hintLadder": {
+        "L0": "Identify the starting number and the amount or distance being removed.",
+        "L1": "Think about counting back, counting up or using a related addition fact.",
+        "L2": "Use a number line or a known fact to work out the difference.",
+        "L3": "Check that your answer makes the subtraction or related addition sentence true."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "8",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_back_subtraction"
+      ],
+      "representation": "backward number line",
+      "distinctnessNote": "Uses counting back to subtract.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sub-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental subtraction within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
+      "questionId": "draft_p1_sub20_l02_ic_05",
+      "variantFamilyId": "vf_p1_sub20_l02_ic_05",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A number line starts at 9. The endpoint is 4. How many steps were moved back?",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "The missing number is 5, because 9 − 5 = 4.",
+      "hintLadder": {
+        "L0": "Identify the starting number and the amount or distance being removed.",
+        "L1": "Think about counting back, counting up or using a related addition fact.",
+        "L2": "Use a number line or a known fact to work out the difference.",
+        "L3": "Check that your answer makes the subtraction or related addition sentence true."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1428,10 +1428,120 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Which number added to 0 makes 3?",
+      "prompt": "Count up from 1 to 2. How many steps are needed?",
+      "options": [],
+      "answer": "1",
+      "workedSolution": "The missing number is 1, because 2 − 1 = 1.",
+      "hintLadder": {
+        "L0": "Identify the starting number and the amount or distance being removed.",
+        "L1": "Think about counting back, counting up or using a related addition fact.",
+        "L2": "Use a number line or a known fact to work out the difference.",
+        "L3": "Check that your answer makes the subtraction or related addition sentence true."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "1",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "related_addition_fact"
+      ],
+      "representation": "related addition equation",
+      "distinctnessNote": "Uses the inverse relationship with addition.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sub-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental subtraction within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
+      "questionId": "draft_p1_sub20_l02_ic_07",
+      "variantFamilyId": "vf_p1_sub20_l02_ic_07",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "There are 7 counters. 1 counter remains after some are taken away. How many were removed?",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "The missing number is 6, because 7 − 6 = 1.",
+      "hintLadder": {
+        "L0": "Identify the starting number and the amount or distance being removed.",
+        "L1": "Think about counting back, counting up or using a related addition fact.",
+        "L2": "Use a number line or a known fact to work out the difference.",
+        "L3": "Check that your answer makes the subtraction or related addition sentence true."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "related_addition_fact"
+      ],
+      "representation": "related addition equation",
+      "distinctnessNote": "Uses the inverse relationship with addition.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sub-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental subtraction within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
+      "questionId": "draft_p1_sub20_l02_ic_08",
+      "variantFamilyId": "vf_p1_sub20_l02_ic_08",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A number line starts at 9. The endpoint is 6. How many steps were moved back?",
       "options": [],
       "answer": "3",
-      "workedSolution": "Think of 0 + 3 = 3. Therefore 3 − 0 = 3.",
+      "workedSolution": "The missing number is 3, because 9 − 3 = 6.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -1478,180 +1588,15 @@
       "difficultyLevel": 2,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
-      "questionId": "draft_p1_sub20_l02_ic_07",
-      "variantFamilyId": "vf_p1_sub20_l02_ic_07",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Which number added to 1 makes 3?",
-      "options": [],
-      "answer": "2",
-      "workedSolution": "Think of 1 + 2 = 3. Therefore 3 − 1 = 2.",
-      "hintLadder": {
-        "L0": "Identify the starting number and the amount or distance being removed.",
-        "L1": "Think about counting back, counting up or using a related addition fact.",
-        "L2": "Use a number line or a known fact to work out the difference.",
-        "L3": "Check that your answer makes the subtraction or related addition sentence true."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "related_addition_fact"
-      ],
-      "representation": "related addition equation",
-      "distinctnessNote": "Uses the inverse relationship with addition.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sub-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental subtraction within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 2,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
-      "questionId": "draft_p1_sub20_l02_ic_08",
-      "variantFamilyId": "vf_p1_sub20_l02_ic_08",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Which number added to 2 makes 3?",
-      "options": [],
-      "answer": "1",
-      "workedSolution": "Think of 2 + 1 = 3. Therefore 3 − 2 = 1.",
-      "hintLadder": {
-        "L0": "Identify the starting number and the amount or distance being removed.",
-        "L1": "Think about counting back, counting up or using a related addition fact.",
-        "L2": "Use a number line or a known fact to work out the difference.",
-        "L3": "Check that your answer makes the subtraction or related addition sentence true."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "related_addition_fact"
-      ],
-      "representation": "related addition equation",
-      "distinctnessNote": "Uses the inverse relationship with addition.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sub-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental subtraction within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 2,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
       "questionId": "draft_p1_sub20_l02_ic_09",
       "variantFamilyId": "vf_p1_sub20_l02_ic_09",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Which number added to 3 makes 3?",
-      "options": [],
-      "answer": "0",
-      "workedSolution": "Think of 3 + 0 = 3. Therefore 3 − 3 = 0.",
-      "hintLadder": {
-        "L0": "Identify the starting number and the amount or distance being removed.",
-        "L1": "Think about counting back, counting up or using a related addition fact.",
-        "L2": "Use a number line or a known fact to work out the difference.",
-        "L3": "Check that your answer makes the subtraction or related addition sentence true."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "0",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "related_addition_fact"
-      ],
-      "representation": "related addition equation",
-      "distinctnessNote": "Uses the inverse relationship with addition.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sub-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental subtraction within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 2,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
-      "questionId": "draft_p1_sub20_l02_ic_10",
-      "variantFamilyId": "vf_p1_sub20_l02_ic_10",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Which number added to 0 makes 4?",
+      "prompt": "A basket has 10 apples. 6 apples are left. How many apples were taken?",
       "options": [],
       "answer": "4",
-      "workedSolution": "Think of 0 + 4 = 4. Therefore 4 − 0 = 4.",
+      "workedSolution": "The missing number is 4, because 10 − 4 = 6.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -1698,15 +1643,125 @@
       "difficultyLevel": 2,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
+      "questionId": "draft_p1_sub20_l02_ic_10",
+      "variantFamilyId": "vf_p1_sub20_l02_ic_10",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A basket has 4 apples. 1 apples are left. How many apples were taken?",
+      "options": [],
+      "answer": "3",
+      "workedSolution": "The missing number is 3, because 4 − 3 = 1.",
+      "hintLadder": {
+        "L0": "Identify the starting number and the amount or distance being removed.",
+        "L1": "Think about counting back, counting up or using a related addition fact.",
+        "L2": "Use a number line or a known fact to work out the difference.",
+        "L3": "Check that your answer makes the subtraction or related addition sentence true."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "related_addition_fact"
+      ],
+      "representation": "related addition equation",
+      "distinctnessNote": "Uses the inverse relationship with addition.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sub-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental subtraction within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
       "questionId": "draft_p1_sub20_l02_ic_11",
       "variantFamilyId": "vf_p1_sub20_l02_ic_11",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "What is the distance between 1 and 4 on a number line?",
+      "prompt": "There are 10 counters. 4 counters remain after some are taken away. How many were removed?",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "The missing number is 6, because 10 − 6 = 4.",
+      "hintLadder": {
+        "L0": "Identify the starting number and the amount or distance being removed.",
+        "L1": "Think about counting back, counting up or using a related addition fact.",
+        "L2": "Use a number line or a known fact to work out the difference.",
+        "L3": "Check that your answer makes the subtraction or related addition sentence true."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_up_difference"
+      ],
+      "representation": "forward number line",
+      "distinctnessNote": "Uses count-up to find the difference.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sub-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental subtraction within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
+      "questionId": "draft_p1_sub20_l02_ic_12",
+      "variantFamilyId": "vf_p1_sub20_l02_ic_12",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Complete the related addition sentence: __ + 5 = 8.",
       "options": [],
       "answer": "3",
-      "workedSolution": "Count on from 1 to 4. The difference is 4 − 1 = 3.",
+      "workedSolution": "The missing number is 3, because 8 − 3 = 5.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -1753,15 +1808,70 @@
       "difficultyLevel": 2,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
-      "questionId": "draft_p1_sub20_l02_ic_12",
-      "variantFamilyId": "vf_p1_sub20_l02_ic_12",
+      "questionId": "draft_p1_sub20_l02_ic_13",
+      "variantFamilyId": "vf_p1_sub20_l02_ic_13",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "What is the distance between 2 and 4 on a number line?",
+      "prompt": "There are 7 counters. 0 counters remain after some are taken away. How many were removed?",
+      "options": [],
+      "answer": "7",
+      "workedSolution": "The missing number is 7, because 7 − 7 = 0.",
+      "hintLadder": {
+        "L0": "Identify the starting number and the amount or distance being removed.",
+        "L1": "Think about counting back, counting up or using a related addition fact.",
+        "L2": "Use a number line or a known fact to work out the difference.",
+        "L3": "Check that your answer makes the subtraction or related addition sentence true."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "7",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_up_difference"
+      ],
+      "representation": "forward number line",
+      "distinctnessNote": "Uses count-up to find the difference.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-sub-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental subtraction within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 2,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
+      "questionId": "draft_p1_sub20_l02_ic_14",
+      "variantFamilyId": "vf_p1_sub20_l02_ic_14",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A basket has 5 apples. 3 apples are left. How many apples were taken?",
       "options": [],
       "answer": "2",
-      "workedSolution": "Count on from 2 to 4. The difference is 4 − 2 = 2.",
+      "workedSolution": "The missing number is 2, because 5 − 2 = 3.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -1808,125 +1918,15 @@
       "difficultyLevel": 2,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
-      "questionId": "draft_p1_sub20_l02_ic_13",
-      "variantFamilyId": "vf_p1_sub20_l02_ic_13",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "What is the distance between 3 and 4 on a number line?",
-      "options": [],
-      "answer": "1",
-      "workedSolution": "Count on from 3 to 4. The difference is 4 − 3 = 1.",
-      "hintLadder": {
-        "L0": "Identify the starting number and the amount or distance being removed.",
-        "L1": "Think about counting back, counting up or using a related addition fact.",
-        "L2": "Use a number line or a known fact to work out the difference.",
-        "L3": "Check that your answer makes the subtraction or related addition sentence true."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "count_up_difference"
-      ],
-      "representation": "forward number line",
-      "distinctnessNote": "Uses count-up to find the difference.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sub-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental subtraction within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 2,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
-      "questionId": "draft_p1_sub20_l02_ic_14",
-      "variantFamilyId": "vf_p1_sub20_l02_ic_14",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "What is the distance between 4 and 4 on a number line?",
-      "options": [],
-      "answer": "0",
-      "workedSolution": "Count on from 4 to 4. The difference is 4 − 4 = 0.",
-      "hintLadder": {
-        "L0": "Identify the starting number and the amount or distance being removed.",
-        "L1": "Think about counting back, counting up or using a related addition fact.",
-        "L2": "Use a number line or a known fact to work out the difference.",
-        "L3": "Check that your answer makes the subtraction or related addition sentence true."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "0",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "count_up_difference"
-      ],
-      "representation": "forward number line",
-      "distinctnessNote": "Uses count-up to find the difference.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-sub-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental subtraction within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.3 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 2,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental subtraction level 2: Uses count-back and related addition facts for subtraction within 10.",
       "questionId": "draft_p1_sub20_l02_ic_15",
       "variantFamilyId": "vf_p1_sub20_l02_ic_15",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "What is the distance between 0 and 5 on a number line?",
+      "prompt": "Complete the related addition sentence: __ + 6 = 10.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Count on from 0 to 5. The difference is 5 − 0 = 5.",
+      "answer": "4",
+      "workedSolution": "The missing number is 4, because 10 − 4 = 6.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -1935,7 +1935,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1978,10 +1978,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number: 5 − __ = 4.",
+      "prompt": "There are 9 counters. 0 counters remain after some are taken away. How many were removed?",
       "options": [],
-      "answer": "1",
-      "workedSolution": "The missing number is 1, because 5 − 1 = 4.",
+      "answer": "9",
+      "workedSolution": "The missing number is 9, because 9 − 9 = 0.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -1990,7 +1990,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2033,10 +2033,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "What number plus 2 gives 5?",
+      "prompt": "Count up from 2 to 7. How many steps are needed?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "3 + 2 = 5, so the missing addend is 3.",
+      "answer": "5",
+      "workedSolution": "The missing number is 5, because 7 − 5 = 2.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -2045,7 +2045,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2088,10 +2088,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number: 5 − __ = 2.",
+      "prompt": "There are 5 counters. 3 counters remain after some are taken away. How many were removed?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "The missing number is 3, because 5 − 3 = 2.",
+      "answer": "2",
+      "workedSolution": "The missing number is 2, because 5 − 2 = 3.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -2100,7 +2100,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2143,10 +2143,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "What number plus 4 gives 5?",
+      "prompt": "Complete the related addition sentence: __ + 0 = 2.",
       "options": [],
-      "answer": "1",
-      "workedSolution": "1 + 4 = 5, so the missing addend is 1.",
+      "answer": "2",
+      "workedSolution": "The missing number is 2, because 2 − 2 = 0.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -2155,7 +2155,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2198,10 +2198,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the missing number: 5 − __ = 0.",
+      "prompt": "Complete the related addition sentence: __ + 4 = 7.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "The missing number is 5, because 5 − 5 = 0.",
+      "answer": "3",
+      "workedSolution": "The missing number is 3, because 7 − 3 = 4.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -2210,7 +2210,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2528,10 +2528,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; choose a suitable strategy in the new context.",
       "format": "numeric_input",
-      "prompt": "At the school fair stall, a group of 3 items has 0 items in one section. Use the related addition fact to find the other section.",
+      "prompt": "Complete the related addition sentence: __ + 1 = 9.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Think of 0 + 3 = 3. Therefore 3 − 0 = 3.",
+      "answer": "8",
+      "workedSolution": "The missing number is 8, because 9 − 8 = 1.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -2540,7 +2540,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2583,10 +2583,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; choose a suitable strategy in the new context.",
       "format": "numeric_input",
-      "prompt": "At the library display, a group of 3 items has 1 items in one section. Use the related addition fact to find the other section.",
+      "prompt": "Count up from 5 to 10. How many steps are needed?",
       "options": [],
-      "answer": "2",
-      "workedSolution": "Think of 1 + 2 = 3. Therefore 3 − 1 = 2.",
+      "answer": "5",
+      "workedSolution": "The missing number is 5, because 10 − 5 = 5.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -2595,7 +2595,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2638,10 +2638,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; choose a suitable strategy in the new context.",
       "format": "numeric_input",
-      "prompt": "At the sports table, a group of 3 items has 2 items in one section. Use the related addition fact to find the other section.",
+      "prompt": "What number must be added to 0 to make 6?",
       "options": [],
-      "answer": "1",
-      "workedSolution": "Think of 2 + 1 = 3. Therefore 3 − 2 = 1.",
+      "answer": "6",
+      "workedSolution": "The missing number is 6, because 6 − 6 = 0.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -2650,7 +2650,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2693,10 +2693,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; choose a suitable strategy in the new context.",
       "format": "numeric_input",
-      "prompt": "At the garden event, a group of 3 items has 3 items in one section. Use the related addition fact to find the other section.",
+      "prompt": "There are 8 counters. 0 counters remain after some are taken away. How many were removed?",
       "options": [],
-      "answer": "0",
-      "workedSolution": "Think of 3 + 0 = 3. Therefore 3 − 3 = 0.",
+      "answer": "8",
+      "workedSolution": "The missing number is 8, because 8 − 8 = 0.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -2705,7 +2705,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "0",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2748,10 +2748,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; choose a suitable strategy in the new context.",
       "format": "numeric_input",
-      "prompt": "At the museum activity, a group of 4 items has 0 items in one section. Use the related addition fact to find the other section.",
+      "prompt": "What number must be added to 1 to make 10?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Think of 0 + 4 = 4. Therefore 4 − 0 = 4.",
+      "answer": "9",
+      "workedSolution": "The missing number is 9, because 10 − 9 = 1.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -2760,7 +2760,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2803,10 +2803,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; choose a suitable strategy in the new context.",
       "format": "numeric_input",
-      "prompt": "A path marker moves from 1 to 4 at the school fair stall. How many spaces does it move?",
+      "prompt": "What number must be added to 6 to make 8?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Count on from 1 to 4. The difference is 4 − 1 = 3.",
+      "answer": "2",
+      "workedSolution": "The missing number is 2, because 8 − 2 = 6.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -2815,7 +2815,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2858,10 +2858,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; choose a suitable strategy in the new context.",
       "format": "numeric_input",
-      "prompt": "A path marker moves from 2 to 4 at the library display. How many spaces does it move?",
+      "prompt": "A basket has 6 apples. 5 apples are left. How many apples were taken?",
       "options": [],
-      "answer": "2",
-      "workedSolution": "Count on from 2 to 4. The difference is 4 − 2 = 2.",
+      "answer": "1",
+      "workedSolution": "The missing number is 1, because 6 − 1 = 5.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -2870,7 +2870,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "1",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2913,10 +2913,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; choose a suitable strategy in the new context.",
       "format": "numeric_input",
-      "prompt": "A path marker moves from 3 to 4 at the sports table. How many spaces does it move?",
+      "prompt": "There are 4 counters. 2 counters remain after some are taken away. How many were removed?",
       "options": [],
-      "answer": "1",
-      "workedSolution": "Count on from 3 to 4. The difference is 4 − 3 = 1.",
+      "answer": "2",
+      "workedSolution": "The missing number is 2, because 4 − 2 = 2.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -2925,7 +2925,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2968,10 +2968,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; choose a suitable strategy in the new context.",
       "format": "numeric_input",
-      "prompt": "A path marker moves from 4 to 4 at the garden event. How many spaces does it move?",
+      "prompt": "A number line starts at 10. The endpoint is 4. How many steps were moved back?",
       "options": [],
-      "answer": "0",
-      "workedSolution": "Count on from 4 to 4. The difference is 4 − 4 = 0.",
+      "answer": "6",
+      "workedSolution": "The missing number is 6, because 10 − 6 = 4.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -2980,7 +2980,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "0",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3023,10 +3023,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; choose a suitable strategy in the new context.",
       "format": "numeric_input",
-      "prompt": "A path marker moves from 0 to 5 at the museum activity. How many spaces does it move?",
+      "prompt": "Complete the related addition sentence: __ + 0 = 9.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Count on from 0 to 5. The difference is 5 − 0 = 5.",
+      "answer": "9",
+      "workedSolution": "The missing number is 9, because 9 − 9 = 0.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -3035,7 +3035,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3078,10 +3078,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; choose a suitable strategy in the new context.",
       "format": "numeric_input",
-      "prompt": "A box has 5 tokens. After some are moved away, 4 remain. How many were moved?",
+      "prompt": "Find the missing number: 7 − __ = 3.",
       "options": [],
-      "answer": "1",
-      "workedSolution": "The missing number is 1, because 5 − 1 = 4.",
+      "answer": "4",
+      "workedSolution": "The missing number is 4, because 7 − 4 = 3.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -3090,7 +3090,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3133,10 +3133,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; choose a suitable strategy in the new context.",
       "format": "numeric_input",
-      "prompt": "A collection has 5 items. 2 are in one group. How many are in the other group?",
+      "prompt": "What number must be added to 1 to make 5?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "3 + 2 = 5, so the missing addend is 3.",
+      "answer": "4",
+      "workedSolution": "The missing number is 4, because 5 − 4 = 1.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -3145,7 +3145,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3188,10 +3188,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; choose a suitable strategy in the new context.",
       "format": "numeric_input",
-      "prompt": "A box has 5 tokens. After some are moved away, 2 remain. How many were moved?",
+      "prompt": "Find the missing number: 10 − __ = 8.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "The missing number is 3, because 5 − 3 = 2.",
+      "answer": "2",
+      "workedSolution": "The missing number is 2, because 10 − 2 = 8.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -3200,7 +3200,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3243,10 +3243,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; choose a suitable strategy in the new context.",
       "format": "numeric_input",
-      "prompt": "A collection has 5 items. 4 are in one group. How many are in the other group?",
+      "prompt": "A basket has 9 apples. 3 apples are left. How many apples were taken?",
       "options": [],
-      "answer": "1",
-      "workedSolution": "1 + 4 = 5, so the missing addend is 1.",
+      "answer": "6",
+      "workedSolution": "The missing number is 6, because 9 − 6 = 3.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -3255,7 +3255,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3298,10 +3298,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; choose a suitable strategy in the new context.",
       "format": "numeric_input",
-      "prompt": "A box has 5 tokens. After some are moved away, 0 remain. How many were moved?",
+      "prompt": "What number must be added to 2 to make 10?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "The missing number is 5, because 5 − 5 = 0.",
+      "answer": "8",
+      "workedSolution": "The missing number is 8, because 10 − 8 = 2.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -3310,7 +3310,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3353,10 +3353,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the result when you count back 0 steps from 1.",
+      "prompt": "Find the missing number: 10 − __ = 1.",
       "options": [],
-      "answer": "1",
-      "workedSolution": "Start at 1 and count back 0: 1 − 0 = 1.",
+      "answer": "9",
+      "workedSolution": "The missing number is 9, because 10 − 9 = 1.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -3365,7 +3365,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3408,10 +3408,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the result when you count back 1 step from 1.",
+      "prompt": "There are 8 counters. 2 counters remain after some are taken away. How many were removed?",
       "options": [],
-      "answer": "0",
-      "workedSolution": "Start at 1 and count back 1: 1 − 1 = 0.",
+      "answer": "6",
+      "workedSolution": "The missing number is 6, because 8 − 6 = 2.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -3420,7 +3420,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "0",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3463,10 +3463,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the result when you count back 0 steps from 2.",
+      "prompt": "Complete the related addition sentence: __ + 2 = 6.",
       "options": [],
-      "answer": "2",
-      "workedSolution": "Start at 2 and count back 0: 2 − 0 = 2.",
+      "answer": "4",
+      "workedSolution": "The missing number is 4, because 6 − 4 = 2.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -3475,7 +3475,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3518,10 +3518,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the result when you count back 1 step from 2.",
+      "prompt": "Complete the related addition sentence: __ + 1 = 4.",
       "options": [],
-      "answer": "1",
-      "workedSolution": "Start at 2 and count back 1: 2 − 1 = 1.",
+      "answer": "3",
+      "workedSolution": "The missing number is 3, because 4 − 3 = 1.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -3530,7 +3530,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3573,10 +3573,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the result when you count back 2 steps from 2.",
+      "prompt": "Find the missing number: 10 − __ = 4.",
       "options": [],
-      "answer": "0",
-      "workedSolution": "Start at 2 and count back 2: 2 − 2 = 0.",
+      "answer": "6",
+      "workedSolution": "The missing number is 6, because 10 − 6 = 4.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -3585,7 +3585,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "0",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3628,10 +3628,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the related addition fact for 3 − 0. What is the difference?",
+      "prompt": "Find the missing number: 8 − __ = 7.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Think of 0 + 3 = 3. Therefore 3 − 0 = 3.",
+      "answer": "1",
+      "workedSolution": "The missing number is 1, because 8 − 1 = 7.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -3640,7 +3640,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "1",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3683,10 +3683,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the related addition fact for 3 − 1. What is the difference?",
+      "prompt": "Count up from 5 to 6. How many steps are needed?",
       "options": [],
-      "answer": "2",
-      "workedSolution": "Think of 1 + 2 = 3. Therefore 3 − 1 = 2.",
+      "answer": "1",
+      "workedSolution": "The missing number is 1, because 6 − 1 = 5.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -3695,7 +3695,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "1",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3738,10 +3738,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the related addition fact for 3 − 2. What is the difference?",
+      "prompt": "What number must be added to 7 to make 10?",
       "options": [],
-      "answer": "1",
-      "workedSolution": "Think of 2 + 1 = 3. Therefore 3 − 2 = 1.",
+      "answer": "3",
+      "workedSolution": "The missing number is 3, because 10 − 3 = 7.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -3750,7 +3750,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3793,10 +3793,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the related addition fact for 3 − 3. What is the difference?",
+      "prompt": "Complete the related addition sentence: __ + 3 = 9.",
       "options": [],
-      "answer": "0",
-      "workedSolution": "Think of 3 + 0 = 3. Therefore 3 − 3 = 0.",
+      "answer": "6",
+      "workedSolution": "The missing number is 6, because 9 − 6 = 3.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -3805,7 +3805,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "0",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3848,10 +3848,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the related addition fact for 4 − 0. What is the difference?",
+      "prompt": "Find the missing number: 8 − __ = 1.",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Think of 0 + 4 = 4. Therefore 4 − 0 = 4.",
+      "answer": "7",
+      "workedSolution": "The missing number is 7, because 8 − 7 = 1.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -3860,7 +3860,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3903,10 +3903,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, find how many numbers you count on from 1 to reach 4.",
+      "prompt": "Count up from 5 to 9. How many steps are needed?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Count on from 1 to 4. The difference is 4 − 1 = 3.",
+      "answer": "4",
+      "workedSolution": "The missing number is 4, because 9 − 4 = 5.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -3915,7 +3915,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3958,10 +3958,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, find how many numbers you count on from 2 to reach 4.",
+      "prompt": "What number must be added to 0 to make 3?",
       "options": [],
-      "answer": "2",
-      "workedSolution": "Count on from 2 to 4. The difference is 4 − 2 = 2.",
+      "answer": "3",
+      "workedSolution": "The missing number is 3, because 3 − 3 = 0.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -3970,7 +3970,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4013,10 +4013,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, find how many numbers you count on from 3 to reach 4.",
+      "prompt": "There are 6 counters. 1 counter remains after some are taken away. How many were removed?",
       "options": [],
-      "answer": "1",
-      "workedSolution": "Count on from 3 to 4. The difference is 4 − 3 = 1.",
+      "answer": "5",
+      "workedSolution": "The missing number is 5, because 6 − 5 = 1.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -4025,7 +4025,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4068,10 +4068,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, find how many numbers you count on from 4 to reach 4.",
+      "prompt": "A number line starts at 7. The endpoint is 4. How many steps were moved back?",
       "options": [],
-      "answer": "0",
-      "workedSolution": "Count on from 4 to 4. The difference is 4 − 4 = 0.",
+      "answer": "3",
+      "workedSolution": "The missing number is 3, because 7 − 3 = 4.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -4080,7 +4080,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "0",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4123,10 +4123,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, find how many numbers you count on from 0 to reach 5.",
+      "prompt": "What number must be added to 2 to make 9?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Count on from 0 to 5. The difference is 5 − 0 = 5.",
+      "answer": "7",
+      "workedSolution": "The missing number is 7, because 9 − 7 = 2.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -4135,7 +4135,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4178,10 +4178,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the missing part: 5 − __ = 4.",
+      "prompt": "Find the missing number: 2 − __ = 0.",
       "options": [],
-      "answer": "1",
-      "workedSolution": "The missing number is 1, because 5 − 1 = 4.",
+      "answer": "2",
+      "workedSolution": "The missing number is 2, because 2 − 2 = 0.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -4190,7 +4190,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4233,10 +4233,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the related fact: __ + 2 = 5.",
+      "prompt": "What number must be added to 3 to make 5?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "3 + 2 = 5, so the missing addend is 3.",
+      "answer": "2",
+      "workedSolution": "The missing number is 2, because 5 − 2 = 3.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -4245,7 +4245,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4288,10 +4288,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the missing part: 5 − __ = 2.",
+      "prompt": "Count up from 1 to 7. How many steps are needed?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "The missing number is 3, because 5 − 3 = 2.",
+      "answer": "6",
+      "workedSolution": "The missing number is 6, because 7 − 6 = 1.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -4300,7 +4300,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4343,10 +4343,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the related fact: __ + 4 = 5.",
+      "prompt": "A number line starts at 9. The endpoint is 0. How many steps were moved back?",
       "options": [],
-      "answer": "1",
-      "workedSolution": "1 + 4 = 5, so the missing addend is 1.",
+      "answer": "9",
+      "workedSolution": "The missing number is 9, because 9 − 9 = 0.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -4355,7 +4355,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4398,10 +4398,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the missing part: 5 − __ = 0.",
+      "prompt": "What number must be added to 5 to make 6?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "The missing number is 5, because 5 − 5 = 0.",
+      "answer": "1",
+      "workedSolution": "The missing number is 1, because 6 − 1 = 5.",
       "hintLadder": {
         "L0": "Identify the starting number and the amount or distance being removed.",
         "L1": "Think about counting back, counting up or using a related addition fact.",
@@ -4410,7 +4410,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "1",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [

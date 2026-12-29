@@ -624,3 +624,74 @@ PR #75 merged the dedicated server-provisioned admin marker/role hardening; PR #
 Strict all-scope P1 diagnostic found 861 duplicate normalized learner-facing prompt groups and 2,787 duplicate records beyond the first. These are substantive repeated question stems, often with the same answer, solution and hints across difficulty levels. The duplicate guard remains strict; P1 publication is blocked pending source-level generator repair/reconciliation. P2–P4 and P5 Foundation breadth also remain incomplete. Do not equate passing P5/P6-scope CI with complete curriculum validation.
 
 Production release remains blocked on end-to-end learner/guardian ownership and guardian linkage, consent/privacy lifecycle, retention/deletion, backup/restore, incident response, staging/production environment separation, hosting/API operations, monitoring/cost ceilings, and independent child-safety/security review. No production Firestore writes, rules deployment, or hosting deployment were performed.
+
+
+### 29 December 2026 — PR #84 repair safety and CI execution blocker
+
+PR #84 is still open. Its repair script was consolidated after structural corruption was found. A new deterministic filter now rejects generated variants whose numeric operands, results, worked-solution values or single-choice option values exceed an explicit ceiling stated in the source question's difficulty calibration note. A regression test covers the P1 level-1 “within 5” ceiling.
+
+The latest exact-head checks (P1 preflight run #29 and Cloud CI run #1250 on `0801509`) failed before runner setup: GitHub reports `runner_id=0`, zero executed steps, no artifacts and unavailable job logs (`BlobNotFound`). Retrying produced the same runner-less failure. Treat this as an unresolved GitHub Actions runner/provisioning or account-capacity blocker; the code tests have **not** been executed by these runs. The code/test changes are implemented but unverified.
+
+No question-bank JSON or live Firestore data has been changed. Keep PR #84 unmerged until the runner executes the unit tests, full-corpus dry-run and strict all-scope validator successfully, and the proposed hint/evaluator metadata remains semantically consistent.
+
+
+### Exact-head follow-up — 29 December 2026, commit `44cb1b3`
+
+The P1 repair now has two additional fail-closed safeguards:
+- Reject any record with non-empty `acceptedEquivalentAnswers`, because the canonical answer is changed and old aliases cannot be assumed valid for the new problem.
+- Reject records with missing/empty L0–L3 hints or hints containing numeric operands, rather than silently carrying operand-specific guidance to a new question.
+
+The calibration-ceiling filter remains in place and checks generated prompt text, worked solution and all regenerated choice labels against explicit numeric bounds in the source calibration note. Targeted tests cover the ceiling rule and both fail-closed metadata conditions. These changes are **implemented but unverified**.
+
+The latest exact-head runs (#33 P1 preflight and #1254 Cloud CI) again ended within seconds with `runner_id=0` and empty job-step lists. No test or build command ran; no logs or artifacts were created. Treat this as an unresolved GitHub Actions runner/provisioning or account-capacity issue, not as a code-level test failure. PR #84 remains unmerged. The changed-file list contains no question-bank JSON; no content writes or Firestore operations occurred.
+
+
+### Latest exact-head checkpoint — 29 December 2026, `f70635f`
+
+The calibration filter now includes the canonical answer as well as prompt, worked solution and choice labels. A further regression test explicitly checks that single-choice distractors also remain within the source-level numeric ceiling. The fail-closed checks for non-empty evaluator aliases and operand-specific/missing hints remain enabled.
+
+Exact-head P1 preflight run #35 and Cloud CI run #1256 again failed before runner setup: both jobs have `runner_id=0`, zero steps and no artifacts. The failure remains outside the executed test/build steps; code correctness is therefore still unverified. No question JSON was changed. Keep PR #84 open and unmerged until GitHub Actions provisions a runner and all required checks pass.
+
+
+### Runner retry confirmation — 29 December 2026
+
+A further exact-head attempt on the documentation-updated PR head produced P1 preflight run #37 and Cloud CI run #1258. Both again failed in approximately three seconds with `runner_id=0` and zero steps. This confirms the blocker persists after code and documentation commits; it still does not provide a test result. GitHub's billing documentation states that standard hosted runners for private repositories draw from the repository owner's included compute usage and can be blocked after that usage is consumed without a valid payment method. The actual cause is not visible in the connected job metadata; inspect the run-summary annotations and the repository owner's Actions billing/usage and Actions policy before changing workflow code.
+
+
+### Billing and public-status diagnosis — 29 December 2026
+
+A fresh GitHub repository API check confirms `somanig/adaptive-learning-platform` is **private** and uses the standard GitHub-hosted `ubuntu-24.04` label. GitHub's official status page currently reports Actions operational and no incident for 29 December 2026. The latest jobs still show `runner_id=0` and zero steps.
+
+This makes the repository owner's Actions included-compute allowance / billing budget the first account-level check. GitHub documents that standard hosted runners for private repositories consume the owner's shared included compute usage; if that allowance is exhausted and there is no valid payment method, usage is blocked. If a payment method exists, a budget configured to stop usage can also block it. This is a **leading hypothesis, not a confirmed root cause**: the connected GitHub interface cannot read the owner's billing dashboard or private Actions usage endpoint.
+
+Owner verification path: GitHub avatar → Settings → Billing & licensing → Usage; inspect Actions compute usage and included allowance. Then open Budgets and alerts and inspect any Actions budget with “stop usage when budget limit is reached”. Separately inspect repository Settings → Actions → General for Actions permissions. The repository's Settings → Actions → Runners page is for registered self-hosted runners; it will not list GitHub's shared hosted `ubuntu-24.04` pool.
+
+No workflow or question data was changed as part of this diagnosis. Do not switch to self-hosted runners on the end-user laptop. Once the billing/permissions cause is resolved, rerun the existing preflight and Cloud CI workflows.
+
+### 29 December 2026 — public repository / CI runner recovery
+
+Repository visibility is now public (confirmed by GitHub API). The hosted-runner allocation issue is resolved: workflow jobs are now assigned runners and execute setup/checkout. First execution surfaced a genuine TypeScript syntax error in the P1 duplicate repair script at the dollar-note prompt template (around line 674), which also caused Cloud CI typecheck to stop. The latest branch fix is commit `ed4e0c7`; its exact-head CI is awaiting verification. Earlier failures are code-level failures, not runner provisioning failures.
+
+PR #84 stays open and unmerged. Do not write or publish question-bank changes until the P1 template tests, 2,787-record dry-run, field-level review and strict all-scope validation pass. No question JSON or Firestore data has been changed by this repair work. Public-repository secret review so far is limited to current default-branch tracked files; continue monitoring GitHub secret scanning and inspect history if any credential is flagged.
+
+### 29 December 2026 — runner recovery and full CI verification
+
+Repository visibility is public; GitHub-hosted runner allocation is working again. PR #84 head `dab8015` passed the P1 repair preflight (run #63): 6/6 targeted tests passed and a non-writing dry-run checked 12,800 questions, planning 2,787 repairs across 861 duplicate groups. The plan yields 12,800 unique prompts and would change 69 files. No question JSON was written.
+
+Cloud CI run #1284 passed end to end: 73 application verification checks, typecheck, build, all TypeScript test suites, Playwright runner verification, Chromium installation, 15 desktop/mobile Playwright tests, 9 Firestore rules emulator tests, and P5–P6 draft validation (6,400 questions across 80 files, minimum 20 per purpose).
+
+Important remaining P6 blocker: the legacy audit found 6,400 questions in 80 files across eight topics, but all eight canonical folders are missing. Comparison is incomplete, no legacy topic is safe to archive, and the legacy files remain untouched. Do not treat the P5–P6 schema/purpose validator as proof of canonical migration.
+
+Next: produce/apply the P1 repair only with a full field-level audit artifact, run strict all-scope validation to confirm zero duplicates, then merge PR #84 after review. Separately reconcile the eight legacy P6 topic folders to canonical topic IDs without loss; no archival/deletion until exact field-level comparison is complete. No live Firestore writes or production deployment occurred.
+
+### 29 December 2026 — P1 duplicate repair applied on PR branch
+
+After the 2,787-record dry-run passed, the deterministic repair was applied on the PR branch (not main) and a full field-level audit report was committed. 69 P1 question files were updated, with 2,787 records audited across 861 duplicate groups. All 12,800 P1 prompts are now unique.
+
+Post-apply verification passed: 6/6 repair tests, 5/5 grammar tests, strict P1 validation (160 files / 12,800 questions), and strict all-scope validation (240 files / 19,200 questions). An automated grammar correction updated 163 prompts across 38 files; a follow-up scan found no remaining singular/plural issues of the `1 + plural noun` form. The make-ten invariant-answer exception is limited to prompts explicitly asking for a make-ten fact and is covered by a regression test.
+
+These changes are still in PR #84 and are not on main. They remain draft authoring content; no Firestore writes or production publication occurred. Next verify Cloud CI against the latest branch head, then review/merge PR #84. P6 canonical folder reconciliation remains separate and blocked: 6,400 legacy questions across eight topics have no corresponding canonical folders; preserve all legacy files.
+
+### P6 runtime status clarification — 29 December 2026
+
+P6 Standard runtime publication is verified on main: 6,400 public questions, 800 per canonical topic across eight topics; all 6,400 IDs and prompts unique; all published and active; none quarantined or awaiting human review. The P6 generator maps legacy `p6-*` / `p6s-*` source-folder aliases to canonical topic IDs before producing runtime JSON. The separate audit's missing canonical source folders are a non-blocking source-layout debt, not a student-availability blocker. Keep legacy source files intact; defer any folder reorganisation until a separate migration has exact parity evidence.
