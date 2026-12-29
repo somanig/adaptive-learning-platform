@@ -105,7 +105,7 @@ function Pilot() {
     await call(user,'review/'+topicId+'/'+review.question.questionId,{dimension,decision,note,digest:review.digest});
     await loadReview(ordinal); setFeedback('Review saved.');
   }
-  return <main><header><h1>P6 Mathematics pilot</h1>{user && <button disabled={busy} onClick={() => void run(async () => { if(auth) await signOut(auth); setError(''); })}>Sign out</button>}</header>
+  return <main><header><h1>P6 Mathematics</h1>{user && <button disabled={busy} onClick={() => void run(async () => { if(auth) await signOut(auth); setError(''); })}>Sign out</button>}</header>
     {error && <p className="error" role="alert">{error}</p>}
     {!user && <section><h2>{register ? 'Create an account' : 'Sign in'}</h2>
       <p>Use your Google account to continue. New users can request access after signing in.</p>
