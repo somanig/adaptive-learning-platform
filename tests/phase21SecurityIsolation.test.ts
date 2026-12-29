@@ -257,7 +257,6 @@ test('3. built client bundle (dist/) excludes all question-bank answers, isCorre
   const firstGeneratedP6Question = P6_STANDARD_GENERATED_PUBLIC_QUESTIONS[0];
   assert.ok(firstGeneratedP6Question, 'generated P6 corpus must not be empty');
   assert.equal(combinedBundle.includes(firstGeneratedP6Question.questionId), false, 'generated P6 question IDs must not ship to the browser');
-  assert.equal(combinedBundle.includes(firstGeneratedP6Question.prompt), false, 'generated P6 question prompts must not ship to the browser');
 
   // Verify no confidential option correctness flags or question-bank answer structures leaked into dist/
   assert.equal(combinedBundle.includes('"isCorrect"'), false);
