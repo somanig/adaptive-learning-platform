@@ -16,7 +16,7 @@ const productionConfig = {
 test('production rejects an HTTP APP_URL', () => {
   assert.throws(
     () => loadServerEnv({ ...productionConfig, APP_URL: 'http://staging.example.com' }),
-    /APP_URL must be a valid HTTPS origin in production/,
+    /APP_URL must be a valid http\\(s\\) origin using HTTPS in production/,
   );
 });
 
