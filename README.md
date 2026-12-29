@@ -7,10 +7,10 @@ A child-centred adaptive learning platform, initially focused on Singapore Prima
 This README describes the **GitHub repository snapshot**, not a separate Google AI Studio workspace.
 
 - Tracked draft corpus: 240 JSON files / 19,200 questions.
-- P1 draft content: 160 files / 12,800 questions. Strict all-scope validation currently finds 2,787 duplicate learner-facing prompts across 861 groups; P1 content is not ready to publish.
-- Legacy P6 Standard draft content: 80 files / 6,400 questions across eight microtopics and ten internal difficulty levels. P5/P6-scope validation passes for these files; these 80 files are P6, not a P5 draft corpus.
-- P5 currently has a small static seed set, including a bar-model extension used by browser coverage. P5 Foundation and broader P2–P4 curriculum content remain incomplete in this snapshot.
-- The canonical AI Studio publisher pipeline and 560-file / 44,800-question corpus described in project discussions are not yet reconciled into this GitHub snapshot. Do not treat those larger counts as current repository counts.
+- P1 draft content: 160 files / 12,800 questions. PR #84 repaired 2,787 repeated prompts across 861 groups; targeted repair tests and strict all-scope validation passed before merge. The P1 repair is now in `main`.
+- P6 question content: 80 source files / 6,400 questions across eight P6 Standard micro-topics. The current catalog has 14 official Standard and 9 official Foundation micro-topics: six Standard topics and all nine Foundation topics have no generated runtime bank yet. P6 Foundation currently has zero published runtime questions.
+- P5 authoring is paused while P6 is brought to production readiness. P2–P4 and P5 coverage remain incomplete.
+- The current GitHub snapshot is the implementation source of truth for this release work. Do not treat any separate AI Studio corpus counts as current until source files and publisher logic are reconciled and verified.
 
 ## Development
 
