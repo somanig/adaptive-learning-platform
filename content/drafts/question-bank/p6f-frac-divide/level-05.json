@@ -51,10 +51,10 @@
       "variantFamilyId": "vf_p6f_frac_divide_skill_0",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
-      "format": "numeric_input",
-      "prompt": "Calculate 66/128 ÷ 2. Give a decimal.",
+      "format": "fraction_input",
+      "prompt": "Calculate 66/128 ÷ 2. Give a fraction in simplest form.",
       "options": [],
-      "answer": "0.2578125",
+      "answer": "33/128",
       "workedSolution": "Divide by two by multiplying by one half: 0.2578125.",
       "hintLadder": {
         "L0": "Identify the quantities and what the question asks you to find.",
@@ -63,8 +63,8 @@
         "L3": "Check whether your result satisfies the original relationship and has the requested units."
       },
       "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "0.2578125",
+        "type": "deterministic_fraction",
+        "canonicalAnswer": "33/128",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -267,10 +267,10 @@
       "variantFamilyId": "vf_p6f_frac_divide_skill_0",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted. No hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Calculate 70/128 ÷ 2. Give a decimal.",
+      "format": "fraction_input",
+      "prompt": "Calculate 70/128 ÷ 2. Give a fraction in simplest form.",
       "options": [],
-      "answer": "0.2734375",
+      "answer": "35/128",
       "workedSolution": "Divide by two by multiplying by one half: 0.2734375.",
       "hintLadder": {
         "L0": "Identify the quantities and what the question asks you to find.",
@@ -279,8 +279,8 @@
         "L3": "Check whether your result satisfies the original relationship and has the requested units."
       },
       "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "0.2734375",
+        "type": "deterministic_fraction",
+        "canonicalAnswer": "35/128",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -483,10 +483,10 @@
       "variantFamilyId": "vf_p6f_frac_divide_skill_0",
       "purpose": "transfer",
       "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
-      "format": "numeric_input",
-      "prompt": "Calculate 74/128 ÷ 2. Give a decimal.",
+      "format": "fraction_input",
+      "prompt": "Calculate 74/128 ÷ 2. Give a fraction in simplest form.",
       "options": [],
-      "answer": "0.2890625",
+      "answer": "37/128",
       "workedSolution": "Divide by two by multiplying by one half: 0.2890625.",
       "hintLadder": {
         "L0": "Identify the quantities and what the question asks you to find.",
@@ -495,8 +495,8 @@
         "L3": "Check whether your result satisfies the original relationship and has the requested units."
       },
       "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "0.2890625",
+        "type": "deterministic_fraction",
+        "canonicalAnswer": "37/128",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -699,10 +699,10 @@
       "variantFamilyId": "vf_p6f_frac_divide_skill_0",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted. No hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Calculate 78/128 ÷ 2. Give a decimal.",
+      "format": "fraction_input",
+      "prompt": "Calculate 78/128 ÷ 2. Give a fraction in simplest form.",
       "options": [],
-      "answer": "0.3046875",
+      "answer": "39/128",
       "workedSolution": "Divide by two by multiplying by one half: 0.3046875.",
       "hintLadder": {
         "L0": "Identify the quantities and what the question asks you to find.",
@@ -711,8 +711,8 @@
         "L3": "Check whether your result satisfies the original relationship and has the requested units."
       },
       "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "0.3046875",
+        "type": "deterministic_fraction",
+        "canonicalAnswer": "39/128",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [

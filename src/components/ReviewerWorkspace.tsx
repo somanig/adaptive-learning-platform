@@ -1,3 +1,4 @@
+import { P6ReviewWorkspace } from './P6ReviewWorkspace';
 import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
@@ -118,7 +119,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
   onCreateDraftTask,
   getAuthToken,
 }) => {
-  const [reviewerView, setReviewerView] = useState<'queue' | 'completeness' | 'question-bank'>('queue');
+  const [reviewerView, setReviewerView] = useState<'queue' | 'completeness' | 'question-bank' | 'p6-review'>('queue');
   const [filterStatus, setFilterStatus] = useState<'all' | ContentLifecycleStatus>('all');
   const [levelFilter, setLevelFilter] = useState<'all' | GradeLevel>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -468,6 +469,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
             icon: BookOpen,
             count: 92,
           },
+          { id: 'p6-review', label: 'P6 collaborative review', icon: ClipboardCheck, count: undefined },
           {
             id: 'question-bank',
             label: 'Question bank admin',
@@ -477,7 +479,7 @@ export const ReviewerWorkspace: React.FC<Props> = ({
         ]}
       />
 
-      {reviewerView === 'completeness' ? (
+      {reviewerView === 'p6-review' ? <P6ReviewWorkspace getAuthToken={getAuthToken} /> : reviewerView === 'completeness' ? (
         <CurriculumCompletenessDashboard
           reviews={reviews}
           onInspectObjective={(id) => {

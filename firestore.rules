@@ -584,33 +584,30 @@ service cloud.firestore {
 
     // ---- Central Question Bank Collections (Server-Authoritative Writes) ----
     // Public records contain zero answer keys, evaluator specs, L4 spoilers, or reviewer notes.
+    // P6 delivery is controlled by the server's reviewed-topic release gate.
+    // Direct client reads of P6 records would bypass that gate.
     match /questionBankPublic/{questionId} {
-      allow get: if isValidId(questionId) && isSignedIn() && (
-        isReviewer() ||
-        (existing().publicationStatus == 'published'
-          && existing().isActive == true
-          && ('quarantineStatus' in existing() && existing().quarantineStatus == 'none'))
+      allow get: if isValidId(questionId) && isSignedIn() && existing().level != 'P6' && (
+        isReviewer() || (existing().publicationStatus == 'published'
+          && existing().isActive == true && ('quarantineStatus' in existing() && existing().quarantineStatus == 'none'))
       );
-      allow list: if isSignedIn() && (
-        isReviewer() ||
-        (resource.data.publicationStatus == 'published'
-          && resource.data.isActive == true
-          && ('quarantineStatus' in resource.data && resource.data.quarantineStatus == 'none'))
+      allow list: if isSignedIn() && resource.data.level != 'P6' && (
+        isReviewer() || (resource.data.publicationStatus == 'published'
+          && resource.data.isActive == true && ('quarantineStatus' in resource.data && resource.data.quarantineStatus == 'none'))
       );
       allow create, update, delete: if false;
     }
 
-    // Worked examples separated cleanly from practice/assessment question counts.
     match /questionBankWorkedExamples/{workedExampleId} {
-      allow get: if isValidId(workedExampleId) && isSignedIn() && (
-        isReviewer() ||
-        existing().publicationStatus == 'published'
-      );
-      allow list: if isSignedIn() && (
-        isReviewer() ||
-        resource.data.publicationStatus == 'published'
-      );
+      allow get: if isValidId(workedExampleId) && isSignedIn() && existing().level != 'P6' &&
+        (isReviewer() || existing().publicationStatus == 'published');
+      allow list: if isSignedIn() && resource.data.level != 'P6' &&
+        (isReviewer() || resource.data.publicationStatus == 'published');
       allow create, update, delete: if false;
+    }
+
+    match /p6ReviewTopics/{document=**} {
+      allow read, write: if false;
     }
 
     // Confidential answers, evaluator specs, L4 solutions, duplicate metadata, and reviewer notes.

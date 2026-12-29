@@ -1,5 +1,7 @@
 # P6 Production Readiness — Execution Tracker
 
+The current collaborative release gate is documented in [P6 collaborative review and release](P6_COLLABORATIVE_REVIEW.md). Historical static-manifest and readiness notes below describe the earlier preview workflow. Service readiness checks infrastructure availability, and learner delivery checks each topic’s current managed release.
+
 **Date:** 29 December 2026 (SGT)  
 **Status:** v0.1.0-alpha.1 source pre-release published; **NO-GO for hosted production / real learner data**  
 **Priority:** P6 Standard and P6 Foundation only; P5 expansion paused  

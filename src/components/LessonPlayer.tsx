@@ -327,6 +327,7 @@ export const LessonPlayer: React.FC<Props> = ({
       return;
     }
     if (
+      (objective.level !== 'P6' || import.meta.env?.VITE_APP_ENV !== 'production') &&
       initialQuestion &&
       initialQuestion.objectiveId === objective.id &&
       initialQuestion.purpose === desiredPurpose &&
@@ -387,6 +388,7 @@ export const LessonPlayer: React.FC<Props> = ({
       };
     }
     if (
+      (objective.level !== 'P6' || import.meta.env?.VITE_APP_ENV !== 'production') &&
       initialQuestion &&
       initialQuestion.objectiveId === objective.id &&
       initialQuestion.purpose === desiredPurpose &&

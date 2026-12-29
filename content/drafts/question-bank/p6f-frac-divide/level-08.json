@@ -51,10 +51,10 @@
       "variantFamilyId": "vf_p6f_frac_divide_skill_0",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
-      "format": "numeric_input",
-      "prompt": "Calculate 114/128 ÷ 2. Give a decimal.",
+      "format": "fraction_input",
+      "prompt": "Calculate 114/128 ÷ 2. Give a fraction in simplest form.",
       "options": [],
-      "answer": "0.4453125",
+      "answer": "57/128",
       "workedSolution": "Divide by two by multiplying by one half: 0.4453125.",
       "hintLadder": {
         "L0": "Identify the quantities and what the question asks you to find.",
@@ -63,8 +63,8 @@
         "L3": "Check whether your result satisfies the original relationship and has the requested units."
       },
       "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "0.4453125",
+        "type": "deterministic_fraction",
+        "canonicalAnswer": "57/128",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -267,10 +267,10 @@
       "variantFamilyId": "vf_p6f_frac_divide_skill_0",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted. No hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Calculate 118/128 ÷ 2. Give a decimal.",
+      "format": "fraction_input",
+      "prompt": "Calculate 118/128 ÷ 2. Give a fraction in simplest form.",
       "options": [],
-      "answer": "0.4609375",
+      "answer": "59/128",
       "workedSolution": "Divide by two by multiplying by one half: 0.4609375.",
       "hintLadder": {
         "L0": "Identify the quantities and what the question asks you to find.",
@@ -279,8 +279,8 @@
         "L3": "Check whether your result satisfies the original relationship and has the requested units."
       },
       "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "0.4609375",
+        "type": "deterministic_fraction",
+        "canonicalAnswer": "59/128",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -483,10 +483,10 @@
       "variantFamilyId": "vf_p6f_frac_divide_skill_0",
       "purpose": "transfer",
       "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
-      "format": "numeric_input",
-      "prompt": "Calculate 122/128 ÷ 2. Give a decimal.",
+      "format": "fraction_input",
+      "prompt": "Calculate 122/128 ÷ 2. Give a fraction in simplest form.",
       "options": [],
-      "answer": "0.4765625",
+      "answer": "61/128",
       "workedSolution": "Divide by two by multiplying by one half: 0.4765625.",
       "hintLadder": {
         "L0": "Identify the quantities and what the question asks you to find.",
@@ -495,8 +495,8 @@
         "L3": "Check whether your result satisfies the original relationship and has the requested units."
       },
       "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "0.4765625",
+        "type": "deterministic_fraction",
+        "canonicalAnswer": "61/128",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -699,10 +699,10 @@
       "variantFamilyId": "vf_p6f_frac_divide_skill_0",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted. No hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Calculate 126/128 ÷ 2. Give a decimal.",
+      "format": "fraction_input",
+      "prompt": "Calculate 126/128 ÷ 2. Give a fraction in simplest form.",
       "options": [],
-      "answer": "0.4921875",
+      "answer": "63/128",
       "workedSolution": "Divide by two by multiplying by one half: 0.4921875.",
       "hintLadder": {
         "L0": "Identify the quantities and what the question asks you to find.",
@@ -711,8 +711,8 @@
         "L3": "Check whether your result satisfies the original relationship and has the requested units."
       },
       "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "0.4921875",
+        "type": "deterministic_fraction",
+        "canonicalAnswer": "63/128",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [

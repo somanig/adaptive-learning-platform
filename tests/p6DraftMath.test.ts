@@ -1,3 +1,4 @@
+import { parseRational } from '../src/lib/mathEvaluator';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -42,9 +43,11 @@ test('all generated P6 draft answers match the mathematical relationships', () =
         const v=index%4, p=Math.floor(index/4), n=(level-1)*16+p*4+v+1;
         const target = expected(slug,n,v);
         assert.ok(target > 0 && Number.isFinite(target), slug);
-        assert.ok(Math.abs(Number(batch.questions[index].answer)-target) < 1e-10, slug + ' ' + level + ' ' + index);
+        const rational = parseRational(batch.questions[index].answer);
+        assert.ok(rational);
+        assert.ok(Math.abs(rational.num/rational.den-target) < 1e-10, slug + ' ' + level + ' ' + index);
         assert.equal(batch.questions[index].requiresHumanReview, true);
-        assert.ok(Math.abs(factory(n,v).answer - Number(batch.questions[index].answer)) < 1e-10);
+        assert.ok(Math.abs(factory(n,v).answer - rational.num/rational.den) < 1e-10);
       }
     }
   }
