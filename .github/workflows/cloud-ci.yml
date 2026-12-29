@@ -67,8 +67,6 @@ jobs:
       - name: Audit legacy P6 drafts against canonical folders (read-only)
         run: bunx tsx scripts/audit-legacy-p6-drafts.ts
 
-      - name: Validate all question authoring draft batches (P1-P6)
-        run: bun run question-bank:validate-all-drafts
 
 
       - name: Smoke-test the built Node server entrypoint
@@ -126,6 +124,12 @@ jobs:
 
       - name: Run Firestore rules emulator tests
         run: npx firebase emulators:exec --only firestore --project demo-adaptive-learning-rules "npx tsx --test tests/firestoreRules.test.mjs"
+
+      - name: Validate P5/P6 draft batches independently
+        run: bunx tsx scripts/validate-question-bank-drafts.ts --scope=p5-p6
+
+      - name: Validate all question authoring draft batches (P1-P6)
+        run: bun run question-bank:validate-all-drafts
 
 
 
