@@ -633,3 +633,14 @@ PR #84 is still open. Its repair script was consolidated after structural corrup
 The latest exact-head checks (P1 preflight run #29 and Cloud CI run #1250 on `0801509`) failed before runner setup: GitHub reports `runner_id=0`, zero executed steps, no artifacts and unavailable job logs (`BlobNotFound`). Retrying produced the same runner-less failure. Treat this as an unresolved GitHub Actions runner/provisioning or account-capacity blocker; the code tests have **not** been executed by these runs. The code/test changes are implemented but unverified.
 
 No question-bank JSON or live Firestore data has been changed. Keep PR #84 unmerged until the runner executes the unit tests, full-corpus dry-run and strict all-scope validator successfully, and the proposed hint/evaluator metadata remains semantically consistent.
+
+
+### Exact-head follow-up — 29 December 2026, commit `44cb1b3`
+
+The P1 repair now has two additional fail-closed safeguards:
+- Reject any record with non-empty `acceptedEquivalentAnswers`, because the canonical answer is changed and old aliases cannot be assumed valid for the new problem.
+- Reject records with missing/empty L0–L3 hints or hints containing numeric operands, rather than silently carrying operand-specific guidance to a new question.
+
+The calibration-ceiling filter remains in place and checks generated prompt text, worked solution and all regenerated choice labels against explicit numeric bounds in the source calibration note. Targeted tests cover the ceiling rule and both fail-closed metadata conditions. These changes are **implemented but unverified**.
+
+The latest exact-head runs (#33 P1 preflight and #1254 Cloud CI) again ended within seconds with `runner_id=0` and empty job-step lists. No test or build command ran; no logs or artifacts were created. Treat this as an unresolved GitHub Actions runner/provisioning or account-capacity issue, not as a code-level test failure. PR #84 remains unmerged. The changed-file list contains no question-bank JSON; no content writes or Firestore operations occurred.
