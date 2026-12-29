@@ -1,44 +1,60 @@
 # Question Bank Runtime Layout
 
-## Target layout
+## Current layout
 
 | Data | Location | Browser-visible? | Purpose |
 |---|---|---:|---|
-| Official/public objective metadata | `src/data/curriculumCatalog.ts` | Yes | Lightweight learner-facing curriculum |
+| Official/public objective metadata | `src/data/curriculumCatalog.ts` | Yes | Lightweight learner-facing curriculum catalogue |
 | Generated P6 Standard objective metadata | `src/data/generatedP6Objectives.ts` | Yes | Eight lightweight objective records; no question arrays |
 | Static verified legacy public questions | `src/data/curriculumCatalog.ts` | Yes | Small 43-record offline fallback |
-| Generated P6 public question records | `server/data/generatedP6QuestionBank.public.json` | No | 6,400 student-safe records served through server API |
+| Generated P6 public question records | `server/data/generatedP6QuestionBank.public.json` | No | 6,400 student-safe P6 Standard records |
 | Generated P6 confidential evaluator records | `server/data/generatedP6QuestionBank.private.json` | No | Canonical answers, accepted equivalents, evaluator specs, confidential hints and solutions |
 
-The generator is `scripts/generate-p6-question-bank.ts`; the explicit command is `bun run question-bank:generate-p6`. It writes the large public and confidential P6 question arrays under `server/data/`. Client policy no longer imports the 6,400-question array. Server static fallback imports the public and confidential arrays directly from server data. Server curriculum uses only the lightweight generated objective metadata.
+The generated public and confidential JSON artifacts are tracked on `main` (generation workflow commit `0e872161981bf5049f05a874c3cc8442bbe4886`). Their recorded Git blob sizes are 16,953,535 bytes and 18,544,901 bytes respectively. The browser policy no longer imports a P6 question array. The server loads both JSON files at runtime and delivers a sanitized public projection; confidential records remain server-side.
+
+The explicit generator is `bun run question-bank:generate-p6`. The `.github/workflows/generate-p6-runtime-bank.yml` workflow validates the P5/P6 draft scope and refreshes the tracked artifacts when the generator or P6 source drafts change. Standard `dev`, `build`, `lint`, and `test` commands do not invoke generation. Run generation explicitly when its source inputs change; do not hand-edit the large JSON files.
 
 ## Measured build impact
 
-Cloud CI build before this change:
+Cloud CI build on the server-only refactor PR (#81), before the package-script cleanup but after the client import migration:
 
-- Frontend JS: 18,643.40 kB uncompressed / 1,050.42 kB gzip.
-- Bundled server entrypoint: 34.9 MB.
+| Output | Before | After |
+|---|---:|---:|
+| Browser JavaScript | 18,643.40 kB (1,050.42 kB gzip) | 1,690.86 kB (422.68 kB gzip) |
+| Built Node server entrypoint | 34.9 MB | 978.7 kB |
 
-Cloud CI build after moving the public P6 bank server-side:
+The browser JavaScript is approximately **90.9% smaller uncompressed** and **59.8% smaller gzip**. The server bundle is also below the 8 MiB safety ceiling. These measurements are from the PR #81 exact-head build; the post-merge clean-checkout build without automatic generation is being reverified on main. The build still reports a generic large JavaScript chunk warning because the main app bundle exceeds 500 kB; this is a separate code-splitting/performance task, not a P6 question-bank leak.
 
-- Frontend JS: 1,689.84 kB uncompressed / 422.43 kB gzip.
-- Bundled server entrypoint: 34.9 MB.
+The JSON files must be packaged alongside `server.js` in any deployment. They are not embedded in the browser bundle or the bundled Node entrypoint.
 
-The frontend JavaScript bundle is approximately **90.9% smaller uncompressed** and **59.8% smaller gzip**. The public and confidential question arrays are now JSON files loaded at server runtime, not TypeScript imports. The server JavaScript bundle size after this JSON change is pending exact-head CI measurement; Phase 2.1 now enforces that `server.js` remains below 8 MiB and does not embed generated question data. The JSON files must be packaged alongside `server.js` in any deployment. Phase 2.1 tests enforce an 8 MiB client-JS ceiling and verify every generated P6 question ID is absent from the browser bundle.
+## Selection and security tests
 
-## Isolation and completeness tests
+The exact-head PR #81 CI run (`52447451807`) passed:
 
-`tests/phase21SecurityIsolation.test.ts` verifies:
+1. Client fallback contains only the 43-record small safe catalogue.
+2. All 6,400 generated P6 public questions remain available through the server fallback.
+3. Generated P6 records pass `isQuestionEligibleForStudentDelivery`.
+4. Generated P6 question IDs are absent from built browser JavaScript.
+5. Built client assets contain no confidential answer/evaluator/correct-option/L4 material.
+6. The client curriculum retains the eight generated P6 objective metadata records.
+7. Async question selection and coverage query the practice-purpose pools independently so the 50-record page limit cannot hide other pedagogical purposes.
+8. Server answer evaluation remains authenticated; the test-only anonymous fixture is enabled explicitly in the Playwright server environment.
 
-1. Client fallback contains only the 43-record small safe catalog.
-2. All 6,400 generated P6 public questions remain in the server fallback.
-3. All 6,400 generated P6 records pass `isQuestionEligibleForStudentDelivery`.
-4. No generated P6 question ID enters built browser JavaScript.
-5. Built client assets contain no confidential answer/evaluator/option correctness/L4 fields.
-6. The client curriculum retains all eight generated P6 objective metadata records.
+## Historical draft reconciliation
+
+The current GitHub snapshot has 240 draft JSON files (19,200 questions): 160 P1 files and 80 legacy P6 files (6,400 questions across eight legacy microtopics). The eight corresponding `sg-math-p6-*` canonical folders described in the separate AI Studio status are absent from this repository snapshot. `scripts/audit-legacy-p6-drafts.ts` reports those canonical counterparts missing and keeps all legacy folders unsafe to archive. No historical P6 file has been deleted, moved or overwritten, and a zero-loss comparison against absent canonical folders is not claimed.
+
+The reported 560-file / 44,800-question AI Studio corpus and its publisher pipeline are not present in this GitHub tree. In particular, `server/lib/questionDraftPublisher.ts`, `scripts/publish-validated-drafts.ts`, and `content/published/publish-report.json` are absent. They must be brought into the repository through a verified source reconciliation before the publisher-pipeline requirement can be considered complete.
 
 ## Generation lifecycle
 
-`.github/workflows/generate-p6-runtime-bank.yml` is triggered when the P6 generator or P6 draft inputs change (and is available for manual dispatch). It validates P5/P6 draft scope, generates the three runtime/objective artifacts, and commits them to the target branch.
+`.github/workflows/generate-p6-runtime-bank.yml` refreshes the server-only P6 JSON and lightweight objective metadata after relevant P6 draft/generator changes. The normal developer and validation commands do not regenerate this data. Cloud CI uses the committed runtime artifacts and runs typecheck, app verification, build, all TypeScript regression tests, locked Playwright desktop/mobile tests, Firestore rules emulator tests, the read-only legacy P6 audit, and the P5/P6-scope draft validator.
 
-Until generated server-only artifacts have been committed by that workflow and a clean-checkout build is verified, the generator remains in the normal package scripts as a temporary safety measure. The follow-up step is to remove the generator pre-run from `dev`, `build`, `lint`, and `test`, retaining only the explicit generation command. This is not yet complete.
+P1 is not cleared by the P5/P6 validator. The separate strict all-scope diagnostic found 2,787 duplicate learner-facing prompts beyond the first across 861 groups in the 12,800-question P1 draft corpus. Those duplicates include identical answers, worked solutions and hint ladders across difficulty levels. P1 remains blocked from publication until the actual authoring/generation source is restored or reconciled and the content is repaired; weakening the duplicate guard is not an acceptable fix.
+
+## Remaining runtime work
+
+- Reconcile the 560-file / 44,800-question AI Studio source and canonical publisher into GitHub with field-level data-loss proof.
+- Repair P1 duplicate generation at source and rerun strict all-scope validation.
+- Complete P2–P4 and P5 Foundation authoring coverage and verify MOE syllabus boundaries.
+- Verify backup/restore, staging deployment packaging, observability and operational cost controls before using real learner data.
