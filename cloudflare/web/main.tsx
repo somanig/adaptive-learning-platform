@@ -94,12 +94,18 @@ function Pilot() {
     const r = await call<{outcome:string;feedback:string}>(user,'answers',{questionId:question.questionId,attemptId:attempt.current,answer,skipped});
     setFeedback(r.outcome+': '+r.feedback);
   }
+  async function nextInQueue() {
+    const queue=await call<{nextOrdinal:number|null;remaining:number}>(user,'review-queue/'+encodeURIComponent(topicId)+'?dimension='+encodeURIComponent(dimension));
+    if (queue.nextOrdinal===null) { setFeedback('You have completed this review area for every current question in this topic.'); return; }
+    await loadReview(queue.nextOrdinal);
+    setFeedback(`Review queue: ${queue.remaining} question(s) still need your ${dimension} review, including this one.`);
+  }
   async function saveReview(decision:string) {
     if (!review) return;
     await call(user,'review/'+topicId+'/'+review.question.questionId,{dimension,decision,note,digest:review.digest});
     await loadReview(ordinal); setFeedback('Review saved.');
   }
-  return <main><header><h1>P6 Mathematics pilot</h1>{user && <button disabled={busy} onClick={() => void run(async () => { if(auth) await signOut(auth); setError(''); })}>Sign out</button>}</header>
+  return <main><header><h1>P6 Mathematics</h1>{user && <button disabled={busy} onClick={() => void run(async () => { if(auth) await signOut(auth); setError(''); })}>Sign out</button>}</header>
     {error && <p className="error" role="alert">{error}</p>}
     {!user && <section><h2>{register ? 'Create an account' : 'Sign in'}</h2>
       <p>Use your Google account to continue. New users can request access after signing in.</p>
@@ -145,7 +151,7 @@ function Pilot() {
         })}>{decision==='approve' ? 'Approve' : 'Deny'}</button>)}</div></div>)}
       <button disabled={busy} onClick={() => void run(() => loadPending(user))}>Refresh requests</button></section>}
     {user && identity && <><p className="muted">Signed in as {identity.role}</p><section><label>Topic <select value={topicId} disabled={busy} onChange={(e) => void selectTopic(e.target.value)}>
-      {topics.map((t) => <option key={t.id} value={t.id}>{t.title} · {t.pathway}</option>)}</select></label>
+      {topics.map((t) => <option key={t.id} value={t.id}>{t.title} · {t.pathway}{identity.role==='student' ? '' : ` · ${t.released ? 'Released' : 'Not released'} · ${t.total} questions`}</option>)}</select></label>
       {!topics.length && <p>No released topics are available.</p>}
       {topic && identity.role === 'student' && <><p>{topic.summary}</p>{topic.example && <details><summary>Worked example</summary><p>{topic.example.problem}</p>
         {topic.example.steps.map((s,i) => <p key={i}>{s.title} · {s.explanation}</p>)}<p>{topic.example.finalAnswer}</p></details>}
@@ -165,13 +171,18 @@ function Pilot() {
       {review.question.options.length > 0 && <ul>{review.question.options.map((option) => <li key={option.id}>{option.id} · {option.label}</li>)}</ul>}
       <p>Answer · {review.question.answer}</p><p>{review.question.workedSolution}</p><pre>{JSON.stringify(review.question.hintLadder,null,2)}</pre>
       <details><summary>Teaching content</summary><pre>{JSON.stringify(review.objective,null,2)}</pre></details>
-      <ul>{review.decisions.map((d) => <li key={d.dimension}>{d.dimension} · {d.decision} · {d.uid} · {d.note}</li>)}</ul>
+      <p><strong>Independent approvals required:</strong> {dimensions.map((d) => {
+        const count=new Set(review.decisions.filter((r) => r.dimension===d && r.decision==='approve').map((r) => r.uid)).size;
+        return `${d}: ${Math.min(count,2)}/2`;
+      }).join(' · ')}</p>
+      <ul>{review.decisions.map((d) => <li key={d.dimension+':'+d.uid}>{d.dimension} · {d.decision} · reviewer {d.uid} · {d.note}</li>)}</ul>
       <label>Review area <select value={dimension} onChange={(e) => setDimension(e.target.value)}>{dimensions.map((d) => <option key={d}>{d}</option>)}</select></label>
       <label>Note <textarea maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)}/></label>
       <div className="row"><button disabled={busy} onClick={() => void run(() => saveReview('approve'))}>Approve area</button>
       <button disabled={busy || !note.trim()} onClick={() => void run(() => saveReview('changes_requested'))}>Request changes</button>
       <button disabled={busy || ordinal===0} onClick={() => void run(() => loadReview(ordinal-1))}>Previous</button>
-      <button disabled={busy || ordinal+1>=review.total} onClick={() => void run(() => loadReview(ordinal+1))}>Next</button></div>
+      <button disabled={busy || ordinal+1>=review.total} onClick={() => void run(() => loadReview(ordinal+1))}>Next</button>
+      <button disabled={busy} onClick={() => void run(nextInQueue)}>Next needing my review</button></div>
       {identity.role === 'admin' && <div className="row"><button disabled={busy || review.released} onClick={() => void run(async () => {
         if (window.confirm('Release this fully reviewed topic?')) { await call(user,'release/'+topicId,{digest:review.digest}); await loadReview(ordinal); setFeedback('Topic released.'); }
       })}>Publish topic</button>{review.released && <button disabled={busy || !note.trim()} onClick={() => void run(async () => {

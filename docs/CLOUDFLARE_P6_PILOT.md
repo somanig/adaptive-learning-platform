@@ -1,6 +1,6 @@
-# Cloudflare P6 Mathematics pilot
+# Cloudflare P6 Mathematics application — live Workers / D1 deployment
 
-The pilot runs a separate P6 learning interface on Cloudflare Workers and D1. Firebase Authentication provides email/password sign-in. The existing application and Firestore workflows remain unchanged. Parent dashboards, the AI tutor and the full adaptive learning experience are outside this pilot.
+The P6 Mathematics application is already deployed and live on Cloudflare Workers and D1. “Pilot” is the historical name used during its implementation; it is not a separate future deployment. Firebase Authentication provides identity tokens, while D1 is the application system of record. Parent dashboards, the AI tutor and the full adaptive learning experience remain outside the current P6 application scope.
 
 ## Access and content
 
@@ -46,4 +46,13 @@ npx wrangler d1 execute adaptive-p6-pilot --remote --config wrangler.local.jsonc
 npm run cf:deploy
 ```
 
-After deployment, verify `/api/config`, sign-in, rejection of unenrolled accounts, review permissions, and an approved synthetic topic before enrolling learners. Firebase ID tokens can remain valid for up to about an hour after an identity change. Disable the D1 enrollment for immediate access removal. Keep the existing application available until the pilot passes end-to-end testing and the remaining workflows are migrated.
+After deployment, verify `/api/config`, sign-in, rejection of unenrolled accounts, review permissions, and an approved synthetic topic before enrolling learners. Firebase ID tokens can remain valid for up to about an hour after an identity change. Disable the D1 enrollment for immediate access removal. The application is already live. Before expanding access or deploying schema/content changes, verify the deployed Worker revision, applied D1 migrations, reviewer permissions, a synthetic approved topic, student delivery, backup and rollback readiness. Do not infer live D1 release state from the original seed report.
+
+
+## Independent review and resumable review queues
+
+A question requires **two distinct reviewer accounts for each** of the three review areas: curriculum alignment, mathematical correctness and hint safety. This means six attributable approval decisions per question, not merely two reviewers distributed across the three areas. A reviewer may update their own decision but cannot replace another reviewer's decision. A change request blocks publication until resolved; any review change withdraws a previously released topic.
+
+Migration `0003_independent_reviewers.sql` changes the D1 review key to `(question_id, dimension, uid)`, preserving existing review records while allowing the second reviewer to submit an independent decision. Apply it through the normal ordered Wrangler D1 migration process before deploying the corresponding Worker code. Do not run ad hoc SQL against the live database.
+
+The reviewer interface provides a resumable **Next needing my review** queue for the selected review area. It finds questions for which the signed-in reviewer has not yet recorded a decision. It does not approve questions automatically. Topic publication checks that every current valid question has two distinct approvals in every review area and has no outstanding change request.

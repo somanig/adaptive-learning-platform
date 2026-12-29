@@ -215,6 +215,22 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         const rows = await env.DB.prepare('SELECT topic_id,attempts,correct,updated_at FROM progress WHERE uid=?').bind(user.uid).all();
         return json({ progress: rows.results });
       }
+      const reviewQueue = path.match(/^\/api\/review-queue\/([A-Za-z0-9_-]+)$/);
+      if (reviewQueue && method === 'GET') {
+        reviewer(user);
+        const topic = validId(reviewQueue[1]), dimension = url.searchParams.get('dimension') ?? '';
+        if (!dimensions.includes(dimension)) return fail(400, 'Invalid review area.');
+        const remaining = await env.DB.prepare(`SELECT count(*) AS count FROM questions q JOIN topics t ON t.id=q.topic_id
+          WHERE t.id=? AND q.digest=t.digest AND q.valid=1
+            AND NOT EXISTS(SELECT 1 FROM reviews r WHERE r.question_id=q.id AND r.digest=t.digest
+              AND r.dimension=? AND r.uid=?)`).bind(topic,dimension,user.uid).first<{count:number}>();
+        const next = await env.DB.prepare(`SELECT q.ordinal FROM questions q JOIN topics t ON t.id=q.topic_id
+          WHERE t.id=? AND q.digest=t.digest AND q.valid=1
+            AND NOT EXISTS(SELECT 1 FROM reviews r WHERE r.question_id=q.id AND r.digest=t.digest
+              AND r.dimension=? AND r.uid=?) ORDER BY q.ordinal LIMIT 1`)
+          .bind(topic,dimension,user.uid).first<{ordinal:number}>();
+        return json({ nextOrdinal: next?.ordinal ?? null, remaining: remaining?.count ?? 0 });
+      }
       const reviewPage = path.match(/^\/api\/review\/([A-Za-z0-9_-]+)$/);
       if (reviewPage && method === 'GET') {
         reviewer(user); const topic = validId(reviewPage[1]);
@@ -239,9 +255,9 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           SELECT q.id,?,?,?,?,?,? FROM questions q JOIN topics t ON t.id=q.topic_id
           WHERE q.id=? AND t.id=? AND q.digest=t.digest AND t.digest=?
           AND EXISTS(SELECT 1 FROM users WHERE uid=? AND enabled=1 AND role IN ('reviewer','admin'))
-          ON CONFLICT(question_id,dimension) DO UPDATE SET digest=excluded.digest,uid=excluded.uid,
+          ON CONFLICT(question_id,dimension,uid) DO UPDATE SET digest=excluded.digest,
           decision=excluded.decision,note=excluded.note,updated_at=excluded.updated_at
-          WHERE reviews.uid=excluded.uid OR reviews.digest<>excluded.digest RETURNING question_id`)
+          WHERE reviews.digest<>excluded.digest OR reviews.uid=excluded.uid RETURNING question_id`)
           .bind(body.dimension,body.digest,user.uid,body.decision,body.note.trim(),new Date().toISOString(),qid,topic,body.digest,user.uid)
           .first();
         if (!saved) return fail(409, 'Review belongs to another reviewer or content changed.');
@@ -266,8 +282,19 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           WHERE id=? AND digest=? AND EXISTS(SELECT 1 FROM users WHERE uid=? AND enabled=1 AND role='admin')
           AND question_count=(SELECT count(*) FROM questions q WHERE q.topic_id=topics.id AND q.digest=topics.digest AND q.valid=1)
           AND NOT EXISTS(SELECT 1 FROM questions q WHERE q.topic_id=topics.id AND q.digest=topics.digest AND
-            ((SELECT count(*) FROM reviews r WHERE r.question_id=q.id AND r.digest=topics.digest AND r.decision='approve')<>3 OR
-             (SELECT count(DISTINCT uid) FROM reviews r WHERE r.question_id=q.id AND r.digest=topics.digest AND r.decision='approve')<2))
+            EXISTS(
+              SELECT 1 FROM (
+                SELECT 'curriculum' AS dimension UNION ALL
+                SELECT 'mathematics' UNION ALL
+                SELECT 'hintSafety'
+              ) required_areas
+              WHERE (SELECT count(DISTINCT r.uid) FROM reviews r
+                WHERE r.question_id=q.id AND r.digest=topics.digest
+                  AND r.dimension=required_areas.dimension AND r.decision='approve') < 2
+            ))
+          AND NOT EXISTS(SELECT 1 FROM reviews r JOIN questions q ON q.id=r.question_id
+            WHERE q.topic_id=topics.id AND q.digest=topics.digest
+              AND r.digest=topics.digest AND r.decision='changes_requested')
           RETURNING id`).bind(user.uid,now,topic,body.digest,user.uid).first();
         if (!released) return fail(409, 'All questions need valid independent reviews for this revision.');
         return json({ released: true });
