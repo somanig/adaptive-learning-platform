@@ -607,7 +607,7 @@ The deterministic answer-evaluation endpoint requires Firebase authentication an
 
 The current lesson flow already carries targeted misconception re-check evidence: `LessonPlayer` passes the learner's provisional misconception tags to the question repository, the server intersects them with the delivered question's mapped misconception IDs, and only the evaluator's matched indexes are translated back into explicit `resolvesMisconceptionCodes` for the SLP update. Unrelated, incorrect, skipped, unavailable, or unverified responses do not clear hypotheses. This path has synthetic regression coverage.
 
-PR #77 ports the remaining prerequisite-selection gap onto current `main`: direct prerequisites in `evidence_gathering`, `developing_with_support`, or `approaching_independent` are treated as unresolved, and prerequisite bridging is checked even when the dependent objective has no misconception tag. A deterministic test verifies that a dependent objective is not advanced while its prerequisite remains in evidence gathering. Exact-head CI is pending; no live learner data or writes are involved.
+PR #77 was merged to `main` after exact-head Cloud CI passed; it ports the remaining prerequisite-selection gap: direct prerequisites in `evidence_gathering`, `developing_with_support`, or `approaching_independent` are treated as unresolved, and prerequisite bridging is checked even when the dependent objective has no misconception tag. A deterministic test verifies that a dependent objective is not advanced while its prerequisite remains in evidence gathering. The merged implementation has deterministic regression coverage; no live learner data or writes are involved.
 
 ## 2026-12-29: CI validation and repository corpus reconciliation
 
