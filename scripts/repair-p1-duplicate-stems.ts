@@ -605,6 +605,7 @@ function buildRepairPlan(files: string[]): {
       question.answer = variant.answer;
       question.evaluator.canonicalAnswer = variant.answer;
       question.workedSolution = variant.workedSolution;
+      if (variant.options) question.options = variant.options;
       used.add(normalizeStudentFacingPrompt(variant.prompt));
       record.file.changed = true;
       byTopic.set(question.microTopicId, (byTopic.get(question.microTopicId) ?? 0) + 1);
