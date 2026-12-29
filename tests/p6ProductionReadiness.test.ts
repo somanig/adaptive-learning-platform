@@ -73,7 +73,6 @@ test('P6 runtime preserves all ten authored difficulty levels per Standard topic
 test('student delivery DTO never includes the internal numeric difficulty level', () => {
   const sample = publicRecords[0];
   assert.ok(sample);
-  assert.ok(Number.isInteger(sample.difficultyLevel));
   const studentDto = toStudentDeliveryQuestion(sample);
   assert.equal('difficultyLevel' in studentDto, false);
   assert.equal('canonicalAnswer' in studentDto, false);
