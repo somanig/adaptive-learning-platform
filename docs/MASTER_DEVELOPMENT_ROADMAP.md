@@ -580,3 +580,21 @@ Do not merge PR #70 or #71 until every required check passes on the exact curren
 PR #71 head `94dc5e7` passed typecheck, application verification, build and Chromium installation; 10/11 browser tests passed. The only remaining browser failure was a localStorage assertion racing React's persistence effect. The test now waits for the persisted state before asserting (PR #71 commit `e7e8aac`); exact-head rerun is queued.
 
 PR #70 head `062e3a7` passed typecheck but application verification still found four stale completeness totals after the objective-count expectation was changed to 102. Those four totals were corrected in `37c0545`; the latest run includes that correction and is pending. The audit document tracks the exact run evidence and remaining gates.
+
+
+## 2026-12-29 verification checkpoint
+
+- PR #70 merged as `23f09b813e8373f478991d187ddba75fc108e6ed` after exact-head Cloud CI passed. P6 Standard delivery now includes eight microtopics and 6,400 generated-source questions; P6 coverage remains 8/23 microtopics and P5 authoring remains outstanding.
+- PR #71 Cloud CI passed typecheck, application verification, production build and Chromium installation. Browser tests ran 11 cases: 10 passed and one failed because the test read localStorage before React's persistence effect completed.
+- PR #72 adds a persistence wait to the failing regression test and retains Playwright diagnostics for 14 days. Full exact-head CI is required before merge.
+- The failed PR #71 run skipped Firestore emulator and draft validation after the browser failure. These are not counted as verified on that run.
+
+### Production release gates
+1. Full exact-head CI green: typecheck, application verification, build, desktop/mobile browser tests, Firestore emulator and draft validation.
+2. Server-authoritative learner identity and progress writes; verified evaluator access; trusted role provisioning.
+3. Firestore ownership, guardian-linkage and reviewer/admin access rules verified in emulator tests.
+4. Consent, privacy, retention/deletion, audit, backup/restore and incident-response controls reviewed.
+5. Final hosting/API runtime, environment separation, secrets, monitoring and cost limits documented.
+6. Curriculum and question-bank coverage/quality gates completed; generated source totals must not be represented as reviewed published content.
+
+Production deployment and real learner data remain blocked until these gates have evidence. Passing CI alone is not production certification.
