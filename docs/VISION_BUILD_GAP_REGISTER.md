@@ -747,3 +747,9 @@ Taxonomy-derived official target: P5 33 microtopics × 800 = 26,400; P6 23 micro
 | P5/P6 curriculum coverage | Only eight P6 Standard microtopics are complete in PR #70. | Partial. | Complete six P6 Standard, nine P6 Foundation and P5 pathways. |
 | P1 draft assurance | P1 draft corpus is not covered by PR #70's current `--scope=p5-p6` validator run. | Open. | Run full-corpus validator and resolve any duplicate/answer/hint issues. |
 | Hosting and friend testing | No isolated staging deployment, public test URL or authorised friend pilot exists. | Open release blocker. | Resolve hosting/runtime, staging, privacy and safeguarding gates first. |
+
+## 2026-12-29: prerequisite evidence bridge and misconception re-check integration
+
+The current lesson flow already carries targeted misconception re-check evidence: `LessonPlayer` passes the learner's provisional misconception tags to the question repository, the server intersects them with the delivered question's mapped misconception IDs, and only the evaluator's matched indexes are translated back into explicit `resolvesMisconceptionCodes` for the SLP update. Unrelated, incorrect, skipped, unavailable, or unverified responses do not clear hypotheses. This path has synthetic regression coverage.
+
+PR #77 ports the remaining prerequisite-selection gap onto current `main`: direct prerequisites in `evidence_gathering`, `developing_with_support`, or `approaching_independent` are treated as unresolved, and prerequisite bridging is checked even when the dependent objective has no misconception tag. A deterministic test verifies that a dependent objective is not advanced while its prerequisite remains in evidence gathering. Exact-head CI is pending; no live learner data or writes are involved.
