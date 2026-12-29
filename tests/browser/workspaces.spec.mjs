@@ -294,11 +294,10 @@ test.describe('diagnostic to provisional SLP and next activity', () => {
     expect(sampledProgress.every((progress) => progress.independentTotal === 0)).toBe(true);
 
     const recommendationHeadline = await page.locator('h1').first().innerText();
-    expect(recommendationHeadline).toMatch(/^Continue (Area and Perimeter of Rectangles|Equivalent Fractions)$/);
-    const recommendedTitle = recommendationHeadline.replace(/^Continue /, '');
-    const recommendedObjectiveId = recommendedTitle === 'Area and Perimeter of Rectangles'
-      ? 'p3_area_perimeter'
-      : 'p3_equiv_fractions';
+    // The evidence-led pipeline bridges the sampled P3 objective through its uncertain P2 prerequisite.
+    expect(recommendationHeadline).toBe('Quick warm-up: Equal Parts of a Whole');
+    const recommendedTitle = 'Equal Parts of a Whole';
+    const recommendedObjectiveId = 'p2_fraction_parts';
     expect(learner.progress[recommendedObjectiveId]?.status).toBe('evidence_gathering');
 
     await page.getByRole('button', { name: 'Start activity' }).click();

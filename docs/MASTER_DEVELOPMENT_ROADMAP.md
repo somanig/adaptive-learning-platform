@@ -602,3 +602,9 @@ Production deployment and real learner data remain blocked until these gates hav
 ## 2026-12-29: verified answer-evaluation boundary
 
 The deterministic answer-evaluation endpoint requires Firebase authentication and verified email in every environment. The browser client sends its Firebase ID token as a Bearer token and fails closed when no token is available. Anonymous evaluation is allowed only when the explicit `VITE_E2E_ALLOW_ANONYMOUS_EVALUATION` CI fixture flag is set; it is not enabled merely because the app is running in development. This does not certify the remaining identity, role-provisioning, learner-ownership, privacy or deployment controls.
+
+## 2026-12-29: prerequisite evidence bridge and misconception re-check integration
+
+The current lesson flow already carries targeted misconception re-check evidence: `LessonPlayer` passes the learner's provisional misconception tags to the question repository, the server intersects them with the delivered question's mapped misconception IDs, and only the evaluator's matched indexes are translated back into explicit `resolvesMisconceptionCodes` for the SLP update. Unrelated, incorrect, skipped, unavailable, or unverified responses do not clear hypotheses. This path has synthetic regression coverage.
+
+PR #77 ports the remaining prerequisite-selection gap onto current `main`: direct prerequisites in `evidence_gathering`, `developing_with_support`, or `approaching_independent` are treated as unresolved, and prerequisite bridging is checked even when the dependent objective has no misconception tag. A deterministic test verifies that a dependent objective is not advanced while its prerequisite remains in evidence gathering. Exact-head CI is pending; no live learner data or writes are involved.
