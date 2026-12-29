@@ -1,0 +1,70 @@
+name: Generate P6 server runtime bank
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/generate-p6-question-bank.ts'
+      - 'content/drafts/question-bank/p6-*/**'
+      - 'content/drafts/question-bank/p6s-*/**'
+      - 'content/drafts/question-bank/sg-math-p6-*/**'
+  workflow_dispatch:
+    inputs:
+      target_branch:
+        description: Branch whose P6 drafts should be compiled
+        required: false
+        default: main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-p6-runtime-bank-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Validate and compile server-only P6 runtime data
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      TARGET_BRANCH: ${{ github.event_name == 'workflow_dispatch' && inputs.target_branch || github.ref_name }}
+    steps:
+      - name: Checkout target branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.target_branch || github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Validate P5/P6 authoring drafts
+        run: bunx tsx scripts/validate-question-bank-drafts.ts --scope=p5-p6
+
+      - name: Generate P6 public, confidential and objective artifacts
+        run: bun run question-bank:generate-p6
+
+      - name: Commit generated server runtime artifacts
+        run: |
+          git add src/data/generatedP6Objectives.ts \
+            server/data/generatedP6QuestionBank.public.json \
+            server/data/generatedP6QuestionBank.private.json
+          if git diff --cached --quiet; then
+            echo "Generated P6 runtime artifacts are already current."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: refresh generated P6 server runtime bank"
+            git push origin "HEAD:${TARGET_BRANCH}"
+          fi

@@ -2,6 +2,22 @@ import { test, expect } from '@playwright/test';
 
 const workspaces = ['Student', 'Parent', 'Reviewer', 'Admin'];
 
+test('production Node server returns student-safe P6 questions as JSON', async ({ request }) => {
+  const health = await request.get('/api/health');
+  expect(health.status()).toBe(200);
+  const response = await request.get('/api/question-bank/public?cohort=P6_Standard&limit=1');
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('application/json');
+  const payload = await response.json();
+  expect(payload.items).toHaveLength(1);
+  expect(payload.items[0].cohort).toBe('P6_Standard');
+  const serialized = JSON.stringify(payload);
+  for (const forbidden of ['canonicalAnswer', 'acceptedEquivalents', 'correctOptionIds', 'evaluator', 'workedSolution', 'simulatedTutorNote', 'isCorrect']) {
+    expect(serialized).not.toContain(`"${forbidden}"`);
+  }
+});
+
+
 test.describe('workspace navigation smoke checks', () => {
   test('desktop: all four workspaces can be selected and render content', async ({ page }) => {
     const pageErrors = [];
@@ -52,6 +68,42 @@ test.describe('workspace navigation smoke checks', () => {
   });
 });
 
+
+test('server delivers P5 and P6 student-safe questions with only L0-L3 hints', async ({ request }) => {
+  const forbiddenKeys = [
+    'canonicalAnswer',
+    'acceptedEquivalents',
+    'correctOptionIds',
+    'evaluator',
+    'workedSolution',
+    'simulatedTutorNote',
+    'L4',
+  ];
+
+  for (const cohort of ['P5_Standard', 'P6_Standard']) {
+    const response = await request.get(
+      `/api/question-bank/public?cohort=${cohort}&purpose=guided_practice&limit=10`,
+    );
+    expect(response.status()).toBe(200);
+    const payload = await response.json();
+    expect(payload.ok).toBe(true);
+    expect(payload.items.length).toBeGreaterThan(0);
+    for (const question of payload.items) {
+      expect(question.cohort).toBe(cohort);
+      expect(Object.keys(question.hintsSafe).sort()).toEqual(['L0', 'L1', 'L2', 'L3']);
+      for (const option of question.optionsPublic ?? []) {
+        expect(Object.keys(option).sort()).toEqual(['id', 'label']);
+      }
+      const serialized = JSON.stringify(question);
+      for (const key of forbiddenKeys) expect(serialized).not.toContain(key);
+    }
+  }
+
+  const evaluation = await request.post('/api/question-bank/evaluate', {
+    data: { questionId: 'p1_nb_i1', rawInput: '2', isSkipped: false },
+  });
+  expect(evaluation.status()).toBe(401);
+});
 
 test.describe('student learning journey and session recovery', () => {
   test('student resumes the exact guided question and draft, then continues through independent, transfer and retention stages', async ({ page }) => {
@@ -143,6 +195,36 @@ test.describe('generated P6 Standard question-bank delivery', () => {
   });
 });
 
+
+
+test.describe('P5 Standard question-bank delivery', () => {
+  test('Bar Models for Fraction Word Problems opens a real P5 Guided Practice question', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('navigation', { name: 'Workspace selector' })
+      .getByRole('button', { name: 'Student', exact: true }).click();
+
+    await page.getByRole('button', { name: 'Browse all P1–P6 topics' }).click();
+    await page.getByRole('button', { name: 'P5', exact: true }).click();
+
+    const topicHeading = page.getByRole('heading', { name: 'Bar Models for Fraction Word Problems', exact: true });
+    await expect(topicHeading).toBeVisible();
+    const topicCard = page.locator('div.shadow-card').filter({ has: topicHeading }).first();
+    await topicCard.getByRole('button', { name: 'Open topic' }).click();
+
+    await page.getByRole('button', { name: 'See worked example' }).click();
+    const showNextStep = page.getByRole('button', { name: /Show step/ });
+    while (await showNextStep.count()) {
+      await showNextStep.click();
+    }
+
+    await page.getByRole('button', { name: 'Try guided practice' }).click();
+    await expect(page.getByText(
+      'Ben used 3/7 of his savings and had $32 left. How much did he have at first?',
+      { exact: true },
+    )).toBeVisible();
+    await expect(page.getByText(/Practice questions for this topic are being prepared/i)).toHaveCount(0);
+  });
+});
 
 test.describe('diagnostic to provisional SLP and next activity', () => {
   test('fresh synthetic learner completes diagnostic, records non-independent evidence and receives an evidence-led next activity', async ({ page }) => {

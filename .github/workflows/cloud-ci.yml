@@ -55,6 +55,9 @@ jobs:
           VITE_E2E_ALLOW_ANONYMOUS_EVALUATION: 'true'
         run: bun run build
 
+      - name: Run every TypeScript node:test suite after build
+        run: bunx tsx --test tests/*.test.ts
+
       - name: Install temporary browser-test runner
         run: npm install --no-save --package-lock=false --legacy-peer-deps @playwright/test@1.58.2
 
@@ -87,6 +90,9 @@ jobs:
 
       - name: Run Firestore rules emulator tests
         run: npx firebase emulators:exec --only firestore --project demo-adaptive-learning-rules "npx tsx --test tests/firestoreRules.test.mjs"
+
+      - name: Audit legacy P6 drafts against canonical folders (read-only)
+        run: bunx tsx scripts/audit-legacy-p6-drafts.ts
 
       - name: Validate question authoring draft batches
         run: bun run question-bank:validate-drafts

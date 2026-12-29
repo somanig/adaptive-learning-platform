@@ -646,6 +646,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         level: readEnumQuery(req, 'level', VALID_LEVELS),
         pathway: readEnumQuery(req, 'pathway', VALID_PATHWAYS),
         officialTopicId: readStringQuery(req, 'officialTopicId'),
+        microTopicId: readStringQuery(req, 'microTopicId'),
         topic: readStringQuery(req, 'topic'),
         objectiveId: readStringQuery(req, 'objectiveId'),
         purpose: readEnumQuery(req, 'purpose', VALID_PURPOSES),

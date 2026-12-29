@@ -18,7 +18,8 @@ import {
 import { evaluateServerStaticQuestionAnswer } from '../server/lib/questionBankStaticFallback';
 import { createAuthMiddleware } from '../server/middleware/auth';
 import { CURRICULUM_OBJECTIVES as CLIENT_CURRICULUM_OBJECTIVES } from '../src/data/curriculum';
-import { P6_STANDARD_GENERATED_OBJECTIVES, P6_STANDARD_GENERATED_PUBLIC_QUESTIONS } from '../src/data/generatedP6QuestionBank';
+import { P6_STANDARD_GENERATED_OBJECTIVES } from '../src/data/generatedP6Objectives';
+import { getGeneratedP6PublicQuestionRecords, getServerStaticFallbackCorpus } from '../server/lib/questionBankStaticFallback';
 import {
   PUBLIC_OBJECTIVE_CATALOG,
   PUBLIC_STUDENT_SAFE_QUESTIONS,
@@ -165,7 +166,8 @@ test('1. client and server catalogs share 94 source objectives plus 8 generated 
   for (const generatedObjective of P6_STANDARD_GENERATED_OBJECTIVES) {
     assert.ok(SERVER_CURRICULUM_OBJECTIVES.some((objective) => objective.id === generatedObjective.id), `${generatedObjective.id} must be available to server-side SLP logic`);
   }
-  assert.equal(P6_STANDARD_GENERATED_PUBLIC_QUESTIONS.length, 6400);
+  const generatedP6PublicQuestions = getGeneratedP6PublicQuestionRecords();
+  assert.equal(generatedP6PublicQuestions.length, 6400);
   assert.equal(PUBLIC_STUDENT_SAFE_QUESTIONS.length, 43);
 
   for (const obj of CLIENT_CURRICULUM_OBJECTIVES) {
@@ -183,7 +185,12 @@ test('1. client and server catalogs share 94 source objectives plus 8 generated 
 
   // Client fallback public records remain strictly student-safe
   const fallback = getStaticFallbackPublicRecords();
-  assert.equal(fallback.length, 43 + P6_STANDARD_GENERATED_PUBLIC_QUESTIONS.length);
+  assert.equal(fallback.length, 43);
+  const serverFallback = getServerStaticFallbackCorpus();
+  const generatedQuestionIds = new Set(generatedP6PublicQuestions.map((question) => question.questionId));
+  const serverGeneratedP6 = serverFallback.publicRecords.filter((question) => generatedQuestionIds.has(question.questionId));
+  assert.equal(serverGeneratedP6.length, 6400, 'All generated P6 Standard questions must remain server-served');
+  assert.equal(serverFallback.publicRecords.filter((question) => question.cohort === 'P6_Standard').length, 6436, 'The P6 Standard server corpus also retains 36 historical static seeds');
   for (const rec of fallback) {
     assert.equal(isQuestionEligibleForStudentDelivery(rec), true);
     const json = JSON.stringify(rec);
@@ -206,6 +213,11 @@ test('1. client and server catalogs share 94 source objectives plus 8 generated 
 // 2. Client source tree has zero imports of server/ and zero confidential static files
 test('2. client src/ contains zero confidential static files and zero server imports', () => {
   const srcFiles = collectAllFiles(path.resolve('src'));
+  assert.equal(fs.existsSync(path.resolve('src/data/generatedP6QuestionBank.ts')), false, 'Large generated P6 question bank must not be emitted under src/');
+  for (const sourceFile of srcFiles) {
+    const source = fs.readFileSync(sourceFile, 'utf8');
+    assert.equal(source.includes('generatedP6QuestionBank'), false, `Client source imports a generated P6 question bank: ${path.relative(process.cwd(), sourceFile)}`);
+  }
   const relFiles = srcFiles.map((f) => path.relative(process.cwd(), f).replace(/\\/g, '/'));
 
   for (const forbiddenSrcPath of [
@@ -245,9 +257,19 @@ test('3. built client bundle (dist/) excludes all question-bank answers, isCorre
   const mapFiles = distFiles.filter((f) => f.endsWith('.map'));
 
   assert.ok(jsFiles.length > 0, 'dist/ must contain built JS bundles');
+  const totalJsBytes = jsFiles.reduce((sum, file) => sum + fs.statSync(file).size, 0);
+  assert.ok(totalJsBytes < 8 * 1024 * 1024, `Client JS bundles must stay below 8 MiB; found ${(totalJsBytes / 1024 / 1024).toFixed(2)} MiB`);
+  const serverBundlePath = path.resolve('server.js');
+  assert.equal(fs.existsSync(serverBundlePath), true, 'server.js must exist after the production build');
+  const serverBundleBytes = fs.statSync(serverBundlePath).size;
+  assert.ok(serverBundleBytes < 8 * 1024 * 1024, `server.js must load large question JSON at runtime instead of embedding it; found ${(serverBundleBytes / 1024 / 1024).toFixed(2)} MiB`);
+
   assert.equal(mapFiles.length, 0, 'Production dist/ must not expose .map source maps');
 
   const combinedBundle = jsFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+  for (const question of getGeneratedP6PublicQuestionRecords()) {
+    assert.equal(combinedBundle.includes(question.questionId), false, `Server-only P6 question ${question.questionId} leaked into dist/`);
+  }
 
   // Verify no confidential option correctness flags or question-bank answer structures leaked into dist/
   assert.equal(combinedBundle.includes('"isCorrect"'), false);

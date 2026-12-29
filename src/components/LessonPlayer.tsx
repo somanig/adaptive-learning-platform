@@ -14,6 +14,7 @@ import { studentFacingStateLabel } from '../lib/adaptiveEngine';
 import {
   defaultQuestionRepository,
   toEvidencePracticeItemShell,
+  type ContextSelectionResult,
   type QuestionRepository,
 } from '../lib/questionRepository';
 import type {
@@ -304,6 +305,76 @@ export const LessonPlayer: React.FC<Props> = ({
   }, [priorAttempts, sessionVariantFamilies]);
 
   const desiredPurpose = stageToPurpose(stage);
+  const remoteSelectionKey = [
+    objective.id,
+    desiredPurpose ?? '',
+    progress?.updatedAt ?? '',
+    exposedQuestionIds.join(','),
+    recentVariantFamilies.join(','),
+    sessionFormats.join(','),
+  ].join('|');
+  const [remoteQuestionSelection, setRemoteQuestionSelection] = useState<{
+    key: string;
+    selection: ContextSelectionResult;
+  } | null>(null);
+
+  // Remote P6/P5 banks are intentionally server-only. When the small client fallback
+  // has no matching task, select it asynchronously from the authenticated public API
+  // rather than relying on the synchronous in-browser snapshot.
+  useEffect(() => {
+    if (!desiredPurpose) {
+      setRemoteQuestionSelection(null);
+      return;
+    }
+    if (
+      initialQuestion &&
+      initialQuestion.objectiveId === objective.id &&
+      initialQuestion.purpose === desiredPurpose &&
+      !sessionExposedQuestionIds.includes(initialQuestion.questionId)
+    ) {
+      setRemoteQuestionSelection(null);
+      return;
+    }
+
+    let active = true;
+    setRemoteQuestionSelection(null);
+    void repository.selectQuestionForContext({
+      level: objective.level,
+      pathway: objective.pathway,
+      objectiveId: objective.id,
+      desiredPurpose,
+      allowPurposeFallback: false,
+      progress,
+      exposedQuestionIds,
+      recentVariantFamilies,
+      recentFormats: sessionFormats,
+    }).then((selection) => {
+      if (!active) return;
+      setRemoteQuestionSelection({ key: remoteSelectionKey, selection });
+      if (selection.poolCoverage.totalPublished > 0) {
+        setPoolCoverage(selection.poolCoverage);
+      }
+    }).catch(() => {
+      // The existing static client snapshot remains the safe fallback.
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [
+    remoteSelectionKey,
+    desiredPurpose,
+    initialQuestion?.questionId,
+    objective.id,
+    objective.level,
+    objective.pathway,
+    sessionExposedQuestionIds,
+    repository,
+    progress,
+    exposedQuestionIds,
+    recentVariantFamilies,
+    sessionFormats,
+  ]);
 
   const activeQuestionSelection = useMemo(() => {
     if (!desiredPurpose) return null;
@@ -327,7 +398,7 @@ export const LessonPlayer: React.FC<Props> = ({
         usedFallbackPurpose: false,
       };
     }
-    return repository.selectQuestionForContextSync({
+    const localSelection = repository.selectQuestionForContextSync({
       level: objective.level,
       pathway: objective.pathway,
       objectiveId: objective.id,
@@ -338,6 +409,11 @@ export const LessonPlayer: React.FC<Props> = ({
       recentVariantFamilies,
       recentFormats: sessionFormats,
     });
+    if (localSelection.question) return localSelection;
+    if (remoteQuestionSelection?.key === remoteSelectionKey) {
+      return remoteQuestionSelection.selection;
+    }
+    return localSelection;
   }, [
     desiredPurpose,
     useRestoredQuestion,
@@ -355,6 +431,8 @@ export const LessonPlayer: React.FC<Props> = ({
     exposedQuestionIds,
     recentVariantFamilies,
     sessionFormats,
+    remoteQuestionSelection,
+    remoteSelectionKey,
   ]);
 
   const activeQuestion = activeQuestionSelection?.question ?? null;

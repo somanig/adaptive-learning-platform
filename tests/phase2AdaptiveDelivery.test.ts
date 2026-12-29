@@ -6,6 +6,7 @@ import { createServerApp } from '../server/app';
 import { loadServerEnv } from '../server/lib/env';
 import type { ServerUserRole } from '../server/lib/firebaseAdmin';
 import { prepareQuestionBankMigrationData } from '../server/lib/questionBankMigration';
+import { getServerStaticFallbackCorpus } from '../server/lib/questionBankStaticFallback';
 import {
   FirestoreQuestionBankStore,
   InMemoryQuestionBankStore,
@@ -182,9 +183,13 @@ test('1-2. repository retrieves student-safe published questions and enforces co
   assert.equal(p5f.items.length, 4);
   assert.ok(p5f.items.every((q) => q.cohort === 'P5_Foundation' && q.pathway === 'Foundation'));
 
-  const p6s = await repo.retrievePublishedQuestions({ level: 'P6', pathway: 'Standard', limit: 50 });
-  assert.equal(p6s.items.length, 4);
-  assert.ok(p6s.items.every((q) => q.objectiveId === 'p6s_algebra_intro'));
+  // P6 generated questions are intentionally server-only and delivered through the API/repository.
+  const serverRepo = new QuestionBankRepository({ env: TEST_ENV });
+  const p6s = await serverRepo.queryPublicQuestions({ cohort: 'P6_Standard', limit: 50 }, false);
+  assert.ok(p6s.items.length > 0);
+  assert.ok(p6s.items.length <= 50);
+  assert.ok(p6s.items.every((q) => q.cohort === 'P6_Standard' && q.level === 'P6' && q.pathway === 'Standard'));
+  assert.ok(p6s.items.every((q) => getObjectiveById(q.objectiveId)));
 });
 
 // 3. Objective & prerequisite filtering & 4. Learning purpose filtering
@@ -215,6 +220,84 @@ test('3-4. repository supports objective, prerequisite-aware, and learning-purpo
   });
   assert.equal(transferOnly.items.length, 1);
   assert.equal(transferOnly.items[0].isTransferVariant, true);
+});
+
+test('async question selection and coverage query each practice purpose in the server-only corpus', async () => {
+  const base = getStaticFallbackPublicRecords()[0];
+  assert.ok(base);
+  const objectiveId = 'p1_number_bonds_10';
+  const purposes = ['guided_practice', 'independent_check', 'transfer', 'retention_check'] as const;
+  const records = purposes.map((purpose) => makeCustomPublicQuestion({
+    ...structuredClone(base),
+    questionId: `purpose_query_${purpose}`,
+    legacyItemId: `purpose_query_${purpose}`,
+    objectiveId,
+    objectiveTitle: 'Number Bonds to 10',
+    objectiveCode: 'P1-NB-10',
+    level: 'P1',
+    pathway: 'Core',
+    cohort: 'P1',
+    purpose,
+    publicationStatus: 'published',
+    isActive: true,
+    quarantineStatus: 'none',
+  }));
+  const observedPurposes: string[] = [];
+  const repository = new QuestionRepository({
+    adapter: {
+      async queryPublic(filter) {
+        assert.equal(filter.objectiveId, objectiveId);
+        const purpose = filter.purpose;
+        assert.ok(purpose, 'Server query must constrain every page to a pedagogical purpose.');
+        observedPurposes.push(purpose);
+        const items = records.filter((record) => record.purpose === purpose);
+        return {
+          items,
+          totalMatched: items.length,
+          pageSize: 50,
+          nextCursor: null,
+          hasMore: false,
+          source: 'firestore',
+        };
+      },
+    },
+  });
+
+  const coverage = await repository.getObjectivePoolCoverage(objectiveId, 'P1', 'Core');
+  assert.deepEqual([...observedPurposes].sort(), [...purposes].sort());
+  assert.equal(coverage.totalPublished, 4);
+  assert.equal(coverage.hasGuided, true);
+  assert.equal(coverage.hasIndependent, true);
+  assert.equal(coverage.hasTransfer, true);
+  assert.equal(coverage.hasRetention, true);
+  assert.deepEqual(
+    purposes.map((purpose) => coverage.byPurpose[purpose]),
+    [1, 1, 1, 1],
+  );
+
+  observedPurposes.length = 0;
+  const transfer = await repository.selectQuestionForContext({
+    level: 'P1',
+    pathway: 'Core',
+    objectiveId,
+    desiredPurpose: 'transfer',
+    allowPurposeFallback: false,
+  });
+  assert.deepEqual([...observedPurposes].sort(), [...purposes].sort());
+  assert.equal(transfer.question?.purpose, 'transfer');
+  assert.equal(transfer.question?.questionId, 'purpose_query_transfer');
+
+  observedPurposes.length = 0;
+  const guided = await repository.selectQuestionForContext({
+    level: 'P1',
+    pathway: 'Core',
+    objectiveId,
+    desiredPurpose: 'guided_practice',
+    allowPurposeFallback: true,
+  });
+  assert.deepEqual([...observedPurposes].sort(), [...purposes].sort());
+  assert.equal(guided.question?.purpose, 'guided_practice');
+  assert.equal(guided.poolCoverage.totalPublished, 4);
 });
 
 // 5. Difficulty-sensitive selection & 6. Variety / duplicate avoidance & 7. Prior exposure
@@ -401,14 +484,22 @@ test('9. all 3 retrieval paths enforce published + active + non-quarantined even
     // Querying all published items MUST NOT return any quarantined ID or unpublished record
     const allPublished: PublicQuestionRecord[] = [];
     let cursor: string | null = null;
-    for (let i = 0; i < 10; i += 1) {
+    const expectedTotal = label === 'static_fallback'
+      ? getServerStaticFallbackCorpus().publicRecords.filter((question) => isQuestionEligibleForStudentDelivery(question)).length
+      : 43;
+    let pageCount = 0;
+    while (true) {
       const page = await sRepo.queryPublicQuestions({ limit: 50, cursor }, false);
       allPublished.push(...page.items);
-      if (!page.hasMore || !page.nextCursor) break;
+      pageCount += 1;
+      if (!page.hasMore) break;
+      assert.ok(page.nextCursor, `${label} must provide a cursor while more results exist`);
+      assert.notEqual(page.nextCursor, cursor, `${label} cursor must advance`);
       cursor = page.nextCursor;
+      assert.ok(pageCount <= 1000, `${label} pagination exceeded the safety bound`);
     }
 
-    assert.equal(allPublished.length, 43, `${label} must return strictly the 43 student-safe published questions`);
+    assert.equal(allPublished.length, expectedTotal, `${label} must return the complete published result set across all pages`);
     for (const q of allPublished) {
       assert.equal(q.publicationStatus, 'published', `${label}:${q.questionId}`);
       assert.equal(q.isActive, true, `${label}:${q.questionId}`);
@@ -701,7 +792,9 @@ test('14-15. correlated retries do not inflate distinctEvidenceGroups and 30-day
 test('16. zero confidential answers, evaluator specs, L4 hints, reviewer notes, or quarantine fields exposed to students', async () => {
   const repo = new QuestionRepository();
   const list = await repo.retrievePublishedQuestions({ limit: 50 });
-  assert.equal(list.items.length, 43);
+  assert.ok(list.items.length > 0);
+  assert.ok(list.items.length <= 50);
+  assert.ok(list.totalMatched >= list.items.length);
 
   const forbiddenKeys = [
     'canonicalAnswer',
@@ -770,13 +863,13 @@ test('16. zero confidential answers, evaluator specs, L4 hints, reviewer notes, 
   });
 
   await withServer(app, async (baseUrl) => {
-    // Student-safe published question evaluation is intentionally available without sign-in.
+    // Authoritative answer evaluation requires a verified Bearer token.
     const unauthEval = await fetch(`${baseUrl}/api/question-bank/evaluate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ questionId: 'p1_nb_i1', rawInput: '2', isSkipped: false }),
     });
-    assert.equal(unauthEval.status, 200);
+    assert.equal(unauthEval.status, 401);
 
     // Student evaluating a quarantined question receives 404
     const quarantinedEval = await fetch(`${baseUrl}/api/question-bank/evaluate`, {
@@ -804,6 +897,30 @@ test('16. zero confidential answers, evaluator specs, L4 hints, reviewer notes, 
     assert.equal(validBody.canonicalAnswer, undefined);
     assert.equal(validBody.acceptedEquivalents, undefined);
     assert.equal(validBody.evaluator, undefined);
+
+    const wrongEval = await fetch(`${baseUrl}/api/question-bank/evaluate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${studentToken}` },
+      body: JSON.stringify({ questionId: 'p1_nb_i1', rawInput: '3', isSkipped: false }),
+    });
+    assert.equal(wrongEval.status, 200);
+    const wrongBody = (await wrongEval.json()) as Record<string, unknown>;
+    assert.equal(wrongBody.outcome, 'incorrect');
+    assert.equal(wrongBody.canonicalAnswer, undefined);
+    assert.equal(wrongBody.evaluator, undefined);
+    assert.equal(wrongBody.workedSolution, undefined);
+
+    const skippedEval = await fetch(`${baseUrl}/api/question-bank/evaluate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${studentToken}` },
+      body: JSON.stringify({ questionId: 'p1_nb_i1', rawInput: '', isSkipped: true }),
+    });
+    assert.equal(skippedEval.status, 200);
+    const skippedBody = (await skippedEval.json()) as Record<string, unknown>;
+    assert.equal(skippedBody.outcome, 'skipped');
+    assert.equal(skippedBody.canonicalAnswer, undefined);
+    assert.equal(skippedBody.evaluator, undefined);
+    assert.equal(skippedBody.workedSolution, undefined);
   });
 });
 
