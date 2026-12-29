@@ -2,7 +2,7 @@
 
 A child-centred adaptive learning platform, initially focused on Singapore Primary Mathematics. The app includes Student, Parent/Guardian, Content Reviewer and Administrator workspace foundations. Learner progress is intended to be inferred from observed evidence; the product does not use student self-ratings or a global intelligence score.
 
-**Version 0.1.0-alpha.1 — public source-only technical preview. Not a hosted product or production launch. Use synthetic data only; do not onboard children or enter real learner information.**
+**Version 0.1.0-alpha.1 — [published public source-only technical preview](https://github.com/somanig/adaptive-learning-platform/releases/tag/v0.1.0-alpha.1). Not a hosted product or production launch. Use synthetic data only; do not onboard children or enter real learner information.**
 
 ## Current release scope
 
