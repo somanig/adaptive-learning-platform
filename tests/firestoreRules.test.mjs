@@ -106,6 +106,10 @@ test('administrator access requires a verified account with a server-provisioned
   await assertSucceeds(getDocs(collection(admin, 'userRoles')));
   await assertFails(getDocs(collection(emailOnly, 'userRoles')));
   await assertFails(getDoc(doc(emailOnly, 'admins/admin_1')));
+  await assertFails(setDoc(doc(admin, 'userRoles/second_admin'), {
+    uid: 'second_admin', email: 'second_admin@example.test', role: 'admin',
+    assignedBy: 'admin_1', updatedAt: Timestamp.now(),
+  }));
 });
 
 test('client cannot grant itself reviewer or administrator roles', async () => {
