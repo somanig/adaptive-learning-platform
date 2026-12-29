@@ -18,6 +18,7 @@ import {
 import { evaluateServerStaticQuestionAnswer } from '../server/lib/questionBankStaticFallback';
 import { createAuthMiddleware } from '../server/middleware/auth';
 import { CURRICULUM_OBJECTIVES as CLIENT_CURRICULUM_OBJECTIVES } from '../src/data/curriculum';
+import { P6_STANDARD_GENERATED_OBJECTIVES, P6_STANDARD_GENERATED_PUBLIC_QUESTIONS } from '../src/data/generatedP6QuestionBank';
 import {
   PUBLIC_OBJECTIVE_CATALOG,
   PUBLIC_STUDENT_SAFE_QUESTIONS,
@@ -169,10 +170,15 @@ test('Firestore public question reads fail closed when quarantine metadata is mi
 });
 
 // 1. Static client separation and completeness preservation
-test('1. client catalog preserves 94 objectives + completeness metrics with zero practice answer keys', () => {
-  assert.equal(CLIENT_CURRICULUM_OBJECTIVES.length, 94);
+test('1. client and server catalogs share 94 source objectives plus 8 generated P6 Standard objectives', () => {
   assert.equal(PUBLIC_OBJECTIVE_CATALOG.length, 94);
-  assert.equal(SERVER_CURRICULUM_OBJECTIVES.length, 94);
+  assert.equal(P6_STANDARD_GENERATED_OBJECTIVES.length, 8);
+  assert.equal(CLIENT_CURRICULUM_OBJECTIVES.length, PUBLIC_OBJECTIVE_CATALOG.length + P6_STANDARD_GENERATED_OBJECTIVES.length);
+  assert.equal(SERVER_CURRICULUM_OBJECTIVES.length, CLIENT_CURRICULUM_OBJECTIVES.length);
+  for (const generatedObjective of P6_STANDARD_GENERATED_OBJECTIVES) {
+    assert.ok(SERVER_CURRICULUM_OBJECTIVES.some((objective) => objective.id === generatedObjective.id), `${generatedObjective.id} must be available to server-side SLP logic`);
+  }
+  assert.equal(P6_STANDARD_GENERATED_PUBLIC_QUESTIONS.length, 6400);
   assert.equal(PUBLIC_STUDENT_SAFE_QUESTIONS.length, 43);
 
   for (const obj of CLIENT_CURRICULUM_OBJECTIVES) {
@@ -190,7 +196,7 @@ test('1. client catalog preserves 94 objectives + completeness metrics with zero
 
   // Client fallback public records remain strictly student-safe
   const fallback = getStaticFallbackPublicRecords();
-  assert.equal(fallback.length, 43);
+  assert.equal(fallback.length, 43 + P6_STANDARD_GENERATED_PUBLIC_QUESTIONS.length);
   for (const rec of fallback) {
     assert.equal(isQuestionEligibleForStudentDelivery(rec), true);
     const json = JSON.stringify(rec);
@@ -405,6 +411,7 @@ test('4. server static fallback evaluates deterministically when Firestore is un
     const adapter = createHttpQuestionBankAdapter({
       baseUrl: `${baseUrl}/api/question-bank`,
       getAuthToken: () => null,
+      allowAnonymousEvaluationForTests: true,
     });
     const repo = new QuestionRepository({ adapter });
     const qRes = await repo.retrievePublishedQuestions({ objectiveId: 'p1_number_bonds_10' });
@@ -550,6 +557,7 @@ test('5. Firestore-backed questionBankConfidential evaluates accurately and hide
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        Authorization: `Bearer ${studentToken}`,
       },
       body: JSON.stringify({ questionId: 'p1_nb_i1', rawInput: sentinelEq, isSkipped: false }),
     });
@@ -574,6 +582,33 @@ test('5. Firestore-backed questionBankConfidential evaluates accurately and hide
     });
     assert.equal(tooLong.status, 400);
   });
+
+  // Production/staging answer evaluation requires a verified Firebase identity.
+  const productionApp = createServerApp({
+    env: { ...TEST_ENV, isProduction: true },
+    apiOptions: {
+      authMiddleware: makeStudentAuthMiddleware(studentToken),
+      questionBankStore: fsStore,
+    },
+  });
+  await withServer(productionApp, async (baseUrl) => {
+    const anonymousEvaluation = await fetch(`${baseUrl}/api/question-bank/evaluate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ questionId: 'p1_nb_i1', rawInput: sentinelEq, isSkipped: false }),
+    });
+    assert.equal(anonymousEvaluation.status, 401);
+
+    const authenticatedEvaluation = await fetch(`${baseUrl}/api/question-bank/evaluate`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${studentToken}`,
+      },
+      body: JSON.stringify({ questionId: 'p1_nb_i1', rawInput: sentinelEq, isSkipped: false }),
+    });
+    assert.equal(authenticatedEvaluation.status, 200);
+  });
 });
 
 // 6. Unavailable server evaluator never fabricates verdicts or pollutes SLP evidence
@@ -592,7 +627,7 @@ test('6. offline / unauthenticated / failed evaluation returns unavailable and l
   assert.equal(resA.verified, false);
   assert.equal(resA.correctOptionId, null);
 
-  // Case B: HTTP adapter must attempt server evaluation without a sign-in token
+  // Case B: HTTP adapter must fail closed without a verified sign-in token
   const noTokenAdapter = createHttpQuestionBankAdapter({
     baseUrl: 'http://127.0.0.1:1/api/question-bank',
     getAuthToken: () => null,
@@ -605,7 +640,7 @@ test('6. offline / unauthenticated / failed evaluation returns unavailable and l
   });
   assert.equal(resB.outcome, 'unavailable');
   assert.equal(resB.verified, false);
-  assert.equal(resB.unavailableReason, 'endpoint_unavailable');
+  assert.equal(resB.unavailableReason, 'auth_required');
 
   // Case C: HTTP adapter receiving 503 Service Unavailable
   const err503Adapter = createHttpQuestionBankAdapter({

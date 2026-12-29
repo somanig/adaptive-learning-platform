@@ -1,5 +1,4 @@
 import { CURRICULUM_OBJECTIVES, getObjectiveById } from '../data/curriculum';
-import { toStudentFacingDifficulty } from './studentFacingDifficulty';
 import type {
   AIProvenanceRecord,
   CohortKey,
@@ -33,6 +32,7 @@ import {
   isQuestionEligibleForStudentDelivery,
   toCohortKey,
 } from './questionBankPolicy';
+import { createQuestionBankClientAdapter } from './questionBankClientAdapter';
 
 export type { StudentDeliveredQuestion };
 
@@ -186,7 +186,7 @@ export function toStudentDeliveredQuestion(
     difficulty: { ...record.difficulty },
     difficultyVersion: record.difficultyVersion,
     difficultyBand: record.difficultyBand,
-    studentDifficultyBand: toStudentFacingDifficulty(record.difficultyLevel ?? Math.max(1, Math.min(10, Math.round(((record.difficultyMean - 1) / 3) * 9) + 1))),
+    studentDifficultyBand: record.difficultyBand === 'foundational' ? 'Basic' : record.difficultyBand === 'standard' ? 'Medium' : 'Expert',
     difficultyMean: record.difficultyMean,
     purpose: record.purpose,
     instructionalApproaches: [...record.instructionalApproaches],
@@ -549,6 +549,8 @@ export function selectDiagnosticFromEligiblePool(
 export interface BrowserHttpAdapterOptions {
   baseUrl?: string;
   getAuthToken?: () => Promise<string | null> | string | null;
+  /** Allows anonymous evaluation only in local development or intercepted CI browser fixtures. */
+  allowAnonymousEvaluationForTests?: boolean;
   fetchImpl?: typeof fetch;
 }
 
@@ -633,6 +635,19 @@ export function createHttpQuestionBankAdapter(
         source: 'unavailable',
       });
 
+      let authToken: string | null = null;
+      try {
+        authToken = (await options.getAuthToken?.()) ?? null;
+      } catch {
+        authToken = null;
+      }
+      if (!authToken && !options.allowAnonymousEvaluationForTests) {
+        return makeUnavailable(
+          'auth_required',
+          'Please sign in with a verified account before checking an answer. Your learning progress has not been changed.',
+        );
+      }
+
       if (!fetchFn) {
         return makeUnavailable(
           'endpoint_unavailable',
@@ -644,6 +659,7 @@ export function createHttpQuestionBankAdapter(
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
+            ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
           },
           body: JSON.stringify({ questionId, rawInput, isSkipped, misconceptionCodesToRecheck: misconceptionCodesToRecheck.slice(0, 8) }),
         });
@@ -675,8 +691,8 @@ export function createHttpQuestionBankAdapter(
           }
           if (res.status === 401 || res.status === 403) {
             return makeUnavailable(
-              'endpoint_unavailable',
-              'Answer checking is temporarily unavailable right now. Expected answers remain hidden and your learning progress has not been changed.',
+              'auth_required',
+              'Please sign in again with a verified account before checking an answer. Your learning progress has not been changed.',
             );
           }
           if (res.status === 404) {
@@ -1144,4 +1160,4 @@ export class QuestionRepository {
   }
 }
 
-export const defaultQuestionRepository = new QuestionRepository();
+export const defaultQuestionRepository = new QuestionRepository({ adapter: createQuestionBankClientAdapter() });

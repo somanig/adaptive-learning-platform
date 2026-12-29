@@ -111,3 +111,43 @@ The merged PR #61 provides Firestore Emulator rules regression coverage. This is
 3. Ensure learner evidence, misconception resolution and SLP transitions are server-authoritative and task-provenanced.
 4. Complete a route-by-route auth/role/ownership matrix and negative tests for cross-user access.
 5. Retain Firebase/Firestore as the working synthetic-data implementation direction; do not treat it as a final production architecture until the WS01 addendum and WS05/08/09/10 impacts are resolved.
+
+### 29 December 2026 — P6 question-bank runtime integration (PR #70, CI pending)
+
+The Guided Practice empty state was traced to a data-path gap, not a missing authoring corpus. `LessonPlayer` selects only eligible published records from `QuestionRepository`; the client static fallback previously read only `PUBLIC_STUDENT_SAFE_QUESTIONS` (43 records). The P6 authoring JSON files were not loaded by either the client fallback or the server static evaluator, so the UI truthfully found no eligible question for most objectives while displaying the misleading “being prepared” copy.
+
+The PR branch now adds `scripts/generate-p6-question-bank.ts`. It maps the eight completed P6 Standard microtopics to dedicated objective IDs, converts source records through `buildCanonicalQuestionBundle`, and emits two build-time artifacts: a student-safe public catalogue under `src/data` and a confidential evaluator catalogue under `server/data`. Only records that pass canonical validation, evaluator smoke checks, publication eligibility and quarantine checks enter the student catalogue. The private answer/evaluator file is never imported by client code. Internal 1–10 calibration is removed from generated public records; student-facing difficulty derives from the public band.
+
+The generated objectives and public questions are connected to `src/data/curriculum.ts` and `questionBankPolicy.ts`; server static fallback now loads the corresponding confidential records for answer evaluation. Package scripts run generation before dev, lint, test and build. This is a code change on PR #70, not yet merged or runtime-verified. No live Firestore write or deployment has been performed.
+
+P6 source-bank prompt repairs: Percentage Change, Percentage Reverse, Ratio Basics, Ratio Relations, Ratio Sharing and Fraction Division have been corrected for duplicate prompts across purpose pools and/or difficulty levels; each of those six topic banks has been checked at 800 unique normalized prompts. Algebra Simplification and Algebra Unknown were also checked across all ten levels with no duplicate normalized prompts. Percentage Change had two additional direct-answer hint mismatches corrected. The full CI validator remains the gate for the complete corpus.
+
+### 29 December 2026 — delivery wiring and generated-bank execution evidence
+
+The generated student catalogue is now connected to the default `QuestionRepository` through `questionBankClientAdapter`. Public question content is retrieved from the validated static catalogue; answer submission posts only the question ID, learner input and bounded misconception recheck codes to the same-origin `/api/question-bank/evaluate` endpoint. The server evaluates against its server-only confidential map. The server lookup now falls back to a validated static record when Firestore has no matching ID, while a matching unpublished Firestore record still suppresses the static copy.
+
+The generator was executed in Cloud CI and reported **6,400 source questions, 6,400 published, zero blocked**, with exactly 1,600 questions in each of guided, independent, transfer and retention pools. Eight generated objectives are added to the student curriculum. Topic-specific worked examples are separate from the live question pool, so the answer to the first Guided Practice item is not shown immediately before that same item. Visual models are selected by topic strand. The P6 fraction-division batch target was corrected to canonical taxonomy ID `sg-math-p6-fraction-divide`.
+
+Typecheck and the 58 application verification checks passed in the last completed Cloud CI attempt. The full workflow then failed in the separate P1 draft validator on a duplicate in P1 Addition Concept; this was corrected in the branch. A subsequent exact-head Cloud CI run is in progress. Do not describe the overall PR as CI-green or merged until the full workflow, browser smoke tests and Firestore emulator checks complete successfully.
+
+### Release-scope clarification
+
+The CI draft validator now runs with `--scope=p5-p6`, so the release gate covers P5/P6 banks rather than unrelated P1 authoring material. The explicit `question-bank:validate-all-drafts` command remains available for the wider repository audit. Existing P1 draft banks are not part of this P6 publication and have not passed the all-drafts audit; they remain unpublished. The current P6 Standard release contains eight topic banks (6,400 questions). P5 question-bank authoring is not yet represented in this branch and remains a separate next phase; P6 totals must not be presented as P5/P6 combined coverage.
+
+ 
+### Integrated implementation and security checkpoint — 29 December 2026
+
+PR #70 now carries the P6 Standard question-bank generator and the following architecture fixes:
+
+- **Question bank:** 6,400 P6 Standard questions across eight microtopics are generated from 80 authoring files. The validator passed the P5/P6 scope on the earlier verified PR head; the generator reported 6,400 eligible public records and 0 blocked. Public records and confidential evaluator records remain separated.
+- **Objective catalog:** the generated eight P6 Standard objective metadata records are now emitted for both client and server. The source syllabus catalog remains 94 baseline objectives; the runtime client/server catalogs contain 102 (94 + 8 generated P6 Standard objectives). This avoids the previous mismatch where the client knew the generated objective IDs but server-side SLP logic did not.
+- **Auth boundary:** answer evaluation is anonymous only in local development. When `env.isProduction` is true, the route requires auth middleware and verified email. The browser adapter sends a Firebase ID token and maps missing/invalid auth to `auth_required`. The CI-only browser fixture flag is explicit and not enabled in production.
+- **Account isolation:** account transitions reset assigned role and active workspace, remove cloud profiles/sessions belonging to other UIDs, and guard asynchronous bootstrap/load work against stale callbacks.
+- **Workspace access:** signed-in accounts see only their assigned workspace; admins retain all workspaces. Anonymous mode remains a synthetic demo preview.
+- **Cloud browser CI:** GitHub Actions installs Chromium, runs desktop/mobile Playwright smoke tests and uploads diagnostics. Firestore Emulator rules tests passed 8/8 on the earlier verified PR #70 head.
+
+**Important limits:** the 6,400 questions are still generated into a static client fallback and server-only build artifact; they have not been written to live Firestore. The client bundle currently emits a large-chunk warning. No production hosting, production Firestore rules, live migration, staging service-account provisioning or real learner data has been verified.
+
+**Remaining architecture risk:** Firestore rules contain a hard-coded bootstrap-admin email while server role resolution is environment-driven. Before staging, replace this with a server-provisioned admin marker or custom claim and add emulator tests proving that only the configured bootstrap admin receives the role. Route-level learner/guardian ownership and reviewer/admin separation also require a complete negative-test matrix.
+
+**Verification freshness:** run #52409631558 passed the full Cloud CI pipeline on an earlier PR #70 head. Later changes are being revalidated on the current PR head; do not treat the earlier green run as approval to merge the newer head.

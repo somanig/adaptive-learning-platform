@@ -23,7 +23,7 @@ MOE defines 8 P6 Standard syllabus topics and 9 P6 Foundation syllabus topics. T
 \| 5 | Standard | `p6-percentage-reverse` | `moe25_p6s_pct_1` | Find the whole from a part and percentage | 800 drafts complete\ |
 \| 6 | Standard | `p6-percentage-change` | `moe25_p6s_pct_1` | Percentage increase/decrease and reference-whole selection | 800 drafts complete\ |
 \| 7 | Standard | `p6-algebra-unknown` | `moe25_p6s_alg_1` | Letters as unknowns; expression notation and interpretation | 800 drafts complete\ |
-| 8 | Standard | `p6-algebra-simplify` | `moe25_p6s_alg_1` | Simplify simple linear expressions without brackets; substitution | Pending |
+| 8 | Standard | `p6-algebra-simplify` | `moe25_p6s_alg_1` | Simplify simple linear expressions without brackets; substitution | **800 drafts complete** |
 | 9 | Standard | `p6-algebra-equations` | `moe25_p6s_alg_1` | Simple linear equations with whole-number coefficients; substitution check | Pending |
 | 10 | Standard | `p6-circle` | `moe25_p6s_av_1` | Radius/diameter, circle area and circumference | Pending |
 | 11 | Standard | `p6-composite-circle` | `moe25_p6s_av_1` | Semicircle/quarter-circle area and perimeter; composite figures | Pending |
@@ -40,7 +40,7 @@ MOE defines 8 P6 Standard syllabus topics and 9 P6 Foundation syllabus topics. T
 | 22 | Foundation | `p6f-pie` | `moe25_p6f_stat_1` | Reading and interpreting pie-chart data | Pending |
 | 23 | Foundation | `p6f-average` | `moe25_p6f_stat_2` | Mean, total, number of data and missing-value relationships | Pending |
 
-**P6 official-scope target:** 23 × 800 = **18,400 draft questions**. Seven microtopics are complete (5,600); 16 microtopics remain (12,800). Two separate P6 textbook-supported extension candidates (financial mathematics extensions and data-representation extensions) are excluded from the official-scope target and must never be labelled MOE outcomes.
+**P6 official-scope target:** 23 × 800 = **18,400 draft questions**. Eight microtopics are complete (6,400); 15 microtopics remain (12,000). Two separate P6 textbook-supported extension candidates (financial mathematics extensions and data-representation extensions) are excluded from the official-scope target and must never be labelled MOE outcomes.
 
 ## Research and source hierarchy
 
@@ -135,7 +135,7 @@ All the following banks contain 800 unpublished drafts each (10 levels × 20 per
 
 Focused validation for each of these six banks found 80 items per level, exactly 20 per purpose, 80 unique normalized prompts per level, and correct answer/evaluator keys. For ratio banks, deterministic checks verified ratio order, common-factor simplification, scale factors, equal-part sharing and fraction/ratio conversion. For percentage banks, checks verified reverse-whole calculations, percentage-change arithmetic and original-base selection. For algebra, checks verified all multiple-choice keys and distinct options. These focused checks are not a substitute for repository validation or educator review.
 
-**P6 completion now: 7 of 23 microtopics (5,600 drafts); 16 remain (12,800 drafts).**
+**P6 completion now: 8 of 23 microtopics (6,400 drafts); 15 remain (12,000 drafts).**
 
 
 ## Automated publication decision — 28 December 2026
@@ -150,4 +150,47 @@ This does not mean blanket publication. Generated JSON authoring batches are not
 5. produce separate student-safe public and confidential answer/evaluator records;
 6. publish only passing items automatically; quarantine failing or ambiguous items with machine-readable reasons and a repair/retry queue.
 
-No blanket approval, no bypass of isQuestionEligibleForStudentDelivery, and no direct Firestore write is implied. The 5,600 P6 questions currently tracked remain generated source batches until this integration is implemented and executed. The published/eligible catalogue remains 43 until an actual canonical migration and delivery check proves otherwise.
+No blanket approval, no bypass of isQuestionEligibleForStudentDelivery, and no direct Firestore write is implied. The 6,400 P6 questions currently tracked remain generated source batches until this integration is implemented and executed. The published/eligible catalogue remains 43 until an actual canonical migration and delivery check proves otherwise.
+
+## 28 December 2026 — corrected P6 count and P5 start baseline
+
+P6 Standard algebra simplification (`p6-algebra-simplify`) is now complete at 800 source questions. Level 10 was missing on the first pass; it has now been added as 80 questions (20 per purpose) and passed file-level structural checks: 80 unique normalized prompts, correct per-purpose counts, unique multiple-choice labels and answer-option references. This brings the recorded P6 total to 6,400 across 8/23 official microtopics; 15 remain (12,000 questions).
+
+The P5 taxonomy contains 33 official-syllabus microtopics (16 Standard and 17 Foundation) plus one textbook-supported extension. At 800 per official microtopic, the P5 target is 26,400. The current P5 lesson batches are curriculum seed material, not 800-question microtopic banks. No P5 800-question authoring batches were found in the expected `content/drafts/question-bank/sg-math-p5-*` paths checked in this pass. P5 bank production is therefore still outstanding. P6 contains 23 official microtopics plus two excluded textbook-supported extensions; its official target is 18,400.
+
+Combined official P5+P6 target: 44,800 questions. The 6,400 P6 records are authoring drafts, not published student-deliverable questions. The verified published/eligible baseline remains 43 pending canonical integration and automated publication gates.
+
+## 29 December 2026 — runtime integration and quality repair
+
+The 6,400 P6 Standard questions across eight completed microtopics remain source authoring records until generated and validated at build time. The app's empty Guided Practice state was caused by a disconnected runtime path: the student repository previously read only the 43-record published static catalogue, while the 6,400 draft JSON records were not imported into client delivery or server evaluation.
+
+PR #70 now adds a canonical P6 publication generator. It resolves the eight microtopics to dedicated curriculum objective IDs, uses the existing canonical bundle builder and validator, emits student-safe public records separately from server-only confidential evaluators, and connects both outputs to static fallback delivery. Records are included only when deterministic validation and eligibility checks pass. The internal 1–10 difficulty level is not emitted in the generated student bundle. The generator runs before app dev, typecheck, tests and production build. This is committed but still awaiting successful exact-head CI and end-to-end student verification; do not count it as published yet.
+
+Prompt-quality repair results: all eight P6 Standard banks were checked across their ten levels. The Percentage Change, Percentage Reverse, Ratio Basics, Ratio Relations, Ratio Sharing and Fraction Division banks were repaired for repeated normalized prompts; each now has 800 unique prompts in the focused scan. Algebra Simplification and Algebra Unknown also showed no cross-level normalized prompt duplicates. Two Percentage Change hints that directed an amount-of-change question toward percentage calculation were corrected. The corpus-wide CI validator is still authoritative and may identify further issues.
+
+### 29 December 2026 — delivery wiring and generated-bank execution evidence
+
+The generated student catalogue is now connected to the default `QuestionRepository` through `questionBankClientAdapter`. Public question content is retrieved from the validated static catalogue; answer submission posts only the question ID, learner input and bounded misconception recheck codes to the same-origin `/api/question-bank/evaluate` endpoint. The server evaluates against its server-only confidential map. The server lookup now falls back to a validated static record when Firestore has no matching ID, while a matching unpublished Firestore record still suppresses the static copy.
+
+The generator was executed in Cloud CI and reported **6,400 source questions, 6,400 published, zero blocked**, with exactly 1,600 questions in each of guided, independent, transfer and retention pools. Eight generated objectives are added to the student curriculum. Topic-specific worked examples are separate from the live question pool, so the answer to the first Guided Practice item is not shown immediately before that same item. Visual models are selected by topic strand. The P6 fraction-division batch target was corrected to canonical taxonomy ID `sg-math-p6-fraction-divide`.
+
+Typecheck and the 58 application verification checks passed in the last completed Cloud CI attempt. The full workflow then failed in the separate P1 draft validator on a duplicate in P1 Addition Concept; this was corrected in the branch. A subsequent exact-head Cloud CI run is in progress. Do not describe the overall PR as CI-green or merged until the full workflow, browser smoke tests and Firestore emulator checks complete successfully.
+
+### Release-scope clarification
+
+The CI draft validator now runs with `--scope=p5-p6`, so the release gate covers P5/P6 banks rather than unrelated P1 authoring material. The explicit `question-bank:validate-all-drafts` command remains available for the wider repository audit. Existing P1 draft banks are not part of this P6 publication and have not passed the all-drafts audit; they remain unpublished. The current P6 Standard release contains eight topic banks (6,400 questions). P5 question-bank authoring is not yet represented in this branch and remains a separate next phase; P6 totals must not be presented as P5/P6 combined coverage.
+
+ 
+## P6 Standard authoring and validation checkpoint — 29 December 2026
+
+PR #70 contains eight completed P6 Standard microtopic banks:
+
+- 8 of 14 P6 Standard microtopics complete; 6 remain.
+- 9 P6 Foundation microtopics remain; none are included in this P6 Standard slice.
+- Each completed microtopic has 800 questions: 10 internal levels × 20 questions per purpose × 4 purposes (guided practice, independent check, transfer, retention).
+- Total: 6,400 questions across 80 level files.
+- The earlier verified PR #70 run validated all 80 files / 6,400 questions and reported 6,400 eligible generated public records, 0 blocked, with 1,600 questions per purpose.
+- Learner-visible prompt uniqueness is checked after removing the purpose label. The eight P6 Standard banks have distinct learner-facing stems; the P6 reverse-percentage bank was repaired with fresh variants and cross-level duplicate fixes.
+- Eight generated P6 Standard objective metadata records are included in both client and server catalogs. The 94 baseline source objectives remain distinct; the runtime catalogs contain 102 objectives (94 + 8 generated granular P6 Standard objectives).
+
+The questions are original AI-generated practice mapped to the October 2025 Singapore MOE Primary Mathematics Syllabus; they are not MOE-authored. The generated records are currently included in a static client fallback and server-only evaluator artifact. They have **not** been migrated to live Firestore. The remaining P6 Standard/Foundation and P5 pathway scope is still open.

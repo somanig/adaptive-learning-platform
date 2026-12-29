@@ -365,3 +365,33 @@ P6 now has 5,600 unpublished drafts across seven of 23 official-syllabus-aligned
 Manual question-by-question review is not feasible at the required scale and is not a routine publication prerequisite. The content pipeline must automatically convert, validate and publish passing questions; quarantine failures or ambiguous cases. Required checks include canonical schema compatibility, exact objective/MOE mapping, deterministic answer/evaluator consistency, hint-leak and child-safety checks, scope validation, duplicate detection, and public/confidential data separation. Student delivery remains fail-closed.
 
 The current 5,600 P6 generated questions are authoring-format source batches, not runtime records; changing their publicationStatus field would not publish them. Eligible catalogue remains 43. The canonical converter, integration tests, migration dry-run and end-to-end delivery verification are still required. No live Firestore write, production deployment or real learner-data use is authorised by this policy.
+
+## 27. P5–P6 question-bank readiness — 28 December 2026
+
+P6 has 6,400 authoring-format drafts across eight of 23 official microtopics; 15 remain. P5 has 33 official microtopics with a target of 26,400 questions, but comprehensive per-microtopic authoring batches have not yet been found/produced. Combined official P5–P6 target is 44,800. Existing curriculum lesson seeds do not count as completed question banks. Published/eligible student-delivery count remains 43. The canonical converter, automated validation and publication gates, semantic duplicate checks, child-safety/hint checks, migration dry-run and end-to-end verification remain release blockers. No draft source JSON is student-deliverable.
+
+ 
+## Updated release assessment — 29 December 2026
+
+**Current decision: NO-GO for public or child testing.** PR #70 is still open and the latest exact-head workflows must complete before integration.
+
+### Verified progress
+
+- GitHub Actions has installed Chromium and executed desktop/mobile Playwright workspace smoke tests.
+- Firestore Rules Emulator regression tests passed 8/8 on the earlier fully verified PR #70 head.
+- P6 Standard content: 80 files / 6,400 questions validated; generator reported 6,400 eligible public records and 0 blocked on that earlier head.
+- Client/server curriculum parity, production answer-evaluation authentication, account-switch isolation and role-filtered workspace navigation have been implemented on the current PR branch; latest exact-head verification is pending.
+
+### Release blockers
+
+1. Merge PR #70 only after exact-head CI, Phase 3A/3D and Phase 5/security tests pass.
+2. Provision isolated staging Firebase resources and server-side credentials; verify the configured project/database and environment boundaries.
+3. Migrate question records to Firestore in a non-production environment and verify public/confidential separation, idempotency, rollback and authorization. Current generated static records are not a substitute for this migration.
+4. Replace hard-coded bootstrap-admin email in Firestore rules with server-provisioned admin marker/custom claim and verify role assignment.
+5. Complete route-by-route authentication, learner/guardian ownership, reviewer/admin separation and cross-user negative tests.
+6. Complete the full student learning loop, session refresh/cross-device recovery, parent journey and reviewer/admin audit workflows.
+7. Complete privacy/consent, retention/deletion, safeguarding, accessibility, incident response, support and cost-limit reviews.
+8. Confirm the production AI provider/fallback and monitoring, or explicitly disable AI-dependent features for the pilot.
+9. Produce a controlled test environment and adult-led test instructions. No invitation or public registration link exists yet.
+
+Use synthetic learner fixtures only until all gates are passed. Do not enter real child data, do not deploy production Firestore rules, and do not describe the app as MOE-approved or production-ready.

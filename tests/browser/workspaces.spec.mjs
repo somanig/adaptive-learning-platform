@@ -115,6 +115,35 @@ test.describe('student learning journey and session recovery', () => {
 });
 
 
+test.describe('generated P6 Standard question-bank delivery', () => {
+  test('Percentage increase and decrease opens a real Guided Practice question instead of the preparing empty state', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('navigation', { name: 'Workspace selector' })
+      .getByRole('button', { name: 'Student', exact: true }).click();
+
+    await page.getByRole('button', { name: 'Browse all P1–P6 topics' }).click();
+    await page.getByRole('button', { name: 'P6', exact: true }).click();
+
+    const topicHeading = page.getByRole('heading', { name: 'Percentage increase and decrease', exact: true });
+    await expect(topicHeading).toBeVisible();
+    const topicCard = page.locator('div.shadow-card').filter({ has: topicHeading }).first();
+    await topicCard.getByRole('button', { name: 'Open topic' }).click();
+
+    await page.getByRole('button', { name: 'See worked example' }).click();
+    const showNextStep = page.getByRole('button', { name: /Show step/ });
+    while (await showNextStep.count()) {
+      await showNextStep.click();
+    }
+
+    await page.getByRole('button', { name: 'Try guided practice' }).click();
+    await expect(page.getByText(/Practice questions for this topic are being prepared/i)).toHaveCount(0);
+    const practiceForm = page.locator('form:visible').first();
+    await expect(practiceForm).toBeVisible();
+    expect((await practiceForm.innerText()).trim().length).toBeGreaterThan(30);
+  });
+});
+
+
 test.describe('diagnostic to provisional SLP and next activity', () => {
   test('fresh synthetic learner completes diagnostic, records non-independent evidence and receives an evidence-led next activity', async ({ page }) => {
     await page.goto('/');

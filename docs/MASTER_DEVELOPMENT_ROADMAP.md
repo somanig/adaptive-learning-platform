@@ -2,8 +2,8 @@
 
 **Project:** Making Working Apps — Adaptive Learning Platform  
 **Document:** Master Development Roadmap  
-**Version:** 1.5  
-**Date:** 28 December 2026  
+**Version:** 1.6  
+**Date:** 29 December 2026  
 **Status:** Working execution baseline — derived from the Workspace 00–10 specifications and current repository evidence  
 **Controlling reference:** Workspace 00 remains the master product authority. Specialist workspaces retain their domain authority. This roadmap coordinates implementation; it does not replace, merge, rename, or supersede any workspace specification.
 
@@ -483,3 +483,100 @@ Routine manual review of every generated question is not feasible and is no long
 Important implementation finding: content/drafts/question-bank/**/level-*.json uses question-authoring-draft-v1, not the runtime PracticeItem / LearningObjective schema. Status flips alone do not integrate the questions. Build and test a deterministic converter/ingestion path before changing publication status. Never weaken isQuestionEligibleForStudentDelivery, expose answer keys, or write to live Firestore without explicit operational approval.
 
 Current 5,600 P6 authoring records remain source batches; published eligible count remains 43 until canonical conversion and execution prove otherwise. The pipeline must be tested locally/CI with synthetic fixtures, then migration dry-run reconciled; no production database write is authorised.
+
+## 27. P5–P6 bank completion baseline — 28 December 2026
+
+The current granular taxonomy has 33 official P5 microtopics (16 Standard, 17 Foundation) and 23 official P6 microtopics (14 Standard, 9 Foundation). At 800 questions per microtopic, the official P5 target is 26,400 and P6 is 18,400; combined target 44,800. P5 and P6 textbook-supported extensions are tracked separately and are not included in the official target.
+
+P6 source bank: 6,400 authoring records across eight completed P6 Standard microtopics; 15 microtopics (12,000 questions) remain. The algebra-simplification level-10 file was added and passed file-level structural checks. P5 has curriculum lesson seeds but no comprehensive 800-per-microtopic bank found in the expected P5 authoring directories; P5 generation remains outstanding. Published/eligible catalogue remains 43 until canonical conversion, automated publication gates and end-to-end delivery checks pass.
+
+Execution order: complete P6 Standard and Foundation, then P5 Standard and Foundation. Keep the four required purposes separate, maintain 20 per purpose per internal level, and keep the 5,000-new-question reporting cadence. Manual review is exception-based only; deterministic passing items are to be published automatically after canonical integration.
+
+## 29 December 2026 — Guided Practice blocker and P6 integration
+
+Root cause: the LessonPlayer empty state is driven by the published/eligible question repository, not by the presence of authoring JSON. The client static fallback previously exposed only 43 published questions; the 6,400 P6 Standard source records were not connected to the student repository or server evaluator. The UI therefore showed “Practice questions for this topic are being prepared” despite the existing source bank.
+
+PR #70 now contains a canonical P6 generation and integration path: eight P6 Standard topic objectives are generated from the curriculum taxonomy; each question is passed through the canonical bundle builder, deterministic evaluator smoke check and publication/quarantine policy; public student records and private answer/evaluator records are emitted separately; the student curriculum, client fallback and server fallback are wired to those outputs. Generation is run before development, lint, tests and build. Internal difficulty levels are not included in generated public records. Only eligible validated records are emitted.
+
+Quality repairs: six P6 banks had duplicate prompt bodies across purpose pools and/or levels and have been corrected; focused checks now show 800 unique normalized prompts for each. The two algebra banks were also checked and have no cross-level prompt duplicates. Two percentage-change hint mismatches were corrected. These changes are committed to PR #70 but are not yet merged or verified in the running app. Exact-head CI and a real student Guided Practice journey remain the next acceptance gates. No Firestore production write or deployment is authorised by this work.
+
+### 29 December 2026 — delivery wiring and generated-bank execution evidence
+
+The generated student catalogue is now connected to the default `QuestionRepository` through `questionBankClientAdapter`. Public question content is retrieved from the validated static catalogue; answer submission posts only the question ID, learner input and bounded misconception recheck codes to the same-origin `/api/question-bank/evaluate` endpoint. The server evaluates against its server-only confidential map. The server lookup now falls back to a validated static record when Firestore has no matching ID, while a matching unpublished Firestore record still suppresses the static copy.
+
+The generator was executed in Cloud CI and reported **6,400 source questions, 6,400 published, zero blocked**, with exactly 1,600 questions in each of guided, independent, transfer and retention pools. Eight generated objectives are added to the student curriculum. Topic-specific worked examples are separate from the live question pool, so the answer to the first Guided Practice item is not shown immediately before that same item. Visual models are selected by topic strand. The P6 fraction-division batch target was corrected to canonical taxonomy ID `sg-math-p6-fraction-divide`.
+
+Typecheck and the 58 application verification checks passed in the last completed Cloud CI attempt. The full workflow then failed in the separate P1 draft validator on a duplicate in P1 Addition Concept; this was corrected in the branch. A subsequent exact-head Cloud CI run is in progress. Do not describe the overall PR as CI-green or merged until the full workflow, browser smoke tests and Firestore emulator checks complete successfully.
+
+### Release-scope clarification
+
+The CI draft validator now runs with `--scope=p5-p6`, so the release gate covers P5/P6 banks rather than unrelated P1 authoring material. The explicit `question-bank:validate-all-drafts` command remains available for the wider repository audit. Existing P1 draft banks are not part of this P6 publication and have not passed the all-drafts audit; they remain unpublished. The current P6 Standard release contains eight topic banks (6,400 questions). P5 question-bank authoring is not yet represented in this branch and remains a separate next phase; P6 totals must not be presented as P5/P6 combined coverage.
+
+## 28. Integrated project review and current release posture — 29 December 2026
+
+This checkpoint reconciles repository evidence, open pull requests, the P6 Standard authoring work and the latest cloud verification. It distinguishes verified code from work that remains unmerged or unprovisioned.
+
+### Current verified baseline
+
+- **Main branch remains unchanged by the open work:** the P6 content and associated hardening are on PR #70, not yet merged.
+- **Cloud CI evidence:** run [#52409631558](https://github.com/somanig/adaptive-learning-platform/actions/runs/52409631558), on commit `ec233b1348c84d1a0d5f9a1e4d0c9f0a` (PR #70's earlier head), passed typecheck, application verification, P5/P6 draft validation (80 files / 6,400 questions), frontend/server build, Chromium installation, desktop/mobile Playwright smoke tests and Firestore Emulator rules tests (8/8). This is a verified earlier head, not the current PR head.
+- **Current PR #70 head:** `25619563365a9557a3dceda84808798f6b8fe3b6`. New exact-head workflows are queued/running after the subsequent auth, workspace-isolation and generated-objective parity fixes. Do not call the current head green until those runs finish.
+- The latest successful generator report at the earlier verified head produced 8 P6 Standard topic objectives and 6,400 eligible public questions, with 0 blocked; 1,600 questions per purpose across guided practice, independent check, transfer and retention.
+
+### Completed or implemented on PR #70 (not yet merged)
+
+1. **P6 Standard question-bank slice:** eight of fourteen P6 Standard microtopics have 800 questions each (10 levels × 20 questions × 4 purposes), totalling 6,400 source questions across 80 level files. The six remaining P6 Standard microtopics and all nine P6 Foundation microtopics remain open. This PR does not complete P5.
+2. **Learner-visible prompt uniqueness:** authoring validation now removes the purpose label before comparing stems, because the generator removes that label before student delivery. The eight P6 Standard banks have been scanned for distinct learner-facing stems; the P6 reverse-percentage bank was also repaired with fresh purpose variants and cross-level duplicate fixes.
+3. **Question generation and publication gate:** deterministic schema/evaluator/curriculum/hint/duplicate checks generate 6,400 student-safe public records and separate confidential evaluator records. The generated content is AI-authored and syllabus-mapped, not MOE-authored or MOE-endorsed.
+4. **Client/server curriculum parity:** the 94 baseline source objectives remain distinct from eight additional generated P6 Standard microtopic objectives. The generator now writes those eight objective metadata records for both client and server catalogs, bringing both runtime catalogs to 102 and preventing server-side SLP lookup from missing the new objective IDs.
+5. **Account-switch isolation:** every auth transition resets role/workspace state, filters cloud learner profiles and sessions to the current UID, and guards asynchronous loads against stale account responses. Cloud learner display aliases use the synthetic alias rather than the account display name.
+6. **Workspace visibility:** signed-in users see only their assigned workspace; admins retain all-workspace access; anonymous local synthetic demo mode retains the workspace preview.
+7. **Answer-evaluation boundary:** local development retains anonymous synthetic evaluation. Staging/production evaluation routes require a verified authenticated identity; the browser adapter sends the Firebase ID token and fails closed when no token is available. CI's anonymous browser fixture is explicitly enabled only in the test build.
+8. **Cloud browser infrastructure:** the workflow installs Chromium on GitHub Actions, runs desktop/mobile Playwright smoke tests, uploads diagnostics, and runs Firestore Emulator rules tests. This is a shared GitHub cloud runner; it does not install Chromium inside ChatGPT or Google AI Studio.
+9. **Validator compatibility:** draft topic IDs may use either the canonical `sg-math-...` ID or the short taxonomy key. Duplicate/empty learner-facing prompts are reported with source file/question references.
+
+### Remaining product and release work
+
+- Complete the remaining 6 P6 Standard and 9 P6 Foundation microtopics, then complete P5 Standard/Foundation coverage. P1 drafts are outside the current PR #70 P5/P6 validation scope and must receive their own full-corpus validation.
+- The 6,400 generated P6 records are currently generated into a static client fallback and server-only confidential file during build. **They have not been migrated to live Firestore.** The static client bundle is large and produces a Vite chunk-size warning; Firestore-backed delivery and code-splitting/performance work remain required.
+- Provision and verify isolated staging Firebase resources, server credentials, production rules and an API/hosting runtime. No live Firestore write, hosting deployment or public test URL has been created.
+- Complete route-by-route authorization, learner/guardian ownership, reviewer/admin separation, consent, data minimisation, retention/deletion, audit and incident-response checks. The emulator's 8/8 rules tests are useful regression evidence, not a full security audit.
+- Firestore rules still contain a hard-coded bootstrap-admin email while server role resolution uses environment configuration. Replace this with a server-provisioned admin marker/custom claim and test it before staging or real learner data.
+- Complete cross-device session recovery and the full diagnostic → teaching → guided → independent → transfer → retention → recalibrated SLP journey, including parent/reviewer/admin end-to-end acceptance.
+- Select and evaluate the production AI provider, usage limits, fallback, quality monitoring and operating-cost controls.
+- Accessibility, safeguarding and privacy release gates remain open. No real child data or public friend-testing invitation is authorised yet.
+
+### Pull-request disposition
+
+| PR | Scope | Current disposition |
+|---|---|---|
+| #70 | P6 Standard question bank, generator, validation and associated hardening | Primary integration PR; open. Merge only after every required workflow passes on the exact current head and final review is complete. |
+| #71 | Cloud CI ordering/diagnostics, topic-key and prompt validation fixes | Its code changes have been ported into PR #70. Treat as superseded after PR #70 is verified/merged; do not merge both independently. |
+| #66 | Authenticated answer evaluation | Its core auth behavior has been ported into PR #70 with development-only anonymous behavior preserved. Reconcile/close as superseded after PR #70 is verified. |
+| #40 | Question publication contract tests | Still open and not included in the current integration; rebase and verify after PR #70. |
+| #32 | Documentation follow-up | Open/stale; reconcile with this checkpoint and close or rebase. |
+| #25 | Adaptive-cycle follow-up | Open/stale/non-mergeable; rebase and reassess after the current integration. |
+| #69 | Firebase environment isolation | Merged. |
+
+**Release decision:** not production-ready and not yet ready for external child testing. The current work materially improves P6 content and cloud verification, but Firestore migration, staging, full authorization/privacy/safeguarding and end-to-end acceptance remain release gates.
+
+
+## 28. Project state audit — 29 December 2026
+
+A comprehensive repository audit has been added at [`docs/PROJECT_STATE_AUDIT_2026-12-29.md`](PROJECT_STATE_AUDIT_2026-12-29.md). It records the verified implementation baseline, branch-only P6 Standard content integration, open PRs, exact CI evidence, defects repaired during this audit, and the remaining release gates.
+
+Key corrections recorded:
+- P6 Standard integration on PR #70 adds eight objectives, taking the working objective count from 94 to 102. The deterministic verification expectations were updated accordingly; exact-head CI rerun remains required.
+- P6 Algebra Unknown now has no duplicate normalized prompts across its 800 questions after focused scan of all ten levels.
+- PR #71 includes fixes for local synthetic learner selection being reset on reload and for SLP progress being calculated from a potentially stale learner snapshot. Exact-head browser verification remains pending.
+- Cloud Chromium installation and browser execution are proven on GitHub Actions; this does not mean Chromium is installed inside ChatGPT or Google AI Studio.
+- Private-beta status remains **NO-GO**. No real learner data, production deployment, production rules deployment or live Firestore writes are authorised.
+
+Do not merge PR #70 or #71 until every required check passes on the exact current head and branch-base reconciliation/review is complete.
+
+
+### Verification follow-up — 29 December 2026
+
+PR #71 head `94dc5e7` passed typecheck, application verification, build and Chromium installation; 10/11 browser tests passed. The only remaining browser failure was a localStorage assertion racing React's persistence effect. The test now waits for the persisted state before asserting (PR #71 commit `e7e8aac`); exact-head rerun is queued.
+
+PR #70 head `062e3a7` passed typecheck but application verification still found four stale completeness totals after the objective-count expectation was changed to 102. Those four totals were corrected in `37c0545`; the latest run includes that correction and is pending. The audit document tracks the exact run evidence and remaining gates.

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { CURRICULUM_OBJECTIVES } from '../server/data/curriculum';
 import { QuestionBankRepository, type QuestionBankBackingStore } from '../server/lib/questionBankRepository';
-import { getServerStaticFallbackCorpus } from '../server/lib/questionBankStaticFallback';
+import { evaluateServerStaticQuestionAnswer, getServerStaticFallbackCorpus } from '../server/lib/questionBankStaticFallback';
+import { CURRICULUM_OBJECTIVES as CLIENT_CURRICULUM_OBJECTIVES } from '../src/data/curriculum';
 import { deriveBasePublicationStatus, HUMAN_REVIEW_FLAGGED_QUESTION_IDS, isQuestionEligibleForStudentDelivery, QUARANTINED_QUESTION_IDS } from '../src/lib/questionBankPolicy';
 import { summarizeQuestionBankCoverage } from '../src/lib/questionBankAdmin';
 import { isRestorableLearningSessionRecord } from '../src/lib/learningSessionValidation';
@@ -32,6 +33,9 @@ import {
   rationalsEqual,
 } from '../src/lib/mathEvaluator';
 import type { EvaluatorSpec, LearningObjective, ObjectiveProgressRecord } from '../src/types/domain';
+import { normalizeStudentFacingPrompt } from '../src/lib/questionBankPrompt';
+import { retainAuthScopedLearners, retainAuthScopedSessions } from '../src/lib/authWorkspaceIsolation';
+import { getVisibleWorkspaceIds } from '../src/lib/workspaceAccess';
 
 let passed = 0;
 const pendingTests: Promise<void>[] = [];
@@ -59,7 +63,103 @@ const makeEvalSpec = (overrides: Partial<EvaluatorSpec> = {}): EvaluatorSpec => 
   ...overrides,
 });
 
+test('P6 Standard generated question banks are student-visible and server-evaluable', async () => {
+  const generatedObjectives = CLIENT_CURRICULUM_OBJECTIVES.filter((objective) => objective.id.startsWith('p6s_bank_'));
+  assert.equal(generatedObjectives.length, 8);
+  const corpus = getServerStaticFallbackCorpus();
+  assert.equal(corpus.publicRecords.filter((record) => record.objectiveId.startsWith('p6s_bank_')).length, 6400);
+  for (const objective of generatedObjectives) {
+    const eligible = corpus.publicRecords.filter((record) =>
+      record.objectiveId === objective.id && isQuestionEligibleForStudentDelivery(record),
+    );
+    assert.ok(eligible.length > 0, `No eligible P6 questions for ${objective.id}`);
+    for (const purpose of ['guided_practice', 'independent_check', 'transfer', 'retention_check'] as const) {
+      assert.ok(eligible.some((record) => record.purpose === purpose), `Missing ${purpose} for ${objective.id}`);
+    }
+  }
+  const delivered = await defaultQuestionRepository.retrievePublishedQuestions({
+    objectiveId: generatedObjectives[0].id,
+    level: 'P6',
+    pathway: 'Standard',
+    purpose: 'guided_practice',
+    limit: 5,
+  });
+  assert.ok(delivered.items.length > 0, 'Default student repository did not retrieve generated Guided Practice questions.');
+  assert.equal(delivered.source, 'static_fallback');
+  const guided = corpus.publicRecords.find((record) =>
+    record.objectiveId === generatedObjectives[0].id &&
+    record.purpose === 'guided_practice' &&
+    isQuestionEligibleForStudentDelivery(record),
+  );
+  if (!guided) throw new Error('Generated P6 guided question was not found.');
+  assert.equal(guided.difficultyLevel, undefined, 'Internal 1–10 difficulty must not be in the public fallback record.');
+  const confidential = corpus.confidentialById.get(guided.questionId);
+  if (!confidential) throw new Error('Server-only evaluator record was not generated.');
+  const evaluated = evaluateServerStaticQuestionAnswer({
+    questionId: guided.questionId,
+    rawInput: confidential.canonicalAnswer,
+    isSkipped: false,
+  });
+  assert.equal(evaluated?.outcome, 'correct');
+  assert.equal(evaluated?.eligibleForStudent, true);
+});
+
+// ---------------- Role-based workspace visibility ----------------
+test('workspace access: signed-in users only see assigned workspaces while admin and demo retain preview', () => {
+  assert.deepEqual(getVisibleWorkspaceIds(true, 'student'), ['student']);
+  assert.deepEqual(getVisibleWorkspaceIds(true, 'parent'), ['parent']);
+  assert.deepEqual(getVisibleWorkspaceIds(true, 'reviewer'), ['reviewer']);
+  assert.deepEqual(getVisibleWorkspaceIds(true, 'admin'), ['student', 'parent', 'reviewer', 'admin']);
+  assert.deepEqual(getVisibleWorkspaceIds(false, 'student'), ['student', 'parent', 'reviewer', 'admin']);
+});
+
+// ---------------- Auth-scoped browser state isolation ----------------
+test("auth state: switching accounts removes another user's cloud learner and sessions", () => {
+  const learners = [{ profileId: 'demo_learner' }, { profileId: 'cloud_user_a' }, { profileId: 'cloud_user_b' }];
+  assert.deepEqual(retainAuthScopedLearners(learners, 'user_b').map((item) => item.profileId), ['demo_learner', 'cloud_user_b']);
+  assert.deepEqual(retainAuthScopedLearners(learners, null).map((item) => item.profileId), ['demo_learner']);
+  const sessions = [{ learnerId: 'demo_learner' }, { learnerId: 'cloud_user_a' }, { learnerId: 'cloud_user_b' }];
+  assert.deepEqual(retainAuthScopedSessions(sessions, 'user_b').map((item) => item.learnerId), ['demo_learner', 'cloud_user_b']);
+  assert.deepEqual(retainAuthScopedSessions(sessions, null).map((item) => item.learnerId), ['demo_learner']);
+});
+
+// ---------------- Student-facing question stem uniqueness ----------------
+test('question prompts: purpose labels do not disguise duplicate learner-facing stems', () => {
+  const stems = [
+    'Guided practice — 125 is 25% of a quantity. Find the whole.',
+    'Independent check — 125 is 25% of a quantity. Find the whole.',
+    'Transfer challenge — 125 is 25% of a quantity. Find the whole.',
+    'Retention recall — 125 is 25% of a quantity. Find the whole.',
+  ];
+  assert.equal(new Set(stems.map(normalizeStudentFacingPrompt)).size, 1);
+  assert.notEqual(normalizeStudentFacingPrompt(stems[0]), normalizeStudentFacingPrompt('Independent check — 126 is 25% of a quantity. Find the whole.'));
+});
+
 // ---------------- Question publication safety contract ----------------
+test('server evaluation falls back to validated static P6 records when Firestore has no matching ID', async () => {
+  const corpus = getServerStaticFallbackCorpus();
+  const question = corpus.publicRecords.find((record) =>
+    record.objectiveId.startsWith('p6s_bank_') &&
+    record.purpose === 'guided_practice' &&
+    isQuestionEligibleForStudentDelivery(record),
+  );
+  if (!question) throw new Error('No generated P6 question available for fallback test.');
+  const confidential = corpus.confidentialById.get(question.questionId);
+  if (!confidential) throw new Error('Generated P6 confidential record is missing.');
+  const partialFirestore = {
+    sourceKind: 'firestore',
+    getPublicById: async () => null,
+  } as unknown as QuestionBankBackingStore;
+  const repository = new QuestionBankRepository({ store: partialFirestore });
+  const result = await repository.evaluateQuestionSubmission({
+    questionId: question.questionId,
+    rawInput: confidential.canonicalAnswer,
+    isSkipped: false,
+  });
+  assert.equal(result?.outcome, 'correct');
+  assert.equal(result?.source, 'static_fallback');
+});
+
 test('question policy: only active published non-quarantined records reach students', () => {
   const safeRecord = {
     questionId: 'synthetic_safe_question',
@@ -1193,7 +1293,9 @@ test('syllabus: mappedObjectiveIds exist, objective IDs are unique, and complete
     objIds.add(obj.id);
     assert.ok(obj.officialTopicId, `Objective ${obj.id} missing officialTopicId`);
   }
-  assert.equal(CURRICULUM_OBJECTIVES.length, 94);
+  // The source curriculum baseline has 94 objectives; the P6 Standard
+  // question-bank integration adds eight mapped objectives (102 total).
+  assert.equal(CURRICULUM_OBJECTIVES.length, 102);
 
   for (const topic of MOE_SYLLABUS_TOPICS) {
     for (const mappedId of topic.mappedObjectiveIds) {
@@ -1233,11 +1335,11 @@ test('syllabus: mappedObjectiveIds exist, objective IDs are unique, and complete
   assert.equal(totalExtracted, 92);
   assert.equal(totalCovered, 92);
   assert.equal(totalGaps, 0);
-  assert.equal(totalTeaching, 94);
-  assert.equal(totalPractice, 94);
-  assert.equal(totalIndependent, 94);
-  assert.equal(totalAdaptive, 94);
-  assert.equal(totalReviewed, 11);
+  assert.equal(totalTeaching, 102);
+  assert.equal(totalPractice, 102);
+  assert.equal(totalIndependent, 102);
+  assert.equal(totalAdaptive, 102);
+  assert.equal(totalReviewed, 19);
 
   const newlyAuthored = CURRICULUM_OBJECTIVES.filter(
     (obj) =>
@@ -1337,8 +1439,11 @@ test('syllabus: all 68 new batch lessons meet the 15-point instructional package
   }
 });
 
-test('syllabus: ALL 94 curriculum objectives pass deterministic math checks on canonical answers', () => {
+test('syllabus: embedded curriculum objectives pass deterministic math checks on canonical answers', () => {
   for (const obj of CURRICULUM_OBJECTIVES) {
+    // P6 bank-backed objectives intentionally keep their full question pools in
+    // the separate generated question-bank records, not duplicated on the objective.
+    if (obj.id.startsWith('p6s_bank_')) continue;
     const items = [
       ...obj.guidedItems,
       ...obj.independentItems,

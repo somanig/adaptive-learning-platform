@@ -152,3 +152,27 @@ The following status is taken from the current GitHub repository rather than old
 7. Complete isolated staging and controlled friend-testing gates before issuing invitations.
 
 **Release boundary:** current work remains synthetic-data development. No real learner records, production deployment, production rules deployment or claim of production readiness is authorised by this checkpoint.
+
+## Current integrated review — 29 December 2026
+
+### Highest-priority execution order
+
+1. Finish PR #70 exact-head verification after the latest server/client objective parity, production answer-evaluation auth, account isolation and workspace-access fixes. Merge only when all required workflows pass on the exact head.
+2. Migrate the 6,400 validated P6 Standard records into a non-production Firestore environment through the migration tool; verify idempotency, public/confidential separation, rollback and server-authoritative evaluation. No live write is authorised by the current PR.
+3. Replace the generated static client fallback as the primary P6 delivery path with Firestore-backed delivery and bounded lazy loading. The current static fallback increases the client bundle and emits a chunk-size warning.
+4. Complete the remaining six P6 Standard and nine P6 Foundation microtopics; then author/validate P5 Standard/Foundation. Run a full P1 validation separately—the current PR #70 validator scope covers only the 80 P6 Standard level files.
+5. Rebase and verify PR #40 publication contract tests. PR #66's verified-answer-evaluation behavior is now included in PR #70; close the old PR once the integrated change is merged.
+6. Complete route-by-route auth/role/learner/guardian isolation, bootstrap-admin provisioning, cross-device session recovery and all four workspace acceptance journeys.
+7. Complete privacy, consent, data retention/deletion, safeguarding, accessibility, support/incident and cost controls before any friend pilot.
+8. Resolve hosting/API runtime and isolated staging deployment; no public registration or real child data until release gates are signed off.
+
+### Bugs fixed in the current integration branch
+
+- Duplicate question stems were previously treated as unique when only the purpose label differed. Validation now compares the learner-visible prompt, and the P6 Standard banks have purpose-specific variants.
+- P6 Standard generated objective IDs were present in the client catalog but missing from the server catalog. The generator now writes server-side objective metadata as well.
+- Account changes could leave the previous role/workspace and cloud learner/session data visible while asynchronous loads were still running. State is now reset, filtered by UID and guarded against stale async responses.
+- Signed-in non-admin users could navigate to privileged workspaces. Workspace navigation is now filtered by assigned role.
+- Answer evaluation is now verified-auth protected in staging/production while local synthetic development remains friction-free.
+- Draft topic lookup now supports both canonical IDs and short taxonomy keys; duplicate diagnostics are more actionable.
+
+These fixes remain on PR #70 until merged and exact-head checks complete.
