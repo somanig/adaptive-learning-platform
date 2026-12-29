@@ -65,7 +65,7 @@ test('deterministic P1 duplicate repair generates checked arithmetic variants fo
     prompt: 'After a break calculate 20 minus 10 mentally.',
     answer: '10', workedSolution: '10 is 1 tens. Subtract 1 tens from 2 tens.',
     evaluator: { canonicalAnswer: '10' },
-  }), /Calculate mentally: \d+ − \d+ = \d+\./);
+  }), /\d+ − \d+ = \d+\. Use tens and ones to check the result\./);
 
   verify(fixture({
     microTopicId: 'sg-math-p1-money', difficultyLevel: 4,
