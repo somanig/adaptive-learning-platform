@@ -695,11 +695,9 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
     }
   });
 
-  // Public deterministic evaluation for published, student-safe questions only.
-  // Answer keys remain server-side; unauthenticated callers can never evaluate unpublished drafts.
-  // Local synthetic development remains friction-free; staging/production require verified identity.
-  const evaluationAuthMiddleware = env.isProduction ? [authMiddleware, requireVerifiedEmail] : [];
-  router.post('/evaluate', ...evaluationAuthMiddleware, async (req, res, next) => {
+  // Authenticated deterministic evaluation for published, student-safe questions only.
+  // Answer keys remain server-side; verified identity is required before answer checking.
+  router.post('/evaluate', authMiddleware, requireVerifiedEmail, async (req, res, next) => {
     try {
       const body = (req.body ?? {}) as Record<string, unknown>;
       const questionId = typeof body.questionId === 'string' ? body.questionId.trim() : '';
