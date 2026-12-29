@@ -24,7 +24,7 @@ Cloud CI build after moving the public P6 bank server-side:
 - Frontend JS: 1,689.84 kB uncompressed / 422.43 kB gzip.
 - Bundled server entrypoint: 34.9 MB.
 
-The frontend JavaScript bundle is approximately **90.9% smaller uncompressed** and **59.8% smaller gzip**. The public and confidential question arrays are now JSON files loaded at server runtime, not TypeScript imports. The server JavaScript bundle size after this JSON change is pending exact-head CI measurement; the JSON files must be packaged alongside `server.js` in any deployment. Phase 2.1 tests enforce an 8 MiB client-JS ceiling and verify every generated P6 question ID is absent from the browser bundle.
+The frontend JavaScript bundle is approximately **90.9% smaller uncompressed** and **59.8% smaller gzip**. The public and confidential question arrays are now JSON files loaded at server runtime, not TypeScript imports. The server JavaScript bundle size after this JSON change is pending exact-head CI measurement; Phase 2.1 now enforces that `server.js` remains below 8 MiB and does not embed generated question data. The JSON files must be packaged alongside `server.js` in any deployment. Phase 2.1 tests enforce an 8 MiB client-JS ceiling and verify every generated P6 question ID is absent from the browser bundle.
 
 ## Isolation and completeness tests
 
