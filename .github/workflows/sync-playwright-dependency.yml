@@ -32,7 +32,7 @@ jobs:
 
       - name: Add Playwright as a locked development dependency
         run: |
-          if bun pm ls | grep -q '@playwright/test'; then
+          if grep -q '"@playwright/test"' package.json; then
             echo "@playwright/test is already installed in the dependency graph."
           else
             bun add --dev @playwright/test@1.58.2
