@@ -1111,6 +1111,7 @@ export default function App() {
 
             {activePersona === 'admin' && (
               <AdminWorkspace
+                getAuthToken={async () => auth.currentUser ? auth.currentUser.getIdToken() : null}
                 adaptiveConfig={adaptiveConfig}
                 onSaveConfig={handleSaveConfig}
                 learners={learners}

@@ -51,10 +51,10 @@
       "variantFamilyId": "vf_p6f_frac_divide_skill_0",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
-      "format": "numeric_input",
-      "prompt": "Calculate 130/256 ÷ 2. Give a decimal.",
+      "format": "fraction_input",
+      "prompt": "Calculate 130/256 ÷ 2. Give a fraction in simplest form.",
       "options": [],
-      "answer": "0.25390625",
+      "answer": "65/256",
       "workedSolution": "Divide by two by multiplying by one half: 0.25390625.",
       "hintLadder": {
         "L0": "Identify the quantities and what the question asks you to find.",
@@ -63,8 +63,8 @@
         "L3": "Check whether your result satisfies the original relationship and has the requested units."
       },
       "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "0.25390625",
+        "type": "deterministic_fraction",
+        "canonicalAnswer": "65/256",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -267,10 +267,10 @@
       "variantFamilyId": "vf_p6f_frac_divide_skill_0",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted. No hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Calculate 134/256 ÷ 2. Give a decimal.",
+      "format": "fraction_input",
+      "prompt": "Calculate 134/256 ÷ 2. Give a fraction in simplest form.",
       "options": [],
-      "answer": "0.26171875",
+      "answer": "67/256",
       "workedSolution": "Divide by two by multiplying by one half: 0.26171875.",
       "hintLadder": {
         "L0": "Identify the quantities and what the question asks you to find.",
@@ -279,8 +279,8 @@
         "L3": "Check whether your result satisfies the original relationship and has the requested units."
       },
       "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "0.26171875",
+        "type": "deterministic_fraction",
+        "canonicalAnswer": "67/256",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -483,10 +483,10 @@
       "variantFamilyId": "vf_p6f_frac_divide_skill_0",
       "purpose": "transfer",
       "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
-      "format": "numeric_input",
-      "prompt": "Calculate 138/256 ÷ 2. Give a decimal.",
+      "format": "fraction_input",
+      "prompt": "Calculate 138/256 ÷ 2. Give a fraction in simplest form.",
       "options": [],
-      "answer": "0.26953125",
+      "answer": "69/256",
       "workedSolution": "Divide by two by multiplying by one half: 0.26953125.",
       "hintLadder": {
         "L0": "Identify the quantities and what the question asks you to find.",
@@ -495,8 +495,8 @@
         "L3": "Check whether your result satisfies the original relationship and has the requested units."
       },
       "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "0.26953125",
+        "type": "deterministic_fraction",
+        "canonicalAnswer": "69/256",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -699,10 +699,10 @@
       "variantFamilyId": "vf_p6f_frac_divide_skill_0",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted. No hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Calculate 142/256 ÷ 2. Give a decimal.",
+      "format": "fraction_input",
+      "prompt": "Calculate 142/256 ÷ 2. Give a fraction in simplest form.",
       "options": [],
-      "answer": "0.27734375",
+      "answer": "71/256",
       "workedSolution": "Divide by two by multiplying by one half: 0.27734375.",
       "hintLadder": {
         "L0": "Identify the quantities and what the question asks you to find.",
@@ -711,8 +711,8 @@
         "L3": "Check whether your result satisfies the original relationship and has the requested units."
       },
       "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "0.27734375",
+        "type": "deterministic_fraction",
+        "canonicalAnswer": "71/256",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [

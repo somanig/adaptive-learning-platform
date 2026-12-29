@@ -153,7 +153,14 @@ if (write) {
         const n = (level-1)*16+p*4+v+1;
         const result = factories[topic.id](n, v);
         if (!Number.isFinite(result.answer)) throw new Error('Invalid answer for ' + topic.id);
-        const answer = String(Number(result.answer.toFixed(12)));
+        let answer = String(Number(result.answer.toFixed(12)));
+        const useFraction = topic.id === 'sg-math-p6f-frac-divide' && (answer.split('.')[1]?.length ?? 0) > 6;
+        if (useFraction) {
+          let numerator = Math.round(result.answer * 1024), denominator = 1024;
+          const gcd = (a: number, b: number): number => b ? gcd(b, a % b) : a;
+          const divisor = gcd(numerator, denominator);
+          answer = String(numerator / divisor) + '/' + String(denominator / divisor);
+        }
         const id = slug.replace(/-/g,'_') + '_l' + String(level).padStart(2,'0') + '_' + p + '_' + v;
         const demand = Math.min(4, Math.ceil(level/3)) as 1|2|3|4;
         return {
@@ -166,14 +173,14 @@ if (write) {
           questionId: 'draft_' + id, variantFamilyId: 'vf_' + slug.replace(/-/g,'_') + '_skill_' + v,
           purpose, studentHintPolicy: purpose === 'independent_check' || purpose === 'retention_check'
             ? 'Unassisted. No hints before submission.' : 'Hints may guide the learner to the relevant relationship.',
-          format: 'numeric_input', prompt: result.prompt, options: [], answer, workedSolution: result.solution,
+          format: useFraction ? 'fraction_input' : 'numeric_input', prompt: useFraction ? result.prompt.replace('Give a decimal.', 'Give a fraction in simplest form.') : result.prompt, options: [], answer, workedSolution: result.solution,
           hintLadder: {
             L0: 'Identify the quantities and what the question asks you to find.',
             L1: methodHints[topic.id],
             L2: 'Write the relationship using the given values before calculating.',
             L3: 'Check whether your result satisfies the original relationship and has the requested units.',
           },
-          evaluator: { type: 'deterministic_numeric', canonicalAnswer: answer, acceptedEquivalentAnswers: [] },
+          evaluator: { type: useFraction ? 'deterministic_fraction' : 'deterministic_numeric', canonicalAnswer: answer, acceptedEquivalentAnswers: [] },
           misconceptionTags: ['incorrect_relationship'], representation: topic.parentTopic,
           difficulty: { numberComplexity: demand, steps: demand, abstraction: demand, representation: 2,
             contextFamiliarity: 2, reasoningDemand: demand, languageLoad: 2, scaffolding: 5-demand, transferDemand: demand },

@@ -67,7 +67,7 @@ test('production readiness returns 503 when Firebase Admin is unavailable', asyn
     assert.deepEqual(await response.json(), {
       status: 'not_ready',
       service: 'making-working-apps-api',
-      dependencies: { firebaseAdmin: 'unavailable', firestore: 'unavailable', p6Content: 'not_approved' },
+      dependencies: { firebaseAdmin: 'unavailable', firestore: 'unavailable', p6Content: 'managed_review' },
     });
   });
 });
@@ -95,7 +95,7 @@ test('production readiness returns 200 when Firebase Admin is available', async 
     assert.deepEqual(await response.json(), {
       status: 'ready',
       service: 'making-working-apps-api',
-      dependencies: { firebaseAdmin: 'available', firestore: 'available', p6Content: 'approved' },
+      dependencies: { firebaseAdmin: 'available', firestore: 'available', p6Content: 'fully_reviewed' },
     });
   });
 });
@@ -123,7 +123,7 @@ test('production readiness returns 503 when Admin is configured but Firestore ca
     assert.deepEqual(await response.json(), {
       status: 'not_ready',
       service: 'making-working-apps-api',
-      dependencies: { firebaseAdmin: 'available', firestore: 'unavailable', p6Content: 'not_approved' },
+      dependencies: { firebaseAdmin: 'available', firestore: 'unavailable', p6Content: 'managed_review' },
     });
   });
 });
@@ -152,12 +152,12 @@ test('production readiness fails closed when the Firestore probe throws', async 
     assert.deepEqual(await response.json(), {
       status: 'not_ready',
       service: 'making-working-apps-api',
-      dependencies: { firebaseAdmin: 'available', firestore: 'unavailable', p6Content: 'not_approved' },
+      dependencies: { firebaseAdmin: 'available', firestore: 'unavailable', p6Content: 'managed_review' },
     });
   });
 });
 
-test('production readiness rejects unapproved P6 content even with available Firebase', async () => {
+test('production remains available for review while P6 delivery is managed', async () => {
   const app = createServerApp({
     env: loadServerEnv(productionConfig),
     apiOptions: {
@@ -171,8 +171,8 @@ test('production readiness rejects unapproved P6 content even with available Fir
   });
   await withServer(app, async (baseUrl) => {
     const response = await fetch(baseUrl + '/api/ready');
-    assert.equal(response.status, 503);
+    assert.equal(response.status, 200);
     const body = await response.json() as { dependencies: { p6Content: string } };
-    assert.equal(body.dependencies.p6Content, 'not_approved');
+    assert.equal(body.dependencies.p6Content, 'managed_review');
   });
 });

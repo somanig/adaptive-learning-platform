@@ -18,6 +18,7 @@ async function currentStudentToken(): Promise<string | null> {
 export function createQuestionBankClientAdapter(options: StudentQuestionAdapterOptions = {}): QuestionBankClientAdapter {
   const fetchFn = options.fetchImpl ?? fetch;
   return {
+    managedP6: import.meta.env?.VITE_APP_ENV === 'production',
     async queryPublic(filter: QuestionBankQueryFilter): Promise<PaginatedQuestionBankResult<PublicQuestionRecord>> {
       const params = new URLSearchParams();
       const keys = ['cohort', 'level', 'pathway', 'officialTopicId', 'microTopicId', 'topic',

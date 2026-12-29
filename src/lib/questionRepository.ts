@@ -138,6 +138,7 @@ export interface StudentAnswerEvaluationOutput {
 }
 
 export interface QuestionBankClientAdapter {
+  managedP6?: boolean;
   selectCalibratedP6?(params: {
     objectiveId: string; level: GradeLevel; pathway: Pathway; purpose?: QuestionPurpose;
     targetLevel: number; exposedQuestionIds: string[]; recentVariantFamilies: string[];
@@ -575,6 +576,16 @@ export function createHttpQuestionBankAdapter(
   const fetchFn = options.fetchImpl ?? (typeof fetch !== 'undefined' ? fetch : undefined);
 
   return {
+    managedP6: import.meta.env?.VITE_APP_ENV === 'production',
+    async selectCalibratedP6(params) {
+      if (!fetchFn) throw new Error('HTTP_ADAPTER_FETCH_UNAVAILABLE');
+      const response = await fetchFn(baseUrl + '/select-p6', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(params),
+      });
+      if (!response.ok) throw new Error('QUESTION_SELECTION_UNAVAILABLE');
+      const data = await response.json() as { question: PublicQuestionRecord | null; source: 'firestore' | 'injected_store' | 'static_fallback' | null };
+      return data.question && data.source ? { question: data.question, source: data.source } : null;
+    },
     async queryPublic(
       filter: QuestionBankQueryFilter,
     ): Promise<PaginatedQuestionBankResult<PublicQuestionRecord>> {
@@ -781,6 +792,7 @@ export class QuestionRepository {
 
     const nowIso = new Date().toISOString();
     const matched = sourceRecords
+      .filter((rec) => !this.options.adapter?.managedP6 || rec.level !== 'P6')
       .filter((rec) => matchesStudentQuery(rec, query, allowedObjectiveIds))
       .sort((a, b) => a.questionId.localeCompare(b.questionId));
 
@@ -880,6 +892,7 @@ export class QuestionRepository {
 
     const nowIso = new Date().toISOString();
     const matched = getStaticFallbackPublicRecords()
+      .filter((rec) => !this.options.adapter?.managedP6 || rec.level !== 'P6')
       .filter((rec) => matchesStudentQuery(rec, query, allowedObjectiveIds))
       .sort((a, b) => a.questionId.localeCompare(b.questionId));
     const startIdx = query.cursor
