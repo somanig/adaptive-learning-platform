@@ -187,6 +187,25 @@ function addWithin20Candidates(question: DraftQuestion): Variant[] {
         (a: number, b: number) => 'During the ' + context + ', a child combines ' + a + ' and ' + b + ' counters. What is the total?',
       );
     }
+
+    const extraContexts = [
+      'a school fair', 'a classroom activity', 'a maths club session', 'a number game',
+      'a learning station', 'a school assembly', 'a classroom display', 'a family game',
+      'a library activity', 'a sports day', 'a class project', 'a puzzle challenge',
+      'a school trip', 'a home activity', 'a maths lesson', 'a classroom quiz',
+      'a community event', 'a toy shop activity', 'a stationery shop visit', 'a canteen activity',
+      'a fundraising stall', 'a treasure hunt', 'a classroom market', 'a museum visit',
+      'a group task', 'a morning warm-up', 'a ten-frame activity', 'a counting game',
+      'a pair-work task', 'a school open house', 'a maths corner activity', 'a class collection',
+      'a learning game', 'a homework task', 'an after-school activity', 'a number challenge',
+      'a classroom competition', 'a pupil project', 'a revision game', 'a number-bond exercise',
+    ];
+    for (const context of extraContexts) {
+      templates.push(
+        (a: number, b: number) => 'During ' + context + ', ' + a + ' objects are joined with ' + b + ' more objects. How many objects are there altogether?',
+        (a: number, b: number) => 'For ' + context + ', a pupil combines ' + a + ' and ' + b + ' counters. What is the total number of counters?',
+      );
+    }
     for (let a = 1; a <= 9; a += 1) {
       const b = 10 - a;
       for (const template of templates) variants.push({ promptNumbers: [a, b], prompt: template(a, b), answer: '10',
