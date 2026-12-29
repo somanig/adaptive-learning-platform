@@ -102,6 +102,7 @@ test('D1 reviewer migration preserves existing decisions and adds a second revie
       VALUES('question','curriculum','v1','reviewer-2','approve','Independent approval','2026-12-30T00:01:00.000Z')`).run();
     const rows=sqlite.prepare('SELECT uid,decision FROM reviews WHERE question_id=? AND dimension=? ORDER BY uid')
       .all('question','curriculum') as Array<{uid:string;decision:string}>;
-    assert.deepEqual(rows,[{uid:'reviewer-1',decision:'approve'},{uid:'reviewer-2',decision:'approve'}]);
+    assert.deepEqual(rows.map((row) => ({uid:row.uid,decision:row.decision})),
+      [{uid:'reviewer-1',decision:'approve'},{uid:'reviewer-2',decision:'approve'}]);
   } finally { sqlite.close(); }
 });
