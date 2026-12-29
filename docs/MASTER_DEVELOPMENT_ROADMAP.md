@@ -559,3 +559,17 @@ This checkpoint reconciles repository evidence, open pull requests, the P6 Stand
 | #69 | Firebase environment isolation | Merged. |
 
 **Release decision:** not production-ready and not yet ready for external child testing. The current work materially improves P6 content and cloud verification, but Firestore migration, staging, full authorization/privacy/safeguarding and end-to-end acceptance remain release gates.
+
+
+## 28. Project state audit — 29 December 2026
+
+A comprehensive repository audit has been added at [`docs/PROJECT_STATE_AUDIT_2026-12-29.md`](PROJECT_STATE_AUDIT_2026-12-29.md). It records the verified implementation baseline, branch-only P6 Standard content integration, open PRs, exact CI evidence, defects repaired during this audit, and the remaining release gates.
+
+Key corrections recorded:
+- P6 Standard integration on PR #70 adds eight objectives, taking the working objective count from 94 to 102. The deterministic verification expectations were updated accordingly; exact-head CI rerun remains required.
+- P6 Algebra Unknown now has no duplicate normalized prompts across its 800 questions after focused scan of all ten levels.
+- PR #71 includes fixes for local synthetic learner selection being reset on reload and for SLP progress being calculated from a potentially stale learner snapshot. Exact-head browser verification remains pending.
+- Cloud Chromium installation and browser execution are proven on GitHub Actions; this does not mean Chromium is installed inside ChatGPT or Google AI Studio.
+- Private-beta status remains **NO-GO**. No real learner data, production deployment, production rules deployment or live Firestore writes are authorised.
+
+Do not merge PR #70 or #71 until every required check passes on the exact current head and branch-base reconciliation/review is complete.
