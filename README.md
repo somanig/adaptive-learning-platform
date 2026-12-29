@@ -18,7 +18,6 @@ Prerequisites: Bun and Node.js 24.
 
 ```bash
 bun install --frozen-lockfile
-bun run question-bank:generate-p6
 bun run dev
 ```
 
@@ -35,7 +34,7 @@ Useful commands:
 | `bun run question-bank:validate-all-drafts` | Strict all-scope draft validation |
 | `bun run question-bank:generate-p6` | Explicitly regenerate the P6 runtime bank |
 
-The P6 generator is still run by the normal scripts as a temporary compatibility measure until the generated server-only JSON artifacts are committed and a clean-checkout build is proven. The follow-up is to remove that pre-run from `dev`, `build`, `lint`, and `test`, retaining only the explicit generation command.
+The generated P6 public and confidential runtime banks are committed as server-only JSON files. Standard `dev`, `build`, `lint`, and `test` commands never regenerate the large question bank. Run `bun run question-bank:generate-p6` explicitly when P6 source drafts or generator logic change; the main-branch workflow also refreshes these artifacts after relevant changes.
 
 ## Question-bank security and runtime
 
