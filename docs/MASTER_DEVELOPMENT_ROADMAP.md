@@ -624,3 +624,12 @@ PR #75 merged the dedicated server-provisioned admin marker/role hardening; PR #
 Strict all-scope P1 diagnostic found 861 duplicate normalized learner-facing prompt groups and 2,787 duplicate records beyond the first. These are substantive repeated question stems, often with the same answer, solution and hints across difficulty levels. The duplicate guard remains strict; P1 publication is blocked pending source-level generator repair/reconciliation. P2–P4 and P5 Foundation breadth also remain incomplete. Do not equate passing P5/P6-scope CI with complete curriculum validation.
 
 Production release remains blocked on end-to-end learner/guardian ownership and guardian linkage, consent/privacy lifecycle, retention/deletion, backup/restore, incident response, staging/production environment separation, hosting/API operations, monitoring/cost ceilings, and independent child-safety/security review. No production Firestore writes, rules deployment, or hosting deployment were performed.
+
+
+### 29 December 2026 — PR #84 repair safety and CI execution blocker
+
+PR #84 is still open. Its repair script was consolidated after structural corruption was found. A new deterministic filter now rejects generated variants whose numeric operands, results, worked-solution values or single-choice option values exceed an explicit ceiling stated in the source question's difficulty calibration note. A regression test covers the P1 level-1 “within 5” ceiling.
+
+The latest exact-head checks (P1 preflight run #29 and Cloud CI run #1250 on `0801509`) failed before runner setup: GitHub reports `runner_id=0`, zero executed steps, no artifacts and unavailable job logs (`BlobNotFound`). Retrying produced the same runner-less failure. Treat this as an unresolved GitHub Actions runner/provisioning or account-capacity blocker; the code tests have **not** been executed by these runs. The code/test changes are implemented but unverified.
+
+No question-bank JSON or live Firestore data has been changed. Keep PR #84 unmerged until the runner executes the unit tests, full-corpus dry-run and strict all-scope validator successfully, and the proposed hint/evaluator metadata remains semantically consistent.
