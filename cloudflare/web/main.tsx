@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { initializeApp, type FirebaseOptions } from 'firebase/app';
-import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged, reload, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signOut, type Auth, type User } from 'firebase/auth';
+import { applyActionCode, ActionCodeOperation, checkActionCode, createUserWithEmailAndPassword, getAuth, onAuthStateChanged, reload, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signOut, type Auth, type User } from 'firebase/auth';
 import './style.css';
+import { verificationCodeFromLink } from './verificationLink';
 
 type Identity = {uid:string; role:'student'|'reviewer'|'admin'};
 type Enrollment = {status:string; canBootstrap?:boolean};
@@ -28,6 +29,7 @@ function Pilot() {
   const [configured,setConfigured] = useState(false), [identity,setIdentity] = useState<Identity|null>(null);
   const [email,setEmail] = useState(''), [password,setPassword] = useState(''), [error,setError] = useState('');
   const [register,setRegister] = useState(false), [enrollment,setEnrollment] = useState<Enrollment|null>(null);
+  const [verificationLink,setVerificationLink] = useState('');
   const [pending,setPending] = useState<Pending[]>([]), [roles,setRoles] = useState<Record<string,'student'|'reviewer'>>({});
   const [topics,setTopics] = useState<Topic[]>([]), [topicId,setTopicId] = useState('');
   const [question,setQuestion] = useState<Question|null>(null), [cursor,setCursor] = useState(-1);
@@ -52,6 +54,16 @@ function Pilot() {
   }
   async function loadPending(u:User) {
     const list=await call<{requests:Pending[]}>(u,'enrollments'); setPending(list.requests);
+  }
+  async function verifyFromLink() {
+    if (!auth || !user) return;
+    const code=verificationCodeFromLink(verificationLink,auth.app.options.authDomain ?? '');
+    if (!code) throw new Error('Paste the full verification link from your email.');
+    const info=await checkActionCode(auth,code);
+    if (info.operation!==ActionCodeOperation.VERIFY_EMAIL || info.data.email?.toLowerCase()!==user.email?.toLowerCase())
+      throw new Error('This verification link does not match the signed-in account.');
+    await applyActionCode(auth,code);
+    setVerificationLink(''); await reload(user); await user.getIdToken(true); window.location.reload();
   }
   useEffect(() => auth ? onAuthStateChanged(auth,(u) => { setUser(u); setIdentity(null); setEnrollment(null); setPending([]); setTopics([]); setQuestion(null); setReview(null);
     if (u?.emailVerified) void openAccount(u).catch((e:Error) => setError(e.message));
@@ -94,7 +106,12 @@ function Pilot() {
     {user && !user.emailVerified && <section><h2>Verify your email</h2><p>Verify this account before opening the pilot.</p>
       <div className="row"><button disabled={busy} onClick={() => void run(async () => { await sendEmailVerification(user); setError('Verification email sent.'); })}>Send verification email</button>
       <button disabled={busy} onClick={() => void run(async () => { await reload(user); if (!user.emailVerified) { setError('Email is still unverified.'); return; }
-        await user.getIdToken(true); window.location.reload(); })}>I verified my email</button></div></section>}
+        await user.getIdToken(true); window.location.reload(); })}>I verified my email</button></div>
+      <details><summary>Verification link not working?</summary><p>Copy the full link from your verification email and paste it here. Keep it private.</p>
+        <form onSubmit={(e) => { e.preventDefault(); void run(verifyFromLink); }}>
+          <label>Verification link <input type="password" autoComplete="off" required value={verificationLink} onChange={(e) => setVerificationLink(e.target.value)}/></label>
+          <button disabled={busy || !verificationLink.trim()}>Verify email here</button>
+        </form></details></section>}
     {user && user.emailVerified && enrollment && enrollment.status !== 'enrolled' && <section><h2>Account access</h2>
       <p>{enrollment.canBootstrap ? 'Your verified email is eligible to activate the first administrator account.' :
         enrollment.status==='pending' ? 'Your request is waiting for administrator approval.' :
