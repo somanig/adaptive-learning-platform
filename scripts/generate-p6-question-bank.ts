@@ -19,8 +19,8 @@ type DraftQuestion = {
 type DraftBatch = { schemaVersion: string; target: { microTopicId: string; internalDifficultyLevel: number }; questions: DraftQuestion[] };
 
 const root = join(process.cwd(), 'content', 'drafts', 'question-bank');
-const publicPath = join(process.cwd(), 'server', 'data', 'generatedP6QuestionBank.public.ts');
-const privatePath = join(process.cwd(), 'server', 'data', 'generatedP6QuestionBank.private.ts');
+const publicPath = join(process.cwd(), 'server', 'data', 'generatedP6QuestionBank.public.json');
+const privatePath = join(process.cwd(), 'server', 'data', 'generatedP6QuestionBank.private.json');
 const objectivesPath = join(process.cwd(), 'src', 'data', 'generatedP6Objectives.ts');
 const purposes = ['guided_practice', 'independent_check', 'transfer', 'retention_check'] as const;
 const templateIds: Record<string, string> = {
@@ -294,12 +294,10 @@ for (const purpose of purposes) {
 }
 mkdirSync(join(process.cwd(), 'src', 'data'), { recursive: true });
 mkdirSync(join(process.cwd(), 'server', 'data'), { recursive: true });
-writeFileSync(publicPath,
-  `// AUTO-GENERATED server-only student-safe question records. Do not edit by hand.\nimport type { PublicQuestionRecord } from '../../src/types/questionBank';\nexport const P6_STANDARD_GENERATED_PUBLIC_QUESTIONS = JSON.parse(${JSON.stringify(JSON.stringify(publicRecords))}) as PublicQuestionRecord[];\n`);
+writeFileSync(publicPath, JSON.stringify(publicRecords));
 writeFileSync(objectivesPath,
   `// AUTO-GENERATED lightweight public curriculum metadata. Do not edit by hand.\nimport type { LearningObjective } from '../types/domain';\nexport const P6_STANDARD_GENERATED_OBJECTIVES = JSON.parse(${JSON.stringify(JSON.stringify(objectives))}) as LearningObjective[];\n`);
-writeFileSync(privatePath,
-  `// AUTO-GENERATED server-only answer material. Never import into src/ or client code.\nimport type { ConfidentialQuestionRecord } from '../../src/types/questionBank';\nexport const P6_STANDARD_GENERATED_CONFIDENTIAL_QUESTIONS = JSON.parse(${JSON.stringify(JSON.stringify(privateRecords))}) as ConfidentialQuestionRecord[];\n`);
+writeFileSync(privatePath, JSON.stringify(privateRecords));
 console.log(JSON.stringify({
   status: 'generated', topicCount: objectives.length, sourceQuestions: seenIds.size,
   publishedQuestions: publicRecords.length, blockedQuestions: blocked, blockedDetails,
