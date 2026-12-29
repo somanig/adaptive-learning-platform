@@ -2,6 +2,20 @@ import { test, expect } from '@playwright/test';
 
 const workspaces = ['Student', 'Parent', 'Reviewer', 'Admin'];
 
+test('production Node server returns student-safe P6 questions as JSON', async ({ request }) => {
+  const response = await request.get('/api/question-bank/public?cohort=P6_Standard&limit=1');
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('application/json');
+  const payload = await response.json();
+  expect(payload.items).toHaveLength(1);
+  expect(payload.items[0].cohort).toBe('P6_Standard');
+  const serialized = JSON.stringify(payload);
+  for (const forbidden of ['canonicalAnswer', 'acceptedEquivalents', 'correctOptionIds', 'evaluator', 'workedSolution', 'simulatedTutorNote', 'isCorrect']) {
+    expect(serialized).not.toContain(`"${forbidden}"`);
+  }
+});
+
+
 test.describe('workspace navigation smoke checks', () => {
   test('desktop: all four workspaces can be selected and render content', async ({ page }) => {
     const pageErrors = [];
