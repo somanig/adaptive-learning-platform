@@ -700,6 +700,22 @@ function multiplicationChoiceCandidates(question: DraftQuestion): Variant[] {
     (g: number, n: number, t: number) => 'Which multiplication sentence matches ' + g + ' groups with ' + n + ' in each group?',
     (g: number, n: number, t: number) => 'At the school fair, ' + g + ' baskets each hold ' + n + ' shells. Which multiplication sentence represents the total?',
     (g: number, n: number, t: number) => 'Recall the multiplication sentence for ' + g + ' groups of ' + n + '. Choose the matching equation.',
+    (g: number, n: number, t: number) => 'A teacher sets up ' + g + ' trays with ' + n + ' pencils on each tray. Which multiplication sentence shows the total?',
+    (g: number, n: number, t: number) => 'There are ' + g + ' equal rows of ' + n + ' chairs. Choose the equation for the total number of chairs.',
+    (g: number, n: number, t: number) => 'A shop has ' + g + ' packs with ' + n + ' erasers in each pack. Which multiplication fact gives the total?',
+    (g: number, n: number, t: number) => 'At a classroom activity, ' + g + ' teams each receive ' + n + ' cards. Which equation represents all the cards?',
+    (g: number, n: number, t: number) => 'A garden has ' + g + ' rows with ' + n + ' flowers in every row. Select the multiplication sentence.',
+    (g: number, n: number, t: number) => 'Which multiplication sentence represents ' + g + ' groups, each containing ' + n + ' objects?',
+    (g: number, n: number, t: number) => 'A pupil draws ' + g + ' circles with ' + n + ' dots in each. Which equation counts all the dots?',
+    (g: number, n: number, t: number) => 'There are ' + g + ' boxes. Each box holds ' + n + ' books. Choose the equation for the total.',
+    (g: number, n: number, t: number) => 'A class makes ' + g + ' bundles of ' + n + ' sticks. Which multiplication sentence checks the total?',
+    (g: number, n: number, t: number) => 'A display shows ' + g + ' groups of ' + n + ' counters. Select the matching multiplication fact.',
+    (g: number, n: number, t: number) => 'For a game, ' + g + ' players each collect ' + n + ' tokens. Which equation gives the total?',
+    (g: number, n: number, t: number) => 'A shelf has ' + g + ' rows with ' + n + ' toys in each row. Which multiplication sentence is correct?',
+    (g: number, n: number, t: number) => 'A teacher puts ' + n + ' blocks into each of ' + g + ' bags. Choose the multiplication sentence.',
+    (g: number, n: number, t: number) => 'Which equation shows the total number of objects in ' + g + ' equal groups of ' + n + '?',
+    (g: number, n: number, t: number) => 'A class arranges ' + g + ' tables with ' + n + ' pupils at each. Which multiplication fact represents the total?',
+    (g: number, n: number, t: number) => 'There are ' + g + ' packets containing ' + n + ' stickers each. Choose the equation for all the stickers.',
   ];
   const max = question.difficultyLevel <= 3 ? 5 : question.difficultyLevel <= 7 ? 7 : 10;
   for (let groups = 2; groups <= max; groups += 1) {
