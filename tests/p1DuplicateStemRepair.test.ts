@@ -70,7 +70,7 @@ test('deterministic P1 duplicate repair generates checked arithmetic variants fo
   verify(fixture({
     microTopicId: 'sg-math-p1-money', difficultyLevel: 4,
     prompt: 'A coin tray contains 10 20 50 5. Find the total amount in cents.',
-    answer: '85', workedSolution: 'Add the coin values: 10 + 20 + 50 + 5 = 85 cents.',
+  }), /Add the coin values: (?:\d+¢? \+ )+\d+¢? = \d+ cents\./);
     evaluator: { canonicalAnswer: '85' },
   }), /Add the coin values: (?:\d+ \+ )+\d+ = \d+ cents\./);
 
