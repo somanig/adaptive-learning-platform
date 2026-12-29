@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import test from 'node:test';
+import { createWorker, type D1Database, type D1Statement, type D1Result } from '../cloudflare/worker';
+import { makeP6Item } from '../server/services/p6DraftConversion';
+import { getP6ReviewCatalog } from '../server/services/p6CollaborativeReview';
+
+// Exercise the same SQL against SQLite. Cloudflare's local D1 is also checked by the pilot commands.
+function database() {
+  const sqlite = new DatabaseSync(':memory:');
+  sqlite.exec(readFileSync('cloudflare/migrations/0001_init.sql','utf8'));
+  class Statement implements D1Statement {
+    values: (string | number | null)[] = [];
+    constructor(readonly sql:string) {}
+    bind(...values:unknown[]) { this.values = values as (string | number | null)[]; return this; }
+    async first<T>() { return (sqlite.prepare(this.sql).get(...this.values) ?? null) as T|null; }
+    async all<T>():Promise<D1Result<T>> { return {results:sqlite.prepare(this.sql).all(...this.values) as T[], meta:{changes:0,rows_read:0,rows_written:0}}; }
+    async run():Promise<D1Result> { const r=sqlite.prepare(this.sql).run(...this.values);
+      return {results:[],meta:{changes:Number(r.changes),rows_read:0,rows_written:Number(r.changes)}}; }
+  }
+  const db:D1Database = { prepare:(sql) => new Statement(sql), async batch(statements) {
+    sqlite.exec('BEGIN'); try { const results:D1Result[]=[]; for (const s of statements) results.push(await s.run()); sqlite.exec('COMMIT'); return results; }
+    catch(e) { sqlite.exec('ROLLBACK'); throw e; }
+  }};
+  return {db,sqlite};
+}
+
+test('Cloudflare pilot enforces independent review, release and idempotent student results', async () => {
+  const {db,sqlite} = database();
+  try {
+    const source = getP6ReviewCatalog().values().next().value!;
+    const question=source.questions[1], evaluator=makeP6Item(question,source.objective).evaluator;
+    sqlite.prepare('INSERT INTO topics(id,objective_id,digest,objective_json,question_count) VALUES(?,?,?,?,1)')
+      .run('topic','objective','v1',JSON.stringify(source.objective));
+    sqlite.prepare(`INSERT INTO questions(id,topic_id,digest,ordinal,purpose,difficulty,public_json,private_json,review_json,valid,example)
+      VALUES(?, 'topic','v1',0,'guided_practice',1,?,?,?,1,0)`)
+      .run('question',JSON.stringify({questionId:'question',stem:'Synthetic question'}),JSON.stringify({evaluator}),JSON.stringify(question));
+    for (const [uid,role] of [['s1','student'],['s2','student'],['r1','reviewer'],['r2','reviewer'],['a','admin']])
+      sqlite.prepare('INSERT INTO users(uid,role) VALUES(?,?)').run(uid,role);
+    const worker=createWorker(async (token) => token), env={DB:db,FIREBASE_PROJECT_ID:'test'};
+    async function call(path:string, uid:string, body?:object) {
+      const response=await worker.fetch(new Request('https://pilot.test/api/'+path,{method:body?'POST':'GET',
+        headers:{Authorization:'Bearer '+uid,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})}),env);
+      return {status:response.status, data:await response.json() as any};
+    }
+    assert.equal((await call('topics','unknown')).status,403);
+    assert.deepEqual((await call('topics','s1')).data.topics,[]);
+    assert.equal((await call('next?topic=topic','s1')).data.question,null);
+    assert.equal((await call('review/topic?ordinal=0','s1')).status,403);
+    assert.equal((await call('release/topic','a',{digest:'v1'})).status,409);
+    for (const [dimension,uid] of [['curriculum','r1'],['mathematics','r2'],['hintSafety','r1']]) {
+      assert.equal((await call('review/topic/question',uid,{dimension,decision:'approve',note:'',digest:'v1'})).status,200);
+    }
+    assert.equal((await call('review/topic/question','r2',{dimension:'curriculum',decision:'approve',note:'',digest:'v1'})).status,409);
+    assert.equal((await call('release/topic','r1',{digest:'v1'})).status,403);
+    assert.equal((await call('release/topic','a',{digest:'v1'})).status,200);
+    const delivered=await call('next?topic=topic','s1');
+    assert.equal(delivered.data.question.questionId,'question');
+    assert.equal(JSON.stringify(delivered.data).includes('canonicalAnswer'),false);
+    const answer={questionId:'question',attemptId:'attempt1',answer:evaluator.canonicalAnswer,skipped:false};
+    const result=await call('answers','s1',answer); assert.equal(result.status,200); assert.equal(result.data.outcome,'correct');
+    assert.equal((await call('answers','s1',answer)).status,200);
+    assert.equal((await call('answers','s1',{...answer,skipped:true})).status,409);
+    assert.equal((await call('progress','s1')).data.progress[0].attempts,1);
+    assert.deepEqual((await call('progress','s2')).data.progress,[]);
+    assert.equal((await call('review/topic/question','r1',{dimension:'hintSafety',decision:'changes_requested',note:'Check hint',digest:'v1'})).status,200);
+    assert.equal((await call('next?topic=topic','s1')).data.question,null);
+    assert.equal((await call('answers','s1',{...answer,attemptId:'attempt2'})).status,404);
+    assert.equal((await call('release/topic','a',{digest:'v1'})).status,409);
+    assert.ok(Number(sqlite.prepare('SELECT count(*) AS n FROM review_events').get()?.n)>=5);
+  } finally { sqlite.close(); }
+});
