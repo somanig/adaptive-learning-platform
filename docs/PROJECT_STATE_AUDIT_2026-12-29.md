@@ -210,3 +210,9 @@ Automated post-apply checks:
 - 69 P1 question files plus the audit report are included in the PR branch. These are draft question-bank files, not live Firestore records and not yet merged to `main`.
 
 PR #84 remains open and unmerged pending fresh exact-head Cloud CI confirmation and final review. The separate P6 canonical-folder gap is unchanged: 6,400 legacy questions remain in eight legacy topic folders; all eight canonical folders are missing. No P6 data was changed.
+
+### P6 runtime publication verification — 29 December 2026
+
+A direct read of `server/data/generatedP6QuestionBank.public.json` on main confirms the P6 Standard runtime bank is already published: 6,400 records across eight canonical `microTopicId` values (800 per topic), 6,400 unique question IDs, 6,400 unique normalized learner-facing prompts, all `publicationStatus=published`, all active, zero requiring human review, and zero quarantined. Every record is P6 Standard / `P6_Standard`.
+
+The legacy-folder audit's `canonical_folders_missing_comparison_incomplete` status refers only to the source authoring directory layout. `scripts/generate-p6-question-bank.ts` deliberately reads legacy `p6-*` / `p6s-*` folders, maps their topic aliases to canonical `sg-math-p6-*` identifiers, and builds the canonical public runtime bank. Therefore the missing canonical source folders are a non-blocking organisation/migration debt, not a P6 student-availability blocker. Preserve the legacy source files; no need to duplicate or archive them merely to satisfy the folder audit.
