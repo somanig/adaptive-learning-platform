@@ -1,0 +1,900 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "p6f-average_l10",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-29",
+  "target": {
+    "microTopicId": "sg-math-p6f-average",
+    "internalDifficultyLevel": 10,
+    "studentFacingDifficulty": "Expert",
+    "questionsPerPurpose": 4,
+    "totalQuestions": 16,
+    "purposeCounts": {
+      "guided_practice": 4,
+      "independent_check": 4,
+      "transfer": 4,
+      "retention_check": 4
+    }
+  },
+  "researchBasis": {
+    "official": "P6 Foundation Statistics 1.1–1.2, p.50",
+    "researchUse": "Original draft mapped to the official topic catalogue. Independent review required."
+  },
+  "subtopicCoverage": [
+    {
+      "outcome": "Calculate mean average"
+    },
+    {
+      "outcome": "Find total from average and count"
+    },
+    {
+      "outcome": "Find missing values using average relationships"
+    }
+  ],
+  "questions": [
+    {
+      "microTopicId": "sg-math-p6f-average",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Average, total and number of data",
+      "officialTopicId": "moe25_p6f_stat_2",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1–1.2, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_average_l10_0_0",
+      "variantFamilyId": "vf_p6f_average_skill_0",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "The daily counts for three days are 149, 151 and 153. Find the average.",
+      "options": [],
+      "answer": "151",
+      "workedSolution": "Add the three values and divide by three.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "151",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-average",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Average, total and number of data",
+      "officialTopicId": "moe25_p6f_stat_2",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1–1.2, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_average_l10_0_1",
+      "variantFamilyId": "vf_p6f_average_skill_1",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "The average of four daily counts is 150. Find their total.",
+      "options": [],
+      "answer": "600",
+      "workedSolution": "Total = average × number of values = 600.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "600",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-average",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Average, total and number of data",
+      "officialTopicId": "moe25_p6f_stat_2",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1–1.2, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_average_l10_0_2",
+      "variantFamilyId": "vf_p6f_average_skill_2",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Five daily counts have average 151. Four values total 752. Find the missing value.",
+      "options": [],
+      "answer": "3",
+      "workedSolution": "The total is 755; subtract the four known values.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-average",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Average, total and number of data",
+      "officialTopicId": "moe25_p6f_stat_2",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1–1.2, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_average_l10_0_3",
+      "variantFamilyId": "vf_p6f_average_skill_3",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "The total of some daily counts is 912 and their average is 152. How many values are there?",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "Number of values = total ÷ average = 6.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-average",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Average, total and number of data",
+      "officialTopicId": "moe25_p6f_stat_2",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1–1.2, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_average_l10_1_0",
+      "variantFamilyId": "vf_p6f_average_skill_0",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "The daily counts for three days are 153, 155 and 157. Find the average.",
+      "options": [],
+      "answer": "155",
+      "workedSolution": "Add the three values and divide by three.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "155",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-average",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Average, total and number of data",
+      "officialTopicId": "moe25_p6f_stat_2",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1–1.2, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_average_l10_1_1",
+      "variantFamilyId": "vf_p6f_average_skill_1",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "The average of four daily counts is 154. Find their total.",
+      "options": [],
+      "answer": "616",
+      "workedSolution": "Total = average × number of values = 616.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "616",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-average",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Average, total and number of data",
+      "officialTopicId": "moe25_p6f_stat_2",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1–1.2, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_average_l10_1_2",
+      "variantFamilyId": "vf_p6f_average_skill_2",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Five daily counts have average 155. Four values total 772. Find the missing value.",
+      "options": [],
+      "answer": "3",
+      "workedSolution": "The total is 775; subtract the four known values.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-average",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Average, total and number of data",
+      "officialTopicId": "moe25_p6f_stat_2",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1–1.2, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_average_l10_1_3",
+      "variantFamilyId": "vf_p6f_average_skill_3",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "The total of some daily counts is 936 and their average is 156. How many values are there?",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "Number of values = total ÷ average = 6.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-average",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Average, total and number of data",
+      "officialTopicId": "moe25_p6f_stat_2",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1–1.2, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_average_l10_2_0",
+      "variantFamilyId": "vf_p6f_average_skill_0",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "The daily counts for three days are 157, 159 and 161. Find the average.",
+      "options": [],
+      "answer": "159",
+      "workedSolution": "Add the three values and divide by three.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "159",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-average",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Average, total and number of data",
+      "officialTopicId": "moe25_p6f_stat_2",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1–1.2, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_average_l10_2_1",
+      "variantFamilyId": "vf_p6f_average_skill_1",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "The average of four daily counts is 158. Find their total.",
+      "options": [],
+      "answer": "632",
+      "workedSolution": "Total = average × number of values = 632.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "632",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-average",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Average, total and number of data",
+      "officialTopicId": "moe25_p6f_stat_2",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1–1.2, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_average_l10_2_2",
+      "variantFamilyId": "vf_p6f_average_skill_2",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Five daily counts have average 159. Four values total 792. Find the missing value.",
+      "options": [],
+      "answer": "3",
+      "workedSolution": "The total is 795; subtract the four known values.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-average",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Average, total and number of data",
+      "officialTopicId": "moe25_p6f_stat_2",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1–1.2, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_average_l10_2_3",
+      "variantFamilyId": "vf_p6f_average_skill_3",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "The total of some daily counts is 960 and their average is 160. How many values are there?",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "Number of values = total ÷ average = 6.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-average",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Average, total and number of data",
+      "officialTopicId": "moe25_p6f_stat_2",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1–1.2, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_average_l10_3_0",
+      "variantFamilyId": "vf_p6f_average_skill_0",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "The daily counts for three days are 161, 163 and 165. Find the average.",
+      "options": [],
+      "answer": "163",
+      "workedSolution": "Add the three values and divide by three.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "163",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-average",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Average, total and number of data",
+      "officialTopicId": "moe25_p6f_stat_2",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1–1.2, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_average_l10_3_1",
+      "variantFamilyId": "vf_p6f_average_skill_1",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "The average of four daily counts is 162. Find their total.",
+      "options": [],
+      "answer": "648",
+      "workedSolution": "Total = average × number of values = 648.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "648",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-average",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Average, total and number of data",
+      "officialTopicId": "moe25_p6f_stat_2",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1–1.2, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_average_l10_3_2",
+      "variantFamilyId": "vf_p6f_average_skill_2",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Five daily counts have average 163. Four values total 812. Find the missing value.",
+      "options": [],
+      "answer": "3",
+      "workedSolution": "The total is 815; subtract the four known values.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-average",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Statistics",
+      "parentTopic": "Average of a Set of Data",
+      "microTopicTitle": "Average, total and number of data",
+      "officialTopicId": "moe25_p6f_stat_2",
+      "officialSyllabusRef": "P6 Foundation Statistics 1.1–1.2, p.50",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_average_l10_3_3",
+      "variantFamilyId": "vf_p6f_average_skill_3",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "The total of some daily counts is 984 and their average is 164. How many values are there?",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "Number of values = total ÷ average = 6.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the total, the number of values and the average.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Average of a Set of Data",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}

@@ -1,0 +1,900 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "p6f-frac-divide_l1",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-29",
+  "target": {
+    "microTopicId": "sg-math-p6f-frac-divide",
+    "internalDifficultyLevel": 1,
+    "studentFacingDifficulty": "Basic",
+    "questionsPerPurpose": 4,
+    "totalQuestions": 16,
+    "purposeCounts": {
+      "guided_practice": 4,
+      "independent_check": 4,
+      "transfer": 4,
+      "retention_check": 4
+    }
+  },
+  "researchBasis": {
+    "official": "P6 Foundation Fractions 2.1–2.2, p.49",
+    "researchUse": "Original draft mapped to the official topic catalogue. Independent review required."
+  },
+  "subtopicCoverage": [
+    {
+      "outcome": "Divide a proper fraction by a whole number"
+    },
+    {
+      "outcome": "Divide a whole number or proper fraction by a proper fraction"
+    },
+    {
+      "outcome": "Check results with multiplication"
+    }
+  ],
+  "questions": [
+    {
+      "microTopicId": "sg-math-p6f-frac-divide",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Four Operations",
+      "microTopicTitle": "Dividing fractions by whole numbers and fractions",
+      "officialTopicId": "moe25_p6f_frac_2",
+      "officialSyllabusRef": "P6 Foundation Fractions 2.1–2.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 1 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_divide_l01_0_0",
+      "variantFamilyId": "vf_p6f_frac_divide_skill_0",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Calculate 2/4 ÷ 2. Give a decimal.",
+      "options": [],
+      "answer": "0.25",
+      "workedSolution": "Divide by two by multiplying by one half: 0.25.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "For division by a fraction, multiply by its reciprocal.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "0.25",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Four Operations",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-divide",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Four Operations",
+      "microTopicTitle": "Dividing fractions by whole numbers and fractions",
+      "officialTopicId": "moe25_p6f_frac_2",
+      "officialSyllabusRef": "P6 Foundation Fractions 2.1–2.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 1 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_divide_l01_0_1",
+      "variantFamilyId": "vf_p6f_frac_divide_skill_1",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Calculate 3 ÷ 1/2.",
+      "options": [],
+      "answer": "6",
+      "workedSolution": "Multiply by the reciprocal of one half: 6.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "For division by a fraction, multiply by its reciprocal.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Four Operations",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-divide",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Four Operations",
+      "microTopicTitle": "Dividing fractions by whole numbers and fractions",
+      "officialTopicId": "moe25_p6f_frac_2",
+      "officialSyllabusRef": "P6 Foundation Fractions 2.1–2.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 1 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_divide_l01_0_2",
+      "variantFamilyId": "vf_p6f_frac_divide_skill_2",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "How many half-litre portions are in 4/8 litres? Give a decimal.",
+      "options": [],
+      "answer": "1",
+      "workedSolution": "Multiply the given fraction by two to get 1.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "For division by a fraction, multiply by its reciprocal.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "1",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Four Operations",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-divide",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Four Operations",
+      "microTopicTitle": "Dividing fractions by whole numbers and fractions",
+      "officialTopicId": "moe25_p6f_frac_2",
+      "officialSyllabusRef": "P6 Foundation Fractions 2.1–2.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 1 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_divide_l01_0_3",
+      "variantFamilyId": "vf_p6f_frac_divide_skill_3",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Calculate 5/8 ÷ 1/4. Give a decimal.",
+      "options": [],
+      "answer": "2.5",
+      "workedSolution": "Multiply the given fraction by four to get 2.5.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "For division by a fraction, multiply by its reciprocal.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2.5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Four Operations",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-divide",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Four Operations",
+      "microTopicTitle": "Dividing fractions by whole numbers and fractions",
+      "officialTopicId": "moe25_p6f_frac_2",
+      "officialSyllabusRef": "P6 Foundation Fractions 2.1–2.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 1 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_divide_l01_1_0",
+      "variantFamilyId": "vf_p6f_frac_divide_skill_0",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Calculate 6/8 ÷ 2. Give a decimal.",
+      "options": [],
+      "answer": "0.375",
+      "workedSolution": "Divide by two by multiplying by one half: 0.375.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "For division by a fraction, multiply by its reciprocal.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "0.375",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Four Operations",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-divide",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Four Operations",
+      "microTopicTitle": "Dividing fractions by whole numbers and fractions",
+      "officialTopicId": "moe25_p6f_frac_2",
+      "officialSyllabusRef": "P6 Foundation Fractions 2.1–2.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 1 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_divide_l01_1_1",
+      "variantFamilyId": "vf_p6f_frac_divide_skill_1",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Calculate 7 ÷ 1/2.",
+      "options": [],
+      "answer": "14",
+      "workedSolution": "Multiply by the reciprocal of one half: 14.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "For division by a fraction, multiply by its reciprocal.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "14",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Four Operations",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-divide",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Four Operations",
+      "microTopicTitle": "Dividing fractions by whole numbers and fractions",
+      "officialTopicId": "moe25_p6f_frac_2",
+      "officialSyllabusRef": "P6 Foundation Fractions 2.1–2.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 1 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_divide_l01_1_2",
+      "variantFamilyId": "vf_p6f_frac_divide_skill_2",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "How many half-litre portions are in 8/16 litres? Give a decimal.",
+      "options": [],
+      "answer": "1",
+      "workedSolution": "Multiply the given fraction by two to get 1.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "For division by a fraction, multiply by its reciprocal.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "1",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Four Operations",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-divide",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Four Operations",
+      "microTopicTitle": "Dividing fractions by whole numbers and fractions",
+      "officialTopicId": "moe25_p6f_frac_2",
+      "officialSyllabusRef": "P6 Foundation Fractions 2.1–2.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 1 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_divide_l01_1_3",
+      "variantFamilyId": "vf_p6f_frac_divide_skill_3",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Calculate 9/16 ÷ 1/4. Give a decimal.",
+      "options": [],
+      "answer": "2.25",
+      "workedSolution": "Multiply the given fraction by four to get 2.25.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "For division by a fraction, multiply by its reciprocal.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2.25",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Four Operations",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-divide",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Four Operations",
+      "microTopicTitle": "Dividing fractions by whole numbers and fractions",
+      "officialTopicId": "moe25_p6f_frac_2",
+      "officialSyllabusRef": "P6 Foundation Fractions 2.1–2.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 1 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_divide_l01_2_0",
+      "variantFamilyId": "vf_p6f_frac_divide_skill_0",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Calculate 10/16 ÷ 2. Give a decimal.",
+      "options": [],
+      "answer": "0.3125",
+      "workedSolution": "Divide by two by multiplying by one half: 0.3125.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "For division by a fraction, multiply by its reciprocal.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "0.3125",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Four Operations",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-divide",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Four Operations",
+      "microTopicTitle": "Dividing fractions by whole numbers and fractions",
+      "officialTopicId": "moe25_p6f_frac_2",
+      "officialSyllabusRef": "P6 Foundation Fractions 2.1–2.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 1 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_divide_l01_2_1",
+      "variantFamilyId": "vf_p6f_frac_divide_skill_1",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Calculate 11 ÷ 1/2.",
+      "options": [],
+      "answer": "22",
+      "workedSolution": "Multiply by the reciprocal of one half: 22.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "For division by a fraction, multiply by its reciprocal.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "22",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Four Operations",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-divide",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Four Operations",
+      "microTopicTitle": "Dividing fractions by whole numbers and fractions",
+      "officialTopicId": "moe25_p6f_frac_2",
+      "officialSyllabusRef": "P6 Foundation Fractions 2.1–2.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 1 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_divide_l01_2_2",
+      "variantFamilyId": "vf_p6f_frac_divide_skill_2",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "How many half-litre portions are in 12/16 litres? Give a decimal.",
+      "options": [],
+      "answer": "1.5",
+      "workedSolution": "Multiply the given fraction by two to get 1.5.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "For division by a fraction, multiply by its reciprocal.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "1.5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Four Operations",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-divide",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Four Operations",
+      "microTopicTitle": "Dividing fractions by whole numbers and fractions",
+      "officialTopicId": "moe25_p6f_frac_2",
+      "officialSyllabusRef": "P6 Foundation Fractions 2.1–2.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 1 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_divide_l01_2_3",
+      "variantFamilyId": "vf_p6f_frac_divide_skill_3",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Calculate 13/16 ÷ 1/4. Give a decimal.",
+      "options": [],
+      "answer": "3.25",
+      "workedSolution": "Multiply the given fraction by four to get 3.25.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "For division by a fraction, multiply by its reciprocal.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3.25",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Four Operations",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-divide",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Four Operations",
+      "microTopicTitle": "Dividing fractions by whole numbers and fractions",
+      "officialTopicId": "moe25_p6f_frac_2",
+      "officialSyllabusRef": "P6 Foundation Fractions 2.1–2.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 1 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_divide_l01_3_0",
+      "variantFamilyId": "vf_p6f_frac_divide_skill_0",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Calculate 14/16 ÷ 2. Give a decimal.",
+      "options": [],
+      "answer": "0.4375",
+      "workedSolution": "Divide by two by multiplying by one half: 0.4375.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "For division by a fraction, multiply by its reciprocal.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "0.4375",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Four Operations",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-divide",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Four Operations",
+      "microTopicTitle": "Dividing fractions by whole numbers and fractions",
+      "officialTopicId": "moe25_p6f_frac_2",
+      "officialSyllabusRef": "P6 Foundation Fractions 2.1–2.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 1 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_divide_l01_3_1",
+      "variantFamilyId": "vf_p6f_frac_divide_skill_1",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Calculate 15 ÷ 1/2.",
+      "options": [],
+      "answer": "30",
+      "workedSolution": "Multiply by the reciprocal of one half: 30.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "For division by a fraction, multiply by its reciprocal.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "30",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Four Operations",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-divide",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Four Operations",
+      "microTopicTitle": "Dividing fractions by whole numbers and fractions",
+      "officialTopicId": "moe25_p6f_frac_2",
+      "officialSyllabusRef": "P6 Foundation Fractions 2.1–2.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 1 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_divide_l01_3_2",
+      "variantFamilyId": "vf_p6f_frac_divide_skill_2",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "How many half-litre portions are in 16/32 litres? Give a decimal.",
+      "options": [],
+      "answer": "1",
+      "workedSolution": "Multiply the given fraction by two to get 1.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "For division by a fraction, multiply by its reciprocal.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "1",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Four Operations",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-divide",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Four Operations",
+      "microTopicTitle": "Dividing fractions by whole numbers and fractions",
+      "officialTopicId": "moe25_p6f_frac_2",
+      "officialSyllabusRef": "P6 Foundation Fractions 2.1–2.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 1,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "Provisional level 1 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_divide_l01_3_3",
+      "variantFamilyId": "vf_p6f_frac_divide_skill_3",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Calculate 17/32 ÷ 1/4. Give a decimal.",
+      "options": [],
+      "answer": "2.125",
+      "workedSolution": "Multiply the given fraction by four to get 2.125.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "For division by a fraction, multiply by its reciprocal.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2.125",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Four Operations",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 1,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 1
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}

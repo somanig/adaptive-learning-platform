@@ -1,0 +1,900 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "p6f-frac-div_l7",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-29",
+  "target": {
+    "microTopicId": "sg-math-p6f-frac-div",
+    "internalDifficultyLevel": 7,
+    "studentFacingDifficulty": "Medium",
+    "questionsPerPurpose": 4,
+    "totalQuestions": 16,
+    "purposeCounts": {
+      "guided_practice": 4,
+      "independent_check": 4,
+      "transfer": 4,
+      "retention_check": 4
+    }
+  },
+  "researchBasis": {
+    "official": "P6 Foundation Fractions 1.1–1.2, p.49",
+    "researchUse": "Original draft mapped to the official topic catalogue. Independent review required."
+  },
+  "subtopicCoverage": [
+    {
+      "outcome": "Express whole-number division as a fraction"
+    },
+    {
+      "outcome": "Convert fractions to decimals"
+    },
+    {
+      "outcome": "Interpret fractional quotients"
+    }
+  ],
+  "questions": [
+    {
+      "microTopicId": "sg-math-p6f-frac-div",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Fraction and Division",
+      "microTopicTitle": "Division as a fraction and fraction-decimal conversion",
+      "officialTopicId": "moe25_p6f_frac_1",
+      "officialSyllabusRef": "P6 Foundation Fractions 1.1–1.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_div_l07_0_0",
+      "variantFamilyId": "vf_p6f_frac_div_skill_0",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Express 98 ÷ 2 as a decimal.",
+      "options": [],
+      "answer": "49",
+      "workedSolution": "Divide the dividend by the divisor to get 49.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A fraction represents the numerator divided by the denominator.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "49",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Fraction and Division",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-div",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Fraction and Division",
+      "microTopicTitle": "Division as a fraction and fraction-decimal conversion",
+      "officialTopicId": "moe25_p6f_frac_1",
+      "officialSyllabusRef": "P6 Foundation Fractions 1.1–1.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_div_l07_0_1",
+      "variantFamilyId": "vf_p6f_frac_div_skill_1",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Write 99 ÷ 4 as a decimal.",
+      "options": [],
+      "answer": "24.75",
+      "workedSolution": "Divide 99 by 4 to obtain 24.75.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A fraction represents the numerator divided by the denominator.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "24.75",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Fraction and Division",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-div",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Fraction and Division",
+      "microTopicTitle": "Division as a fraction and fraction-decimal conversion",
+      "officialTopicId": "moe25_p6f_frac_1",
+      "officialSyllabusRef": "P6 Foundation Fractions 1.1–1.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_div_l07_0_2",
+      "variantFamilyId": "vf_p6f_frac_div_skill_2",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A rope of length 100 m is shared equally among 5 people. Find each share in metres as a decimal.",
+      "options": [],
+      "answer": "20",
+      "workedSolution": "Divide the total length by the number of people: 100 ÷ 5 = 20.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A fraction represents the numerator divided by the denominator.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "20",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Fraction and Division",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-div",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Fraction and Division",
+      "microTopicTitle": "Division as a fraction and fraction-decimal conversion",
+      "officialTopicId": "moe25_p6f_frac_1",
+      "officialSyllabusRef": "P6 Foundation Fractions 1.1–1.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_div_l07_0_3",
+      "variantFamilyId": "vf_p6f_frac_div_skill_3",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Convert the fraction 101/8 to a decimal.",
+      "options": [],
+      "answer": "12.625",
+      "workedSolution": "Divide the numerator by the denominator to get 12.625.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A fraction represents the numerator divided by the denominator.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "12.625",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Fraction and Division",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-div",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Fraction and Division",
+      "microTopicTitle": "Division as a fraction and fraction-decimal conversion",
+      "officialTopicId": "moe25_p6f_frac_1",
+      "officialSyllabusRef": "P6 Foundation Fractions 1.1–1.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_div_l07_1_0",
+      "variantFamilyId": "vf_p6f_frac_div_skill_0",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Express 102 ÷ 2 as a decimal.",
+      "options": [],
+      "answer": "51",
+      "workedSolution": "Divide the dividend by the divisor to get 51.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A fraction represents the numerator divided by the denominator.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "51",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Fraction and Division",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-div",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Fraction and Division",
+      "microTopicTitle": "Division as a fraction and fraction-decimal conversion",
+      "officialTopicId": "moe25_p6f_frac_1",
+      "officialSyllabusRef": "P6 Foundation Fractions 1.1–1.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_div_l07_1_1",
+      "variantFamilyId": "vf_p6f_frac_div_skill_1",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write 103 ÷ 4 as a decimal.",
+      "options": [],
+      "answer": "25.75",
+      "workedSolution": "Divide 103 by 4 to obtain 25.75.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A fraction represents the numerator divided by the denominator.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "25.75",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Fraction and Division",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-div",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Fraction and Division",
+      "microTopicTitle": "Division as a fraction and fraction-decimal conversion",
+      "officialTopicId": "moe25_p6f_frac_1",
+      "officialSyllabusRef": "P6 Foundation Fractions 1.1–1.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_div_l07_1_2",
+      "variantFamilyId": "vf_p6f_frac_div_skill_2",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A rope of length 104 m is shared equally among 5 people. Find each share in metres as a decimal.",
+      "options": [],
+      "answer": "20.8",
+      "workedSolution": "Divide the total length by the number of people: 104 ÷ 5 = 20.8.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A fraction represents the numerator divided by the denominator.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "20.8",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Fraction and Division",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-div",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Fraction and Division",
+      "microTopicTitle": "Division as a fraction and fraction-decimal conversion",
+      "officialTopicId": "moe25_p6f_frac_1",
+      "officialSyllabusRef": "P6 Foundation Fractions 1.1–1.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_div_l07_1_3",
+      "variantFamilyId": "vf_p6f_frac_div_skill_3",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Convert the fraction 105/8 to a decimal.",
+      "options": [],
+      "answer": "13.125",
+      "workedSolution": "Divide the numerator by the denominator to get 13.125.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A fraction represents the numerator divided by the denominator.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "13.125",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Fraction and Division",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-div",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Fraction and Division",
+      "microTopicTitle": "Division as a fraction and fraction-decimal conversion",
+      "officialTopicId": "moe25_p6f_frac_1",
+      "officialSyllabusRef": "P6 Foundation Fractions 1.1–1.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_div_l07_2_0",
+      "variantFamilyId": "vf_p6f_frac_div_skill_0",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Express 106 ÷ 2 as a decimal.",
+      "options": [],
+      "answer": "53",
+      "workedSolution": "Divide the dividend by the divisor to get 53.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A fraction represents the numerator divided by the denominator.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "53",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Fraction and Division",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-div",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Fraction and Division",
+      "microTopicTitle": "Division as a fraction and fraction-decimal conversion",
+      "officialTopicId": "moe25_p6f_frac_1",
+      "officialSyllabusRef": "P6 Foundation Fractions 1.1–1.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_div_l07_2_1",
+      "variantFamilyId": "vf_p6f_frac_div_skill_1",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Write 107 ÷ 4 as a decimal.",
+      "options": [],
+      "answer": "26.75",
+      "workedSolution": "Divide 107 by 4 to obtain 26.75.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A fraction represents the numerator divided by the denominator.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "26.75",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Fraction and Division",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-div",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Fraction and Division",
+      "microTopicTitle": "Division as a fraction and fraction-decimal conversion",
+      "officialTopicId": "moe25_p6f_frac_1",
+      "officialSyllabusRef": "P6 Foundation Fractions 1.1–1.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_div_l07_2_2",
+      "variantFamilyId": "vf_p6f_frac_div_skill_2",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A rope of length 108 m is shared equally among 5 people. Find each share in metres as a decimal.",
+      "options": [],
+      "answer": "21.6",
+      "workedSolution": "Divide the total length by the number of people: 108 ÷ 5 = 21.6.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A fraction represents the numerator divided by the denominator.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "21.6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Fraction and Division",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-div",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Fraction and Division",
+      "microTopicTitle": "Division as a fraction and fraction-decimal conversion",
+      "officialTopicId": "moe25_p6f_frac_1",
+      "officialSyllabusRef": "P6 Foundation Fractions 1.1–1.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_div_l07_2_3",
+      "variantFamilyId": "vf_p6f_frac_div_skill_3",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Convert the fraction 109/8 to a decimal.",
+      "options": [],
+      "answer": "13.625",
+      "workedSolution": "Divide the numerator by the denominator to get 13.625.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A fraction represents the numerator divided by the denominator.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "13.625",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Fraction and Division",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-div",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Fraction and Division",
+      "microTopicTitle": "Division as a fraction and fraction-decimal conversion",
+      "officialTopicId": "moe25_p6f_frac_1",
+      "officialSyllabusRef": "P6 Foundation Fractions 1.1–1.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_div_l07_3_0",
+      "variantFamilyId": "vf_p6f_frac_div_skill_0",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Express 110 ÷ 2 as a decimal.",
+      "options": [],
+      "answer": "55",
+      "workedSolution": "Divide the dividend by the divisor to get 55.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A fraction represents the numerator divided by the denominator.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "55",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Fraction and Division",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-div",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Fraction and Division",
+      "microTopicTitle": "Division as a fraction and fraction-decimal conversion",
+      "officialTopicId": "moe25_p6f_frac_1",
+      "officialSyllabusRef": "P6 Foundation Fractions 1.1–1.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_div_l07_3_1",
+      "variantFamilyId": "vf_p6f_frac_div_skill_1",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Write 111 ÷ 4 as a decimal.",
+      "options": [],
+      "answer": "27.75",
+      "workedSolution": "Divide 111 by 4 to obtain 27.75.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A fraction represents the numerator divided by the denominator.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "27.75",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Fraction and Division",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-div",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Fraction and Division",
+      "microTopicTitle": "Division as a fraction and fraction-decimal conversion",
+      "officialTopicId": "moe25_p6f_frac_1",
+      "officialSyllabusRef": "P6 Foundation Fractions 1.1–1.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_div_l07_3_2",
+      "variantFamilyId": "vf_p6f_frac_div_skill_2",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A rope of length 112 m is shared equally among 5 people. Find each share in metres as a decimal.",
+      "options": [],
+      "answer": "22.4",
+      "workedSolution": "Divide the total length by the number of people: 112 ÷ 5 = 22.4.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A fraction represents the numerator divided by the denominator.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "22.4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Fraction and Division",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-frac-div",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Fraction and Division",
+      "microTopicTitle": "Division as a fraction and fraction-decimal conversion",
+      "officialTopicId": "moe25_p6f_frac_1",
+      "officialSyllabusRef": "P6 Foundation Fractions 1.1–1.2, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_frac_div_l07_3_3",
+      "variantFamilyId": "vf_p6f_frac_div_skill_3",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Convert the fraction 113/8 to a decimal.",
+      "options": [],
+      "answer": "14.125",
+      "workedSolution": "Divide the numerator by the denominator to get 14.125.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "A fraction represents the numerator divided by the denominator.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "14.125",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Fraction and Division",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}

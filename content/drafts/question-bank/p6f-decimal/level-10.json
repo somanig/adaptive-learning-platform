@@ -1,0 +1,900 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "p6f-decimal_l10",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-29",
+  "target": {
+    "microTopicId": "sg-math-p6f-decimal",
+    "internalDifficultyLevel": 10,
+    "studentFacingDifficulty": "Expert",
+    "questionsPerPurpose": 4,
+    "totalQuestions": 16,
+    "purposeCounts": {
+      "guided_practice": 4,
+      "independent_check": 4,
+      "transfer": 4,
+      "retention_check": 4
+    }
+  },
+  "researchBasis": {
+    "official": "P6 Foundation Decimals 1.1–1.3, p.49",
+    "researchUse": "Original draft mapped to the official topic catalogue. Independent review required."
+  },
+  "subtopicCoverage": [
+    {
+      "outcome": "Multiply and divide decimals"
+    },
+    {
+      "outcome": "Express whole-number division as a decimal"
+    },
+    {
+      "outcome": "Round to a specified accuracy"
+    }
+  ],
+  "questions": [
+    {
+      "microTopicId": "sg-math-p6f-decimal",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Decimal multiplication, division and rounding",
+      "officialTopicId": "moe25_p6f_dec_1",
+      "officialSyllabusRef": "P6 Foundation Decimals 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_decimal_l10_0_0",
+      "variantFamilyId": "vf_p6f_decimal_skill_0",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Calculate 15.5 × 3.",
+      "options": [],
+      "answer": "46.5",
+      "workedSolution": "Multiply 15.5 by 3 to obtain 46.5.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use place value to choose the operation or rounding digit.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "46.5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Multiplication and Division",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-decimal",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Decimal multiplication, division and rounding",
+      "officialTopicId": "moe25_p6f_dec_1",
+      "officialSyllabusRef": "P6 Foundation Decimals 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_decimal_l10_0_1",
+      "variantFamilyId": "vf_p6f_decimal_skill_1",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Calculate 156 ÷ 10.",
+      "options": [],
+      "answer": "15.6",
+      "workedSolution": "Dividing by ten gives 15.6.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use place value to choose the operation or rounding digit.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "15.6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Multiplication and Division",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-decimal",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Decimal multiplication, division and rounding",
+      "officialTopicId": "moe25_p6f_dec_1",
+      "officialSyllabusRef": "P6 Foundation Decimals 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_decimal_l10_0_2",
+      "variantFamilyId": "vf_p6f_decimal_skill_2",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Round 2.47 to one decimal place.",
+      "options": [],
+      "answer": "2.5",
+      "workedSolution": "Inspect the hundredths digit to round to the nearest tenth.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use place value to choose the operation or rounding digit.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2.5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Multiplication and Division",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-decimal",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Decimal multiplication, division and rounding",
+      "officialTopicId": "moe25_p6f_dec_1",
+      "officialSyllabusRef": "P6 Foundation Decimals 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_decimal_l10_0_3",
+      "variantFamilyId": "vf_p6f_decimal_skill_3",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Calculate 31.6 ÷ 2.",
+      "options": [],
+      "answer": "15.8",
+      "workedSolution": "Halve the dividend to obtain 15.8.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use place value to choose the operation or rounding digit.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "15.8",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Multiplication and Division",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-decimal",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Decimal multiplication, division and rounding",
+      "officialTopicId": "moe25_p6f_dec_1",
+      "officialSyllabusRef": "P6 Foundation Decimals 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_decimal_l10_1_0",
+      "variantFamilyId": "vf_p6f_decimal_skill_0",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Calculate 15.9 × 3.",
+      "options": [],
+      "answer": "47.7",
+      "workedSolution": "Multiply 15.9 by 3 to obtain 47.7.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use place value to choose the operation or rounding digit.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "47.7",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Multiplication and Division",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-decimal",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Decimal multiplication, division and rounding",
+      "officialTopicId": "moe25_p6f_dec_1",
+      "officialSyllabusRef": "P6 Foundation Decimals 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_decimal_l10_1_1",
+      "variantFamilyId": "vf_p6f_decimal_skill_1",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Calculate 160 ÷ 10.",
+      "options": [],
+      "answer": "16",
+      "workedSolution": "Dividing by ten gives 16.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use place value to choose the operation or rounding digit.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "16",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Multiplication and Division",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-decimal",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Decimal multiplication, division and rounding",
+      "officialTopicId": "moe25_p6f_dec_1",
+      "officialSyllabusRef": "P6 Foundation Decimals 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_decimal_l10_1_2",
+      "variantFamilyId": "vf_p6f_decimal_skill_2",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Round 2.51 to one decimal place.",
+      "options": [],
+      "answer": "2.5",
+      "workedSolution": "Inspect the hundredths digit to round to the nearest tenth.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use place value to choose the operation or rounding digit.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2.5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Multiplication and Division",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-decimal",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Decimal multiplication, division and rounding",
+      "officialTopicId": "moe25_p6f_dec_1",
+      "officialSyllabusRef": "P6 Foundation Decimals 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_decimal_l10_1_3",
+      "variantFamilyId": "vf_p6f_decimal_skill_3",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Calculate 32.4 ÷ 2.",
+      "options": [],
+      "answer": "16.2",
+      "workedSolution": "Halve the dividend to obtain 16.2.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use place value to choose the operation or rounding digit.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "16.2",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Multiplication and Division",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-decimal",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Decimal multiplication, division and rounding",
+      "officialTopicId": "moe25_p6f_dec_1",
+      "officialSyllabusRef": "P6 Foundation Decimals 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_decimal_l10_2_0",
+      "variantFamilyId": "vf_p6f_decimal_skill_0",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Calculate 16.3 × 3.",
+      "options": [],
+      "answer": "48.9",
+      "workedSolution": "Multiply 16.3 by 3 to obtain 48.9.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use place value to choose the operation or rounding digit.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "48.9",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Multiplication and Division",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-decimal",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Decimal multiplication, division and rounding",
+      "officialTopicId": "moe25_p6f_dec_1",
+      "officialSyllabusRef": "P6 Foundation Decimals 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_decimal_l10_2_1",
+      "variantFamilyId": "vf_p6f_decimal_skill_1",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Calculate 164 ÷ 10.",
+      "options": [],
+      "answer": "16.4",
+      "workedSolution": "Dividing by ten gives 16.4.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use place value to choose the operation or rounding digit.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "16.4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Multiplication and Division",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-decimal",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Decimal multiplication, division and rounding",
+      "officialTopicId": "moe25_p6f_dec_1",
+      "officialSyllabusRef": "P6 Foundation Decimals 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_decimal_l10_2_2",
+      "variantFamilyId": "vf_p6f_decimal_skill_2",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Round 2.55 to one decimal place.",
+      "options": [],
+      "answer": "2.6",
+      "workedSolution": "Inspect the hundredths digit to round to the nearest tenth.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use place value to choose the operation or rounding digit.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2.6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Multiplication and Division",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-decimal",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Decimal multiplication, division and rounding",
+      "officialTopicId": "moe25_p6f_dec_1",
+      "officialSyllabusRef": "P6 Foundation Decimals 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_decimal_l10_2_3",
+      "variantFamilyId": "vf_p6f_decimal_skill_3",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Calculate 33.2 ÷ 2.",
+      "options": [],
+      "answer": "16.6",
+      "workedSolution": "Halve the dividend to obtain 16.6.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use place value to choose the operation or rounding digit.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "16.6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Multiplication and Division",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-decimal",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Decimal multiplication, division and rounding",
+      "officialTopicId": "moe25_p6f_dec_1",
+      "officialSyllabusRef": "P6 Foundation Decimals 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_decimal_l10_3_0",
+      "variantFamilyId": "vf_p6f_decimal_skill_0",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Calculate 16.7 × 3.",
+      "options": [],
+      "answer": "50.1",
+      "workedSolution": "Multiply 16.7 by 3 to obtain 50.1.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use place value to choose the operation or rounding digit.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "50.1",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Multiplication and Division",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-decimal",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Decimal multiplication, division and rounding",
+      "officialTopicId": "moe25_p6f_dec_1",
+      "officialSyllabusRef": "P6 Foundation Decimals 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_decimal_l10_3_1",
+      "variantFamilyId": "vf_p6f_decimal_skill_1",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Calculate 168 ÷ 10.",
+      "options": [],
+      "answer": "16.8",
+      "workedSolution": "Dividing by ten gives 16.8.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use place value to choose the operation or rounding digit.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "16.8",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Multiplication and Division",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-decimal",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Decimal multiplication, division and rounding",
+      "officialTopicId": "moe25_p6f_dec_1",
+      "officialSyllabusRef": "P6 Foundation Decimals 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_decimal_l10_3_2",
+      "variantFamilyId": "vf_p6f_decimal_skill_2",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Round 2.59 to one decimal place.",
+      "options": [],
+      "answer": "2.6",
+      "workedSolution": "Inspect the hundredths digit to round to the nearest tenth.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use place value to choose the operation or rounding digit.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2.6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Multiplication and Division",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-decimal",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Multiplication and Division",
+      "microTopicTitle": "Decimal multiplication, division and rounding",
+      "officialTopicId": "moe25_p6f_dec_1",
+      "officialSyllabusRef": "P6 Foundation Decimals 1.1–1.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_decimal_l10_3_3",
+      "variantFamilyId": "vf_p6f_decimal_skill_3",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Calculate 34.0 ÷ 2.",
+      "options": [],
+      "answer": "17",
+      "workedSolution": "Halve the dividend to obtain 17.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use place value to choose the operation or rounding digit.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "17",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Multiplication and Division",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}

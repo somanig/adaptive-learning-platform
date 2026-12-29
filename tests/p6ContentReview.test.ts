@@ -12,7 +12,8 @@ test('unchanged preview is reproducible but never counts as independent approval
   assert.ok(Object.keys(manifest.technicalPreview).length > 0);
   for (const [id, digest] of Object.entries(digests)) {
     const decision = p6ReviewDecision(id, digest, manifest);
-    assert.ok(decision === 'technical_preview' || decision === 'approved');
+    assert.ok(decision === 'technical_preview' || decision === 'approved' ||
+      (decision === 'blocked' && !manifest.technicalPreview[id] && !manifest.approvals[id]));
     assert.equal(p6ReviewDecision(id, digest + 'changed', manifest), 'blocked');
   }
 });

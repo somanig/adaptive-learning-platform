@@ -248,7 +248,8 @@ function makeItem(q: DraftQuestion, objective: LearningObjective): PracticeItem 
 const reviewManifest = readP6ReviewManifest();
 const sourceDigests = readP6SourceDigests(root);
 for (const [topicId, digest] of Object.entries(sourceDigests)) {
-  if (p6ReviewDecision(topicId, digest, reviewManifest) === 'blocked') {
+  if (p6ReviewDecision(topicId, digest, reviewManifest) === 'blocked' &&
+      (reviewManifest.technicalPreview[topicId] || reviewManifest.approvals[topicId])) {
     throw new Error('P6 source requires recorded curriculum, mathematics and hint-safety review: ' + topicId);
   }
 }
@@ -263,6 +264,10 @@ for (const file of sourceFiles) {
   const rawTopicId = batch.target.microTopicId;
   const canonicalTopicId = taxonomy.has(rawTopicId) ? rawTopicId : `sg-math-${rawTopicId}`;
   if (!taxonomy.has(canonicalTopicId)) throw new Error(`Unknown P6 micro-topic alias ${rawTopicId}`);
+  // New drafts may be validated and stored before review. They never enter the
+  // runtime bank until their complete topic digest has recorded approval.
+  if (p6ReviewDecision(canonicalTopicId, sourceDigests[canonicalTopicId] ?? '', reviewManifest) === 'blocked') continue;
+
   batch.target.microTopicId = canonicalTopicId;
   batch.questions = batch.questions.map((question) => ({ ...question, microTopicId: canonicalTopicId }));
   const list = batches.get(canonicalTopicId) ?? [];
@@ -388,7 +393,7 @@ writeFileSync(join(process.cwd(), 'server', 'data', 'generatedP6ReleaseEvidence.
   expectedTopicIds: officialTopics.map((topic) => topic.id).sort(),
   generatedTopicIds: [...generatedTopicIds].sort(),
   approvedTopicIds,
-  sourceDigests: Object.fromEntries(Object.entries(sourceDigests).sort(([a], [b]) => a.localeCompare(b))),
+  sourceDigests: Object.fromEntries(Object.entries(sourceDigests).filter(([id]) => generatedTopicIds.has(id)).sort(([a], [b]) => a.localeCompare(b))),
 }, null, 2) + '\n');
 
 console.log(JSON.stringify({
