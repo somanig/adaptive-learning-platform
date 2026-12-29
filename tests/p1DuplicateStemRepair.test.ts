@@ -197,3 +197,25 @@ test('repair fails closed when evaluator aliases or hints could become stale', (
     /operand-specific hints/,
   );
 });
+test('single-choice distractors also respect explicit difficulty ceilings', () => {
+  const question = choiceFixture({
+    microTopicId: 'sg-math-p1-add-concept',
+    difficultyLevel: 1,
+    difficultyCalibrationNote: 'P1 addition concept level 1: totals remain within 5.',
+    prompt: 'Two groups contain 1 and 1 objects. Which equation shows the total?',
+    workedSolution: '1 + 1 = 2.',
+  });
+  const variant = createP1DuplicateVariant(
+    question,
+    new Set([normalizeStudentFacingPrompt(question.prompt)]),
+  );
+  const checkedText = [
+    variant.prompt,
+    variant.answer,
+    variant.workedSolution,
+    ...(variant.options ?? []).map((option) => option.label),
+  ].join(' ');
+  const values = checkedText.match(/\d+/g)?.map(Number) ?? [];
+  assert.ok(values.length > 0);
+  assert.ok(values.every((value) => value <= 5), 'prompt, answer, solution and distractors must respect the level ceiling');
+});
