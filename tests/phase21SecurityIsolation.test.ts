@@ -46,7 +46,7 @@ const TEST_ENV = loadServerEnv({
   FIREBASE_USE_ADC: 'false',
 });
 
-test('production server environment requires explicit isolated Firebase and bootstrap admin settings', () => {
+test('production server environment requires isolated Firebase settings but not a bootstrap admin email', () => {
   const valid = {
     NODE_ENV: 'production',
     APP_URL: 'https://staging.example.com',
@@ -54,8 +54,6 @@ test('production server environment requires explicit isolated Firebase and boot
     FIREBASE_DATABASE_ID: 'staging-db',
     VITE_FIREBASE_PROJECT_ID: 'staging-project',
     VITE_FIRESTORE_DATABASE_ID: 'staging-db',
-    BOOTSTRAP_ADMIN_EMAIL: 'owner@example.com',
-    VITE_BOOTSTRAP_ADMIN_EMAIL: 'owner@example.com',
     FIREBASE_USE_ADC: 'true',
   };
   const env = loadServerEnv(valid);
@@ -64,7 +62,7 @@ test('production server environment requires explicit isolated Firebase and boot
   assert.equal(env.firebaseDatabaseId, 'staging-db');
   assert.equal(env.clientFirebaseProjectId, 'staging-project');
   assert.equal(env.clientFirebaseDatabaseId, 'staging-db');
-  assert.equal(env.bootstrapAdminEmail, 'owner@example.com');
+  assert.equal(env.bootstrapAdminEmail, '');
 
   assert.throws(
     () => loadServerEnv({ ...valid, APP_URL: 'not-a-url' }),
@@ -78,18 +76,7 @@ test('production server environment requires explicit isolated Firebase and boot
     () => loadServerEnv({ ...valid, FIREBASE_DATABASE_ID: undefined }),
     /FIREBASE_DATABASE_ID must be explicitly configured/,
   );
-  assert.throws(
-    () => loadServerEnv({ ...valid, VITE_BOOTSTRAP_ADMIN_EMAIL: undefined }),
-    /VITE_BOOTSTRAP_ADMIN_EMAIL must be explicitly configured/,
-  );
-  assert.throws(
-    () => loadServerEnv({ ...valid, VITE_BOOTSTRAP_ADMIN_EMAIL: 'different@example.com' }),
-    /Client and server bootstrap admin emails must match/,
-  );
-  assert.throws(
-    () => loadServerEnv({ ...valid, BOOTSTRAP_ADMIN_EMAIL: undefined }),
-    /BOOTSTRAP_ADMIN_EMAIL must be explicitly configured/,
-  );
+  assert.equal(loadServerEnv({ ...valid, BOOTSTRAP_ADMIN_EMAIL: undefined }).bootstrapAdminEmail, '');
   assert.throws(
     () => loadServerEnv({ ...valid, VITE_FIREBASE_PROJECT_ID: 'different-client-project' }),
     /Server and client Firebase project IDs must match/,

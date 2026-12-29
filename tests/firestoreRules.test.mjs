@@ -43,6 +43,7 @@ before(async () => {
       uid: 'reviewer_1', email: 'reviewer@example.test', role: 'reviewer',
       assignedBy: 'admin_seed', updatedAt: now,
     });
+    await setDoc(doc(db, 'admins/admin_1'), { grantedAt: now, grantedBy: 'bootstrap_provisioning' });
     await setDoc(doc(db, 'questionBankPublic/published_safe'), {
       questionId: 'published_safe', publicationStatus: 'published',
       isActive: true, quarantineStatus: 'none', prompt: 'Synthetic public prompt',
@@ -94,6 +95,20 @@ test('verified owner can create only their own synthetic learner profile', async
   await assertSucceeds(setDoc(doc(owner, 'learnerProfiles/learner_created'), record));
   await assertFails(setDoc(doc(owner, 'learnerProfiles/learner_impersonated'), {
     ...record, profileId: 'learner_impersonated', ownerId: 'someone_else',
+  }));
+});
+
+test('administrator access requires a verified account with a server-provisioned marker', async () => {
+  const admin = verifiedUser('admin_1');
+  const emailOnly = testEnv.authenticatedContext('email_only_admin', {
+    email: 'gksomani@gmail.com', email_verified: true,
+  }).firestore();
+  await assertSucceeds(getDocs(collection(admin, 'userRoles')));
+  await assertFails(getDocs(collection(emailOnly, 'userRoles')));
+  await assertFails(getDoc(doc(emailOnly, 'admins/admin_1')));
+  await assertFails(setDoc(doc(admin, 'userRoles/second_admin'), {
+    uid: 'second_admin', email: 'second_admin@example.test', role: 'admin',
+    assignedBy: 'admin_1', updatedAt: Timestamp.now(),
   }));
 });
 
