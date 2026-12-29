@@ -367,16 +367,61 @@ function multiplicationCandidates(question: DraftQuestion): Variant[] {
   return variants;
 }
 function subtractionConceptCandidates(question: DraftQuestion): Variant[] {
-  if (!/on space \d+ and moves back \d+ spaces?/i.test(question.prompt)) {
-    throw new Error('Unsupported P1 subtraction-concept prompt template: ' + question.questionId);
-  }
   const limit = question.difficultyLevel <= 3 ? 10 : question.difficultyLevel <= 7 ? 15 : 20;
+  const tags = question.misconceptionTags ?? [];
+  const compare = tags.some((tag) => /compare/i.test(tag)) || /compare|which group|how many more|difference between|larger group/i.test(question.prompt);
+  const numberLine = /number line|moves? back|count back|on space/i.test(question.prompt);
   const variants: Variant[] = [];
-  for (let start = 2; start <= limit; start += 1) {
-    for (let move = 1; move < start; move += 1) {
-      const result = start - move;
-      variants.push({ promptNumbers: [start, move], answer: String(result),
-        workedSolution: 'Start at ' + start + ' and count back ' + move + ' steps. You land on ' + result + '.' });
+
+  if (compare) {
+    const templates = [
+      (a: number, b: number) => 'Group A has ' + a + ' items and Group B has ' + b + ' items. How many more does the larger group have?',
+      (a: number, b: number) => 'Compare two groups: one has ' + a + ' objects and the other has ' + b + '. What is the difference?',
+      (a: number, b: number) => 'How many more are in a group of ' + a + ' than in a group of ' + b + '?',
+      (a: number, b: number) => 'A has ' + a + ' objects and B has ' + b + ' objects. Find the difference in their amounts.',
+      (a: number, b: number) => 'The larger collection has ' + Math.max(a, b) + ' items and the smaller has ' + Math.min(a, b) + '. How many more items are in the larger collection?',
+    ];
+    for (let a = 0; a <= limit; a += 1) {
+      for (let b = 0; b <= limit; b += 1) {
+        if (a === b) continue;
+        const difference = Math.abs(a - b);
+        for (const template of templates) variants.push({ promptNumbers: [a, b], prompt: template(a, b), answer: String(difference),
+          workedSolution: 'The difference between ' + a + ' and ' + b + ' is ' + difference + '.' });
+      }
+    }
+    return variants;
+  }
+
+  if (numberLine) {
+    const templates = [
+      (start: number, move: number) => 'Start at ' + start + ' on a number line and count back ' + move + ' steps. Where do you land?',
+      (start: number, move: number) => 'A token is on space ' + start + ' and moves back ' + move + ' spaces. Which space does it reach?',
+      (start: number, move: number) => 'Begin at ' + start + '. Move back ' + move + ' one-step jumps. What is the endpoint?',
+      (start: number, move: number) => 'What number do you reach when you count backwards ' + move + ' from ' + start + '?',
+      (start: number, move: number) => 'A number line begins at ' + start + '. Move back ' + move + ' steps. What is the final number?',
+    ];
+    for (let start = 1; start <= limit; start += 1) {
+      for (let move = 0; move < start; move += 1) {
+        const result = start - move;
+        for (const template of templates) variants.push({ promptNumbers: [start, move], prompt: template(start, move), answer: String(result),
+          workedSolution: 'Start at ' + start + ' and count back ' + move + ' steps. You land on ' + result + '.' });
+      }
+    }
+    return variants;
+  }
+
+  const templates = [
+    (total: number, taken: number) => 'There are ' + total + ' objects. ' + taken + ' are taken away. How many remain?',
+    (total: number, taken: number) => 'A tray holds ' + total + ' counters. Remove ' + taken + ' counters. How many are left?',
+    (total: number, taken: number) => 'Start with ' + total + ' items and take away ' + taken + '. What is the result?',
+    (total: number, taken: number) => 'Find the difference when ' + taken + ' is taken away from ' + total + '.',
+    (total: number, taken: number) => 'Complete the subtraction: ' + total + ' − ' + taken + ' = __.',
+  ];
+  for (let total = 1; total <= limit; total += 1) {
+    for (let taken = 0; taken <= total; taken += 1) {
+      const result = total - taken;
+      for (const template of templates) variants.push({ promptNumbers: [total, taken], prompt: template(total, taken), answer: String(result),
+        workedSolution: total + ' − ' + taken + ' = ' + result + '. The result is ' + result + '.' });
     }
   }
   return variants;
