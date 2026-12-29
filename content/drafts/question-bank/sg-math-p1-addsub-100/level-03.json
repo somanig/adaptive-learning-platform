@@ -53,175 +53,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 10 + 1.",
-      "options": [],
-      "answer": "11",
-      "workedSolution": "10 + 1 = 11. Combine or subtract the tens and ones in their matching place-value columns.",
-      "hintLadder": {
-        "L0": "Line up tens with tens and ones with ones.",
-        "L1": "Work with the ones column and the tens column separately.",
-        "L2": "Check whether the ones column can be worked out directly or whether regrouping is needed.",
-        "L3": "Combine the column results and check that the result fits the range described in the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "two_digit_addition"
-      ],
-      "representation": "written addition",
-      "distinctnessNote": "Computes a two-digit addition within 100.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-addsub-100",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Two-digit addition and subtraction within 100",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.5–2.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 two-digit addition/subtraction level 3: Adds and subtracts two two-digit numbers without renaming.",
-      "questionId": "draft_p1_addsub100_l03_gp_02",
-      "variantFamilyId": "vf_p1_addsub100_l03_gp_02",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
-      "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 10 + 2.",
-      "options": [],
-      "answer": "12",
-      "workedSolution": "10 + 2 = 12. Combine or subtract the tens and ones in their matching place-value columns.",
-      "hintLadder": {
-        "L0": "Line up tens with tens and ones with ones.",
-        "L1": "Work with the ones column and the tens column separately.",
-        "L2": "Check whether the ones column can be worked out directly or whether regrouping is needed.",
-        "L3": "Combine the column results and check that the result fits the range described in the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "12",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "two_digit_addition"
-      ],
-      "representation": "written addition",
-      "distinctnessNote": "Computes a two-digit addition within 100.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-addsub-100",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Two-digit addition and subtraction within 100",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.5–2.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 two-digit addition/subtraction level 3: Adds and subtracts two two-digit numbers without renaming.",
-      "questionId": "draft_p1_addsub100_l03_gp_03",
-      "variantFamilyId": "vf_p1_addsub100_l03_gp_03",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
-      "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 10 + 3.",
-      "options": [],
-      "answer": "13",
-      "workedSolution": "10 + 3 = 13. Combine or subtract the tens and ones in their matching place-value columns.",
-      "hintLadder": {
-        "L0": "Line up tens with tens and ones with ones.",
-        "L1": "Work with the ones column and the tens column separately.",
-        "L2": "Check whether the ones column can be worked out directly or whether regrouping is needed.",
-        "L3": "Combine the column results and check that the result fits the range described in the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "13",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "two_digit_addition"
-      ],
-      "representation": "written addition",
-      "distinctnessNote": "Computes a two-digit addition within 100.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 2,
-        "representation": 2,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-addsub-100",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Two-digit addition and subtraction within 100",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.5–2.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 two-digit addition/subtraction level 3: Adds and subtracts two two-digit numbers without renaming.",
-      "questionId": "draft_p1_addsub100_l03_gp_04",
-      "variantFamilyId": "vf_p1_addsub100_l03_gp_04",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
-      "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 10 + 4.",
+      "prompt": "A base-ten model shows 10. Add 4. What number does the model show?",
       "options": [],
       "answer": "14",
-      "workedSolution": "10 + 4 = 14. Combine or subtract the tens and ones in their matching place-value columns.",
+      "workedSolution": "10 + 4 = 14. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -268,15 +103,15 @@
       "difficultyLevel": 3,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 two-digit addition/subtraction level 3: Adds and subtracts two two-digit numbers without renaming.",
-      "questionId": "draft_p1_addsub100_l03_gp_05",
-      "variantFamilyId": "vf_p1_addsub100_l03_gp_05",
+      "questionId": "draft_p1_addsub100_l03_gp_02",
+      "variantFamilyId": "vf_p1_addsub100_l03_gp_02",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 10 + 5.",
+      "prompt": "Use the tens and ones columns to work out 91 + 2.",
       "options": [],
-      "answer": "15",
-      "workedSolution": "10 + 5 = 15. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "93",
+      "workedSolution": "91 + 2 = 93. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -285,7 +120,172 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "15",
+        "canonicalAnswer": "93",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "two_digit_addition"
+      ],
+      "representation": "written addition",
+      "distinctnessNote": "Computes a two-digit addition within 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-addsub-100",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Two-digit addition and subtraction within 100",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.5–2.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 two-digit addition/subtraction level 3: Adds and subtracts two two-digit numbers without renaming.",
+      "questionId": "draft_p1_addsub100_l03_gp_03",
+      "variantFamilyId": "vf_p1_addsub100_l03_gp_03",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
+      "format": "numeric_input",
+      "prompt": "A number card shows 92. Add 6 using tens and ones. What is the result?",
+      "options": [],
+      "answer": "98",
+      "workedSolution": "92 + 6 = 98. Use tens and ones to check the result.",
+      "hintLadder": {
+        "L0": "Line up tens with tens and ones with ones.",
+        "L1": "Work with the ones column and the tens column separately.",
+        "L2": "Check whether the ones column can be worked out directly or whether regrouping is needed.",
+        "L3": "Combine the column results and check that the result fits the range described in the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "98",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "two_digit_addition"
+      ],
+      "representation": "written addition",
+      "distinctnessNote": "Computes a two-digit addition within 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-addsub-100",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Two-digit addition and subtraction within 100",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.5–2.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 two-digit addition/subtraction level 3: Adds and subtracts two two-digit numbers without renaming.",
+      "questionId": "draft_p1_addsub100_l03_gp_04",
+      "variantFamilyId": "vf_p1_addsub100_l03_gp_04",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
+      "format": "numeric_input",
+      "prompt": "Use place value to work out the result of 83 + 6.",
+      "options": [],
+      "answer": "89",
+      "workedSolution": "83 + 6 = 89. Use tens and ones to check the result.",
+      "hintLadder": {
+        "L0": "Line up tens with tens and ones with ones.",
+        "L1": "Work with the ones column and the tens column separately.",
+        "L2": "Check whether the ones column can be worked out directly or whether regrouping is needed.",
+        "L3": "Combine the column results and check that the result fits the range described in the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "89",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "two_digit_addition"
+      ],
+      "representation": "written addition",
+      "distinctnessNote": "Computes a two-digit addition within 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 2,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-addsub-100",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Two-digit addition and subtraction within 100",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.5–2.6, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 two-digit addition/subtraction level 3: Adds and subtracts two two-digit numbers without renaming.",
+      "questionId": "draft_p1_addsub100_l03_gp_05",
+      "variantFamilyId": "vf_p1_addsub100_l03_gp_05",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
+      "format": "numeric_input",
+      "prompt": "There are 87 items. 1 more are added. How many are there altogether?",
+      "options": [],
+      "answer": "88",
+      "workedSolution": "87 + 1 = 88. Use tens and ones to check the result.",
+      "hintLadder": {
+        "L0": "Line up tens with tens and ones with ones.",
+        "L1": "Work with the ones column and the tens column separately.",
+        "L2": "Check whether the ones column can be worked out directly or whether regrouping is needed.",
+        "L3": "Combine the column results and check that the result fits the range described in the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "88",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -328,10 +328,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 11 − 1.",
+      "prompt": "A base-ten model shows 83. Take away 2. What number does the model show?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "11 − 1 = 10. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "81",
+      "workedSolution": "83 − 2 = 81. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -340,7 +340,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "81",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -383,10 +383,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 11 − 10.",
+      "prompt": "Calculate 86 − 3. Show the correct place-value columns in your working.",
       "options": [],
-      "answer": "1",
-      "workedSolution": "11 − 10 = 1. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "83",
+      "workedSolution": "86 − 3 = 83. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -395,7 +395,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "83",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -438,10 +438,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 12 − 1.",
+      "prompt": "A number card shows 77. Take away 3 using tens and ones. What is the result?",
       "options": [],
-      "answer": "11",
-      "workedSolution": "12 − 1 = 11. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "74",
+      "workedSolution": "77 − 3 = 74. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -450,7 +450,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
+        "canonicalAnswer": "74",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -493,10 +493,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 12 − 2.",
+      "prompt": "A collection has 79 items and 1 are used. Find the amount left.",
       "options": [],
-      "answer": "10",
-      "workedSolution": "12 − 2 = 10. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "78",
+      "workedSolution": "79 − 1 = 78. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -505,7 +505,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "78",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -548,10 +548,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 12 − 10.",
+      "prompt": "A collection has 16 items and 4 are used. Find the amount left.",
       "options": [],
-      "answer": "2",
-      "workedSolution": "12 − 10 = 2. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "12",
+      "workedSolution": "16 − 4 = 12. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -560,7 +560,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "12",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -603,10 +603,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "A base-ten model shows 10 as 1 tens and 0 ones. Add 6. What number does the model show?",
+      "prompt": "Calculate 10 + 7. Show the correct place-value columns in your working.",
       "options": [],
-      "answer": "16",
-      "workedSolution": "10 + 6 = 16. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "17",
+      "workedSolution": "10 + 7 = 17. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -615,7 +615,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "16",
+        "canonicalAnswer": "17",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -713,10 +713,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "A base-ten model shows 10 as 1 tens and 0 ones. Add 8. What number does the model show?",
+      "prompt": "A base-ten model shows 14. Add 2. What number does the model show?",
       "options": [],
-      "answer": "18",
-      "workedSolution": "10 + 8 = 18. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "16",
+      "workedSolution": "14 + 2 = 16. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -725,7 +725,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "18",
+        "canonicalAnswer": "16",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1153,10 +1153,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 10 + 1. Show the correct place-value columns in your working.",
+      "prompt": "Use the tens and ones columns to work out 65 + 4.",
       "options": [],
-      "answer": "11",
-      "workedSolution": "10 + 1 = 11. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "69",
+      "workedSolution": "65 + 4 = 69. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1165,7 +1165,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
+        "canonicalAnswer": "69",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1208,10 +1208,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 10 + 2. Show the correct place-value columns in your working.",
+      "prompt": "A base-ten model shows 74. Add 2. What number does the model show?",
       "options": [],
-      "answer": "12",
-      "workedSolution": "10 + 2 = 12. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "76",
+      "workedSolution": "74 + 2 = 76. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1220,7 +1220,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "12",
+        "canonicalAnswer": "76",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1263,10 +1263,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 10 + 3. Show the correct place-value columns in your working.",
+      "prompt": "A collection has 72 items and receives 2 more. Find the new total.",
       "options": [],
-      "answer": "13",
-      "workedSolution": "10 + 3 = 13. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "74",
+      "workedSolution": "72 + 2 = 74. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1275,7 +1275,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "13",
+        "canonicalAnswer": "74",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1318,10 +1318,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 10 + 4. Show the correct place-value columns in your working.",
+      "prompt": "Calculate 60 + 1. Show the correct place-value columns in your working.",
       "options": [],
-      "answer": "14",
-      "workedSolution": "10 + 4 = 14. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "61",
+      "workedSolution": "60 + 1 = 61. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1330,7 +1330,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "14",
+        "canonicalAnswer": "61",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1373,10 +1373,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 10 + 5. Show the correct place-value columns in your working.",
+      "prompt": "A base-ten model shows 54. Add 3. What number does the model show?",
       "options": [],
-      "answer": "15",
-      "workedSolution": "10 + 5 = 15. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "57",
+      "workedSolution": "54 + 3 = 57. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1385,7 +1385,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "15",
+        "canonicalAnswer": "57",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1428,10 +1428,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 11 − 1. Show the correct place-value columns in your working.",
+      "prompt": "There are 67 items. 5 are taken away. How many remain?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "11 − 1 = 10. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "62",
+      "workedSolution": "67 − 5 = 62. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1440,7 +1440,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "62",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1483,10 +1483,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 11 − 10. Show the correct place-value columns in your working.",
+      "prompt": "Use place value to work out the result of 65 − 3.",
       "options": [],
-      "answer": "1",
-      "workedSolution": "11 − 10 = 1. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "62",
+      "workedSolution": "65 − 3 = 62. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1495,7 +1495,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "62",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1538,10 +1538,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 12 − 1. Show the correct place-value columns in your working.",
+      "prompt": "A collection has 96 items and 3 are used. Find the amount left.",
       "options": [],
-      "answer": "11",
-      "workedSolution": "12 − 1 = 11. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "93",
+      "workedSolution": "96 − 3 = 93. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1550,7 +1550,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
+        "canonicalAnswer": "93",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1593,10 +1593,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 12 − 2. Show the correct place-value columns in your working.",
+      "prompt": "A number card shows 93. Take away 2 using tens and ones. What is the result?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "12 − 2 = 10. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "91",
+      "workedSolution": "93 − 2 = 91. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1605,7 +1605,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "91",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1648,10 +1648,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 12 − 10. Show the correct place-value columns in your working.",
+      "prompt": "Calculate 67 − 1. Show the correct place-value columns in your working.",
       "options": [],
-      "answer": "2",
-      "workedSolution": "12 − 10 = 2. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "66",
+      "workedSolution": "67 − 1 = 66. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1660,7 +1660,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "66",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1703,10 +1703,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Write 10 and 6 in tens-and-ones form, then work out 10 + 6.",
+      "prompt": "Use place value to work out the result of 64 + 4.",
       "options": [],
-      "answer": "16",
-      "workedSolution": "10 + 6 = 16. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "68",
+      "workedSolution": "64 + 4 = 68. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1715,7 +1715,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "16",
+        "canonicalAnswer": "68",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1813,10 +1813,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Write 10 and 8 in tens-and-ones form, then work out 10 + 8.",
+      "prompt": "A base-ten model shows 60. Add 9. What number does the model show?",
       "options": [],
-      "answer": "18",
-      "workedSolution": "10 + 8 = 18. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "69",
+      "workedSolution": "60 + 9 = 69. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1825,7 +1825,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "18",
+        "canonicalAnswer": "69",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2803,10 +2803,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the operation and apply place-value reasoning in the new context.",
       "format": "numeric_input",
-      "prompt": "At the school fair stall, a number card shows 10. Add 6 using tens and ones. What is the result?",
+      "prompt": "Calculate 81 + 5. Show the correct place-value columns in your working.",
       "options": [],
-      "answer": "16",
-      "workedSolution": "10 + 6 = 16. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "86",
+      "workedSolution": "81 + 5 = 86. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -2815,7 +2815,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "16",
+        "canonicalAnswer": "86",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2913,10 +2913,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the operation and apply place-value reasoning in the new context.",
       "format": "numeric_input",
-      "prompt": "At the garden store, a number card shows 10. Add 8 using tens and ones. What is the result?",
+      "prompt": "There are 85 items. 4 more are added. How many are there altogether?",
       "options": [],
-      "answer": "18",
-      "workedSolution": "10 + 8 = 18. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "89",
+      "workedSolution": "85 + 4 = 89. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -2925,7 +2925,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "18",
+        "canonicalAnswer": "89",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3353,10 +3353,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to add two two-digit quantities: what is 10 + 1?",
+      "prompt": "Calculate 43 + 5. Show the correct place-value columns in your working.",
       "options": [],
-      "answer": "11",
-      "workedSolution": "10 + 1 = 11. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "48",
+      "workedSolution": "43 + 5 = 48. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3365,7 +3365,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
+        "canonicalAnswer": "48",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3408,10 +3408,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to add two two-digit quantities: what is 10 + 2?",
+      "prompt": "A number card shows 34. Add 5 using tens and ones. What is the result?",
       "options": [],
-      "answer": "12",
-      "workedSolution": "10 + 2 = 12. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "39",
+      "workedSolution": "34 + 5 = 39. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3420,7 +3420,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "12",
+        "canonicalAnswer": "39",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3463,10 +3463,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to add two two-digit quantities: what is 10 + 3?",
+      "prompt": "A collection has 40 items and receives 3 more. Find the new total.",
       "options": [],
-      "answer": "13",
-      "workedSolution": "10 + 3 = 13. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "43",
+      "workedSolution": "40 + 3 = 43. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3475,7 +3475,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "13",
+        "canonicalAnswer": "43",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3518,10 +3518,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to add two two-digit quantities: what is 10 + 4?",
+      "prompt": "Use the tens and ones columns to work out 52 + 5.",
       "options": [],
-      "answer": "14",
-      "workedSolution": "10 + 4 = 14. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "57",
+      "workedSolution": "52 + 5 = 57. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3530,7 +3530,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "14",
+        "canonicalAnswer": "57",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3573,10 +3573,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to add two two-digit quantities: what is 10 + 5?",
+      "prompt": "A number card shows 54. Add 4 using tens and ones. What is the result?",
       "options": [],
-      "answer": "15",
-      "workedSolution": "10 + 5 = 15. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "58",
+      "workedSolution": "54 + 4 = 58. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3585,7 +3585,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "15",
+        "canonicalAnswer": "58",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3628,10 +3628,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to subtract two two-digit quantities: what is 11 − 1?",
+      "prompt": "Use place value to work out the result of 49 − 5.",
       "options": [],
-      "answer": "10",
-      "workedSolution": "11 − 1 = 10. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "44",
+      "workedSolution": "49 − 5 = 44. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3640,7 +3640,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "44",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3683,10 +3683,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to subtract two two-digit quantities: what is 11 − 10?",
+      "prompt": "There are 54 items. 3 are taken away. How many remain?",
       "options": [],
-      "answer": "1",
-      "workedSolution": "11 − 10 = 1. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "51",
+      "workedSolution": "54 − 3 = 51. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3695,7 +3695,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "51",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3738,10 +3738,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to subtract two two-digit quantities: what is 12 − 1?",
+      "prompt": "A collection has 23 items and 1 are used. Find the amount left.",
       "options": [],
-      "answer": "11",
-      "workedSolution": "12 − 1 = 11. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "22",
+      "workedSolution": "23 − 1 = 22. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3750,7 +3750,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
+        "canonicalAnswer": "22",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3793,10 +3793,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to subtract two two-digit quantities: what is 12 − 2?",
+      "prompt": "A base-ten model shows 26. Take away 2. What number does the model show?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "12 − 2 = 10. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "24",
+      "workedSolution": "26 − 2 = 24. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3805,7 +3805,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "24",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3848,10 +3848,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to subtract two two-digit quantities: what is 12 − 10?",
+      "prompt": "Use the tens and ones columns to work out 51 − 1.",
       "options": [],
-      "answer": "2",
-      "workedSolution": "12 − 10 = 2. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "50",
+      "workedSolution": "51 − 1 = 50. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3860,7 +3860,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "50",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3903,10 +3903,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Use place value to recall the result of 10 + 6.",
+      "prompt": "There are 44 items. 3 more are added. How many are there altogether?",
       "options": [],
-      "answer": "16",
-      "workedSolution": "10 + 6 = 16. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "47",
+      "workedSolution": "44 + 3 = 47. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3915,7 +3915,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "16",
+        "canonicalAnswer": "47",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4013,10 +4013,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Use place value to recall the result of 10 + 8.",
+      "prompt": "A number card shows 51. Add 4 using tens and ones. What is the result?",
       "options": [],
-      "answer": "18",
-      "workedSolution": "10 + 8 = 18. Combine or subtract the tens and ones in their matching place-value columns.",
+      "answer": "55",
+      "workedSolution": "51 + 4 = 55. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -4025,7 +4025,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "18",
+        "canonicalAnswer": "55",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [

@@ -53,10 +53,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
       "format": "numeric_input",
-      "prompt": "Use tens and ones to add 1 ones to 30. What is the result?",
+      "prompt": "At the school fair, a count is 56. Add 9. What is the new count?",
       "options": [],
-      "answer": "31",
-      "workedSolution": "30 has 3 tens and 0 ones. Add 1 ones to get 31. The tens digit stays the same because no renaming is needed.",
+      "answer": "65",
+      "workedSolution": "56 + 9 = 65. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -65,7 +65,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "31",
+        "canonicalAnswer": "65",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -108,10 +108,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
       "format": "numeric_input",
-      "prompt": "Use tens and ones to add 2 ones to 30. What is the result?",
+      "prompt": "A number card shows 57. Add 13 mentally. What number do you reach?",
       "options": [],
-      "answer": "32",
-      "workedSolution": "30 has 3 tens and 0 ones. Add 2 ones to get 32. The tens digit stays the same because no renaming is needed.",
+      "answer": "70",
+      "workedSolution": "57 + 13 = 70. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -120,7 +120,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "32",
+        "canonicalAnswer": "70",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -163,10 +163,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
       "format": "numeric_input",
-      "prompt": "Use tens and ones to add 3 ones to 30. What is the result?",
+      "prompt": "Use tens and ones to add 16 to 58. What is the result?",
       "options": [],
-      "answer": "33",
-      "workedSolution": "30 has 3 tens and 0 ones. Add 3 ones to get 33. The tens digit stays the same because no renaming is needed.",
+      "answer": "74",
+      "workedSolution": "58 + 16 = 74. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -175,7 +175,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "33",
+        "canonicalAnswer": "74",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -218,10 +218,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
       "format": "numeric_input",
-      "prompt": "Use tens and ones to add 4 ones to 30. What is the result?",
+      "prompt": "A number card shows 48. Add 18 mentally. What number do you reach?",
       "options": [],
-      "answer": "34",
-      "workedSolution": "30 has 3 tens and 0 ones. Add 4 ones to get 34. The tens digit stays the same because no renaming is needed.",
+      "answer": "66",
+      "workedSolution": "48 + 18 = 66. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -230,7 +230,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "34",
+        "canonicalAnswer": "66",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -273,10 +273,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
       "format": "numeric_input",
-      "prompt": "Use tens and ones to add 5 ones to 30. What is the result?",
+      "prompt": "Use tens and ones to add 20 to 49. What is the result?",
       "options": [],
-      "answer": "35",
-      "workedSolution": "30 has 3 tens and 0 ones. Add 5 ones to get 35. The tens digit stays the same because no renaming is needed.",
+      "answer": "69",
+      "workedSolution": "49 + 20 = 69. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -285,7 +285,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "35",
+        "canonicalAnswer": "69",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -328,10 +328,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
       "format": "numeric_input",
-      "prompt": "Use tens and ones to take away 1 ones from 31. What is the result?",
+      "prompt": "Mentally work out 18 − 16. What is the answer?",
       "options": [],
-      "answer": "30",
-      "workedSolution": "31 has 3 tens and 1 ones. Take away 1 ones to get 30. The tens digit stays the same because no renaming is needed.",
+      "answer": "2",
+      "workedSolution": "18 − 16 = 2. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -340,7 +340,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "30",
+        "canonicalAnswer": "2",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -383,10 +383,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
       "format": "numeric_input",
-      "prompt": "Use tens and ones to take away 1 ones from 32. What is the result?",
+      "prompt": "Break 10 into tens and ones, then subtract 1. What is the answer?",
       "options": [],
-      "answer": "31",
-      "workedSolution": "32 has 3 tens and 2 ones. Take away 1 ones to get 31. The tens digit stays the same because no renaming is needed.",
+      "answer": "9",
+      "workedSolution": "10 − 1 = 9. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -395,7 +395,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "31",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -438,10 +438,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
       "format": "numeric_input",
-      "prompt": "Use tens and ones to take away 2 ones from 32. What is the result?",
+      "prompt": "A number card shows 45. Take away 8 mentally. What number remains?",
       "options": [],
-      "answer": "30",
-      "workedSolution": "32 has 3 tens and 2 ones. Take away 2 ones to get 30. The tens digit stays the same because no renaming is needed.",
+      "answer": "37",
+      "workedSolution": "45 − 8 = 37. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -450,7 +450,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "30",
+        "canonicalAnswer": "37",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -493,10 +493,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
       "format": "numeric_input",
-      "prompt": "Use tens and ones to take away 1 ones from 33. What is the result?",
+      "prompt": "Use tens and ones to subtract 15 from 40. What is the result?",
       "options": [],
-      "answer": "32",
-      "workedSolution": "33 has 3 tens and 3 ones. Take away 1 ones to get 32. The tens digit stays the same because no renaming is needed.",
+      "answer": "25",
+      "workedSolution": "40 − 15 = 25. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -505,7 +505,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "32",
+        "canonicalAnswer": "25",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -548,10 +548,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
       "format": "numeric_input",
-      "prompt": "Use tens and ones to take away 2 ones from 33. What is the result?",
+      "prompt": "Use tens and ones to subtract 10 from 67. What is the result?",
       "options": [],
-      "answer": "31",
-      "workedSolution": "33 has 3 tens and 3 ones. Take away 2 ones to get 31. The tens digit stays the same because no renaming is needed.",
+      "answer": "57",
+      "workedSolution": "67 − 10 = 57. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -560,7 +560,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "31",
+        "canonicalAnswer": "57",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -603,10 +603,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
       "format": "numeric_input",
-      "prompt": "Use tens and ones to add 10 tens to 30. What is the result?",
+      "prompt": "A number card shows 48. Add 17 mentally. What number do you reach?",
       "options": [],
-      "answer": "40",
-      "workedSolution": "10 is 1 tens. Add 1 tens to 3 tens. The ones stay 0, so the result is 40.",
+      "answer": "65",
+      "workedSolution": "48 + 17 = 65. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -615,7 +615,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "40",
+        "canonicalAnswer": "65",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -658,10 +658,120 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
       "format": "numeric_input",
-      "prompt": "Use tens and ones to add 20 tens to 30. What is the result?",
+      "prompt": "At the school fair, a count is 47. Add 14. What is the new count?",
+      "options": [],
+      "answer": "61",
+      "workedSolution": "47 + 14 = 61. Use tens and ones to check the result.",
+      "hintLadder": {
+        "L0": "Look at the tens digit and the ones digit separately.",
+        "L1": "A multiple of ten changes the tens, while the ones stay the same.",
+        "L2": "Use the place-value parts to add or subtract the required amount.",
+        "L3": "Check that the ones or tens changed as expected and that no renaming was needed."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "61",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "mental_add_tens"
+      ],
+      "representation": "tens adjustment",
+      "distinctnessNote": "Mentally adds tens in a two-digit number without renaming.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-mental-2digit",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental calculation with a two-digit number and ones or tens",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.7, mental calculation of a 2-digit number and ones without renaming, and a 2-digit number and tens, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 mental two-digit calculation level 4: Selects a mental place-value strategy for two-digit numbers and ones or tens.",
+      "questionId": "draft_p1_mental2d_l04_gp_13",
+      "variantFamilyId": "vf_p1_mental2d_l04_gp_13",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
+      "format": "numeric_input",
+      "prompt": "After a break, calculate 46 + 10 mentally.",
+      "options": [],
+      "answer": "56",
+      "workedSolution": "46 + 10 = 56. Use tens and ones to check the result.",
+      "hintLadder": {
+        "L0": "Look at the tens digit and the ones digit separately.",
+        "L1": "A multiple of ten changes the tens, while the ones stay the same.",
+        "L2": "Use the place-value parts to add or subtract the required amount.",
+        "L3": "Check that the ones or tens changed as expected and that no renaming was needed."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "56",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "mental_add_tens"
+      ],
+      "representation": "tens adjustment",
+      "distinctnessNote": "Mentally adds tens in a two-digit number without renaming.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-mental-2digit",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental calculation with a two-digit number and ones or tens",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.7, mental calculation of a 2-digit number and ones without renaming, and a 2-digit number and tens, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 mental two-digit calculation level 4: Selects a mental place-value strategy for two-digit numbers and ones or tens.",
+      "questionId": "draft_p1_mental2d_l04_gp_14",
+      "variantFamilyId": "vf_p1_mental2d_l04_gp_14",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
+      "format": "numeric_input",
+      "prompt": "Break 45 into tens and ones, then add 5. What is the answer?",
       "options": [],
       "answer": "50",
-      "workedSolution": "20 is 2 tens. Add 2 tens to 3 tens. The ones stay 0, so the result is 50.",
+      "workedSolution": "45 + 5 = 50. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -708,125 +818,15 @@
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
       "difficultyCalibrationNote": "P1 mental two-digit calculation level 4: Selects a mental place-value strategy for two-digit numbers and ones or tens.",
-      "questionId": "draft_p1_mental2d_l04_gp_13",
-      "variantFamilyId": "vf_p1_mental2d_l04_gp_13",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
-      "format": "numeric_input",
-      "prompt": "Use tens and ones to add 30 tens to 30. What is the result?",
-      "options": [],
-      "answer": "60",
-      "workedSolution": "30 is 3 tens. Add 3 tens to 3 tens. The ones stay 0, so the result is 60.",
-      "hintLadder": {
-        "L0": "Look at the tens digit and the ones digit separately.",
-        "L1": "A multiple of ten changes the tens, while the ones stay the same.",
-        "L2": "Use the place-value parts to add or subtract the required amount.",
-        "L3": "Check that the ones or tens changed as expected and that no renaming was needed."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "60",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "mental_add_tens"
-      ],
-      "representation": "tens adjustment",
-      "distinctnessNote": "Mentally adds tens in a two-digit number without renaming.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 3,
-        "representation": 3,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 3,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-mental-2digit",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental calculation with a two-digit number and ones or tens",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.7, mental calculation of a 2-digit number and ones without renaming, and a 2-digit number and tens, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 mental two-digit calculation level 4: Selects a mental place-value strategy for two-digit numbers and ones or tens.",
-      "questionId": "draft_p1_mental2d_l04_gp_14",
-      "variantFamilyId": "vf_p1_mental2d_l04_gp_14",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
-      "format": "numeric_input",
-      "prompt": "Use tens and ones to add 40 tens to 30. What is the result?",
-      "options": [],
-      "answer": "70",
-      "workedSolution": "40 is 4 tens. Add 4 tens to 3 tens. The ones stay 0, so the result is 70.",
-      "hintLadder": {
-        "L0": "Look at the tens digit and the ones digit separately.",
-        "L1": "A multiple of ten changes the tens, while the ones stay the same.",
-        "L2": "Use the place-value parts to add or subtract the required amount.",
-        "L3": "Check that the ones or tens changed as expected and that no renaming was needed."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "70",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "mental_add_tens"
-      ],
-      "representation": "tens adjustment",
-      "distinctnessNote": "Mentally adds tens in a two-digit number without renaming.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 3,
-        "representation": 3,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 3,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-mental-2digit",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental calculation with a two-digit number and ones or tens",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.7, mental calculation of a 2-digit number and ones without renaming, and a 2-digit number and tens, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 mental two-digit calculation level 4: Selects a mental place-value strategy for two-digit numbers and ones or tens.",
       "questionId": "draft_p1_mental2d_l04_gp_15",
       "variantFamilyId": "vf_p1_mental2d_l04_gp_15",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
       "format": "numeric_input",
-      "prompt": "Use tens and ones to add 50 tens to 30. What is the result?",
+      "prompt": "Mentally work out 43 + 15. What is the answer?",
       "options": [],
-      "answer": "80",
-      "workedSolution": "50 is 5 tens. Add 5 tens to 3 tens. The ones stay 0, so the result is 80.",
+      "answer": "58",
+      "workedSolution": "43 + 15 = 58. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -835,7 +835,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "80",
+        "canonicalAnswer": "58",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -878,10 +878,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
       "format": "numeric_input",
-      "prompt": "Use tens and ones to take away 10 tens from 30. What is the result?",
+      "prompt": "Use tens and ones to subtract 16 from 20. What is the result?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "10 is 1 tens. Subtract 1 tens from 3 tens. The ones stay 0, so the result is 20.",
+      "answer": "4",
+      "workedSolution": "20 − 16 = 4. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -890,7 +890,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -933,10 +933,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
       "format": "numeric_input",
-      "prompt": "Use tens and ones to take away 20 tens from 30. What is the result?",
+      "prompt": "A number card shows 25. Take away 10 mentally. What number remains?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "20 is 2 tens. Subtract 2 tens from 3 tens. The ones stay 0, so the result is 10.",
+      "answer": "15",
+      "workedSolution": "25 − 10 = 15. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -945,7 +945,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "15",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -988,10 +988,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
       "format": "numeric_input",
-      "prompt": "Use tens and ones to take away 10 tens from 31. What is the result?",
+      "prompt": "Break 26 into tens and ones, then subtract 17. What is the answer?",
       "options": [],
-      "answer": "21",
-      "workedSolution": "10 is 1 tens. Subtract 1 tens from 3 tens. The ones stay 1, so the result is 21.",
+      "answer": "9",
+      "workedSolution": "26 − 17 = 9. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -1000,7 +1000,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "21",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1043,10 +1043,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
       "format": "numeric_input",
-      "prompt": "Use tens and ones to take away 20 tens from 31. What is the result?",
+      "prompt": "Mentally work out 32 − 3. What is the answer?",
       "options": [],
-      "answer": "11",
-      "workedSolution": "20 is 2 tens. Subtract 2 tens from 3 tens. The ones stay 1, so the result is 11.",
+      "answer": "29",
+      "workedSolution": "32 − 3 = 29. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -1055,7 +1055,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
+        "canonicalAnswer": "29",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1098,10 +1098,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support tens-and-ones reasoning without stating the result.",
       "format": "numeric_input",
-      "prompt": "Use tens and ones to take away 30 tens from 31. What is the result?",
+      "prompt": "Mentally work out 78 − 10. What is the answer?",
       "options": [],
-      "answer": "1",
-      "workedSolution": "30 is 3 tens. Subtract 3 tens from 3 tens. The ones stay 1, so the result is 1.",
+      "answer": "68",
+      "workedSolution": "78 − 10 = 68. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -1110,7 +1110,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "68",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1153,120 +1153,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Mentally work out 30 + 1. The ones place does not need renaming. What is the answer?",
-      "options": [],
-      "answer": "31",
-      "workedSolution": "30 has 3 tens and 0 ones. Add 1 ones to get 31. The tens digit stays the same because no renaming is needed.",
-      "hintLadder": {
-        "L0": "Look at the tens digit and the ones digit separately.",
-        "L1": "Change only the ones while keeping the tens in place.",
-        "L2": "Use the place-value parts to add or subtract the required amount.",
-        "L3": "Check that the ones or tens changed as expected and that no renaming was needed."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "31",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "mental_add_ones_no_rename"
-      ],
-      "representation": "mental place-value calculation",
-      "distinctnessNote": "Mentally adds ones in a two-digit number without renaming.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 3,
-        "representation": 3,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 3,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-mental-2digit",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental calculation with a two-digit number and ones or tens",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.7, mental calculation of a 2-digit number and ones without renaming, and a 2-digit number and tens, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 mental two-digit calculation level 4: Selects a mental place-value strategy for two-digit numbers and ones or tens.",
-      "questionId": "draft_p1_mental2d_l04_ic_02",
-      "variantFamilyId": "vf_p1_mental2d_l04_ic_02",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Mentally work out 30 + 2. The ones place does not need renaming. What is the answer?",
-      "options": [],
-      "answer": "32",
-      "workedSolution": "30 has 3 tens and 0 ones. Add 2 ones to get 32. The tens digit stays the same because no renaming is needed.",
-      "hintLadder": {
-        "L0": "Look at the tens digit and the ones digit separately.",
-        "L1": "Change only the ones while keeping the tens in place.",
-        "L2": "Use the place-value parts to add or subtract the required amount.",
-        "L3": "Check that the ones or tens changed as expected and that no renaming was needed."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "32",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "mental_add_ones_no_rename"
-      ],
-      "representation": "mental place-value calculation",
-      "distinctnessNote": "Mentally adds ones in a two-digit number without renaming.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 3,
-        "representation": 3,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 3,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-mental-2digit",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental calculation with a two-digit number and ones or tens",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.7, mental calculation of a 2-digit number and ones without renaming, and a 2-digit number and tens, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 mental two-digit calculation level 4: Selects a mental place-value strategy for two-digit numbers and ones or tens.",
-      "questionId": "draft_p1_mental2d_l04_ic_03",
-      "variantFamilyId": "vf_p1_mental2d_l04_ic_03",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Mentally work out 30 + 3. The ones place does not need renaming. What is the answer?",
+      "prompt": "A number card shows 15. Add 18 mentally. What number do you reach?",
       "options": [],
       "answer": "33",
-      "workedSolution": "30 has 3 tens and 0 ones. Add 3 ones to get 33. The tens digit stays the same because no renaming is needed.",
+      "workedSolution": "15 + 18 = 33. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -1313,15 +1203,15 @@
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
       "difficultyCalibrationNote": "P1 mental two-digit calculation level 4: Selects a mental place-value strategy for two-digit numbers and ones or tens.",
-      "questionId": "draft_p1_mental2d_l04_ic_04",
-      "variantFamilyId": "vf_p1_mental2d_l04_ic_04",
+      "questionId": "draft_p1_mental2d_l04_ic_02",
+      "variantFamilyId": "vf_p1_mental2d_l04_ic_02",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Mentally work out 30 + 4. The ones place does not need renaming. What is the answer?",
+      "prompt": "At the school fair, a count is 14. Add 12. What is the new count?",
       "options": [],
-      "answer": "34",
-      "workedSolution": "30 has 3 tens and 0 ones. Add 4 ones to get 34. The tens digit stays the same because no renaming is needed.",
+      "answer": "26",
+      "workedSolution": "14 + 12 = 26. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -1330,7 +1220,117 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "34",
+        "canonicalAnswer": "26",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "mental_add_ones_no_rename"
+      ],
+      "representation": "mental place-value calculation",
+      "distinctnessNote": "Mentally adds ones in a two-digit number without renaming.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-mental-2digit",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental calculation with a two-digit number and ones or tens",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.7, mental calculation of a 2-digit number and ones without renaming, and a 2-digit number and tens, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 mental two-digit calculation level 4: Selects a mental place-value strategy for two-digit numbers and ones or tens.",
+      "questionId": "draft_p1_mental2d_l04_ic_03",
+      "variantFamilyId": "vf_p1_mental2d_l04_ic_03",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, calculate 12 + 19 mentally.",
+      "options": [],
+      "answer": "31",
+      "workedSolution": "12 + 19 = 31. Use tens and ones to check the result.",
+      "hintLadder": {
+        "L0": "Look at the tens digit and the ones digit separately.",
+        "L1": "Change only the ones while keeping the tens in place.",
+        "L2": "Use the place-value parts to add or subtract the required amount.",
+        "L3": "Check that the ones or tens changed as expected and that no renaming was needed."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "31",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "mental_add_ones_no_rename"
+      ],
+      "representation": "mental place-value calculation",
+      "distinctnessNote": "Mentally adds ones in a two-digit number without renaming.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-mental-2digit",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental calculation with a two-digit number and ones or tens",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.7, mental calculation of a 2-digit number and ones without renaming, and a 2-digit number and tens, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 mental two-digit calculation level 4: Selects a mental place-value strategy for two-digit numbers and ones or tens.",
+      "questionId": "draft_p1_mental2d_l04_ic_04",
+      "variantFamilyId": "vf_p1_mental2d_l04_ic_04",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "At the school fair, a count is 22. Add 17. What is the new count?",
+      "options": [],
+      "answer": "39",
+      "workedSolution": "22 + 17 = 39. Use tens and ones to check the result.",
+      "hintLadder": {
+        "L0": "Look at the tens digit and the ones digit separately.",
+        "L1": "Change only the ones while keeping the tens in place.",
+        "L2": "Use the place-value parts to add or subtract the required amount.",
+        "L3": "Check that the ones or tens changed as expected and that no renaming was needed."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "39",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1373,10 +1373,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Mentally work out 30 + 5. The ones place does not need renaming. What is the answer?",
+      "prompt": "Break 20 into tens and ones, then add 20. What is the answer?",
       "options": [],
-      "answer": "35",
-      "workedSolution": "30 has 3 tens and 0 ones. Add 5 ones to get 35. The tens digit stays the same because no renaming is needed.",
+      "answer": "40",
+      "workedSolution": "20 + 20 = 40. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -1385,7 +1385,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "35",
+        "canonicalAnswer": "40",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1428,10 +1428,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Mentally work out 31 − 1. The ones place does not need renaming. What is the answer?",
+      "prompt": "Break 67 into tens and ones, then subtract 9. What is the answer?",
       "options": [],
-      "answer": "30",
-      "workedSolution": "31 has 3 tens and 1 ones. Take away 1 ones to get 30. The tens digit stays the same because no renaming is needed.",
+      "answer": "58",
+      "workedSolution": "67 − 9 = 58. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -1440,7 +1440,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "30",
+        "canonicalAnswer": "58",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1483,10 +1483,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Mentally work out 32 − 1. The ones place does not need renaming. What is the answer?",
+      "prompt": "Mentally work out 72 − 8. What is the answer?",
       "options": [],
-      "answer": "31",
-      "workedSolution": "32 has 3 tens and 2 ones. Take away 1 ones to get 31. The tens digit stays the same because no renaming is needed.",
+      "answer": "64",
+      "workedSolution": "72 − 8 = 64. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -1495,7 +1495,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "31",
+        "canonicalAnswer": "64",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1538,10 +1538,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Mentally work out 32 − 2. The ones place does not need renaming. What is the answer?",
+      "prompt": "At the school fair, a count is 40. Take away 19. What is the new count?",
       "options": [],
-      "answer": "30",
-      "workedSolution": "32 has 3 tens and 2 ones. Take away 2 ones to get 30. The tens digit stays the same because no renaming is needed.",
+      "answer": "21",
+      "workedSolution": "40 − 19 = 21. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -1550,7 +1550,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "30",
+        "canonicalAnswer": "21",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1593,10 +1593,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Mentally work out 33 − 1. The ones place does not need renaming. What is the answer?",
+      "prompt": "After a break, calculate 45 − 12 mentally.",
       "options": [],
-      "answer": "32",
-      "workedSolution": "33 has 3 tens and 3 ones. Take away 1 ones to get 32. The tens digit stays the same because no renaming is needed.",
+      "answer": "33",
+      "workedSolution": "45 − 12 = 33. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -1605,7 +1605,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "32",
+        "canonicalAnswer": "33",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1648,10 +1648,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Mentally work out 33 − 2. The ones place does not need renaming. What is the answer?",
+      "prompt": "A number card shows 66. Take away 12 mentally. What number remains?",
       "options": [],
-      "answer": "31",
-      "workedSolution": "33 has 3 tens and 3 ones. Take away 2 ones to get 31. The tens digit stays the same because no renaming is needed.",
+      "answer": "54",
+      "workedSolution": "66 − 12 = 54. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -1660,7 +1660,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "31",
+        "canonicalAnswer": "54",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1703,120 +1703,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Mentally work out 30 + 10. The tens place does not need renaming. What is the answer?",
-      "options": [],
-      "answer": "40",
-      "workedSolution": "10 is 1 tens. Add 1 tens to 3 tens. The ones stay 0, so the result is 40.",
-      "hintLadder": {
-        "L0": "Look at the tens digit and the ones digit separately.",
-        "L1": "A multiple of ten changes the tens, while the ones stay the same.",
-        "L2": "Use the place-value parts to add or subtract the required amount.",
-        "L3": "Check that the ones or tens changed as expected and that no renaming was needed."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "40",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "mental_add_tens"
-      ],
-      "representation": "tens adjustment",
-      "distinctnessNote": "Mentally adds tens in a two-digit number without renaming.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 3,
-        "representation": 3,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 3,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-mental-2digit",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental calculation with a two-digit number and ones or tens",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.7, mental calculation of a 2-digit number and ones without renaming, and a 2-digit number and tens, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 mental two-digit calculation level 4: Selects a mental place-value strategy for two-digit numbers and ones or tens.",
-      "questionId": "draft_p1_mental2d_l04_ic_12",
-      "variantFamilyId": "vf_p1_mental2d_l04_ic_12",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Mentally work out 30 + 20. The tens place does not need renaming. What is the answer?",
-      "options": [],
-      "answer": "50",
-      "workedSolution": "20 is 2 tens. Add 2 tens to 3 tens. The ones stay 0, so the result is 50.",
-      "hintLadder": {
-        "L0": "Look at the tens digit and the ones digit separately.",
-        "L1": "A multiple of ten changes the tens, while the ones stay the same.",
-        "L2": "Use the place-value parts to add or subtract the required amount.",
-        "L3": "Check that the ones or tens changed as expected and that no renaming was needed."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "mental_add_tens"
-      ],
-      "representation": "tens adjustment",
-      "distinctnessNote": "Mentally adds tens in a two-digit number without renaming.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 3,
-        "representation": 3,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 3,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-mental-2digit",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental calculation with a two-digit number and ones or tens",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.7, mental calculation of a 2-digit number and ones without renaming, and a 2-digit number and tens, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 mental two-digit calculation level 4: Selects a mental place-value strategy for two-digit numbers and ones or tens.",
-      "questionId": "draft_p1_mental2d_l04_ic_13",
-      "variantFamilyId": "vf_p1_mental2d_l04_ic_13",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Mentally work out 30 + 30. The tens place does not need renaming. What is the answer?",
+      "prompt": "Use tens and ones to add 12 to 48. What is the result?",
       "options": [],
       "answer": "60",
-      "workedSolution": "30 is 3 tens. Add 3 tens to 3 tens. The ones stay 0, so the result is 60.",
+      "workedSolution": "48 + 12 = 60. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -1863,15 +1753,15 @@
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
       "difficultyCalibrationNote": "P1 mental two-digit calculation level 4: Selects a mental place-value strategy for two-digit numbers and ones or tens.",
-      "questionId": "draft_p1_mental2d_l04_ic_14",
-      "variantFamilyId": "vf_p1_mental2d_l04_ic_14",
+      "questionId": "draft_p1_mental2d_l04_ic_12",
+      "variantFamilyId": "vf_p1_mental2d_l04_ic_12",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Mentally work out 30 + 40. The tens place does not need renaming. What is the answer?",
+      "prompt": "Mentally work out 49 + 14. What is the answer?",
       "options": [],
-      "answer": "70",
-      "workedSolution": "40 is 4 tens. Add 4 tens to 3 tens. The ones stay 0, so the result is 70.",
+      "answer": "63",
+      "workedSolution": "49 + 14 = 63. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -1880,7 +1770,117 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "70",
+        "canonicalAnswer": "63",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "mental_add_tens"
+      ],
+      "representation": "tens adjustment",
+      "distinctnessNote": "Mentally adds tens in a two-digit number without renaming.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-mental-2digit",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental calculation with a two-digit number and ones or tens",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.7, mental calculation of a 2-digit number and ones without renaming, and a 2-digit number and tens, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 mental two-digit calculation level 4: Selects a mental place-value strategy for two-digit numbers and ones or tens.",
+      "questionId": "draft_p1_mental2d_l04_ic_13",
+      "variantFamilyId": "vf_p1_mental2d_l04_ic_13",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Break 51 into tens and ones, then add 12. What is the answer?",
+      "options": [],
+      "answer": "63",
+      "workedSolution": "51 + 12 = 63. Use tens and ones to check the result.",
+      "hintLadder": {
+        "L0": "Look at the tens digit and the ones digit separately.",
+        "L1": "A multiple of ten changes the tens, while the ones stay the same.",
+        "L2": "Use the place-value parts to add or subtract the required amount.",
+        "L3": "Check that the ones or tens changed as expected and that no renaming was needed."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "63",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "mental_add_tens"
+      ],
+      "representation": "tens adjustment",
+      "distinctnessNote": "Mentally adds tens in a two-digit number without renaming.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-mental-2digit",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental calculation with a two-digit number and ones or tens",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.7, mental calculation of a 2-digit number and ones without renaming, and a 2-digit number and tens, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 mental two-digit calculation level 4: Selects a mental place-value strategy for two-digit numbers and ones or tens.",
+      "questionId": "draft_p1_mental2d_l04_ic_14",
+      "variantFamilyId": "vf_p1_mental2d_l04_ic_14",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "After a break, calculate 53 + 7 mentally.",
+      "options": [],
+      "answer": "60",
+      "workedSolution": "53 + 7 = 60. Use tens and ones to check the result.",
+      "hintLadder": {
+        "L0": "Look at the tens digit and the ones digit separately.",
+        "L1": "A multiple of ten changes the tens, while the ones stay the same.",
+        "L2": "Use the place-value parts to add or subtract the required amount.",
+        "L3": "Check that the ones or tens changed as expected and that no renaming was needed."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "60",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1923,10 +1923,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Mentally work out 30 + 50. The tens place does not need renaming. What is the answer?",
+      "prompt": "At the school fair, a count is 54. Add 14. What is the new count?",
       "options": [],
-      "answer": "80",
-      "workedSolution": "50 is 5 tens. Add 5 tens to 3 tens. The ones stay 0, so the result is 80.",
+      "answer": "68",
+      "workedSolution": "54 + 14 = 68. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -1935,7 +1935,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "80",
+        "canonicalAnswer": "68",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1978,10 +1978,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Mentally work out 30 − 10. The tens place does not need renaming. What is the answer?",
+      "prompt": "A number card shows 36. Take away 8 mentally. What number remains?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "10 is 1 tens. Subtract 1 tens from 3 tens. The ones stay 0, so the result is 20.",
+      "answer": "28",
+      "workedSolution": "36 − 8 = 28. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -1990,7 +1990,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "28",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2033,65 +2033,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Mentally work out 30 − 20. The tens place does not need renaming. What is the answer?",
-      "options": [],
-      "answer": "10",
-      "workedSolution": "20 is 2 tens. Subtract 2 tens from 3 tens. The ones stay 0, so the result is 10.",
-      "hintLadder": {
-        "L0": "Look at the tens digit and the ones digit separately.",
-        "L1": "A multiple of ten changes the tens, while the ones stay the same.",
-        "L2": "Use the place-value parts to add or subtract the required amount.",
-        "L3": "Check that the ones or tens changed as expected and that no renaming was needed."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "mental_subtract_tens"
-      ],
-      "representation": "tens adjustment",
-      "distinctnessNote": "Mentally subtracts tens in a two-digit number without renaming.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 2,
-        "abstraction": 3,
-        "representation": 3,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 3,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-mental-2digit",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental calculation with a two-digit number and ones or tens",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.7, mental calculation of a 2-digit number and ones without renaming, and a 2-digit number and tens, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 4,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 mental two-digit calculation level 4: Selects a mental place-value strategy for two-digit numbers and ones or tens.",
-      "questionId": "draft_p1_mental2d_l04_ic_18",
-      "variantFamilyId": "vf_p1_mental2d_l04_ic_18",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Mentally work out 31 − 10. The tens place does not need renaming. What is the answer?",
+      "prompt": "Use tens and ones to subtract 10 from 31. What is the result?",
       "options": [],
       "answer": "21",
-      "workedSolution": "10 is 1 tens. Subtract 1 tens from 3 tens. The ones stay 1, so the result is 21.",
+      "workedSolution": "31 − 10 = 21. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -2138,15 +2083,15 @@
       "difficultyLevel": 4,
       "studentFacingDifficulty": "Medium",
       "difficultyCalibrationNote": "P1 mental two-digit calculation level 4: Selects a mental place-value strategy for two-digit numbers and ones or tens.",
-      "questionId": "draft_p1_mental2d_l04_ic_19",
-      "variantFamilyId": "vf_p1_mental2d_l04_ic_19",
+      "questionId": "draft_p1_mental2d_l04_ic_18",
+      "variantFamilyId": "vf_p1_mental2d_l04_ic_18",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Mentally work out 31 − 20. The tens place does not need renaming. What is the answer?",
+      "prompt": "After a break, calculate 30 − 7 mentally.",
       "options": [],
-      "answer": "11",
-      "workedSolution": "20 is 2 tens. Subtract 2 tens from 3 tens. The ones stay 1, so the result is 11.",
+      "answer": "23",
+      "workedSolution": "30 − 7 = 23. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -2155,7 +2100,62 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
+        "canonicalAnswer": "23",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "mental_subtract_tens"
+      ],
+      "representation": "tens adjustment",
+      "distinctnessNote": "Mentally subtracts tens in a two-digit number without renaming.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 2,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-mental-2digit",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental calculation with a two-digit number and ones or tens",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.7, mental calculation of a 2-digit number and ones without renaming, and a 2-digit number and tens, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 4,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 mental two-digit calculation level 4: Selects a mental place-value strategy for two-digit numbers and ones or tens.",
+      "questionId": "draft_p1_mental2d_l04_ic_19",
+      "variantFamilyId": "vf_p1_mental2d_l04_ic_19",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "At the school fair, a count is 24. Take away 14. What is the new count?",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "24 − 14 = 10. Use tens and ones to check the result.",
+      "hintLadder": {
+        "L0": "Look at the tens digit and the ones digit separately.",
+        "L1": "A multiple of ten changes the tens, while the ones stay the same.",
+        "L2": "Use the place-value parts to add or subtract the required amount.",
+        "L3": "Check that the ones or tens changed as expected and that no renaming was needed."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2198,10 +2198,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Mentally work out 31 − 30. The tens place does not need renaming. What is the answer?",
+      "prompt": "Break 76 into tens and ones, then subtract 17. What is the answer?",
       "options": [],
-      "answer": "1",
-      "workedSolution": "30 is 3 tens. Subtract 3 tens from 3 tens. The ones stay 1, so the result is 1.",
+      "answer": "59",
+      "workedSolution": "76 − 17 = 59. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -2210,7 +2210,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "59",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3353,10 +3353,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 30 + 1 mentally.",
+      "prompt": "Use tens and ones to add 13 to 66. What is the result?",
       "options": [],
-      "answer": "31",
-      "workedSolution": "30 has 3 tens and 0 ones. Add 1 ones to get 31. The tens digit stays the same because no renaming is needed.",
+      "answer": "79",
+      "workedSolution": "66 + 13 = 79. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -3365,7 +3365,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "31",
+        "canonicalAnswer": "79",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3408,10 +3408,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 30 + 2 mentally.",
+      "prompt": "Mentally work out 67 + 17. What is the answer?",
       "options": [],
-      "answer": "32",
-      "workedSolution": "30 has 3 tens and 0 ones. Add 2 ones to get 32. The tens digit stays the same because no renaming is needed.",
+      "answer": "84",
+      "workedSolution": "67 + 17 = 84. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -3420,7 +3420,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "32",
+        "canonicalAnswer": "84",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3463,10 +3463,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 30 + 3 mentally.",
+      "prompt": "Break 68 into tens and ones, then add 19. What is the answer?",
       "options": [],
-      "answer": "33",
-      "workedSolution": "30 has 3 tens and 0 ones. Add 3 ones to get 33. The tens digit stays the same because no renaming is needed.",
+      "answer": "87",
+      "workedSolution": "68 + 19 = 87. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -3475,7 +3475,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "33",
+        "canonicalAnswer": "87",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3518,10 +3518,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 30 + 4 mentally.",
+      "prompt": "Mentally work out 59 + 2. What is the answer?",
       "options": [],
-      "answer": "34",
-      "workedSolution": "30 has 3 tens and 0 ones. Add 4 ones to get 34. The tens digit stays the same because no renaming is needed.",
+      "answer": "61",
+      "workedSolution": "59 + 2 = 61. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -3530,7 +3530,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "34",
+        "canonicalAnswer": "61",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3573,10 +3573,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 30 + 5 mentally.",
+      "prompt": "Break 60 into tens and ones, then add 12. What is the answer?",
       "options": [],
-      "answer": "35",
-      "workedSolution": "30 has 3 tens and 0 ones. Add 5 ones to get 35. The tens digit stays the same because no renaming is needed.",
+      "answer": "72",
+      "workedSolution": "60 + 12 = 72. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -3585,7 +3585,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "35",
+        "canonicalAnswer": "72",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3628,10 +3628,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 31 − 1 mentally.",
+      "prompt": "After a break, calculate 72 − 13 mentally.",
       "options": [],
-      "answer": "30",
-      "workedSolution": "31 has 3 tens and 1 ones. Take away 1 ones to get 30. The tens digit stays the same because no renaming is needed.",
+      "answer": "59",
+      "workedSolution": "72 − 13 = 59. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -3640,7 +3640,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "30",
+        "canonicalAnswer": "59",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3683,10 +3683,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 32 − 1 mentally.",
+      "prompt": "At the school fair, a count is 67. Take away 15. What is the new count?",
       "options": [],
-      "answer": "31",
-      "workedSolution": "32 has 3 tens and 2 ones. Take away 1 ones to get 31. The tens digit stays the same because no renaming is needed.",
+      "answer": "52",
+      "workedSolution": "67 − 15 = 52. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -3695,7 +3695,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "31",
+        "canonicalAnswer": "52",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3738,10 +3738,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 32 − 2 mentally.",
+      "prompt": "After a break, calculate 25 − 15 mentally.",
       "options": [],
-      "answer": "30",
-      "workedSolution": "32 has 3 tens and 2 ones. Take away 2 ones to get 30. The tens digit stays the same because no renaming is needed.",
+      "answer": "10",
+      "workedSolution": "25 − 15 = 10. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -3750,7 +3750,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "30",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3793,10 +3793,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 33 − 1 mentally.",
+      "prompt": "At the school fair, a count is 21. Take away 3. What is the new count?",
       "options": [],
-      "answer": "32",
-      "workedSolution": "33 has 3 tens and 3 ones. Take away 1 ones to get 32. The tens digit stays the same because no renaming is needed.",
+      "answer": "18",
+      "workedSolution": "21 − 3 = 18. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -3805,7 +3805,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "32",
+        "canonicalAnswer": "18",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3848,10 +3848,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 33 − 2 mentally.",
+      "prompt": "Use tens and ones to subtract 7 from 73. What is the result?",
       "options": [],
-      "answer": "31",
-      "workedSolution": "33 has 3 tens and 3 ones. Take away 2 ones to get 31. The tens digit stays the same because no renaming is needed.",
+      "answer": "66",
+      "workedSolution": "73 − 7 = 66. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "Change only the ones while keeping the tens in place.",
@@ -3860,7 +3860,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "31",
+        "canonicalAnswer": "66",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3903,10 +3903,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 30 + 10 mentally.",
+      "prompt": "A number card shows 33. Add 13 mentally. What number do you reach?",
       "options": [],
-      "answer": "40",
-      "workedSolution": "10 is 1 tens. Add 1 tens to 3 tens. The ones stay 0, so the result is 40.",
+      "answer": "46",
+      "workedSolution": "33 + 13 = 46. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -3915,7 +3915,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "40",
+        "canonicalAnswer": "46",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3958,10 +3958,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 30 + 20 mentally.",
+      "prompt": "At the school fair, a count is 31. Add 18. What is the new count?",
       "options": [],
-      "answer": "50",
-      "workedSolution": "20 is 2 tens. Add 2 tens to 3 tens. The ones stay 0, so the result is 50.",
+      "answer": "49",
+      "workedSolution": "31 + 18 = 49. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -3970,7 +3970,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "49",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4013,10 +4013,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 30 + 30 mentally.",
+      "prompt": "After a break, calculate 29 + 19 mentally.",
       "options": [],
-      "answer": "60",
-      "workedSolution": "30 is 3 tens. Add 3 tens to 3 tens. The ones stay 0, so the result is 60.",
+      "answer": "48",
+      "workedSolution": "29 + 19 = 48. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -4025,7 +4025,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "60",
+        "canonicalAnswer": "48",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4068,10 +4068,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 30 + 40 mentally.",
+      "prompt": "Break 28 into tens and ones, then add 17. What is the answer?",
       "options": [],
-      "answer": "70",
-      "workedSolution": "40 is 4 tens. Add 4 tens to 3 tens. The ones stay 0, so the result is 70.",
+      "answer": "45",
+      "workedSolution": "28 + 17 = 45. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -4080,7 +4080,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "70",
+        "canonicalAnswer": "45",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4123,10 +4123,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 30 + 50 mentally.",
+      "prompt": "Mentally work out 27 + 15. What is the answer?",
       "options": [],
-      "answer": "80",
-      "workedSolution": "50 is 5 tens. Add 5 tens to 3 tens. The ones stay 0, so the result is 80.",
+      "answer": "42",
+      "workedSolution": "27 + 15 = 42. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -4135,7 +4135,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "80",
+        "canonicalAnswer": "42",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4178,10 +4178,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 30 − 10 mentally.",
+      "prompt": "Use tens and ones to subtract 12 from 26. What is the result?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "10 is 1 tens. Subtract 1 tens from 3 tens. The ones stay 0, so the result is 20.",
+      "answer": "14",
+      "workedSolution": "26 − 12 = 14. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -4190,7 +4190,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "14",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4233,10 +4233,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 30 − 20 mentally.",
+      "prompt": "A number card shows 31. Take away 15 mentally. What number remains?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "20 is 2 tens. Subtract 2 tens from 3 tens. The ones stay 0, so the result is 10.",
+      "answer": "16",
+      "workedSolution": "31 − 15 = 16. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -4245,7 +4245,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "16",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4288,10 +4288,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 31 − 10 mentally.",
+      "prompt": "At the school fair, a count is 36. Take away 13. What is the new count?",
       "options": [],
-      "answer": "21",
-      "workedSolution": "10 is 1 tens. Subtract 1 tens from 3 tens. The ones stay 1, so the result is 21.",
+      "answer": "23",
+      "workedSolution": "36 − 13 = 23. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -4300,7 +4300,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "21",
+        "canonicalAnswer": "23",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4343,10 +4343,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 31 − 20 mentally.",
+      "prompt": "After a break, calculate 41 − 16 mentally.",
       "options": [],
-      "answer": "11",
-      "workedSolution": "20 is 2 tens. Subtract 2 tens from 3 tens. The ones stay 1, so the result is 11.",
+      "answer": "25",
+      "workedSolution": "41 − 16 = 25. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -4355,7 +4355,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "11",
+        "canonicalAnswer": "25",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4398,10 +4398,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, calculate 31 − 30 mentally.",
+      "prompt": "Mentally work out 62 − 6. What is the answer?",
       "options": [],
-      "answer": "1",
-      "workedSolution": "30 is 3 tens. Subtract 3 tens from 3 tens. The ones stay 1, so the result is 1.",
+      "answer": "56",
+      "workedSolution": "62 − 6 = 56. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Look at the tens digit and the ones digit separately.",
         "L1": "A multiple of ten changes the tens, while the ones stay the same.",
@@ -4410,7 +4410,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "1",
+        "canonicalAnswer": "56",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [

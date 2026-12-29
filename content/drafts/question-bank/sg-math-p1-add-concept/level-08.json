@@ -942,10 +942,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "On a number line at the counter tray, begin at 0 and make 16 one-step jumps forward. Where do you land?",
+      "prompt": "Begin at 5. Count on 15 steps. What is the endpoint?",
       "options": [],
-      "answer": "16",
-      "workedSolution": "Start at 0 and move forward 16 steps. You land on 16.",
+      "answer": "20",
+      "workedSolution": "Start at 5 and move forward 15 steps. You land on 20.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -954,7 +954,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "16",
+        "canonicalAnswer": "20",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -997,65 +997,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "On a number line at the shell basket, begin at 0 and make 17 one-step jumps forward. Where do you land?",
-      "options": [],
-      "answer": "17",
-      "workedSolution": "Start at 0 and move forward 17 steps. You land on 17.",
-      "hintLadder": {
-        "L0": "Identify the two groups or the starting amount and the amount added.",
-        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
-        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
-        "L3": "Check that the two parts have been combined and that the total answers the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "17",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "number_line_addition"
-      ],
-      "representation": "forward number-line jumps",
-      "distinctnessNote": "Uses forward movement to represent adding on.",
-      "difficulty": {
-        "numberComplexity": 3,
-        "steps": 3,
-        "abstraction": 3,
-        "representation": 4,
-        "contextFamiliarity": 3,
-        "reasoningDemand": 3,
-        "languageLoad": 3,
-        "scaffolding": 4,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of addition as joining and adding on",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 8,
-      "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "P1 addition concept level 8: Reasons across story, picture, equation and number-line representations; totals remain within 20.",
-      "questionId": "draft_p1_addconcept_l08_gp_18",
-      "variantFamilyId": "vf_p1_addconcept_l08_gp_18",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
-      "format": "numeric_input",
-      "prompt": "On a number line at the bead box, begin at 0 and make 18 one-step jumps forward. Where do you land?",
+      "prompt": "On a number line, start at 2 and move forward 16 steps. Where do you land?",
       "options": [],
       "answer": "18",
-      "workedSolution": "Start at 0 and move forward 18 steps. You land on 18.",
+      "workedSolution": "Start at 2 and move forward 16 steps. You land on 18.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1102,15 +1047,15 @@
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
       "difficultyCalibrationNote": "P1 addition concept level 8: Reasons across story, picture, equation and number-line representations; totals remain within 20.",
-      "questionId": "draft_p1_addconcept_l08_gp_19",
-      "variantFamilyId": "vf_p1_addconcept_l08_gp_19",
+      "questionId": "draft_p1_addconcept_l08_gp_18",
+      "variantFamilyId": "vf_p1_addconcept_l08_gp_18",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "On a number line at the toy shelf, begin at 0 and make 19 one-step jumps forward. Where do you land?",
+      "prompt": "A token starts on space 2 and moves forward 6 spaces. Which space does it reach?",
       "options": [],
-      "answer": "19",
-      "workedSolution": "Start at 0 and move forward 19 steps. You land on 19.",
+      "answer": "8",
+      "workedSolution": "Start at 2 and move forward 6 steps. You land on 8.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1119,7 +1064,62 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "19",
+        "canonicalAnswer": "8",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_addition"
+      ],
+      "representation": "forward number-line jumps",
+      "distinctnessNote": "Uses forward movement to represent adding on.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 4,
+        "contextFamiliarity": 3,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of addition as joining and adding on",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 addition concept level 8: Reasons across story, picture, equation and number-line representations; totals remain within 20.",
+      "questionId": "draft_p1_addconcept_l08_gp_19",
+      "variantFamilyId": "vf_p1_addconcept_l08_gp_19",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
+      "format": "numeric_input",
+      "prompt": "On a number line, start at 17 and move forward 3 steps. Where do you land?",
+      "options": [],
+      "answer": "20",
+      "workedSolution": "Start at 17 and move forward 3 steps. You land on 20.",
+      "hintLadder": {
+        "L0": "Identify the two groups or the starting amount and the amount added.",
+        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
+        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
+        "L3": "Check that the two parts have been combined and that the total answers the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "20",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1162,10 +1162,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively; they support the addition strategy without stating the total.",
       "format": "numeric_input",
-      "prompt": "On a number line at the book corner, begin at 0 and make 20 one-step jumps forward. Where do you land?",
+      "prompt": "Start from 2 and make 4 one-step jumps. What is the final number?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "Start at 0 and move forward 20 steps. You land on 20.",
+      "answer": "6",
+      "workedSolution": "Start at 2 and move forward 4 steps. You land on 6.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -1174,7 +1174,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3272,7 +3272,117 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "A board-game token at the museum tray starts on space 0 and moves 16 spaces forward. Which space does it reach?",
+      "prompt": "Begin at 4. Count on 1 steps. What is the endpoint?",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "Start at 4 and move forward 1 steps. You land on 5.",
+      "hintLadder": {
+        "L0": "Identify the two groups or the starting amount and the amount added.",
+        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
+        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
+        "L3": "Check that the two parts have been combined and that the total answers the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_addition"
+      ],
+      "representation": "forward number-line jumps",
+      "distinctnessNote": "Uses forward movement to represent adding on.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of addition as joining and adding on",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 addition concept level 8: Reasons across story, picture, equation and number-line representations; totals remain within 20.",
+      "questionId": "draft_p1_addconcept_l08_tr_17",
+      "variantFamilyId": "vf_p1_addconcept_l08_tr_17",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
+      "format": "numeric_input",
+      "prompt": "A token starts on space 7 and moves forward 7 spaces. Which space does it reach?",
+      "options": [],
+      "answer": "14",
+      "workedSolution": "Start at 7 and move forward 7 steps. You land on 14.",
+      "hintLadder": {
+        "L0": "Identify the two groups or the starting amount and the amount added.",
+        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
+        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
+        "L3": "Check that the two parts have been combined and that the total answers the question."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "14",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "number_line_addition"
+      ],
+      "representation": "forward number-line jumps",
+      "distinctnessNote": "Uses forward movement to represent adding on.",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 4,
+        "contextFamiliarity": 4,
+        "reasoningDemand": 3,
+        "languageLoad": 3,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-concept",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Meaning of addition as joining and adding on",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "P1 addition concept level 8: Reasons across story, picture, equation and number-line representations; totals remain within 20.",
+      "questionId": "draft_p1_addconcept_l08_tr_18",
+      "variantFamilyId": "vf_p1_addconcept_l08_tr_18",
+      "purpose": "transfer",
+      "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
+      "format": "numeric_input",
+      "prompt": "A token starts on space 0 and moves forward 16 spaces. Which space does it reach?",
       "options": [],
       "answer": "16",
       "workedSolution": "Start at 0 and move forward 16 steps. You land on 16.",
@@ -3322,125 +3432,15 @@
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
       "difficultyCalibrationNote": "P1 addition concept level 8: Reasons across story, picture, equation and number-line representations; totals remain within 20.",
-      "questionId": "draft_p1_addconcept_l08_tr_17",
-      "variantFamilyId": "vf_p1_addconcept_l08_tr_17",
-      "purpose": "transfer",
-      "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
-      "format": "numeric_input",
-      "prompt": "A board-game token at the library return box starts on space 0 and moves 17 spaces forward. Which space does it reach?",
-      "options": [],
-      "answer": "17",
-      "workedSolution": "Start at 0 and move forward 17 steps. You land on 17.",
-      "hintLadder": {
-        "L0": "Identify the two groups or the starting amount and the amount added.",
-        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
-        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
-        "L3": "Check that the two parts have been combined and that the total answers the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "17",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "number_line_addition"
-      ],
-      "representation": "forward number-line jumps",
-      "distinctnessNote": "Uses forward movement to represent adding on.",
-      "difficulty": {
-        "numberComplexity": 3,
-        "steps": 3,
-        "abstraction": 3,
-        "representation": 4,
-        "contextFamiliarity": 4,
-        "reasoningDemand": 3,
-        "languageLoad": 3,
-        "scaffolding": 1,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of addition as joining and adding on",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 8,
-      "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "P1 addition concept level 8: Reasons across story, picture, equation and number-line representations; totals remain within 20.",
-      "questionId": "draft_p1_addconcept_l08_tr_18",
-      "variantFamilyId": "vf_p1_addconcept_l08_tr_18",
-      "purpose": "transfer",
-      "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
-      "format": "numeric_input",
-      "prompt": "A board-game token at the sports equipment shelf starts on space 0 and moves 18 spaces forward. Which space does it reach?",
-      "options": [],
-      "answer": "18",
-      "workedSolution": "Start at 0 and move forward 18 steps. You land on 18.",
-      "hintLadder": {
-        "L0": "Identify the two groups or the starting amount and the amount added.",
-        "L1": "Addition combines the groups or adds the new amount to the starting amount.",
-        "L2": "Represent the situation with a matching addition sentence or forward jumps.",
-        "L3": "Check that the two parts have been combined and that the total answers the question."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "18",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "number_line_addition"
-      ],
-      "representation": "forward number-line jumps",
-      "distinctnessNote": "Uses forward movement to represent adding on.",
-      "difficulty": {
-        "numberComplexity": 3,
-        "steps": 3,
-        "abstraction": 3,
-        "representation": 4,
-        "contextFamiliarity": 4,
-        "reasoningDemand": 3,
-        "languageLoad": 3,
-        "scaffolding": 1,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-concept",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Meaning of addition as joining and adding on",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.1–2.2, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 8,
-      "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "P1 addition concept level 8: Reasons across story, picture, equation and number-line representations; totals remain within 20.",
       "questionId": "draft_p1_addconcept_l08_tr_19",
       "variantFamilyId": "vf_p1_addconcept_l08_tr_19",
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "A board-game token at the garden basket starts on space 0 and moves 19 spaces forward. Which space does it reach?",
+      "prompt": "On a number line, start at 3 and move forward 10 steps. Where do you land?",
       "options": [],
-      "answer": "19",
-      "workedSolution": "Start at 0 and move forward 19 steps. You land on 19.",
+      "answer": "13",
+      "workedSolution": "Start at 3 and move forward 10 steps. You land on 13.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3449,7 +3449,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "19",
+        "canonicalAnswer": "13",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3492,10 +3492,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; use the representation and context to decide how to combine the groups.",
       "format": "numeric_input",
-      "prompt": "A board-game token at the toy shop display starts on space 0 and moves 20 spaces forward. Which space does it reach?",
+      "prompt": "Start from 3 and make 16 one-step jumps. What is the final number?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "Start at 0 and move forward 20 steps. You land on 20.",
+      "answer": "19",
+      "workedSolution": "Start at 3 and move forward 16 steps. You land on 19.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -3504,7 +3504,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "19",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4097,23 +4097,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall how addition combines groups: which number sentence shows 0 items joined with 11 items?",
+      "prompt": "There are 3 objects in one group and 8 in another. Which equation represents joining the groups?",
       "options": [
         {
           "id": "a",
-          "label": "0 + 11 = 11"
+          "label": "3 + 8 = 11"
         },
         {
           "id": "b",
-          "label": "0 + 12 = 12"
+          "label": "3 + 9 = 12"
         },
         {
           "id": "c",
-          "label": "0 + 10 = 10"
+          "label": "4 + 9 = 13"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 0 and 11. The matching addition sentence is 0 + 11 = 11.",
+      "workedSolution": "The two groups contain 3 and 8. The matching addition sentence is 3 + 8 = 11.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4165,23 +4165,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall how addition combines groups: which number sentence shows 0 items joined with 12 items?",
+      "prompt": "A diagram shows 1 objects in Group A and 15 in Group B. Select the equation for their combined count.",
       "options": [
         {
           "id": "a",
-          "label": "0 + 12 = 12"
+          "label": "1 + 15 = 16"
         },
         {
           "id": "b",
-          "label": "0 + 13 = 13"
+          "label": "1 + 16 = 17"
         },
         {
           "id": "c",
-          "label": "0 + 11 = 11"
+          "label": "2 + 16 = 18"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 0 and 12. The matching addition sentence is 0 + 12 = 12.",
+      "workedSolution": "The two groups contain 1 and 15. The matching addition sentence is 1 + 15 = 16.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4233,23 +4233,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall how addition combines groups: which number sentence shows 0 items joined with 13 items?",
+      "prompt": "Two collections contain 6 and 7 items. Which number sentence finds the total?",
       "options": [
         {
           "id": "a",
-          "label": "0 + 13 = 13"
+          "label": "6 + 7 = 13"
         },
         {
           "id": "b",
-          "label": "0 + 14 = 14"
+          "label": "6 + 8 = 14"
         },
         {
           "id": "c",
-          "label": "0 + 12 = 12"
+          "label": "7 + 8 = 15"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 0 and 13. The matching addition sentence is 0 + 13 = 13.",
+      "workedSolution": "The two groups contain 6 and 7. The matching addition sentence is 6 + 7 = 13.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4301,23 +4301,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall how addition combines groups: which number sentence shows 0 items joined with 14 items?",
+      "prompt": "Which addition sentence shows 5 items joined with 4 items?",
       "options": [
         {
           "id": "a",
-          "label": "0 + 14 = 14"
+          "label": "5 + 4 = 9"
         },
         {
           "id": "b",
-          "label": "0 + 15 = 15"
+          "label": "5 + 5 = 10"
         },
         {
           "id": "c",
-          "label": "0 + 13 = 13"
+          "label": "6 + 5 = 11"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 0 and 14. The matching addition sentence is 0 + 14 = 14.",
+      "workedSolution": "The two groups contain 5 and 4. The matching addition sentence is 5 + 4 = 9.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",
@@ -4369,23 +4369,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall how addition combines groups: which number sentence shows 0 items joined with 15 items?",
+      "prompt": "There are 12 objects in one group and 0 in another. Which equation represents joining the groups?",
       "options": [
         {
           "id": "a",
-          "label": "0 + 15 = 15"
+          "label": "12 + 0 = 12"
         },
         {
           "id": "b",
-          "label": "0 + 16 = 16"
+          "label": "12 + 1 = 13"
         },
         {
           "id": "c",
-          "label": "0 + 14 = 14"
+          "label": "13 + 1 = 14"
         }
       ],
       "answer": "a",
-      "workedSolution": "The two groups contain 0 and 15. The matching addition sentence is 0 + 15 = 15.",
+      "workedSolution": "The two groups contain 12 and 0. The matching addition sentence is 12 + 0 = 12.",
       "hintLadder": {
         "L0": "Identify the two groups or the starting amount and the amount added.",
         "L1": "Addition combines the groups or adds the new amount to the starting amount.",

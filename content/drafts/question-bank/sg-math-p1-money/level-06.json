@@ -54,10 +54,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
       "format": "numeric_input",
-      "prompt": "A Singapore coin at the classroom shop is marked 20¢. What is its value in cents?",
+      "prompt": "In the museum visit, a Singapore coin marked 10¢ is shown. What is its value in cents?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "The denomination shown is 20 cents, so its value is 20 cents.",
+      "answer": "10",
+      "workedSolution": "The coin is marked 10 cents, so its value is 10 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -66,7 +66,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -164,10 +164,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
       "format": "numeric_input",
-      "prompt": "A Singapore coin at the book fair is marked 5¢. What is its value in cents?",
+      "prompt": "In the maths game, a Singapore coin marked 50¢ is shown. What is its value in cents?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "The denomination shown is 5 cents, so its value is 5 cents.",
+      "answer": "50",
+      "workedSolution": "The coin is marked 50 cents, so its value is 50 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -176,7 +176,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "50",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -274,10 +274,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
       "format": "numeric_input",
-      "prompt": "A Singapore coin at the school canteen is marked 20¢. What is its value in cents?",
+      "prompt": "A pupil sees a 50¢ coin during the school assembly. How many cents is it worth?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "The denomination shown is 20 cents, so its value is 20 cents.",
+      "answer": "50",
+      "workedSolution": "The coin is marked 50 cents, so its value is 50 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -286,7 +286,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "50",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -329,10 +329,65 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
       "format": "numeric_input",
-      "prompt": "Count the coins at the classroom shop: 20¢, 50¢, 5¢. What is the total in cents?",
+      "prompt": "Count the coins: 10¢, 20¢, 10¢. What is the total in cents?",
+      "options": [],
+      "answer": "40",
+      "workedSolution": "Add the coin values: 10¢ + 20¢ + 10¢ = 40 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "40",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_gp_07",
+      "variantFamilyId": "vf_p1_money_l06_gp_07",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
+      "format": "numeric_input",
+      "prompt": "A purse holds 5¢, 50¢, 10¢, 10¢ in coins. Find the combined value in cents.",
       "options": [],
       "answer": "75",
-      "workedSolution": "Add the coin values: 20 + 50 + 5 = 75 cents.",
+      "workedSolution": "Add the coin values: 5¢ + 50¢ + 10¢ + 10¢ = 75 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -379,70 +434,15 @@
       "difficultyLevel": 6,
       "studentFacingDifficulty": "Medium",
       "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
-      "questionId": "draft_p1_money_l06_gp_07",
-      "variantFamilyId": "vf_p1_money_l06_gp_07",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
-      "format": "numeric_input",
-      "prompt": "Count the coins at the coin tray: 50¢, 5¢, 10¢, 20¢. What is the total in cents?",
-      "options": [],
-      "answer": "85",
-      "workedSolution": "Add the coin values: 50 + 5 + 10 + 20 = 85 cents.",
-      "hintLadder": {
-        "L0": "Read the value printed on each coin or note.",
-        "L1": "Keep cents and dollars separate; do not combine the two units.",
-        "L2": "Add the values, not the number of coins or notes.",
-        "L3": "Check that the total stays within the P1 limit for that unit."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "count_cents"
-      ],
-      "representation": "coin set",
-      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 3,
-        "abstraction": 3,
-        "representation": 3,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 3,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-money",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Money",
-      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
-      "officialTopicId": "moe25_p1_money_1",
-      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 6,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
       "questionId": "draft_p1_money_l06_gp_08",
       "variantFamilyId": "vf_p1_money_l06_gp_08",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
       "format": "numeric_input",
-      "prompt": "Count the coins at the book fair: 5¢, 10¢, 20¢, 50¢. What is the total in cents?",
+      "prompt": "What is the total value of the coins 5¢, 10¢, 10¢, 50¢, measured in cents?",
       "options": [],
-      "answer": "85",
-      "workedSolution": "Add the coin values: 5 + 10 + 20 + 50 = 85 cents.",
+      "answer": "75",
+      "workedSolution": "Add the coin values: 5¢ + 10¢ + 10¢ + 50¢ = 75 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -451,7 +451,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
+        "canonicalAnswer": "75",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -494,10 +494,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
       "format": "numeric_input",
-      "prompt": "Count the coins at the game stall: 10¢, 20¢, 50¢, 5¢. What is the total in cents?",
+      "prompt": "At the school fair, the coins collected are 50¢, 5¢, 20¢, 5¢. How many cents are there altogether?",
       "options": [],
-      "answer": "85",
-      "workedSolution": "Add the coin values: 10 + 20 + 50 + 5 = 85 cents.",
+      "answer": "80",
+      "workedSolution": "Add the coin values: 50¢ + 5¢ + 20¢ + 5¢ = 80 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -506,7 +506,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
+        "canonicalAnswer": "80",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -549,10 +549,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
       "format": "numeric_input",
-      "prompt": "Count the coins at the school canteen: 20¢, 50¢, 5¢, 10¢. What is the total in cents?",
+      "prompt": "A purse holds 20¢, 20¢, 20¢, 20¢ in coins. Find the combined value in cents.",
       "options": [],
-      "answer": "85",
-      "workedSolution": "Add the coin values: 20 + 50 + 5 + 10 = 85 cents.",
+      "answer": "80",
+      "workedSolution": "Add the coin values: 20¢ + 20¢ + 20¢ + 20¢ = 80 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -561,7 +561,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
+        "canonicalAnswer": "80",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -879,23 +879,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
       "format": "single_choice",
-      "prompt": "Which coin combination at the classroom shop makes 50 cents?",
+      "prompt": "Find the coin combination that totals 65 cents.",
       "options": [
         {
           "id": "a",
-          "label": "5¢ + 5¢ + 20¢ + 20¢"
+          "label": "5¢ + 10¢ + 10¢ + 20¢ + 20¢"
         },
         {
           "id": "b",
-          "label": "5¢ + 5¢"
+          "label": "10¢ + 50¢"
         },
         {
           "id": "c",
-          "label": "5¢ + 20¢"
+          "label": "20¢ + 50¢"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 50 cents: 5¢ + 5¢ + 20¢ + 20¢.",
+      "workedSolution": "The values in the correct set add to 65 cents: 5¢ + 10¢ + 10¢ + 20¢ + 20¢.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -947,23 +947,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
       "format": "single_choice",
-      "prompt": "Which coin combination at the coin tray makes $15?",
+      "prompt": "At the school fair, which notes make $60?",
       "options": [
         {
           "id": "a",
-          "label": "$1 + $2 + $2 + $10"
+          "label": "$10 + $50"
         },
         {
           "id": "b",
-          "label": "$1 + $2"
+          "label": "$1 + $1 + $1 + $2 + $50"
         },
         {
           "id": "c",
-          "label": "$1 + $2"
+          "label": "$1 + $2 + $2 + $10 + $50"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 15 dollars: $1 + $2 + $2 + $10.",
+      "workedSolution": "The values in the correct set add to 60 dollars: $10 + $50.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -1015,23 +1015,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
       "format": "single_choice",
-      "prompt": "Which coin combination at the book fair makes 60 cents?",
+      "prompt": "A coin purse contains coins. Which set is worth 20 cents?",
       "options": [
         {
           "id": "a",
-          "label": "10¢ + 10¢ + 20¢ + 20¢"
-        },
-        {
-          "id": "b",
           "label": "10¢ + 10¢"
         },
         {
+          "id": "b",
+          "label": "5¢ + 10¢"
+        },
+        {
           "id": "c",
-          "label": "10¢ + 20¢"
+          "label": "5¢ + 5¢ + 5¢ + 5¢ + 5¢"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 60 cents: 10¢ + 10¢ + 20¢ + 20¢.",
+      "workedSolution": "The values in the correct set add to 20 cents: 10¢ + 10¢.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -1083,23 +1083,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
       "format": "single_choice",
-      "prompt": "Which coin combination at the game stall makes $25?",
+      "prompt": "Select the set of notes whose values total $40.",
       "options": [
         {
           "id": "a",
-          "label": "$5 + $5 + $5 + $10"
+          "label": "$10 + $10 + $10 + $10"
         },
         {
           "id": "b",
-          "label": "$5 + $5"
+          "label": "$5 + $5 + $5 + $10 + $10"
         },
         {
           "id": "c",
-          "label": "$5 + $5"
+          "label": "$5 + $10 + $10 + $10 + $10"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 25 dollars: $5 + $5 + $5 + $10.",
+      "workedSolution": "The values in the correct set add to 40 dollars: $10 + $10 + $10 + $10.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -1151,23 +1151,23 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to help read denominations and count values without revealing the total.",
       "format": "single_choice",
-      "prompt": "Which coin combination at the school canteen makes 70 cents?",
+      "prompt": "A coin purse contains coins. Which set is worth 80 cents?",
       "options": [
         {
           "id": "a",
-          "label": "5¢ + 5¢ + 10¢ + 50¢"
+          "label": "10¢ + 10¢ + 20¢ + 20¢ + 20¢"
         },
         {
           "id": "b",
-          "label": "5¢ + 5¢"
+          "label": "5¢ + 10¢ + 10¢ + 50¢"
         },
         {
           "id": "c",
-          "label": "5¢ + 10¢"
+          "label": "5¢ + 20¢ + 20¢ + 20¢ + 20¢"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 70 cents: 5¢ + 5¢ + 10¢ + 50¢.",
+      "workedSolution": "The values in the correct set add to 80 cents: 10¢ + 10¢ + 20¢ + 20¢ + 20¢.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -1219,10 +1219,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Read the denomination 20 cents. Write its value in cents.",
+      "prompt": "A pupil sees a 5¢ coin during the coin album. How many cents is it worth?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "The denomination shown is 20 cents, so its value is 20 cents.",
+      "answer": "5",
+      "workedSolution": "The coin is marked 5 cents, so its value is 5 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -1231,7 +1231,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1329,10 +1329,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Read the denomination 5 cents. Write its value in cents.",
+      "prompt": "A pupil sees a 50¢ coin during the school bazaar. How many cents is it worth?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "The denomination shown is 5 cents, so its value is 5 cents.",
+      "answer": "50",
+      "workedSolution": "The coin is marked 50 cents, so its value is 50 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -1341,7 +1341,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "50",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1439,10 +1439,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Read the denomination 20 cents. Write its value in cents.",
+      "prompt": "A pupil sees a 50¢ coin during the family game. How many cents is it worth?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "The denomination shown is 20 cents, so its value is 20 cents.",
+      "answer": "50",
+      "workedSolution": "The coin is marked 50 cents, so its value is 50 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -1451,7 +1451,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "50",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1494,10 +1494,65 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A coin tray contains 20¢, 50¢, 5¢. Find the total amount in cents.",
+      "prompt": "At the school fair, the coins collected are 20¢, 20¢, 10¢. How many cents are there altogether?",
+      "options": [],
+      "answer": "50",
+      "workedSolution": "Add the coin values: 20¢ + 20¢ + 10¢ = 50 cents.",
+      "hintLadder": {
+        "L0": "Read the value printed on each coin or note.",
+        "L1": "Keep cents and dollars separate; do not combine the two units.",
+        "L2": "Add the values, not the number of coins or notes.",
+        "L3": "Check that the total stays within the P1 limit for that unit."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "50",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_cents"
+      ],
+      "representation": "coin set",
+      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
+      "difficulty": {
+        "numberComplexity": 2,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 3,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-money",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Money",
+      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
+      "officialTopicId": "moe25_p1_money_1",
+      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 6,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
+      "questionId": "draft_p1_money_l06_ic_07",
+      "variantFamilyId": "vf_p1_money_l06_ic_07",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A coin tray contains 50¢, 10¢, 10¢, 5¢. Find the total amount in cents.",
       "options": [],
       "answer": "75",
-      "workedSolution": "Add the coin values: 20 + 50 + 5 = 75 cents.",
+      "workedSolution": "Add the coin values: 50¢ + 10¢ + 10¢ + 5¢ = 75 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -1544,70 +1599,15 @@
       "difficultyLevel": 6,
       "studentFacingDifficulty": "Medium",
       "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
-      "questionId": "draft_p1_money_l06_ic_07",
-      "variantFamilyId": "vf_p1_money_l06_ic_07",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "A coin tray contains 50¢, 5¢, 10¢, 20¢. Find the total amount in cents.",
-      "options": [],
-      "answer": "85",
-      "workedSolution": "Add the coin values: 50 + 5 + 10 + 20 = 85 cents.",
-      "hintLadder": {
-        "L0": "Read the value printed on each coin or note.",
-        "L1": "Keep cents and dollars separate; do not combine the two units.",
-        "L2": "Add the values, not the number of coins or notes.",
-        "L3": "Check that the total stays within the P1 limit for that unit."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "count_cents"
-      ],
-      "representation": "coin set",
-      "distinctnessNote": "Counts a set of Singapore coins in cents up to 100.",
-      "difficulty": {
-        "numberComplexity": 2,
-        "steps": 3,
-        "abstraction": 3,
-        "representation": 3,
-        "contextFamiliarity": 2,
-        "reasoningDemand": 3,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 3
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-money",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Money",
-      "microTopicTitle": "Recognising Singapore coins and notes; counting money",
-      "officialTopicId": "moe25_p1_money_1",
-      "officialSyllabusRef": "P1 Money 1.1, counting cents up to $1 and dollars up to $100, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 6,
-      "studentFacingDifficulty": "Medium",
-      "difficultyCalibrationNote": "P1 money level 6: Selects equivalent combinations and compares value rather than the number of pieces.",
       "questionId": "draft_p1_money_l06_ic_08",
       "variantFamilyId": "vf_p1_money_l06_ic_08",
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A coin tray contains 5¢, 10¢, 20¢, 50¢. Find the total amount in cents.",
+      "prompt": "A purse holds 5¢, 5¢, 50¢, 5¢ in coins. Find the combined value in cents.",
       "options": [],
-      "answer": "85",
-      "workedSolution": "Add the coin values: 5 + 10 + 20 + 50 = 85 cents.",
+      "answer": "65",
+      "workedSolution": "Add the coin values: 5¢ + 5¢ + 50¢ + 5¢ = 65 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -1616,7 +1616,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
+        "canonicalAnswer": "65",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1659,10 +1659,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A coin tray contains 10¢, 20¢, 50¢, 5¢. Find the total amount in cents.",
+      "prompt": "Count the coins: 10¢, 5¢, 5¢, 10¢. What is the total in cents?",
       "options": [],
-      "answer": "85",
-      "workedSolution": "Add the coin values: 10 + 20 + 50 + 5 = 85 cents.",
+      "answer": "30",
+      "workedSolution": "Add the coin values: 10¢ + 5¢ + 5¢ + 10¢ = 30 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -1671,7 +1671,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
+        "canonicalAnswer": "30",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1714,10 +1714,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A coin tray contains 20¢, 50¢, 5¢, 10¢. Find the total amount in cents.",
+      "prompt": "What is the total value of the coins 50¢, 20¢, 20¢, 10¢, measured in cents?",
       "options": [],
-      "answer": "85",
-      "workedSolution": "Add the coin values: 20 + 50 + 5 + 10 = 85 cents.",
+      "answer": "100",
+      "workedSolution": "Add the coin values: 50¢ + 20¢ + 20¢ + 10¢ = 100 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -1726,7 +1726,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
+        "canonicalAnswer": "100",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1824,10 +1824,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A note wallet contains $10, $50. Find the total amount in dollars.",
+      "prompt": "How many dollars are represented by the note values $2, $10?",
       "options": [],
-      "answer": "60",
-      "workedSolution": "Add the note values: 10 + 50 = 60 dollars.",
+      "answer": "12",
+      "workedSolution": "Add the note values: $2 + $10 = $12.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -1836,7 +1836,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "60",
+        "canonicalAnswer": "12",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1879,10 +1879,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A note wallet contains $50. Find the total amount in dollars.",
+      "prompt": "A note collector records $10. Find the total value.",
       "options": [],
-      "answer": "50",
-      "workedSolution": "Add the note values: 50 = 50 dollars.",
+      "answer": "10",
+      "workedSolution": "Add the note values: $10 = $10.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -1891,7 +1891,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2044,23 +2044,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Choose the set of cents denominations that has a total value of 50.",
+      "prompt": "At the school fair, which coin set makes 55 cents?",
       "options": [
         {
           "id": "a",
-          "label": "5¢ + 5¢ + 20¢ + 20¢"
+          "label": "5¢ + 50¢"
         },
         {
           "id": "b",
-          "label": "5¢ + 5¢"
+          "label": "10¢ + 10¢ + 10¢ + 10¢ + 10¢"
         },
         {
           "id": "c",
-          "label": "5¢ + 20¢"
+          "label": "10¢ + 10¢ + 10¢ + 10¢ + 10¢ + 10¢"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 50 cents: 5¢ + 5¢ + 20¢ + 20¢.",
+      "workedSolution": "The values in the correct set add to 55 cents: 5¢ + 50¢.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -2112,23 +2112,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Choose the set of dollars denominations that has a total value of 15.",
+      "prompt": "Find the note combination that totals $65.",
       "options": [
         {
           "id": "a",
-          "label": "$1 + $2 + $2 + $10"
+          "label": "$5 + $10 + $50"
         },
         {
           "id": "b",
-          "label": "$1 + $2"
+          "label": "$10 + $10 + $10 + $10 + $10 + $10"
         },
         {
           "id": "c",
-          "label": "$1 + $2"
+          "label": "$10 + $10 + $50"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 15 dollars: $1 + $2 + $2 + $10.",
+      "workedSolution": "The values in the correct set add to 65 dollars: $5 + $10 + $50.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -2180,23 +2180,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Choose the set of cents denominations that has a total value of 60.",
+      "prompt": "Which combination of coins is worth 100 cents altogether?",
       "options": [
         {
           "id": "a",
-          "label": "10¢ + 10¢ + 20¢ + 20¢"
+          "label": "10¢ + 10¢ + 10¢ + 10¢ + 10¢ + 50¢"
         },
         {
           "id": "b",
-          "label": "10¢ + 10¢"
+          "label": "5¢ + 5¢ + 5¢ + 10¢ + 20¢ + 50¢"
         },
         {
           "id": "c",
-          "label": "10¢ + 20¢"
+          "label": "5¢ + 5¢ + 10¢ + 10¢ + 10¢ + 50¢"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 60 cents: 10¢ + 10¢ + 20¢ + 20¢.",
+      "workedSolution": "The values in the correct set add to 100 cents: 10¢ + 10¢ + 10¢ + 10¢ + 10¢ + 50¢.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -2248,23 +2248,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Choose the set of dollars denominations that has a total value of 25.",
+      "prompt": "Select the set of notes whose values total $85.",
       "options": [
         {
           "id": "a",
-          "label": "$5 + $5 + $5 + $10"
+          "label": "$5 + $10 + $10 + $10 + $50"
         },
         {
           "id": "b",
-          "label": "$5 + $5"
+          "label": "$10 + $10 + $10 + $50"
         },
         {
           "id": "c",
-          "label": "$5 + $5"
+          "label": "$10 + $10 + $10 + $10 + $50"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 25 dollars: $5 + $5 + $5 + $10.",
+      "workedSolution": "The values in the correct set add to 85 dollars: $5 + $10 + $10 + $10 + $50.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -2316,23 +2316,23 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Choose the set of cents denominations that has a total value of 70.",
+      "prompt": "Which set of coins has a total value of 40 cents?",
       "options": [
         {
           "id": "a",
-          "label": "5¢ + 5¢ + 10¢ + 50¢"
+          "label": "5¢ + 5¢ + 5¢ + 5¢ + 20¢"
         },
         {
           "id": "b",
-          "label": "5¢ + 5¢"
+          "label": "5¢ + 5¢ + 5¢ + 5¢ + 5¢ + 10¢"
         },
         {
           "id": "c",
-          "label": "5¢ + 10¢"
+          "label": "5¢ + 5¢ + 5¢ + 5¢ + 5¢ + 20¢"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 70 cents: 5¢ + 5¢ + 10¢ + 50¢.",
+      "workedSolution": "The values in the correct set add to 40 cents: 5¢ + 5¢ + 5¢ + 5¢ + 20¢.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -2384,10 +2384,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
       "format": "numeric_input",
-      "prompt": "At the school fair, a coin is labelled 20¢. What amount does it represent in cents?",
+      "prompt": "A pupil sees a 5¢ coin during the museum exhibit. How many cents is it worth?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "The denomination shown is 20 cents, so its value is 20 cents.",
+      "answer": "5",
+      "workedSolution": "The coin is marked 5 cents, so its value is 5 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -2396,7 +2396,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2494,10 +2494,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
       "format": "numeric_input",
-      "prompt": "At the garden stall, a coin is labelled 5¢. What amount does it represent in cents?",
+      "prompt": "A pupil sees a 10¢ coin during the classroom quiz. How many cents is it worth?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "The denomination shown is 5 cents, so its value is 5 cents.",
+      "answer": "10",
+      "workedSolution": "The coin is marked 10 cents, so its value is 10 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -2506,7 +2506,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2604,10 +2604,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
       "format": "numeric_input",
-      "prompt": "At the community event, a coin is labelled 20¢. What amount does it represent in cents?",
+      "prompt": "A Singapore coin is marked 50¢. What is its value in cents?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "The denomination shown is 20 cents, so its value is 20 cents.",
+      "answer": "50",
+      "workedSolution": "The coin is marked 50 cents, so its value is 50 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -2616,7 +2616,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "50",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2659,10 +2659,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
       "format": "numeric_input",
-      "prompt": "At the school fair, the coins collected are 20¢, 50¢, 5¢. How many cents are there altogether?",
+      "prompt": "A purse holds 5¢, 5¢, 5¢ in coins. Find the combined value in cents.",
       "options": [],
-      "answer": "75",
-      "workedSolution": "Add the coin values: 20 + 50 + 5 = 75 cents.",
+      "answer": "15",
+      "workedSolution": "Add the coin values: 5¢ + 5¢ + 5¢ = 15 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -2671,7 +2671,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "75",
+        "canonicalAnswer": "15",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2714,10 +2714,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
       "format": "numeric_input",
-      "prompt": "At the museum shop, the coins collected are 50¢, 5¢, 10¢, 20¢. How many cents are there altogether?",
+      "prompt": "Count the coins: 10¢, 50¢, 5¢, 5¢. What is the total in cents?",
       "options": [],
-      "answer": "85",
-      "workedSolution": "Add the coin values: 50 + 5 + 10 + 20 = 85 cents.",
+      "answer": "70",
+      "workedSolution": "Add the coin values: 10¢ + 50¢ + 5¢ + 5¢ = 70 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -2726,7 +2726,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
+        "canonicalAnswer": "70",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2769,10 +2769,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
       "format": "numeric_input",
-      "prompt": "At the garden stall, the coins collected are 5¢, 10¢, 20¢, 50¢. How many cents are there altogether?",
+      "prompt": "At the school fair, the coins collected are 20¢, 5¢, 5¢, 20¢. How many cents are there altogether?",
       "options": [],
-      "answer": "85",
-      "workedSolution": "Add the coin values: 5 + 10 + 20 + 50 = 85 cents.",
+      "answer": "50",
+      "workedSolution": "Add the coin values: 20¢ + 5¢ + 5¢ + 20¢ = 50 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -2781,7 +2781,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
+        "canonicalAnswer": "50",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2824,10 +2824,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
       "format": "numeric_input",
-      "prompt": "At the sports day, the coins collected are 10¢, 20¢, 50¢, 5¢. How many cents are there altogether?",
+      "prompt": "A coin tray contains 20¢, 50¢, 5¢, 20¢. Find the total amount in cents.",
       "options": [],
-      "answer": "85",
-      "workedSolution": "Add the coin values: 10 + 20 + 50 + 5 = 85 cents.",
+      "answer": "95",
+      "workedSolution": "Add the coin values: 20¢ + 50¢ + 5¢ + 20¢ = 95 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -2836,7 +2836,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
+        "canonicalAnswer": "95",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2879,10 +2879,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
       "format": "numeric_input",
-      "prompt": "At the community event, the coins collected are 20¢, 50¢, 5¢, 10¢. How many cents are there altogether?",
+      "prompt": "After a break, count this coin set: 10¢, 20¢, 50¢, 10¢. What is the total in cents?",
       "options": [],
-      "answer": "85",
-      "workedSolution": "Add the coin values: 20 + 50 + 5 + 10 = 85 cents.",
+      "answer": "90",
+      "workedSolution": "Add the coin values: 10¢ + 20¢ + 50¢ + 10¢ = 90 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -2891,7 +2891,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
+        "canonicalAnswer": "90",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3209,23 +3209,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
       "format": "single_choice",
-      "prompt": "At the school fair, a customer wants to make 50 cents using the shown denominations. Which set has exactly that value?",
+      "prompt": "Which combination of coins is worth 65 cents altogether?",
       "options": [
         {
           "id": "a",
-          "label": "5¢ + 5¢ + 20¢ + 20¢"
+          "label": "5¢ + 5¢ + 5¢ + 10¢ + 20¢ + 20¢"
         },
         {
           "id": "b",
-          "label": "5¢ + 5¢"
+          "label": "10¢ + 50¢"
         },
         {
           "id": "c",
-          "label": "5¢ + 20¢"
+          "label": "20¢ + 50¢"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 50 cents: 5¢ + 5¢ + 20¢ + 20¢.",
+      "workedSolution": "The values in the correct set add to 65 cents: 5¢ + 5¢ + 5¢ + 10¢ + 20¢ + 20¢.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -3277,23 +3277,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
       "format": "single_choice",
-      "prompt": "At the museum shop, a customer wants to make $15 using the shown denominations. Which set has exactly that value?",
+      "prompt": "Which set of notes has a total value of $85?",
       "options": [
         {
           "id": "a",
-          "label": "$1 + $2 + $2 + $10"
+          "label": "$5 + $10 + $10 + $10 + $50"
         },
         {
           "id": "b",
-          "label": "$1 + $2"
+          "label": "$10 + $10 + $10 + $50"
         },
         {
           "id": "c",
-          "label": "$1 + $2"
+          "label": "$10 + $10 + $10 + $10 + $50"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 15 dollars: $1 + $2 + $2 + $10.",
+      "workedSolution": "The values in the correct set add to 85 dollars: $5 + $10 + $10 + $10 + $50.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -3345,23 +3345,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
       "format": "single_choice",
-      "prompt": "At the garden stall, a customer wants to make 60 cents using the shown denominations. Which set has exactly that value?",
+      "prompt": "At the school fair, which coin set makes 10 cents?",
       "options": [
         {
           "id": "a",
-          "label": "10¢ + 10¢ + 20¢ + 20¢"
+          "label": "5¢ + 5¢"
         },
         {
           "id": "b",
-          "label": "10¢ + 10¢"
+          "label": "5¢"
         },
         {
           "id": "c",
-          "label": "10¢ + 20¢"
+          "label": "5¢ + 5¢ + 5¢"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 60 cents: 10¢ + 10¢ + 20¢ + 20¢.",
+      "workedSolution": "The values in the correct set add to 10 cents: 5¢ + 5¢.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -3413,23 +3413,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
       "format": "single_choice",
-      "prompt": "At the sports day, a customer wants to make $25 using the shown denominations. Which set has exactly that value?",
+      "prompt": "Choose the notes that add up to $50.",
       "options": [
         {
           "id": "a",
-          "label": "$5 + $5 + $5 + $10"
+          "label": "$10 + $10 + $10 + $10 + $10"
         },
         {
           "id": "b",
-          "label": "$5 + $5"
+          "label": "$5 + $5 + $5 + $10 + $10 + $10"
         },
         {
           "id": "c",
-          "label": "$5 + $5"
+          "label": "$5 + $50"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 25 dollars: $5 + $5 + $5 + $10.",
+      "workedSolution": "The values in the correct set add to 50 dollars: $10 + $10 + $10 + $10 + $10.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -3481,23 +3481,23 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; identify the currency unit and count the denominations in the new context.",
       "format": "single_choice",
-      "prompt": "At the community event, a customer wants to make 70 cents using the shown denominations. Which set has exactly that value?",
+      "prompt": "Choose the coins that add up to 50 cents.",
       "options": [
         {
           "id": "a",
-          "label": "5¢ + 5¢ + 10¢ + 50¢"
+          "label": "5¢ + 5¢ + 10¢ + 10¢ + 10¢ + 10¢"
         },
         {
           "id": "b",
-          "label": "5¢ + 5¢"
+          "label": "5¢ + 5¢ + 5¢ + 10¢ + 20¢"
         },
         {
           "id": "c",
-          "label": "5¢ + 10¢"
+          "label": "5¢ + 10¢ + 10¢ + 10¢ + 20¢"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 70 cents: 5¢ + 5¢ + 10¢ + 50¢.",
+      "workedSolution": "The values in the correct set add to 50 cents: 5¢ + 5¢ + 10¢ + 10¢ + 10¢ + 10¢.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -3549,10 +3549,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the value of a coin marked 20¢.",
+      "prompt": "What is the denomination of a 50¢ coin, in cents?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "The denomination shown is 20 cents, so its value is 20 cents.",
+      "answer": "50",
+      "workedSolution": "The coin is marked 50 cents, so its value is 50 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -3561,7 +3561,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "50",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3659,10 +3659,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the value of a coin marked 5¢.",
+      "prompt": "In the shopping activity, a Singapore coin marked 50¢ is shown. What is its value in cents?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "The denomination shown is 5 cents, so its value is 5 cents.",
+      "answer": "50",
+      "workedSolution": "The coin is marked 50 cents, so its value is 50 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -3671,7 +3671,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "50",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3769,10 +3769,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the value of a coin marked 20¢.",
+      "prompt": "In the coin sorting activity, a Singapore coin marked 10¢ is shown. What is its value in cents?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "The denomination shown is 20 cents, so its value is 20 cents.",
+      "answer": "10",
+      "workedSolution": "The coin is marked 10 cents, so its value is 10 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -3781,7 +3781,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3824,10 +3824,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, count this coin set: 20¢, 50¢, 5¢. What is the total in cents?",
+      "prompt": "Count the coins: 50¢, 5¢, 10¢. What is the total in cents?",
       "options": [],
-      "answer": "75",
-      "workedSolution": "Add the coin values: 20 + 50 + 5 = 75 cents.",
+      "answer": "65",
+      "workedSolution": "Add the coin values: 50¢ + 5¢ + 10¢ = 65 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -3836,7 +3836,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "75",
+        "canonicalAnswer": "65",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3879,10 +3879,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, count this coin set: 50¢, 5¢, 10¢, 20¢. What is the total in cents?",
+      "prompt": "A coin tray contains 20¢, 10¢, 50¢, 10¢. Find the total amount in cents.",
       "options": [],
-      "answer": "85",
-      "workedSolution": "Add the coin values: 50 + 5 + 10 + 20 = 85 cents.",
+      "answer": "90",
+      "workedSolution": "Add the coin values: 20¢ + 10¢ + 50¢ + 10¢ = 90 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -3891,7 +3891,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
+        "canonicalAnswer": "90",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3934,10 +3934,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, count this coin set: 5¢, 10¢, 20¢, 50¢. What is the total in cents?",
+      "prompt": "What is the total value of the coins 10¢, 20¢, 20¢, 50¢, measured in cents?",
       "options": [],
-      "answer": "85",
-      "workedSolution": "Add the coin values: 5 + 10 + 20 + 50 = 85 cents.",
+      "answer": "100",
+      "workedSolution": "Add the coin values: 10¢ + 20¢ + 20¢ + 50¢ = 100 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -3946,7 +3946,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
+        "canonicalAnswer": "100",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3989,10 +3989,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, count this coin set: 10¢, 20¢, 50¢, 5¢. What is the total in cents?",
+      "prompt": "A purse holds 5¢, 50¢, 20¢, 20¢ in coins. Find the combined value in cents.",
       "options": [],
-      "answer": "85",
-      "workedSolution": "Add the coin values: 10 + 20 + 50 + 5 = 85 cents.",
+      "answer": "95",
+      "workedSolution": "Add the coin values: 5¢ + 50¢ + 20¢ + 20¢ = 95 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -4001,7 +4001,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
+        "canonicalAnswer": "95",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4044,10 +4044,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, count this coin set: 20¢, 50¢, 5¢, 10¢. What is the total in cents?",
+      "prompt": "A purse holds 20¢, 5¢, 5¢, 5¢ in coins. Find the combined value in cents.",
       "options": [],
-      "answer": "85",
-      "workedSolution": "Add the coin values: 20 + 50 + 5 + 10 = 85 cents.",
+      "answer": "35",
+      "workedSolution": "Add the coin values: 20¢ + 5¢ + 5¢ + 5¢ = 35 cents.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -4056,7 +4056,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "85",
+        "canonicalAnswer": "35",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4154,10 +4154,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the total value of these notes: $10, $50.",
+      "prompt": "A Singapore note is marked 2, 10 dollars. State the total in dollars.",
       "options": [],
-      "answer": "60",
-      "workedSolution": "Add the note values: 10 + 50 = 60 dollars.",
+      "answer": "12",
+      "workedSolution": "Add the note values: $2 + $10 = $12.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -4166,7 +4166,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "60",
+        "canonicalAnswer": "12",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4209,10 +4209,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the total value of these notes: $50.",
+      "prompt": "A wallet holds notes worth $100. Find the combined value in dollars.",
       "options": [],
-      "answer": "50",
-      "workedSolution": "Add the note values: 50 = 50 dollars.",
+      "answer": "100",
+      "workedSolution": "Add the note values: $100 = $100.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -4221,7 +4221,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "50",
+        "canonicalAnswer": "100",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4374,23 +4374,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall which combination has a value of 50 cents. Choose the equivalent set.",
+      "prompt": "A coin purse contains coins. Which set is worth 65 cents?",
       "options": [
         {
           "id": "a",
-          "label": "5¢ + 5¢ + 20¢ + 20¢"
+          "label": "5¢ + 5¢ + 5¢ + 50¢"
         },
         {
           "id": "b",
-          "label": "5¢ + 5¢"
+          "label": "10¢ + 10¢ + 10¢ + 10¢ + 20¢"
         },
         {
           "id": "c",
-          "label": "5¢ + 20¢"
+          "label": "10¢ + 10¢ + 50¢"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 50 cents: 5¢ + 5¢ + 20¢ + 20¢.",
+      "workedSolution": "The values in the correct set add to 65 cents: 5¢ + 5¢ + 5¢ + 50¢.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -4442,23 +4442,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall which combination has a value of 15 dollars. Choose the equivalent set.",
+      "prompt": "Which group of notes gives exactly $95?",
       "options": [
         {
           "id": "a",
-          "label": "$1 + $2 + $2 + $10"
+          "label": "$5 + $10 + $10 + $10 + $10 + $50"
         },
         {
           "id": "b",
-          "label": "$1 + $2"
+          "label": "$5 + $5 + $10 + $10 + $10 + $50"
         },
         {
           "id": "c",
-          "label": "$1 + $2"
+          "label": "$50 + $50"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 15 dollars: $1 + $2 + $2 + $10.",
+      "workedSolution": "The values in the correct set add to 95 dollars: $5 + $10 + $10 + $10 + $10 + $50.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -4510,23 +4510,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall which combination has a value of 60 cents. Choose the equivalent set.",
+      "prompt": "Select the set of coins whose values total 20 cents.",
       "options": [
         {
           "id": "a",
-          "label": "10¢ + 10¢ + 20¢ + 20¢"
-        },
-        {
-          "id": "b",
           "label": "10¢ + 10¢"
         },
         {
+          "id": "b",
+          "label": "5¢ + 10¢"
+        },
+        {
           "id": "c",
-          "label": "10¢ + 20¢"
+          "label": "5¢ + 5¢ + 5¢ + 5¢ + 5¢"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 60 cents: 10¢ + 10¢ + 20¢ + 20¢.",
+      "workedSolution": "The values in the correct set add to 20 cents: 10¢ + 10¢.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -4578,23 +4578,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall which combination has a value of 25 dollars. Choose the equivalent set.",
+      "prompt": "Which combination of dollar notes is worth $40 altogether?",
       "options": [
         {
           "id": "a",
-          "label": "$5 + $5 + $5 + $10"
+          "label": "$10 + $10 + $10 + $10"
         },
         {
           "id": "b",
-          "label": "$5 + $5"
+          "label": "$5 + $5 + $5 + $10 + $10"
         },
         {
           "id": "c",
-          "label": "$5 + $5"
+          "label": "$5 + $10 + $10 + $10 + $10"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 25 dollars: $5 + $5 + $5 + $10.",
+      "workedSolution": "The values in the correct set add to 40 dollars: $10 + $10 + $10 + $10.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",
@@ -4646,23 +4646,23 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "single_choice",
-      "prompt": "Recall which combination has a value of 70 cents. Choose the equivalent set.",
+      "prompt": "At the school fair, which coin set makes 80 cents?",
       "options": [
         {
           "id": "a",
-          "label": "5¢ + 5¢ + 10¢ + 50¢"
+          "label": "10¢ + 10¢ + 10¢ + 50¢"
         },
         {
           "id": "b",
-          "label": "5¢ + 5¢"
+          "label": "5¢ + 5¢ + 5¢ + 5¢ + 5¢ + 50¢"
         },
         {
           "id": "c",
-          "label": "5¢ + 10¢"
+          "label": "5¢ + 5¢ + 5¢ + 20¢ + 50¢"
         }
       ],
       "answer": "a",
-      "workedSolution": "The values in the correct set add to 70 cents: 5¢ + 5¢ + 10¢ + 50¢.",
+      "workedSolution": "The values in the correct set add to 80 cents: 10¢ + 10¢ + 10¢ + 50¢.",
       "hintLadder": {
         "L0": "Read the value printed on each coin or note.",
         "L1": "Keep cents and dollars separate; do not combine the two units.",

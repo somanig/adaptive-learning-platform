@@ -53,10 +53,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to support place-value alignment and renaming without giving the result.",
       "format": "numeric_input",
-      "prompt": "Use the tens and ones columns to work out 11 + 9.",
+      "prompt": "There are 66 items. 10 more are added. How many are there altogether?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "11 + 9 = 20. Add the ones: 1 + 9 makes 10, so exchange 10 ones for 1 ten. Then combine the tens and ones to get 20.",
+      "answer": "76",
+      "workedSolution": "66 + 10 = 76. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -65,7 +65,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "76",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1153,10 +1153,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Calculate 11 + 9. Show the correct place-value columns in your working.",
+      "prompt": "A number card shows 33. Add 7 using tens and ones. What is the result?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "11 + 9 = 20. Add the ones: 1 + 9 makes 10, so exchange 10 ones for 1 ten. Then combine the tens and ones to get 20.",
+      "answer": "40",
+      "workedSolution": "33 + 7 = 40. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -1165,7 +1165,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "40",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3353,10 +3353,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall how to add two two-digit quantities: what is 11 + 9?",
+      "prompt": "A base-ten model shows 34. Add 7. What number does the model show?",
       "options": [],
-      "answer": "20",
-      "workedSolution": "11 + 9 = 20. Add the ones: 1 + 9 makes 10, so exchange 10 ones for 1 ten. Then combine the tens and ones to get 20.",
+      "answer": "41",
+      "workedSolution": "34 + 7 = 41. Use tens and ones to check the result.",
       "hintLadder": {
         "L0": "Line up tens with tens and ones with ones.",
         "L1": "Work with the ones column and the tens column separately.",
@@ -3365,7 +3365,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "20",
+        "canonicalAnswer": "41",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [

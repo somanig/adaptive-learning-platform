@@ -52,10 +52,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Start at 1 and count on 1 more at the counter mat. What total do you reach?",
+      "prompt": "Find 5 + 4 using a doubles fact or a nearby doubles fact.",
       "options": [],
-      "answer": "2",
-      "workedSolution": "Start with 1 and count on 1: 1 + 1 = 2.",
+      "answer": "9",
+      "workedSolution": "Start with 5 and count on 4: 5 + 4 = 9.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -64,7 +64,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -107,10 +107,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Start at 1 and count on 2 more at the number-card table. What total do you reach?",
+      "prompt": "Use a known addition fact to find the total of 3 and 7.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Start with 1 and count on 2: 1 + 2 = 3.",
+      "answer": "10",
+      "workedSolution": "Start with 3 and count on 7: 3 + 7 = 10.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -119,7 +119,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -162,10 +162,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Start at 1 and count on 3 more at the bead tray. What total do you reach?",
+      "prompt": "Use a doubles or near-doubles fact to work out 2 + 5.",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Start with 1 and count on 3: 1 + 3 = 4.",
+      "answer": "7",
+      "workedSolution": "Start with 2 and count on 5: 2 + 5 = 7.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -174,7 +174,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -217,62 +217,7 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Start at 1 and count on 4 more at the classroom board. What total do you reach?",
-      "options": [],
-      "answer": "5",
-      "workedSolution": "Start with 1 and count on 4: 1 + 4 = 5.",
-      "hintLadder": {
-        "L0": "Look at the addends and decide what is easiest to work with first.",
-        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
-        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
-        "L3": "Check the total by using a different known fact or representation."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "count_on_addition"
-      ],
-      "representation": "counting-on",
-      "distinctnessNote": "Uses counting-on from the first addend.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 1,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental addition within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental addition level 3: Connects counting-on, known bonds and doubles/near-doubles within 10.",
-      "questionId": "draft_p1_add20_l03_gp_05",
-      "variantFamilyId": "vf_p1_add20_l03_gp_05",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
-      "format": "numeric_input",
-      "prompt": "Start at 1 and count on 5 more at the game station. What total do you reach?",
+      "prompt": "Use a known addition fact to find the total of 1 and 5.",
       "options": [],
       "answer": "6",
       "workedSolution": "Start with 1 and count on 5: 1 + 5 = 6.",
@@ -322,15 +267,70 @@
       "difficultyLevel": 3,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 mental addition level 3: Connects counting-on, known bonds and doubles/near-doubles within 10.",
+      "questionId": "draft_p1_add20_l03_gp_05",
+      "variantFamilyId": "vf_p1_add20_l03_gp_05",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
+      "format": "numeric_input",
+      "prompt": "Two trays contain 6 and 4 tokens. What is the combined total?",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "Start with 6 and count on 4: 6 + 4 = 10.",
+      "hintLadder": {
+        "L0": "Look at the addends and decide what is easiest to work with first.",
+        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
+        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
+        "L3": "Check the total by using a different known fact or representation."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "count_on_addition"
+      ],
+      "representation": "counting-on",
+      "distinctnessNote": "Uses counting-on from the first addend.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental addition within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental addition level 3: Connects counting-on, known bonds and doubles/near-doubles within 10.",
       "questionId": "draft_p1_add20_l03_gp_06",
       "variantFamilyId": "vf_p1_add20_l03_gp_06",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Use a bond to make 10 first: what is 5 + 5?",
+      "prompt": "A child puts 9 objects with 1 more objects. How many objects are there?",
       "options": [],
       "answer": "10",
-      "workedSolution": "5 needs 5 to make 10. Split 5 into 5 and 0. Then 10 + 0 = 10.",
+      "workedSolution": "9 + 1 = 10. These two numbers make 10.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -382,10 +382,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Use a bond to make 10 first: what is 6 + 4?",
+      "prompt": "The two parts are 6 and 4. What whole do they make?",
       "options": [],
       "answer": "10",
-      "workedSolution": "6 needs 4 to make 10. Split 4 into 4 and 0. Then 10 + 0 = 10.",
+      "workedSolution": "6 + 4 = 10. These two numbers make 10.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -437,10 +437,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Use a bond to make 10 first: what is 7 + 3?",
+      "prompt": "Which addition sentence shows that 6 + 4 makes 10?",
       "options": [],
       "answer": "10",
-      "workedSolution": "7 needs 3 to make 10. Split 3 into 3 and 0. Then 10 + 0 = 10.",
+      "workedSolution": "6 + 4 = 10. These two numbers make 10.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -492,10 +492,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Use a bond to make 10 first: what is 8 + 2?",
+      "prompt": "Calculate 3 + 7 using the make-ten strategy. What is the sum?",
       "options": [],
       "answer": "10",
-      "workedSolution": "8 needs 2 to make 10. Split 2 into 2 and 0. Then 10 + 0 = 10.",
+      "workedSolution": "3 + 7 = 10. These two numbers make 10.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -547,10 +547,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Use a bond to make 10 first: what is 9 + 1?",
+      "prompt": "Count 2, then add 8. What total do you get?",
       "options": [],
       "answer": "10",
-      "workedSolution": "9 needs 1 to make 10. Split 1 into 1 and 0. Then 10 + 0 = 10.",
+      "workedSolution": "2 + 8 = 10. These two numbers make 10.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -602,10 +602,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Use a doubles or near-doubles fact to work out 1 + 1.",
+      "prompt": "Find 4 + 6 using a doubles fact or a nearby doubles fact.",
       "options": [],
-      "answer": "2",
-      "workedSolution": "1 + 1 is a doubles fact. Double 1 to get 2.",
+      "answer": "10",
+      "workedSolution": "Start with 4 and count on 6: 4 + 6 = 10.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -614,7 +614,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -657,10 +657,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Use a doubles or near-doubles fact to work out 1 + 2.",
+      "prompt": "At the school fair, 7 objects are joined with 1 more. Find the total.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "The numbers are one apart. Double the smaller number 1 to get 2, then add 1: 3.",
+      "answer": "8",
+      "workedSolution": "Start with 7 and count on 1: 7 + 1 = 8.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -669,7 +669,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -712,10 +712,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Use a doubles or near-doubles fact to work out 2 + 1.",
+      "prompt": "A number card shows 1. Add 6 by counting on. What is the sum?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "The numbers are one apart. Double the smaller number 1 to get 2, then add 1: 3.",
+      "answer": "7",
+      "workedSolution": "Start with 1 and count on 6: 1 + 6 = 7.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -724,7 +724,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -767,10 +767,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Use a doubles or near-doubles fact to work out 2 + 2.",
+      "prompt": "Use a known addition fact to find the total of 4 and 2.",
       "options": [],
-      "answer": "4",
-      "workedSolution": "2 + 2 is a doubles fact. Double 2 to get 4.",
+      "answer": "6",
+      "workedSolution": "Start with 4 and count on 2: 4 + 2 = 6.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -779,7 +779,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -822,10 +822,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Use a doubles or near-doubles fact to work out 2 + 3.",
+      "prompt": "Use a known addition fact to find the total of 6 and 1.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "The numbers are one apart. Double the smaller number 2 to get 4, then add 1: 5.",
+      "answer": "7",
+      "workedSolution": "Start with 6 and count on 1: 6 + 1 = 7.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -834,7 +834,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -877,10 +877,10 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Add these three one-digit numbers: 1 + 1 + 1.",
+      "prompt": "Three groups have 1, 7 and 1 items. How many items are there altogether?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 1 = 3.",
+      "answer": "9",
+      "workedSolution": "Add the three numbers: 1 + 7 + 1 = 9.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -889,7 +889,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -932,10 +932,65 @@
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Add these three one-digit numbers: 1 + 1 + 2.",
+      "prompt": "Find the total of 3, 3 and 4.",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "Add the three numbers: 3 + 3 + 4 = 10.",
+      "hintLadder": {
+        "L0": "Look at the addends and decide what is easiest to work with first.",
+        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
+        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
+        "L3": "Check the total by using a different known fact or representation."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "add_three_one_digit_numbers"
+      ],
+      "representation": "three-addend equation",
+      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental addition within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental addition level 3: Connects counting-on, known bonds and doubles/near-doubles within 10.",
+      "questionId": "draft_p1_add20_l03_gp_18",
+      "variantFamilyId": "vf_p1_add20_l03_gp_18",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
+      "format": "numeric_input",
+      "prompt": "Add these three numbers: 1 + 1 + 2.",
       "options": [],
       "answer": "4",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 2 = 4.",
+      "workedSolution": "Add the three numbers: 1 + 1 + 2 = 4.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -982,125 +1037,15 @@
       "difficultyLevel": 3,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 mental addition level 3: Connects counting-on, known bonds and doubles/near-doubles within 10.",
-      "questionId": "draft_p1_add20_l03_gp_18",
-      "variantFamilyId": "vf_p1_add20_l03_gp_18",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
-      "format": "numeric_input",
-      "prompt": "Add these three one-digit numbers: 1 + 1 + 3.",
-      "options": [],
-      "answer": "5",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 3 = 5.",
-      "hintLadder": {
-        "L0": "Look at the addends and decide what is easiest to work with first.",
-        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
-        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
-        "L3": "Check the total by using a different known fact or representation."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "add_three_one_digit_numbers"
-      ],
-      "representation": "three-addend equation",
-      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 1,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental addition within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental addition level 3: Connects counting-on, known bonds and doubles/near-doubles within 10.",
       "questionId": "draft_p1_add20_l03_gp_19",
       "variantFamilyId": "vf_p1_add20_l03_gp_19",
       "purpose": "guided_practice",
       "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "Add these three one-digit numbers: 1 + 1 + 4.",
-      "options": [],
-      "answer": "6",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 4 = 6.",
-      "hintLadder": {
-        "L0": "Look at the addends and decide what is easiest to work with first.",
-        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
-        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
-        "L3": "Check the total by using a different known fact or representation."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "add_three_one_digit_numbers"
-      ],
-      "representation": "three-addend equation",
-      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 1,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 4,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental addition within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental addition level 3: Connects counting-on, known bonds and doubles/near-doubles within 10.",
-      "questionId": "draft_p1_add20_l03_gp_20",
-      "variantFamilyId": "vf_p1_add20_l03_gp_20",
-      "purpose": "guided_practice",
-      "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
-      "format": "numeric_input",
-      "prompt": "Add these three one-digit numbers: 1 + 1 + 5.",
+      "prompt": "A class collects 2, 2 and 3 cards. How many cards are collected?",
       "options": [],
       "answer": "7",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 5 = 7.",
+      "workedSolution": "Add the three numbers: 2 + 2 + 3 = 7.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1147,15 +1092,15 @@
       "difficultyLevel": 3,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 mental addition level 3: Connects counting-on, known bonds and doubles/near-doubles within 10.",
-      "questionId": "draft_p1_add20_l03_ic_01",
-      "variantFamilyId": "vf_p1_add20_l03_ic_01",
-      "purpose": "independent_check",
-      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "questionId": "draft_p1_add20_l03_gp_20",
+      "variantFamilyId": "vf_p1_add20_l03_gp_20",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may be shown progressively to suggest a mental strategy without giving the total.",
       "format": "numeric_input",
-      "prompt": "A number card shows 1. Add 1 by counting on. What is the sum?",
+      "prompt": "A class collects 1, 7 and 1 cards. How many cards are collected?",
       "options": [],
-      "answer": "2",
-      "workedSolution": "Start with 1 and count on 1: 1 + 1 = 2.",
+      "answer": "9",
+      "workedSolution": "Add the three numbers: 1 + 7 + 1 = 9.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1164,7 +1109,62 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "9",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "add_three_one_digit_numbers"
+      ],
+      "representation": "three-addend equation",
+      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 4,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental addition within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental addition level 3: Connects counting-on, known bonds and doubles/near-doubles within 10.",
+      "questionId": "draft_p1_add20_l03_ic_01",
+      "variantFamilyId": "vf_p1_add20_l03_ic_01",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Start at 5 and count on 4 more. What total do you reach?",
+      "options": [],
+      "answer": "9",
+      "workedSolution": "Start with 5 and count on 4: 5 + 4 = 9.",
+      "hintLadder": {
+        "L0": "Look at the addends and decide what is easiest to work with first.",
+        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
+        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
+        "L3": "Check the total by using a different known fact or representation."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1207,10 +1207,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A number card shows 1. Add 2 by counting on. What is the sum?",
+      "prompt": "Recall the addition fact: what is 8 + 1?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Start with 1 and count on 2: 1 + 2 = 3.",
+      "answer": "9",
+      "workedSolution": "Start with 8 and count on 1: 8 + 1 = 9.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1219,7 +1219,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1262,10 +1262,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A number card shows 1. Add 3 by counting on. What is the sum?",
+      "prompt": "Two trays contain 1 and 8 tokens. What is the combined total?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Start with 1 and count on 3: 1 + 3 = 4.",
+      "answer": "9",
+      "workedSolution": "Start with 1 and count on 8: 1 + 8 = 9.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1274,7 +1274,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1317,10 +1317,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A number card shows 1. Add 4 by counting on. What is the sum?",
+      "prompt": "Find 4 + 5 using a doubles fact or a nearby doubles fact.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Start with 1 and count on 4: 1 + 4 = 5.",
+      "answer": "9",
+      "workedSolution": "Start with 4 and count on 5: 4 + 5 = 9.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1329,7 +1329,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1372,10 +1372,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "A number card shows 1. Add 5 by counting on. What is the sum?",
+      "prompt": "Which total is made by combining 6 and 4?",
       "options": [],
-      "answer": "6",
-      "workedSolution": "Start with 1 and count on 5: 1 + 5 = 6.",
+      "answer": "10",
+      "workedSolution": "Start with 6 and count on 4: 6 + 4 = 10.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1384,7 +1384,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1427,10 +1427,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Work out 5 + 5 by making 10. What is the total?",
+      "prompt": "Use a number bond to make 10: what is 2 + 8?",
       "options": [],
       "answer": "10",
-      "workedSolution": "5 needs 5 to make 10. Split 5 into 5 and 0. Then 10 + 0 = 10.",
+      "workedSolution": "2 + 8 = 10. These two numbers make 10.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1482,10 +1482,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Work out 6 + 4 by making 10. What is the total?",
+      "prompt": "What whole is made from the two parts 4 and 6?",
       "options": [],
       "answer": "10",
-      "workedSolution": "6 needs 4 to make 10. Split 4 into 4 and 0. Then 10 + 0 = 10.",
+      "workedSolution": "4 + 6 = 10. These two numbers make 10.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1537,10 +1537,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Work out 7 + 3 by making 10. What is the total?",
+      "prompt": "A ten-frame shows 4 counters in one colour and 6 in another. How many counters are there?",
       "options": [],
       "answer": "10",
-      "workedSolution": "7 needs 3 to make 10. Split 3 into 3 and 0. Then 10 + 0 = 10.",
+      "workedSolution": "4 + 6 = 10. These two numbers make 10.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1592,10 +1592,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Work out 8 + 2 by making 10. What is the total?",
+      "prompt": "Work out the total when 7 and 3 are put together.",
       "options": [],
       "answer": "10",
-      "workedSolution": "8 needs 2 to make 10. Split 2 into 2 and 0. Then 10 + 0 = 10.",
+      "workedSolution": "7 + 3 = 10. These two numbers make 10.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1647,10 +1647,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Work out 9 + 1 by making 10. What is the total?",
+      "prompt": "A group has 5 objects. Another 5 objects join it. Find the total.",
       "options": [],
       "answer": "10",
-      "workedSolution": "9 needs 1 to make 10. Split 1 into 1 and 0. Then 10 + 0 = 10.",
+      "workedSolution": "5 + 5 = 10. These two numbers make 10.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1702,10 +1702,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find 1 + 1 using a doubles fact or a nearby doubles fact.",
+      "prompt": "Which total is made by combining 6 and 2?",
       "options": [],
-      "answer": "2",
-      "workedSolution": "1 + 1 is a doubles fact. Double 1 to get 2.",
+      "answer": "8",
+      "workedSolution": "Start with 6 and count on 2: 6 + 2 = 8.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1714,7 +1714,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1757,10 +1757,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find 1 + 2 using a doubles fact or a nearby doubles fact.",
+      "prompt": "Find 4 + 3 using a doubles fact or a nearby doubles fact.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "The numbers are one apart. Double the smaller number 1 to get 2, then add 1: 3.",
+      "answer": "7",
+      "workedSolution": "Start with 4 and count on 3: 4 + 3 = 7.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1769,7 +1769,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1812,10 +1812,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find 2 + 1 using a doubles fact or a nearby doubles fact.",
+      "prompt": "At the school fair, 2 objects are joined with 8 more. Find the total.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "The numbers are one apart. Double the smaller number 1 to get 2, then add 1: 3.",
+      "answer": "10",
+      "workedSolution": "Start with 2 and count on 8: 2 + 8 = 10.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1824,7 +1824,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1867,10 +1867,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find 2 + 2 using a doubles fact or a nearby doubles fact.",
+      "prompt": "Two trays contain 1 and 7 tokens. What is the combined total?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "2 + 2 is a doubles fact. Double 2 to get 4.",
+      "answer": "8",
+      "workedSolution": "Start with 1 and count on 7: 1 + 7 = 8.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1879,7 +1879,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1922,10 +1922,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find 2 + 3 using a doubles fact or a nearby doubles fact.",
+      "prompt": "Recall the addition fact: what is 7 + 3?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "The numbers are one apart. Double the smaller number 2 to get 4, then add 1: 5.",
+      "answer": "10",
+      "workedSolution": "Start with 7 and count on 3: 7 + 3 = 10.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1934,7 +1934,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -1977,10 +1977,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the total of 1, 1 and 1.",
+      "prompt": "Start at 5 and count on 3 more. What total do you reach?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 1 = 3.",
+      "answer": "8",
+      "workedSolution": "Start with 5 and count on 3: 5 + 3 = 8.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -1989,7 +1989,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2032,10 +2032,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the total of 1, 1 and 2.",
+      "prompt": "Use a known addition fact to find the total of 3 and 6.",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 2 = 4.",
+      "answer": "9",
+      "workedSolution": "Start with 3 and count on 6: 3 + 6 = 9.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2044,7 +2044,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2087,10 +2087,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the total of 1, 1 and 3.",
+      "prompt": "Which total is made by combining 6 and 1?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 3 = 5.",
+      "answer": "7",
+      "workedSolution": "Start with 6 and count on 1: 6 + 1 = 7.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2099,7 +2099,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2142,10 +2142,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the total of 1, 1 and 4.",
+      "prompt": "Start at 4 and count on 3 more. What total do you reach?",
       "options": [],
-      "answer": "6",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 4 = 6.",
+      "answer": "7",
+      "workedSolution": "Start with 4 and count on 3: 4 + 3 = 7.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2154,7 +2154,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2197,10 +2197,10 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted attempt; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Find the total of 1, 1 and 5.",
+      "prompt": "Find 4 + 1 using a doubles fact or a nearby doubles fact.",
       "options": [],
-      "answer": "7",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 5 = 7.",
+      "answer": "5",
+      "workedSolution": "Start with 4 and count on 1: 4 + 1 = 5.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2209,7 +2209,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "7",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2527,10 +2527,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "A score of 5 needs 5 more to reach 10. The remaining 0 points are then added. What is 5 + 5?",
+      "prompt": "Two trays contain 4 and 4 tokens. What is the combined total?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "5 needs 5 to make 10. Split 5 into 5 and 0. Then 10 + 0 = 10.",
+      "answer": "8",
+      "workedSolution": "Start with 4 and count on 4: 4 + 4 = 8.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2539,7 +2539,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2582,10 +2582,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "A score of 6 needs 4 more to reach 10. The remaining 0 points are then added. What is 6 + 4?",
+      "prompt": "At the school fair, 6 objects are joined with 3 more. Find the total.",
       "options": [],
-      "answer": "10",
-      "workedSolution": "6 needs 4 to make 10. Split 4 into 4 and 0. Then 10 + 0 = 10.",
+      "answer": "9",
+      "workedSolution": "Start with 6 and count on 3: 6 + 3 = 9.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2594,7 +2594,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2637,10 +2637,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "A score of 7 needs 3 more to reach 10. The remaining 0 points are then added. What is 7 + 3?",
+      "prompt": "Start at 2 and count on 1 more. What total do you reach?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "7 needs 3 to make 10. Split 3 into 3 and 0. Then 10 + 0 = 10.",
+      "answer": "3",
+      "workedSolution": "Start with 2 and count on 1: 2 + 1 = 3.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2649,7 +2649,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2692,10 +2692,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "A score of 8 needs 2 more to reach 10. The remaining 0 points are then added. What is 8 + 2?",
+      "prompt": "Recall the addition fact: what is 3 + 1?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "8 needs 2 to make 10. Split 2 into 2 and 0. Then 10 + 0 = 10.",
+      "answer": "4",
+      "workedSolution": "Start with 3 and count on 1: 3 + 1 = 4.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2704,7 +2704,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "4",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2747,10 +2747,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "A score of 9 needs 1 more to reach 10. The remaining 0 points are then added. What is 9 + 1?",
+      "prompt": "Two trays contain 1 and 2 tokens. What is the combined total?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "9 needs 1 to make 10. Split 1 into 1 and 0. Then 10 + 0 = 10.",
+      "answer": "3",
+      "workedSolution": "Start with 1 and count on 2: 1 + 2 = 3.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2759,7 +2759,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "3",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2802,10 +2802,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "Two trays contain 1 and 1 tokens. Use a doubles or near-doubles idea to find the combined total.",
+      "prompt": "A number card shows 6. Add 2 by counting on. What is the sum?",
       "options": [],
-      "answer": "2",
-      "workedSolution": "1 + 1 is a doubles fact. Double 1 to get 2.",
+      "answer": "8",
+      "workedSolution": "Start with 6 and count on 2: 6 + 2 = 8.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2814,7 +2814,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2857,10 +2857,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "Two trays contain 1 and 2 tokens. Use a doubles or near-doubles idea to find the combined total.",
+      "prompt": "Start at 3 and count on 5 more. What total do you reach?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "The numbers are one apart. Double the smaller number 1 to get 2, then add 1: 3.",
+      "answer": "8",
+      "workedSolution": "Start with 3 and count on 5: 3 + 5 = 8.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2869,7 +2869,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2912,10 +2912,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "Two trays contain 2 and 1 tokens. Use a doubles or near-doubles idea to find the combined total.",
+      "prompt": "A number card shows 2. Add 3 by counting on. What is the sum?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "The numbers are one apart. Double the smaller number 1 to get 2, then add 1: 3.",
+      "answer": "5",
+      "workedSolution": "Start with 2 and count on 3: 2 + 3 = 5.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2924,7 +2924,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -2967,10 +2967,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "Two trays contain 2 and 2 tokens. Use a doubles or near-doubles idea to find the combined total.",
+      "prompt": "Two trays contain 7 and 2 tokens. What is the combined total?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "2 + 2 is a doubles fact. Double 2 to get 4.",
+      "answer": "9",
+      "workedSolution": "Start with 7 and count on 2: 7 + 2 = 9.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -2979,7 +2979,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3022,10 +3022,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "Two trays contain 2 and 3 tokens. Use a doubles or near-doubles idea to find the combined total.",
+      "prompt": "Use a doubles or near-doubles fact to work out 5 + 2.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "The numbers are one apart. Double the smaller number 2 to get 4, then add 1: 5.",
+      "answer": "7",
+      "workedSolution": "Start with 5 and count on 2: 5 + 2 = 7.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3034,7 +3034,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3077,10 +3077,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "At the school fair stall, three groups have 1, 1 and 1 items. How many items are there altogether?",
+      "prompt": "Find the total of 2, 6 and 1.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 1 = 3.",
+      "answer": "9",
+      "workedSolution": "Add the three numbers: 2 + 6 + 1 = 9.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3089,7 +3089,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3132,10 +3132,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "At the library display, three groups have 1, 1 and 2 items. How many items are there altogether?",
+      "prompt": "Three groups have 1, 3 and 2 items. How many items are there altogether?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 2 = 4.",
+      "answer": "6",
+      "workedSolution": "Add the three numbers: 1 + 3 + 2 = 6.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3144,7 +3144,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3187,10 +3187,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "At the sports table, three groups have 1, 1 and 3 items. How many items are there altogether?",
+      "prompt": "A class collects 1, 6 and 1 cards. How many cards are collected?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 3 = 5.",
+      "answer": "8",
+      "workedSolution": "Add the three numbers: 1 + 6 + 1 = 8.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3199,7 +3199,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3242,10 +3242,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "At the garden event, three groups have 1, 1 and 4 items. How many items are there altogether?",
+      "prompt": "Add these three numbers: 5 + 2 + 3.",
       "options": [],
-      "answer": "6",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 4 = 6.",
+      "answer": "10",
+      "workedSolution": "Add the three numbers: 5 + 2 + 3 = 10.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3254,7 +3254,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3297,10 +3297,10 @@
       "purpose": "transfer",
       "studentHintPolicy": "Unassisted first attempt; select a mental strategy suitable for the new context.",
       "format": "numeric_input",
-      "prompt": "At the museum activity, three groups have 1, 1 and 5 items. How many items are there altogether?",
+      "prompt": "Add these three numbers: 6 + 2 + 2.",
       "options": [],
-      "answer": "7",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 5 = 7.",
+      "answer": "10",
+      "workedSolution": "Add the three numbers: 6 + 2 + 2 = 10.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3309,7 +3309,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "7",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3352,10 +3352,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the sum: begin at 1 and count on 1. What number do you reach?",
+      "prompt": "Use a doubles or near-doubles fact to work out 6 + 2.",
       "options": [],
-      "answer": "2",
-      "workedSolution": "Start with 1 and count on 1: 1 + 1 = 2.",
+      "answer": "8",
+      "workedSolution": "Start with 6 and count on 2: 6 + 2 = 8.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3364,7 +3364,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3407,10 +3407,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the sum: begin at 1 and count on 2. What number do you reach?",
+      "prompt": "A number card shows 4. Add 3 by counting on. What is the sum?",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Start with 1 and count on 2: 1 + 2 = 3.",
+      "answer": "7",
+      "workedSolution": "Start with 4 and count on 3: 4 + 3 = 7.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3419,7 +3419,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3462,10 +3462,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the sum: begin at 1 and count on 3. What number do you reach?",
+      "prompt": "Which total is made by combining 2 and 8?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "Start with 1 and count on 3: 1 + 3 = 4.",
+      "answer": "10",
+      "workedSolution": "Start with 2 and count on 8: 2 + 8 = 10.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3474,7 +3474,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3517,10 +3517,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the sum: begin at 1 and count on 4. What number do you reach?",
+      "prompt": "At the school fair, 7 objects are joined with 2 more. Find the total.",
       "options": [],
-      "answer": "5",
-      "workedSolution": "Start with 1 and count on 4: 1 + 4 = 5.",
+      "answer": "9",
+      "workedSolution": "Start with 7 and count on 2: 7 + 2 = 9.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3529,7 +3529,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3572,10 +3572,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the sum: begin at 1 and count on 5. What number do you reach?",
+      "prompt": "Start at 5 and count on 2 more. What total do you reach?",
       "options": [],
-      "answer": "6",
-      "workedSolution": "Start with 1 and count on 5: 1 + 5 = 6.",
+      "answer": "7",
+      "workedSolution": "Start with 5 and count on 2: 5 + 2 = 7.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3584,7 +3584,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "6",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3627,10 +3627,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Remember the make-10 strategy. What is 5 + 5?",
+      "prompt": "Recall the addition fact: what is 3 + 4?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "5 needs 5 to make 10. Split 5 into 5 and 0. Then 10 + 0 = 10.",
+      "answer": "7",
+      "workedSolution": "Start with 3 and count on 4: 3 + 4 = 7.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3639,7 +3639,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3682,10 +3682,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Remember the make-10 strategy. What is 6 + 4?",
+      "prompt": "Use a known addition fact to find the total of 2 and 3.",
       "options": [],
-      "answer": "10",
-      "workedSolution": "6 needs 4 to make 10. Split 4 into 4 and 0. Then 10 + 0 = 10.",
+      "answer": "5",
+      "workedSolution": "Start with 2 and count on 3: 2 + 3 = 5.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3694,7 +3694,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3737,10 +3737,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Remember the make-10 strategy. What is 7 + 3?",
+      "prompt": "Use a doubles or near-doubles fact to work out 6 + 1.",
       "options": [],
-      "answer": "10",
-      "workedSolution": "7 needs 3 to make 10. Split 3 into 3 and 0. Then 10 + 0 = 10.",
+      "answer": "7",
+      "workedSolution": "Start with 6 and count on 1: 6 + 1 = 7.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3749,7 +3749,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "7",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3792,10 +3792,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Remember the make-10 strategy. What is 8 + 2?",
+      "prompt": "Two trays contain 4 and 2 tokens. What is the combined total?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "8 needs 2 to make 10. Split 2 into 2 and 0. Then 10 + 0 = 10.",
+      "answer": "6",
+      "workedSolution": "Start with 4 and count on 2: 4 + 2 = 6.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3804,7 +3804,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "6",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3847,10 +3847,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Remember the make-10 strategy. What is 9 + 1?",
+      "prompt": "Start at 4 and count on 1 more. What total do you reach?",
       "options": [],
-      "answer": "10",
-      "workedSolution": "9 needs 1 to make 10. Split 1 into 1 and 0. Then 10 + 0 = 10.",
+      "answer": "5",
+      "workedSolution": "Start with 4 and count on 1: 4 + 1 = 5.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3859,7 +3859,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "10",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3902,10 +3902,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, use a doubles or near-doubles fact: what is 1 + 1?",
+      "prompt": "Recall the addition fact: what is 5 + 3?",
       "options": [],
-      "answer": "2",
-      "workedSolution": "1 + 1 is a doubles fact. Double 1 to get 2.",
+      "answer": "8",
+      "workedSolution": "Start with 5 and count on 3: 5 + 3 = 8.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3914,7 +3914,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "2",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -3957,10 +3957,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, use a doubles or near-doubles fact: what is 1 + 2?",
+      "prompt": "At the school fair, 8 objects are joined with 1 more. Find the total.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "The numbers are one apart. Double the smaller number 1 to get 2, then add 1: 3.",
+      "answer": "9",
+      "workedSolution": "Start with 8 and count on 1: 8 + 1 = 9.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -3969,7 +3969,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4012,10 +4012,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, use a doubles or near-doubles fact: what is 2 + 1?",
+      "prompt": "Find 1 + 8 using a doubles fact or a nearby doubles fact.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "The numbers are one apart. Double the smaller number 1 to get 2, then add 1: 3.",
+      "answer": "9",
+      "workedSolution": "Start with 1 and count on 8: 1 + 8 = 9.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -4024,7 +4024,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4067,10 +4067,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, use a doubles or near-doubles fact: what is 2 + 2?",
+      "prompt": "Start at 3 and count on 2 more. What total do you reach?",
       "options": [],
-      "answer": "4",
-      "workedSolution": "2 + 2 is a doubles fact. Double 2 to get 4.",
+      "answer": "5",
+      "workedSolution": "Start with 3 and count on 2: 3 + 2 = 5.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -4079,7 +4079,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
+        "canonicalAnswer": "5",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4122,10 +4122,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "After a break, use a doubles or near-doubles fact: what is 2 + 3?",
+      "prompt": "A number card shows 4. Add 4 by counting on. What is the sum?",
       "options": [],
-      "answer": "5",
-      "workedSolution": "The numbers are one apart. Double the smaller number 2 to get 4, then add 1: 5.",
+      "answer": "8",
+      "workedSolution": "Start with 4 and count on 4: 4 + 4 = 8.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -4134,7 +4134,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "5",
+        "canonicalAnswer": "8",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4177,10 +4177,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the total when 1, 1 and 1 are added together.",
+      "prompt": "Use a doubles or near-doubles fact to work out 6 + 3.",
       "options": [],
-      "answer": "3",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 1 = 3.",
+      "answer": "9",
+      "workedSolution": "Start with 6 and count on 3: 6 + 3 = 9.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -4189,7 +4189,7 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "3",
+        "canonicalAnswer": "9",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
@@ -4232,65 +4232,10 @@
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the total when 1, 1 and 2 are added together.",
-      "options": [],
-      "answer": "4",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 2 = 4.",
-      "hintLadder": {
-        "L0": "Look at the addends and decide what is easiest to work with first.",
-        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
-        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
-        "L3": "Check the total by using a different known fact or representation."
-      },
-      "evaluator": {
-        "type": "deterministic_numeric",
-        "canonicalAnswer": "4",
-        "acceptedEquivalentAnswers": []
-      },
-      "misconceptionTags": [
-        "add_three_one_digit_numbers"
-      ],
-      "representation": "three-addend equation",
-      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
-      "difficulty": {
-        "numberComplexity": 1,
-        "steps": 1,
-        "abstraction": 1,
-        "representation": 2,
-        "contextFamiliarity": 1,
-        "reasoningDemand": 2,
-        "languageLoad": 2,
-        "scaffolding": 1,
-        "transferDemand": 2
-      },
-      "curriculumReviewStatus": "pending",
-      "mathematicsReviewStatus": "pending",
-      "hintLeakReviewStatus": "pending"
-    },
-    {
-      "microTopicId": "sg-math-p1-add-within20",
-      "grade": "P1",
-      "pathway": "Core",
-      "strand": "Number and Algebra",
-      "parentTopic": "Addition and Subtraction",
-      "microTopicTitle": "Mental addition within 20",
-      "officialTopicId": "moe25_p1_wn_2",
-      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
-      "publicationStatus": "unpublished_draft",
-      "sourceProvenance": "ai_generated",
-      "requiresHumanReview": true,
-      "difficultyLevel": 3,
-      "studentFacingDifficulty": "Basic",
-      "difficultyCalibrationNote": "P1 mental addition level 3: Connects counting-on, known bonds and doubles/near-doubles within 10.",
-      "questionId": "draft_p1_add20_l03_rc_18",
-      "variantFamilyId": "vf_p1_add20_l03_rc_18",
-      "purpose": "retention_check",
-      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
-      "format": "numeric_input",
-      "prompt": "Recall the total when 1, 1 and 3 are added together.",
+      "prompt": "Start at 1 and count on 4 more. What total do you reach?",
       "options": [],
       "answer": "5",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 3 = 5.",
+      "workedSolution": "Start with 1 and count on 4: 1 + 4 = 5.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -4337,15 +4282,15 @@
       "difficultyLevel": 3,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 mental addition level 3: Connects counting-on, known bonds and doubles/near-doubles within 10.",
-      "questionId": "draft_p1_add20_l03_rc_19",
-      "variantFamilyId": "vf_p1_add20_l03_rc_19",
+      "questionId": "draft_p1_add20_l03_rc_18",
+      "variantFamilyId": "vf_p1_add20_l03_rc_18",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the total when 1, 1 and 4 are added together.",
+      "prompt": "Start at 2 and count on 4 more. What total do you reach?",
       "options": [],
       "answer": "6",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 4 = 6.",
+      "workedSolution": "Start with 2 and count on 4: 2 + 4 = 6.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -4392,15 +4337,15 @@
       "difficultyLevel": 3,
       "studentFacingDifficulty": "Basic",
       "difficultyCalibrationNote": "P1 mental addition level 3: Connects counting-on, known bonds and doubles/near-doubles within 10.",
-      "questionId": "draft_p1_add20_l03_rc_20",
-      "variantFamilyId": "vf_p1_add20_l03_rc_20",
+      "questionId": "draft_p1_add20_l03_rc_19",
+      "variantFamilyId": "vf_p1_add20_l03_rc_19",
       "purpose": "retention_check",
       "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
       "format": "numeric_input",
-      "prompt": "Recall the total when 1, 1 and 5 are added together.",
+      "prompt": "Recall the addition fact: what is 3 + 5?",
       "options": [],
-      "answer": "7",
-      "workedSolution": "Add two numbers first, then add the third: 1 + 1 = 2, and 2 + 5 = 7.",
+      "answer": "8",
+      "workedSolution": "Start with 3 and count on 5: 3 + 5 = 8.",
       "hintLadder": {
         "L0": "Look at the addends and decide what is easiest to work with first.",
         "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
@@ -4409,7 +4354,62 @@
       },
       "evaluator": {
         "type": "deterministic_numeric",
-        "canonicalAnswer": "7",
+        "canonicalAnswer": "8",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "add_three_one_digit_numbers"
+      ],
+      "representation": "three-addend equation",
+      "distinctnessNote": "Adds more than two one-digit numbers within the P1 limit.",
+      "difficulty": {
+        "numberComplexity": 1,
+        "steps": 1,
+        "abstraction": 1,
+        "representation": 2,
+        "contextFamiliarity": 1,
+        "reasoningDemand": 2,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 2
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p1-add-within20",
+      "grade": "P1",
+      "pathway": "Core",
+      "strand": "Number and Algebra",
+      "parentTopic": "Addition and Subtraction",
+      "microTopicTitle": "Mental addition within 20",
+      "officialTopicId": "moe25_p1_wn_2",
+      "officialSyllabusRef": "P1 Whole Numbers 2.4 and 2.7, MOE Primary Mathematics Syllabus updated October 2025, p.31",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 3,
+      "studentFacingDifficulty": "Basic",
+      "difficultyCalibrationNote": "P1 mental addition level 3: Connects counting-on, known bonds and doubles/near-doubles within 10.",
+      "questionId": "draft_p1_add20_l03_rc_20",
+      "variantFamilyId": "vf_p1_add20_l03_rc_20",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted delayed retrieval; do not reveal hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A number card shows 1. Add 9 by counting on. What is the sum?",
+      "options": [],
+      "answer": "10",
+      "workedSolution": "Start with 1 and count on 9: 1 + 9 = 10.",
+      "hintLadder": {
+        "L0": "Look at the addends and decide what is easiest to work with first.",
+        "L1": "Think about counting on, a known number bond, making ten or a doubles fact.",
+        "L2": "Break an addend apart or combine two addends first if that makes the calculation easier.",
+        "L3": "Check the total by using a different known fact or representation."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "10",
         "acceptedEquivalentAnswers": []
       },
       "misconceptionTags": [
