@@ -56,6 +56,9 @@ jobs:
           VITE_E2E_ALLOW_ANONYMOUS_EVALUATION: 'true'
         run: bun run build
 
+      - name: Run every TypeScript node:test suite
+        run: bunx tsx --test tests/*.test.ts
+
       - name: Smoke-test the built Node server entrypoint
         env:
           NODE_ENV: test
