@@ -51,7 +51,7 @@ test('deterministic P1 duplicate repair generates checked arithmetic variants fo
     prompt: 'A base ten model shows 10 as 1 tens and 0 ones add 6. What number does the model show?',
     answer: '16', workedSolution: '10 + 6 = 16.',
     evaluator: { canonicalAnswer: '16' },
-  }), /\\d+ \\+ \\d+ = \\d+\\. Use tens and ones to check the result\\./);
+  }), /\d+ \+ \d+ = \d+\. Use tens and ones to check the result\./);
 
   verify(fixture({
     microTopicId: 'sg-math-p1-div-share', difficultyLevel: 8,
