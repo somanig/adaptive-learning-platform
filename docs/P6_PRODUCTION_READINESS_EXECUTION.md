@@ -49,7 +49,7 @@ Do not describe P6 as production-ready until every P0 gate has implementation ev
 - [ ] Preserve source provenance; original generated content is not MOE-authored or MOE-endorsed.
 
 ### 2. Runtime delivery and evaluator integrity
-- [ ] Prove actual student HTTP responses contain no canonical answers, evaluator specs, correct-option flags, hidden solutions or reviewer-only fields before submission.
+- [ ] Complete exact-head CI verification for the P6 public HTTP delivery and built-browser asset boundary tests added in PR #90. Existing route/DTO tests already cover sanitized evaluation; staging remains required.
 - [ ] Prove answer evaluation is server-authoritative; client-supplied roles, answers or scores cannot grant authority.
 - [ ] Publication fails closed for missing, unknown, quarantined, inactive or unpublished metadata.
 - [ ] Inspect built browser assets and API payloads; helper-only tests are insufficient.
@@ -127,3 +127,6 @@ Do not equate generated `publicationStatus: published`, a successful build, or e
 - Added regression coverage for Admin unavailable, Admin available + Firestore unavailable, and both dependencies available. Tests assert HTTP 503/200 and the no-store cache policy.
 - Status: **Implemented on branch; CI pending; staging not yet verified.** No live Firebase read was made by this change during authoring; the actual probe runs only when the production readiness endpoint is requested.
 - Next gate: run exact-head Cloud CI; then continue with P6 topic-bank completion, learner/guardian access model, rate limiting, staging configuration and operational safeguards. P5 remains paused.
+
+- Expanded PR #90 verification coverage: a real local HTTP request to `/api/question-bank/public` now checks that P6 Standard delivery omits answer keys and exact internal difficulty; a post-build asset audit checks that a P6 question ID and prompt are not embedded in browser JS/CSS. These checks are implemented on the branch and await the updated exact-head CI run.
+- The readiness route also catches unexpected probe rejections and returns 503 without exposing transport details; a regression test covers this fail-closed path.
