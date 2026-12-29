@@ -362,3 +362,14 @@ PR #84 adds a deterministic repair approach for the 2,787 repeated P1 records ac
 The exact-head P1 preflight and Cloud CI runs #29 and #1250 failed before any runner step executed (`runner_id=0`, empty step lists, no artifacts; job-log downloads return `BlobNotFound`). Retrying did not provision a runner. Therefore these runs provide no evidence that the new tests, full-corpus dry-run, browser suite, emulator tests or global validator executed. Restore Actions runner availability before claiming verification.
 
 No P1 question JSON has been modified. Keep the duplicate guard strict; do not apply or merge until the full dry-run proposes exactly the expected repair count, all generated content and metadata are validated, and the independent all-scope validator passes.
+
+
+### Exact-head follow-up — 29 December 2026, commit `44cb1b3`
+
+The P1 repair now has two additional fail-closed safeguards:
+- Reject any record with non-empty `acceptedEquivalentAnswers`, because the canonical answer is changed and old aliases cannot be assumed valid for the new problem.
+- Reject records with missing/empty L0–L3 hints or hints containing numeric operands, rather than silently carrying operand-specific guidance to a new question.
+
+The calibration-ceiling filter remains in place and checks generated prompt text, worked solution and all regenerated choice labels against explicit numeric bounds in the source calibration note. Targeted tests cover the ceiling rule and both fail-closed metadata conditions. These changes are **implemented but unverified**.
+
+The latest exact-head runs (#33 P1 preflight and #1254 Cloud CI) again ended within seconds with `runner_id=0` and empty job-step lists. No test or build command ran; no logs or artifacts were created. Treat this as an unresolved GitHub Actions runner/provisioning or account-capacity issue, not as a code-level test failure. PR #84 remains unmerged. The changed-file list contains no question-bank JSON; no content writes or Firestore operations occurred.
