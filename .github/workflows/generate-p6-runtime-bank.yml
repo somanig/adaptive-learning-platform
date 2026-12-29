@@ -5,6 +5,10 @@ on:
     branches: [main, 'release/p6-production-readiness']
     paths:
       - 'scripts/generate-p6-question-bank.ts'
+      - 'scripts/p6ContentReview.ts'
+      - 'scripts/p6QuestionBankConfig.ts'
+      - 'server/data/p6ContentReviewManifest.json'
+      - 'content/drafts/question-bank/p6f-*/**'
       - 'content/drafts/question-bank/p6-*/**'
       - 'content/drafts/question-bank/p6s-*/**'
       - 'content/drafts/question-bank/sg-math-p6-*/**'
@@ -59,7 +63,8 @@ jobs:
         run: |
           git add src/data/generatedP6Objectives.ts \
             server/data/generatedP6QuestionBank.public.json \
-            server/data/generatedP6QuestionBank.private.json
+            server/data/generatedP6QuestionBank.private.json \
+            server/data/generatedP6ReleaseEvidence.json
           if git diff --cached --quiet; then
             echo "Generated P6 runtime artifacts are already current."
           else

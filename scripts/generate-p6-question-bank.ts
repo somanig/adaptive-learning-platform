@@ -246,7 +246,8 @@ function makeItem(q: DraftQuestion, objective: LearningObjective): PracticeItem 
 }
 
 const reviewManifest = readP6ReviewManifest();
-for (const [topicId, digest] of Object.entries(readP6SourceDigests(root))) {
+const sourceDigests = readP6SourceDigests(root);
+for (const [topicId, digest] of Object.entries(sourceDigests)) {
   if (p6ReviewDecision(topicId, digest, reviewManifest) === 'blocked') {
     throw new Error('P6 source requires recorded curriculum, mathematics and hint-safety review: ' + topicId);
   }
@@ -376,6 +377,20 @@ writeFileSync(publicPath, JSON.stringify(publicRecords));
 writeFileSync(objectivesPath,
   `// AUTO-GENERATED lightweight public curriculum metadata. Do not edit by hand.\nimport type { LearningObjective } from '../types/domain';\nexport const P6_GENERATED_OBJECTIVES = JSON.parse(${JSON.stringify(JSON.stringify(objectives))}) as LearningObjective[];\n\n/** @deprecated Legacy alias; this array includes all generated P6 pathways. */\nexport const P6_STANDARD_GENERATED_OBJECTIVES = P6_GENERATED_OBJECTIVES;\n`);
 writeFileSync(privatePath, JSON.stringify(privateRecords));
+// This small server-only artifact is regenerated and checked in CI with the bank.
+const officialTopics = SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.filter((topic) => topic.grade === 'P6' && topic.scope === 'moe_official');
+const generatedTopicIds = new Set(batches.keys());
+const approvedTopicIds = officialTopics.filter((topic) => generatedTopicIds.has(topic.id) &&
+  sourceDigests[topic.id] && p6ReviewDecision(topic.id, sourceDigests[topic.id], reviewManifest) === 'approved'
+).map((topic) => topic.id).sort();
+writeFileSync(join(process.cwd(), 'server', 'data', 'generatedP6ReleaseEvidence.json'), JSON.stringify({
+  schemaVersion: 1,
+  expectedTopicIds: officialTopics.map((topic) => topic.id).sort(),
+  generatedTopicIds: [...generatedTopicIds].sort(),
+  approvedTopicIds,
+  sourceDigests: Object.fromEntries(Object.entries(sourceDigests).sort(([a], [b]) => a.localeCompare(b))),
+}, null, 2) + '\n');
+
 console.log(JSON.stringify({
   status: 'generated', topicCount: objectives.length, sourceQuestions: seenIds.size,
   publishedQuestions: publicRecords.length, blockedQuestions: blocked, blockedDetails,
