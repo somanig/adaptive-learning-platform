@@ -916,7 +916,7 @@ export function createP1DuplicateVariant(
     }
     return { prompt, answer: candidate.answer, workedSolution: candidate.workedSolution, options: candidate.options };
   }
-  throw new Error('Could not find a unique mathematically valid variant for ' + question.questionId + '.');
+  throw new Error('Could not find a unique mathematically valid variant for ' + question.questionId + ' (' + candidates.length + ' candidates after calibration filtering; all normalized prompts already used).');
 }
 function auditFields(question: DraftQuestion) {
   return {
