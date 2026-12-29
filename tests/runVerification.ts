@@ -1293,7 +1293,9 @@ test('syllabus: mappedObjectiveIds exist, objective IDs are unique, and complete
     objIds.add(obj.id);
     assert.ok(obj.officialTopicId, `Objective ${obj.id} missing officialTopicId`);
   }
-  assert.equal(CURRICULUM_OBJECTIVES.length, 94);
+  // The source curriculum baseline has 94 objectives; the P6 Standard
+  // question-bank integration adds eight mapped objectives (102 total).
+  assert.equal(CURRICULUM_OBJECTIVES.length, 102);
 
   for (const topic of MOE_SYLLABUS_TOPICS) {
     for (const mappedId of topic.mappedObjectiveIds) {
