@@ -1,6 +1,6 @@
 import express, { type RequestHandler, type Router } from 'express';
 import { loadServerEnv, type ServerEnvConfig } from '../lib/env';
-import { getFirebaseAdminStatus, type FirebaseAdminStatus } from '../lib/firebaseAdmin';
+import { getAdminFirestore, getFirebaseAdminStatus, type FirebaseAdminStatus } from '../lib/firebaseAdmin';
 import { getGeminiFoundationStatus, type GeminiFoundationStatus } from '../lib/geminiClient';
 import { type QuestionBankBackingStore } from '../lib/questionBankRepository';
 import {
@@ -18,6 +18,8 @@ export interface ApiRouterOptions {
   authMiddleware?: RequestHandler;
   getAdminStatus?: () => FirebaseAdminStatus;
   getAiStatus?: () => GeminiFoundationStatus;
+  /** Injectable read-only dependency probe for production readiness tests. */
+  checkFirestore?: () => Promise<boolean>;
   questionBankStore?: QuestionBankBackingStore;
 }
 
@@ -27,6 +29,26 @@ export function createApiRouter(options: ApiRouterOptions = {}): Router {
   const authMiddleware = options.authMiddleware ?? defaultRequireAuth;
   const getAdminStatus = options.getAdminStatus ?? (() => getFirebaseAdminStatus(env));
   const getAiStatus = options.getAiStatus ?? (() => getGeminiFoundationStatus(env));
+  const checkFirestore = options.checkFirestore ?? (async () => {
+    const db = getAdminFirestore(env);
+    if (!db) return false;
+
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+    try {
+      await Promise.race([
+        db.doc('_system/readiness').get(),
+        new Promise<never>((_resolve, reject) => {
+          timeout = setTimeout(() => reject(new Error('Firestore readiness probe timed out')), 3_000);
+        }),
+      ]);
+      return true;
+    } catch {
+      // Readiness reports only availability; never expose project or transport details.
+      return false;
+    } finally {
+      if (timeout) clearTimeout(timeout);
+    }
+  });
 
   // Liveness endpoint: confirms the process and HTTP router are responsive.
   // Dependency availability is reported separately by /ready.
@@ -53,17 +75,29 @@ export function createApiRouter(options: ApiRouterOptions = {}): Router {
     });
   });
 
-  // Readiness endpoint: production traffic is accepted only when the required
-  // server-side Firebase Admin dependency is configured. AI is optional.
-  router.get('/ready', (_req, res) => {
+  // Readiness endpoint: production traffic is accepted only when Firebase Admin
+  // is configured and the target Firestore database answers a read-only probe. AI is optional.
+  router.get('/ready', async (_req, res) => {
     const firebaseAdmin = getAdminStatus();
-    const ready = !env.isProduction || firebaseAdmin.configured;
+    // Development remains usable without cloud credentials. Production must prove
+    // both Admin initialisation and an actual read against the configured database.
+    let firestoreAvailable = false;
+    if (env.isProduction && firebaseAdmin.configured) {
+      try {
+        firestoreAvailable = await checkFirestore();
+      } catch {
+        // Any unexpected probe failure must fail closed without leaking details.
+        firestoreAvailable = false;
+      }
+    }
+    const ready = !env.isProduction || (firebaseAdmin.configured && firestoreAvailable);
     res.setHeader('Cache-Control', 'no-store');
     res.status(ready ? 200 : 503).json({
       status: ready ? 'ready' : 'not_ready',
       service: 'making-working-apps-api',
       dependencies: {
         firebaseAdmin: firebaseAdmin.configured ? 'available' : 'unavailable',
+        firestore: !env.isProduction ? 'not_required' : firestoreAvailable ? 'available' : 'unavailable',
       },
     });
   });

@@ -49,7 +49,7 @@ Do not describe P6 as production-ready until every P0 gate has implementation ev
 - [ ] Preserve source provenance; original generated content is not MOE-authored or MOE-endorsed.
 
 ### 2. Runtime delivery and evaluator integrity
-- [ ] Prove actual student HTTP responses contain no canonical answers, evaluator specs, correct-option flags, hidden solutions or reviewer-only fields before submission.
+- [ ] Complete exact-head CI verification for the P6 public HTTP delivery and built-browser asset boundary tests added in PR #90. Existing route/DTO tests already cover sanitized evaluation; staging remains required.
 - [ ] Prove answer evaluation is server-authoritative; client-supplied roles, answers or scores cannot grant authority.
 - [ ] Publication fails closed for missing, unknown, quarantined, inactive or unpublished metadata.
 - [ ] Inspect built browser assets and API payloads; helper-only tests are insufficient.
@@ -76,7 +76,7 @@ Do not describe P6 as production-ready until every P0 gate has implementation ev
 - [ ] Approve a versioned WS01 architecture addendum resolving Firebase/Firestore vs historical Cloudflare/Hono/Supabase decisions, server runtime and hosting.
 - [ ] Configure separate development, staging and production Firebase projects/databases and hosting environments.
 - [ ] Enforce HTTPS-only production origin validation and secure production configuration.
-- [ ] Add a genuine readiness endpoint distinct from liveness; current `/api/health` reports HTTP 200 regardless of Firebase readiness.
+- [ ] Complete staging verification of `/api/ready`. Branch `p6/production-readiness-phase1` now makes production readiness require both Firebase Admin initialisation and a successful read-only Firestore probe (3-second timeout); exact-head CI and hosted staging verification remain pending.
 - [ ] Add rate limits and abuse protection for authentication-dependent, answer evaluation and AI endpoints.
 - [ ] Verify structured redacted logs, request IDs, metrics and error alerting.
 - [ ] Complete backup/restore drill and reproducible rollback/redeploy from a tagged commit.
@@ -118,3 +118,15 @@ Do not describe P6 as production-ready until every P0 gate has implementation ev
 - **Independently reviewed:** privacy/security/curriculum/safeguarding review evidence exists.
 
 Do not equate generated `publicationStatus: published`, a successful build, or emulator tests with production deployment or production readiness.
+
+
+## 29 December 2026 — production readiness probe hardening
+
+- Branch: `p6/production-readiness-phase1`, based on the published alpha release commit plus merged PR #89 documentation.
+- Implemented: production `GET /api/ready` now checks Firebase Admin initialisation **and** performs a read-only Firestore document read. A 3-second timeout and fail-closed error handling prevent an unavailable database from being reported as ready. Development mode remains usable without cloud credentials; AI remains optional.
+- Added regression coverage for Admin unavailable, Admin available + Firestore unavailable, and both dependencies available. Tests assert HTTP 503/200 and the no-store cache policy.
+- Status: **Implemented on branch; CI pending; staging not yet verified.** No live Firebase read was made by this change during authoring; the actual probe runs only when the production readiness endpoint is requested.
+- Next gate: run exact-head Cloud CI; then continue with P6 topic-bank completion, learner/guardian access model, rate limiting, staging configuration and operational safeguards. P5 remains paused.
+
+- Expanded PR #90 verification coverage: a real local HTTP request to `/api/question-bank/public` now checks that P6 Standard delivery omits answer keys and exact internal difficulty; a post-build asset audit checks that a P6 question ID and prompt are not embedded in browser JS/CSS. These checks are implemented on the branch and await the updated exact-head CI run.
+- The readiness route also catches unexpected probe rejections and returns 503 without exposing transport details; a regression test covers this fail-closed path.

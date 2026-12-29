@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import http from 'node:http';
+import { resolve } from 'node:path';
 import { test } from 'node:test';
 import type { ConfidentialQuestionRecord, PublicQuestionRecord } from '../src/types/questionBank';
 import { normalizeStudentFacingPrompt } from '../src/lib/questionBankPrompt';
+import { createServerApp } from '../server/app';
+import { loadServerEnv } from '../server/lib/env';
 import { toStudentDeliveryQuestion } from '../server/lib/questionBankValidator';
 
 const publicRecords = JSON.parse(
@@ -78,4 +82,63 @@ test('student delivery DTO never includes the internal numeric difficulty level'
   assert.equal('canonicalAnswer' in studentDto, false);
   assert.equal('evaluator' in studentDto, false);
   assert.equal('correctOptionIds' in studentDto, false);
+});
+
+
+test('P6 public HTTP delivery omits answer keys and exact internal difficulty', async () => {
+  const app = createServerApp({ env: loadServerEnv({ NODE_ENV: 'development' }) });
+  const server = http.createServer(app);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const address = server.address();
+  assert.ok(address && typeof address === 'object');
+  const baseUrl = `http://127.0.0.1:${address.port}`;
+
+  try {
+    const response = await fetch(
+      `${baseUrl}/api/question-bank/public?cohort=P6_Standard&pathway=Standard&limit=1`,
+    );
+    assert.equal(response.status, 200);
+    const body = await response.json() as { items?: Record<string, unknown>[] };
+    assert.equal(body.items?.length, 1);
+    const delivered = body.items?.[0];
+    assert.ok(delivered);
+    assert.equal(delivered.cohort, 'P6_Standard');
+    assert.equal(delivered.pathway, 'Standard');
+    assert.equal(delivered.difficultyLevel, undefined);
+    assert.equal(delivered.internalDifficultyLevel, undefined);
+    assert.ok(['foundational', 'standard', 'stretch'].includes(String(delivered.difficultyBand)));
+
+    const serialized = JSON.stringify(delivered);
+    for (const key of [
+      'canonicalAnswer',
+      'acceptedEquivalents',
+      'correctOptionIds',
+      'evaluator',
+      'isCorrect',
+      'workedSolution',
+      'reviewerNotes',
+      'internalDifficultyLevel',
+      'difficultyLevel',
+    ]) {
+      assert.equal(serialized.includes(`"${key}"`), false, `HTTP response leaked ${key}`);
+    }
+  } finally {
+    await new Promise<void>((resolve, reject) =>
+      server.close((error) => (error ? reject(error) : resolve())),
+    );
+  }
+});
+
+test('generated P6 question-bank records are absent from production browser assets', () => {
+  const assetsDirectory = resolve(process.cwd(), 'dist', 'assets');
+  const assetNames = readdirSync(assetsDirectory).filter((name) => name.endsWith('.js') || name.endsWith('.css'));
+  assert.ok(assetNames.length > 0, 'Production build assets must exist before this audit runs');
+  const browserAssets = assetNames
+    .map((name) => readFileSync(resolve(assetsDirectory, name), 'utf8'))
+    .join('');
+
+  const sample = publicRecords[0];
+  assert.ok(sample);
+  assert.equal(browserAssets.includes(sample.questionId), false, 'P6 question ID must not be embedded in browser assets');
+  assert.equal(browserAssets.includes(sample.stem), false, 'P6 question prompt must be delivered through the server API');
 });
