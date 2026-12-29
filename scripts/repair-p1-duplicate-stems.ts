@@ -175,7 +175,7 @@ function mentalTwoDigitCandidates(question: DraftQuestion): Variant[] {
   return variants;
 }
 function moneyCandidates(question: DraftQuestion): Variant[] {
-  if (!/coin tray contains[\d\s]+find the total amount in cents/i.test(question.prompt)) {
+  if (!/coin tray contains/i.test(question.prompt)) {
     throw new Error('Unsupported P1 money prompt template: ' + question.questionId);
   }
   const count = (question.prompt.match(/\d+/g) ?? []).length;
