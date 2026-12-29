@@ -58,8 +58,8 @@ jobs:
       - name: Commit generated server runtime artifacts
         run: |
           git add src/data/generatedP6Objectives.ts \
-            server/data/generatedP6QuestionBank.public.ts \
-            server/data/generatedP6QuestionBank.private.ts
+            server/data/generatedP6QuestionBank.public.json \
+            server/data/generatedP6QuestionBank.private.json
           if git diff --cached --quiet; then
             echo "Generated P6 runtime artifacts are already current."
           else
