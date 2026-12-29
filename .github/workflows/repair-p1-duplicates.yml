@@ -5,18 +5,24 @@ on:
     branches: [main]
     paths:
       - 'scripts/repair-p1-duplicate-stems.ts'
+      - 'scripts/validate-question-bank-drafts.ts'
       - 'tests/p1DuplicateStemRepair.test.ts'
+      - 'package.json'
       - 'content/drafts/question-bank/sg-math-p1-*/**'
+      - 'content/reports/p1-duplicate-stem-repair-audit.json'
+      - 'docs/PROJECT_STATE_AUDIT_2026-12-29.md'
+      - 'docs/MASTER_DEVELOPMENT_ROADMAP.md'
+      - 'docs/QUESTION_BANK_COVERAGE_AND_EXPANSION_PLAN.md'
       - '.github/workflows/repair-p1-duplicates.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   preflight:
-    if: startsWith(github.head_ref, 'repair/p1-duplicate-question-variants')
+    if: startsWith(github.head_ref, 'repair/p1-duplicate-question-variants') && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login == 'somanig'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,18 +32,58 @@ jobs:
           bun-version: latest
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
+      - name: Detect whether the repair was already applied
+        id: repair_state
+        shell: bash
+        run: |
+          if [ -f content/reports/p1-duplicate-stem-repair-audit.json ]; then
+            echo "applied=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "applied=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Test each P1 arithmetic variant template
         shell: bash
         run: |
           set -o pipefail
           bunx tsx --test tests/p1DuplicateStemRepair.test.ts 2>&1 | tee p1-repair-tests.log
-      - name: Dry-run full P1 duplicate repair without writing files
-        if: always()
+      - name: Dry-run full P1 duplicate repair without writing question files
+        if: success() && steps.repair_state.outputs.applied != 'true'
         shell: bash
         run: |
           set -o pipefail
           bun run question-bank:repair-p1-duplicates:dry-run 2>&1 | tee p1-repair-dry-run.log
-      - name: Preserve preflight diagnostics
+      - name: Apply deterministic P1 repair and write field-level audit
+        if: success() && steps.repair_state.outputs.applied != 'true'
+        shell: bash
+        run: |
+          set -o pipefail
+          bun run question-bank:repair-p1-duplicates 2>&1 | tee p1-repair-apply.log
+      - name: Strictly validate all P1 question drafts
+        if: success()
+        shell: bash
+        run: |
+          set -o pipefail
+          bun run question-bank:validate-p1-drafts 2>&1 | tee p1-repair-validation.log
+      - name: Commit verified P1 question repairs to this PR branch
+        if: success() && steps.repair_state.outputs.applied != 'true'
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/drafts/question-bank/sg-math-p1-*/level-*.json content/reports/p1-duplicate-stem-repair-audit.json
+          if git diff --cached --quiet; then
+            echo "No generated P1 repair changes to commit."
+          else
+            git commit -m "Apply verified P1 duplicate question repairs"
+            git push origin "HEAD:${GITHUB_HEAD_REF}"
+          fi
+      - name: Strict all-scope question-bank validation
+        if: success()
+        shell: bash
+        run: |
+          set -o pipefail
+          bun run question-bank:validate-all-drafts 2>&1 | tee all-scope-validation.log
+      - name: Preserve repair and validation diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -45,5 +91,9 @@ jobs:
           path: |
             p1-repair-tests.log
             p1-repair-dry-run.log
+            p1-repair-apply.log
+            p1-repair-validation.log
+            all-scope-validation.log
+            content/reports/p1-duplicate-stem-repair-audit.json
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 30
