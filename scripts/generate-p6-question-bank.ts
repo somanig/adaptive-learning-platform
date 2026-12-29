@@ -357,7 +357,7 @@ mkdirSync(join(process.cwd(), 'src', 'data'), { recursive: true });
 mkdirSync(join(process.cwd(), 'server', 'data'), { recursive: true });
 writeFileSync(publicPath, JSON.stringify(publicRecords));
 writeFileSync(objectivesPath,
-  `// AUTO-GENERATED lightweight public curriculum metadata. Do not edit by hand.\nimport type { LearningObjective } from '../types/domain';\nexport const P6_GENERATED_OBJECTIVES = JSON.parse(${JSON.stringify(JSON.stringify(objectives))}) as LearningObjective[];\n/** @deprecated Legacy alias; this array includes all generated P6 pathways. */\nexport const P6_STANDARD_GENERATED_OBJECTIVES = P6_GENERATED_OBJECTIVES;\n`);
+  `// AUTO-GENERATED lightweight public curriculum metadata. Do not edit by hand.\nimport type { LearningObjective } from '../types/domain';\nexport const P6_GENERATED_OBJECTIVES = JSON.parse(${JSON.stringify(JSON.stringify(objectives))}) as LearningObjective[];\n\n/** @deprecated Legacy alias; this array includes all generated P6 pathways. */\nexport const P6_STANDARD_GENERATED_OBJECTIVES = P6_GENERATED_OBJECTIVES;\n`);
 writeFileSync(privatePath, JSON.stringify(privateRecords));
 console.log(JSON.stringify({
   status: 'generated', topicCount: objectives.length, sourceQuestions: seenIds.size,
