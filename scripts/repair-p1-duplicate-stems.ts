@@ -106,7 +106,7 @@ function addWithin20Candidates(question: DraftQuestion): Variant[] {
   return variants;
 }
 function addSub100Candidates(question: DraftQuestion): Variant[] {
-  const match = question.prompt.match(/base ten model shows \d+ as \d+ tens and \d+ ones (add|take away) \d+/i);
+  const match = question.prompt.match(/base[-\s]ten model shows \d+ as \d+ tens and \d+ ones[\s.,;:!?-]*(add|take away)[\s.,;:!?-]*\d+/i);
   if (!match) throw new Error('Unsupported P1 addition/subtraction-within-100 prompt template: ' + question.questionId);
   const operation = match[1].toLowerCase();
   const variants: Variant[] = [];
