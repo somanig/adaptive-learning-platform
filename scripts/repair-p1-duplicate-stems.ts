@@ -21,7 +21,7 @@ type DraftQuestion = {
   [key: string]: unknown;
 };
 type DraftBatch = { questions: DraftQuestion[]; [key: string]: unknown };
-type Variant = { promptNumbers: number[]; answer: string; workedSolution: string; prompt?: string };
+type Variant = { promptNumbers: number[]; answer: string; workedSolution: string; prompt?: string; options?: Array<{ id: string; label: string }> };
 type FileBatch = { path: string; batch: DraftBatch; changed: boolean };
 
 const ROOT = join(process.cwd(), 'content', 'drafts', 'question-bank');
@@ -319,6 +319,192 @@ function candidatesFor(question: DraftQuestion): Variant[] {
     case 'sg-math-p1-sub-concept': return subtractionConceptCandidates(question);
     case 'sg-math-p1-sub-within20': return subtractionWithin20Candidates(question);
     default: throw new Error('No deterministic P1 duplicate repair exists for ' + question.microTopicId + '.');
+  }
+}
+function equationOptions(first: number, second: number): Array<{ id: string; label: string }> {
+  const total = first + second;
+  return [
+    { id: 'a', label: first + ' + ' + second + ' = ' + total },
+    { id: 'b', label: first + ' + ' + (second + 1) + ' = ' + (total + 1) },
+    { id: 'c', label: (first + 1) + ' + ' + (second + 1) + ' = ' + (total + 2) },
+  ];
+}
+function multiplicationOptions(groups: number, each: number): Array<{ id: string; label: string }> {
+  const total = groups * each;
+  return [
+    { id: 'a', label: groups + ' × ' + each + ' = ' + total },
+    { id: 'b', label: groups + ' × ' + (each + 1) + ' = ' + (groups * (each + 1)) },
+    { id: 'c', label: (groups + 1) + ' × ' + each + ' = ' + ((groups + 1) * each) },
+  ];
+}
+function addConceptChoiceCandidates(question: DraftQuestion): Variant[] {
+  const limit = question.difficultyLevel <= 3 ? 5 : question.difficultyLevel <= 7 ? 10 : 20;
+  const variants: Variant[] = [];
+  const templates = [
+    (a: number, b: number) => 'There are ' + a + ' objects in one group and ' + b + ' in another. Which equation represents joining the groups?',
+    (a: number, b: number) => 'A diagram shows ' + a + ' objects in Group A and ' + b + ' in Group B. Select the equation for their combined count.',
+    (a: number, b: number) => 'Two collections contain ' + a + ' and ' + b + ' items. Which number sentence finds the total?',
+    (a: number, b: number) => 'Which addition sentence shows ' + a + ' items joined with ' + b + ' items?',
+  ];
+  for (let a = 0; a <= limit; a += 1) {
+    for (let b = 0; b <= limit - a; b += 1) {
+      if (a + b === 0) continue;
+      for (const template of templates) {
+        const total = a + b;
+        variants.push({ promptNumbers: [a, b], prompt: template(a, b), answer: 'a',
+          options: equationOptions(a, b),
+          workedSolution: 'The two groups contain ' + a + ' and ' + b + '. The matching addition sentence is ' + a + ' + ' + b + ' = ' + total + '.' });
+      }
+    }
+  }
+  return variants;
+}
+function divisionChoiceCandidates(question: DraftQuestion): Variant[] {
+  const variants: Variant[] = [];
+  const templates = [
+    (g: number, n: number, t: number) => 'There are ' + g + ' equal groups with ' + n + ' in each group. Which multiplication sentence checks the total of ' + t + '?',
+    (g: number, n: number, t: number) => 'Which multiplication sentence checks that ' + t + ' objects can be shared equally among ' + g + ' groups with ' + n + ' in each?',
+    (g: number, n: number, t: number) => 'A class packs ' + t + ' items into ' + g + ' bags with ' + n + ' in each. Which equation checks the packing?',
+    (g: number, n: number, t: number) => 'Recall the equal-group check: ' + g + ' groups of ' + n + ' make ' + t + '. Choose the matching multiplication sentence.',
+  ];
+  for (let groups = 2; groups <= 5; groups += 1) {
+    for (let each = 1; each <= 10; each += 1) {
+      const total = groups * each;
+      if (total > 20) continue;
+      for (const template of templates) {
+        variants.push({ promptNumbers: [groups, each], prompt: template(groups, each, total), answer: 'a',
+          options: multiplicationOptions(groups, each),
+          workedSolution: groups + ' groups with ' + each + ' in each make ' + total + ': ' + groups + ' × ' + each + ' = ' + total + '.' });
+      }
+    }
+  }
+  return variants;
+}
+function multiplicationChoiceCandidates(question: DraftQuestion): Variant[] {
+  const variants: Variant[] = [];
+  const templates = [
+    (g: number, n: number, t: number) => 'The repeated addition is ' + Array.from({ length: g }, () => String(n)).join(' + ') + '. Which multiplication sentence represents the same groups?',
+    (g: number, n: number, t: number) => 'Which multiplication sentence matches ' + g + ' groups with ' + n + ' in each group?',
+    (g: number, n: number, t: number) => 'At the school fair, ' + g + ' baskets each hold ' + n + ' shells. Which multiplication sentence represents the total?',
+    (g: number, n: number, t: number) => 'Recall the multiplication sentence for ' + g + ' groups of ' + n + '. Choose the matching equation.',
+  ];
+  const max = question.difficultyLevel <= 3 ? 5 : question.difficultyLevel <= 7 ? 7 : 10;
+  for (let groups = 2; groups <= max; groups += 1) {
+    for (let each = 1; each <= max; each += 1) {
+      const total = groups * each;
+      if (total > 20) continue;
+      for (const template of templates) {
+        variants.push({ promptNumbers: [groups, each], prompt: template(groups, each, total), answer: 'a',
+          options: multiplicationOptions(groups, each),
+          workedSolution: groups + ' groups of ' + each + ' make ' + total + '. The matching multiplication sentence is ' + groups + ' × ' + each + ' = ' + total + '.' });
+      }
+    }
+  }
+  return variants;
+}
+function subtractionConceptChoiceCandidates(question: DraftQuestion): Variant[] {
+  const limit = question.difficultyLevel <= 3 ? 5 : question.difficultyLevel <= 7 ? 10 : 20;
+  const variants: Variant[] = [];
+  const templates = [
+    (a: number, b: number) => 'Compare two groups: Group A has ' + a + ' items and Group B has ' + b + ' items. Which statement is true?',
+    (a: number, b: number) => 'Group A contains ' + a + ' objects and Group B contains ' + b + ' objects. Select the correct comparison.',
+    (a: number, b: number) => 'Team A collects ' + a + ' items and Team B collects ' + b + ' items. Which team has more, or do they have the same number?',
+    (a: number, b: number) => 'Which statement describes the quantities: Group A has ' + a + ' and Group B has ' + b + '?',
+  ];
+  for (let a = 0; a <= limit; a += 1) {
+    for (let b = 0; b <= limit; b += 1) {
+      const correct = a > b ? 'Group A has more.' : b > a ? 'Group B has more.' : 'Both groups have the same number.';
+      const options = a > b
+        ? [{ id: 'a', label: correct }, { id: 'b', label: 'Group B has more.' }, { id: 'c', label: 'Both groups have the same number.' }]
+        : b > a
+          ? [{ id: 'a', label: correct }, { id: 'b', label: 'Group A has more.' }, { id: 'c', label: 'Both groups have the same number.' }]
+          : [{ id: 'a', label: correct }, { id: 'b', label: 'Group A has more.' }, { id: 'c', label: 'Group B has more.' }];
+      for (const template of templates) {
+        variants.push({ promptNumbers: [a, b], prompt: template(a, b), answer: 'a', options,
+          workedSolution: 'Group A has ' + a + ' and Group B has ' + b + '. ' + correct });
+      }
+    }
+  }
+  return variants;
+}
+function makeMoneyCombinations(denominations: number[], total: number): number[][] {
+  const combinations: number[][] = [];
+  function build(start: number, current: number[], remaining: number): void {
+    if (remaining === 0) {
+      combinations.push(current);
+      return;
+    }
+    if (current.length >= 4) return;
+    for (let i = start; i < denominations.length; i += 1) {
+      const value = denominations[i];
+      if (value > remaining) continue;
+      build(i, [...current, value], remaining - value);
+    }
+  }
+  build(0, [], total);
+  return combinations;
+}
+function moneyChoiceCandidates(question: DraftQuestion): Variant[] {
+  const dollars = /\$|dollar|note/i.test(question.prompt);
+  const unit = dollars ? 'dollars' : 'cents';
+  const denominations = dollars ? [1, 2, 5, 10, 50, 100] : [5, 10, 20, 50];
+  const variants: Variant[] = [];
+  const templates = dollars
+    ? [
+      (n: number) => 'Which set of notes has a total value of $' + n + '?',
+      (n: number) => 'At the school fair, which notes make $' + n + '?',
+      (n: number) => 'Choose the notes that add up to $' + n + '.',
+      (n: number) => 'Which combination of dollar notes is worth $' + n + ' altogether?',
+      (n: number) => 'Select the set of notes whose values total $' + n + '.',
+      (n: number) => 'A wallet contains notes. Which set is worth $' + n + '?',
+      (n: number) => 'Find the note combination that totals $' + n + '.',
+      (n: number) => 'Which group of notes gives exactly $' + n + '?',
+    ]
+    : [
+      (n: number) => 'Which set of coins has a total value of ' + n + ' cents?',
+      (n: number) => 'At the school fair, which coin set makes ' + n + ' cents?',
+      (n: number) => 'Choose the coins that add up to ' + n + ' cents.',
+      (n: number) => 'Which combination of coins is worth ' + n + ' cents altogether?',
+      (n: number) => 'Select the set of coins whose values total ' + n + ' cents.',
+      (n: number) => 'A coin purse contains coins. Which set is worth ' + n + ' cents?',
+      (n: number) => 'Find the coin combination that totals ' + n + ' cents.',
+      (n: number) => 'Which group of coins gives exactly ' + n + ' cents?',
+    ];
+  const format = (values: number[]) => dollars
+    ? values.map((value) => '$' + value).join(' + ')
+    : values.map((value) => value + '¢').join(' + ');
+  for (let target = 5; target <= 100; target += 5) {
+    const correctSets = makeMoneyCombinations(denominations, target);
+    if (correctSets.length === 0) continue;
+    const lower = target > 5 ? target - 5 : target + 10;
+    const upper = target < 100 ? target + 5 : target - 10;
+    const wrongOneSets = makeMoneyCombinations(denominations, lower);
+    const wrongTwoSets = makeMoneyCombinations(denominations, upper);
+    if (!wrongOneSets.length || !wrongTwoSets.length) continue;
+    const seed = hashString(question.questionId + ':' + target);
+    const correct = correctSets[seed % correctSets.length];
+    const wrongOne = wrongOneSets[(seed + 1) % wrongOneSets.length];
+    const wrongTwo = wrongTwoSets[(seed + 2) % wrongTwoSets.length];
+    const options = [
+      { id: 'a', label: format(correct) },
+      { id: 'b', label: format(wrongOne) },
+      { id: 'c', label: format(wrongTwo) },
+    ];
+    const solution = 'The values in the correct set add to ' + target + ' ' + unit + ': ' + format(correct) + '.';
+    for (const template of templates) {
+      variants.push({ promptNumbers: [target], prompt: template(target), answer: 'a', options, workedSolution: solution });
+    }
+  }
+  return variants;
+}
+function choiceCandidatesFor(question: DraftQuestion): Variant[] {
+  switch (question.microTopicId) {
+    case 'sg-math-p1-add-concept': return addConceptChoiceCandidates(question);
+    case 'sg-math-p1-div-share': return divisionChoiceCandidates(question);
+    case 'sg-math-p1-mult-groups': return multiplicationChoiceCandidates(question);
+    case 'sg-math-p1-sub-concept': return subtractionConceptChoiceCandidates(question);
+    case 'sg-math-p1-money': return moneyChoiceCandidates(question);
+    default: throw new Error('No deterministic single-choice P1 duplicate repair exists for ' + question.microTopicId + '.');
   }
 }
 export function createP1DuplicateVariant(
