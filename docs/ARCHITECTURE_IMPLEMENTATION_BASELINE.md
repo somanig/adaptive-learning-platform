@@ -165,6 +165,10 @@ The deterministic answer-evaluation endpoint requires Firebase authentication an
 
 ## 2026-12-29: comprehensive CI and content reconciliation
 
-Cloud CI has been expanded to run all TypeScript node:test suites after build, smoke-test the built `npm run start` server on port 3000, run desktop/mobile Chromium tests, execute Firestore Rules emulator tests, validate every tracked draft batch, report topic coverage, and run a read-only field-level legacy P6 audit. The full TypeScript suite passed 63/63 and the server startup smoke test passed on the validation branch; browser, emulator, all-scope validation and audit results remain gated on the exact current-head run.
+Cloud CI has been expanded to run all TypeScript node:test suites after build, smoke-test the built `npm run start` server on port 3000, run desktop/mobile Chromium tests, execute Firestore Rules emulator tests, validate every tracked draft batch, report topic coverage, and run a read-only field-level legacy P6 audit. The full TypeScript suite passed 63/63 and the server startup smoke test passed on the validation branch; the new exact-head CI run must still pass browser, emulator, all-scope validation and audit stages.
 
 The GitHub snapshot currently differs materially from the separate Google AI Studio workspace report: 240 draft JSON files are present, while the 560-file / 44,800-question canonical corpus and the publisher/report pipeline are absent. The eight legacy P6 folders are preserved; no field-level comparison is claimed while canonical counterparts are missing. Large generated question-bank modules and their four consumers remain an explicit migration blocker, so generator invocations must not be removed until server-only runtime data is committed and clean-checkout tests prove zero data loss.
+
+## 2026-12-29: verified administrator provisioning
+
+PR #75 merged as `a12029082243d86c82535902640ed18ce53083e5` after exact-head Cloud CI and Phase 5 reviewer/admin validation passed. Administrator status now requires a verified identity and a server-provisioned `admins/{uid}` marker; email matching and `userRoles/{uid}.role=admin` cannot grant admin privileges. The first marker has a guarded staging-only provisioning script. No live marker was created and no Firestore rules were deployed.
