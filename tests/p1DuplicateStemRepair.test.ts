@@ -151,3 +151,23 @@ test('single-choice P1 duplicate repairs rebuild correct options for all affecte
     workedSolution: 'The values in the correct set add to 50 cents: 5¢ + 5¢ + 20¢ + 20¢.',
   }), /values in the correct set add to \d+ cents:/);
 });
+
+test('generated variants respect explicit numeric ceilings in the source difficulty calibration note', () => {
+  const question = fixture({
+    microTopicId: 'sg-math-p1-add-concept',
+    difficultyLevel: 1,
+    difficultyCalibrationNote: 'P1 addition concept level 1: totals remain within 5.',
+    prompt: 'There are 0 shells and 1 shell. How many are there altogether?',
+    answer: '1',
+    workedSolution: '0 + 1 = 1.',
+    evaluator: { canonicalAnswer: '1' },
+  });
+  const variant = createP1DuplicateVariant(
+    question,
+    new Set([normalizeStudentFacingPrompt(question.prompt)]),
+  );
+  const checkedText = [variant.prompt, variant.workedSolution].join(' ');
+  const values = checkedText.match(/\\d+/g)?.map(Number) ?? [];
+  assert.ok(values.length > 0);
+  assert.ok(values.every((value) => value <= 5), 'all generated operands and results must respect the level ceiling');
+});
