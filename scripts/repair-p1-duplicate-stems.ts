@@ -21,7 +21,7 @@ type DraftQuestion = {
   [key: string]: unknown;
 };
 type DraftBatch = { questions: DraftQuestion[]; [key: string]: unknown };
-type Variant = { promptNumbers: number[]; answer: string; workedSolution: string };
+type Variant = { promptNumbers: number[]; answer: string; workedSolution: string; prompt?: string };
 type FileBatch = { path: string; batch: DraftBatch; changed: boolean };
 
 const ROOT = join(process.cwd(), 'content', 'drafts', 'question-bank');
@@ -88,11 +88,19 @@ function addWithin20Candidates(question: DraftQuestion): Variant[] {
   }
   const limit = question.difficultyLevel <= 3 ? 10 : 20;
   const variants: Variant[] = [];
+  const templates = [
+    (a: number, b: number) => 'A number card shows ' + a + ' add ' + b + ' by counting on. What is the sum?',
+    (a: number, b: number) => 'Start with ' + a + ' and count on ' + b + '. What number do you reach?',
+    (a: number, b: number) => 'There are ' + a + ' counters. ' + b + ' more counters are added. How many counters are there now?',
+    (a: number, b: number) => 'A basket has ' + a + ' apples. ' + b + ' more apples are put in. How many apples are there altogether?',
+  ];
   for (let first = 1; first < limit; first += 1) {
     for (let second = 1; first + second <= limit; second += 1) {
       const total = first + second;
-      variants.push({ promptNumbers: [first, second], answer: String(total),
-        workedSolution: 'Start with ' + first + ' and count on ' + second + ': ' + first + ' + ' + second + ' = ' + total + '.' });
+      for (const template of templates) {
+        variants.push({ promptNumbers: [first, second], prompt: template(first, second), answer: String(total),
+          workedSolution: 'Start with ' + first + ' and count on ' + second + ': ' + first + ' + ' + second + ' = ' + total + '.' });
+      }
     }
   }
   return variants;
@@ -123,26 +131,50 @@ function addSub100Candidates(question: DraftQuestion): Variant[] {
   return variants;
 }
 function divisionCandidates(question: DraftQuestion): Variant[] {
-  const shared = /(\d+) counters are shared equally among (\d+) groups/i.test(question.prompt);
-  const grouped = /(\d+) objects are arranged in equal groups of (\d+)/i.test(question.prompt);
+  const shared = /(d+) counters are shared equally among (d+) groups/i.test(question.prompt);
+  const grouped = /(d+) objects are arranged in equal groups of (d+)/i.test(question.prompt);
   if (!shared && !grouped) throw new Error('Unsupported P1 division prompt template: ' + question.questionId);
   const variants: Variant[] = [];
   if (shared) {
+    const templates = [
+      (total: number, groups: number, each: number) => 'Share ' + total + ' counters equally among ' + groups + ' groups. How many counters go in each group?',
+      (total: number, groups: number, each: number) => total + ' counters are shared equally among ' + groups + ' children. How many counters does each child get?',
+      (total: number, groups: number, each: number) => 'There are ' + total + ' stickers for ' + groups + ' children. If shared equally, how many stickers does each child receive?',
+      (total: number, groups: number, each: number) => 'Put ' + total + ' blocks equally into ' + groups + ' boxes. How many blocks are in each box?',
+      (total: number, groups: number, each: number) => 'Divide ' + total + ' shells equally between ' + groups + ' bags. How many shells are in each bag?',
+      (total: number, groups: number, each: number) => 'A teacher shares ' + total + ' pencils equally among ' + groups + ' tables. How many pencils does each table get?',
+      (total: number, groups: number, each: number) => 'Place ' + total + ' beads equally on ' + groups + ' strings. How many beads are on each string?',
+      (total: number, groups: number, each: number) => total + ' toy cars are split equally into ' + groups + ' parking bays. How many cars are in each bay?',
+    ];
     for (let groups = 2; groups <= 5; groups += 1) {
       for (let each = 1; each <= 10; each += 1) {
         const total = groups * each;
         if (total > 20) continue;
-        variants.push({ promptNumbers: [total, groups], answer: String(each),
-          workedSolution: 'Share ' + total + ' objects equally among ' + groups + ' groups. Each group receives ' + each + ', because ' + groups + ' groups of ' + each + ' make ' + total + '.' });
+        for (const template of templates) {
+          variants.push({ promptNumbers: [total, groups], prompt: template(total, groups, each), answer: String(each),
+            workedSolution: 'Share ' + total + ' objects equally among ' + groups + ' groups. Each group receives ' + each + ', because ' + groups + ' groups of ' + each + ' make ' + total + '.' });
+        }
       }
     }
   } else {
+    const templates = [
+      (total: number, size: number, groups: number) => 'Make equal groups of ' + size + ' from ' + total + ' objects. How many groups can be made?',
+      (total: number, size: number, groups: number) => 'There are ' + total + ' blocks. Put ' + size + ' blocks in each group. How many groups are there?',
+      (total: number, size: number, groups: number) => 'Pack ' + total + ' stickers with ' + size + ' stickers in each pack. How many packs are filled?',
+      (total: number, size: number, groups: number) => 'Arrange ' + total + ' counters into groups of ' + size + '. How many equal groups are made?',
+      (total: number, size: number, groups: number) => 'A tray has ' + total + ' shells. Each group uses ' + size + ' shells. How many groups can be formed?',
+      (total: number, size: number, groups: number) => 'Put ' + total + ' pencils into bundles of ' + size + '. How many bundles can be made?',
+      (total: number, size: number, groups: number) => 'A class has ' + total + ' cards. Each set contains ' + size + ' cards. How many sets can the class make?',
+      (total: number, size: number, groups: number) => total + ' toy cars are parked with ' + size + ' cars in each row. How many rows are needed?',
+    ];
     for (let size = 2; size <= 5; size += 1) {
       for (let groups = 2; groups <= 10; groups += 1) {
         const total = size * groups;
         if (total > 20) continue;
-        variants.push({ promptNumbers: [total, size], answer: String(groups),
-          workedSolution: 'Make groups of ' + size + ' from the ' + total + ' objects. You can make ' + groups + ' groups, because ' + groups + ' groups of ' + size + ' make ' + total + '.' });
+        for (const template of templates) {
+          variants.push({ promptNumbers: [total, size], prompt: template(total, size, groups), answer: String(groups),
+            workedSolution: 'Make groups of ' + size + ' from the ' + total + ' objects. You can make ' + groups + ' groups, because ' + groups + ' groups of ' + size + ' make ' + total + '.' });
+        }
       }
     }
   }
@@ -181,11 +213,21 @@ function moneyCandidates(question: DraftQuestion): Variant[] {
   const count = (question.prompt.match(/\d+/g) ?? []).length;
   const coins = [5, 10, 20, 50];
   const variants: Variant[] = [];
+  const templates = [
+    (values: number[]) => 'A coin tray contains ' + values.join(' ') + '. Find the total amount in cents.',
+    (values: number[]) => 'Add these coins: ' + values.join(' cents, ') + ' cents. What is the total value in cents?',
+    (values: number[]) => 'A wallet contains coins worth ' + values.join(', ') + ' cents. How many cents is that altogether?',
+    (values: number[]) => 'The coins are ' + values.join(', ') + ' cents each. Find their combined value in cents.',
+  ];
   function build(current: number[]): void {
     if (current.length === count) {
       const total = current.reduce((sum, value) => sum + value, 0);
-      if (total <= 200) variants.push({ promptNumbers: current, answer: String(total),
-        workedSolution: 'Add the coin values: ' + current.join(' + ') + ' = ' + total + ' cents.' });
+      if (total <= 200) {
+        for (const template of templates) {
+          variants.push({ promptNumbers: current, prompt: template(current), answer: String(total),
+            workedSolution: 'Add the coin values: ' + current.join(' + ') + ' = ' + total + ' cents.' });
+        }
+      }
       return;
     }
     for (const coin of coins) build([...current, coin]);
@@ -197,13 +239,25 @@ function multiplicationCandidates(question: DraftQuestion): Variant[] {
   if (!/prepares \d+ identical packs[\s.,;:!?-]*each pack contains \d+/i.test(question.prompt)) {
     throw new Error('Unsupported P1 multiplication-groups prompt template: ' + question.questionId);
   }
+  const itemMatch = question.prompt.match(/each pack contains \d+ (.+?)[.!?]?\s*how many (.+?) are needed/i);
+  if (!itemMatch) throw new Error('Could not identify the item label in ' + question.questionId);
+  const itemLabel = itemMatch[1].trim();
+  const itemQuestion = itemMatch[2].trim();
   const variants: Variant[] = [];
   const max = question.difficultyLevel <= 3 ? 3 : question.difficultyLevel <= 7 ? 4 : 5;
+  const templates = [
+    (groups: number, each: number) => 'A class prepares ' + groups + ' identical packs. Each pack contains ' + each + ' ' + itemLabel + '. How many ' + itemQuestion + ' are needed?',
+    (groups: number, each: number) => groups + ' packs each contain ' + each + ' ' + itemLabel + '. How many ' + itemQuestion + ' are there altogether?',
+    (groups: number, each: number) => 'There are ' + groups + ' groups with ' + each + ' ' + itemLabel + ' in each group. How many ' + itemQuestion + ' are there?',
+    (groups: number, each: number) => 'A teacher makes ' + groups + ' sets of ' + each + ' ' + itemLabel + '. How many ' + itemQuestion + ' are used?',
+  ];
   for (let groups = 2; groups <= max; groups += 1) {
     for (let each = 2; each <= max; each += 1) {
       const total = groups * each;
-      variants.push({ promptNumbers: [groups, each], answer: String(total),
-        workedSolution: 'Multiply the number of groups by the number in each group: ' + groups + ' × ' + each + ' = ' + total + '.' });
+      for (const template of templates) {
+        variants.push({ promptNumbers: [groups, each], prompt: template(groups, each), answer: String(total),
+          workedSolution: 'Multiply the number of groups by the number in each group: ' + groups + ' × ' + each + ' = ' + total + '.' });
+      }
     }
   }
   return variants;
@@ -228,11 +282,20 @@ function subtractionWithin20Candidates(question: DraftQuestion): Variant[] {
     throw new Error('Unsupported P1 subtraction-within-20 prompt template: ' + question.questionId);
   }
   const variants: Variant[] = [];
+  const templates = [
+    (total: number, remain: number) => 'A box has ' + total + ' tokens. After some are moved away, ' + remain + ' remain. How many were moved?',
+    (total: number, remain: number) => 'There are ' + total + ' counters. ' + remain + ' counters are left after some are taken away. How many counters were taken away?',
+    (total: number, remain: number) => 'A basket has ' + total + ' apples. ' + remain + ' apples remain after some are removed. How many apples were removed?',
+    (total: number, remain: number) => total + ' stickers are on a page. ' + remain + ' stickers are left after some are peeled off. How many were peeled off?',
+    (total: number, remain: number) => 'There are ' + total + ' blocks. After removing some, ' + remain + ' blocks remain. How many blocks were removed?',
+  ];
   for (let total = 5; total <= 20; total += 1) {
     for (let remain = 0; remain < total; remain += 1) {
       const moved = total - remain;
-      variants.push({ promptNumbers: [total, remain], answer: String(moved),
-        workedSolution: 'The missing number is ' + moved + ', because ' + total + ' − ' + moved + ' = ' + remain + '.' });
+      for (const template of templates) {
+        variants.push({ promptNumbers: [total, remain], prompt: template(total, remain), answer: String(moved),
+          workedSolution: 'The missing number is ' + moved + ', because ' + total + ' − ' + moved + ' = ' + remain + '.' });
+      }
     }
   }
   return variants;
@@ -267,7 +330,7 @@ export function createP1DuplicateVariant(
   for (let offset = 0; offset < candidates.length; offset += 1) {
     const candidate = candidates[(start + offset) % candidates.length];
     if (candidate.answer === question.answer) continue;
-    const prompt = replacePromptNumbers(question.prompt, candidate.promptNumbers);
+    const prompt = candidate.prompt ?? replacePromptNumbers(question.prompt, candidate.promptNumbers);
     const normalized = normalizeStudentFacingPrompt(prompt);
     if (!normalized || usedNormalizedPrompts.has(normalized)) continue;
     return { prompt, answer: candidate.answer, workedSolution: candidate.workedSolution };
