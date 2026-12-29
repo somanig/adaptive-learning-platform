@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { MOE_SYLLABUS_TOPICS } from '../../src/data/moeSyllabus2025';
 import { evaluateDeterministicAnswer } from '../../src/lib/mathEvaluator';
 import { isQuestionEligibleForStudentDelivery } from '../../src/lib/questionBankPolicy';
@@ -13,8 +15,12 @@ import type {
 } from '../../src/types/questionBank';
 import { CURRICULUM_OBJECTIVES } from '../data/curriculum';
 import { P6_STANDARD_GENERATED_OBJECTIVES } from '../../src/data/generatedP6Objectives';
-import { P6_STANDARD_GENERATED_PUBLIC_QUESTIONS } from '../data/generatedP6QuestionBank.public';
-import { P6_STANDARD_GENERATED_CONFIDENTIAL_QUESTIONS } from '../data/generatedP6QuestionBank.private';
+const P6_STANDARD_GENERATED_PUBLIC_QUESTIONS = JSON.parse(
+  readFileSync(resolve(process.cwd(), 'server/data/generatedP6QuestionBank.public.json'), 'utf8'),
+) as PublicQuestionRecord[];
+const P6_STANDARD_GENERATED_CONFIDENTIAL_QUESTIONS = JSON.parse(
+  readFileSync(resolve(process.cwd(), 'server/data/generatedP6QuestionBank.private.json'), 'utf8'),
+) as ConfidentialQuestionRecord[];
 import {
   buildCanonicalQuestionBundle,
   buildWorkedExampleCatalogRecord,
@@ -37,6 +43,10 @@ function collectObjectivePracticeItems(obj: LearningObjective): PracticeItem[] {
     ...(obj.transferItem ? [obj.transferItem] : []),
     ...(obj.retentionItem ? [obj.retentionItem] : []),
   ];
+}
+
+export function getGeneratedP6PublicQuestionRecords(): readonly PublicQuestionRecord[] {
+  return P6_STANDARD_GENERATED_PUBLIC_QUESTIONS;
 }
 
 export function getServerStaticFallbackCorpus(): ServerStaticFallbackCorpus {
