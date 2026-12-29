@@ -166,3 +166,11 @@ The deterministic answer-evaluation endpoint requires Firebase authentication an
 ## 2026-12-29: CI validation expansion
 
 Cloud CI now starts the built Node server through the documented `npm run start` command and checks both `/api/health` and the app root on port 3000. Draft validation is expanded from the P5/P6 subset to `--scope=all` so P1 authoring data is included. Playwright preview startup uses the package's `npm run preview` script rather than invoking Bun directly.
+
+## 2026-12-29: corpus reconciliation evidence
+
+A read-only inventory of the current GitHub `main` tree found 240 question-bank draft JSON files: 160 P1 files and 80 files across the eight legacy P6 folders. The eight canonical `sg-math-p6-*` counterparts are absent, as are P5 and P6 Foundation draft folders. The 80 legacy P6 files passed the existing P5/P6 validation path (80 questions per file, 6,400 records). The expanded all-scope validator is now part of CI to establish whether the P1 files also pass. The expected 560-file / 44,800-question Google AI Studio corpus is not present in this GitHub snapshot; no missing files are inferred or fabricated.
+
+The new `scripts/audit-legacy-p6-drafts.ts` compares the required fields (`questionId`, normalized prompt, canonical answer, accepted equivalents, options, hint ladder, worked solution, difficulty and purpose) whenever a canonical counterpart exists. In this snapshot it must report canonical folders missing and mark every legacy folder unsafe to archive. It is read-only and performs no deletion. The coverage report now indexes the eligible corpus with Maps in one pass rather than repeatedly scanning the full question array.
+
+The publishing pipeline described in the separate AI Studio status is not yet present in this GitHub tree: `server/lib/questionDraftPublisher.ts`, `scripts/publish-validated-drafts.ts` and `content/published/publish-report.json` are absent. The current P6 generator and its consumers therefore remain in place; removing its automatic invocations before migrating those consumers would break clean-checkout builds. This is an explicit migration blocker, not an approved deletion.
