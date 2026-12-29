@@ -58,14 +58,14 @@ jobs:
       - name: Run every TypeScript node:test suite after build
         run: bunx tsx --test tests/*.test.ts
 
-      - name: Install temporary browser-test runner
-        run: npm install --no-save --package-lock=false --legacy-peer-deps @playwright/test@1.58.2
+      - name: Verify locked Playwright test runner
+        run: bunx playwright --version
 
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: bunx playwright install --with-deps chromium
 
       - name: Run desktop and mobile workspace smoke tests
-        run: npx playwright test --config=playwright.config.mjs
+        run: bunx playwright test --config=playwright.config.mjs
 
       - name: Upload Playwright diagnostics
         if: always()
