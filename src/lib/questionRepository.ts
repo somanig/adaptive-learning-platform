@@ -979,11 +979,9 @@ export class QuestionRepository {
   public async selectQuestionForContext(
     params: ContextSelectionParams,
   ): Promise<ContextSelectionResult> {
-    const purposes = params.desiredPurpose
-      ? params.allowPurposeFallback
-        ? PRACTICE_PURPOSES
-        : [params.desiredPurpose]
-      : PRACTICE_PURPOSES;
+    // Fetch all practice purposes so the selection carries complete purpose coverage;
+    // selectFromEligiblePool still enforces the requested purpose when fallback is disabled.
+    const purposes = PRACTICE_PURPOSES;
     const pages = await Promise.all(
       purposes.map((purpose) =>
         this.retrievePublishedQuestions({
