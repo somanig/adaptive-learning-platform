@@ -149,3 +149,13 @@ Do not equate generated `publicationStatus: published`, a successful build, or e
 4. **Operations:** no staging deployment, real staging sign-in, rate limiting, monitoring/alerts, backup/restore drill or rollback evidence is established. Cloud Run remains a candidate only and is not deployed under the no-billing constraint.
 
 P6 remains **NO-GO** for hosted production and real learner data. P5 remains paused.
+
+
+## P6 generator expansion — 29 December 2026
+
+- Branch `p6/question-bank-generator-all-topics` adds explicit template mappings for all 23 official P6 microtopics (14 Standard, 9 Foundation), using existing P6 lesson objectives as structural templates.
+- Generator metadata now derives the correct internal mathematics strand from the official catalogue; Statistics maps to Data Analysis and Measurement/Geometry stays separate from Ratio & Percentage.
+- Visual models are selected by topic family (algebra, fractions, ratio, percentage, area/volume, geometry, statistics).
+- Generated objective IDs/codes now distinguish P6 Standard (`p6s`) from Foundation (`p6f`); new worked examples cover simple equations, average and Foundation percentage.
+- Regression tests assert all 23 mappings resolve to existing source objectives and check strand, visual and ID/code mapping.
+- This is **generator readiness only**. It does not create or publish new P6 runtime banks; current verified coverage remains 8/14 Standard and 0/9 Foundation until question drafts are authored, validated and generated. Exact-head CI is pending.
