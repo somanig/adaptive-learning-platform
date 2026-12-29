@@ -54,6 +54,7 @@ function candidateRespectsCalibration(question: DraftQuestion, candidate: Varian
   const prompt = candidate.prompt ?? replacePromptNumbers(question.prompt, candidate.promptNumbers);
   const checkedText = [
     prompt,
+    candidate.answer,
     candidate.workedSolution,
     ...(candidate.options ?? []).map((option) => option.label),
   ].join(' ');
