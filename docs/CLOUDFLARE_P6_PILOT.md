@@ -1,6 +1,6 @@
-# Cloudflare P6 Mathematics pilot
+# Cloudflare P6 Mathematics application — live Workers / D1 deployment
 
-The pilot runs a separate P6 learning interface on Cloudflare Workers and D1. Firebase Authentication provides email/password sign-in. The existing application and Firestore workflows remain unchanged. Parent dashboards, the AI tutor and the full adaptive learning experience are outside this pilot.
+The P6 Mathematics application is already deployed and live on Cloudflare Workers and D1. “Pilot” is the historical name used during its implementation; it is not a separate future deployment. Firebase Authentication provides identity tokens, while D1 is the application system of record. Parent dashboards, the AI tutor and the full adaptive learning experience remain outside the current P6 application scope.
 
 ## Access and content
 
@@ -46,7 +46,7 @@ npx wrangler d1 execute adaptive-p6-pilot --remote --config wrangler.local.jsonc
 npm run cf:deploy
 ```
 
-After deployment, verify `/api/config`, sign-in, rejection of unenrolled accounts, review permissions, and an approved synthetic topic before enrolling learners. Firebase ID tokens can remain valid for up to about an hour after an identity change. Disable the D1 enrollment for immediate access removal. Keep the existing application available until the pilot passes end-to-end testing and the remaining workflows are migrated.
+After deployment, verify `/api/config`, sign-in, rejection of unenrolled accounts, review permissions, and an approved synthetic topic before enrolling learners. Firebase ID tokens can remain valid for up to about an hour after an identity change. Disable the D1 enrollment for immediate access removal. The application is already live. Before expanding access or deploying schema/content changes, verify the deployed Worker revision, applied D1 migrations, reviewer permissions, a synthetic approved topic, student delivery, backup and rollback readiness. Do not infer live D1 release state from the original seed report.
 
 
 ## Independent review and resumable review queues
