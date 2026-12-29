@@ -15,6 +15,8 @@ type DraftQuestion = {
   evaluator: { canonicalAnswer: string; acceptedEquivalentAnswers?: string[]; unitLabel?: string };
   difficulty: PracticeItem['difficulty']; misconceptionTags?: string[]; representation?: string;
   microTopicTitle: string; microTopicId: string;
+  /** Authored source level (1–10); retained only in server-side runtime metadata. */
+  internalDifficultyLevel?: number;
 };
 type DraftBatch = { schemaVersion: string; target: { microTopicId: string; internalDifficultyLevel: number }; questions: DraftQuestion[] };
 
@@ -242,8 +244,14 @@ let blocked = 0;
 const blockedDetails: Array<{ questionId: string; issueCodes: string[]; quarantineStatus: string; requiresHumanReview: boolean }> = [];
 for (const [topicId, topicBatches] of batches) {
   if (topicBatches.length !== 10) throw new Error(`P6 topic ${topicId}: expected 10 levels, found ${topicBatches.length}`);
+  const authoredLevels = topicBatches.map((batch) => batch.target.internalDifficultyLevel);
+  if (authoredLevels.some((level) => !Number.isInteger(level) || level < 1 || level > 10) || new Set(authoredLevels).size !== 10) {
+    throw new Error(`P6 topic ${topicId}: expected exactly one source batch for each internal difficulty level 1–10`);
+  }
   topicBatches.sort((a, b) => a.target.internalDifficultyLevel - b.target.internalDifficultyLevel);
-  const questions = topicBatches.flatMap((batch) => batch.questions);
+  const questions = topicBatches.flatMap((batch) =>
+    batch.questions.map((question) => ({ ...question, internalDifficultyLevel: batch.target.internalDifficultyLevel })),
+  );
   if (questions.length !== 800) throw new Error(`P6 topic ${topicId}: expected 800 questions, found ${questions.length}`);
   const objective = makeObjective(topicId, questions);
   objectives.push(objective);
@@ -277,8 +285,11 @@ for (const [topicId, topicBatches] of batches) {
       });
       continue;
     }
+    // Preserve the authored 1–10 level in server-side runtime metadata. The student
+    // delivery DTO strips this field; the UI continues to show only Basic/Medium/Expert.
+    bundle.confidentialRecord.internalDifficultyLevel = q.internalDifficultyLevel;
     const publicRecord = toPublicQuestion(bundle.publicRecord);
-    // Internal 1–10 difficulty calibration is server-only; student DTO derives Basic/Medium/Expert.
+    // Public runtime records contain only difficulty bands/vectors; exact 1–10 is confidential server metadata.
     delete publicRecord.difficultyLevel;
     publicRecords.push(publicRecord);
     privateRecords.push(bundle.confidentialRecord);
@@ -290,6 +301,25 @@ for (const [topicId, topicBatches] of batches) {
 }
 if (objectives.length !== 8) throw new Error(`Expected 8 P6 Standard micro-topics; found ${objectives.length}`);
 if (publicRecords.length !== 6400) throw new Error(`P6 Standard publication gate withheld ${6400 - publicRecords.length} of 6400 questions; see blockedDetails in the generator report.`);
+if (privateRecords.length !== publicRecords.length) throw new Error('P6 public/confidential record counts do not match.');
+const publicIds = new Set(publicRecords.map((record) => record.questionId));
+const privateIds = new Set(privateRecords.map((record) => record.questionId));
+if (publicIds.size !== 6400 || privateIds.size !== 6400 || [...publicIds].some((id) => !privateIds.has(id))) {
+  throw new Error('P6 public/confidential question IDs are not a unique one-to-one match.');
+}
+const internalLevelCounts = new Map<number, number>();
+for (const record of privateRecords) {
+  const level = record.internalDifficultyLevel;
+  if (!Number.isInteger(level) || (level ?? 0) < 1 || (level ?? 0) > 10) {
+    throw new Error(`P6 question ${record.questionId} is missing a valid authored internal difficulty level 1–10.`);
+  }
+  internalLevelCounts.set(level!, (internalLevelCounts.get(level!) ?? 0) + 1);
+}
+for (let level = 1; level <= 10; level += 1) {
+  if (internalLevelCounts.get(level) !== 640) {
+    throw new Error(`P6 internal difficulty level ${level} must contain 640 questions; found ${internalLevelCounts.get(level) ?? 0}.`);
+  }
+}
 for (const purpose of purposes) {
   if (!publicRecords.some((question) => question.purpose === purpose)) throw new Error(`No eligible P6 questions for ${purpose}`);
 }

@@ -10,7 +10,7 @@
 | Generated P6 public question records | `server/data/generatedP6QuestionBank.public.json` | No | 6,400 student-safe P6 Standard records |
 | Generated P6 confidential evaluator records | `server/data/generatedP6QuestionBank.private.json` | No | Canonical answers, accepted equivalents, evaluator specs, confidential hints and solutions |
 
-The generated public and confidential JSON artifacts are tracked on `main` (generation workflow commit `0e872161981bf5049f05a874c3cc8442bbe4886`). Their recorded Git blob sizes are 16,953,535 bytes and 18,544,901 bytes respectively. The browser policy no longer imports a P6 question array. The server loads both JSON files at runtime and delivers a sanitized public projection; confidential records remain server-side.
+The generated public and confidential JSON artifacts are tracked in Git. The browser policy does not import a P6 question array; the server loads both files and delivers a sanitized public projection. **Open-source policy:** the repository is intentionally public and question/evaluator source files are inspectable by repository readers. This is accepted; the records are not confidential and must not be described as secret. The distinct runtime requirement remains: browser assets and student HTTP responses must not return canonical answers, evaluator specifications, correct-option flags, hidden solutions or reviewer-only fields before submission. The server evaluates answers authoritatively. Do not rely on source secrecy for high-stakes examination security.
 
 The explicit generator is `bun run question-bank:generate-p6`. The `.github/workflows/generate-p6-runtime-bank.yml` workflow validates the P5/P6 draft scope and refreshes the tracked artifacts when the generator or P6 source drafts change. Standard `dev`, `build`, `lint`, and `test` commands do not invoke generation. Run generation explicitly when its source inputs change; do not hand-edit the large JSON files.
 
@@ -58,3 +58,10 @@ P1 is not cleared by the P5/P6 validator. The separate strict all-scope diagnost
 - Repair P1 duplicate generation at source and rerun strict all-scope validation.
 - Complete P2–P4 and P5 Foundation authoring coverage and verify MOE syllabus boundaries.
 - Verify backup/restore, staging deployment packaging, observability and operational cost controls before using real learner data.
+
+
+## Current P6 production readiness (29 December 2026)
+
+The current runtime contains 6,400 P6 Standard questions across eight of 14 Standard micro-topics. All nine Foundation micro-topics have zero runtime questions. All 6,400 public IDs match one-to-one with confidential records; all prompts are unique; all are marked published, active and non-quarantined. Each topic has 200 questions in each of the four practice purposes. These generated static records are not a live Firestore migration or production deployment.
+
+The generator change in PR #85 preserves `target.internalDifficultyLevel` (1–10) in server-side evaluator metadata and strips numeric difficulty from the student DTO. The PR adds exact-level, purpose-count and DTO regression tests; these changes must pass exact-head CI before merge.

@@ -232,6 +232,8 @@ export interface ConfidentialQuestionRecord {
   objectiveId: string;
   version: string;
   schemaVersion: typeof QUESTION_BANK_SCHEMA_VERSION;
+  /** Exact authored 1–10 calibration; server-side only and omitted from student DTOs. */
+  internalDifficultyLevel?: number;
   canonicalAnswer: string;
   acceptedEquivalents: string[];
   correctOptionIds: string[];

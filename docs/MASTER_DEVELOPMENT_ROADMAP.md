@@ -708,3 +708,20 @@ Current P5 seed state:
 - No P5 question-bank JSON or P5 public runtime bank exists.
 
 Next: fill the six missing Standard and three missing Foundation lesson areas, then generate and validate P5 question-bank records across the approved 10–20 questions per topic per difficulty level target. Preserve Standard/Foundation separation, four purpose coverage, answer/evaluator consistency, and student-safe hint ladders.
+
+
+## 29 December 2026 — P6 production readiness is the release priority
+
+The product owner has redirected the next execution phase: **do not continue P5 authoring until P6 is production-ready**. This supersedes the earlier P5-next checkpoint below; historical entries are retained as decision history.
+
+Verified current state:
+- The current P6 runtime has 6,400 P6 Standard questions across eight of 14 Standard micro-topics. Six Standard topics and all nine Foundation topics have no generated runtime bank.
+- The 6,400 public records match 6,400 confidential records by ID; IDs and normalized prompts are unique; records are marked published/active/non-quarantined; four practice purposes each have 1,600 records overall.
+- CI #1302 on main passed 78 application checks, build, 15 Chromium Playwright tests and 9 Firestore rules emulator tests. This is not staging/production evidence.
+- The generator currently discards the exact source `internalDifficultyLevel` 1–10; it must be preserved server-side while student-facing labels remain Basic / Medium / Expert.
+- The GitHub repository is intentionally public for the open-source direction; question/evaluator source files are inspectable by design and are not confidential. The runtime delivery boundary remains mandatory: evaluator fields must not appear in browser assets or student HTTP responses before submission. Do not rely on source secrecy for high-stakes assessment.
+- No production host, isolated staging Firebase, live Firestore migration, guardian relationship verification, privacy/consent sign-off, backup/restore or incident response certification is evidenced.
+
+Execution sequence: (1) contain the public-repository answer-key exposure and design private content storage/history handling; (2) restore exact 1–10 calibration; (3) complete the remaining six Standard and nine Foundation P6 topics; (4) validate all P6 content and public/private parity; (5) provision isolated staging Firebase and migrate with rollback; (6) verify authentication, roles, guardian ownership and learner persistence; (7) deploy staging with monitoring, backups and recovery; (8) complete privacy, consent, child-safety and accessibility reviews. No real child data or production deployment before all P0/P1 gates pass.
+
+Full evidence and acceptance criteria: `docs/P6_PRODUCTION_READINESS_AUDIT_2026-12-29.md`. P5 remains paused.

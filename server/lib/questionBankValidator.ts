@@ -214,6 +214,20 @@ export function toPublicQuestion(bundleOrPublic: PublicQuestionRecord): PublicQu
   };
 }
 
+/**
+ * Student HTTP DTO. Internal difficulty calibration is server-only; learner-facing
+ * difficulty is rendered as Basic / Medium / Expert by the client presentation layer.
+ */
+export type StudentDeliveryQuestion = Omit<PublicQuestionRecord, 'difficultyLevel'>;
+
+export function toStudentDeliveryQuestion(
+  bundleOrPublic: PublicQuestionRecord,
+): StudentDeliveryQuestion {
+  const { difficultyLevel: _internalDifficultyLevel, ...studentQuestion } = toPublicQuestion(bundleOrPublic);
+  void _internalDifficultyLevel;
+  return studentQuestion;
+}
+
 export function validateQuestionInput(params: {
   questionId: string;
   objective: LearningObjective;

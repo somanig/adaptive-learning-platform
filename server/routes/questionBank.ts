@@ -31,7 +31,7 @@ import {
   QuestionBankRepository,
   type QuestionBankBackingStore,
 } from '../lib/questionBankRepository';
-import { toPublicQuestion } from '../lib/questionBankValidator';
+import { toStudentDeliveryQuestion } from '../lib/questionBankValidator';
 import {
   requireAdmin,
   requireAuth as defaultRequireAuth,
@@ -664,7 +664,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         ok: true,
         requestId: (req as RequestWithMeta).requestId,
         ...result,
-        items: result.items.map(toPublicQuestion),
+        items: result.items.map(toStudentDeliveryQuestion),
       });
     } catch (err) {
       next(err);
@@ -689,7 +689,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         ok: true,
         requestId: (req as RequestWithMeta).requestId,
         source: found.source,
-        question: toPublicQuestion(found.item),
+        question: toStudentDeliveryQuestion(found.item),
       });
     } catch (err) {
       next(err);

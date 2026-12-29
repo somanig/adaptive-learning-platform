@@ -2,7 +2,7 @@ name: Generate P6 server runtime bank
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'release/p6-production-readiness']
     paths:
       - 'scripts/generate-p6-question-bank.ts'
       - 'content/drafts/question-bank/p6-*/**'
