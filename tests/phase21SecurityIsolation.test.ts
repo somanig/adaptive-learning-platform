@@ -187,6 +187,9 @@ test('1. client and server catalogs share 94 source objectives plus 8 generated 
   assert.equal(fallback.length, 43, 'the browser fallback must not bundle generated P6 questions');
   const serverFallback = getServerStaticFallbackCorpus().publicRecords;
   assert.equal(serverFallback.length, 43 + P6_STANDARD_GENERATED_PUBLIC_QUESTIONS.length, 'the server must retain the complete P6 public corpus');
+  const serverP6Records = serverFallback.filter((record) => record.cohort === 'P6_Standard');
+  assert.equal(serverP6Records.length, 6400, 'all generated P6 Standard questions must remain server-deliverable');
+  assert.ok(serverP6Records.every(isQuestionEligibleForStudentDelivery), 'every generated P6 server record must pass the fail-closed eligibility policy');
   for (const rec of fallback) {
     assert.equal(isQuestionEligibleForStudentDelivery(rec), true);
     const json = JSON.stringify(rec);
@@ -251,6 +254,10 @@ test('3. built client bundle (dist/) excludes all question-bank answers, isCorre
   assert.equal(mapFiles.length, 0, 'Production dist/ must not expose .map source maps');
 
   const combinedBundle = jsFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+  const firstGeneratedP6Question = P6_STANDARD_GENERATED_PUBLIC_QUESTIONS[0];
+  assert.ok(firstGeneratedP6Question, 'generated P6 corpus must not be empty');
+  assert.equal(combinedBundle.includes(firstGeneratedP6Question.questionId), false, 'generated P6 question IDs must not ship to the browser');
+  assert.equal(combinedBundle.includes(firstGeneratedP6Question.prompt), false, 'generated P6 question prompts must not ship to the browser');
 
   // Verify no confidential option correctness flags or question-bank answer structures leaked into dist/
   assert.equal(combinedBundle.includes('"isCorrect"'), false);
