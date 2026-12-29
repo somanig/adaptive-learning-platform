@@ -132,7 +132,7 @@ function addSub100Candidates(question: DraftQuestion): Variant[] {
 }
 function divisionCandidates(question: DraftQuestion): Variant[] {
   const shared = /share(?:d)? equally (?:among|between) \d+/i.test(question.prompt);
-  const grouped = /equal groups of \d+|each group (?:has|contains|uses) \d+|groups of \d+/i.test(question.prompt);
+  const grouped = /equal groups of \d+|each group (?:has|contains|uses) \d+|groups of \d+|bags of \d+|packs of \d+|into bags of \d+|into packs of \d+/i.test(question.prompt);
   if (!shared && !grouped) throw new Error('Unsupported P1 division prompt template: ' + question.questionId);
   const variants: Variant[] = [];
   if (shared) {
