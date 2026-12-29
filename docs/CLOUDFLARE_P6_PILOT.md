@@ -4,7 +4,11 @@ The pilot runs a separate P6 learning interface on Cloudflare Workers and D1. Fi
 
 ## Access and content
 
-Select **Create account** on the pilot sign-in page, verify the email, and return to the pilot. The first administrator activates their account using the email preconfigured by the deployment operator. Other verified users select **Request access**. Administrators can approve or deny requests and choose student or reviewer access from **Account approvals**. Password reset is available on the sign-in page.
+Select **Continue with Google** on the pilot sign-in page and choose a Google account. The first administrator is activated automatically when their verified email matches the address preconfigured by the deployment operator. Other verified users select **Request access**. Administrators can approve or deny requests and choose student or reviewer access from **Account approvals**.
+
+Email and password sign-in remains available under **Use email and password**. It requires email verification. Password reset is available there.
+
+Google sign-in is configured in the pilot's separate Firebase project. Its Authentication authorized domains include the Worker hostname. The Google OAuth client uses the Firebase project's `/__/auth/handler` redirect. Keep OAuth client secrets in Firebase and the support email in private deployment configuration. To set up a new project, configure the Firebase CLI `googleSignIn` provider as described in the [Firebase provider guide](https://firebase.google.com/docs/auth/configure-providers-cli), then authorize the new Worker hostname in Firebase Authentication settings.
 
 If the Firebase verification page fails, sign in to the pilot and expand **Verification link not working?** Copy the link address from the email and paste it into the private field, then select **Verify email here**. The pilot checks the code with Firebase and confirms it belongs to the signed-in account. Never share the link or its code. Request a new email if the link has expired.
 
