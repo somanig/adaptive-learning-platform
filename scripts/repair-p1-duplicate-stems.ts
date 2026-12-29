@@ -194,7 +194,7 @@ function moneyCandidates(question: DraftQuestion): Variant[] {
   return variants;
 }
 function multiplicationCandidates(question: DraftQuestion): Variant[] {
-  if (!/prepares \d+ identical packs each pack contains \d+/i.test(question.prompt)) {
+  if (!/prepares \d+ identical packs[\s.,;:!?-]*each pack contains \d+/i.test(question.prompt)) {
     throw new Error('Unsupported P1 multiplication-groups prompt template: ' + question.questionId);
   }
   const variants: Variant[] = [];
