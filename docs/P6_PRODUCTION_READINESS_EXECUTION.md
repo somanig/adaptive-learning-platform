@@ -304,3 +304,16 @@ The Cloudflare pilot documentation says each question needs approval in three ar
 **Account request approval: IMPLEMENTED in PR #100; this is not question-bank bulk approval.**  
 **Production release: NO-GO.** No claim of a completed content approval campaign or broad learner release is supported by the repository evidence.
 
+
+
+### Architecture decision — 30 December 2026
+
+**Cloudflare Workers / D1 is the canonical backend for the live platform and all forward P6 production work.** The platform is already live; this is not a launch-target selection or a proposal to create another pilot.
+
+- Preserve the live Cloudflare Workers/D1 application and its existing user, content, review, release and audit data.
+- Keep all forward P6 review, bulk-review and topic-release work on Cloudflare Workers/D1.
+- Do not build a parallel Firebase/Firestore production path or migrate live users/content to Firebase.
+- Reuse concepts from Firebase/Firestore work only by implementing the required behaviour in the Cloudflare/D1 path after inspecting its current code and schema.
+- Historical PR #99 evidence that the initial seed had zero released topics must not be represented as the current live release state. Verify current release state directly from the live D1-backed application.
+
+The remaining implementation work is therefore a Cloudflare/D1 enhancement and verification task, not a backend migration decision.
