@@ -4,7 +4,7 @@ import { CURRICULUM_OBJECTIVES } from '../server/data/curriculum';
 import { MOE_SYLLABUS_TOPICS } from '../src/data/moeSyllabus2025';
 import { SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG } from '../src/data/mathTopicCatalog';
 import type { LearningObjective, PracticeItem } from '../src/types/domain';
-import { getP6GeneratedObjectiveIdentity, getP6MathStrand, getP6VisualType, P6_QUESTION_BANK_TEMPLATE_IDS } from './p6QuestionBankConfig';
+import { getP6GeneratedObjectiveIdentity, getP6MathStrand, getP6VisualType, isP6QuestionBankSourcePath, P6_QUESTION_BANK_TEMPLATE_IDS } from './p6QuestionBankConfig';
 import type { ConfidentialQuestionRecord, PublicQuestionRecord } from '../src/types/questionBank';
 import { buildCanonicalQuestionBundle, toPublicQuestion } from '../server/lib/questionBankValidator';
 import { normalizeStudentFacingPrompt } from '../src/lib/questionBankPrompt';
@@ -243,10 +243,9 @@ function makeItem(q: DraftQuestion, objective: LearningObjective): PracticeItem 
   };
 }
 
-const sourceFiles = filesUnder(root).filter((file) => {
-  const path = relative(root, file).replace(/\\/g, '/');
-  return path.startsWith('p6-') || path.startsWith('p6s-');
-});
+const sourceFiles = filesUnder(root).filter((file) =>
+  isP6QuestionBankSourcePath(relative(root, file)),
+);
 const batches = new Map<string, DraftBatch[]>();
 for (const file of sourceFiles) {
   const batch = JSON.parse(readFileSync(file, 'utf8')) as DraftBatch;
@@ -324,12 +323,18 @@ for (const [topicId, topicBatches] of batches) {
     if (publishedPurposeCounts[purpose] === 0) throw new Error(`P6 topic ${topicId} has no eligible ${purpose} questions after validation`);
   }
 }
-if (objectives.length !== 8) throw new Error(`Expected 8 P6 Standard micro-topics; found ${objectives.length}`);
-if (publicRecords.length !== 6400) throw new Error(`P6 Standard publication gate withheld ${6400 - publicRecords.length} of 6400 questions; see blockedDetails in the generator report.`);
+if (objectives.length === 0 || objectives.length !== batches.size) {
+  throw new Error(`P6 generation requires at least one complete topic; built ${objectives.length} from ${batches.size} topic batches.`);
+}
+const expectedQuestionCount = objectives.length * 800;
+const expectedQuestionsPerLevel = objectives.length * 80;
+if (publicRecords.length !== expectedQuestionCount) {
+  throw new Error(`P6 publication gate withheld ${expectedQuestionCount - publicRecords.length} of ${expectedQuestionCount} questions; see blockedDetails in the generator report.`);
+}
 if (privateRecords.length !== publicRecords.length) throw new Error('P6 public/confidential record counts do not match.');
 const publicIds = new Set(publicRecords.map((record) => record.questionId));
 const privateIds = new Set(privateRecords.map((record) => record.questionId));
-if (publicIds.size !== 6400 || privateIds.size !== 6400 || [...publicIds].some((id) => !privateIds.has(id))) {
+if (publicIds.size !== expectedQuestionCount || privateIds.size !== expectedQuestionCount || [...publicIds].some((id) => !privateIds.has(id))) {
   throw new Error('P6 public/confidential question IDs are not a unique one-to-one match.');
 }
 const internalLevelCounts = new Map<number, number>();
@@ -341,8 +346,8 @@ for (const record of privateRecords) {
   internalLevelCounts.set(level!, (internalLevelCounts.get(level!) ?? 0) + 1);
 }
 for (let level = 1; level <= 10; level += 1) {
-  if (internalLevelCounts.get(level) !== 640) {
-    throw new Error(`P6 internal difficulty level ${level} must contain 640 questions; found ${internalLevelCounts.get(level) ?? 0}.`);
+  if (internalLevelCounts.get(level) !== expectedQuestionsPerLevel) {
+    throw new Error(`P6 internal difficulty level ${level} must contain ${expectedQuestionsPerLevel} questions; found ${internalLevelCounts.get(level) ?? 0}.`);
   }
 }
 for (const purpose of purposes) {
