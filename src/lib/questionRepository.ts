@@ -38,6 +38,13 @@ export type { StudentDeliveredQuestion };
 
 export const REPO_MAX_PAGE_LIMIT = 50;
 
+const PRACTICE_PURPOSES: readonly QuestionPurpose[] = [
+  'guided_practice',
+  'independent_check',
+  'transfer',
+  'retention_check',
+];
+
 export interface StudentQuestionRetrievalQuery {
   cohort?: CohortKey;
   level?: GradeLevel;
@@ -942,13 +949,22 @@ export class QuestionRepository {
     level?: GradeLevel,
     pathway?: Pathway,
   ): Promise<ObjectivePoolCoverage> {
-    const res = await this.retrievePublishedQuestions({
-      objectiveId,
-      level,
-      pathway,
-      limit: REPO_MAX_PAGE_LIMIT,
-    });
-    return computePoolCoverage(objectiveId, res.items);
+    const pages = await Promise.all(
+      PRACTICE_PURPOSES.map((purpose) =>
+        this.retrievePublishedQuestions({
+          objectiveId,
+          level,
+          pathway,
+          purpose,
+          limit: REPO_MAX_PAGE_LIMIT,
+        }),
+      ),
+    );
+    const merged = new Map<string, StudentDeliveredQuestion>();
+    for (const page of pages) {
+      for (const question of page.items) merged.set(question.questionId, question);
+    }
+    return computePoolCoverage(objectiveId, [...merged.values()]);
   }
 
   public selectQuestionForContextSync(params: ContextSelectionParams): ContextSelectionResult {
@@ -963,13 +979,27 @@ export class QuestionRepository {
   public async selectQuestionForContext(
     params: ContextSelectionParams,
   ): Promise<ContextSelectionResult> {
-    const res = await this.retrievePublishedQuestions({
-      objectiveId: params.objectiveId,
-      level: params.level,
-      pathway: params.pathway,
-      limit: REPO_MAX_PAGE_LIMIT,
-    });
-    return selectFromEligiblePool(res.items, params);
+    const purposes = params.desiredPurpose
+      ? params.allowPurposeFallback
+        ? PRACTICE_PURPOSES
+        : [params.desiredPurpose]
+      : PRACTICE_PURPOSES;
+    const pages = await Promise.all(
+      purposes.map((purpose) =>
+        this.retrievePublishedQuestions({
+          objectiveId: params.objectiveId,
+          level: params.level,
+          pathway: params.pathway,
+          purpose,
+          limit: REPO_MAX_PAGE_LIMIT,
+        }),
+      ),
+    );
+    const merged = new Map<string, StudentDeliveredQuestion>();
+    for (const page of pages) {
+      for (const question of page.items) merged.set(question.questionId, question);
+    }
+    return selectFromEligiblePool([...merged.values()], params);
   }
 
   public selectDiagnosticQuestionsSync(
