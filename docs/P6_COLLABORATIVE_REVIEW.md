@@ -17,3 +17,10 @@ Deploy the server with `content/drafts/question-bank` available under its workin
 The review catalog is cached for the server process lifetime. Restart the server when deploying source changes. All reviewers should use the same deployed revision. The older static review manifest and generation checks remain useful for source and preview verification. The production learner release gate uses the collaborative review records.
 
 No human approvals or production releases are created by tests or by merging this code. The admin must release each reviewed topic in the production workspace before learners can access it.
+
+
+## Batch-review limitation — 30 December 2026
+
+The current workflow is a per-question review workflow. It does not provide a bulk approve, approve-selected, approve-all or multi-topic publish operation. A batch queue or assignment tool may be added to reduce navigation overhead, but it must still create a separate, attributable decision for every question, every review area and every required reviewer. It must not auto-approve content or allow one reviewer to satisfy the independent-review requirement for another.
+
+The latest pilot handover and status are recorded in [P6 bulk approval process — status and handover](P6_BULK_APPROVAL_STATUS_2026-12-30.md). Account-request approval in the Cloudflare pilot is a separate workflow and must not be confused with content approval.
