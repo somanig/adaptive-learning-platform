@@ -117,6 +117,9 @@ jobs:
       - name: Report duplicate draft prompt groups (read-only)
         run: bunx tsx scripts/report-duplicate-draft-prompts.ts
 
+      - name: Report P1 duplicate stem distribution (read-only)
+        run: bunx tsx scripts/report-p1-duplicate-stems.ts
+
       - name: Validate all question authoring draft batches (P1-P6)
         run: bun run question-bank:validate-all-drafts
 
