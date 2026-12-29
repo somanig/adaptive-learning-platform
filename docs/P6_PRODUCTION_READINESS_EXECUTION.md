@@ -322,3 +322,31 @@ The remaining implementation work is therefore a Cloudflare/D1 enhancement and v
 ### Architecture decision — canonical live backend
 
 Cloudflare Workers / D1 is the accepted system of record for the live platform. Keep all forward P6 work on this stack. Firebase Authentication may remain the identity-token provider, while D1 remains authoritative for application roles, enrolment, content, review decisions, releases and learner progress. Do not migrate live content/users to Firestore or create a parallel production review store. See [ADR 0002](ADR-0002-cloudflare-workers-d1-canonical-live-backend.md).
+
+
+## 30 December 2026 — PR #105 merged and next production gates
+
+- PR [#105 — Add safe manual Cloudflare configuration validation](https://github.com/somanig/adaptive-learning-platform/pull/105) was squash-merged to `main`.
+- Merge commit: `82d0421309b043a5aedfe34b31de93aa6173a260`.
+- Exact PR-head Cloud CI [#1380](https://github.com/somanig/adaptive-learning-platform/actions/runs/52639149534) completed successfully on head `eb282e8285ef3787528f804af71d86277c916353`. The full job, including desktop/mobile browser smoke tests, Firestore emulator tests and content/draft audits, completed successfully.
+- The PR adds `.github/workflows/cloudflare-config-validation.yml`, manually triggered only. It validates the repository's Cloudflare/Firebase web configuration, builds the Cloudflare application and runs Wrangler dry-run packaging. It does not deploy, apply migrations, seed D1 or change billing.
+- The manual workflow has **not yet been dispatched or evidenced as passing**. The GitHub connector available during this operation exposes workflow-run reads but no workflow-dispatch action. Run it from GitHub Actions → Cloudflare Configuration Validation → Run workflow, selecting `main`; record its run URL and result. Do not paste secrets into chat.
+- No Worker deployment, D1 migration, seed, topic release or real learner-data operation was performed by this merge.
+
+### Production status and ordered work
+
+**Release remains NO-GO for real learner data.** PR merge and CI are source/automation evidence only.
+
+1. Dispatch and pass the non-deploying configuration validation workflow on `main`.
+2. Read the live Worker version and D1 binding; inspect the live migration history and topic-release state. Do not infer current state from old seed counts.
+3. Take and verify a recoverable D1 backup; inspect migration 0003 against the live schema; apply it only after backup verification; verify schema and preservation of reviewer records.
+4. Deploy the exact reviewed Worker commit in a controlled step and run synthetic authentication, reviewer isolation, review-queue, release/withdrawal and student-delivery tests.
+5. Complete and independently review all P6 Standard/Foundation content. No generated draft or account approval is a content approval.
+6. Close guardian/consent/privacy/accessibility and operational controls, including monitoring, rate limits, restore and rollback.
+7. Conduct a synthetic end-to-end release proof and issue a gate-by-gate decision before enabling real learner data.
+
+### Status correction
+
+- Cloudflare Workers/D1 remains the canonical live backend; Firebase Authentication is the identity-token provider only.
+- The Firebase/Firestore references in older documentation describe legacy/reference implementation and must not be interpreted as a second production backend.
+- The README and release tracker are being aligned to this decision. Historical content counts and deployment snapshots are not current live-state evidence.
