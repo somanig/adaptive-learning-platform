@@ -59,7 +59,7 @@ function addConceptCandidates(question: DraftQuestion): Variant[] {
   const prompt = question.prompt;
   const limit = question.difficultyLevel <= 3 ? 10 : question.difficultyLevel <= 7 ? 15 : 20;
   const variants: Variant[] = [];
-  if (/starts on space \d+ and moves \d+ spaces forward/i.test(prompt)) {
+  if (/starts on space \d+ and moves \d+ spaces? forward/i.test(prompt)) {
     for (let start = 0; start < limit; start += 1) {
       for (let move = 1; move <= limit - start; move += 1) {
         const total = start + move;
@@ -209,7 +209,7 @@ function multiplicationCandidates(question: DraftQuestion): Variant[] {
   return variants;
 }
 function subtractionConceptCandidates(question: DraftQuestion): Variant[] {
-  if (!/on space \d+ and moves back \d+ spaces/i.test(question.prompt)) {
+  if (!/on space \d+ and moves back \d+ spaces?/i.test(question.prompt)) {
     throw new Error('Unsupported P1 subtraction-concept prompt template: ' + question.questionId);
   }
   const limit = question.difficultyLevel <= 3 ? 10 : question.difficultyLevel <= 7 ? 15 : 20;
