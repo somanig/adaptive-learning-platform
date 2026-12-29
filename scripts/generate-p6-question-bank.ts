@@ -3,7 +3,8 @@ import { join, relative } from 'node:path';
 import { CURRICULUM_OBJECTIVES } from '../server/data/curriculum';
 import { MOE_SYLLABUS_TOPICS } from '../src/data/moeSyllabus2025';
 import { SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG } from '../src/data/mathTopicCatalog';
-import type { LearningObjective, PracticeItem, VisualModelType } from '../src/types/domain';
+import type { LearningObjective, PracticeItem } from '../src/types/domain';
+import { getP6GeneratedObjectiveIdentity, getP6MathStrand, getP6VisualType, P6_QUESTION_BANK_TEMPLATE_IDS } from './p6QuestionBankConfig';
 import type { ConfidentialQuestionRecord, PublicQuestionRecord } from '../src/types/questionBank';
 import { buildCanonicalQuestionBundle, toPublicQuestion } from '../server/lib/questionBankValidator';
 import { normalizeStudentFacingPrompt } from '../src/lib/questionBankPrompt';
@@ -26,16 +27,7 @@ const publicPath = join(process.cwd(), 'server', 'data', 'generatedP6QuestionBan
 const privatePath = join(process.cwd(), 'server', 'data', 'generatedP6QuestionBank.private.json');
 const objectivesPath = join(process.cwd(), 'src', 'data', 'generatedP6Objectives.ts');
 const purposes = ['guided_practice', 'independent_check', 'transfer', 'retention_check'] as const;
-const templateIds: Record<string, string> = {
-  'sg-math-p6-algebra-simplify': 'p6s_algebra_intro',
-  'sg-math-p6-algebra-unknown': 'p6s_algebra_intro',
-  'sg-math-p6-percentage-change': 'p6s_frp_connect',
-  'sg-math-p6-percentage-reverse': 'p6s_frp_connect',
-  'sg-math-p6-ratio-basics': 'p6s_frp_connect',
-  'sg-math-p6-ratio-relations': 'p6s_frp_connect',
-  'sg-math-p6-ratio-sharing': 'p6s_frp_connect',
-  'sg-math-p6-fraction-divide': 'p6s_frp_connect',
-};
+const templateIds = P6_QUESTION_BANK_TEMPLATE_IDS;
 const taxonomy = new Map(SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.map((topic) => [topic.id, topic]));
 const syllabus = new Map(MOE_SYLLABUS_TOPICS.map((topic) => [topic.id, topic]));
 const baseObjectives = new Map(CURRICULUM_OBJECTIVES.map((objective) => [objective.id, objective]));
@@ -107,6 +99,39 @@ const workedExamples: Record<string, LearningObjective['workedExample']> = {
     ],
     finalAnswer: '2',
   },
+  'sg-math-p6-algebra-equations': {
+    problem: 'Solve 4x + 7 = 31.',
+    steps: [
+      { title: 'Undo the addition', expression: '4x = 31 − 7 = 24', explanation: 'Subtract 7 from both sides to keep the equation balanced.' },
+      { title: 'Undo the multiplication', expression: 'x = 24 ÷ 4 = 6', explanation: 'Divide both sides by 4.' },
+      { title: 'Check by substitution', expression: '4 × 6 + 7 = 31', explanation: 'The left side equals the right side.' },
+    ],
+    finalAnswer: 'x = 6',
+  },
+  'sg-math-p6-average': {
+    problem: 'Find the mean of 12, 15, 17 and 16.',
+    steps: [
+      { title: 'Find the total', expression: '12 + 15 + 17 + 16 = 60', explanation: 'Add all four data values.' },
+      { title: 'Divide by the number of values', expression: '60 ÷ 4 = 15', explanation: 'There are four values in the data set.' },
+    ],
+    finalAnswer: '15',
+  },
+  'sg-math-p6f-percent': {
+    problem: 'A bag costs $50. It is sold at a 10% discount. Find the sale price.',
+    steps: [
+      { title: 'Find the discount', expression: '10% of $50 = $5', explanation: 'One tenth of $50 is $5.' },
+      { title: 'Subtract the discount', expression: '$50 − $5 = $45', explanation: 'The sale price is the original price less the discount.' },
+    ],
+    finalAnswer: '$45',
+  },
+  'sg-math-p6f-average': {
+    problem: 'The average of 5 numbers is 12. Find their total.',
+    steps: [
+      { title: 'Identify the average and count', expression: 'Average = 12; number of values = 5', explanation: 'The mean is the total shared equally among five values.' },
+      { title: 'Multiply to find the total', expression: '12 × 5 = 60', explanation: 'Total = average × number of values.' },
+    ],
+    finalAnswer: '60',
+  },
 };
 
 
@@ -128,22 +153,22 @@ function makeObjective(topicId: string, questions: DraftQuestion[]): LearningObj
   const first = questions.find((q) => q.purpose === 'guided_practice')!;
   const focus = [...topic.learningFocus];
   const workedExample = workedExamples[topicId] ?? template.workedExample;
-  const visualType: VisualModelType = topic.subStrand === 'Algebra' ? 'algebra_balance'
-    : topic.subStrand === 'Fractions' ? 'fraction_strips'
-      : topic.subStrand === 'Ratio' ? 'ratio_scaler' : 'percent_grid';
+  const visualType = getP6VisualType(topic, template.visual.type);
   const visual = visualType === 'algebra_balance'
     ? { ...template.visual, type: visualType, defaultA: 3, defaultB: 2, defaultC: 11, labelA: 'Expression side', labelB: 'Value side', unit: 'balance' }
     : visualType === 'fraction_strips'
       ? { ...template.visual, type: visualType, defaultA: 1, defaultB: 2, defaultC: 4, labelA: 'Numerator', labelB: 'Denominator', unit: 'parts' }
       : visualType === 'ratio_scaler'
         ? { ...template.visual, type: visualType, defaultA: 2, defaultB: 3, defaultC: 5, labelA: 'First part', labelB: 'Second part', unit: 'parts' }
-        : { ...template.visual, type: visualType, defaultA: 25, defaultB: 100, defaultC: 100, labelA: 'Part', labelB: 'Whole', unit: 'percent' };
-  const mathStrand = topic.subStrand === 'Algebra' ? 'Algebra'
-    : topic.subStrand === 'Fractions' ? 'Fractions & Decimals' : 'Ratio & Percentage';
+        : visualType === 'percent_grid'
+          ? { ...template.visual, type: visualType, defaultA: 25, defaultB: 100, defaultC: 100, labelA: 'Part', labelB: 'Whole', unit: 'percent' }
+          : { ...template.visual, type: visualType };
+  const mathStrand = getP6MathStrand(topic);
+  const identity = getP6GeneratedObjectiveIdentity(topicId, topic.pathway);
   return {
     ...template,
-    id: `p6s_bank_${topicId.replace(/^sg-math-/, '').replace(/[^a-z0-9]+/gi, '_')}`,
-    code: `P6S-QB-${topicId.replace(/^sg-math-/, '').toUpperCase().replace(/[^A-Z0-9]+/g, '-')}`,
+    id: identity.id,
+    code: identity.code,
     sourceMappingNote: 'Original AI-generated practice mapped to the October 2025 Singapore MOE Primary Mathematics Syllabus; publication is gated by deterministic curriculum, evaluator, duplicate and hint-safety checks.',
     moeStrand: topic.strand,
     moeSubStrand: topic.subStrand,
