@@ -206,6 +206,19 @@ function addWithin20Candidates(question: DraftQuestion): Variant[] {
         (a: number, b: number) => 'For ' + context + ', a pupil combines ' + a + ' and ' + b + ' counters. What is the total number of counters?',
       );
     }
+
+    const objectNouns = [
+      'counters', 'shells', 'stickers', 'beads', 'blocks', 'cards', 'pencils', 'tokens',
+      'marbles', 'buttons', 'cubes', 'books', 'flowers', 'balls', 'crayons', 'tiles',
+    ];
+    for (const context of [...contexts, ...extraContexts]) {
+      for (const noun of objectNouns) {
+        templates.push(
+          (a: number, b: number) => 'During ' + context + ', ' + a + ' ' + noun + ' are joined with ' + b + ' more ' + noun + '. How many ' + noun + ' are there altogether?',
+          (a: number, b: number) => 'At ' + context + ', ' + a + ' ' + noun + ' and ' + b + ' ' + noun + ' are put together. How many ' + noun + ' are there in all?',
+        );
+      }
+    }
     for (let a = 1; a <= 9; a += 1) {
       const b = 10 - a;
       for (const template of templates) variants.push({ promptNumbers: [a, b], prompt: template(a, b), answer: '10',
