@@ -86,3 +86,24 @@ The CI/documentation work from the former PR #76 branch is being re-based onto t
 ## 2026-12-29: all-scope draft validation defect — duplicate P1 stems
 
 The first all-scope run over the 240 tracked draft files failed closed with `QUESTION_DRAFT_DUPLICATE_STUDENT_STEMS`: 2,787 duplicate or empty learner-facing prompts. Inspection of `sg-math-p1-add-concept` levels 2 and 3 confirmed true duplicate content: the same number-line prompt, answer, worked solution and L0–L3 hints were repeated with only the difficulty metadata/vector changed. This is a content-quality defect, not a validator false positive. The duplicate-stem guard remains strict; no prompts are being relabelled as unique, no records are being deleted, and no draft is being published. A read-only diagnostic report has been added to classify duplicates by microtopic, level pair and purpose before any deterministic content repair is attempted. P1 draft publication and production-readiness certification remain blocked until this is resolved and revalidated.
+
+## 2026-12-29: measured P1 duplicate-stem distribution
+
+The read-only report checked all 240 draft JSON files and 19,200 questions. It found 16,413 unique normalized prompts, 861 duplicate prompt groups, and 2,787 duplicate records beyond the first occurrence. All duplicate groups are in nine P1 microtopics; the other seven P1 microtopics have no repeated stems in this report:
+
+| P1 microtopic | Duplicate groups | Repeated records |
+|---|---:|---:|
+| `sg-math-p1-add-concept` | 30 | 85 |
+| `sg-math-p1-add-within20` | 96 | 629 |
+| `sg-math-p1-addsub-100` | 99 | 114 |
+| `sg-math-p1-div-share` | 134 | 254 |
+| `sg-math-p1-mental-2digit` | 114 | 114 |
+| `sg-math-p1-money` | 156 | 506 |
+| `sg-math-p1-mult-groups` | 137 | 270 |
+| `sg-math-p1-sub-concept` | 15 | 135 |
+| `sg-math-p1-sub-within20` | 80 | 680 |
+| **Total** | **861** | **2,787** |
+
+Representative groups show identical learner-facing prompts, answers, worked solutions and L0–L3 hints repeated across multiple internal difficulty levels, while only difficulty metadata changes. This is a genuine content-generation defect. The GitHub repository has no P1 batch generator/spec capable of safely regenerating these variants; the separate AI Studio corpus/generator described in the workspace report is not synced here. No prompt-only cosmetic rewrites, answer changes, deletions or validator relaxations have been applied. P1 publication remains blocked until a deterministic, topic-aware generator or verified source corpus is available and every changed question is revalidated.
+
+The legacy P6 audit found all eight expected canonical `sg-math-p6-*` counterparts missing. Each legacy folder has 10 level files and 800 question records (6,400 total); no duplicate question IDs were found within each legacy folder. Because there is no canonical comparison side, identical/modified/unique counts are **not computable**, not zero. All eight legacy folders remain preserved and `safeToArchiveLegacy=false`.
