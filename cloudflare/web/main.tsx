@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { initializeApp, type FirebaseOptions } from 'firebase/app';
-import { getAuth, onAuthStateChanged, reload, sendEmailVerification, signInWithEmailAndPassword, signOut, type Auth, type User } from 'firebase/auth';
+import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged, reload, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signOut, type Auth, type User } from 'firebase/auth';
 import './style.css';
 
 type Identity = {uid:string; role:'student'|'reviewer'|'admin'};
+type Enrollment = {status:string; canBootstrap?:boolean};
+type Pending = {uid:string; email:string; created_at:string};
 type Topic = {id:string; title:string; pathway:string; digest:string; total:number; released:boolean; summary?:string;
   example?:{problem:string; steps:Array<{title:string; explanation:string}>; finalAnswer:string}};
 type Question = {questionId:string; stem:string; optionsPublic:Array<{id:string;label:string}>; hintsSafe:Record<string,string>; format:string};
@@ -25,6 +27,8 @@ function Pilot() {
   const [auth,setAuth] = useState<Auth|null>(null), [user,setUser] = useState<User|null>(null);
   const [configured,setConfigured] = useState(false), [identity,setIdentity] = useState<Identity|null>(null);
   const [email,setEmail] = useState(''), [password,setPassword] = useState(''), [error,setError] = useState('');
+  const [register,setRegister] = useState(false), [enrollment,setEnrollment] = useState<Enrollment|null>(null);
+  const [pending,setPending] = useState<Pending[]>([]), [roles,setRoles] = useState<Record<string,'student'|'reviewer'>>({});
   const [topics,setTopics] = useState<Topic[]>([]), [topicId,setTopicId] = useState('');
   const [question,setQuestion] = useState<Question|null>(null), [cursor,setCursor] = useState(-1);
   const [answer,setAnswer] = useState(''), [hint,setHint] = useState(0), [feedback,setFeedback] = useState('');
@@ -39,10 +43,18 @@ function Pilot() {
       const instance = getAuth(initializeApp(c.firebase)); setAuth(instance); setConfigured(true);
     }).catch(() => setError('Unable to load sign-in configuration.'));
   }, []);
-  useEffect(() => auth ? onAuthStateChanged(auth,(u) => { setUser(u); setIdentity(null); setTopics([]); setQuestion(null); setReview(null);
-    if (u?.emailVerified) void call<Identity>(u,'me').then(async (me) => { setIdentity(me);
-      const list = await call<{topics:Topic[]}>(u,'topics'); setTopics(list.topics); setTopicId(list.topics[0]?.id ?? '');
-    }).catch((e:Error) => setError(e.message));
+  async function openAccount(u:User) {
+    const state=await call<Enrollment>(u,'enrollment'); setEnrollment(state);
+    if (state.status !== 'enrolled') return;
+    const me=await call<Identity>(u,'me'); setIdentity(me);
+    const list=await call<{topics:Topic[]}>(u,'topics'); setTopics(list.topics); setTopicId(list.topics[0]?.id ?? '');
+    if (me.role==='admin') await loadPending(u);
+  }
+  async function loadPending(u:User) {
+    const list=await call<{requests:Pending[]}>(u,'enrollments'); setPending(list.requests);
+  }
+  useEffect(() => auth ? onAuthStateChanged(auth,(u) => { setUser(u); setIdentity(null); setEnrollment(null); setPending([]); setTopics([]); setQuestion(null); setReview(null);
+    if (u?.emailVerified) void openAccount(u).catch((e:Error) => setError(e.message));
   }) : undefined, [auth]);
   const topic = topics.find((t) => t.id === topicId);
   async function next(after:number) {
@@ -68,15 +80,37 @@ function Pilot() {
   }
   return <main><header><h1>P6 Mathematics pilot</h1>{user && <button disabled={busy} onClick={() => void run(async () => { if(auth) await signOut(auth); setError(''); })}>Sign out</button>}</header>
     {error && <p className="error" role="alert">{error}</p>}
-    {!user && <section><h2>Sign in</h2><p>Use an enrolled, verified account.</p><form onSubmit={(e) => { e.preventDefault(); void run(async () => {
-      if (auth) await signInWithEmailAndPassword(auth,email,password); setPassword(''); }); }}>
+    {!user && <section><h2>{register ? 'Create an account' : 'Sign in'}</h2><p>{register ? 'Verify your email, then request access to the pilot.' : 'Sign in or create an account to request access.'}</p><form onSubmit={(e) => { e.preventDefault(); void run(async () => {
+      if (!auth) return;
+      if (register) { const credential=await createUserWithEmailAndPassword(auth,email,password); await sendEmailVerification(credential.user); }
+      else await signInWithEmailAndPassword(auth,email,password); setPassword(''); }); }}>
       <label>Email <input type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)}/></label>
-      <label>Password <input type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)}/></label>
-      <button disabled={!configured || busy}>Sign in</button></form></section>}
+      <label>Password <input type="password" required minLength={register ? 6 : undefined} autoComplete={register ? 'new-password' : 'current-password'} value={password} onChange={(e) => setPassword(e.target.value)}/></label>
+      <div className="row"><button disabled={!configured || busy}>{register ? 'Create account' : 'Sign in'}</button>
+      <button type="button" disabled={busy} onClick={() => { setRegister(!register); setError(''); }}>{register ? 'Back to sign in' : 'Create account'}</button>
+      {!register && <button type="button" disabled={!auth || busy || !email.trim()} onClick={() => void run(async () => {
+        if (auth) await sendPasswordResetEmail(auth,email); setError('If the account exists, a reset email has been sent.');
+      })}>Reset password</button>}</div></form></section>}
     {user && !user.emailVerified && <section><h2>Verify your email</h2><p>Verify this account before opening the pilot.</p>
       <div className="row"><button disabled={busy} onClick={() => void run(async () => { await sendEmailVerification(user); setError('Verification email sent.'); })}>Send verification email</button>
       <button disabled={busy} onClick={() => void run(async () => { await reload(user); if (!user.emailVerified) { setError('Email is still unverified.'); return; }
         await user.getIdToken(true); window.location.reload(); })}>I verified my email</button></div></section>}
+    {user && user.emailVerified && enrollment && enrollment.status !== 'enrolled' && <section><h2>Account access</h2>
+      <p>{enrollment.canBootstrap ? 'Your verified email is eligible to activate the first administrator account.' :
+        enrollment.status==='pending' ? 'Your request is waiting for administrator approval.' :
+        enrollment.status==='denied' ? 'Your request was declined. Contact the administrator.' :
+        enrollment.status==='disabled' ? 'Your access has been disabled. Contact the administrator.' : 'Request access for administrator approval.'}</p>
+      {(enrollment.canBootstrap || enrollment.status==='not_requested') && <button disabled={busy} onClick={() => void run(async () => {
+        const result=await call<Enrollment>(user,'enrollment',{}); setEnrollment(result); if (result.status==='enrolled') await openAccount(user);
+      })}>{enrollment.canBootstrap ? 'Activate administrator account' : 'Request access'}</button>}</section>}
+    {user && identity?.role==='admin' && <section><h2>Account approvals</h2>
+      {!pending.length && <p>No pending requests.</p>}
+      {pending.map((p) => <div key={p.uid}><p>{p.email}</p><label>Role <select value={roles[p.uid] ?? 'student'} onChange={(e) => setRoles({...roles,[p.uid]:e.target.value as 'student'|'reviewer'})}>
+        <option value="student">Student</option><option value="reviewer">Reviewer</option></select></label>
+        <div className="row">{['approve','deny'].map((decision) => <button key={decision} disabled={busy} onClick={() => void run(async () => {
+          await call(user,'enrollments/'+p.uid,{decision,role:roles[p.uid] ?? 'student'}); await loadPending(user);
+        })}>{decision==='approve' ? 'Approve' : 'Deny'}</button>)}</div></div>)}
+      <button disabled={busy} onClick={() => void run(() => loadPending(user))}>Refresh requests</button></section>}
     {user && identity && <><p className="muted">Signed in as {identity.role}</p><section><label>Topic <select value={topicId} disabled={busy} onChange={(e) => void selectTopic(e.target.value)}>
       {topics.map((t) => <option key={t.id} value={t.id}>{t.title} · {t.pathway}</option>)}</select></label>
       {!topics.length && <p>No released topics are available.</p>}

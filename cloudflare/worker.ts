@@ -1,4 +1,4 @@
-import { decodeProtectedHeader, importX509, jwtVerify } from 'jose';
+import { decodeJwt, decodeProtectedHeader, importX509, jwtVerify } from 'jose';
 import { evaluateDeterministicAnswer } from '../src/lib/mathEvaluator';
 import type { EvaluatorSpec } from '../src/types/domain';
 
@@ -76,16 +76,27 @@ async function bodyOf(request: Request): Promise<Record<string, unknown>> {
     return value as Record<string, unknown>;
   } catch { return fail(400, 'Invalid request body.'); }
 }
-async function identify(request: Request, env: Env, verify: Verify): Promise<Identity> {
+async function authenticate(request: Request, env: Env, verify: Verify): Promise<{uid:string; token:string}> {
   if (!env.FIREBASE_PROJECT_ID) return fail(503, 'Login is not configured.');
   const match = request.headers.get('Authorization')?.match(/^Bearer ([^\s]+)$/);
   if (!match) return fail(401, 'Sign in with a verified account.');
   let uid: string;
   try { uid = await verify(match[1], env.FIREBASE_PROJECT_ID); }
   catch { return fail(401, 'Invalid or unverified sign-in.'); }
+  return { uid, token:match[1] };
+}
+async function identify(request: Request, env: Env, verify: Verify): Promise<Identity> {
+  const { uid } = await authenticate(request,env,verify);
   const user = await env.DB.prepare('SELECT role FROM users WHERE uid=? AND enabled=1').bind(uid).first<{role: Role}>();
   if (!user) return fail(403, 'This account has not been enrolled.');
   return { uid, role: user.role };
+}
+function verifiedEmail(token:string):string {
+  let email:unknown;
+  try { const claims=decodeJwt(token); if (claims.email_verified !== true) return fail(401,'Verify your email first.'); email=claims.email; }
+  catch { return fail(401,'Verified email required.'); }
+  if (typeof email !== 'string' || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(401,'Verified email required.');
+  return email.trim().toLowerCase();
 }
 function reviewer(user: Identity) { if (user.role === 'student') fail(403, 'Reviewer access required.'); }
 function admin(user: Identity) { if (user.role !== 'admin') fail(403, 'Administrator access required.'); }
@@ -107,7 +118,50 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           authDomain: config.authDomain, appId: config.appId } } : { configured: false });
       }
       if (!path.startsWith('/api/')) return json({ error: 'Not found.' }, 404);
+      if (path === '/api/enrollment' && (method === 'GET' || method === 'POST')) {
+        const {uid,token} = await authenticate(request,env,verify), email=verifiedEmail(token);
+        const existing=await env.DB.prepare('SELECT role,enabled FROM users WHERE uid=?').bind(uid).first<{role:Role;enabled:number}>();
+        if (existing) return json({status:existing.enabled ? 'enrolled' : 'disabled'});
+        const bootstrap=await env.DB.prepare('SELECT email,claimed_uid FROM bootstrap_admin WHERE singleton=1').first<{email:string|null;claimed_uid:string|null}>();
+        const canBootstrap=Boolean(bootstrap?.email === email && !bootstrap.claimed_uid);
+        if (method === 'POST' && canBootstrap) {
+          await env.DB.batch([
+            env.DB.prepare(`INSERT INTO users(uid,role,enabled) SELECT ?,'admin',1 FROM bootstrap_admin
+              WHERE singleton=1 AND email=? AND claimed_uid IS NULL AND NOT EXISTS(SELECT 1 FROM users WHERE role='admin')`)
+              .bind(uid,email),
+            env.DB.prepare(`UPDATE bootstrap_admin SET claimed_uid=?,email=NULL WHERE singleton=1 AND email=?
+              AND EXISTS(SELECT 1 FROM users WHERE uid=? AND role='admin')`).bind(uid,email,uid),
+          ]);
+        } else if (method === 'POST') {
+          await env.DB.prepare(`INSERT INTO enrollment_requests(uid,email,status,created_at) VALUES(?,?,'pending',?)
+            ON CONFLICT(uid) DO NOTHING`).bind(uid,email,new Date().toISOString()).run();
+        }
+        const user=await env.DB.prepare('SELECT enabled FROM users WHERE uid=?').bind(uid).first<{enabled:number}>();
+        const requestRow=await env.DB.prepare('SELECT status FROM enrollment_requests WHERE uid=?').bind(uid).first<{status:string}>();
+        return json({status:user ? (user.enabled ? 'enrolled' : 'disabled') : requestRow?.status ?? 'not_requested',canBootstrap:canBootstrap && !user});
+      }
       const user = await identify(request, env, verify);
+      if (path === '/api/enrollments' && method === 'GET') {
+        admin(user);
+        const rows=await env.DB.prepare("SELECT uid,email,status,created_at FROM enrollment_requests WHERE status='pending' ORDER BY created_at LIMIT 100").all();
+        return json({requests:rows.results});
+      }
+      const enrollment=path.match(/^\/api\/enrollments\/([A-Za-z0-9_-]+)$/);
+      if (enrollment && method === 'POST') {
+        admin(user); const uid=validId(enrollment[1]), body=await bodyOf(request);
+        if (!['approve','deny'].includes(String(body.decision)) || !['student','reviewer'].includes(String(body.role))) return fail(400,'Invalid enrollment decision.');
+        const now=new Date().toISOString();
+        const results=await env.DB.batch([
+          env.DB.prepare(`INSERT INTO users(uid,role,enabled) SELECT uid,?,1 FROM enrollment_requests WHERE uid=? AND status='pending'
+            AND ?='approve' AND EXISTS(SELECT 1 FROM users WHERE uid=? AND role='admin' AND enabled=1) ON CONFLICT(uid) DO NOTHING`)
+            .bind(body.role,uid,body.decision,user.uid),
+          env.DB.prepare(`UPDATE enrollment_requests SET status=?,decided_at=?,decided_by=? WHERE uid=? AND status='pending'
+            AND EXISTS(SELECT 1 FROM users WHERE uid=? AND role='admin' AND enabled=1) RETURNING uid`)
+            .bind(body.decision === 'approve' ? 'approved' : 'denied',now,user.uid,uid,user.uid),
+        ]);
+        if (!results[1].results.length) return fail(409,'Request is no longer pending.');
+        return json({saved:true});
+      }
       if (path === '/api/me' && method === 'GET') return json(user);
       if (path === '/api/topics' && method === 'GET') {
         const rows = await env.DB.prepare(`SELECT id,objective_id,digest,objective_json,question_count,release_digest

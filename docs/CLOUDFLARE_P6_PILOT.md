@@ -4,7 +4,11 @@ The pilot runs a separate P6 learning interface on Cloudflare Workers and D1. Fi
 
 ## Access and content
 
-Accounts must have a verified Firebase email and an enabled entry in the D1 `users` table. Create accounts in the Firebase Authentication console. Use the Firebase user UID to enroll each account with the appropriate role. Do not give students reviewer or administrator access.
+Select **Create account** on the pilot sign-in page, verify the email, and return to the pilot. The first administrator activates their account using the email preconfigured by the deployment operator. Other verified users select **Request access**. Administrators can approve or deny requests and choose student or reviewer access from **Account approvals**. Password reset is available on the sign-in page.
+
+The first administrator is configured in the private D1 `bootstrap_admin` table. Insert one lowercase email into the singleton row before first activation. The Worker clears the email after a successful claim and only permits one initial administrator. Never commit the email to source control.
+
+Accounts must have a verified Firebase email and an enabled entry in the D1 `users` table. Do not give students reviewer or administrator access.
 
 ```sql
 INSERT INTO users(uid, role, enabled) VALUES ('FIREBASE_UID', 'admin', 1);
