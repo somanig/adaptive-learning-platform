@@ -287,7 +287,6 @@ for (const [topicId, topicBatches] of batches) {
     }
     // Preserve the authored 1–10 level in server-side runtime metadata. The student
     // delivery DTO strips this field; the UI continues to show only Basic/Medium/Expert.
-    bundle.publicRecord.difficultyLevel = q.internalDifficultyLevel;
     bundle.confidentialRecord.internalDifficultyLevel = q.internalDifficultyLevel;
     const publicRecord = toPublicQuestion(bundle.publicRecord);
     publicRecords.push(publicRecord);
