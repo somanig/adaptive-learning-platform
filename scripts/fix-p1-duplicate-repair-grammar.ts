@@ -156,10 +156,12 @@ export function repairP1AuditGrammar(apply: boolean): {
   };
 }
 
-if (process.argv.includes('--apply')) {
-  console.log(JSON.stringify(repairP1AuditGrammar(true), null, 2));
-} else if (process.argv.includes('--dry-run')) {
-  console.log(JSON.stringify(repairP1AuditGrammar(false), null, 2));
-} else {
-  throw new Error('Use --dry-run or --apply.');
+if (process.argv[1]?.endsWith('fix-p1-duplicate-repair-grammar.ts')) {
+  if (process.argv.includes('--apply')) {
+    console.log(JSON.stringify(repairP1AuditGrammar(true), null, 2));
+  } else if (process.argv.includes('--dry-run')) {
+    console.log(JSON.stringify(repairP1AuditGrammar(false), null, 2));
+  } else {
+    throw new Error('Use --dry-run or --apply.');
+  }
 }
