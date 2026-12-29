@@ -15,7 +15,9 @@
     "sg-math-p1-money": 506,
     "sg-math-p1-mult-groups": 270,
     "sg-math-p1-sub-concept": 135,
-    "sg-math-p1-sub-within20": 680
+    "sg-math-p1-sub-within20": 680,
+    "grammarPromptsCorrected": 163,
+    "grammarFilesChanged": 38
   },
   "records": [
     {
@@ -8827,8 +8829,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l05_gp_16",
-        "normalizedPrompt": "a classroom sets out 2 trays with 1 pencils on each tray how many pencils are there altogether",
-        "prompt": "A classroom sets out 2 trays with 1 pencils on each tray. How many pencils are there altogether?",
+        "normalizedPrompt": "a classroom sets out 2 trays with 1 pencil on each tray how many pencils are there altogether",
+        "prompt": "A classroom sets out 2 trays with 1 pencil on each tray. How many pencils are there altogether?",
         "canonicalAnswer": "2",
         "acceptedEquivalents": [],
         "options": [],
@@ -9340,8 +9342,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l09_gp_16",
-        "normalizedPrompt": "a classroom sets out 9 trays with 1 pencils on each tray how many pencils are there altogether",
-        "prompt": "A classroom sets out 9 trays with 1 pencils on each tray. How many pencils are there altogether?",
+        "normalizedPrompt": "a classroom sets out 9 trays with 1 pencil on each tray how many pencils are there altogether",
+        "prompt": "A classroom sets out 9 trays with 1 pencil on each tray. How many pencils are there altogether?",
         "canonicalAnswer": "9",
         "acceptedEquivalents": [],
         "options": [],
@@ -9625,8 +9627,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l08_gp_19",
-        "normalizedPrompt": "a classroom sets out 6 trays with 1 pencils on each tray how many pencils are there altogether",
-        "prompt": "A classroom sets out 6 trays with 1 pencils on each tray. How many pencils are there altogether?",
+        "normalizedPrompt": "a classroom sets out 6 trays with 1 pencil on each tray how many pencils are there altogether",
+        "prompt": "A classroom sets out 6 trays with 1 pencil on each tray. How many pencils are there altogether?",
         "canonicalAnswer": "6",
         "acceptedEquivalents": [],
         "options": [],
@@ -9853,8 +9855,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l10_gp_18",
-        "normalizedPrompt": "a garden has 3 rows with 1 flowers in each row how many flowers are there",
-        "prompt": "A garden has 3 rows with 1 flowers in each row. How many flowers are there?",
+        "normalizedPrompt": "a garden has 3 rows with 1 flower in each row how many flowers are there",
+        "prompt": "A garden has 3 rows with 1 flower in each row. How many flowers are there?",
         "canonicalAnswer": "3",
         "acceptedEquivalents": [],
         "options": [],
@@ -9910,8 +9912,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l10_gp_19",
-        "normalizedPrompt": "a shop packs 7 packets with 1 stickers in each packet how many stickers are packed",
-        "prompt": "A shop packs 7 packets with 1 stickers in each packet. How many stickers are packed?",
+        "normalizedPrompt": "a shop packs 7 packets with 1 sticker in each packet how many stickers are packed",
+        "prompt": "A shop packs 7 packets with 1 sticker in each packet. How many stickers are packed?",
         "canonicalAnswer": "7",
         "acceptedEquivalents": [],
         "options": [],
@@ -16066,8 +16068,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l05_ic_01",
-        "normalizedPrompt": "a shelf has 7 boxes each box contains 1 books how many books are on the shelf",
-        "prompt": "A shelf has 7 boxes. Each box contains 1 books. How many books are on the shelf?",
+        "normalizedPrompt": "a shelf has 7 boxes each box contains 1 book how many books are on the shelf",
+        "prompt": "A shelf has 7 boxes. Each box contains 1 book. How many books are on the shelf?",
         "canonicalAnswer": "7",
         "acceptedEquivalents": [],
         "options": [],
@@ -16237,8 +16239,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l05_ic_02",
-        "normalizedPrompt": "a garden has 7 rows with 1 flowers in each row how many flowers are there",
-        "prompt": "A garden has 7 rows with 1 flowers in each row. How many flowers are there?",
+        "normalizedPrompt": "a garden has 7 rows with 1 flower in each row how many flowers are there",
+        "prompt": "A garden has 7 rows with 1 flower in each row. How many flowers are there?",
         "canonicalAnswer": "7",
         "acceptedEquivalents": [],
         "options": [],
@@ -16693,8 +16695,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l08_ic_02",
-        "normalizedPrompt": "there are 6 bags with 1 marbles in each bag how many marbles are there in all",
-        "prompt": "There are 6 bags with 1 marbles in each bag. How many marbles are there in all?",
+        "normalizedPrompt": "there are 6 bags with 1 marble in each bag how many marbles are there in all",
+        "prompt": "There are 6 bags with 1 marble in each bag. How many marbles are there in all?",
         "canonicalAnswer": "6",
         "acceptedEquivalents": [],
         "options": [],
@@ -16978,8 +16980,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l10_ic_01",
-        "normalizedPrompt": "a shop packs 10 packets with 1 stickers in each packet how many stickers are packed",
-        "prompt": "A shop packs 10 packets with 1 stickers in each packet. How many stickers are packed?",
+        "normalizedPrompt": "a shop packs 10 packets with 1 sticker in each packet how many stickers are packed",
+        "prompt": "A shop packs 10 packets with 1 sticker in each packet. How many stickers are packed?",
         "canonicalAnswer": "10",
         "acceptedEquivalents": [],
         "options": [],
@@ -17035,8 +17037,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l08_ic_04",
-        "normalizedPrompt": "put 1 blocks in each of 6 boxes how many blocks are needed",
-        "prompt": "Put 1 blocks in each of 6 boxes. How many blocks are needed?",
+        "normalizedPrompt": "put 1 block in each of 6 boxes how many blocks are needed",
+        "prompt": "Put 1 block in each of 6 boxes. How many blocks are needed?",
         "canonicalAnswer": "6",
         "acceptedEquivalents": [],
         "options": [],
@@ -17149,8 +17151,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l10_ic_02",
-        "normalizedPrompt": "4 children each hold 1 cards how many cards are held altogether",
-        "prompt": "4 children each hold 1 cards. How many cards are held altogether?",
+        "normalizedPrompt": "4 children each hold 1 card how many cards are held altogether",
+        "prompt": "4 children each hold 1 card. How many cards are held altogether?",
         "canonicalAnswer": "4",
         "acceptedEquivalents": [],
         "options": [],
@@ -17263,8 +17265,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l10_ic_03",
-        "normalizedPrompt": "a shelf has 10 boxes each box contains 1 books how many books are on the shelf",
-        "prompt": "A shelf has 10 boxes. Each box contains 1 books. How many books are on the shelf?",
+        "normalizedPrompt": "a shelf has 10 boxes each box contains 1 book how many books are on the shelf",
+        "prompt": "A shelf has 10 boxes. Each box contains 1 book. How many books are on the shelf?",
         "canonicalAnswer": "10",
         "acceptedEquivalents": [],
         "options": [],
@@ -17320,8 +17322,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l10_ic_04",
-        "normalizedPrompt": "a classroom sets out 4 trays with 1 pencils on each tray how many pencils are there altogether",
-        "prompt": "A classroom sets out 4 trays with 1 pencils on each tray. How many pencils are there altogether?",
+        "normalizedPrompt": "a classroom sets out 4 trays with 1 pencil on each tray how many pencils are there altogether",
+        "prompt": "A classroom sets out 4 trays with 1 pencil on each tray. How many pencils are there altogether?",
         "canonicalAnswer": "4",
         "acceptedEquivalents": [],
         "options": [],
@@ -19714,8 +19716,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l07_ic_01",
-        "normalizedPrompt": "at the school fair 1 objects are joined with 10 more find the total",
-        "prompt": "At the school fair, 1 objects are joined with 10 more. Find the total.",
+        "normalizedPrompt": "at the school fair 1 object is joined with 10 more find the total",
+        "prompt": "At the school fair, 1 object is joined with 10 more. Find the total.",
         "canonicalAnswer": "11",
         "acceptedEquivalents": [],
         "options": [],
@@ -21310,8 +21312,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l08_ic_04",
-        "normalizedPrompt": "at the school fair 1 objects are joined with 2 more find the total",
-        "prompt": "At the school fair, 1 objects are joined with 2 more. Find the total.",
+        "normalizedPrompt": "at the school fair 1 object is joined with 2 more find the total",
+        "prompt": "At the school fair, 1 object is joined with 2 more. Find the total.",
         "canonicalAnswer": "3",
         "acceptedEquivalents": [],
         "options": [],
@@ -22222,8 +22224,8 @@
       },
       "after": {
         "questionId": "draft_p1_sub20_l07_ic_01",
-        "normalizedPrompt": "there are 10 counters 1 counters remain after some are taken away how many were removed",
-        "prompt": "There are 10 counters. 1 counters remain after some are taken away. How many were removed?",
+        "normalizedPrompt": "there are 10 counters 1 counter remains after some are taken away how many were removed",
+        "prompt": "There are 10 counters. 1 counter remains after some are taken away. How many were removed?",
         "canonicalAnswer": "9",
         "acceptedEquivalents": [],
         "options": [],
@@ -23533,8 +23535,8 @@
       },
       "after": {
         "questionId": "draft_p1_sub20_l03_ic_04",
-        "normalizedPrompt": "there are 8 counters 1 counters remain after some are taken away how many were removed",
-        "prompt": "There are 8 counters. 1 counters remain after some are taken away. How many were removed?",
+        "normalizedPrompt": "there are 8 counters 1 counter remains after some are taken away how many were removed",
+        "prompt": "There are 8 counters. 1 counter remains after some are taken away. How many were removed?",
         "canonicalAnswer": "7",
         "acceptedEquivalents": [],
         "options": [],
@@ -23818,8 +23820,8 @@
       },
       "after": {
         "questionId": "draft_p1_sub20_l08_ic_04",
-        "normalizedPrompt": "there are 3 counters 1 counters remain after some are taken away how many were removed",
-        "prompt": "There are 3 counters. 1 counters remain after some are taken away. How many were removed?",
+        "normalizedPrompt": "there are 3 counters 1 counter remains after some are taken away how many were removed",
+        "prompt": "There are 3 counters. 1 counter remains after some are taken away. How many were removed?",
         "canonicalAnswer": "2",
         "acceptedEquivalents": [],
         "options": [],
@@ -27352,8 +27354,8 @@
       },
       "after": {
         "questionId": "draft_p1_sub20_l07_tr_15",
-        "normalizedPrompt": "there are 13 counters 1 counters remain after some are taken away how many were removed",
-        "prompt": "There are 13 counters. 1 counters remain after some are taken away. How many were removed?",
+        "normalizedPrompt": "there are 13 counters 1 counter remains after some are taken away how many were removed",
+        "prompt": "There are 13 counters. 1 counter remains after some are taken away. How many were removed?",
         "canonicalAnswer": "12",
         "acceptedEquivalents": [],
         "options": [],
@@ -29746,8 +29748,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l03_rc_12",
-        "normalizedPrompt": "a garden has 5 rows with 1 flowers in each row how many flowers are there",
-        "prompt": "A garden has 5 rows with 1 flowers in each row. How many flowers are there?",
+        "normalizedPrompt": "a garden has 5 rows with 1 flower in each row how many flowers are there",
+        "prompt": "A garden has 5 rows with 1 flower in each row. How many flowers are there?",
         "canonicalAnswer": "5",
         "acceptedEquivalents": [],
         "options": [],
@@ -29860,8 +29862,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l03_rc_13",
-        "normalizedPrompt": "a shop packs 4 packets with 1 stickers in each packet how many stickers are packed",
-        "prompt": "A shop packs 4 packets with 1 stickers in each packet. How many stickers are packed?",
+        "normalizedPrompt": "a shop packs 4 packets with 1 sticker in each packet how many stickers are packed",
+        "prompt": "A shop packs 4 packets with 1 sticker in each packet. How many stickers are packed?",
         "canonicalAnswer": "4",
         "acceptedEquivalents": [],
         "options": [],
@@ -29974,8 +29976,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l05_rc_11",
-        "normalizedPrompt": "there are 2 bags with 1 marbles in each bag how many marbles are there in all",
-        "prompt": "There are 2 bags with 1 marbles in each bag. How many marbles are there in all?",
+        "normalizedPrompt": "there are 2 bags with 1 marble in each bag how many marbles are there in all",
+        "prompt": "There are 2 bags with 1 marble in each bag. How many marbles are there in all?",
         "canonicalAnswer": "2",
         "acceptedEquivalents": [],
         "options": [],
@@ -30088,8 +30090,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l05_rc_12",
-        "normalizedPrompt": "a model shows 2 equal groups with 1 counters in every group find the total number of counters",
-        "prompt": "A model shows 2 equal groups with 1 counters in every group. Find the total number of counters.",
+        "normalizedPrompt": "a model shows 2 equal groups with 1 counter in every group find the total number of counters",
+        "prompt": "A model shows 2 equal groups with 1 counter in every group. Find the total number of counters.",
         "canonicalAnswer": "2",
         "acceptedEquivalents": [],
         "options": [],
@@ -30202,8 +30204,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l05_rc_13",
-        "normalizedPrompt": "put 1 blocks in each of 5 boxes how many blocks are needed",
-        "prompt": "Put 1 blocks in each of 5 boxes. How many blocks are needed?",
+        "normalizedPrompt": "put 1 block in each of 5 boxes how many blocks are needed",
+        "prompt": "Put 1 block in each of 5 boxes. How many blocks are needed?",
         "canonicalAnswer": "5",
         "acceptedEquivalents": [],
         "options": [],
@@ -30259,8 +30261,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l05_rc_14",
-        "normalizedPrompt": "2 children each hold 1 cards how many cards are held altogether",
-        "prompt": "2 children each hold 1 cards. How many cards are held altogether?",
+        "normalizedPrompt": "2 children each hold 1 card how many cards are held altogether",
+        "prompt": "2 children each hold 1 card. How many cards are held altogether?",
         "canonicalAnswer": "2",
         "acceptedEquivalents": [],
         "options": [],
@@ -30316,8 +30318,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l07_rc_11",
-        "normalizedPrompt": "7 children each hold 1 cards how many cards are held altogether",
-        "prompt": "7 children each hold 1 cards. How many cards are held altogether?",
+        "normalizedPrompt": "7 children each hold 1 card how many cards are held altogether",
+        "prompt": "7 children each hold 1 card. How many cards are held altogether?",
         "canonicalAnswer": "7",
         "acceptedEquivalents": [],
         "options": [],
@@ -30487,8 +30489,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l07_rc_13",
-        "normalizedPrompt": "a shelf has 3 boxes each box contains 1 books how many books are on the shelf",
-        "prompt": "A shelf has 3 boxes. Each box contains 1 books. How many books are on the shelf?",
+        "normalizedPrompt": "a shelf has 3 boxes each box contains 1 book how many books are on the shelf",
+        "prompt": "A shelf has 3 boxes. Each box contains 1 book. How many books are on the shelf?",
         "canonicalAnswer": "3",
         "acceptedEquivalents": [],
         "options": [],
@@ -30772,8 +30774,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l09_rc_12",
-        "normalizedPrompt": "5 children each hold 1 cards how many cards are held altogether",
-        "prompt": "5 children each hold 1 cards. How many cards are held altogether?",
+        "normalizedPrompt": "5 children each hold 1 card how many cards are held altogether",
+        "prompt": "5 children each hold 1 card. How many cards are held altogether?",
         "canonicalAnswer": "5",
         "acceptedEquivalents": [],
         "options": [],
@@ -30886,8 +30888,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l08_rc_14",
-        "normalizedPrompt": "there are 3 bags with 1 marbles in each bag how many marbles are there in all",
-        "prompt": "There are 3 bags with 1 marbles in each bag. How many marbles are there in all?",
+        "normalizedPrompt": "there are 3 bags with 1 marble in each bag how many marbles are there in all",
+        "prompt": "There are 3 bags with 1 marble in each bag. How many marbles are there in all?",
         "canonicalAnswer": "3",
         "acceptedEquivalents": [],
         "options": [],
@@ -31000,8 +31002,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l10_rc_12",
-        "normalizedPrompt": "a model shows 5 equal groups with 1 counters in every group find the total number of counters",
-        "prompt": "A model shows 5 equal groups with 1 counters in every group. Find the total number of counters.",
+        "normalizedPrompt": "a model shows 5 equal groups with 1 counter in every group find the total number of counters",
+        "prompt": "A model shows 5 equal groups with 1 counter in every group. Find the total number of counters.",
         "canonicalAnswer": "5",
         "acceptedEquivalents": [],
         "options": [],
@@ -31057,8 +31059,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l09_rc_14",
-        "normalizedPrompt": "a shop packs 5 packets with 1 stickers in each packet how many stickers are packed",
-        "prompt": "A shop packs 5 packets with 1 stickers in each packet. How many stickers are packed?",
+        "normalizedPrompt": "a shop packs 5 packets with 1 sticker in each packet how many stickers are packed",
+        "prompt": "A shop packs 5 packets with 1 sticker in each packet. How many stickers are packed?",
         "canonicalAnswer": "5",
         "acceptedEquivalents": [],
         "options": [],
@@ -31570,8 +31572,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l05_ic_11",
-        "normalizedPrompt": "6 children each hold 1 cards how many cards are held altogether",
-        "prompt": "6 children each hold 1 cards. How many cards are held altogether?",
+        "normalizedPrompt": "6 children each hold 1 card how many cards are held altogether",
+        "prompt": "6 children each hold 1 card. How many cards are held altogether?",
         "canonicalAnswer": "6",
         "acceptedEquivalents": [],
         "options": [],
@@ -31855,8 +31857,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l05_ic_14",
-        "normalizedPrompt": "a garden has 6 rows with 1 flowers in each row how many flowers are there",
-        "prompt": "A garden has 6 rows with 1 flowers in each row. How many flowers are there?",
+        "normalizedPrompt": "a garden has 6 rows with 1 flower in each row how many flowers are there",
+        "prompt": "A garden has 6 rows with 1 flower in each row. How many flowers are there?",
         "canonicalAnswer": "6",
         "acceptedEquivalents": [],
         "options": [],
@@ -32026,8 +32028,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l08_ic_11",
-        "normalizedPrompt": "a classroom sets out 7 trays with 1 pencils on each tray how many pencils are there altogether",
-        "prompt": "A classroom sets out 7 trays with 1 pencils on each tray. How many pencils are there altogether?",
+        "normalizedPrompt": "a classroom sets out 7 trays with 1 pencil on each tray how many pencils are there altogether",
+        "prompt": "A classroom sets out 7 trays with 1 pencil on each tray. How many pencils are there altogether?",
         "canonicalAnswer": "7",
         "acceptedEquivalents": [],
         "options": [],
@@ -32140,8 +32142,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l08_ic_12",
-        "normalizedPrompt": "3 children each hold 1 cards how many cards are held altogether",
-        "prompt": "3 children each hold 1 cards. How many cards are held altogether?",
+        "normalizedPrompt": "3 children each hold 1 card how many cards are held altogether",
+        "prompt": "3 children each hold 1 card. How many cards are held altogether?",
         "canonicalAnswer": "3",
         "acceptedEquivalents": [],
         "options": [],
@@ -32482,8 +32484,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l08_ic_14",
-        "normalizedPrompt": "a model shows 3 equal groups with 1 counters in every group find the total number of counters",
-        "prompt": "A model shows 3 equal groups with 1 counters in every group. Find the total number of counters.",
+        "normalizedPrompt": "a model shows 3 equal groups with 1 counter in every group find the total number of counters",
+        "prompt": "A model shows 3 equal groups with 1 counter in every group. Find the total number of counters.",
         "canonicalAnswer": "3",
         "acceptedEquivalents": [],
         "options": [],
@@ -32767,8 +32769,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l10_ic_14",
-        "normalizedPrompt": "there are 9 equal groups with 1 objects in each group how many objects are there altogether",
-        "prompt": "There are 9 equal groups with 1 objects in each group. How many objects are there altogether?",
+        "normalizedPrompt": "there are 9 equal groups with 1 object in each group how many objects are there altogether",
+        "prompt": "There are 9 equal groups with 1 object in each group. How many objects are there altogether?",
         "canonicalAnswer": "9",
         "acceptedEquivalents": [],
         "options": [],
@@ -33622,8 +33624,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l05_tr_08",
-        "normalizedPrompt": "two trays contain 2 and 1 tokens what is the combined total",
-        "prompt": "Two trays contain 2 and 1 tokens. What is the combined total?",
+        "normalizedPrompt": "two trays contain 2 tokens and 1 token what is the combined total",
+        "prompt": "Two trays contain 2 tokens and 1 token. What is the combined total?",
         "canonicalAnswer": "3",
         "acceptedEquivalents": [],
         "options": [],
@@ -34933,8 +34935,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l08_ic_17",
-        "normalizedPrompt": "there are 7 bags with 1 marbles in each bag how many marbles are there in all",
-        "prompt": "There are 7 bags with 1 marbles in each bag. How many marbles are there in all?",
+        "normalizedPrompt": "there are 7 bags with 1 marble in each bag how many marbles are there in all",
+        "prompt": "There are 7 bags with 1 marble in each bag. How many marbles are there in all?",
         "canonicalAnswer": "7",
         "acceptedEquivalents": [],
         "options": [],
@@ -34990,8 +34992,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l09_ic_16",
-        "normalizedPrompt": "there are 4 equal groups with 1 objects in each group how many objects are there altogether",
-        "prompt": "There are 4 equal groups with 1 objects in each group. How many objects are there altogether?",
+        "normalizedPrompt": "there are 4 equal groups with 1 object in each group how many objects are there altogether",
+        "prompt": "There are 4 equal groups with 1 object in each group. How many objects are there altogether?",
         "canonicalAnswer": "4",
         "acceptedEquivalents": [],
         "options": [],
@@ -35047,8 +35049,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l09_ic_19",
-        "normalizedPrompt": "a model shows 10 equal groups with 1 counters in every group find the total number of counters",
-        "prompt": "A model shows 10 equal groups with 1 counters in every group. Find the total number of counters.",
+        "normalizedPrompt": "a model shows 10 equal groups with 1 counter in every group find the total number of counters",
+        "prompt": "A model shows 10 equal groups with 1 counter in every group. Find the total number of counters.",
         "canonicalAnswer": "10",
         "acceptedEquivalents": [],
         "options": [],
@@ -35104,8 +35106,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l10_ic_18",
-        "normalizedPrompt": "a shelf has 8 boxes each box contains 1 books how many books are on the shelf",
-        "prompt": "A shelf has 8 boxes. Each box contains 1 books. How many books are on the shelf?",
+        "normalizedPrompt": "a shelf has 8 boxes each box contains 1 book how many books are on the shelf",
+        "prompt": "A shelf has 8 boxes. Each box contains 1 book. How many books are on the shelf?",
         "canonicalAnswer": "8",
         "acceptedEquivalents": [],
         "options": [],
@@ -35617,8 +35619,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l04_ic_17",
-        "normalizedPrompt": "there are 6 equal groups with 1 objects in each group how many objects are there altogether",
-        "prompt": "There are 6 equal groups with 1 objects in each group. How many objects are there altogether?",
+        "normalizedPrompt": "there are 6 equal groups with 1 object in each group how many objects are there altogether",
+        "prompt": "There are 6 equal groups with 1 object in each group. How many objects are there altogether?",
         "canonicalAnswer": "6",
         "acceptedEquivalents": [],
         "options": [],
@@ -35731,8 +35733,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l08_ic_19",
-        "normalizedPrompt": "there are 7 equal groups with 1 objects in each group how many objects are there altogether",
-        "prompt": "There are 7 equal groups with 1 objects in each group. How many objects are there altogether?",
+        "normalizedPrompt": "there are 7 equal groups with 1 object in each group how many objects are there altogether",
+        "prompt": "There are 7 equal groups with 1 object in each group. How many objects are there altogether?",
         "canonicalAnswer": "7",
         "acceptedEquivalents": [],
         "options": [],
@@ -35788,8 +35790,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l09_ic_18",
-        "normalizedPrompt": "put 1 blocks in each of 4 boxes how many blocks are needed",
-        "prompt": "Put 1 blocks in each of 4 boxes. How many blocks are needed?",
+        "normalizedPrompt": "put 1 block in each of 4 boxes how many blocks are needed",
+        "prompt": "Put 1 block in each of 4 boxes. How many blocks are needed?",
         "canonicalAnswer": "4",
         "acceptedEquivalents": [],
         "options": [],
@@ -36016,8 +36018,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l05_ic_17",
-        "normalizedPrompt": "a garden has 4 rows with 1 flowers in each row how many flowers are there",
-        "prompt": "A garden has 4 rows with 1 flowers in each row. How many flowers are there?",
+        "normalizedPrompt": "a garden has 4 rows with 1 flower in each row how many flowers are there",
+        "prompt": "A garden has 4 rows with 1 flower in each row. How many flowers are there?",
         "canonicalAnswer": "4",
         "acceptedEquivalents": [],
         "options": [],
@@ -37270,8 +37272,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l03_gp_16",
-        "normalizedPrompt": "three groups have 1 7 and 1 items how many items are there altogether",
-        "prompt": "Three groups have 1, 7 and 1 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 1 item 7 items and 1 item how many items are there altogether",
+        "prompt": "Three groups have 1 item, 7 items and 1 item. How many items are there altogether?",
         "canonicalAnswer": "9",
         "acceptedEquivalents": [],
         "options": [],
@@ -37327,8 +37329,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l04_gp_16",
-        "normalizedPrompt": "a class collects 3 3 and 6 cards how many cards are collected",
-        "prompt": "A class collects 3, 3 and 6 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 3 cards 3 cards and 6 cards how many cards are collected",
+        "prompt": "A class collects 3 cards, 3 cards and 6 cards. How many cards are collected?",
         "canonicalAnswer": "12",
         "acceptedEquivalents": [],
         "options": [],
@@ -37498,8 +37500,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l07_gp_16",
-        "normalizedPrompt": "three groups have 5 2 and 5 items how many items are there altogether",
-        "prompt": "Three groups have 5, 2 and 5 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 5 items 2 items and 5 items how many items are there altogether",
+        "prompt": "Three groups have 5 items, 2 items and 5 items. How many items are there altogether?",
         "canonicalAnswer": "12",
         "acceptedEquivalents": [],
         "options": [],
@@ -37555,8 +37557,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l08_gp_16",
-        "normalizedPrompt": "a class collects 1 2 and 8 cards how many cards are collected",
-        "prompt": "A class collects 1, 2 and 8 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 1 card 2 cards and 8 cards how many cards are collected",
+        "prompt": "A class collects 1 card, 2 cards and 8 cards. How many cards are collected?",
         "canonicalAnswer": "11",
         "acceptedEquivalents": [],
         "options": [],
@@ -37669,8 +37671,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l10_gp_16",
-        "normalizedPrompt": "three groups have 6 5 and 4 items how many items are there altogether",
-        "prompt": "Three groups have 6, 5 and 4 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 6 items 5 items and 4 items how many items are there altogether",
+        "prompt": "Three groups have 6 items, 5 items and 4 items. How many items are there altogether?",
         "canonicalAnswer": "15",
         "acceptedEquivalents": [],
         "options": [],
@@ -37726,8 +37728,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l02_gp_17",
-        "normalizedPrompt": "three groups have 2 3 and 4 items how many items are there altogether",
-        "prompt": "Three groups have 2, 3 and 4 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 2 items 3 items and 4 items how many items are there altogether",
+        "prompt": "Three groups have 2 items, 3 items and 4 items. How many items are there altogether?",
         "canonicalAnswer": "9",
         "acceptedEquivalents": [],
         "options": [],
@@ -37897,8 +37899,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l05_gp_17",
-        "normalizedPrompt": "a class collects 1 3 and 5 cards how many cards are collected",
-        "prompt": "A class collects 1, 3 and 5 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 1 card 3 cards and 5 cards how many cards are collected",
+        "prompt": "A class collects 1 card, 3 cards and 5 cards. How many cards are collected?",
         "canonicalAnswer": "9",
         "acceptedEquivalents": [],
         "options": [],
@@ -37954,8 +37956,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l06_gp_17",
-        "normalizedPrompt": "three groups have 7 7 and 5 items how many items are there altogether",
-        "prompt": "Three groups have 7, 7 and 5 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 7 items 7 items and 5 items how many items are there altogether",
+        "prompt": "Three groups have 7 items, 7 items and 5 items. How many items are there altogether?",
         "canonicalAnswer": "19",
         "acceptedEquivalents": [],
         "options": [],
@@ -38125,8 +38127,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l09_gp_17",
-        "normalizedPrompt": "a class collects 8 7 and 2 cards how many cards are collected",
-        "prompt": "A class collects 8, 7 and 2 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 8 cards 7 cards and 2 cards how many cards are collected",
+        "prompt": "A class collects 8 cards, 7 cards and 2 cards. How many cards are collected?",
         "canonicalAnswer": "17",
         "acceptedEquivalents": [],
         "options": [],
@@ -38239,8 +38241,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l02_gp_18",
-        "normalizedPrompt": "a class collects 3 1 and 3 cards how many cards are collected",
-        "prompt": "A class collects 3, 1 and 3 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 3 cards 1 card and 3 cards how many cards are collected",
+        "prompt": "A class collects 3 cards, 1 card and 3 cards. How many cards are collected?",
         "canonicalAnswer": "7",
         "acceptedEquivalents": [],
         "options": [],
@@ -38410,8 +38412,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l05_gp_18",
-        "normalizedPrompt": "three groups have 7 6 and 2 items how many items are there altogether",
-        "prompt": "Three groups have 7, 6 and 2 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 7 items 6 items and 2 items how many items are there altogether",
+        "prompt": "Three groups have 7 items, 6 items and 2 items. How many items are there altogether?",
         "canonicalAnswer": "15",
         "acceptedEquivalents": [],
         "options": [],
@@ -38467,8 +38469,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l06_gp_18",
-        "normalizedPrompt": "a class collects 1 5 and 4 cards how many cards are collected",
-        "prompt": "A class collects 1, 5 and 4 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 1 card 5 cards and 4 cards how many cards are collected",
+        "prompt": "A class collects 1 card, 5 cards and 4 cards. How many cards are collected?",
         "canonicalAnswer": "10",
         "acceptedEquivalents": [],
         "options": [],
@@ -38638,8 +38640,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l09_gp_18",
-        "normalizedPrompt": "three groups have 10 6 and 3 items how many items are there altogether",
-        "prompt": "Three groups have 10, 6 and 3 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 10 items 6 items and 3 items how many items are there altogether",
+        "prompt": "Three groups have 10 items, 6 items and 3 items. How many items are there altogether?",
         "canonicalAnswer": "19",
         "acceptedEquivalents": [],
         "options": [],
@@ -38752,8 +38754,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l03_gp_19",
-        "normalizedPrompt": "a class collects 2 2 and 3 cards how many cards are collected",
-        "prompt": "A class collects 2, 2 and 3 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 2 cards 2 cards and 3 cards how many cards are collected",
+        "prompt": "A class collects 2 cards, 2 cards and 3 cards. How many cards are collected?",
         "canonicalAnswer": "7",
         "acceptedEquivalents": [],
         "options": [],
@@ -38809,8 +38811,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l04_gp_19",
-        "normalizedPrompt": "three groups have 1 2 and 9 items how many items are there altogether",
-        "prompt": "Three groups have 1, 2 and 9 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 1 item 2 items and 9 items how many items are there altogether",
+        "prompt": "Three groups have 1 item, 2 items and 9 items. How many items are there altogether?",
         "canonicalAnswer": "12",
         "acceptedEquivalents": [],
         "options": [],
@@ -38980,8 +38982,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l07_gp_19",
-        "normalizedPrompt": "a class collects 5 11 and 2 cards how many cards are collected",
-        "prompt": "A class collects 5, 11 and 2 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 5 cards 11 cards and 2 cards how many cards are collected",
+        "prompt": "A class collects 5 cards, 11 cards and 2 cards. How many cards are collected?",
         "canonicalAnswer": "18",
         "acceptedEquivalents": [],
         "options": [],
@@ -39037,8 +39039,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l08_gp_19",
-        "normalizedPrompt": "three groups have 7 2 and 6 items how many items are there altogether",
-        "prompt": "Three groups have 7, 2 and 6 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 7 items 2 items and 6 items how many items are there altogether",
+        "prompt": "Three groups have 7 items, 2 items and 6 items. How many items are there altogether?",
         "canonicalAnswer": "15",
         "acceptedEquivalents": [],
         "options": [],
@@ -39151,8 +39153,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l10_gp_19",
-        "normalizedPrompt": "a class collects 7 4 and 4 cards how many cards are collected",
-        "prompt": "A class collects 7, 4 and 4 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 7 cards 4 cards and 4 cards how many cards are collected",
+        "prompt": "A class collects 7 cards, 4 cards and 4 cards. How many cards are collected?",
         "canonicalAnswer": "15",
         "acceptedEquivalents": [],
         "options": [],
@@ -39208,8 +39210,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l03_gp_20",
-        "normalizedPrompt": "a class collects 1 7 and 1 cards how many cards are collected",
-        "prompt": "A class collects 1, 7 and 1 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 1 card 7 cards and 1 card how many cards are collected",
+        "prompt": "A class collects 1 card, 7 cards and 1 card. How many cards are collected?",
         "canonicalAnswer": "9",
         "acceptedEquivalents": [],
         "options": [],
@@ -39265,8 +39267,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l04_gp_20",
-        "normalizedPrompt": "three groups have 5 1 and 4 items how many items are there altogether",
-        "prompt": "Three groups have 5, 1 and 4 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 5 items 1 item and 4 items how many items are there altogether",
+        "prompt": "Three groups have 5 items, 1 item and 4 items. How many items are there altogether?",
         "canonicalAnswer": "10",
         "acceptedEquivalents": [],
         "options": [],
@@ -39436,8 +39438,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l07_gp_20",
-        "normalizedPrompt": "a class collects 2 2 and 1 cards how many cards are collected",
-        "prompt": "A class collects 2, 2 and 1 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 2 cards 2 cards and 1 card how many cards are collected",
+        "prompt": "A class collects 2 cards, 2 cards and 1 card. How many cards are collected?",
         "canonicalAnswer": "5",
         "acceptedEquivalents": [],
         "options": [],
@@ -39493,8 +39495,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l08_gp_20",
-        "normalizedPrompt": "three groups have 4 1 and 3 items how many items are there altogether",
-        "prompt": "Three groups have 4, 1 and 3 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 4 items 1 item and 3 items how many items are there altogether",
+        "prompt": "Three groups have 4 items, 1 item and 3 items. How many items are there altogether?",
         "canonicalAnswer": "8",
         "acceptedEquivalents": [],
         "options": [],
@@ -39607,8 +39609,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l10_gp_20",
-        "normalizedPrompt": "a class collects 3 1 and 1 cards how many cards are collected",
-        "prompt": "A class collects 3, 1 and 1 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 3 cards 1 card and 1 card how many cards are collected",
+        "prompt": "A class collects 3 cards, 1 card and 1 card. How many cards are collected?",
         "canonicalAnswer": "5",
         "acceptedEquivalents": [],
         "options": [],
@@ -45535,8 +45537,8 @@
       },
       "after": {
         "questionId": "draft_p1_sub20_l02_rc_13",
-        "normalizedPrompt": "there are 6 counters 1 counters remain after some are taken away how many were removed",
-        "prompt": "There are 6 counters. 1 counters remain after some are taken away. How many were removed?",
+        "normalizedPrompt": "there are 6 counters 1 counter remains after some are taken away how many were removed",
+        "prompt": "There are 6 counters. 1 counter remains after some are taken away. How many were removed?",
         "canonicalAnswer": "5",
         "acceptedEquivalents": [],
         "options": [],
@@ -49069,8 +49071,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l02_rc_15",
-        "normalizedPrompt": "two trays contain 3 and 1 tokens what is the combined total",
-        "prompt": "Two trays contain 3 and 1 tokens. What is the combined total?",
+        "normalizedPrompt": "two trays contain 3 tokens and 1 token what is the combined total",
+        "prompt": "Two trays contain 3 tokens and 1 token. What is the combined total?",
         "canonicalAnswer": "4",
         "acceptedEquivalents": [],
         "options": [],
@@ -50209,8 +50211,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l04_rc_16",
-        "normalizedPrompt": "a shop packs 2 packets with 1 stickers in each packet how many stickers are packed",
-        "prompt": "A shop packs 2 packets with 1 stickers in each packet. How many stickers are packed?",
+        "normalizedPrompt": "a shop packs 2 packets with 1 sticker in each packet how many stickers are packed",
+        "prompt": "A shop packs 2 packets with 1 sticker in each packet. How many stickers are packed?",
         "canonicalAnswer": "2",
         "acceptedEquivalents": [],
         "options": [],
@@ -50323,8 +50325,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l05_rc_16",
-        "normalizedPrompt": "a shelf has 5 boxes each box contains 1 books how many books are on the shelf",
-        "prompt": "A shelf has 5 boxes. Each box contains 1 books. How many books are on the shelf?",
+        "normalizedPrompt": "a shelf has 5 boxes each box contains 1 book how many books are on the shelf",
+        "prompt": "A shelf has 5 boxes. Each box contains 1 book. How many books are on the shelf?",
         "canonicalAnswer": "5",
         "acceptedEquivalents": [],
         "options": [],
@@ -50665,8 +50667,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l08_rc_16",
-        "normalizedPrompt": "put 1 blocks in each of 3 boxes how many blocks are needed",
-        "prompt": "Put 1 blocks in each of 3 boxes. How many blocks are needed?",
+        "normalizedPrompt": "put 1 block in each of 3 boxes how many blocks are needed",
+        "prompt": "Put 1 block in each of 3 boxes. How many blocks are needed?",
         "canonicalAnswer": "3",
         "acceptedEquivalents": [],
         "options": [],
@@ -50779,8 +50781,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l08_rc_17",
-        "normalizedPrompt": "a model shows 7 equal groups with 1 counters in every group find the total number of counters",
-        "prompt": "A model shows 7 equal groups with 1 counters in every group. Find the total number of counters.",
+        "normalizedPrompt": "a model shows 7 equal groups with 1 counter in every group find the total number of counters",
+        "prompt": "A model shows 7 equal groups with 1 counter in every group. Find the total number of counters.",
         "canonicalAnswer": "7",
         "acceptedEquivalents": [],
         "options": [],
@@ -50950,8 +50952,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l08_rc_18",
-        "normalizedPrompt": "a classroom sets out 3 trays with 1 pencils on each tray how many pencils are there altogether",
-        "prompt": "A classroom sets out 3 trays with 1 pencils on each tray. How many pencils are there altogether?",
+        "normalizedPrompt": "a classroom sets out 3 trays with 1 pencil on each tray how many pencils are there altogether",
+        "prompt": "A classroom sets out 3 trays with 1 pencil on each tray. How many pencils are there altogether?",
         "canonicalAnswer": "3",
         "acceptedEquivalents": [],
         "options": [],
@@ -51349,8 +51351,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l10_rc_18",
-        "normalizedPrompt": "a classroom sets out 5 trays with 1 pencils on each tray how many pencils are there altogether",
-        "prompt": "A classroom sets out 5 trays with 1 pencils on each tray. How many pencils are there altogether?",
+        "normalizedPrompt": "a classroom sets out 5 trays with 1 pencil on each tray how many pencils are there altogether",
+        "prompt": "A classroom sets out 5 trays with 1 pencil on each tray. How many pencils are there altogether?",
         "canonicalAnswer": "5",
         "acceptedEquivalents": [],
         "options": [],
@@ -53910,8 +53912,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l05_tr_19",
-        "normalizedPrompt": "three groups have 8 1 and 5 items how many items are there altogether",
-        "prompt": "Three groups have 8, 1 and 5 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 8 items 1 item and 5 items how many items are there altogether",
+        "prompt": "Three groups have 8 items, 1 item and 5 items. How many items are there altogether?",
         "canonicalAnswer": "14",
         "acceptedEquivalents": [],
         "options": [],
@@ -53967,8 +53969,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l06_tr_19",
-        "normalizedPrompt": "a class collects 6 9 and 5 cards how many cards are collected",
-        "prompt": "A class collects 6, 9 and 5 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 6 cards 9 cards and 5 cards how many cards are collected",
+        "prompt": "A class collects 6 cards, 9 cards and 5 cards. How many cards are collected?",
         "canonicalAnswer": "20",
         "acceptedEquivalents": [],
         "options": [],
@@ -54138,8 +54140,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l09_tr_19",
-        "normalizedPrompt": "three groups have 9 1 and 10 items how many items are there altogether",
-        "prompt": "Three groups have 9, 1 and 10 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 9 items 1 item and 10 items how many items are there altogether",
+        "prompt": "Three groups have 9 items, 1 item and 10 items. How many items are there altogether?",
         "canonicalAnswer": "20",
         "acceptedEquivalents": [],
         "options": [],
@@ -56056,8 +56058,8 @@
       },
       "after": {
         "questionId": "draft_p1_sub20_l07_tr_07",
-        "normalizedPrompt": "there are 2 counters 1 counters remain after some are taken away how many were removed",
-        "prompt": "There are 2 counters. 1 counters remain after some are taken away. How many were removed?",
+        "normalizedPrompt": "there are 2 counters 1 counter remains after some are taken away how many were removed",
+        "prompt": "There are 2 counters. 1 counter remains after some are taken away. How many were removed?",
         "canonicalAnswer": "1",
         "acceptedEquivalents": [],
         "options": [],
@@ -56341,8 +56343,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l03_tr_17",
-        "normalizedPrompt": "three groups have 1 3 and 2 items how many items are there altogether",
-        "prompt": "Three groups have 1, 3 and 2 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 1 item 3 items and 2 items how many items are there altogether",
+        "prompt": "Three groups have 1 item, 3 items and 2 items. How many items are there altogether?",
         "canonicalAnswer": "6",
         "acceptedEquivalents": [],
         "options": [],
@@ -56398,8 +56400,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l04_tr_17",
-        "normalizedPrompt": "a class collects 5 2 and 5 cards how many cards are collected",
-        "prompt": "A class collects 5, 2 and 5 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 5 cards 2 cards and 5 cards how many cards are collected",
+        "prompt": "A class collects 5 cards, 2 cards and 5 cards. How many cards are collected?",
         "canonicalAnswer": "12",
         "acceptedEquivalents": [],
         "options": [],
@@ -56569,8 +56571,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l07_tr_17",
-        "normalizedPrompt": "three groups have 2 8 and 5 items how many items are there altogether",
-        "prompt": "Three groups have 2, 8 and 5 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 2 items 8 items and 5 items how many items are there altogether",
+        "prompt": "Three groups have 2 items, 8 items and 5 items. How many items are there altogether?",
         "canonicalAnswer": "15",
         "acceptedEquivalents": [],
         "options": [],
@@ -56626,8 +56628,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l08_tr_17",
-        "normalizedPrompt": "a class collects 18 1 and 1 cards how many cards are collected",
-        "prompt": "A class collects 18, 1 and 1 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 18 cards 1 card and 1 card how many cards are collected",
+        "prompt": "A class collects 18 cards, 1 card and 1 card. How many cards are collected?",
         "canonicalAnswer": "20",
         "acceptedEquivalents": [],
         "options": [],
@@ -56740,8 +56742,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l10_tr_17",
-        "normalizedPrompt": "three groups have 2 14 and 4 items how many items are there altogether",
-        "prompt": "Three groups have 2, 14 and 4 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 2 items 14 items and 4 items how many items are there altogether",
+        "prompt": "Three groups have 2 items, 14 items and 4 items. How many items are there altogether?",
         "canonicalAnswer": "20",
         "acceptedEquivalents": [],
         "options": [],
@@ -57424,8 +57426,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l05_tr_20",
-        "normalizedPrompt": "three groups have 2 2 and 5 items how many items are there altogether",
-        "prompt": "Three groups have 2, 2 and 5 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 2 items 2 items and 5 items how many items are there altogether",
+        "prompt": "Three groups have 2 items, 2 items and 5 items. How many items are there altogether?",
         "canonicalAnswer": "9",
         "acceptedEquivalents": [],
         "options": [],
@@ -57652,8 +57654,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l09_tr_20",
-        "normalizedPrompt": "three groups have 3 3 and 8 items how many items are there altogether",
-        "prompt": "Three groups have 3, 3 and 8 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 3 items 3 items and 8 items how many items are there altogether",
+        "prompt": "Three groups have 3 items, 3 items and 8 items. How many items are there altogether?",
         "canonicalAnswer": "14",
         "acceptedEquivalents": [],
         "options": [],
@@ -57945,8 +57947,8 @@
       },
       "after": {
         "questionId": "draft_p1_divshare_l08_tr_17",
-        "normalizedPrompt": "at a class activity 4 teams receive 1 cards each which equation shows the total of 4 cards",
-        "prompt": "At a class activity, 4 teams receive 1 cards each. Which equation shows the total of 4 cards?",
+        "normalizedPrompt": "at a class activity 4 teams receive 1 card each which equation shows the total of 4 cards",
+        "prompt": "At a class activity, 4 teams receive 1 card each. Which equation shows the total of 4 cards?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -61380,8 +61382,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l02_tr_16",
-        "normalizedPrompt": "three groups have 2 4 and 3 items how many items are there altogether",
-        "prompt": "Three groups have 2, 4 and 3 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 2 items 4 items and 3 items how many items are there altogether",
+        "prompt": "Three groups have 2 items, 4 items and 3 items. How many items are there altogether?",
         "canonicalAnswer": "9",
         "acceptedEquivalents": [],
         "options": [],
@@ -61551,8 +61553,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l05_tr_16",
-        "normalizedPrompt": "a class collects 6 1 and 7 cards how many cards are collected",
-        "prompt": "A class collects 6, 1 and 7 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 6 cards 1 card and 7 cards how many cards are collected",
+        "prompt": "A class collects 6 cards, 1 card and 7 cards. How many cards are collected?",
         "canonicalAnswer": "14",
         "acceptedEquivalents": [],
         "options": [],
@@ -61608,8 +61610,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l06_tr_16",
-        "normalizedPrompt": "three groups have 3 5 and 12 items how many items are there altogether",
-        "prompt": "Three groups have 3, 5 and 12 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 3 items 5 items and 12 items how many items are there altogether",
+        "prompt": "Three groups have 3 items, 5 items and 12 items. How many items are there altogether?",
         "canonicalAnswer": "20",
         "acceptedEquivalents": [],
         "options": [],
@@ -61779,8 +61781,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l09_tr_16",
-        "normalizedPrompt": "a class collects 1 15 and 1 cards how many cards are collected",
-        "prompt": "A class collects 1, 15 and 1 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 1 card 15 cards and 1 card how many cards are collected",
+        "prompt": "A class collects 1 card, 15 cards and 1 card. How many cards are collected?",
         "canonicalAnswer": "17",
         "acceptedEquivalents": [],
         "options": [],
@@ -62331,8 +62333,8 @@
       },
       "after": {
         "questionId": "draft_p1_divshare_l09_tr_19",
-        "normalizedPrompt": "a teacher puts 1 pencils on each of 2 tables which multiplication fact gives 2",
-        "prompt": "A teacher puts 1 pencils on each of 2 tables. Which multiplication fact gives 2?",
+        "normalizedPrompt": "a teacher puts 1 pencil on each of 2 tables which multiplication fact gives 2",
+        "prompt": "A teacher puts 1 pencil on each of 2 tables. Which multiplication fact gives 2?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -64231,8 +64233,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l03_tr_18",
-        "normalizedPrompt": "a class collects 1 6 and 1 cards how many cards are collected",
-        "prompt": "A class collects 1, 6 and 1 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 1 card 6 cards and 1 card how many cards are collected",
+        "prompt": "A class collects 1 card, 6 cards and 1 card. How many cards are collected?",
         "canonicalAnswer": "8",
         "acceptedEquivalents": [],
         "options": [],
@@ -64288,8 +64290,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l04_tr_18",
-        "normalizedPrompt": "three groups have 2 4 and 2 items how many items are there altogether",
-        "prompt": "Three groups have 2, 4 and 2 items. How many items are there altogether?",
+        "normalizedPrompt": "three groups have 2 items 4 items and 2 items how many items are there altogether",
+        "prompt": "Three groups have 2 items, 4 items and 2 items. How many items are there altogether?",
         "canonicalAnswer": "8",
         "acceptedEquivalents": [],
         "options": [],
@@ -64459,8 +64461,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l07_tr_18",
-        "normalizedPrompt": "a class collects 5 6 and 6 cards how many cards are collected",
-        "prompt": "A class collects 5, 6 and 6 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 5 cards 6 cards and 6 cards how many cards are collected",
+        "prompt": "A class collects 5 cards, 6 cards and 6 cards. How many cards are collected?",
         "canonicalAnswer": "17",
         "acceptedEquivalents": [],
         "options": [],
@@ -64516,8 +64518,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l08_tr_18",
-        "normalizedPrompt": "a class collects 5 1 and 4 cards how many cards are collected",
-        "prompt": "A class collects 5, 1 and 4 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 5 cards 1 card and 4 cards how many cards are collected",
+        "prompt": "A class collects 5 cards, 1 card and 4 cards. How many cards are collected?",
         "canonicalAnswer": "10",
         "acceptedEquivalents": [],
         "options": [],
@@ -64630,8 +64632,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l10_tr_18",
-        "normalizedPrompt": "a class collects 6 1 and 5 cards how many cards are collected",
-        "prompt": "A class collects 6, 1 and 5 cards. How many cards are collected?",
+        "normalizedPrompt": "a class collects 6 cards 1 card and 5 cards how many cards are collected",
+        "prompt": "A class collects 6 cards, 1 card and 5 cards. How many cards are collected?",
         "canonicalAnswer": "12",
         "acceptedEquivalents": [],
         "options": [],
@@ -74495,8 +74497,8 @@
       },
       "after": {
         "questionId": "draft_p1_sub20_l07_gp_15",
-        "normalizedPrompt": "there are 20 counters 1 counters remain after some are taken away how many were removed",
-        "prompt": "There are 20 counters. 1 counters remain after some are taken away. How many were removed?",
+        "normalizedPrompt": "there are 20 counters 1 counter remains after some are taken away how many were removed",
+        "prompt": "There are 20 counters. 1 counter remains after some are taken away. How many were removed?",
         "canonicalAnswer": "19",
         "acceptedEquivalents": [],
         "options": [],
@@ -78200,8 +78202,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l08_ic_12",
-        "normalizedPrompt": "two trays contain 18 and 1 tokens what is the combined total",
-        "prompt": "Two trays contain 18 and 1 tokens. What is the combined total?",
+        "normalizedPrompt": "two trays contain 18 tokens and 1 token what is the combined total",
+        "prompt": "Two trays contain 18 tokens and 1 token. What is the combined total?",
         "canonicalAnswer": "19",
         "acceptedEquivalents": [],
         "options": [],
@@ -79055,8 +79057,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l05_ic_14",
-        "normalizedPrompt": "two trays contain 9 and 1 tokens what is the combined total",
-        "prompt": "Two trays contain 9 and 1 tokens. What is the combined total?",
+        "normalizedPrompt": "two trays contain 9 tokens and 1 token what is the combined total",
+        "prompt": "Two trays contain 9 tokens and 1 token. What is the combined total?",
         "canonicalAnswer": "10",
         "acceptedEquivalents": [],
         "options": [],
@@ -89841,8 +89843,8 @@
       },
       "after": {
         "questionId": "draft_p1_addconcept_l05_rc_11",
-        "normalizedPrompt": "which addition sentence shows 1 items joined with 6 items",
-        "prompt": "Which addition sentence shows 1 items joined with 6 items?",
+        "normalizedPrompt": "which addition sentence shows 1 item joined with 6 items",
+        "prompt": "Which addition sentence shows 1 item joined with 6 items?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -90007,8 +90009,8 @@
       },
       "after": {
         "questionId": "draft_p1_addconcept_l07_rc_11",
-        "normalizedPrompt": "a diagram shows 1 objects in group a and 0 in group b select the equation for their combined count",
-        "prompt": "A diagram shows 1 objects in Group A and 0 in Group B. Select the equation for their combined count.",
+        "normalizedPrompt": "a diagram shows 1 object in group a and 0 in group b select the equation for their combined count",
+        "prompt": "A diagram shows 1 object in Group A and 0 in Group B. Select the equation for their combined count.",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -90505,8 +90507,8 @@
       },
       "after": {
         "questionId": "draft_p1_addconcept_l07_rc_12",
-        "normalizedPrompt": "there are 1 objects in one group and 6 in another which equation represents joining the groups",
-        "prompt": "There are 1 objects in one group and 6 in another. Which equation represents joining the groups?",
+        "normalizedPrompt": "there is 1 object in one group and 6 in another which equation represents joining the groups",
+        "prompt": "There is 1 object in one group and 6 in another. Which equation represents joining the groups?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -90588,8 +90590,8 @@
       },
       "after": {
         "questionId": "draft_p1_addconcept_l08_rc_12",
-        "normalizedPrompt": "a diagram shows 1 objects in group a and 15 in group b select the equation for their combined count",
-        "prompt": "A diagram shows 1 objects in Group A and 15 in Group B. Select the equation for their combined count.",
+        "normalizedPrompt": "a diagram shows 1 object in group a and 15 in group b select the equation for their combined count",
+        "prompt": "A diagram shows 1 object in Group A and 15 in Group B. Select the equation for their combined count.",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -90837,8 +90839,8 @@
       },
       "after": {
         "questionId": "draft_p1_addconcept_l06_rc_13",
-        "normalizedPrompt": "there are 1 objects in one group and 0 in another which equation represents joining the groups",
-        "prompt": "There are 1 objects in one group and 0 in another. Which equation represents joining the groups?",
+        "normalizedPrompt": "there is 1 object in one group and 0 in another which equation represents joining the groups",
+        "prompt": "There is 1 object in one group and 0 in another. Which equation represents joining the groups?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -91916,8 +91918,8 @@
       },
       "after": {
         "questionId": "draft_p1_addconcept_l09_rc_15",
-        "normalizedPrompt": "which addition sentence shows 1 items joined with 13 items",
-        "prompt": "Which addition sentence shows 1 items joined with 13 items?",
+        "normalizedPrompt": "which addition sentence shows 1 item joined with 13 items",
+        "prompt": "Which addition sentence shows 1 item joined with 13 items?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -92414,8 +92416,8 @@
       },
       "after": {
         "questionId": "draft_p1_addconcept_l03_rc_13",
-        "normalizedPrompt": "which addition sentence shows 1 items joined with 0 items",
-        "prompt": "Which addition sentence shows 1 items joined with 0 items?",
+        "normalizedPrompt": "which addition sentence shows 1 item joined with 0 items",
+        "prompt": "Which addition sentence shows 1 item joined with 0 items?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -92580,8 +92582,8 @@
       },
       "after": {
         "questionId": "draft_p1_addconcept_l03_rc_14",
-        "normalizedPrompt": "two collections contain 2 and 1 items which number sentence finds the total",
-        "prompt": "Two collections contain 2 and 1 items. Which number sentence finds the total?",
+        "normalizedPrompt": "two collections contain 2 items and 1 item which number sentence finds the total",
+        "prompt": "Two collections contain 2 items and 1 item. Which number sentence finds the total?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -96463,8 +96465,8 @@
       },
       "after": {
         "questionId": "draft_p1_subconcept_l02_rc_13",
-        "normalizedPrompt": "group a has 3 items and group b has 1 items which group has more",
-        "prompt": "Group A has 3 items and Group B has 1 items. Which group has more?",
+        "normalizedPrompt": "group a has 3 items and group b has 1 item which group has more",
+        "prompt": "Group A has 3 items and Group B has 1 item. Which group has more?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -96546,8 +96548,8 @@
       },
       "after": {
         "questionId": "draft_p1_subconcept_l03_rc_13",
-        "normalizedPrompt": "a has 5 objects and b has 1 objects select the correct comparison",
-        "prompt": "A has 5 objects and B has 1 objects. Select the correct comparison.",
+        "normalizedPrompt": "a has 5 objects and b has 1 object select the correct comparison",
+        "prompt": "A has 5 objects and B has 1 object. Select the correct comparison.",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -96961,8 +96963,8 @@
       },
       "after": {
         "questionId": "draft_p1_subconcept_l08_rc_13",
-        "normalizedPrompt": "a has 1 objects and b has 0 objects select the correct comparison",
-        "prompt": "A has 1 objects and B has 0 objects. Select the correct comparison.",
+        "normalizedPrompt": "a has 1 object and b has 0 objects select the correct comparison",
+        "prompt": "A has 1 object and B has 0 objects. Select the correct comparison.",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -98870,8 +98872,8 @@
       },
       "after": {
         "questionId": "draft_p1_divshare_l04_rc_18",
-        "normalizedPrompt": "a shop packs 1 items into each of 3 bags which multiplication sentence gives 3 items",
-        "prompt": "A shop packs 1 items into each of 3 bags. Which multiplication sentence gives 3 items?",
+        "normalizedPrompt": "a shop packs 1 item into each of 3 bags which multiplication sentence gives 3 items",
+        "prompt": "A shop packs 1 item into each of 3 bags. Which multiplication sentence gives 3 items?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -99119,8 +99121,8 @@
       },
       "after": {
         "questionId": "draft_p1_divshare_l07_rc_19",
-        "normalizedPrompt": "a tray holds 5 groups of 1 shells which multiplication sentence shows all 5 shells",
-        "prompt": "A tray holds 5 groups of 1 shells. Which multiplication sentence shows all 5 shells?",
+        "normalizedPrompt": "a tray holds 5 groups of 1 shell which multiplication sentence shows all 5 shells",
+        "prompt": "A tray holds 5 groups of 1 shell. Which multiplication sentence shows all 5 shells?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -100364,8 +100366,8 @@
       },
       "after": {
         "questionId": "draft_p1_divshare_l03_rc_20",
-        "normalizedPrompt": "for a maths game 5 players each collect 1 tokens which equation shows the total 5",
-        "prompt": "For a maths game, 5 players each collect 1 tokens. Which equation shows the total 5?",
+        "normalizedPrompt": "for a maths game 5 players each collect 1 token which equation shows the total 5",
+        "prompt": "For a maths game, 5 players each collect 1 token. Which equation shows the total 5?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -101360,8 +101362,8 @@
       },
       "after": {
         "questionId": "draft_p1_divshare_l09_rc_16",
-        "normalizedPrompt": "a shop packs 1 items into each of 5 bags which multiplication sentence gives 5 items",
-        "prompt": "A shop packs 1 items into each of 5 bags. Which multiplication sentence gives 5 items?",
+        "normalizedPrompt": "a shop packs 1 item into each of 5 bags which multiplication sentence gives 5 items",
+        "prompt": "A shop packs 1 item into each of 5 bags. Which multiplication sentence gives 5 items?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -103951,8 +103953,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l02_rc_06",
-        "normalizedPrompt": "a display shows 5 groups of 1 counters select the matching multiplication fact",
-        "prompt": "A display shows 5 groups of 1 counters. Select the matching multiplication fact.",
+        "normalizedPrompt": "a display shows 5 groups of 1 counter select the matching multiplication fact",
+        "prompt": "A display shows 5 groups of 1 counter. Select the matching multiplication fact.",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -104200,8 +104202,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l04_rc_06",
-        "normalizedPrompt": "there are 6 boxes each box holds 1 books choose the equation for the total",
-        "prompt": "There are 6 boxes. Each box holds 1 books. Choose the equation for the total.",
+        "normalizedPrompt": "there are 6 boxes each box holds 1 book choose the equation for the total",
+        "prompt": "There are 6 boxes. Each box holds 1 book. Choose the equation for the total.",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -104698,8 +104700,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l05_rc_07",
-        "normalizedPrompt": "there are 3 boxes each box holds 1 books choose the equation for the total",
-        "prompt": "There are 3 boxes. Each box holds 1 books. Choose the equation for the total.",
+        "normalizedPrompt": "there are 3 boxes each box holds 1 book choose the equation for the total",
+        "prompt": "There are 3 boxes. Each box holds 1 book. Choose the equation for the total.",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -105362,8 +105364,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l07_rc_08",
-        "normalizedPrompt": "a teacher sets up 7 trays with 1 pencils on each tray which multiplication sentence shows the total",
-        "prompt": "A teacher sets up 7 trays with 1 pencils on each tray. Which multiplication sentence shows the total?",
+        "normalizedPrompt": "a teacher sets up 7 trays with 1 pencil on each tray which multiplication sentence shows the total",
+        "prompt": "A teacher sets up 7 trays with 1 pencil on each tray. Which multiplication sentence shows the total?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -105528,8 +105530,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l09_rc_06",
-        "normalizedPrompt": "a teacher puts 1 blocks into each of 2 bags choose the multiplication sentence",
-        "prompt": "A teacher puts 1 blocks into each of 2 bags. Choose the multiplication sentence.",
+        "normalizedPrompt": "a teacher puts 1 block into each of 2 bags choose the multiplication sentence",
+        "prompt": "A teacher puts 1 block into each of 2 bags. Choose the multiplication sentence.",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -107169,8 +107171,8 @@
       },
       "after": {
         "questionId": "draft_p1_sub20_l06_rc_07",
-        "normalizedPrompt": "there are 19 counters 1 counters remain after some are taken away how many were removed",
-        "prompt": "There are 19 counters. 1 counters remain after some are taken away. How many were removed?",
+        "normalizedPrompt": "there are 19 counters 1 counter remains after some are taken away how many were removed",
+        "prompt": "There are 19 counters. 1 counter remains after some are taken away. How many were removed?",
         "canonicalAnswer": "18",
         "acceptedEquivalents": [],
         "options": [],
@@ -112755,8 +112757,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l05_rc_01",
-        "normalizedPrompt": "at the school fair 1 objects are joined with 8 more find the total",
-        "prompt": "At the school fair, 1 objects are joined with 8 more. Find the total.",
+        "normalizedPrompt": "at the school fair 1 object is joined with 8 more find the total",
+        "prompt": "At the school fair, 1 object is joined with 8 more. Find the total.",
         "canonicalAnswer": "9",
         "acceptedEquivalents": [],
         "options": [],
@@ -115263,8 +115265,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l04_rc_01",
-        "normalizedPrompt": "there are 5 bags with 1 marbles in each bag how many marbles are there in all",
-        "prompt": "There are 5 bags with 1 marbles in each bag. How many marbles are there in all?",
+        "normalizedPrompt": "there are 5 bags with 1 marble in each bag how many marbles are there in all",
+        "prompt": "There are 5 bags with 1 marble in each bag. How many marbles are there in all?",
         "canonicalAnswer": "5",
         "acceptedEquivalents": [],
         "options": [],
@@ -115491,8 +115493,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l03_rc_04",
-        "normalizedPrompt": "a shelf has 4 boxes each box contains 1 books how many books are on the shelf",
-        "prompt": "A shelf has 4 boxes. Each box contains 1 books. How many books are on the shelf?",
+        "normalizedPrompt": "a shelf has 4 boxes each box contains 1 book how many books are on the shelf",
+        "prompt": "A shelf has 4 boxes. Each box contains 1 book. How many books are on the shelf?",
         "canonicalAnswer": "4",
         "acceptedEquivalents": [],
         "options": [],
@@ -115548,8 +115550,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l04_rc_03",
-        "normalizedPrompt": "a shelf has 2 boxes each box contains 1 books how many books are on the shelf",
-        "prompt": "A shelf has 2 boxes. Each box contains 1 books. How many books are on the shelf?",
+        "normalizedPrompt": "a shelf has 2 boxes each box contains 1 book how many books are on the shelf",
+        "prompt": "A shelf has 2 boxes. Each box contains 1 book. How many books are on the shelf?",
         "canonicalAnswer": "2",
         "acceptedEquivalents": [],
         "options": [],
@@ -115605,8 +115607,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l05_rc_02",
-        "normalizedPrompt": "put 1 blocks in each of 7 boxes how many blocks are needed",
-        "prompt": "Put 1 blocks in each of 7 boxes. How many blocks are needed?",
+        "normalizedPrompt": "put 1 block in each of 7 boxes how many blocks are needed",
+        "prompt": "Put 1 block in each of 7 boxes. How many blocks are needed?",
         "canonicalAnswer": "7",
         "acceptedEquivalents": [],
         "options": [],
@@ -115833,8 +115835,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l07_rc_01",
-        "normalizedPrompt": "a shop packs 6 packets with 1 stickers in each packet how many stickers are packed",
-        "prompt": "A shop packs 6 packets with 1 stickers in each packet. How many stickers are packed?",
+        "normalizedPrompt": "a shop packs 6 packets with 1 sticker in each packet how many stickers are packed",
+        "prompt": "A shop packs 6 packets with 1 sticker in each packet. How many stickers are packed?",
         "canonicalAnswer": "6",
         "acceptedEquivalents": [],
         "options": [],
@@ -116517,8 +116519,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l10_rc_02",
-        "normalizedPrompt": "there are 2 equal groups with 1 objects in each group how many objects are there altogether",
-        "prompt": "There are 2 equal groups with 1 objects in each group. How many objects are there altogether?",
+        "normalizedPrompt": "there are 2 equal groups with 1 object in each group how many objects are there altogether",
+        "prompt": "There are 2 equal groups with 1 object in each group. How many objects are there altogether?",
         "canonicalAnswer": "2",
         "acceptedEquivalents": [],
         "options": [],
@@ -118797,8 +118799,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l02_rc_16",
-        "normalizedPrompt": "at the school fair 1 objects are joined with 3 more find the total",
-        "prompt": "At the school fair, 1 objects are joined with 3 more. Find the total.",
+        "normalizedPrompt": "at the school fair 1 object is joined with 3 more find the total",
+        "prompt": "At the school fair, 1 object is joined with 3 more. Find the total.",
         "canonicalAnswer": "4",
         "acceptedEquivalents": [],
         "options": [],
@@ -119253,8 +119255,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l10_rc_16",
-        "normalizedPrompt": "two trays contain 10 and 1 tokens what is the combined total",
-        "prompt": "Two trays contain 10 and 1 tokens. What is the combined total?",
+        "normalizedPrompt": "two trays contain 10 tokens and 1 token what is the combined total",
+        "prompt": "Two trays contain 10 tokens and 1 token. What is the combined total?",
         "canonicalAnswer": "11",
         "acceptedEquivalents": [],
         "options": [],
@@ -120621,8 +120623,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l08_rc_19",
-        "normalizedPrompt": "at the school fair 1 objects are joined with 17 more find the total",
-        "prompt": "At the school fair, 1 objects are joined with 17 more. Find the total.",
+        "normalizedPrompt": "at the school fair 1 object is joined with 17 more find the total",
+        "prompt": "At the school fair, 1 object is joined with 17 more. Find the total.",
         "canonicalAnswer": "18",
         "acceptedEquivalents": [],
         "options": [],
@@ -127351,8 +127353,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l05_rc_06",
-        "normalizedPrompt": "two trays contain 13 and 1 tokens what is the combined total",
-        "prompt": "Two trays contain 13 and 1 tokens. What is the combined total?",
+        "normalizedPrompt": "two trays contain 13 tokens and 1 token what is the combined total",
+        "prompt": "Two trays contain 13 tokens and 1 token. What is the combined total?",
         "canonicalAnswer": "14",
         "acceptedEquivalents": [],
         "options": [],
@@ -130543,8 +130545,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l02_gp_01",
-        "normalizedPrompt": "at the school fair 1 objects are joined with 5 more find the total",
-        "prompt": "At the school fair, 1 objects are joined with 5 more. Find the total.",
+        "normalizedPrompt": "at the school fair 1 object is joined with 5 more find the total",
+        "prompt": "At the school fair, 1 object is joined with 5 more. Find the total.",
         "canonicalAnswer": "6",
         "acceptedEquivalents": [],
         "options": [],
@@ -130885,8 +130887,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l08_gp_01",
-        "normalizedPrompt": "at the school fair 1 objects are joined with 12 more find the total",
-        "prompt": "At the school fair, 1 objects are joined with 12 more. Find the total.",
+        "normalizedPrompt": "at the school fair 1 object is joined with 12 more find the total",
+        "prompt": "At the school fair, 1 object is joined with 12 more. Find the total.",
         "canonicalAnswer": "13",
         "acceptedEquivalents": [],
         "options": [],
@@ -132082,8 +132084,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l02_gp_04",
-        "normalizedPrompt": "at the school fair 1 objects are joined with 1 more find the total",
-        "prompt": "At the school fair, 1 objects are joined with 1 more. Find the total.",
+        "normalizedPrompt": "at the school fair 1 object is joined with 1 more find the total",
+        "prompt": "At the school fair, 1 object is joined with 1 more. Find the total.",
         "canonicalAnswer": "2",
         "acceptedEquivalents": [],
         "options": [],
@@ -133051,8 +133053,8 @@
       },
       "after": {
         "questionId": "draft_p1_sub20_l02_gp_03",
-        "normalizedPrompt": "there are 5 counters 1 counters remain after some are taken away how many were removed",
-        "prompt": "There are 5 counters. 1 counters remain after some are taken away. How many were removed?",
+        "normalizedPrompt": "there are 5 counters 1 counter remains after some are taken away how many were removed",
+        "prompt": "There are 5 counters. 1 counter remains after some are taken away. How many were removed?",
         "canonicalAnswer": "4",
         "acceptedEquivalents": [],
         "options": [],
@@ -133108,8 +133110,8 @@
       },
       "after": {
         "questionId": "draft_p1_sub20_l03_gp_03",
-        "normalizedPrompt": "there are 4 counters 1 counters remain after some are taken away how many were removed",
-        "prompt": "There are 4 counters. 1 counters remain after some are taken away. How many were removed?",
+        "normalizedPrompt": "there are 4 counters 1 counter remains after some are taken away how many were removed",
+        "prompt": "There are 4 counters. 1 counter remains after some are taken away. How many were removed?",
         "canonicalAnswer": "3",
         "acceptedEquivalents": [],
         "options": [],
@@ -134852,8 +134854,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l08_gp_07",
-        "normalizedPrompt": "a teacher puts 1 blocks into each of 5 bags choose the multiplication sentence",
-        "prompt": "A teacher puts 1 blocks into each of 5 bags. Choose the multiplication sentence.",
+        "normalizedPrompt": "a teacher puts 1 block into each of 5 bags choose the multiplication sentence",
+        "prompt": "A teacher puts 1 block into each of 5 bags. Choose the multiplication sentence.",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -135350,8 +135352,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l10_gp_09",
-        "normalizedPrompt": "a shelf has 5 rows with 1 toys in each row which multiplication sentence is correct",
-        "prompt": "A shelf has 5 rows with 1 toys in each row. Which multiplication sentence is correct?",
+        "normalizedPrompt": "a shelf has 5 rows with 1 toy in each row which multiplication sentence is correct",
+        "prompt": "A shelf has 5 rows with 1 toy in each row. Which multiplication sentence is correct?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -135599,8 +135601,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l09_gp_07",
-        "normalizedPrompt": "a shelf has 9 rows with 1 toys in each row which multiplication sentence is correct",
-        "prompt": "A shelf has 9 rows with 1 toys in each row. Which multiplication sentence is correct?",
+        "normalizedPrompt": "a shelf has 9 rows with 1 toy in each row which multiplication sentence is correct",
+        "prompt": "A shelf has 9 rows with 1 toy in each row. Which multiplication sentence is correct?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -135682,8 +135684,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l10_gp_06",
-        "normalizedPrompt": "at the school fair 8 baskets each hold 1 shells which multiplication sentence represents the total",
-        "prompt": "At the school fair, 8 baskets each hold 1 shells. Which multiplication sentence represents the total?",
+        "normalizedPrompt": "at the school fair 8 baskets each hold 1 shell which multiplication sentence represents the total",
+        "prompt": "At the school fair, 8 baskets each hold 1 shell. Which multiplication sentence represents the total?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -136097,8 +136099,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l02_gp_06",
-        "normalizedPrompt": "a display shows 3 groups of 1 counters select the matching multiplication fact",
-        "prompt": "A display shows 3 groups of 1 counters. Select the matching multiplication fact.",
+        "normalizedPrompt": "a display shows 3 groups of 1 counter select the matching multiplication fact",
+        "prompt": "A display shows 3 groups of 1 counter. Select the matching multiplication fact.",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -136512,8 +136514,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l08_gp_06",
-        "normalizedPrompt": "a shelf has 8 rows with 1 toys in each row which multiplication sentence is correct",
-        "prompt": "A shelf has 8 rows with 1 toys in each row. Which multiplication sentence is correct?",
+        "normalizedPrompt": "a shelf has 8 rows with 1 toy in each row which multiplication sentence is correct",
+        "prompt": "A shelf has 8 rows with 1 toy in each row. Which multiplication sentence is correct?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -136678,8 +136680,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l05_gp_08",
-        "normalizedPrompt": "at the school fair 2 baskets each hold 1 shells which multiplication sentence represents the total",
-        "prompt": "At the school fair, 2 baskets each hold 1 shells. Which multiplication sentence represents the total?",
+        "normalizedPrompt": "at the school fair 2 baskets each hold 1 shell which multiplication sentence represents the total",
+        "prompt": "At the school fair, 2 baskets each hold 1 shell. Which multiplication sentence represents the total?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -136761,8 +136763,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l03_gp_06",
-        "normalizedPrompt": "for a game 5 players each collect 1 tokens which equation gives the total",
-        "prompt": "For a game, 5 players each collect 1 tokens. Which equation gives the total?",
+        "normalizedPrompt": "for a game 5 players each collect 1 token which equation gives the total",
+        "prompt": "For a game, 5 players each collect 1 token. Which equation gives the total?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -138089,8 +138091,8 @@
       },
       "after": {
         "questionId": "draft_p1_divshare_l08_gp_18",
-        "normalizedPrompt": "a tray holds 4 groups of 1 shells which multiplication sentence shows all 4 shells",
-        "prompt": "A tray holds 4 groups of 1 shells. Which multiplication sentence shows all 4 shells?",
+        "normalizedPrompt": "a tray holds 4 groups of 1 shell which multiplication sentence shows all 4 shells",
+        "prompt": "A tray holds 4 groups of 1 shell. Which multiplication sentence shows all 4 shells?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -142612,8 +142614,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l07_gp_06",
-        "normalizedPrompt": "two groups have 9 and 1 items what is the total number of items",
-        "prompt": "Two groups have 9 and 1 items. What is the total number of items?",
+        "normalizedPrompt": "two groups have 9 items and 1 item what is the total number of items",
+        "prompt": "Two groups have 9 items and 1 item. What is the total number of items?",
         "canonicalAnswer": "10",
         "acceptedEquivalents": [],
         "options": [],
@@ -143695,8 +143697,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l09_gp_09",
-        "normalizedPrompt": "add 9 counters and 1 counters how many counters are there altogether",
-        "prompt": "Add 9 counters and 1 counters. How many counters are there altogether?",
+        "normalizedPrompt": "add 9 counters and 1 counter how many counters are there altogether",
+        "prompt": "Add 9 counters and 1 counter. How many counters are there altogether?",
         "canonicalAnswer": "10",
         "acceptedEquivalents": [],
         "options": [],
@@ -144835,8 +144837,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l10_gp_11",
-        "normalizedPrompt": "at the school fair 1 objects are joined with 4 more find the total",
-        "prompt": "At the school fair, 1 objects are joined with 4 more. Find the total.",
+        "normalizedPrompt": "at the school fair 1 object is joined with 4 more find the total",
+        "prompt": "At the school fair, 1 object is joined with 4 more. Find the total.",
         "canonicalAnswer": "5",
         "acceptedEquivalents": [],
         "options": [],
@@ -145576,8 +145578,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l05_gp_13",
-        "normalizedPrompt": "two trays contain 4 and 1 tokens what is the combined total",
-        "prompt": "Two trays contain 4 and 1 tokens. What is the combined total?",
+        "normalizedPrompt": "two trays contain 4 tokens and 1 token what is the combined total",
+        "prompt": "Two trays contain 4 tokens and 1 token. What is the combined total?",
         "canonicalAnswer": "5",
         "acceptedEquivalents": [],
         "options": [],
@@ -146716,8 +146718,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l07_gp_15",
-        "normalizedPrompt": "two trays contain 8 and 1 tokens what is the combined total",
-        "prompt": "Two trays contain 8 and 1 tokens. What is the combined total?",
+        "normalizedPrompt": "two trays contain 8 tokens and 1 token what is the combined total",
+        "prompt": "Two trays contain 8 tokens and 1 token. What is the combined total?",
         "canonicalAnswer": "9",
         "acceptedEquivalents": [],
         "options": [],
@@ -149851,8 +149853,8 @@
       },
       "after": {
         "questionId": "draft_p1_sub20_l06_gp_06",
-        "normalizedPrompt": "there are 9 counters 1 counters remain after some are taken away how many were removed",
-        "prompt": "There are 9 counters. 1 counters remain after some are taken away. How many were removed?",
+        "normalizedPrompt": "there are 9 counters 1 counter remains after some are taken away how many were removed",
+        "prompt": "There are 9 counters. 1 counter remains after some are taken away. How many were removed?",
         "canonicalAnswer": "8",
         "acceptedEquivalents": [],
         "options": [],
@@ -161507,8 +161509,8 @@
       },
       "after": {
         "questionId": "draft_p1_divshare_l05_ic_16",
-        "normalizedPrompt": "a pupil makes 5 equal groups of 1 counters which equation checks the number of counters",
-        "prompt": "A pupil makes 5 equal groups of 1 counters. Which equation checks the number of counters?",
+        "normalizedPrompt": "a pupil makes 5 equal groups of 1 counter which equation checks the number of counters",
+        "prompt": "A pupil makes 5 equal groups of 1 counter. Which equation checks the number of counters?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -163831,8 +163833,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l03_ic_08",
-        "normalizedPrompt": "which multiplication sentence represents 3 groups each containing 1 objects",
-        "prompt": "Which multiplication sentence represents 3 groups, each containing 1 objects?",
+        "normalizedPrompt": "which multiplication sentence represents 3 groups each containing 1 object",
+        "prompt": "Which multiplication sentence represents 3 groups, each containing 1 object?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -165491,8 +165493,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l08_ic_09",
-        "normalizedPrompt": "at a classroom activity 5 teams each receive 1 cards which equation represents all the cards",
-        "prompt": "At a classroom activity, 5 teams each receive 1 cards. Which equation represents all the cards?",
+        "normalizedPrompt": "at a classroom activity 5 teams each receive 1 card which equation represents all the cards",
+        "prompt": "At a classroom activity, 5 teams each receive 1 card. Which equation represents all the cards?",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -165574,8 +165576,8 @@
       },
       "after": {
         "questionId": "draft_p1_multgroups_l09_ic_08",
-        "normalizedPrompt": "there are 8 packets containing 1 stickers each choose the equation for all the stickers",
-        "prompt": "There are 8 packets containing 1 stickers each. Choose the equation for all the stickers.",
+        "normalizedPrompt": "there are 8 packets containing 1 sticker each choose the equation for all the stickers",
+        "prompt": "There are 8 packets containing 1 sticker each. Choose the equation for all the stickers.",
         "canonicalAnswer": "a",
         "acceptedEquivalents": [],
         "options": [
@@ -167002,8 +167004,8 @@
       },
       "after": {
         "questionId": "draft_p1_sub20_l02_ic_07",
-        "normalizedPrompt": "there are 7 counters 1 counters remain after some are taken away how many were removed",
-        "prompt": "There are 7 counters. 1 counters remain after some are taken away. How many were removed?",
+        "normalizedPrompt": "there are 7 counters 1 counter remains after some are taken away how many were removed",
+        "prompt": "There are 7 counters. 1 counter remains after some are taken away. How many were removed?",
         "canonicalAnswer": "6",
         "acceptedEquivalents": [],
         "options": [],
@@ -167629,8 +167631,8 @@
       },
       "after": {
         "questionId": "draft_p1_sub20_l04_ic_08",
-        "normalizedPrompt": "there are 11 counters 1 counters remain after some are taken away how many were removed",
-        "prompt": "There are 11 counters. 1 counters remain after some are taken away. How many were removed?",
+        "normalizedPrompt": "there are 11 counters 1 counter remains after some are taken away how many were removed",
+        "prompt": "There are 11 counters. 1 counter remains after some are taken away. How many were removed?",
         "canonicalAnswer": "10",
         "acceptedEquivalents": [],
         "options": [],
@@ -168655,8 +168657,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l05_ic_06",
-        "normalizedPrompt": "add 1 counters and 9 counters how many counters are there altogether",
-        "prompt": "Add 1 counters and 9 counters. How many counters are there altogether?",
+        "normalizedPrompt": "add 1 counter and 9 counters how many counters are there altogether",
+        "prompt": "Add 1 counter and 9 counters. How many counters are there altogether?",
         "canonicalAnswer": "10",
         "acceptedEquivalents": [],
         "options": [],
@@ -168826,8 +168828,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l08_ic_06",
-        "normalizedPrompt": "a child puts 1 objects with 9 more objects how many objects are there",
-        "prompt": "A child puts 1 objects with 9 more objects. How many objects are there?",
+        "normalizedPrompt": "a child puts 1 object with 9 more objects how many objects are there",
+        "prompt": "A child puts 1 object with 9 more objects. How many objects are there?",
         "canonicalAnswer": "10",
         "acceptedEquivalents": [],
         "options": [],
@@ -169852,8 +169854,8 @@
       },
       "after": {
         "questionId": "draft_p1_add20_l09_ic_09",
-        "normalizedPrompt": "a group has 9 objects another 1 objects join it find the total",
-        "prompt": "A group has 9 objects. Another 1 objects join it. Find the total.",
+        "normalizedPrompt": "a group has 9 objects another 1 object joins it find the total",
+        "prompt": "A group has 9 objects. Another 1 object joins it. Find the total.",
         "canonicalAnswer": "10",
         "acceptedEquivalents": [],
         "options": [],
