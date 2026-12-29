@@ -18,7 +18,10 @@ async function main(): Promise<void> {
   const allowProvisioning = (process.env.ALLOW_STAGING_ADMIN_PROVISIONING ?? '').trim().toLowerCase();
   const stagingProjectId = (process.env.STAGING_FIREBASE_PROJECT_ID ?? '').trim();
   const productionProjectId = (process.env.PRODUCTION_FIREBASE_PROJECT_ID ?? '').trim();
+  const stagingDatabaseId = (process.env.STAGING_FIREBASE_DATABASE_ID ?? '').trim();
+  const productionDatabaseId = (process.env.PRODUCTION_FIREBASE_DATABASE_ID ?? '').trim();
   const configuredProjectId = (process.env.FIREBASE_PROJECT_ID ?? '').trim();
+  const configuredDatabaseId = (process.env.FIREBASE_DATABASE_ID ?? '').trim();
 
   if (targetEnvironment !== 'staging') {
     throw new Error('Refusing administrator provisioning: FIREBASE_TARGET_ENV must be exactly staging.');
@@ -32,6 +35,12 @@ async function main(): Promise<void> {
   if (!productionProjectId || stagingProjectId === productionProjectId) {
     throw new Error('Refusing administrator provisioning: a distinct PRODUCTION_FIREBASE_PROJECT_ID must be configured.');
   }
+  if (!stagingDatabaseId || configuredDatabaseId !== stagingDatabaseId) {
+    throw new Error('Refusing administrator provisioning: FIREBASE_DATABASE_ID must exactly match STAGING_FIREBASE_DATABASE_ID.');
+  }
+  if (!productionDatabaseId || (stagingProjectId === productionProjectId && stagingDatabaseId === productionDatabaseId)) {
+    throw new Error('Refusing administrator provisioning: a distinct production database target must be configured.');
+  }
 
   const env = loadServerEnv(process.env);
   if (!env.bootstrapAdminEmail) {
@@ -41,6 +50,12 @@ async function main(): Promise<void> {
   const initialized = initializeFirebaseAdmin(env);
   if (!initialized.app || !initialized.db || !initialized.status.configured) {
     throw new Error('Firebase Admin is not configured for the isolated staging project.');
+  }
+  if (env.firebaseProjectId !== stagingProjectId || initialized.app.options.projectId !== stagingProjectId) {
+    throw new Error('Refusing administrator provisioning: Firebase Admin resolved a project other than the configured staging project.');
+  }
+  if (env.firebaseDatabaseId !== stagingDatabaseId) {
+    throw new Error('Refusing administrator provisioning: Firebase Admin database does not match the configured staging database.');
   }
 
   const user = await getAuth(initialized.app).getUserByEmail(env.bootstrapAdminEmail);
