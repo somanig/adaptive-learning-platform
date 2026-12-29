@@ -79,6 +79,6 @@ export function getP6GeneratedObjectiveIdentity(
 
 /** Recognise all supported P6 authoring folder prefixes, including Foundation. */
 export function isP6QuestionBankSourcePath(relativePath: string): boolean {
-  const normalized = relativePath.replace(/\\\\/g, '/');
+  const normalized = relativePath.replace(/\\/g, '/');
   return normalized.startsWith('p6-') || normalized.startsWith('p6s-') || normalized.startsWith('p6f-');
 }
