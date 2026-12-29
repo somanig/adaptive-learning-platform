@@ -418,3 +418,9 @@ The 2,787-record P1 duplicate repair has been applied on PR #84's branch, with a
 Post-apply gates passed: 6/6 arithmetic repair tests, 5/5 grammar tests, P1 strict validator (12,800 questions), and strict all-scope validator (19,200 questions across 240 files). A grammar pass corrected 163 singular/plural prompt issues in 38 files. The P1 changes are draft content in an unmerged PR; they are not yet in main or published to students.
 
 P6 remains unreconciled: 6,400 legacy questions across 80 files in eight legacy topics; all eight canonical folders are absent. Preserve legacy content; create/reconcile canonical folders and compare IDs, prompts, answers, aliases, options, hints, worked solutions, difficulty and purpose before any archive or publication.
+
+### P6 Standard runtime publication verified — 29 December 2026
+
+The generated public runtime file `server/data/generatedP6QuestionBank.public.json` contains 6,400 P6 Standard questions: eight canonical micro-topics with 800 questions each. Verification found 6,400 unique IDs, 6,400 unique normalized prompts, 6,400 published and active records, zero human-review flags, and zero quarantined records.
+
+The eight legacy source folders remain the generator input. `scripts/generate-p6-question-bank.ts` maps their legacy IDs to canonical `sg-math-p6-*` IDs when generating runtime records. The audit finding that canonical source folders are absent is a non-blocking organisation/migration debt; it does not mean P6 runtime questions are missing or unpublished. Preserve the source folders; no duplicate copies or archive operation is needed for student availability.
