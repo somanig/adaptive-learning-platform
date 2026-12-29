@@ -167,7 +167,7 @@ test('generated variants respect explicit numeric ceilings in the source difficu
     new Set([normalizeStudentFacingPrompt(question.prompt)]),
   );
   const checkedText = [variant.prompt, variant.workedSolution].join(' ');
-  const values = checkedText.match(/\\d+/g)?.map(Number) ?? [];
+  const values = checkedText.match(/\d+/g)?.map(Number) ?? [];
   assert.ok(values.length > 0);
   assert.ok(values.every((value) => value <= 5), 'all generated operands and results must respect the level ceiling');
 });
