@@ -182,9 +182,13 @@ test('1-2. repository retrieves student-safe published questions and enforces co
   assert.equal(p5f.items.length, 4);
   assert.ok(p5f.items.every((q) => q.cohort === 'P5_Foundation' && q.pathway === 'Foundation'));
 
-  const p6s = await repo.retrievePublishedQuestions({ level: 'P6', pathway: 'Standard', limit: 50 });
-  assert.equal(p6s.items.length, 4);
-  assert.ok(p6s.items.every((q) => q.objectiveId === 'p6s_algebra_intro'));
+  // P6 generated questions are intentionally server-only and delivered through the API/repository.
+  const serverRepo = new QuestionBankRepository({ env: TEST_ENV });
+  const p6s = await serverRepo.queryPublicQuestions({ cohort: 'P6_Standard', limit: 50 }, false);
+  assert.ok(p6s.items.length > 0);
+  assert.ok(p6s.items.length <= 50);
+  assert.ok(p6s.items.every((q) => q.cohort === 'P6_Standard' && q.level === 'P6' && q.pathway === 'Standard'));
+  assert.ok(p6s.items.every((q) => getObjectiveById(q.objectiveId)));
 });
 
 // 3. Objective & prerequisite filtering & 4. Learning purpose filtering
