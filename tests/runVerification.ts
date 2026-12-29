@@ -1439,7 +1439,7 @@ test('syllabus: all 68 new batch lessons meet the 15-point instructional package
   }
 });
 
-test('syllabus: ALL 94 curriculum objectives pass deterministic math checks on canonical answers', () => {
+test('syllabus: all curriculum objectives pass deterministic math checks on canonical answers', () => {
   for (const obj of CURRICULUM_OBJECTIVES) {
     const items = [
       ...obj.guidedItems,
