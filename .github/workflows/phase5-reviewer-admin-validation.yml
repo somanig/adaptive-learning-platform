@@ -8,6 +8,14 @@ on:
       - 'src/lib/questionBankAdmin.ts'
       - 'server/routes/questionBank.ts'
       - 'tests/phase5ReviewerWorkspace.test.ts'
+      - 'firestore.rules'
+      - 'server/lib/firebaseAdmin.ts'
+      - 'server/lib/env.ts'
+      - 'tests/firestoreRules.test.mjs'
+      - 'tests/phase21SecurityIsolation.test.ts'
+      - 'scripts/provision-bootstrap-admin.ts'
+      - '.env.example'
+      - 'docs/ADMIN_ROLE_PROVISIONING.md'
       - '.github/workflows/phase5-reviewer-admin-validation.yml'
   push:
     branches: [phase-5-reviewer-admin-workspace]
