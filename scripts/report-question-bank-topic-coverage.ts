@@ -12,21 +12,50 @@ const REQUIRED_PURPOSES = [
 ] as const;
 
 type RequiredPurpose = (typeof REQUIRED_PURPOSES)[number];
+const topicById = new Map(SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.map((topic) => [topic.id, topic]));
+const eligible = getServerStaticFallbackCorpus().publicRecords.filter(isQuestionEligibleForStudentDelivery);
+const questionIdsByTopic = new Map<string, Set<string>>();
+const questionIdsByBucket = new Map<string, Set<string>>();
+const unmappedQuestions: Array<{
+  questionId: string;
+  topic: string;
+  subtopic: string;
+  officialTopicId: string | null;
+}> = [];
 
-const corpus = getServerStaticFallbackCorpus();
-const eligible = corpus.publicRecords.filter(isQuestionEligibleForStudentDelivery);
+// One pass over the eligible corpus builds all topic and level/purpose counts.
+for (const question of eligible) {
+  const topicId = question.microTopicId ?? '';
+  if (!topicById.has(topicId)) {
+    unmappedQuestions.push({
+      questionId: question.questionId,
+      topic: question.topic,
+      subtopic: question.subtopic,
+      officialTopicId: question.officialTopicId ?? null,
+    });
+    continue;
+  }
+
+  const topicSet = questionIdsByTopic.get(topicId) ?? new Set<string>();
+  topicSet.add(question.questionId);
+  questionIdsByTopic.set(topicId, topicSet);
+
+  const purpose = question.purpose as RequiredPurpose;
+  if (!REQUIRED_PURPOSES.includes(purpose)) continue;
+  const bucketKey = [topicId, question.difficultyLevel, purpose].join('|');
+  const bucketSet = questionIdsByBucket.get(bucketKey) ?? new Set<string>();
+  bucketSet.add(question.questionId);
+  questionIdsByBucket.set(bucketKey, bucketSet);
+}
 
 const microTopics = SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.map((microTopic) => {
-  const questions = eligible.filter((question) => question.microTopicId === microTopic.id);
   const matrix = INTERNAL_DIFFICULTY_LEVELS.map((level) => {
     const purposes = Object.fromEntries(REQUIRED_PURPOSES.map((purpose) => {
-      const count = new Set(questions
-        .filter((question) => question.difficultyLevel === level && question.purpose === purpose)
-        .map((question) => question.questionId)).size;
+      const eligibleCount = questionIdsByBucket.get([microTopic.id, level, purpose].join('|'))?.size ?? 0;
       return [purpose, {
-        eligible: count,
+        eligible: eligibleCount,
         target: TARGET_PER_PURPOSE_PER_LEVEL,
-        remaining: Math.max(0, TARGET_PER_PURPOSE_PER_LEVEL - count),
+        remaining: Math.max(0, TARGET_PER_PURPOSE_PER_LEVEL - eligibleCount),
       }];
     })) as Record<RequiredPurpose, { eligible: number; target: number; remaining: number }>;
 
@@ -52,21 +81,12 @@ const microTopics = SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.map((microTopic) => {
     officialTopicId: microTopic.officialTopicId ?? null,
     officialSyllabusRef: microTopic.officialSyllabusRef ?? null,
     learningFocus: microTopic.learningFocus,
-    existingEligibleQuestions: questions.length,
+    existingEligibleQuestions: questionIdsByTopic.get(microTopic.id)?.size ?? 0,
     matrix,
     meetsMinimum: matrix.every((row) =>
       REQUIRED_PURPOSES.every((purpose) => row.purposes[purpose].eligible >= TARGET_PER_PURPOSE_PER_LEVEL)),
   };
 });
-
-const unmappedQuestions = eligible
-  .filter((question) => !question.microTopicId || !SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.some((topic) => topic.id === question.microTopicId))
-  .map((question) => ({
-    questionId: question.questionId,
-    topic: question.topic,
-    subtopic: question.subtopic,
-    officialTopicId: question.officialTopicId,
-  }));
 
 const summary = microTopics.reduce((acc, microTopic) => {
   acc.microTopics += 1;
@@ -80,6 +100,7 @@ const summary = microTopics.reduce((acc, microTopic) => {
 });
 
 console.log(JSON.stringify({
+  complexity: 'O(eligible questions + taxonomy topics × fixed difficulty/purpose matrix)',
   targetPerPurposePerInternalLevel: TARGET_PER_PURPOSE_PER_LEVEL,
   internalDifficultyLevels: 10,
   requiredPurposes: REQUIRED_PURPOSES,
@@ -91,6 +112,7 @@ console.log(JSON.stringify({
     enrichmentCandidates: SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.filter((topic) => topic.scope === 'enrichment_candidate').length,
   },
   totalTargetQuestions: SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.length * INTERNAL_DIFFICULTY_LEVELS.length * REQUIRED_PURPOSES.length * TARGET_PER_PURPOSE_PER_LEVEL,
+  eligibleCorpusQuestions: eligible.length,
   summary,
   unmappedQuestions,
   microTopics,
