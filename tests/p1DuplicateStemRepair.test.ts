@@ -95,3 +95,59 @@ test('deterministic P1 duplicate repair generates checked arithmetic variants fo
     evaluator: { canonicalAnswer: '5' },
   }), /The missing number is \d+, because \d+ − \d+ = \d+\./);
 });
+
+
+function choiceFixture(overrides: Partial<Fixture>): Fixture {
+  return fixture({
+    format: 'single_choice',
+    answer: 'a',
+    evaluator: { type: 'exact_choice', canonicalAnswer: 'a' },
+    options: [
+      { id: 'a', label: 'correct option' },
+      { id: 'b', label: 'wrong option one' },
+      { id: 'c', label: 'wrong option two' },
+    ],
+    ...overrides,
+  });
+}
+
+function verifyChoice(question: Fixture, expectedExpression: RegExp): void {
+  const variant = createP1DuplicateVariant(question, new Set([normalizeStudentFacingPrompt(question.prompt)]));
+  assert.notEqual(normalizeStudentFacingPrompt(variant.prompt), normalizeStudentFacingPrompt(question.prompt));
+  assert.equal(variant.answer, 'a');
+  assert.equal(variant.options?.length, 3);
+  assert.equal(new Set(variant.options?.map((option) => option.label)).size, 3);
+  assert.match(variant.workedSolution, expectedExpression);
+}
+
+test('single-choice P1 duplicate repairs rebuild correct options for all affected topics', () => {
+  verifyChoice(choiceFixture({
+    microTopicId: 'sg-math-p1-add-concept',
+    prompt: 'Use the picture: 2 objects are in one group and 1 in another. Which equation represents joining the groups?',
+    workedSolution: 'The two groups contain 2 and 1. The matching addition sentence is 2 + 1 = 3.',
+  }), /matching addition sentence is \d+ \+ \d+ = \d+\./);
+
+  verifyChoice(choiceFixture({
+    microTopicId: 'sg-math-p1-div-share',
+    prompt: 'There are 2 equal groups with 2 in each group. Which multiplication sentence checks that there are 4 objects altogether?',
+    workedSolution: '2 groups with 2 in each make 4: 2 × 2 = 4.',
+  }), /groups with \d+ in each make \d+: \d+ × \d+ = \d+\./);
+
+  verifyChoice(choiceFixture({
+    microTopicId: 'sg-math-p1-mult-groups',
+    prompt: 'The repeated addition is 3 + 3 + 3. Which multiplication sentence represents the same groups?',
+    workedSolution: '3 + 3 + 3 has 3 equal addends of 3. This is written as 3 × 3 = 9.',
+  }), /matching multiplication sentence is \d+ × \d+ = \d+\./);
+
+  verifyChoice(choiceFixture({
+    microTopicId: 'sg-math-p1-sub-concept',
+    prompt: 'Compare the two groups: Group A has 4 items and Group B has 1 item. Which statement is true?',
+    workedSolution: 'The larger group has 4 and the smaller has 1. The difference is 4 − 1 = 3.',
+  }), /Group A has \d+ and Group B has \d+\./);
+
+  verifyChoice(choiceFixture({
+    microTopicId: 'sg-math-p1-money',
+    prompt: 'Which coin combination at the classroom shop makes 50 cents?',
+    workedSolution: 'The values in the correct set add to 50 cents: 5¢ + 5¢ + 20¢ + 20¢.',
+  }), /values in the correct set add to \d+ cents:/);
+});
