@@ -24,6 +24,7 @@ export default defineConfig({
         PORT: '3000',
         FIREBASE_USE_ADC: 'false',
         GEMINI_USE_MOCK: 'true',
+        VITE_E2E_ALLOW_ANONYMOUS_EVALUATION: 'true',
       },
     },
     {
