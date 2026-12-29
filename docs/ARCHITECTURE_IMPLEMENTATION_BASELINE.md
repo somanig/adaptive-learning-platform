@@ -172,3 +172,7 @@ The GitHub snapshot currently differs materially from the separate Google AI Stu
 ## 2026-12-29: verified administrator provisioning
 
 PR #75 merged as `a12029082243d86c82535902640ed18ce53083e5` after exact-head Cloud CI and Phase 5 reviewer/admin validation passed. Administrator status now requires a verified identity and a server-provisioned `admins/{uid}` marker; email matching and `userRoles/{uid}.role=admin` cannot grant admin privileges. The first marker has a guarded staging-only provisioning script. No live marker was created and no Firestore rules were deployed.
+
+## 2026-12-29: all-scope draft validation defect — duplicate P1 stems
+
+The first all-scope run over the 240 tracked draft files failed closed with `QUESTION_DRAFT_DUPLICATE_STUDENT_STEMS`: 2,787 duplicate or empty learner-facing prompts. Inspection of `sg-math-p1-add-concept` levels 2 and 3 confirmed true duplicate content: the same number-line prompt, answer, worked solution and L0–L3 hints were repeated with only the difficulty metadata/vector changed. This is a content-quality defect, not a validator false positive. The duplicate-stem guard remains strict; no prompts are being relabelled as unique, no records are being deleted, and no draft is being published. A read-only diagnostic report has been added to classify duplicates by microtopic, level pair and purpose before any deterministic content repair is attempted. P1 draft publication and production-readiness certification remain blocked until this is resolved and revalidated.
