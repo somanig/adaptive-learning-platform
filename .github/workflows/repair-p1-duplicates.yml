@@ -27,6 +27,23 @@ jobs:
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
       - name: Test each P1 arithmetic variant template
-        run: bunx tsx --test tests/p1DuplicateStemRepair.test.ts
+        shell: bash
+        run: |
+          set -o pipefail
+          bunx tsx --test tests/p1DuplicateStemRepair.test.ts 2>&1 | tee p1-repair-tests.log
       - name: Dry-run full P1 duplicate repair without writing files
-        run: bun run question-bank:repair-p1-duplicates:dry-run
+        if: always()
+        shell: bash
+        run: |
+          set -o pipefail
+          bun run question-bank:repair-p1-duplicates:dry-run 2>&1 | tee p1-repair-dry-run.log
+      - name: Preserve preflight diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p1-duplicate-repair-diagnostics
+          path: |
+            p1-repair-tests.log
+            p1-repair-dry-run.log
+          if-no-files-found: warn
+          retention-days: 7
