@@ -210,6 +210,11 @@ test('1. client and server catalogs share 94 source objectives plus 8 generated 
 // 2. Client source tree has zero imports of server/ and zero confidential static files
 test('2. client src/ contains zero confidential static files and zero server imports', () => {
   const srcFiles = collectAllFiles(path.resolve('src'));
+  assert.equal(fs.existsSync(path.resolve('src/data/generatedP6QuestionBank.ts')), false, 'Large generated P6 question bank must not be emitted under src/');
+  for (const sourceFile of srcFiles) {
+    const source = fs.readFileSync(sourceFile, 'utf8');
+    assert.equal(source.includes('generatedP6QuestionBank'), false, `Client source imports a generated P6 question bank: ${path.relative(process.cwd(), sourceFile)}`);
+  }
   const relFiles = srcFiles.map((f) => path.relative(process.cwd(), f).replace(/\\/g, '/'));
 
   for (const forbiddenSrcPath of [
