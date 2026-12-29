@@ -40,7 +40,7 @@ The generated P6 public and confidential runtime banks are committed as server-o
 
 - Student delivery uses a server-filtered public projection and fail-closed eligibility.
 - Answer evaluation is authoritative and server-side; the browser does not receive canonical answers, accepted equivalents, evaluator specs, correctness flags or L4 material.
-- The generated 6,400-question P6 Standard public bank and its confidential evaluator bank are stored as server-side JSON under `server/data/`; the client bundle and student HTTP responses are tested not to contain confidential fields. **However, the repository is public and the confidential JSON plus authoring drafts are downloadable from GitHub. This is a release-blocking assessment-integrity issue; 'server-only' currently means not shipped to the browser, not private from repository readers.**
+- The generated 6,400-question P6 Standard public bank and its confidential evaluator bank are stored as server-side JSON under `server/data/`; the client bundle and student HTTP responses are tested not to contain confidential fields. **The repository is intentionally public as part of the open-source direction. The question/evaluator files are therefore inspectable by repository readers and are not confidential. 'Server-only' means not shipped to the browser/student API, not private from repository readers. The product must not rely on answer secrecy for high-stakes assessment.**
 - The P6 runtime generation workflow validates P5/P6 drafts and commits generated server JSON when the P6 generator or P6 draft inputs change.
 - See [Question Bank Runtime Layout](docs/QUESTION_BANK_RUNTIME_LAYOUT.md) for the measured browser bundle reduction and isolation checks.
 
@@ -50,7 +50,7 @@ This repository snapshot is **not production-ready**. Before any real learner da
 
 1. Complete the P6 release scope: 14 Standard and 9 Foundation official micro-topics. The current runtime covers only 8 Standard topics (6,400 questions); 6 Standard topics and all 9 Foundation topics remain unbuilt.
 2. Restore exact authored internal difficulty levels 1–10 in server-side runtime records and test adaptive selection; keep student-facing labels limited to Basic / Medium / Expert.
-3. Contain the public-repository exposure of answer/evaluator material. Move confidential content and authoring drafts to a private data source and address historical public commits; deleting the latest files alone is insufficient.
+3. Verify the student-delivery boundary against actual built browser assets and HTTP responses; keep canonical answers/evaluator specifications server-side at runtime. Public source availability is an accepted open-source trade-off, not a confidentiality promise.
 4. Provision isolated staging Firebase, migrate public/confidential question records, and verify identity, role/guardian ownership, real persistence, account switching and session recovery.
 5. Select and deploy a reproducible HTTPS staging host with health/readiness checks, monitoring, rate limits, backup/restore and rollback.
 6. Complete consent/privacy, retention/deletion, safeguarding, accessibility, incident response and cost controls before real learner data.
@@ -60,6 +60,6 @@ This repository snapshot is **not production-ready**. Before any real learner da
 
 Main commit `f85eeef0b0567ffb2b943ed0ea81c7ef9864b52b` passed Cloud CI run `52503479144` (#1302): typecheck, 78 application verification checks, production frontend/server build, all TypeScript node:test suites, 15/15 Chromium Playwright desktop/mobile tests and 9/9 Firestore Rules emulator tests. The P5/P6 authoring validator checked 80 files / 6,400 P6 questions. PR #84 repaired 2,787 P1 repeated prompts across 861 groups; targeted tests and strict all-scope validation passed before merge. These checks do not certify live Firebase, hosting or production data controls.
 
-The generator maps eight legacy P6 Standard source folders to canonical runtime micro-topic IDs; this source-layout mapping is non-blocking for current delivery. P6 coverage remains incomplete: 8/14 Standard and 0/9 Foundation micro-topics. The current generator discards exact source 1–10 difficulty level metadata. See [P6 Production Readiness Audit](docs/P6_PRODUCTION_READINESS_AUDIT_2026-12-29.md) for the current NO-GO blockers.
+The generator maps eight legacy P6 Standard source folders to canonical runtime micro-topic IDs; this source-layout mapping is non-blocking for current delivery. P6 coverage remains incomplete: 8/14 Standard and 0/9 Foundation micro-topics. The current generator change in PR #85 preserves exact source 1–10 difficulty level metadata server-side and strips it from student DTOs. See [P6 Production Readiness Audit](docs/P6_PRODUCTION_READINESS_AUDIT_2026-12-29.md) for the current NO-GO blockers.
 
 No production Firestore writes, rules deployments or production hosting deployments are performed by the development workflow.
