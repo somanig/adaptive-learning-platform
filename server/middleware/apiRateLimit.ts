@@ -32,7 +32,7 @@ export function createApiRateLimiter(options: ApiRateLimitOptions = {}): Request
       nextSweep = time + windowMs;
     }
     const sensitive = req.method === 'POST' && (
-      path === '/question-bank/evaluate' || path === '/question-bank/draft/generate' ||
+      path === '/question-bank/select-p6' || path === '/question-bank/evaluate' || path === '/question-bank/draft/generate' ||
       /^\/question-bank\/generation-jobs\/[^/]+\/process$/.test(path)
     );
     const key = (sensitive ? 'sensitive:' : 'general:') + (req.ip ?? req.socket.remoteAddress ?? 'unknown');

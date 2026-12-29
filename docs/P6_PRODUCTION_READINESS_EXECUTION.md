@@ -177,3 +177,21 @@ a complete level/purpose distribution or has invalid public/private pairing.
 A coverage pass alone does not establish mathematical correctness, staging
 readiness or approval for real learner data. Existing runtime coverage remains
 8 Standard topics and zero Foundation topics until new validated banks are built.
+
+## Server-calibrated P6 selection
+
+P6 practice now requests a server-selected question using the authored private
+1–10 difficulty level. When no specific level is supplied, the three broad
+bands target levels 2, 5 and 9. Selection respects objective, pathway, purpose,
+exposure and variety, and checks that the chosen record remains eligible in
+the active store. Numeric calibration and answer keys are not sent to students.
+
+The calibration index currently covers the checked-in P6 corpus. Additional
+Firestore-only questions require a server-side index before they can be selected.
+Answer checking requires a signed-in, verified student and sends the identity
+token to the server. Synthetic browser tests may use the staging-only fixture
+flag. The server still requires authentication.
+
+This change does not complete the remaining 15 microtopics, verified guardian
+relationships, staging security and operations evidence, or the production
+release review. P6 remains **NO-GO** for real learner data.

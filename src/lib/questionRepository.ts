@@ -84,6 +84,8 @@ export interface ContextSelectionParams {
   allowPurposeFallback?: boolean;
   progress?: ObjectiveProgressRecord;
   preferredDifficultyBand?: DifficultyBand;
+  /** Internal selection target, never rendered in the student question. */
+  preferredDifficultyLevel?: number;
   exposedQuestionIds?: string[];
   recentVariantFamilies?: string[];
   recentFormats?: QuestionFormat[];
@@ -136,6 +138,11 @@ export interface StudentAnswerEvaluationOutput {
 }
 
 export interface QuestionBankClientAdapter {
+  selectCalibratedP6?(params: {
+    objectiveId: string; level: GradeLevel; pathway: Pathway; purpose?: QuestionPurpose;
+    targetLevel: number; exposedQuestionIds: string[]; recentVariantFamilies: string[];
+    recentFormats: QuestionFormat[]; allowPurposeFallback: boolean;
+  }): Promise<{ question: PublicQuestionRecord; source: 'firestore' | 'injected_store' | 'static_fallback' } | null>;
   queryPublic(
     filter: QuestionBankQueryFilter,
   ): Promise<PaginatedQuestionBankResult<PublicQuestionRecord>>;
@@ -997,7 +1004,31 @@ export class QuestionRepository {
     for (const page of pages) {
       for (const question of page.items) merged.set(question.questionId, question);
     }
-    return selectFromEligiblePool([...merged.values()], params);
+    const selection = selectFromEligiblePool([...merged.values()], params);
+    if (params.level !== 'P6' || !this.options.adapter?.selectCalibratedP6) return selection;
+    const band = params.preferredDifficultyBand ?? inferTargetDifficultyBand(params.progress);
+    const requestedLevel = params.preferredDifficultyLevel;
+    const targetLevel = Number.isInteger(requestedLevel) && requestedLevel! >= 1 && requestedLevel! <= 10
+      ? requestedLevel! : band === 'foundational' ? 2 : band === 'standard' ? 5 : 9;
+    const calibrated = await this.options.adapter.selectCalibratedP6({
+      objectiveId: params.objectiveId, level: params.level, pathway: params.pathway,
+      purpose: params.desiredPurpose, targetLevel,
+      exposedQuestionIds: (params.exposedQuestionIds ?? []).slice(-100),
+      recentVariantFamilies: (params.recentVariantFamilies ?? []).slice(-100),
+      recentFormats: (params.recentFormats ?? []).slice(-100),
+      allowPurposeFallback: Boolean(params.allowPurposeFallback),
+    });
+    if (!calibrated || !isQuestionEligibleForStudentDelivery(calibrated.question) ||
+        calibrated.question.objectiveId !== params.objectiveId || calibrated.question.level !== params.level ||
+        calibrated.question.pathway !== params.pathway ||
+        (params.desiredPurpose && !params.allowPurposeFallback && calibrated.question.purpose !== params.desiredPurpose)) {
+      return { ...selection, question: null, usedFallbackPurpose: false, insufficientPoolReason: 'No calibrated question is currently available.' };
+    }
+    return {
+      ...selection,
+      question: toStudentDeliveredQuestion(calibrated.question, calibrated.source),
+      usedFallbackPurpose: Boolean(params.desiredPurpose && calibrated.question.purpose !== params.desiredPurpose),
+    };
   }
 
   public selectDiagnosticQuestionsSync(
