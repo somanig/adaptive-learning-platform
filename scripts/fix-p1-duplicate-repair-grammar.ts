@@ -135,10 +135,12 @@ export function repairP1AuditGrammar(apply: boolean): {
     }
   }
 
-  report.summary.grammarPromptsCorrected = promptsCorrected;
-  report.summary.grammarFilesChanged = changedFiles.length;
+  if (promptsCorrected > 0) {
+    report.summary.grammarPromptsCorrected = promptsCorrected;
+    report.summary.grammarFilesChanged = changedFiles.length;
+  }
 
-  if (apply) {
+  if (apply && promptsCorrected > 0) {
     for (const relativePath of changedFiles) {
       const file = join(process.cwd(), relativePath);
       const batch = batches.get(relativePath);
