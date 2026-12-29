@@ -121,8 +121,4 @@ jobs:
       - name: Audit legacy P6 drafts against canonical folders (read-only)
         run: bunx tsx scripts/audit-legacy-p6-drafts.ts
 
-      - name: Report question-bank topic coverage
-        run: bunx tsx scripts/report-question-bank-topic-coverage.ts
 
-      - name: Audit legacy P6 drafts against canonical folders (read-only)
-        run: bunx tsx scripts/audit-legacy-p6-drafts.ts
