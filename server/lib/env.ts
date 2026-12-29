@@ -90,8 +90,9 @@ export function loadServerEnv(source: Record<string, string | undefined> = proce
   if (appUrlRaw && appUrlRaw !== 'MY_APP_URL') {
     try {
       const u = new URL(appUrlRaw);
-      if (u.protocol === 'https:' || u.protocol === 'http:') {
-        appUrl = u.origin;
+      const allowedProductionProtocol = nodeEnv !== 'production' || u.protocol === 'https:';
+      if (u.protocol === 'https:' || (nodeEnv !== 'production' && u.protocol === 'http:')) {
+        if (allowedProductionProtocol) appUrl = u.origin;
       }
     } catch {
       appUrl = null;
@@ -100,7 +101,7 @@ export function loadServerEnv(source: Record<string, string | undefined> = proce
 
   const bootstrapAdminEmailRaw = (source.BOOTSTRAP_ADMIN_EMAIL ?? '').trim().toLowerCase();
   if (nodeEnv === 'production') {
-    if (!appUrl) throw new Error('APP_URL must be a valid http(s) origin in production.');
+    if (!appUrl) throw new Error('APP_URL must be a valid HTTPS origin in production.');
     if (!(source.FIREBASE_PROJECT_ID ?? '').trim()) {
       throw new Error('FIREBASE_PROJECT_ID must be explicitly configured in production.');
     }
