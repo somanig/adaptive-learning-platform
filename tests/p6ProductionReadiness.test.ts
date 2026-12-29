@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import http from 'node:http';
+import { resolve } from 'node:path';
 import { test } from 'node:test';
 import type { ConfidentialQuestionRecord, PublicQuestionRecord } from '../src/types/questionBank';
 import { normalizeStudentFacingPrompt } from '../src/lib/questionBankPrompt';
@@ -105,7 +106,7 @@ test('P6 public HTTP delivery omits answer keys and exact internal difficulty', 
     assert.equal(delivered.pathway, 'Standard');
     assert.equal(delivered.difficultyLevel, undefined);
     assert.equal(delivered.internalDifficultyLevel, undefined);
-    assert.ok(['Basic', 'Medium', 'Expert'].includes(String(delivered.studentDifficultyBand)));
+    assert.ok(['foundational', 'standard', 'stretch'].includes(String(delivered.difficultyBand)));
 
     const serialized = JSON.stringify(delivered);
     for (const key of [
@@ -129,11 +130,11 @@ test('P6 public HTTP delivery omits answer keys and exact internal difficulty', 
 });
 
 test('generated P6 question-bank records are absent from production browser assets', () => {
-  const assetsDirectory = new URL('../dist/assets/', import.meta.url);
+  const assetsDirectory = resolve(process.cwd(), 'dist', 'assets');
   const assetNames = readdirSync(assetsDirectory).filter((name) => name.endsWith('.js') || name.endsWith('.css'));
   assert.ok(assetNames.length > 0, 'Production build assets must exist before this audit runs');
   const browserAssets = assetNames
-    .map((name) => readFileSync(new URL(name, assetsDirectory), 'utf8'))
+    .map((name) => readFileSync(resolve(assetsDirectory, name), 'utf8'))
     .join('');
 
   const sample = publicRecords[0];
