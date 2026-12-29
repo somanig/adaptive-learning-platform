@@ -671,7 +671,8 @@ function moneyChoiceCandidates(question: DraftQuestion): Variant[] {
       (n: number) => 'Select the set of notes whose values total $' + n + '.',
       (n: number) => 'A wallet contains notes. Which set is worth $' + n + '?',
       (n: number) => 'Find the note combination that totals $' + n + '.',
-      (n: number) => 'Which group of notes gives exactly ;
+      (n: number) => 'Which group of notes gives exactly ' + '$' + n + '?',
+    ];
   const format = (values: number[]) => dollars
     ? values.map((value) => '$' + value).join(' + ')
     : values.map((value) => value + '¢').join(' + ');
