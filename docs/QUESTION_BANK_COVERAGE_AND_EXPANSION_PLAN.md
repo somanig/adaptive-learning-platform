@@ -353,3 +353,12 @@ Typecheck and the 58 application verification checks passed in the last complete
 ### Release-scope clarification
 
 The CI draft validator now runs with `--scope=p5-p6`, so the release gate covers P5/P6 banks rather than unrelated P1 authoring material. The explicit `question-bank:validate-all-drafts` command remains available for the wider repository audit. Existing P1 draft banks are not part of this P6 publication and have not passed the all-drafts audit; they remain unpublished. The current P6 Standard release contains eight topic banks (6,400 questions). P5 question-bank authoring is not yet represented in this branch and remains a separate next phase; P6 totals must not be presented as P5/P6 combined coverage.
+
+
+### 29 December 2026 — P1 duplicate repair remains blocked
+
+PR #84 adds a deterministic repair approach for the 2,787 repeated P1 records across 861 normalized-prompt groups. During code review, the broad difficulty-level candidate buckets were found capable of generating values above a source batch's explicit calibration ceiling. The script now filters candidates against numeric ceilings extracted from each question's `difficultyCalibrationNote`, including worked solutions and single-choice options, and has a targeted regression test. This is **implemented, not yet verified**.
+
+The exact-head P1 preflight and Cloud CI runs #29 and #1250 failed before any runner step executed (`runner_id=0`, empty step lists, no artifacts; job-log downloads return `BlobNotFound`). Retrying did not provision a runner. Therefore these runs provide no evidence that the new tests, full-corpus dry-run, browser suite, emulator tests or global validator executed. Restore Actions runner availability before claiming verification.
+
+No P1 question JSON has been modified. Keep the duplicate guard strict; do not apply or merge until the full dry-run proposes exactly the expected repair count, all generated content and metadata are validated, and the independent all-scope validator passes.
