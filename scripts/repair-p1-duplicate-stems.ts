@@ -916,7 +916,10 @@ export function createP1DuplicateVariant(
     }
     return { prompt, answer: candidate.answer, workedSolution: candidate.workedSolution, options: candidate.options };
   }
-  throw new Error('Could not find a unique mathematically valid variant for ' + question.questionId + ' (' + candidates.length + ' candidates after calibration filtering; all normalized prompts already used).');
+  const normalizedCandidates = candidates.map((candidate) => normalizeStudentFacingPrompt(candidate.prompt ?? ''));
+  const uniqueCandidateCount = new Set(normalizedCandidates).size;
+  const alreadyUsedCount = normalizedCandidates.filter((prompt) => usedNormalizedPrompts.has(prompt)).length;
+  throw new Error('Could not find a unique mathematically valid variant for ' + question.questionId + ' (' + candidates.length + ' candidates, ' + uniqueCandidateCount + ' unique normalized prompts, ' + alreadyUsedCount + ' already used; sample=' + normalizedCandidates.slice(0, 3).join(' || ') + ').');
 }
 function auditFields(question: DraftQuestion) {
   return {
