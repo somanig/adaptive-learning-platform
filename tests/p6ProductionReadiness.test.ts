@@ -30,16 +30,17 @@ test('P6 runtime preserves all ten authored difficulty levels per Standard topic
     assert.equal(record.cohort, 'P6_Standard');
     assert.equal(record.level, 'P6');
     assert.equal(record.pathway, 'Standard');
-    assert.ok(Number.isInteger(record.difficultyLevel));
-    assert.ok((record.difficultyLevel ?? 0) >= 1 && (record.difficultyLevel ?? 0) <= 10);
+    assert.equal(record.difficultyLevel, undefined, 'Numeric internal difficulty must not be present in student-safe public records.');
 
     const privateRecord = privateById.get(record.questionId);
     assert.ok(privateRecord, `Missing confidential evaluator: ${record.questionId}`);
-    assert.equal(privateRecord.internalDifficultyLevel, record.difficultyLevel);
+    const internalLevel = privateRecord.internalDifficultyLevel;
+    assert.ok(Number.isInteger(internalLevel));
+    assert.ok((internalLevel ?? 0) >= 1 && (internalLevel ?? 0) <= 10);
 
     const topic = record.microTopicId ?? 'missing-topic';
     topicCounts.set(topic, (topicCounts.get(topic) ?? 0) + 1);
-    const cell = `${topic}|L${record.difficultyLevel}|${record.purpose}`;
+    const cell = `${topic}|L${internalLevel}|${record.purpose}`;
     byTopicLevelPurpose.set(cell, (byTopicLevelPurpose.get(cell) ?? 0) + 1);
 
     const prompt = normalizeStudentFacingPrompt(record.stem);
