@@ -2,8 +2,8 @@
 
 **Project:** Making Working Apps — Adaptive Learning Platform  
 **Document:** Master Development Roadmap  
-**Version:** 1.8  
-**Date:** 29 December 2026  
+**Version:** 1.9  
+**Date:** 30 December 2026  
 **Status:** Working execution baseline — v0.1.0-alpha.1 source pre-release published; Cloudflare Workers/D1 P6 deployment is live; full P6 production-readiness gates remain open  
 **Controlling reference:** Workspace 00 remains the master product authority. Specialist workspaces retain their domain authority. This roadmap coordinates implementation; it does not replace, merge, rename, or supersede any workspace specification.
 
