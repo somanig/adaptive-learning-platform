@@ -395,3 +395,7 @@ P6 has 6,400 authoring-format drafts across eight of 23 official microtopics; 15
 9. Produce a controlled test environment and adult-led test instructions. No invitation or public registration link exists yet.
 
 Use synthetic learner fixtures only until all gates are passed. Do not enter real child data, do not deploy production Firestore rules, and do not describe the app as MOE-approved or production-ready.
+
+## 2026-12-29: administrator provisioning hardening
+
+Administrator status is now derived only from a verified account with a server-provisioned `admins/{uid}` marker. A matching email address, browser setting, or `userRoles/{uid}` document alone cannot grant administrator privileges. The one-time staging bootstrap script requires an explicit staging target, a distinct production project ID, and an affirmative provisioning flag; it is not run by CI and must never be pointed at production. Existing live Firestore markers and deployed rules remain unverified until checked against an isolated staging project. No rules deployment or live Firestore write was performed.
