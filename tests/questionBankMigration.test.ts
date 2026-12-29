@@ -231,7 +231,7 @@ async function run(): Promise<void> {
       confidentialCount: 444,
       versionCount: 444,
       validationCount: 444,
-      workedExamplesCount: 94,
+      workedExamplesCount: CURRICULUM_OBJECTIVES.length,
       migrationsCount: 2,
     });
   });
