@@ -239,9 +239,9 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           SELECT q.id,?,?,?,?,?,? FROM questions q JOIN topics t ON t.id=q.topic_id
           WHERE q.id=? AND t.id=? AND q.digest=t.digest AND t.digest=?
           AND EXISTS(SELECT 1 FROM users WHERE uid=? AND enabled=1 AND role IN ('reviewer','admin'))
-          ON CONFLICT(question_id,dimension) DO UPDATE SET digest=excluded.digest,uid=excluded.uid,
+          ON CONFLICT(question_id,dimension,uid) DO UPDATE SET digest=excluded.digest,
           decision=excluded.decision,note=excluded.note,updated_at=excluded.updated_at
-          WHERE reviews.uid=excluded.uid OR reviews.digest<>excluded.digest RETURNING question_id`)
+          WHERE reviews.digest<>excluded.digest OR reviews.uid=excluded.uid RETURNING question_id`)
           .bind(body.dimension,body.digest,user.uid,body.decision,body.note.trim(),new Date().toISOString(),qid,topic,body.digest,user.uid)
           .first();
         if (!saved) return fail(409, 'Review belongs to another reviewer or content changed.');
@@ -266,8 +266,19 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           WHERE id=? AND digest=? AND EXISTS(SELECT 1 FROM users WHERE uid=? AND enabled=1 AND role='admin')
           AND question_count=(SELECT count(*) FROM questions q WHERE q.topic_id=topics.id AND q.digest=topics.digest AND q.valid=1)
           AND NOT EXISTS(SELECT 1 FROM questions q WHERE q.topic_id=topics.id AND q.digest=topics.digest AND
-            ((SELECT count(*) FROM reviews r WHERE r.question_id=q.id AND r.digest=topics.digest AND r.decision='approve')<>3 OR
-             (SELECT count(DISTINCT uid) FROM reviews r WHERE r.question_id=q.id AND r.digest=topics.digest AND r.decision='approve')<2))
+            EXISTS(
+              SELECT 1 FROM (
+                SELECT 'curriculum' AS dimension UNION ALL
+                SELECT 'mathematics' UNION ALL
+                SELECT 'hintSafety'
+              ) required
+              WHERE (SELECT count(DISTINCT r.uid) FROM reviews r
+                WHERE r.question_id=q.id AND r.digest=topics.digest
+                  AND r.dimension=required.dimension AND r.decision='approve') < 2
+            ))
+          AND NOT EXISTS(SELECT 1 FROM reviews r JOIN questions q ON q.id=r.question_id
+            WHERE q.topic_id=topics.id AND q.digest=topics.digest
+              AND r.digest=topics.digest AND r.decision='changes_requested')
           RETURNING id`).bind(user.uid,now,topic,body.digest,user.uid).first();
         if (!released) return fail(409, 'All questions need valid independent reviews for this revision.');
         return json({ released: true });
