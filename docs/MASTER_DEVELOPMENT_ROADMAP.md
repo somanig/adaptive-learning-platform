@@ -695,3 +695,16 @@ These changes are still in PR #84 and are not on main. They remain draft authori
 ### P6 runtime status clarification — 29 December 2026
 
 P6 Standard runtime publication is verified on main: 6,400 public questions, 800 per canonical topic across eight topics; all 6,400 IDs and prompts unique; all published and active; none quarantined or awaiting human review. The P6 generator maps legacy `p6-*` / `p6s-*` source-folder aliases to canonical topic IDs before producing runtime JSON. The separate audit's missing canonical source folders are a non-blocking source-layout debt, not a student-availability blocker. Keep legacy source files intact; defer any folder reorganisation until a separate migration has exact parity evidence.
+
+### P5 question bank is the next build priority — 29 December 2026
+
+Correction: the CI scope labelled P5–P6 validated 80 files / 6,400 questions, but the repository contains no P5 question-bank JSON files; those 80 files were P6 only. Do not report P5 question-bank coverage as complete.
+
+Current P5 seed state:
+- Standard: 8 lesson objectives / 32 question seeds (2 guided, 1 independent, 1 transfer per lesson).
+- Foundation: 14 lesson objectives / 56 question seeds (same purpose split).
+- No retention seed questions.
+- Catalog: 16 official Standard micro-topics plus one textbook-supported extension; 17 Foundation micro-topics. Six Standard and three Foundation topics are not represented in the current lesson batches.
+- No P5 question-bank JSON or P5 public runtime bank exists.
+
+Next: fill the six missing Standard and three missing Foundation lesson areas, then generate and validate P5 question-bank records across the approved 10–20 questions per topic per difficulty level target. Preserve Standard/Foundation separation, four purpose coverage, answer/evaluator consistency, and student-safe hint ladders.
