@@ -1,7 +1,7 @@
 # P6 Production Readiness — Execution Tracker
 
 **Date:** 29 December 2026 (SGT)  
-**Status:** Active release workstream — **NO-GO for production**  
+**Status:** v0.1.0-alpha.1 source pre-release published; **NO-GO for hosted production / real learner data**  
 **Priority:** P6 Standard and P6 Foundation only; P5 expansion paused  
 **Target:** Safe, reliable P6 learning experience on a selected, isolated hosting platform  
 **Controlling references:** Workspace 00 master requirements; Workspace 01 architecture decisions; Workspaces 02–10 in their respective domains; October 2025 MOE Primary Mathematics syllabus.
@@ -12,17 +12,28 @@ Do not describe P6 as production-ready until every P0 gate has implementation ev
 
 ## Verified baseline — 29 December 2026
 
-- Main branch HEAD: `714d91435e458af48ec7ec844bd84436aa6fab10`.
+- Main branch HEAD: `5883e1e8c1ccb84abcab514a2cc7fa1c4955dede`.
+- Public GitHub pre-release published and verified: [v0.1.0-alpha.1 — P6 Technical Preview](https://github.com/somanig/adaptive-learning-platform/releases/tag/v0.1.0-alpha.1). Tag points to the verified main commit above; release ID `502354632`.
+- Release-preparation PR #88 merged after exact-head Cloud CI #1322 passed; merge-commit Cloud CI #1323 passed on the release commit: [Cloud CI #1323](https://github.com/somanig/adaptive-learning-platform/actions/runs/52519906923).
+- PR #87 HTTPS/readiness hardening merged; main Cloud CI #1321 passed on its merge commit: [Cloud CI #1321](https://github.com/somanig/adaptive-learning-platform/actions/runs/52518976903).
+- PR #86 release runbook/tracker merged; main Cloud CI #1319 passed: [Cloud CI #1319](https://github.com/somanig/adaptive-learning-platform/actions/runs/52517454070).
 - Main Cloud CI run #1314 / run ID `52515617560` completed **successfully** on that exact commit: [Cloud CI #1314](https://github.com/somanig/adaptive-learning-platform/actions/runs/52515617560).
 - All 21 substantive CI steps completed successfully, including locked dependency installation, P6 artifact regeneration and clean-diff verification, typecheck, application verification, frontend/server production build, all TypeScript node:test suites, Playwright runner verification, Chromium installation, desktop/mobile browser smoke tests, Firestore Rules Emulator tests, legacy P6 audit, and P5/P6 draft-batch validation.
 - Dedicated P6 generation workflow run #4 / ID `52515617608` also completed successfully on the same commit.
-- There are no open pull requests at this checkpoint. GitHub currently reports `main` as **unprotected** (branch protection disabled). No GitHub Release is published.
-- The implementation is React/Vite/TypeScript with an Express/Node server and Firebase Authentication/Firestore integration. The historical WS01 approved baseline was Cloudflare Pages/Workers + Hono + Supabase. The repository's Firebase direction is the current working implementation, but a formal versioned WS01 architecture addendum and production hosting decision are still open.
+- The source-only alpha is published; this does not imply a hosted deployment or production approval. Branch protection was previously found disabled and must be enabled before a stable production release; current protection state is not re-verified by this release operation.
+- The implementation is React/Vite/TypeScript with an Express/Node server and Firebase Authentication/Firestore integration. The historical WS01 approved baseline was Cloudflare Pages/Workers + Hono + Supabase. The repository's Firebase direction is the current working implementation, ADR 0001 now formally accepts Firebase/Express as the alpha and controlled-pilot implementation baseline. Cloud Run in Singapore is the preferred hosting candidate, but deployment is deferred under the strict no-billing constraint; see `docs/ARCHITECTURE_DECISIONS.md`.
 - P6 runtime currently contains 6,400 P6 Standard questions across eight microtopics; there is no generated P6 Foundation runtime bank.
 - Current P6 scope map: 14 Standard + 9 Foundation official-syllabus-aligned microtopics (23 total). Eight Standard microtopics have 800 runtime records each; six Standard and all nine Foundation microtopics remain unbuilt.
 - PR #85 is merged. It preserves exact authored internal difficulty 1–10 in server-side evaluator metadata, strips internal difficulty/evaluator fields from student DTOs, adds runtime count/uniqueness checks, and verifies generated artifacts remain committed and clean after regeneration.
 - The repository is public by product-owner decision. Question/evaluator source content is therefore inspectable and is not confidential. Do not rely on source secrecy for high-stakes assessment; continue to enforce the runtime browser/HTTP delivery boundary.
 - Firestore emulator tests are not evidence of live staging rules, live persistence, guardian access, backups, or production deployment.
+
+## Release classification
+
+- **Published:** v0.1.0-alpha.1, public source-only technical preview.
+- **Not published/deployed:** no hosted staging or production service, no production Firestore rules deployment, no live migration, and no real learner-data writes.
+- **Allowed use:** developer review and adult-led evaluation with synthetic data only.
+- **Production decision:** NO-GO until every P0/P1 gate below is satisfied and staging evidence exists.
 
 ## P0 — required before controlled P6 pilot with real learner data
 
