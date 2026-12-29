@@ -267,7 +267,7 @@ test('3. built client bundle (dist/) excludes all question-bank answers, isCorre
   assert.equal(mapFiles.length, 0, 'Production dist/ must not expose .map source maps');
 
   const combinedBundle = jsFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
-  for (const question of generatedP6PublicQuestions) {
+  for (const question of getGeneratedP6PublicQuestionRecords()) {
     assert.equal(combinedBundle.includes(question.questionId), false, `Server-only P6 question ${question.questionId} leaked into dist/`);
   }
 
