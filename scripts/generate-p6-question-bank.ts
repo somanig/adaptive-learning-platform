@@ -301,6 +301,25 @@ for (const [topicId, topicBatches] of batches) {
 }
 if (objectives.length !== 8) throw new Error(`Expected 8 P6 Standard micro-topics; found ${objectives.length}`);
 if (publicRecords.length !== 6400) throw new Error(`P6 Standard publication gate withheld ${6400 - publicRecords.length} of 6400 questions; see blockedDetails in the generator report.`);
+if (privateRecords.length !== publicRecords.length) throw new Error('P6 public/confidential record counts do not match.');
+const publicIds = new Set(publicRecords.map((record) => record.questionId));
+const privateIds = new Set(privateRecords.map((record) => record.questionId));
+if (publicIds.size !== 6400 || privateIds.size !== 6400 || [...publicIds].some((id) => !privateIds.has(id))) {
+  throw new Error('P6 public/confidential question IDs are not a unique one-to-one match.');
+}
+const internalLevelCounts = new Map<number, number>();
+for (const record of privateRecords) {
+  const level = record.internalDifficultyLevel;
+  if (!Number.isInteger(level) || (level ?? 0) < 1 || (level ?? 0) > 10) {
+    throw new Error(`P6 question ${record.questionId} is missing a valid authored internal difficulty level 1–10.`);
+  }
+  internalLevelCounts.set(level!, (internalLevelCounts.get(level!) ?? 0) + 1);
+}
+for (let level = 1; level <= 10; level += 1) {
+  if (internalLevelCounts.get(level) !== 640) {
+    throw new Error(`P6 internal difficulty level ${level} must contain 640 questions; found ${internalLevelCounts.get(level) ?? 0}.`);
+  }
+}
 for (const purpose of purposes) {
   if (!publicRecords.some((question) => question.purpose === purpose)) throw new Error(`No eligible P6 questions for ${purpose}`);
 }
