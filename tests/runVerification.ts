@@ -1335,10 +1335,10 @@ test('syllabus: mappedObjectiveIds exist, objective IDs are unique, and complete
   assert.equal(totalExtracted, 92);
   assert.equal(totalCovered, 92);
   assert.equal(totalGaps, 0);
-  assert.equal(totalTeaching, 94);
-  assert.equal(totalPractice, 94);
-  assert.equal(totalIndependent, 94);
-  assert.equal(totalAdaptive, 94);
+  assert.equal(totalTeaching, 102);
+  assert.equal(totalPractice, 102);
+  assert.equal(totalIndependent, 102);
+  assert.equal(totalAdaptive, 102);
   assert.equal(totalReviewed, 11);
 
   const newlyAuthored = CURRICULUM_OBJECTIVES.filter(
