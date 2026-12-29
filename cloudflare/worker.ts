@@ -215,7 +215,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         const rows = await env.DB.prepare('SELECT topic_id,attempts,correct,updated_at FROM progress WHERE uid=?').bind(user.uid).all();
         return json({ progress: rows.results });
       }
-      const reviewQueue = path.match(/^\\/api\\/review-queue\\/([A-Za-z0-9_-]+)$/);
+      const reviewQueue = path.match(/^\/api\/review-queue\/([A-Za-z0-9_-]+)$/);
       if (reviewQueue && method === 'GET') {
         reviewer(user);
         const topic = validId(reviewQueue[1]), dimension = url.searchParams.get('dimension') ?? '';
