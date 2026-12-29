@@ -573,3 +573,10 @@ Key corrections recorded:
 - Private-beta status remains **NO-GO**. No real learner data, production deployment, production rules deployment or live Firestore writes are authorised.
 
 Do not merge PR #70 or #71 until every required check passes on the exact current head and branch-base reconciliation/review is complete.
+
+
+### Verification follow-up — 29 December 2026
+
+PR #71 head `94dc5e7` passed typecheck, application verification, build and Chromium installation; 10/11 browser tests passed. The only remaining browser failure was a localStorage assertion racing React's persistence effect. The test now waits for the persisted state before asserting (PR #71 commit `e7e8aac`); exact-head rerun is queued.
+
+PR #70 head `062e3a7` passed typecheck but application verification still found four stale completeness totals after the objective-count expectation was changed to 102. Those four totals were corrected in `37c0545`; the latest run includes that correction and is pending. The audit document tracks the exact run evidence and remaining gates.
