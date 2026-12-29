@@ -683,3 +683,11 @@ Cloud CI run #1284 passed end to end: 73 application verification checks, typech
 Important remaining P6 blocker: the legacy audit found 6,400 questions in 80 files across eight topics, but all eight canonical folders are missing. Comparison is incomplete, no legacy topic is safe to archive, and the legacy files remain untouched. Do not treat the P5–P6 schema/purpose validator as proof of canonical migration.
 
 Next: produce/apply the P1 repair only with a full field-level audit artifact, run strict all-scope validation to confirm zero duplicates, then merge PR #84 after review. Separately reconcile the eight legacy P6 topic folders to canonical topic IDs without loss; no archival/deletion until exact field-level comparison is complete. No live Firestore writes or production deployment occurred.
+
+### 29 December 2026 — P1 duplicate repair applied on PR branch
+
+After the 2,787-record dry-run passed, the deterministic repair was applied on the PR branch (not main) and a full field-level audit report was committed. 69 P1 question files were updated, with 2,787 records audited across 861 duplicate groups. All 12,800 P1 prompts are now unique.
+
+Post-apply verification passed: 6/6 repair tests, 5/5 grammar tests, strict P1 validation (160 files / 12,800 questions), and strict all-scope validation (240 files / 19,200 questions). An automated grammar correction updated 163 prompts across 38 files; a follow-up scan found no remaining singular/plural issues of the `1 + plural noun` form. The make-ten invariant-answer exception is limited to prompts explicitly asking for a make-ten fact and is covered by a regression test.
+
+These changes are still in PR #84 and are not on main. They remain draft authoring content; no Firestore writes or production publication occurred. Next verify Cloud CI against the latest branch head, then review/merge PR #84. P6 canonical folder reconciliation remains separate and blocked: 6,400 legacy questions across eight topics have no corresponding canonical folders; preserve all legacy files.
