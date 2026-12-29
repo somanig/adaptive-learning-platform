@@ -644,7 +644,16 @@ export function runRecommendationPipeline(
       const preProg = progressMap[preId];
       const preObj = getObjectiveById(preId);
       if (!preObj) continue;
-      if (preProg && (preProg.status === 'refresh_needed' || preProg.status === 'in_progress')) {
+      if (
+        preProg &&
+        (
+          preProg.status === 'refresh_needed' ||
+          preProg.status === 'in_progress' ||
+          preProg.status === 'evidence_gathering' ||
+          preProg.status === 'developing_with_support' ||
+          preProg.status === 'approaching_independent'
+        )
+      ) {
         return preObj;
       }
     }
@@ -695,7 +704,8 @@ export function runRecommendationPipeline(
   const targetDifficultyBand =
     sessionCtx.preferredDifficultyBand ?? inferTargetDifficultyBand(p);
 
-  const bridgeObj = p && p.misconceptionTags.length > 0 ? missingPrerequisiteFor(targetObj) : undefined;
+  // Resolve uncertain prerequisites before advancing, whether or not the target has a misconception tag.
+  const bridgeObj = missingPrerequisiteFor(targetObj);
   if (bridgeObj) {
     const bridgeSelection = repo.selectQuestionForContextSync({
       level: bridgeObj.level,
