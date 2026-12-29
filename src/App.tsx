@@ -63,6 +63,7 @@ import type {
   GradeLevel,
   LearningObjective,
   LearningSession,
+  ObjectiveProgressRecord,
   Pathway,
   PracticeItem,
   SyntheticLearner,
@@ -275,7 +276,17 @@ export default function App() {
       setActivePersona('student');
       setLearners((prev) => retainAuthScopedLearners(prev, nextUid));
       setPausedSessions((prev) => retainAuthScopedSessions(prev, nextUid));
-      setSelectedLearnerId(nextCloudProfileId ?? INITIAL_SYNTHETIC_LEARNERS[0].profileId);
+      if (nextCloudProfileId) {
+        setSelectedLearnerId(nextCloudProfileId);
+      } else {
+        // Preserve the locally selected synthetic learner across reloads and sign-out.
+        // Never retain a cloud profile after its authenticated account has been removed.
+        setSelectedLearnerId((currentId) =>
+          initial.learners.some((learner) => learner.profileId === currentId)
+            ? currentId
+            : initial.selectedLearnerId,
+        );
+      }
       setAuthBusy(false);
       setAuthReady(true);
       if (!nextUser) return;
@@ -436,23 +447,25 @@ export default function App() {
       nowIso: createdAt,
     });
 
-    const updatedProgress = updateObjectiveLearningState({
-      existing: current.progress[payload.objectiveId],
-      objectiveId: payload.objectiveId,
-      mode: payload.mode,
-      correct: payload.correct,
-      isSkipped: payload.isSkipped,
-      isInvalidFormat: payload.outcome === 'invalid_format',
-      hintsUsed: payload.hintsUsed,
-      maxHintLevel: payload.hintLevelUsed,
-      retries: payload.retries,
-      misconceptionCode: payload.misconceptionCode,
-      resolvesMisconceptionCodes: payload.correct ? payload.resolvesMisconceptionCodes ?? [] : [],
-      evidenceGroupId: evidenceBundle.evidence.evidenceGroupId,
-      spacedReviewDays: adaptiveConfig.spacedReviewDays,
-      ruleVersion: adaptiveConfig.slpAlgorithmVersion,
-      nowIso: createdAt,
-    });
+    const updateProgressFor = (existing: ObjectiveProgressRecord | undefined) =>
+      updateObjectiveLearningState({
+        existing,
+        objectiveId: payload.objectiveId,
+        mode: payload.mode,
+        correct: payload.correct,
+        isSkipped: payload.isSkipped,
+        isInvalidFormat: payload.outcome === 'invalid_format',
+        hintsUsed: payload.hintsUsed,
+        maxHintLevel: payload.hintLevelUsed,
+        retries: payload.retries,
+        misconceptionCode: payload.misconceptionCode,
+        resolvesMisconceptionCodes: payload.correct ? payload.resolvesMisconceptionCodes ?? [] : [],
+        evidenceGroupId: evidenceBundle.evidence.evidenceGroupId,
+        spacedReviewDays: adaptiveConfig.spacedReviewDays,
+        ruleVersion: adaptiveConfig.slpAlgorithmVersion,
+        nowIso: createdAt,
+      });
+    const updatedProgress = updateProgressFor(current.progress[payload.objectiveId]);
 
     const dq = payload.deliveredQuestion;
     const attempt = {
@@ -498,7 +511,9 @@ export default function App() {
               lastActiveDate: createdAt,
               progress: {
                 ...l.progress,
-                [payload.objectiveId]: updatedProgress,
+                // Use the latest state inside the functional updater so rapid consecutive
+                // stage submissions cannot overwrite a newer SLP hypothesis update.
+                [payload.objectiveId]: updateProgressFor(l.progress[payload.objectiveId]),
               },
               attempts: [attempt, ...l.attempts].slice(0, 60),
               studentResponses: [evidenceBundle.response, ...l.studentResponses].slice(0, 80),
