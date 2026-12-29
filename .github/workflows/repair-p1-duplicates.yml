@@ -6,7 +6,9 @@ on:
     paths:
       - 'scripts/repair-p1-duplicate-stems.ts'
       - 'scripts/validate-question-bank-drafts.ts'
+      - 'scripts/fix-p1-duplicate-repair-grammar.ts'
       - 'tests/p1DuplicateStemRepair.test.ts'
+      - 'tests/p1DuplicateRepairGrammar.test.ts'
       - 'package.json'
       - 'content/drafts/question-bank/sg-math-p1-*/**'
       - 'content/reports/p1-duplicate-stem-repair-audit.json'
@@ -48,6 +50,11 @@ jobs:
         run: |
           set -o pipefail
           bunx tsx --test tests/p1DuplicateStemRepair.test.ts 2>&1 | tee p1-repair-tests.log
+      - name: Test P1 duplicate-prompt grammar corrections
+        shell: bash
+        run: |
+          set -o pipefail
+          bunx tsx --test tests/p1DuplicateRepairGrammar.test.ts 2>&1 | tee p1-repair-grammar-tests.log
       - name: Dry-run full P1 duplicate repair without writing question files
         if: success() && steps.repair_state.outputs.applied != 'true'
         shell: bash
@@ -60,6 +67,12 @@ jobs:
         run: |
           set -o pipefail
           bun run question-bank:repair-p1-duplicates 2>&1 | tee p1-repair-apply.log
+      - name: Correct singular and plural grammar in repaired P1 prompts
+        if: success()
+        shell: bash
+        run: |
+          set -o pipefail
+          bun run question-bank:fix-p1-grammar -- --apply 2>&1 | tee p1-repair-grammar.log
       - name: Strictly validate all P1 question drafts
         if: success()
         shell: bash
@@ -92,6 +105,8 @@ jobs:
           name: p1-duplicate-repair-diagnostics
           path: |
             p1-repair-tests.log
+            p1-repair-grammar-tests.log
+            p1-repair-grammar.log
             p1-repair-dry-run.log
             p1-repair-apply.log
             p1-repair-validation.log
