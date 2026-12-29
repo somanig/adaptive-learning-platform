@@ -212,3 +212,12 @@ requirement. Review records are stored in
 `npm run question-bank:review-p6`. Never populate approval records without
 completed human review. GitHub review and protected branches should control
 changes to the manifest.
+
+### Production readiness and content evidence
+
+The production `/api/ready` response requires complete generated P6 content
+and independent approval for all official topics in addition to Firebase and
+Firestore availability. The generated evidence is verified by CI against the
+source batches and review manifest. The current preview intentionally reports
+`not_ready` in production. Development remains available for synthetic testing.
+Readiness must be enforced by the hosting platform before routing traffic.

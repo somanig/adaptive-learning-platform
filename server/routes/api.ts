@@ -1,3 +1,4 @@
+import { isP6ContentReleaseReady } from '../lib/p6ReleaseReadiness';
 import express, { type RequestHandler, type Router } from 'express';
 import { loadServerEnv, type ServerEnvConfig } from '../lib/env';
 import { getAdminFirestore, getFirebaseAdminStatus, type FirebaseAdminStatus } from '../lib/firebaseAdmin';
@@ -20,6 +21,8 @@ export interface ApiRouterOptions {
   getAiStatus?: () => GeminiFoundationStatus;
   /** Injectable read-only dependency probe for production readiness tests. */
   checkFirestore?: () => Promise<boolean>;
+  /** Injectable for readiness tests. */
+  checkP6Content?: () => boolean;
   questionBankStore?: QuestionBankBackingStore;
 }
 
@@ -90,7 +93,11 @@ export function createApiRouter(options: ApiRouterOptions = {}): Router {
         firestoreAvailable = false;
       }
     }
-    const ready = !env.isProduction || (firebaseAdmin.configured && firestoreAvailable);
+    let p6ContentReady = false;
+    if (env.isProduction) {
+      try { p6ContentReady = (options.checkP6Content ?? isP6ContentReleaseReady)(); } catch { p6ContentReady = false; }
+    }
+    const ready = !env.isProduction || (firebaseAdmin.configured && firestoreAvailable && p6ContentReady);
     res.setHeader('Cache-Control', 'no-store');
     res.status(ready ? 200 : 503).json({
       status: ready ? 'ready' : 'not_ready',
@@ -98,6 +105,7 @@ export function createApiRouter(options: ApiRouterOptions = {}): Router {
       dependencies: {
         firebaseAdmin: firebaseAdmin.configured ? 'available' : 'unavailable',
         firestore: !env.isProduction ? 'not_required' : firestoreAvailable ? 'available' : 'unavailable',
+        p6Content: !env.isProduction ? 'not_required' : p6ContentReady ? 'approved' : 'not_approved',
       },
     });
   });
