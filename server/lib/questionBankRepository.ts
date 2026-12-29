@@ -934,11 +934,14 @@ export class QuestionBankRepository {
         return res;
       }
       if (store instanceof FirestoreQuestionBankStore) {
-        const hasDocs = await store.hasAnyPublicDocuments();
-        if (hasDocs) {
+        // A partially populated Firestore collection must not hide unrelated
+        // validated static cohorts. Suppress fallback only when Firestore has
+        // a matching record for this exact query, including unpublished records.
+        const matchingAnyStatus = await store.queryPublic({ ...filter, includeUnpublished: true }, true);
+        if (matchingAnyStatus.items.length > 0) {
           return res;
         }
-        return this.queryStaticFallback(filter, allowUnpublished, 'firestore_question_bank_empty');
+        return this.queryStaticFallback(filter, allowUnpublished, 'firestore_question_bank_no_matching_documents');
       }
       return res;
     }
