@@ -667,3 +667,9 @@ This makes the repository owner's Actions included-compute allowance / billing b
 Owner verification path: GitHub avatar → Settings → Billing & licensing → Usage; inspect Actions compute usage and included allowance. Then open Budgets and alerts and inspect any Actions budget with “stop usage when budget limit is reached”. Separately inspect repository Settings → Actions → General for Actions permissions. The repository's Settings → Actions → Runners page is for registered self-hosted runners; it will not list GitHub's shared hosted `ubuntu-24.04` pool.
 
 No workflow or question data was changed as part of this diagnosis. Do not switch to self-hosted runners on the end-user laptop. Once the billing/permissions cause is resolved, rerun the existing preflight and Cloud CI workflows.
+
+### 29 December 2026 — public repository / CI runner recovery
+
+Repository visibility is now public (confirmed by GitHub API). The hosted-runner allocation issue is resolved: workflow jobs are now assigned runners and execute setup/checkout. First execution surfaced a genuine TypeScript syntax error in the P1 duplicate repair script at the dollar-note prompt template (around line 674), which also caused Cloud CI typecheck to stop. The latest branch fix is commit `ed4e0c7`; its exact-head CI is awaiting verification. Earlier failures are code-level failures, not runner provisioning failures.
+
+PR #84 stays open and unmerged. Do not write or publish question-bank changes until the P1 template tests, 2,787-record dry-run, field-level review and strict all-scope validation pass. No question JSON or Firestore data has been changed by this repair work. Public-repository secret review so far is limited to current default-branch tracked files; continue monitoring GitHub secret scanning and inspect history if any credential is flagged.
