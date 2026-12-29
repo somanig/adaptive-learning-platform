@@ -6,6 +6,8 @@ The pilot runs a separate P6 learning interface on Cloudflare Workers and D1. Fi
 
 Select **Create account** on the pilot sign-in page, verify the email, and return to the pilot. The first administrator activates their account using the email preconfigured by the deployment operator. Other verified users select **Request access**. Administrators can approve or deny requests and choose student or reviewer access from **Account approvals**. Password reset is available on the sign-in page.
 
+If the Firebase verification page fails, sign in to the pilot and expand **Verification link not working?** Copy the link address from the email and paste it into the private field, then select **Verify email here**. The pilot checks the code with Firebase and confirms it belongs to the signed-in account. Never share the link or its code. Request a new email if the link has expired.
+
 The first administrator is configured in the private D1 `bootstrap_admin` table. Insert one lowercase email into the singleton row before first activation. The Worker clears the email after a successful claim and only permits one initial administrator. Never commit the email to source control.
 
 Accounts must have a verified Firebase email and an enabled entry in the D1 `users` table. Do not give students reviewer or administrator access.
