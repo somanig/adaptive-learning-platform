@@ -49,17 +49,15 @@ The source draft files carry `target.internalDifficultyLevel` (1–10) in their 
 
 This means the current runtime bank does not preserve the source's exact 1–10 calibration. Restore and test this metadata server-side while keeping numeric levels out of student-facing UI.
 
-## 2. Critical security finding — public repository contains confidential assessment material
+## 2. Open-source content and assessment-integrity boundary — accepted product decision
 
-The GitHub repository is public. The tracked file `server/data/generatedP6QuestionBank.private.json` contains canonical answers, correct-option flags, evaluator specifications, L4 hints, worked solutions and reviewer notes. The tracked authoring JSON files under `content/drafts/question-bank/` also contain answer/evaluator fields. These files are downloadable by anyone who can read the public repository.
+The product owner has confirmed that the project is intended to become open source and that question/evaluator content is not confidential. Public availability of source question drafts and answer/evaluator records is therefore an accepted open-source design choice, not a confidentiality incident or a release blocker by itself.
 
-The application bundle tests only prove that these values are not shipped in browser JavaScript or student HTTP responses. They do **not** make the GitHub repository files private.
+The application must still preserve a separate **runtime delivery boundary**: student-facing browser assets and HTTP responses must not include canonical answers, evaluator specifications, correct-option flags, hidden solutions or reviewer-only fields before a learner submits a task. The server must evaluate submissions authoritatively. Tests must inspect built assets and actual endpoint responses; helper-only tests are insufficient.
 
-**Release impact:** answer/evaluator confidentiality and assessment integrity are not satisfied while these files remain accessible in a public repository. Deleting the files from the latest tree alone does not remove them from prior public commits.
+Because the repository is public, students and other readers can inspect the source question bank and answer material. The product must not claim those materials are secret or rely on source secrecy as an assessment-security control. This is an accepted trade-off for an open-source practice/learning product; it is not suitable for secure high-stakes examinations without a different content-delivery strategy.
 
-**Containment recommendation:** temporarily return the repository to private visibility until question authoring and evaluator data have been moved to a private data source and the public Git history has been safely scrubbed/reconciled. If the repository must remain public for free GitHub-hosted CI, separate the public application source from the private question/evaluator corpus and give the deployment runtime access through a least-privilege server-side credential. Do not put a decryption key or access token in source code, public artifacts, browser variables or chat.
-
-No credential/API-key leak is asserted by this finding; the exposed material is educational answer/evaluator content. A full historical secret scan is still not evidenced.
+No credential/API-key leak is asserted by this section. A full historical secret scan is still not evidenced and remains a separate repository hygiene check.
 
 ## 3. Production release blockers
 
@@ -74,7 +72,6 @@ No credential/API-key leak is asserted by this finding; the exposed material is 
 - [ ] Verify all 23 catalog topic mappings against the official October 2025 MOE syllabus; clearly label original AI-generated content as not MOE-authored or MOE-endorsed.
 
 ### P0 — Confidentiality, identity and learner data
-- [ ] Contain public exposure of answer/evaluator data; move confidential source and runtime data out of the public repository and handle historical commits.
 - [ ] Configure a dedicated staging Firebase project/database, distinct from the development project and future production project.
 - [ ] Verify Firebase Admin credentials and server startup fail closed in the selected hosting environment.
 - [ ] Verify email-verified sign-in, account lifecycle, trusted role provisioning and revocation using real staging identities.
@@ -104,7 +101,7 @@ P6 can move from NO-GO only when all the following are attached to the release c
 1. A complete P6 Standard + Foundation topic coverage report for all 23 official micro-topics.
 2. Exact 1–10 level preservation and selection tests; no numeric internal level shown in student UI.
 3. Full deterministic content validation with zero unexplained failures and explicit quarantine for ambiguous records.
-4. Public/private question-data separation verified from a clean production build, HTTP responses, Git repository/history and live Firestore authorization.
+4. Student-delivery boundary verified from a clean production build and actual HTTP responses; document that source question/evaluator material is public by design.
 5. Real staging sign-in, role, guardian/learner isolation and session persistence tests.
 6. Successful staging deployment with HTTPS, health/readiness checks, alerts, backup and tested rollback/restore.
 7. Privacy, consent, safeguarding, accessibility and operational sign-off appropriate to the intended learner audience.
@@ -112,7 +109,7 @@ P6 can move from NO-GO only when all the following are attached to the release c
 
 ## 5. Execution order
 
-1. Contain the public repository content exposure and define the private question-data store.
+1. Confirm open-source content policy and retain strict student HTTP/browser delivery sanitisation; do not describe repository answer material as confidential.
 2. Fix and test the exact 1–10 difficulty metadata loss.
 3. Complete the P6 content coverage map and generate missing Standard/ Foundation banks using the existing automated quality gates.
 4. Run full P6 content and runtime parity validation.
