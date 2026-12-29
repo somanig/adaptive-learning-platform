@@ -1,0 +1,98 @@
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import { test } from 'node:test';
+import { createServerApp } from '../server/app';
+import { loadServerEnv } from '../server/lib/env';
+
+const productionConfig = {
+  NODE_ENV: 'production',
+  APP_URL: 'https://staging.example.com/app',
+  FIREBASE_PROJECT_ID: 'staging-project',
+  FIREBASE_DATABASE_ID: 'staging-db',
+  VITE_FIREBASE_PROJECT_ID: 'staging-project',
+  VITE_FIRESTORE_DATABASE_ID: 'staging-db',
+};
+
+test('production rejects an HTTP APP_URL', () => {
+  assert.throws(
+    () => loadServerEnv({ ...productionConfig, APP_URL: 'http://staging.example.com' }),
+    /APP_URL must be a valid http.*origin using HTTPS in production/,
+  );
+});
+
+test('production accepts and normalizes an HTTPS APP_URL', () => {
+  const env = loadServerEnv(productionConfig);
+  assert.equal(env.appUrl, 'https://staging.example.com');
+  assert.equal(env.isProduction, true);
+});
+
+async function withServer(
+  app: ReturnType<typeof createServerApp>,
+  fn: (baseUrl: string) => Promise<void>,
+): Promise<void> {
+  const server = http.createServer(app);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const address = server.address();
+  assert.ok(address && typeof address === 'object');
+  const baseUrl = `http://127.0.0.1:${address.port}`;
+  try {
+    await fn(baseUrl);
+  } finally {
+    await new Promise<void>((resolve, reject) =>
+      server.close((error) => (error ? reject(error) : resolve())),
+    );
+  }
+}
+
+test('production readiness returns 503 when Firebase Admin is unavailable', async () => {
+  const env = loadServerEnv(productionConfig);
+  const app = createServerApp({
+    env,
+    apiOptions: {
+      getAdminStatus: () => ({
+        configured: false,
+        mode: 'not_configured',
+        projectId: 'staging-project',
+        databaseId: 'staging-db',
+        message: 'Not configured',
+      }),
+    },
+  });
+
+  await withServer(app, async (baseUrl) => {
+    const response = await fetch(`${baseUrl}/api/ready`);
+    assert.equal(response.status, 503);
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+    assert.deepEqual(await response.json(), {
+      status: 'not_ready',
+      service: 'making-working-apps-api',
+      dependencies: { firebaseAdmin: 'unavailable' },
+    });
+  });
+});
+
+test('production readiness returns 200 when Firebase Admin is available', async () => {
+  const env = loadServerEnv(productionConfig);
+  const app = createServerApp({
+    env,
+    apiOptions: {
+      getAdminStatus: () => ({
+        configured: true,
+        mode: 'application_default',
+        projectId: 'staging-project',
+        databaseId: 'staging-db',
+        message: 'Configured',
+      }),
+    },
+  });
+
+  await withServer(app, async (baseUrl) => {
+    const response = await fetch(`${baseUrl}/api/ready`);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), {
+      status: 'ready',
+      service: 'making-working-apps-api',
+      dependencies: { firebaseAdmin: 'available' },
+    });
+  });
+});

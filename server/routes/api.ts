@@ -28,7 +28,8 @@ export function createApiRouter(options: ApiRouterOptions = {}): Router {
   const getAdminStatus = options.getAdminStatus ?? (() => getFirebaseAdminStatus(env));
   const getAiStatus = options.getAiStatus ?? (() => getGeminiFoundationStatus(env));
 
-  // Public health endpoint — non-sensitive readiness flags only.
+  // Liveness endpoint: confirms the process and HTTP router are responsive.
+  // Dependency availability is reported separately by /ready.
   router.get('/health', (_req, res) => {
     const firebaseAdmin = getAdminStatus();
     const gemini = getAiStatus();
@@ -48,6 +49,21 @@ export function createApiRouter(options: ApiRouterOptions = {}): Router {
           mode: gemini.mode,
           sdkVersion: gemini.sdkVersion,
         },
+      },
+    });
+  });
+
+  // Readiness endpoint: production traffic is accepted only when the required
+  // server-side Firebase Admin dependency is configured. AI is optional.
+  router.get('/ready', (_req, res) => {
+    const firebaseAdmin = getAdminStatus();
+    const ready = !env.isProduction || firebaseAdmin.configured;
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(ready ? 200 : 503).json({
+      status: ready ? 'ready' : 'not_ready',
+      service: 'making-working-apps-api',
+      dependencies: {
+        firebaseAdmin: firebaseAdmin.configured ? 'available' : 'unavailable',
       },
     });
   });
