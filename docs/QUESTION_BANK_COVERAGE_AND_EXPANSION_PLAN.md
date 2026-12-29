@@ -437,3 +437,12 @@ P5 lesson seeds:
 - Coverage gap: six Standard and three Foundation catalog topics are not represented in the existing lesson batches.
 
 P5 build order: complete missing lesson coverage, then generate 10–20 questions per topic per difficulty level, ensuring guided practice, independent check, transfer and retention coverage. Keep Standard and Foundation question banks separate and store generated records in the question bank, not UI code.
+
+
+### P6 production readiness scope correction — 29 December 2026
+
+P6 is the current release priority; P5 authoring is paused. The catalog contains 14 official P6 Standard and 9 official P6 Foundation micro-topics. The current runtime has 8 Standard topics × 800 questions = 6,400; six Standard topics and all nine Foundation topics remain unbuilt. The generated bank has 200 questions per topic per purpose across guided practice, independent check, transfer and retention check. The 6,400 public IDs match 6,400 confidential IDs, all prompts are unique, and all generated records pass the current static publication flags. This is not full P6 coverage or a live Firestore deployment.
+
+The P6 generator currently discards the authored per-file `target.internalDifficultyLevel` 1–10 and removes `difficultyLevel` from generated records. The 1–10 calibration must be preserved and verified in the server runtime; it must never be displayed as a numeric learner label (student labels remain Basic / Medium / Expert).
+
+Critical: the repository is public and the tracked confidential evaluator JSON and source question drafts contain answer/evaluator fields. This violates the intended public/confidential separation at the repository boundary even though browser and student HTTP responses are sanitized. Move confidential source/runtime data to private storage and address public Git history before real learner use. Full release gates are in `docs/P6_PRODUCTION_READINESS_AUDIT_2026-12-29.md`.
