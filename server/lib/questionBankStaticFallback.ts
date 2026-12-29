@@ -14,7 +14,7 @@ import type {
   WorkedExampleCatalogRecord,
 } from '../../src/types/questionBank';
 import { CURRICULUM_OBJECTIVES } from '../data/curriculum';
-import { P6_STANDARD_GENERATED_OBJECTIVES } from '../../src/data/generatedP6Objectives';
+import { P6_GENERATED_OBJECTIVES } from '../../src/data/generatedP6Objectives';
 const P6_STANDARD_GENERATED_PUBLIC_QUESTIONS = JSON.parse(
   readFileSync(resolve(process.cwd(), 'server/data/generatedP6QuestionBank.public.json'), 'utf8'),
 ) as PublicQuestionRecord[];
@@ -107,7 +107,7 @@ export function getServerStaticFallbackCorpus(): ServerStaticFallbackCorpus {
   }
 
   // Generated P6 Standard banks are split into student-safe public records and server-only evaluators.
-  for (const objective of P6_STANDARD_GENERATED_OBJECTIVES) {
+  for (const objective of P6_GENERATED_OBJECTIVES) {
     const workedExample = buildWorkedExampleCatalogRecord(objective, timestampIso);
     if (workedExample) workedExamples.push(workedExample);
   }
