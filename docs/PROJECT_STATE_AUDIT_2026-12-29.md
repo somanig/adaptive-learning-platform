@@ -1,0 +1,114 @@
+# Project State Audit — 29 December 2026
+
+**Repository:** `somanig/adaptive-learning-platform`  
+**Baseline branch:** `main` at `74852a74247e7f975e5970946f1e446bee2d9336`  
+**Audit scope:** product implementation, curriculum/content, CI, security, deployment and open pull requests.  
+**Status:** Development MVP in progress. Not approved for a real-child or public pilot.
+
+## 1. Executive assessment
+
+The repository has a substantial working application and a meaningful adaptive-learning core. The student, parent, reviewer and administrator workspaces exist; deterministic SLP and recommendation logic has regression coverage; question-bank delivery separates student-safe records from confidential evaluation data; and cloud browser testing is now configured to install Chromium on GitHub Actions.
+
+However, the current `main` branch is not a finished pilot product. The largest product gap is still the content/runtime bridge and comprehensive curriculum coverage. The large P6 Standard integration is on open PR #70, not on `main`. The cloud CI/browser fixes are on open PR #71. Authentication, server-authoritative learner-state mutation, production environment isolation and release safeguards remain incomplete. No real learner data or production deployment is authorised.
+
+## 2. What is implemented
+
+### Product and learning experience
+
+- React/TypeScript responsive web application with Student, Parent/Guardian, Reviewer and Administrator workspaces.
+- Student journey includes topic exploration, worked examples, guided practice, independent checks, transfer and retention stages, session pause/resume and progress summaries.
+- Synthetic learner profiles and local demo state support development and testing.
+- SLP model includes 12 evidence dimensions and eight objective-level learning states. Student-facing labels are kept separate from internal states.
+- Objective-first recommendation selection, prerequisite-aware prioritisation, evidence grouping, uncertainty and misconception re-check logic have deterministic regression tests.
+- Student skip/invalid-format paths are designed to be neutral rather than treated as failure.
+- Parent learning-summary and consent surfaces, reviewer content-governance surfaces and admin guardrail/audit surfaces exist.
+
+### Curriculum and content
+
+- MOE October 2025 Primary Mathematics syllabus catalogue: 92 official topics across eight cohorts.
+- Current source curriculum baseline: 94 objectives.
+- Repository documentation records 12,000 P1 draft questions across 15 microtopics; these remain draft authoring records, not published student-delivery records.
+- PR #70 adds eight P6 Standard microtopic banks (6,400 authoring records), a canonical generation path, eight mapped P6 objectives, public student-safe records and server-only confidential evaluator records. These are branch-only until PR #70 is merged.
+- The automated publication direction is established: passing records can be published by deterministic gates; ambiguous or failing records are quarantined. A status flip on an authoring JSON file is not publication.
+
+### Engineering and CI
+
+- GitHub Actions is the shared cloud browser-test environment. Chromium is installed on the GitHub runner; it is not installed inside ChatGPT or Google AI Studio.
+- An earlier PR #71 run (#959, run ID `52406984605`) successfully installed Chromium, executed desktop/mobile browser tests and passed Firestore Rules Emulator tests (8/8), then failed at the final question-draft validation step.
+- The PR #71 workflow also uploads Playwright reports/traces as a 14-day artifact.
+- Typecheck, application verification and frontend/server build passed on PR #71 head `94dc5e7` in run #1080 before its Chromium step. That run was still in progress at this audit snapshot.
+
+## 3. Current open PRs and branch status
+
+| PR | Scope | Current assessment |
+|---|---|---|
+| #71 | Cloud CI taxonomy validation, Chromium/browser diagnostics and SLP/session regression fixes | Open. Earlier browser run had 8/11 tests pass and three failures. Head `94dc5e7` includes fixes for local learner selection being reset on reload and stale SLP updates. Exact-head browser/Firestore/draft validation is pending. |
+| #70 | P6 Standard question-bank integration and generated delivery records | Open. Adds eight P6 Standard banks and generation/integration code. Branch is 430 commits ahead and one commit behind `main`; it must be reconciled with current `main` before merge. |
+| #66 | Verified sign-in for answer evaluation | Open; current-head CI evidence not found in this audit. Security-critical. |
+| #40 | Question-publication safety contract tests | Open; current-head CI evidence not found in this audit. |
+| #32 | Roadmap update | Open; an earlier Cloud CI run passed, but branch/base are stale. |
+| #25 | Prerequisite-aware recommendation safeguard | Open; current-head CI evidence not found in this audit. |
+
+Do not merge any PR solely because an earlier commit passed. Refresh checks on the exact current head, inspect the diff and reconcile stale branch bases first.
+
+## 4. Defects found and repairs made during this audit
+
+### PR #70 — P6 Algebra Unknown duplicate prompts
+
+- The repository validator found duplicate learner-facing stems across difficulty levels, including the repeated “expression rather than equation” independent-check items.
+- Updated the Level 02 independent-check item `draft_p6s_algunknown_l02_ic_16` with a distinct, mathematically equivalent prompt and aligned worked solution.
+- Updated the corresponding repeated items in Levels 06–10 with distinct wording while retaining the same intended skill, choices and answer keys.
+- Re-scanned all 800 questions across the ten P6 Algebra Unknown levels using the repository's exact `normalizeStudentFacingPrompt` rules: **no duplicate normalized prompts found**.
+- Earlier duplicate failures in the P6 Reverse Percentage bank have also been addressed on PR #71; its ten level files were scanned with the same normalization logic and showed no duplicate normalized prompts.
+
+### PR #70 — stale curriculum-count assertions
+
+- The P6 integration increases the curriculum objective count from 94 to 102 (eight new P6 Standard objectives).
+- Updated the first stale count assertion and then used the next CI failure to find four additional stale completeness totals.
+- Updated total teaching, practice, independent-verification and adaptive-integration expectations from 94 to 102.
+- Commit `37c0545f8b0c12549b9f7fb765c67505eef0d527` contains the latest count correction. A new exact-head CI run is required; the preceding run still failed on the earlier assertion.
+
+### PR #71 — local learner selection and SLP update consistency
+
+- The auth-state listener previously reset the selected learner to the first synthetic learner on every reload, overriding a learner selected in the local demo. It now preserves a valid local synthetic selection and still switches to the authenticated cloud profile when signed in.
+- Lesson-attempt progress calculation previously used a learner snapshot captured before the functional state update. The state update now recalculates objective progress from the latest learner state inside the functional updater, reducing the risk that rapid consecutive submissions overwrite a newer misconception/SLP update.
+- Commit: `94dc5e7730feb94752774659ff3f6eae0c38d608`. Verification is pending on the exact head.
+
+## 5. Remaining bugs and release blockers
+
+### P0 — Must close before friend testing
+
+1. **Exact-head browser journey:** confirm the three previously failing PR #71 journeys now pass: diagnostic warm-up after reload, preservation of an existing misconception hypothesis after guided practice, and clearing only the matching hypothesis after an eligible independent re-check.
+2. **Full question-draft validation:** run the full repository validator across all draft files. The focused per-bank scans do not establish global uniqueness or schema validity across all topics.
+3. **P6 generation/integration:** validate all generated records, public/private separation, evaluator agreement, curriculum mapping, hint safety, duplicate handling and retrieval for all four purposes. Confirm no answer keys leak into browser DTOs.
+4. **Content readiness:** P6 Standard has eight of 23 microtopics represented on PR #70; 15 remain. P6 Foundation, P5 Standard and P5 Foundation are not comprehensively authored/integrated. P1 drafts are not a reviewed/published bank.
+5. **Authentication and authorisation:** PR #66 remains open. Verify answer evaluation requires a valid authenticated context where required, and test student/parent/reviewer/admin role and learner ownership boundaries.
+6. **Server-authoritative learning state:** clients must not be able to self-assert SLP state or clear misconceptions without verified task provenance and server-side validation.
+7. **Session persistence:** verify Firestore emulator round-trip, owner isolation, refresh/reopen, duplicate submission and cross-device recovery; same-browser snapshot/resume evidence is not sufficient.
+
+### P1 — Required before any real-data pilot
+
+- Complete staging/production Firebase project separation and server-side credentials; reject accidental development-project fallback.
+- Complete privacy/consent, retention/deletion, child safeguarding, incident response, accessibility and security review.
+- Decide and document final hosting/API runtime, secrets, monitoring, backups and recovery.
+- Verify live Firestore configuration and production rules only in an explicitly approved environment.
+- Select a production AI provider only after quality, age suitability, privacy, cost and fallback evaluation.
+- Obtain required external/qualified review and explicit pilot authorisation.
+
+## 6. Architecture and deployment boundary
+
+- Firebase Authentication and Firestore are the active working implementation direction for synthetic-data development, not a formally reconciled production architecture.
+- The earlier WS01 baseline specified Cloudflare Workers/Hono and Supabase. A versioned WS01 architecture decision/addendum and cross-workspace impact review are still required.
+- No production hosting, production Firestore rules deployment, live Firestore migration/write, paid infrastructure commitment or real child data use is authorised.
+- GitHub Actions is the shared browser execution environment. ChatGPT and Google AI Studio can access the repository and CI evidence; they do not share a locally installed Chromium binary.
+
+## 7. Immediate execution order
+
+1. Finish exact-head PR #71 browser, Firestore emulator and global draft validation; fix every remaining failure.
+2. Finish PR #70 CI after the 102-objective expectation correction; inspect any newly exposed validation, build or browser failures.
+3. Reconcile PR #70 with current `main` before merge; review the generated question bank and runtime boundary, not only the diff size.
+4. Refresh/reconcile PRs #66, #40, #25 and #32; close or supersede stale PRs only after confirming their changes are either merged elsewhere or no longer needed.
+5. Update the master roadmap, gap register and private-beta readiness document from exact CI evidence.
+6. Keep private-beta status **NO-GO** until the P0 and required P1 gates are satisfied.
+
+**Definition of readiness:** a green build alone is not a pilot. The exact learner journey, content quality and scope, answer secrecy, authentication/ownership, persistence, privacy and child-safety gates must all pass.
