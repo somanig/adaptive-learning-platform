@@ -170,6 +170,23 @@ function addWithin20Candidates(question: DraftQuestion): Variant[] {
       (a: number, b: number) => 'The two parts are ' + a + ' and ' + b + '. What whole do they make?',
       (a: number, b: number) => 'Work out the total when ' + a + ' and ' + b + ' are put together.',
     );
+
+    const contexts = [
+      'school fair', 'classroom activity', 'maths club', 'number game', 'learning station',
+      'school assembly', 'classroom display', 'family game', 'library activity', 'sports day',
+      'class project', 'puzzle challenge', 'school trip', 'home activity', 'maths lesson',
+      'classroom quiz', 'community event', 'toy shop', 'stationery shop', 'canteen activity',
+      'fundraising stall', 'treasure hunt', 'classroom market', 'museum visit', 'group task',
+      'morning warm-up', 'number-bond practice', 'ten-frame activity', 'counting game', 'pair work',
+      'school open house', 'maths corner', 'class collection', 'learning game', 'homework task',
+      'after-school activity', 'number challenge', 'classroom competition', 'pupil project', 'revision game',
+    ];
+    for (const context of contexts) {
+      templates.push(
+        (a: number, b: number) => 'In the ' + context + ', ' + a + ' objects are joined with ' + b + ' more. How many objects are there altogether?',
+        (a: number, b: number) => 'During the ' + context + ', a child combines ' + a + ' and ' + b + ' counters. What is the total?',
+      );
+    }
     for (let a = 1; a <= 9; a += 1) {
       const b = 10 - a;
       for (const template of templates) variants.push({ promptNumbers: [a, b], prompt: template(a, b), answer: '10',
