@@ -15,7 +15,7 @@ Do not describe P6 as production-ready until every P0 gate below has implementat
 - Main Cloud CI run #1302 completed successfully on commit `f85eeef0b0567ffb2b943ed0ea81c7ef9864b52b`.
 - P6 runtime currently contains 6,400 P6 Standard questions across eight microtopics; there is no generated P6 Foundation runtime bank.
 - Current P6 scope map: 14 Standard + 9 Foundation official-syllabus-aligned microtopics (23 total). Eight Standard microtopics have 800 drafts/runtime records each; six Standard and all nine Foundation microtopics remain unbuilt.
-- The P6 release PR #85 preserves exact internal difficulty 1–10 in server-side metadata, removes it from student DTOs, adds runtime count/uniqueness tests and regenerates runtime artifacts in CI. Its initial exact-head CI passed; documentation alignment updates require a fresh run.
+- The P6 release PR #85 preserves exact internal difficulty 1–10 in server-side metadata, removes it from student DTOs, adds runtime count/uniqueness tests and regenerates runtime artifacts in CI. The dedicated generation workflow has now refreshed the tracked evaluator artifact on the release branch; the latest generated-artifact commit is `43a3bbce3e1325a998d1f23a700a847ddd4d1e94`. The final Cloud CI must verify the clean committed artifact after regeneration.
 - Open-source policy: question/evaluator source is public by design and is not confidential. Do not rely on answer secrecy for high-stakes assessment. The runtime must still keep answer/evaluator fields out of browser assets and student HTTP responses before submission.
 - Existing beta readiness document says no real learner data or production deployment is authorised and identifies unfinished identity, guardian, publication, persistence and operations gates.
 
