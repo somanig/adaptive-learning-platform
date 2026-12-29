@@ -2,7 +2,7 @@
 
 **Product:** Adaptive Learning Platform  
 **Date:** 28 December 2026  
-**Status:** Active release work plan — family MVP readiness assessment added 28 December 2026  
+**Status:** Active NO-GO release work plan — P6 production readiness is now the top priority (29 December 2026)  
 **Target:** Invite-only friend testing with synthetic learner data  
 **Release owner:** Product owner  
 **Authority:** Complements `docs/PRODUCT_IMPROVEMENT_ROADMAP.md` and `docs/MASTER_DEVELOPMENT_ROADMAP.md`. It does not authorise production deployment, live data, or changes to Firebase.
@@ -373,7 +373,7 @@ P6 has 6,400 authoring-format drafts across eight of 23 official microtopics; 15
  
 ## Updated release assessment — 29 December 2026
 
-**Current decision: NO-GO for public or child testing.** PR #70 is still open and the latest exact-head workflows must complete before integration.
+**Historical checkpoint:** the PR #70 status below is superseded by the merged main-branch state recorded in the 29 December P6 production readiness audit.
 
 ### Verified progress
 
