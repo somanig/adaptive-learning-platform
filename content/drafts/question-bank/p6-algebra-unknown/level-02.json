@@ -2462,7 +2462,7 @@
       "purpose": "independent_check",
       "studentHintPolicy": "Unassisted independent verification; no hints before submission.",
       "format": "single_choice",
-      "prompt": "Using the variable x, which choice is an expression rather than an equation?",
+      "prompt": "Which algebraic statement shows an expression, with no equality being claimed?",
       "options": [
         {
           "id": "a",
@@ -2478,7 +2478,7 @@
         }
       ],
       "answer": "a",
-      "workedSolution": "An expression does not assert equality; 15x+11 has no equals sign.",
+      "workedSolution": "An expression combines numbers and a variable using operations but does not claim that two sides are equal. The statement 15x + 11 has no equals sign.",
       "hintLadder": {
         "L0": "Identify what the letter represents.",
         "L1": "Look for operation words such as more than, reduced by, times or divided by.",
