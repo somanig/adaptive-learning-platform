@@ -730,7 +730,7 @@ function assertReusableQuestionMetadata(question: DraftQuestion): void {
   }
   const requiredHintKeys = ['L0', 'L1', 'L2', 'L3'];
   const hints = requiredHintKeys.map((key) => question.hintLadder?.[key]);
-  if (hints.some((hint) => typeof hint !== 'string' || !hint.trim() || /\\d/.test(hint))) {
+  if (hints.some((hint) => typeof hint !== 'string' || !hint.trim() || /\d/.test(hint))) {
     throw new Error('Cannot safely reuse missing, empty or operand-specific hints for ' + question.questionId);
   }
 }
