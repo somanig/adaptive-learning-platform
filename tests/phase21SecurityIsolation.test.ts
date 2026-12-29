@@ -18,7 +18,9 @@ import {
 import { evaluateServerStaticQuestionAnswer } from '../server/lib/questionBankStaticFallback';
 import { createAuthMiddleware } from '../server/middleware/auth';
 import { CURRICULUM_OBJECTIVES as CLIENT_CURRICULUM_OBJECTIVES } from '../src/data/curriculum';
-import { P6_STANDARD_GENERATED_OBJECTIVES, P6_STANDARD_GENERATED_PUBLIC_QUESTIONS } from '../src/data/generatedP6QuestionBank';
+import { P6_STANDARD_GENERATED_OBJECTIVES } from '../src/data/generatedP6Objectives';
+import { P6_STANDARD_GENERATED_PUBLIC_QUESTIONS } from '../server/data/generatedP6QuestionBank.public';
+import { getServerStaticFallbackCorpus } from '../server/lib/questionBankStaticFallback';
 import {
   PUBLIC_OBJECTIVE_CATALOG,
   PUBLIC_STUDENT_SAFE_QUESTIONS,
@@ -183,7 +185,9 @@ test('1. client and server catalogs share 94 source objectives plus 8 generated 
 
   // Client fallback public records remain strictly student-safe
   const fallback = getStaticFallbackPublicRecords();
-  assert.equal(fallback.length, 43 + P6_STANDARD_GENERATED_PUBLIC_QUESTIONS.length);
+  assert.equal(fallback.length, 43);
+  const serverFallback = getServerStaticFallbackCorpus();
+  assert.equal(serverFallback.publicRecords.filter((question) => question.cohort === 'P6_Standard').length, 6400);
   for (const rec of fallback) {
     assert.equal(isQuestionEligibleForStudentDelivery(rec), true);
     const json = JSON.stringify(rec);
@@ -245,9 +249,14 @@ test('3. built client bundle (dist/) excludes all question-bank answers, isCorre
   const mapFiles = distFiles.filter((f) => f.endsWith('.map'));
 
   assert.ok(jsFiles.length > 0, 'dist/ must contain built JS bundles');
+  const totalJsBytes = jsFiles.reduce((sum, file) => sum + fs.statSync(file).size, 0);
+  assert.ok(totalJsBytes < 8 * 1024 * 1024, `Client JS bundles must stay below 8 MiB; found ${(totalJsBytes / 1024 / 1024).toFixed(2)} MiB`);
   assert.equal(mapFiles.length, 0, 'Production dist/ must not expose .map source maps');
 
   const combinedBundle = jsFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+  for (const question of P6_STANDARD_GENERATED_PUBLIC_QUESTIONS) {
+    assert.equal(combinedBundle.includes(question.questionId), false, `Server-only P6 question ${question.questionId} leaked into dist/`);
+  }
 
   // Verify no confidential option correctness flags or question-bank answer structures leaked into dist/
   assert.equal(combinedBundle.includes('"isCorrect"'), false);
