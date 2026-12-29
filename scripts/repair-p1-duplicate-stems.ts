@@ -151,6 +151,29 @@ function addWithin20Candidates(question: DraftQuestion): Variant[] {
       (a: number, b: number) => 'Complete the pair that makes 10: ' + a + ' + ' + b + '.',
       (a: number, b: number) => 'Which addition sentence shows that ' + a + ' + ' + b + ' makes 10?',
     ];
+
+    templates.push(
+      (a: number, b: number) => 'A number bond has ' + a + ' and ' + b + '. What is the whole?',
+      (a: number, b: number) => 'A ten-frame has ' + a + ' counters and needs ' + b + ' more to be full. How many counters are there?',
+      (a: number, b: number) => 'Use the make-ten strategy to add ' + a + ' and ' + b + '.',
+      (a: number, b: number) => 'A pair of numbers is ' + a + ' and ' + b + '. Do they make 10 altogether?',
+      (a: number, b: number) => 'Complete this number bond to make ten: ' + a + ' and ' + b + '.',
+      (a: number, b: number) => 'A ten-frame shows ' + a + ' filled spaces. How many empty spaces are left if the total is 10?',
+      (a: number, b: number) => 'Which number must be added to ' + a + ' to make 10?',
+      (a: number, b: number) => 'A child has ' + a + ' counters and finds ' + b + ' more. How many counters make a group of ten?',
+      (a: number, b: number) => 'Find the missing part in the number bond: ' + a + ' + ? = 10.',
+      (a: number, b: number) => 'The whole is 10 and one part is ' + a + '. What is the other part?',
+      (a: number, b: number) => 'A frame needs ' + b + ' counters to complete ten. How many counters are already there?',
+      (a: number, b: number) => 'Join ' + a + ' and ' + b + '. Explain how the pair makes ten.',
+      (a: number, b: number) => 'What is the total when the two parts ' + a + ' and ' + b + ' are put together?',
+      (a: number, b: number) => 'A number bond is missing one part. If one part is ' + a + ', find the part that completes 10.',
+      (a: number, b: number) => 'A ten-frame is complete with 10 counters. If ' + a + ' are red, how many are yellow?',
+      (a: number, b: number) => 'A child counts ' + a + ' objects, then adds ' + b + ' to reach ten. What is the final total?',
+      (a: number, b: number) => 'Choose the pair of parts that combines to make 10: ' + a + ' and ' + b + '.',
+      (a: number, b: number) => 'A full group contains 10. One part contains ' + a + '. Find the remaining part.',
+      (a: number, b: number) => 'How many more than ' + a + ' are needed to make a total of 10?',
+      (a: number, b: number) => 'Use the number bond for ten to work out ' + a + ' + ' + b + '.',
+    );
     for (let a = 1; a <= 9; a += 1) {
       const b = 10 - a;
       for (const template of templates) variants.push({ promptNumbers: [a, b], prompt: template(a, b), answer: '10',
