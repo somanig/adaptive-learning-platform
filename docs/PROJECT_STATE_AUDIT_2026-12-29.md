@@ -177,3 +177,13 @@ This makes the repository owner's Actions included-compute allowance / billing b
 Owner verification path: GitHub avatar → Settings → Billing & licensing → Usage; inspect Actions compute usage and included allowance. Then open Budgets and alerts and inspect any Actions budget with “stop usage when budget limit is reached”. Separately inspect repository Settings → Actions → General for Actions permissions. The repository's Settings → Actions → Runners page is for registered self-hosted runners; it will not list GitHub's shared hosted `ubuntu-24.04` pool.
 
 No workflow or question data was changed as part of this diagnosis. Do not switch to self-hosted runners on the end-user laptop. Once the billing/permissions cause is resolved, rerun the existing preflight and Cloud CI workflows.
+
+### Public repository and hosted-runner recovery — 29 December 2026
+
+The repository owner changed `somanig/adaptive-learning-platform` to **public**. GitHub's repository API confirms `private=false`. Retrying the previously runner-less workflows now allocates standard hosted runners: jobs progressed through setup and checkout, confirming the runner-allocation blockage is resolved. This does not make CI green.
+
+The first real execution exposed a TypeScript syntax defect in `scripts/repair-p1-duplicate-stems.ts` in the P1 dollar-note template around line 674. Several quick repairs were themselves malformed because the file content replacement cut the array closure; the latest branch commit `ed4e0c7` uses a template literal and restores the closing array. The exact-head preflight for this latest commit is still pending; previous preflight attempts failed at the syntax step. Cloud CI on earlier head `a1ae5fe` also failed typecheck at the same location. Do not treat those runs as successful validation.
+
+A limited scan of the current default-branch tracked files found no service-account private key, GitHub token pattern, or committed `.env` file; `.env.example` contains placeholders. `firebase-applet-config.json` contains client-side Firebase configuration (including a Firebase API key), which is designed for browser use and is not a Firebase Admin credential. This was not a complete Git-history or every-branch secret audit; keep GitHub secret scanning enabled and rotate any credential found in historical commits. The repository is public, so all source, docs, workflows, and commit history are publicly readable.
+
+PR #84 remains open and unmerged. No question-bank JSON or live Firestore records have been changed. Continue with exact-head P1 tests, full-corpus dry-run and strict validator; only after all gates pass may any repair be applied.
