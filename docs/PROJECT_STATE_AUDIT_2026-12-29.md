@@ -216,3 +216,16 @@ PR #84 remains open and unmerged pending fresh exact-head Cloud CI confirmation 
 A direct read of `server/data/generatedP6QuestionBank.public.json` on main confirms the P6 Standard runtime bank is already published: 6,400 records across eight canonical `microTopicId` values (800 per topic), 6,400 unique question IDs, 6,400 unique normalized learner-facing prompts, all `publicationStatus=published`, all active, zero requiring human review, and zero quarantined. Every record is P6 Standard / `P6_Standard`.
 
 The legacy-folder audit's `canonical_folders_missing_comparison_incomplete` status refers only to the source authoring directory layout. `scripts/generate-p6-question-bank.ts` deliberately reads legacy `p6-*` / `p6s-*` folders, maps their topic aliases to canonical `sg-math-p6-*` identifiers, and builds the canonical public runtime bank. Therefore the missing canonical source folders are a non-blocking organisation/migration debt, not a P6 student-availability blocker. Preserve the legacy source files; no need to duplicate or archive them merely to satisfy the folder audit.
+
+### P5 coverage correction and next build priority — 29 December 2026
+
+Correction to the earlier CI wording: the P5–P6 validator's 80 files / 6,400 questions were **P6 files only**. The main repository contains no P5 question-bank JSON files, so that run did not validate P5 question-bank content.
+
+P5 currently has lesson-seed batches only:
+- Standard: 8 lesson objectives, with 2 guided + 1 independent + 1 transfer seed each = 32 question seeds.
+- Foundation: 14 lesson objectives, with 2 guided + 1 independent + 1 transfer seed each = 56 question seeds.
+- Neither batch currently includes retention questions.
+- The topic catalog contains 16 official P5 Standard micro-topics plus one textbook-supported extension, and 17 P5 Foundation micro-topics. Current lesson batches do not represent all catalog topics: six Standard and three Foundation micro-topics still need lesson coverage.
+- No P5 question-bank JSON folders or P5 public runtime bank exist in main.
+
+Next priority after P1 merge: complete the missing P5 Standard/Foundation lesson coverage, then build the P5 question bank across the approved topic/difficulty/purpose structure. Target remains 10–20 questions per topic per difficulty level, with generated content stored and validated in the question bank rather than hardcoded in the UI.
