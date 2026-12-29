@@ -4,7 +4,10 @@
 **Release date:** 29 December 2026  
 **Audience:** Developers and adult-led evaluators using synthetic data only  
 **Production status:** Not production-ready; no hosted deployment  
-**Release owner:** Product owner
+**Release owner:** Product owner  
+**Published release:** [GitHub v0.1.0-alpha.1](https://github.com/somanig/adaptive-learning-platform/releases/tag/v0.1.0-alpha.1)  
+**Tag target:** `5883e1e8c1ccb84abcab514a2cc7fa1c4955dede`  
+**Release ID:** `502354632`
 
 ## Why this release exists
 
@@ -43,7 +46,9 @@ Create a reproducible, versioned source checkpoint so development, review and fu
 - Main Cloud CI run #1314 passed on commit `714d91435e458af48ec7ec844bd84436aa6fab10`.
 - Main Cloud CI run #1319 passed on PR #86 merge commit `55675cf99c0fd67cbc7f674f772f62782953692c`.
 - Main Cloud CI run #1321 must pass on PR #87 merge commit `9721b071fb2e0373593ce6443b0311d01c7f77e6` before the release-preparation PR is merged.
-- The release-preparation PR must pass exact-head CI and the resulting main merge commit must pass Cloud CI before tag/release publication.
+- PR #88 exact-head Cloud CI #1322 passed: [run 52519427170](https://github.com/somanig/adaptive-learning-platform/actions/runs/52519427170).
+- Main Cloud CI #1323 passed on the release commit: [run 52519906923](https://github.com/somanig/adaptive-learning-platform/actions/runs/52519906923).
+- GitHub release/tag `v0.1.0-alpha.1` was created and verified against the release commit.
 
 ## Operational restrictions
 

@@ -2,12 +2,21 @@
 
 **Project:** Making Working Apps — Adaptive Learning Platform  
 **Document:** Master Development Roadmap  
-**Version:** 1.6  
+**Version:** 1.7  
 **Date:** 29 December 2026  
-**Status:** Working execution baseline — derived from the Workspace 00–10 specifications and current repository evidence  
+**Status:** Working execution baseline — v0.1.0-alpha.1 source pre-release published; P6 hosted production remains NO-GO  
 **Controlling reference:** Workspace 00 remains the master product authority. Specialist workspaces retain their domain authority. This roadmap coordinates implementation; it does not replace, merge, rename, or supersede any workspace specification.
 
 ---
+
+## Release checkpoint — 29 December 2026
+
+- Published public source-only pre-release: [v0.1.0-alpha.1 — P6 Technical Preview](https://github.com/somanig/adaptive-learning-platform/releases/tag/v0.1.0-alpha.1).
+- Release commit: `5883e1e8c1ccb84abcab514a2cc7fa1c4955dede`.
+- Exact release commit Cloud CI #1323 passed: [run 52519906923](https://github.com/somanig/adaptive-learning-platform/actions/runs/52519906923).
+- ADR 0001 accepts the existing Firebase/Express stack for the alpha and next controlled pilot; Cloudflare/Hono/Supabase migration is deferred pending evidence.
+- Cloud Run Singapore is the preferred hosting candidate, but no deployment is authorised under the strict no-billing constraint.
+- P6 production remains NO-GO: 8/14 Standard and 0/9 Foundation microtopics have runtime coverage; staging, guardian access, privacy, safeguarding, backups and operational gates remain open.
 
 ## 1. Purpose and decision rule
 
