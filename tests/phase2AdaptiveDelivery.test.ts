@@ -222,6 +222,84 @@ test('3-4. repository supports objective, prerequisite-aware, and learning-purpo
   assert.equal(transferOnly.items[0].isTransferVariant, true);
 });
 
+test('async question selection and coverage query each practice purpose in the server-only corpus', async () => {
+  const base = getStaticFallbackPublicRecords()[0];
+  assert.ok(base);
+  const objectiveId = 'p1_number_bonds_10';
+  const purposes = ['guided_practice', 'independent_check', 'transfer', 'retention_check'] as const;
+  const records = purposes.map((purpose) => makeCustomPublicQuestion({
+    ...structuredClone(base),
+    questionId: `purpose_query_${purpose}`,
+    legacyItemId: `purpose_query_${purpose}`,
+    objectiveId,
+    objectiveTitle: 'Number Bonds to 10',
+    objectiveCode: 'P1-NB-10',
+    level: 'P1',
+    pathway: 'Core',
+    cohort: 'P1',
+    purpose,
+    publicationStatus: 'published',
+    isActive: true,
+    quarantineStatus: 'none',
+  }));
+  const observedPurposes: string[] = [];
+  const repository = new QuestionRepository({
+    adapter: {
+      async queryPublic(filter) {
+        assert.equal(filter.objectiveId, objectiveId);
+        const purpose = filter.purpose;
+        assert.ok(purpose, 'Server query must constrain every page to a pedagogical purpose.');
+        observedPurposes.push(purpose);
+        const items = records.filter((record) => record.purpose === purpose);
+        return {
+          items,
+          totalMatched: items.length,
+          pageSize: 50,
+          nextCursor: null,
+          hasMore: false,
+          source: 'firestore',
+        };
+      },
+    },
+  });
+
+  const coverage = await repository.getObjectivePoolCoverage(objectiveId, 'P1', 'Core');
+  assert.deepEqual([...observedPurposes].sort(), [...purposes].sort());
+  assert.equal(coverage.totalPublished, 4);
+  assert.equal(coverage.hasGuided, true);
+  assert.equal(coverage.hasIndependent, true);
+  assert.equal(coverage.hasTransfer, true);
+  assert.equal(coverage.hasRetention, true);
+  assert.deepEqual(
+    purposes.map((purpose) => coverage.byPurpose[purpose]),
+    [1, 1, 1, 1],
+  );
+
+  observedPurposes.length = 0;
+  const transfer = await repository.selectQuestionForContext({
+    level: 'P1',
+    pathway: 'Core',
+    objectiveId,
+    desiredPurpose: 'transfer',
+    allowPurposeFallback: false,
+  });
+  assert.deepEqual(observedPurposes, ['transfer']);
+  assert.equal(transfer.question?.purpose, 'transfer');
+  assert.equal(transfer.question?.questionId, 'purpose_query_transfer');
+
+  observedPurposes.length = 0;
+  const guided = await repository.selectQuestionForContext({
+    level: 'P1',
+    pathway: 'Core',
+    objectiveId,
+    desiredPurpose: 'guided_practice',
+    allowPurposeFallback: true,
+  });
+  assert.deepEqual([...observedPurposes].sort(), [...purposes].sort());
+  assert.equal(guided.question?.purpose, 'guided_practice');
+  assert.equal(guided.poolCoverage.totalPublished, 4);
+});
+
 // 5. Difficulty-sensitive selection & 6. Variety / duplicate avoidance & 7. Prior exposure
 test('5-7. selection adapts to difficulty band, format/variant variety, and avoids prior exposure', async () => {
   const f1 = makeCustomPublicQuestion({
