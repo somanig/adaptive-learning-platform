@@ -273,27 +273,46 @@ function divisionCandidates(question: DraftQuestion): Variant[] {
   return variants;
 }
 function mentalTwoDigitCandidates(question: DraftQuestion): Variant[] {
-  const match = question.prompt.match(/calculate \d+ (plus|minus) \d+ mentally/i);
-  if (!match) throw new Error('Unsupported P1 mental two-digit prompt template: ' + question.questionId);
-  const operation = match[1].toLowerCase();
+  const tags = question.misconceptionTags ?? [];
+  const subtract = tags.some((tag) => /subtraction/i.test(tag))
+    || /−|\bminus\b|take away|subtract|taken away|remain|left/i.test(question.prompt);
+  const level = question.difficultyLevel;
   const variants: Variant[] = [];
-  if (operation === 'plus') {
-    for (let first = 10; first <= 90; first += 10) {
-      for (const second of [...Array.from({ length: 9 }, (_, i) => i + 1), 10, 20, 30, 40]) {
-        const total = first + second;
-        if (total > 100) continue;
-        variants.push({ promptNumbers: [first, second], answer: String(total),
-          workedSolution: 'Calculate mentally: ' + first + ' + ' + second + ' = ' + total + '.' });
-      }
-    }
-  } else {
-    for (let first = 20; first <= 99; first += 1) {
-      for (const second of [...Array.from({ length: 9 }, (_, i) => i + 1), 10, 20, 30, 40]) {
+  const templates = subtract
+    ? [
+      (a: number, b: number, result: number) => 'Mentally work out ' + a + ' − ' + b + '. What is the answer?',
+      (a: number, b: number, result: number) => 'Use tens and ones to subtract ' + b + ' from ' + a + '. What is the result?',
+      (a: number, b: number, result: number) => 'A number card shows ' + a + '. Take away ' + b + mentally. What number remains?',
+      (a: number, b: number, result: number) => 'At the school fair, a count is ' + a + '. Take away ' + b + '. What is the new count?',
+      (a: number, b: number, result: number) => 'After a break, calculate ' + a + ' − ' + b + ' mentally.',
+      (a: number, b: number, result: number) => 'Break ' + a + ' into tens and ones, then subtract ' + b + '. What is the answer?',
+    ]
+    : [
+      (a: number, b: number, result: number) => 'Mentally work out ' + a + ' + ' + b + '. What is the answer?',
+      (a: number, b: number, result: number) => 'Use tens and ones to add ' + b + ' to ' + a + '. What is the result?',
+      (a: number, b: number, result: number) => 'A number card shows ' + a + '. Add ' + b + ' mentally. What number do you reach?',
+      (a: number, b: number, result: number) => 'At the school fair, a count is ' + a + '. Add ' + b + '. What is the new count?',
+      (a: number, b: number, result: number) => 'After a break, calculate ' + a + ' + ' + b + ' mentally.',
+      (a: number, b: number, result: number) => 'Break ' + a + ' into tens and ones, then add ' + b + '. What is the answer?',
+    ];
+
+  for (let first = 10; first <= 90; first += 1) {
+    const maxSecond = level <= 3 ? 9 : level <= 7 ? 20 : 50;
+    for (let second = 1; second <= maxSecond; second += 1) {
+      let result: number;
+      if (subtract) {
         if (second >= first) continue;
-        const result = first - second;
-        variants.push({ promptNumbers: [first, second], answer: String(result),
-          workedSolution: 'Calculate mentally: ' + first + ' − ' + second + ' = ' + result + '.' });
+        if (level <= 3 && first % 10 < second) continue;
+        if (level >= 4 && level <= 7 && first % 10 >= second && second < 10) continue;
+        result = first - second;
+      } else {
+        result = first + second;
+        if (result > 100) continue;
+        if (level <= 3 && first % 10 + second >= 10) continue;
+        if (level >= 4 && level <= 7 && first % 10 + second < 10 && second < 10) continue;
       }
+      for (const template of templates) variants.push({ promptNumbers: [first, second], prompt: template(first, second, result), answer: String(result),
+        workedSolution: first + (subtract ? ' − ' : ' + ') + second + ' = ' + result + '. Use tens and ones to check the result.' });
     }
   }
   return variants;
