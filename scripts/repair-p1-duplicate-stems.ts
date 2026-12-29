@@ -723,6 +723,17 @@ function choiceCandidatesFor(question: DraftQuestion): Variant[] {
     default: throw new Error('No deterministic single-choice P1 duplicate repair exists for ' + question.microTopicId + '.');
   }
 }
+function assertReusableQuestionMetadata(question: DraftQuestion): void {
+  const acceptedEquivalents = question.evaluator.acceptedEquivalentAnswers ?? [];
+  if (acceptedEquivalents.length > 0) {
+    throw new Error('Cannot preserve accepted-equivalent answers after changing the canonical answer: ' + question.questionId);
+  }
+  const requiredHintKeys = ['L0', 'L1', 'L2', 'L3'];
+  const hints = requiredHintKeys.map((key) => question.hintLadder?.[key]);
+  if (hints.some((hint) => typeof hint !== 'string' || !hint.trim() || /\\d/.test(hint))) {
+    throw new Error('Cannot safely reuse missing, empty or operand-specific hints for ' + question.questionId);
+  }
+}
 export function createP1DuplicateVariant(
   question: DraftQuestion,
   usedNormalizedPrompts: ReadonlySet<string>,
@@ -730,6 +741,7 @@ export function createP1DuplicateVariant(
   if (!question.evaluator || question.evaluator.canonicalAnswer !== question.answer) {
     throw new Error('P1 answer/evaluator mismatch before repair: ' + question.questionId);
   }
+  assertReusableQuestionMetadata(question);
   let candidates: Variant[];
   if (question.format === 'numeric_input') {
     if ((question.options?.length ?? 0) !== 0) {
