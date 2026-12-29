@@ -55,6 +55,32 @@ jobs:
           VITE_E2E_ALLOW_ANONYMOUS_EVALUATION: 'true'
         run: bun run build
 
+      - name: Run every TypeScript node:test suite after build
+        run: bunx tsx --test tests/*.test.ts
+
+      - name: Smoke-test the built Node server entrypoint
+        env:
+          NODE_ENV: test
+          PORT: '3000'
+          HOST: 127.0.0.1
+          DISABLE_HMR: 'true'
+          FIREBASE_USE_ADC: 'false'
+          GEMINI_USE_MOCK: 'true'
+        run: |
+          npm run start > /tmp/mwa-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --show-error http://127.0.0.1:3000/api/health > /tmp/mwa-health.json; then
+              cat /tmp/mwa-health.json
+              curl --fail --silent --show-error http://127.0.0.1:3000/ > /dev/null
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/mwa-server.log
+          exit 1
+
       - name: Install temporary browser-test runner
         run: npm install --no-save --package-lock=false --legacy-peer-deps @playwright/test@1.58.2
 
