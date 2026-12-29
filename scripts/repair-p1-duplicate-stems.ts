@@ -150,9 +150,6 @@ function addWithin20Candidates(question: DraftQuestion): Variant[] {
       (a: number, b: number) => 'Which two numbers make 10 when ' + a + ' is joined with ' + b + '?',
       (a: number, b: number) => 'Complete the pair that makes 10: ' + a + ' + ' + b + '.',
       (a: number, b: number) => 'Which addition sentence shows that ' + a + ' + ' + b + ' makes 10?',
-    ];
-
-    templates.push(
       (a: number, b: number) => 'Calculate ' + a + ' + ' + b + ' using the make-ten strategy. What is the sum?',
       (a: number, b: number) => 'A ten-frame has ' + a + ' red counters and ' + b + ' yellow counters. How many counters are on the frame?',
       (a: number, b: number) => 'Two parts contain ' + a + ' and ' + b + ' counters. Find the total number of counters.',
@@ -169,60 +166,25 @@ function addWithin20Candidates(question: DraftQuestion): Variant[] {
       (a: number, b: number) => 'A child puts ' + a + ' objects with ' + b + ' more objects. How many objects are there?',
       (a: number, b: number) => 'The two parts are ' + a + ' and ' + b + '. What whole do they make?',
       (a: number, b: number) => 'Work out the total when ' + a + ' and ' + b + ' are put together.',
-    );
-
-    const contexts = [
-      'school fair', 'classroom activity', 'maths club', 'number game', 'learning station',
-      'school assembly', 'classroom display', 'family game', 'library activity', 'sports day',
-      'class project', 'puzzle challenge', 'school trip', 'home activity', 'maths lesson',
-      'classroom quiz', 'community event', 'toy shop', 'stationery shop', 'canteen activity',
-      'fundraising stall', 'treasure hunt', 'classroom market', 'museum visit', 'group task',
-      'morning warm-up', 'number-bond practice', 'ten-frame activity', 'counting game', 'pair work',
-      'school open house', 'maths corner', 'class collection', 'learning game', 'homework task',
-      'after-school activity', 'number challenge', 'classroom competition', 'pupil project', 'revision game',
+      (a: number, b: number) => 'A ten-frame shows ' + a + ' counters in one colour and ' + b + ' in another. How many counters are there?',
+      (a: number, b: number) => 'Join the set of ' + a + ' items to the set of ' + b + ' items. What is the total?',
+      (a: number, b: number) => 'Find how many items there are altogether: ' + a + ' in one set and ' + b + ' in another.',
+      (a: number, b: number) => 'A pupil combines ' + a + ' and ' + b + ' to make a full ten. What is the sum?',
+      (a: number, b: number) => 'How many counters are there in total when ' + a + ' and ' + b + ' are put together?',
+      (a: number, b: number) => 'Add the two parts, ' + a + ' and ' + b + ', to find the whole.',
+      (a: number, b: number) => 'A ten-frame is filled with ' + a + ' counters and ' + b + ' more. How many counters fill it?',
+      (a: number, b: number) => 'A group has ' + a + ' objects. Another ' + b + ' objects join it. Find the total.',
+      (a: number, b: number) => 'Work out the sum of ' + a + ' and ' + b + ' using a ten-frame.',
+      (a: number, b: number) => 'What whole is made from the two parts ' + a + ' and ' + b + '?',
     ];
-    for (const context of contexts) {
-      templates.push(
-        (a: number, b: number) => 'In the ' + context + ', ' + a + ' objects are joined with ' + b + ' more. How many objects are there altogether?',
-        (a: number, b: number) => 'During the ' + context + ', a child combines ' + a + ' and ' + b + ' counters. What is the total?',
-      );
-    }
-
-    const extraContexts = [
-      'a school fair', 'a classroom activity', 'a maths club session', 'a number game',
-      'a learning station', 'a school assembly', 'a classroom display', 'a family game',
-      'a library activity', 'a sports day', 'a class project', 'a puzzle challenge',
-      'a school trip', 'a home activity', 'a maths lesson', 'a classroom quiz',
-      'a community event', 'a toy shop activity', 'a stationery shop visit', 'a canteen activity',
-      'a fundraising stall', 'a treasure hunt', 'a classroom market', 'a museum visit',
-      'a group task', 'a morning warm-up', 'a ten-frame activity', 'a counting game',
-      'a pair-work task', 'a school open house', 'a maths corner activity', 'a class collection',
-      'a learning game', 'a homework task', 'an after-school activity', 'a number challenge',
-      'a classroom competition', 'a pupil project', 'a revision game', 'a number-bond exercise',
-    ];
-    for (const context of extraContexts) {
-      templates.push(
-        (a: number, b: number) => 'During ' + context + ', ' + a + ' objects are joined with ' + b + ' more objects. How many objects are there altogether?',
-        (a: number, b: number) => 'For ' + context + ', a pupil combines ' + a + ' and ' + b + ' counters. What is the total number of counters?',
-      );
-    }
-
-    const objectNouns = [
-      'counters', 'shells', 'stickers', 'beads', 'blocks', 'cards', 'pencils', 'tokens',
-      'marbles', 'buttons', 'cubes', 'books', 'flowers', 'balls', 'crayons', 'tiles',
-    ];
-    for (const context of [...contexts, ...extraContexts]) {
-      for (const noun of objectNouns) {
-        templates.push(
-          (a: number, b: number) => 'During ' + context + ', ' + a + ' ' + noun + ' are joined with ' + b + ' more ' + noun + '. How many ' + noun + ' are there altogether?',
-          (a: number, b: number) => 'At ' + context + ', ' + a + ' ' + noun + ' and ' + b + ' ' + noun + ' are put together. How many ' + noun + ' are there in all?',
-        );
-      }
-    }
     for (let a = 1; a <= 9; a += 1) {
       const b = 10 - a;
-      for (const template of templates) variants.push({ promptNumbers: [a, b], prompt: template(a, b), answer: '10',
-        workedSolution: a + ' + ' + b + ' = 10. These two numbers make 10.' });
+      for (const template of templates) variants.push({
+        promptNumbers: [a, b],
+        prompt: template(a, b),
+        answer: '10',
+        workedSolution: a + ' + ' + b + ' = 10. These two numbers make 10.',
+      });
     }
     return variants;
   }
@@ -901,7 +863,9 @@ export function createP1DuplicateVariant(
   const start = hashString(question.questionId) % candidates.length;
   for (let offset = 0; offset < candidates.length; offset += 1) {
     const candidate = candidates[(start + offset) % candidates.length];
-    if (question.format === 'numeric_input' && candidate.answer === question.answer) continue;
+    const invariantMakeTenFact = question.microTopicId === 'sg-math-p1-add-within20'
+      && /make 10|making 10|bond to make 10/i.test(question.prompt);
+    if (question.format === 'numeric_input' && candidate.answer === question.answer && !invariantMakeTenFact) continue;
     const prompt = candidate.prompt ?? replacePromptNumbers(question.prompt, candidate.promptNumbers);
     const normalized = normalizeStudentFacingPrompt(prompt);
     if (!normalized || usedNormalizedPrompts.has(normalized)) continue;
