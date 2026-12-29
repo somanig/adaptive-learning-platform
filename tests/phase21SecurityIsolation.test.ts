@@ -19,8 +19,7 @@ import { evaluateServerStaticQuestionAnswer } from '../server/lib/questionBankSt
 import { createAuthMiddleware } from '../server/middleware/auth';
 import { CURRICULUM_OBJECTIVES as CLIENT_CURRICULUM_OBJECTIVES } from '../src/data/curriculum';
 import { P6_STANDARD_GENERATED_OBJECTIVES } from '../src/data/generatedP6Objectives';
-import { P6_STANDARD_GENERATED_PUBLIC_QUESTIONS } from '../server/data/generatedP6QuestionBank.public';
-import { getServerStaticFallbackCorpus } from '../server/lib/questionBankStaticFallback';
+import { getGeneratedP6PublicQuestionRecords, getServerStaticFallbackCorpus } from '../server/lib/questionBankStaticFallback';
 import {
   PUBLIC_OBJECTIVE_CATALOG,
   PUBLIC_STUDENT_SAFE_QUESTIONS,
@@ -167,7 +166,8 @@ test('1. client and server catalogs share 94 source objectives plus 8 generated 
   for (const generatedObjective of P6_STANDARD_GENERATED_OBJECTIVES) {
     assert.ok(SERVER_CURRICULUM_OBJECTIVES.some((objective) => objective.id === generatedObjective.id), `${generatedObjective.id} must be available to server-side SLP logic`);
   }
-  assert.equal(P6_STANDARD_GENERATED_PUBLIC_QUESTIONS.length, 6400);
+  const generatedP6PublicQuestions = getGeneratedP6PublicQuestionRecords();
+  assert.equal(generatedP6PublicQuestions.length, 6400);
   assert.equal(PUBLIC_STUDENT_SAFE_QUESTIONS.length, 43);
 
   for (const obj of CLIENT_CURRICULUM_OBJECTIVES) {
@@ -187,7 +187,7 @@ test('1. client and server catalogs share 94 source objectives plus 8 generated 
   const fallback = getStaticFallbackPublicRecords();
   assert.equal(fallback.length, 43);
   const serverFallback = getServerStaticFallbackCorpus();
-  const generatedQuestionIds = new Set(P6_STANDARD_GENERATED_PUBLIC_QUESTIONS.map((question) => question.questionId));
+  const generatedQuestionIds = new Set(generatedP6PublicQuestions.map((question) => question.questionId));
   const serverGeneratedP6 = serverFallback.publicRecords.filter((question) => generatedQuestionIds.has(question.questionId));
   assert.equal(serverGeneratedP6.length, 6400, 'All generated P6 Standard questions must remain server-served');
   assert.equal(serverFallback.publicRecords.filter((question) => question.cohort === 'P6_Standard').length, 6436, 'The P6 Standard server corpus also retains 36 historical static seeds');
@@ -262,7 +262,7 @@ test('3. built client bundle (dist/) excludes all question-bank answers, isCorre
   assert.equal(mapFiles.length, 0, 'Production dist/ must not expose .map source maps');
 
   const combinedBundle = jsFiles.map((f) => fs.readFileSync(f, 'utf8')).join('\n');
-  for (const question of P6_STANDARD_GENERATED_PUBLIC_QUESTIONS) {
+  for (const question of generatedP6PublicQuestions) {
     assert.equal(combinedBundle.includes(question.questionId), false, `Server-only P6 question ${question.questionId} leaked into dist/`);
   }
 
