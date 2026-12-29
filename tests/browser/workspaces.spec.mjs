@@ -67,6 +67,42 @@ test.describe('workspace navigation smoke checks', () => {
 });
 
 
+test('server delivers P5 and P6 student-safe questions with only L0-L3 hints', async ({ request }) => {
+  const forbiddenKeys = [
+    'canonicalAnswer',
+    'acceptedEquivalents',
+    'correctOptionIds',
+    'evaluator',
+    'workedSolution',
+    'simulatedTutorNote',
+    'L4',
+  ];
+
+  for (const cohort of ['P5_Standard', 'P6_Standard']) {
+    const response = await request.get(
+      `/api/question-bank/public?cohort=${cohort}&purpose=guided_practice&limit=10`,
+    );
+    expect(response.status()).toBe(200);
+    const payload = await response.json();
+    expect(payload.ok).toBe(true);
+    expect(payload.items.length).toBeGreaterThan(0);
+    for (const question of payload.items) {
+      expect(question.cohort).toBe(cohort);
+      expect(Object.keys(question.hintsSafe).sort()).toEqual(['L0', 'L1', 'L2', 'L3']);
+      for (const option of question.optionsPublic ?? []) {
+        expect(Object.keys(option).sort()).toEqual(['id', 'label']);
+      }
+      const serialized = JSON.stringify(question);
+      for (const key of forbiddenKeys) expect(serialized).not.toContain(key);
+    }
+  }
+
+  const evaluation = await request.post('/api/question-bank/evaluate', {
+    data: { questionId: 'p1_nb_i1', rawInput: '2', isSkipped: false },
+  });
+  expect(evaluation.status()).toBe(401);
+});
+
 test.describe('student learning journey and session recovery', () => {
   test('student resumes the exact guided question and draft, then continues through independent, transfer and retention stages', async ({ page }) => {
     await page.goto('/');
