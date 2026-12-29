@@ -19,6 +19,7 @@ type DraftQuestion = {
 type DraftBatch = { schemaVersion: string; target: { microTopicId: string; internalDifficultyLevel: number }; questions: DraftQuestion[] };
 
 const root = join(process.cwd(), 'content', 'drafts', 'question-bank');
+// Server-only runtime JSON keeps question arrays outside browser source imports.
 const publicPath = join(process.cwd(), 'server', 'data', 'generatedP6QuestionBank.public.json');
 const privatePath = join(process.cwd(), 'server', 'data', 'generatedP6QuestionBank.private.json');
 const objectivesPath = join(process.cwd(), 'src', 'data', 'generatedP6Objectives.ts');
