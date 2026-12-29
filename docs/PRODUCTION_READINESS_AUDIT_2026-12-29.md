@@ -28,8 +28,11 @@ The read-only duplicate audit measured:
 | Unique normalized prompts | 16,413 |
 | Duplicate prompt groups | 861 |
 | Duplicate records beyond first | 2,787 |
-| P5/P6 files and questions | 80 / 6,400 |
+| P6 legacy draft files and questions | 80 / 6,400 |
 | P1 files and questions | 160 / 12,800 |
+
+
+The 80-file P5/P6 validation scope is entirely the eight legacy P6 Standard folders (10 internal levels each). It is not evidence of a P5 draft corpus. P5 Standard currently has only a small set of static seed questions, including the bar-model extension used by the P5 browser journey; P5 Foundation authoring is not present in the tracked draft files.
 
 All 2,787 duplicate records are in the P1 draft corpus. Nine P1 microtopics contain duplicates: add-concept (85), add-within-20 (629), add/subtract-to-100 (114), division-sharing (254), mental-two-digit (114), money (506), multiplication-groups (270), subtraction-concept (135), and subtraction-within-20 (680). The remaining tracked P1 microtopics have no duplicate prompts under the validator's normalization.
 
