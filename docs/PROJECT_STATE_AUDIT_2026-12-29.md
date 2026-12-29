@@ -197,3 +197,16 @@ The repository is public and GitHub-hosted runner allocation is restored. On PR 
 - The P5–P6 validator passing validates the legacy/draft batch schema and purpose counts; it does **not** prove canonical P6 folder migration or publication.
 
 PR #84 remains open and unmerged. The P1 repair is still a dry-run plan only; applying it must produce a complete field-level audit report and then pass strict all-scope validation with zero P1 duplicates. No Firestore/live service was touched. Public-repository secret review remains limited to current default-branch tracked files; inspect all branches/history and keep secret scanning active.
+
+### P1 repair applied and grammar corrected — 29 December 2026
+
+The verified P1 repair was applied on the PR branch only by GitHub Actions run #66. The full field-level report is committed at `content/reports/p1-duplicate-stem-repair-audit.json` (schema `p1-duplicate-stem-repair-audit-v1`, 2,787 records). It records before/after prompt, canonical answer, accepted equivalents, options, hints, worked solution, difficulty and purpose.
+
+Automated post-apply checks:
+- 6/6 arithmetic repair tests passed; 5/5 prompt grammar tests passed.
+- P1 strict validation passed: 160 files / 12,800 questions; 12,800 unique normalized prompts.
+- Strict all-scope validation passed: 240 files / 19,200 questions. The validator would fail on any duplicate/empty prompt, duplicate ID, evaluator mismatch, invalid difficulty vector, hint-policy issue, or purpose-count/schema error.
+- A further grammar audit corrected 163 singular/plural prompt issues across 38 P1 files; follow-up scan found zero remaining `1 + plural noun` cases in the 2,787 repair records. All 26 numeric records that retained the same answer are make-ten facts whose sum is invariant at 10; all changed learner-facing prompts are unique.
+- 69 P1 question files plus the audit report are included in the PR branch. These are draft question-bank files, not live Firestore records and not yet merged to `main`.
+
+PR #84 remains open and unmerged pending fresh exact-head Cloud CI confirmation and final review. The separate P6 canonical-folder gap is unchanged: 6,400 legacy questions remain in eight legacy topic folders; all eight canonical folders are missing. No P6 data was changed.
