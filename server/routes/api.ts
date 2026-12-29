@@ -75,15 +75,21 @@ export function createApiRouter(options: ApiRouterOptions = {}): Router {
     });
   });
 
-  // Readiness endpoint: production traffic is accepted only when the required
-  // server-side Firebase Admin dependency is configured. AI is optional.
+  // Readiness endpoint: production traffic is accepted only when Firebase Admin
+  // is configured and the target Firestore database answers a read-only probe. AI is optional.
   router.get('/ready', async (_req, res) => {
     const firebaseAdmin = getAdminStatus();
     // Development remains usable without cloud credentials. Production must prove
     // both Admin initialisation and an actual read against the configured database.
-    const firestoreAvailable = env.isProduction && firebaseAdmin.configured
-      ? await checkFirestore()
-      : false;
+    let firestoreAvailable = false;
+    if (env.isProduction && firebaseAdmin.configured) {
+      try {
+        firestoreAvailable = await checkFirestore();
+      } catch {
+        // Any unexpected probe failure must fail closed without leaking details.
+        firestoreAvailable = false;
+      }
+    }
     const ready = !env.isProduction || (firebaseAdmin.configured && firestoreAvailable);
     res.setHeader('Cache-Control', 'no-store');
     res.status(ready ? 200 : 503).json({
