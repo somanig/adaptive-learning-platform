@@ -236,27 +236,31 @@ function moneyCandidates(question: DraftQuestion): Variant[] {
   return variants;
 }
 function multiplicationCandidates(question: DraftQuestion): Variant[] {
-  if (!/prepares \d+ identical packs[\s.,;:!?-]*each pack contains \d+/i.test(question.prompt)) {
-    throw new Error('Unsupported P1 multiplication-groups prompt template: ' + question.questionId);
-  }
-  const itemMatch = question.prompt.match(/each pack contains \d+ (.+?)[.!?]?\s*how many (.+?) are needed/i);
-  if (!itemMatch) throw new Error('Could not identify the item label in ' + question.questionId);
-  const itemLabel = itemMatch[1].trim();
-  const itemQuestion = itemMatch[2].trim();
   const variants: Variant[] = [];
-  const max = question.difficultyLevel <= 3 ? 3 : question.difficultyLevel <= 7 ? 4 : 5;
+  const max = question.difficultyLevel <= 3 ? 5 : question.difficultyLevel <= 7 ? 7 : 10;
   const templates = [
-    (groups: number, each: number) => 'A class prepares ' + groups + ' identical packs. Each pack contains ' + each + ' ' + itemLabel + '. How many ' + itemQuestion + ' are needed?',
-    (groups: number, each: number) => groups + ' packs each contain ' + each + ' ' + itemLabel + '. How many ' + itemQuestion + ' are there altogether?',
-    (groups: number, each: number) => 'There are ' + groups + ' groups with ' + each + ' ' + itemLabel + ' in each group. How many ' + itemQuestion + ' are there?',
-    (groups: number, each: number) => 'A teacher makes ' + groups + ' sets of ' + each + ' ' + itemLabel + '. How many ' + itemQuestion + ' are used?',
+    (groups: number, each: number) => 'There are ' + groups + ' equal groups with ' + each + ' objects in each group. How many objects are there altogether?',
+    (groups: number, each: number) => 'A model shows ' + groups + ' equal groups with ' + each + ' counters in every group. Find the total number of counters.',
+    (groups: number, each: number) => 'Put ' + each + ' blocks in each of ' + groups + ' boxes. How many blocks are needed?',
+    (groups: number, each: number) => 'A teacher makes ' + groups + ' rows of ' + each + ' chairs. How many chairs are there?',
+    (groups: number, each: number) => 'There are ' + groups + ' bags with ' + each + ' marbles in each bag. How many marbles are there in all?',
+    (groups: number, each: number) => 'A garden has ' + groups + ' rows with ' + each + ' flowers in each row. How many flowers are there?',
+    (groups: number, each: number) => 'A shop packs ' + groups + ' packets with ' + each + ' stickers in each packet. How many stickers are packed?',
+    (groups: number, each: number) => groups + ' children each hold ' + each + ' cards. How many cards are held altogether?',
+    (groups: number, each: number) => 'A shelf has ' + groups + ' boxes. Each box contains ' + each + ' books. How many books are on the shelf?',
+    (groups: number, each: number) => 'A classroom sets out ' + groups + ' trays with ' + each + ' pencils on each tray. How many pencils are there altogether?',
   ];
   for (let groups = 2; groups <= max; groups += 1) {
-    for (let each = 2; each <= max; each += 1) {
+    for (let each = 1; each <= max; each += 1) {
       const total = groups * each;
+      if (total > 20) continue;
       for (const template of templates) {
-        variants.push({ promptNumbers: [groups, each], prompt: template(groups, each), answer: String(total),
-          workedSolution: 'Multiply the number of groups by the number in each group: ' + groups + ' × ' + each + ' = ' + total + '.' });
+        variants.push({
+          promptNumbers: [groups, each],
+          prompt: template(groups, each),
+          answer: String(total),
+          workedSolution: 'Multiply the number of groups by the number in each group: ' + groups + ' × ' + each + ' = ' + total + '.',
+        });
       }
     }
   }
