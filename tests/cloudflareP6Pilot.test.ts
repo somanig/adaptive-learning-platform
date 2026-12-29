@@ -85,3 +85,23 @@ test('Cloudflare pilot enforces independent review, release and idempotent stude
     assert.ok(Number(sqlite.prepare('SELECT count(*) AS n FROM review_events').get()?.n)>=5);
   } finally { sqlite.close(); }
 });
+
+
+test('D1 reviewer migration preserves existing decisions and adds a second reviewer slot', () => {
+  const sqlite = new DatabaseSync(':memory:');
+  try {
+    sqlite.exec(readFileSync('cloudflare/migrations/0001_init.sql','utf8'));
+    sqlite.prepare('INSERT INTO topics(id,objective_id,digest,objective_json,question_count) VALUES(?,?,?,?,1)')
+      .run('topic','objective','v1','{}');
+    sqlite.prepare(`INSERT INTO questions(id,topic_id,digest,ordinal,purpose,difficulty,public_json,private_json,review_json,valid,example)
+      VALUES('question','topic','v1',0,'guided_practice',1,'{}','{}','{}',1,0)`).run();
+    sqlite.prepare(`INSERT INTO reviews(question_id,dimension,digest,uid,decision,note,updated_at)
+      VALUES('question','curriculum','v1','reviewer-1','approve','Existing approval','2026-12-30T00:00:00.000Z')`).run();
+    sqlite.exec(readFileSync('cloudflare/migrations/0003_independent_reviewers.sql','utf8'));
+    sqlite.prepare(`INSERT INTO reviews(question_id,dimension,digest,uid,decision,note,updated_at)
+      VALUES('question','curriculum','v1','reviewer-2','approve','Independent approval','2026-12-30T00:01:00.000Z')`).run();
+    const rows=sqlite.prepare('SELECT uid,decision FROM reviews WHERE question_id=? AND dimension=? ORDER BY uid')
+      .all('question','curriculum') as Array<{uid:string;decision:string}>;
+    assert.deepEqual(rows,[{uid:'reviewer-1',decision:'approve'},{uid:'reviewer-2',decision:'approve'}]);
+  } finally { sqlite.close(); }
+});
