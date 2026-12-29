@@ -240,3 +240,67 @@ topics. Existing preview banks remain pinned, and changes to those banks
 require review. Run the review report for current digests and decisions.
 Production readiness remains blocked until approved content is generated and
 the other release gates are satisfied.
+
+
+## 30 December 2026 — bulk approval and production-pilot status refresh
+
+This section supersedes earlier statements that described the static review manifest as the only review mechanism. The current repository has two distinct release paths: the Firebase/Firestore collaborative review implementation (PR #98) and the separately deployed Cloudflare Workers/D1 P6 pilot (PR #99 and follow-ups #100–#102).
+
+### Verified repository and CI state
+
+- Current main commit at this checkpoint: 5e69b37b4ecab254d3fc32e29c8979f0648bdf6d, merged from PR #102.
+- Main Cloud CI #1363 passed on that exact commit: https://github.com/somanig/adaptive-learning-platform/actions/runs/52564145492.
+- PR #97 added 2,400 provisional questions for the 15 previously missing P6 topics. They remain provisional drafts and are not automatically released.
+- PR #98 implemented the Firebase/Firestore collaborative question-review workflow and admin-controlled per-topic release.
+- PR #99 added a separate Cloudflare Workers/D1 P6 pilot. Its deployment summary records 8,800 seeded source questions and zero released topics at deployment time.
+- PR #100 added verified registration, email verification, password reset, first-admin activation and administrator approval/denial of student and reviewer account requests.
+- PR #101 added an email-verification fallback.
+- PR #102 added Google sign-in. Its PR evidence says the live sign-in popup reaches Google's account selector. The latest main CI passed; CI is not proof that every production deployment component is current.
+
+### What is implemented — and what is not
+
+**Implemented in the Firebase/Firestore review path (PR #98):**
+- Per-question review across curriculum alignment, mathematical correctness and hint safety.
+- At least two distinct reviewer accounts required in each review area for each question.
+- Reviewer decisions are saved and audited; reviewers cannot overwrite another reviewer's decision.
+- Admin can publish or withdraw a topic after every question has the required independent approvals and automated validation.
+- A new review decision withdraws the topic; content digest changes require fresh review.
+- Production learner delivery is gated by a current topic release matching the content digest.
+
+**Implemented in the Cloudflare/D1 pilot (PRs #99–#102):**
+- An independent P6 pilot application and D1 question store.
+- Student/reviewer/admin account roles and administrator-controlled account approval.
+- Review and release records; students are intended to see only released questions.
+- Account approvals are distinct from question-content approvals.
+
+**Not evidenced as implemented:**
+- A bulk approve / approve-selected / approve-all operation for question reviews.
+- A bulk publish operation that releases several topics at once.
+- A completed human review campaign or actual approval records for the 8,800 seeded questions.
+- Any topic released to student delivery in the Cloudflare pilot.
+- A verified production deployment of the Firebase/Firestore collaborative review workflow.
+
+The phrase “bulk approval process” must therefore not be treated as complete. The repository contains review queues and per-question, per-dimension decisions, plus admin topic release. It does not currently document or evidence a safe batch approval action. The Cloudflare seed explicitly starts with zero released topics.
+
+### Scale of the remaining review work
+
+The Cloudflare pilot documentation says each question needs approval in three areas (curriculum, mathematics and hint safety) from at least two distinct reviewers. At 8,800 seeded questions, that is up to 52,800 reviewer-area approvals if every question is in scope and every area is recorded separately. This is a workload estimate, not a claim that all 8,800 records are valid, in-scope or ready for review. The 2,400 questions for 15 formerly missing topics are provisional and must not be treated as pre-approved.
+
+### Required next work
+
+1. Confirm which deployment is the intended production candidate: Cloudflare Workers/D1 pilot or Firebase/Firestore application. Do not mix their user, question or approval stores.
+2. Add a safe bulk-review workflow if desired: reviewer assignment by topic/level, filtered batch selection, per-question decision records, reviewer identity, digest binding, rationale, timestamps, concurrency protection and immutable audit events.
+3. Do not allow a batch operation to manufacture approvals. Each question must still receive the required independent human decisions in all three review areas from two distinct accounts. Batch tooling may streamline navigation/assignment/submission but cannot replace the evidence.
+4. Add a bulk topic-release queue for administrators only after the individual question approvals and automated gates are complete. Each topic release must remain separately auditable and digest-bound; a failed topic must not block or accidentally release another.
+5. Add tests for partial batch failure, stale digest, concurrent reviewers, duplicate submissions, reviewer self-overwrite, missing rationale, role escalation and release withdrawal after content changes.
+6. Run a synthetic end-to-end pilot test: create reviewer accounts, record real test decisions, verify audit records, release one synthetic topic, confirm student delivery, withdraw it and confirm delivery stops.
+7. Record live deployment URL/environment, deployed commit, D1 migration/seed version, reviewer identities (non-sensitive IDs only), topic release states and exact-head CI evidence in the release runbook.
+
+### Current decision
+
+**Bulk content approval: NOT IMPLEMENTED / NOT STARTED as a production batch operation.**  
+**Per-question collaborative review: IMPLEMENTED in the Firebase/Firestore path; not evidenced as deployed and used for real approvals.**  
+**Cloudflare P6 pilot: deployment is reported by PR #99; 8,800 source questions were seeded and zero topics were released at that checkpoint.**  
+**Account request approval: IMPLEMENTED in PR #100; this is not question-bank bulk approval.**  
+**Production release: NO-GO.** No claim of a completed content approval campaign or broad learner release is supported by the repository evidence.
+
