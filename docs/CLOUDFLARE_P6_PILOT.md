@@ -47,3 +47,12 @@ npm run cf:deploy
 ```
 
 After deployment, verify `/api/config`, sign-in, rejection of unenrolled accounts, review permissions, and an approved synthetic topic before enrolling learners. Firebase ID tokens can remain valid for up to about an hour after an identity change. Disable the D1 enrollment for immediate access removal. Keep the existing application available until the pilot passes end-to-end testing and the remaining workflows are migrated.
+
+
+## Independent review and resumable review queues
+
+A question requires **two distinct reviewer accounts for each** of the three review areas: curriculum alignment, mathematical correctness and hint safety. This means six attributable approval decisions per question, not merely two reviewers distributed across the three areas. A reviewer may update their own decision but cannot replace another reviewer's decision. A change request blocks publication until resolved; any review change withdraws a previously released topic.
+
+Migration `0003_independent_reviewers.sql` changes the D1 review key to `(question_id, dimension, uid)`, preserving existing review records while allowing the second reviewer to submit an independent decision. Apply it through the normal ordered Wrangler D1 migration process before deploying the corresponding Worker code. Do not run ad hoc SQL against the live database.
+
+The reviewer interface provides a resumable **Next needing my review** queue for the selected review area. It finds questions for which the signed-in reviewer has not yet recorded a decision. It does not approve questions automatically. Topic publication checks that every current valid question has two distinct approvals in every review area and has no outstanding change request.
