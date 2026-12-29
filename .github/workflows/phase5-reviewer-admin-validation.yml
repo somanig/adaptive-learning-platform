@@ -49,6 +49,5 @@ jobs:
           VITE_FIREBASE_STORAGE_BUCKET: adaptive-learning-ci.appspot.com
           VITE_FIREBASE_MESSAGING_SENDER_ID: '000000000000'
           VITE_FIRESTORE_DATABASE_ID: ci-test-db
-          VITE_BOOTSTRAP_ADMIN_EMAIL: ci-admin@example.test
         run: bun run build
       - run: bunx tsx --test tests/phase5ReviewerWorkspace.test.ts tests/phase3dQuestionDraftReview.test.ts tests/phase21SecurityIsolation.test.ts
