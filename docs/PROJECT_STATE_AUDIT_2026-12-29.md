@@ -187,3 +187,13 @@ The first real execution exposed a TypeScript syntax defect in `scripts/repair-p
 A limited scan of the current default-branch tracked files found no service-account private key, GitHub token pattern, or committed `.env` file; `.env.example` contains placeholders. `firebase-applet-config.json` contains client-side Firebase configuration (including a Firebase API key), which is designed for browser use and is not a Firebase Admin credential. This was not a complete Git-history or every-branch secret audit; keep GitHub secret scanning enabled and rotate any credential found in historical commits. The repository is public, so all source, docs, workflows, and commit history are publicly readable.
 
 PR #84 remains open and unmerged. No question-bank JSON or live Firestore records have been changed. Continue with exact-head P1 tests, full-corpus dry-run and strict validator; only after all gates pass may any repair be applied.
+
+### Final verification checkpoint — 29 December 2026
+
+The repository is public and GitHub-hosted runner allocation is restored. On PR #84 head `dab8015`:
+- P1 duplicate-repair preflight run #63 **passed**: 6/6 targeted tests passed; the read-only full-corpus dry-run checked 160 files / 12,800 questions and planned 2,787 deterministic repairs across 861 duplicate prompt groups. The planned result has 12,800 unique normalized prompts across 69 files. **writesPerformed=false**; no question JSON was changed.
+- Cloud CI run #1284 **passed**: 73 application verification checks, typecheck, frontend/server build, all TypeScript node:test suites, Chromium installation, 15 Playwright desktop/mobile browser tests, 9 Firestore rules emulator tests, legacy P6 audit, and P5–P6 question-bank validation (80 files / 6,400 questions; minimum 20 per purpose).
+- P6 reconciliation remains incomplete: 80 legacy files / 6,400 questions exist across eight P6 topics, but all eight canonical folders are absent. The audit status is `canonical_folders_missing_comparison_incomplete`; no canonical-vs-legacy field comparison can be made, no topics are safe to archive, and no legacy files were removed. Duplicate legacy IDs: 0.
+- The P5–P6 validator passing validates the legacy/draft batch schema and purpose counts; it does **not** prove canonical P6 folder migration or publication.
+
+PR #84 remains open and unmerged. The P1 repair is still a dry-run plan only; applying it must produce a complete field-level audit report and then pass strict all-scope validation with zero P1 duplicates. No Firestore/live service was touched. Public-repository secret review remains limited to current default-branch tracked files; inspect all branches/history and keep secret scanning active.
