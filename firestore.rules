@@ -58,6 +58,11 @@ service cloud.firestore {
       return val in ['student', 'parent', 'reviewer', 'admin'];
     }
 
+    // Admin status is represented only by admins/{uid}, never by userRoles.
+    function isAssignableUserRole(val) {
+      return val in ['student', 'parent', 'reviewer'];
+    }
+
     function isValidLevel(val) {
       return val in ['P1', 'P2', 'P3', 'P4', 'P5', 'P6'];
     }
@@ -121,7 +126,7 @@ service cloud.firestore {
         && data.keys().hasOnly(['uid', 'email', 'role', 'assignedBy', 'updatedAt'])
         && isValidId(data.uid)
         && isValidEmail(data.email)
-        && isValidRole(data.role)
+        && isAssignableUserRole(data.role)
         && isValidId(data.assignedBy)
         && data.assignedBy == request.auth.uid
         && data.updatedAt is timestamp;
