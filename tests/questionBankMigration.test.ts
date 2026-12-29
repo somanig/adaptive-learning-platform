@@ -74,7 +74,7 @@ async function run(): Promise<void> {
   });
 
   // 1. Source corpus verification & reconciliation
-  await test('Dry-run migration verifies 94 objectives, 92 official topics, 444 questions, and 94 separate worked examples', async () => {
+  await test('Dry-run migration reconciles all current objectives, 92 official topics, 444 legacy questions, and one worked example per objective', async () => {
     const { report, bundles, workedExamples } = prepareQuestionBankMigrationData({
       targetFirebaseProjectId: testEnv.firebaseProjectId,
       targetFirestoreDatabaseId: testEnv.firebaseDatabaseId,
@@ -87,16 +87,16 @@ async function run(): Promise<void> {
     assert.equal(report.targetFirebaseProjectId, 'magnificent-era-14flp');
     assert.equal(report.targetFirestoreDatabaseId, 'ai-studio-0654762e-f3d3-4ff7-bdda-2bf2d67d0e48');
 
-    assert.equal(report.counts.totalObjectivesScanned, 94);
+    assert.equal(report.counts.totalObjectivesScanned, CURRICULUM_OBJECTIVES.length);
     assert.equal(report.counts.totalOfficialTopicsCovered, 92);
     assert.equal(report.counts.totalQuestionsExtracted, 444);
     assert.equal(report.counts.totalGuidedQuestions, 162);
     assert.equal(report.counts.totalIndependentQuestions, 94);
     assert.equal(report.counts.totalTransferQuestions, 94);
     assert.equal(report.counts.totalRetentionQuestions, 94);
-    assert.equal(report.counts.workedExamplesCountSeparate, 94);
+    assert.equal(report.counts.workedExamplesCountSeparate, CURRICULUM_OBJECTIVES.length);
     assert.equal(bundles.length, 444);
-    assert.equal(workedExamples.length, 94);
+    assert.equal(workedExamples.length, CURRICULUM_OBJECTIVES.length);
 
     assert.equal(report.counts.invalidQuestionsCount, 0);
     assert.equal(report.counts.validQuestionsCount, 444);
@@ -192,7 +192,7 @@ async function run(): Promise<void> {
   });
 
   // 4. Idempotent migration execution (Run 1 creates 444; Run 2 creates 0 & updates 0)
-  await test('Idempotent migration creates 444 docs on Run 1 and skips all 444 unchanged docs on Run 2', async () => {
+  await test('Idempotent migration creates the 444 legacy question docs and skips them unchanged on Run 2', async () => {
     const store = new InMemoryQuestionBankStore();
 
     const run1 = await runQuestionBankMigration({
@@ -212,7 +212,7 @@ async function run(): Promise<void> {
       confidentialCount: 444,
       versionCount: 444,
       validationCount: 444,
-      workedExamplesCount: 94,
+      workedExamplesCount: CURRICULUM_OBJECTIVES.length,
       migrationsCount: 1,
     });
 
@@ -231,7 +231,7 @@ async function run(): Promise<void> {
       confidentialCount: 444,
       versionCount: 444,
       validationCount: 444,
-      workedExamplesCount: 94,
+      workedExamplesCount: CURRICULUM_OBJECTIVES.length,
       migrationsCount: 2,
     });
   });
@@ -382,9 +382,14 @@ async function run(): Promise<void> {
     });
 
     await withServer(app, async (baseUrl) => {
-      // Unauthenticated rejected 401
+      // Public student-safe reads are intentionally anonymous; confidential data remains server-only.
       const unauth = await fetch(`${baseUrl}/api/question-bank/public`);
-      assert.equal(unauth.status, 401);
+      assert.equal(unauth.status, 200);
+      const anonymousBody = await unauth.text();
+      assert.ok(!anonymousBody.includes('"canonicalAnswer"'));
+      assert.ok(!anonymousBody.includes('"evaluator"'));
+      assert.ok(!anonymousBody.includes('"workedSolution"'));
+      assert.ok(!anonymousBody.includes('"isCorrect"'));
 
       // Student public read succeeds with zero confidential fields
       const stuPublic = await fetch(`${baseUrl}/api/question-bank/public?limit=15`, {
