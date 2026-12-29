@@ -163,24 +163,55 @@ function addWithin20Candidates(question: DraftQuestion): Variant[] {
   return variants;
 }
 function addSub100Candidates(question: DraftQuestion): Variant[] {
-  const match = question.prompt.match(/base[-\s]ten model shows \d+ as \d+ tens and \d+ ones[\s.,;:!?-]*(add|take away)[\s.,;:!?-]*\d+/i);
-  if (!match) throw new Error('Unsupported P1 addition/subtraction-within-100 prompt template: ' + question.questionId);
-  const operation = match[1].toLowerCase();
+  const tags = question.misconceptionTags ?? [];
+  const subtract = tags.some((tag) => /subtraction/i.test(tag))
+    || /−|\bminus\b|subtract|take away|taken away|removed|used|loses|remain|left/i.test(question.prompt);
+  const level = question.difficultyLevel;
   const variants: Variant[] = [];
+  const templates = subtract
+    ? [
+      (a: number, b: number, result: number) => 'Calculate ' + a + ' − ' + b + '. Show the correct place-value columns in your working.',
+      (a: number, b: number, result: number) => 'Use the tens and ones columns to work out ' + a + ' − ' + b + '.',
+      (a: number, b: number, result: number) => 'A base-ten model shows ' + a + '. Take away ' + b + '. What number does the model show?',
+      (a: number, b: number, result: number) => 'There are ' + a + ' items. ' + b + ' are taken away. How many remain?',
+      (a: number, b: number, result: number) => 'A collection has ' + a + ' items and ' + b + ' are used. Find the amount left.',
+      (a: number, b: number, result: number) => 'Use place value to work out the result of ' + a + ' − ' + b + '.',
+      (a: number, b: number, result: number) => 'A number card shows ' + a + '. Take away ' + b + ' using tens and ones. What is the result?',
+    ]
+    : [
+      (a: number, b: number, result: number) => 'Calculate ' + a + ' + ' + b + '. Show the correct place-value columns in your working.',
+      (a: number, b: number, result: number) => 'Use the tens and ones columns to work out ' + a + ' + ' + b + '.',
+      (a: number, b: number, result: number) => 'A base-ten model shows ' + a + '. Add ' + b + '. What number does the model show?',
+      (a: number, b: number, result: number) => 'There are ' + a + ' items. ' + b + ' more are added. How many are there altogether?',
+      (a: number, b: number, result: number) => 'A collection has ' + a + ' items and receives ' + b + ' more. Find the new total.',
+      (a: number, b: number, result: number) => 'Use place value to work out the result of ' + a + ' + ' + b + '.',
+      (a: number, b: number, result: number) => 'A number card shows ' + a + '. Add ' + b + ' using tens and ones. What is the result?',
+    ];
+
   for (let tens = 1; tens <= 9; tens += 1) {
     for (let ones = 0; ones <= 9; ones += 1) {
-      const base = tens * 10 + ones;
-      for (let amount = 1; amount <= 9; amount += 1) {
-        if (operation === 'add') {
-          const result = base + amount;
-          if (result > 100 || (question.difficultyLevel <= 3 && ones + amount >= 10)) continue;
-          variants.push({ promptNumbers: [base, tens, ones, amount], answer: String(result),
-            workedSolution: 'Use the base-ten model: ' + base + ' + ' + amount + ' = ' + result + '.' });
+      const first = tens * 10 + ones;
+      const amounts = level <= 3
+        ? Array.from({ length: 9 }, (_, i) => i + 1)
+        : level <= 7
+          ? [...Array.from({ length: 9 }, (_, i) => i + 1), 10, 20, 30]
+          : [...Array.from({ length: 9 }, (_, i) => i + 1), 10, 20, 30, 40, 50];
+      for (const amount of amounts) {
+        let result: number;
+        if (subtract) {
+          if (first <= amount) continue;
+          if (level <= 3 && ones < amount) continue;
+          if (level >= 4 && level <= 7 && ones >= amount && amount < 10) continue;
+          result = first - amount;
         } else {
-          if (base < amount || (question.difficultyLevel <= 3 && ones < amount)) continue;
-          const result = base - amount;
-          variants.push({ promptNumbers: [base, tens, ones, amount], answer: String(result),
-            workedSolution: 'Use the base-ten model: ' + base + ' − ' + amount + ' = ' + result + '.' });
+          result = first + amount;
+          if (result > 100) continue;
+          if (level <= 3 && amount < 10 && ones + amount >= 10) continue;
+          if (level >= 4 && level <= 7 && amount < 10 && ones + amount < 10) continue;
+        }
+        for (const template of templates) {
+          variants.push({ promptNumbers: [first, amount], prompt: template(first, amount, result), answer: String(result),
+            workedSolution: first + (subtract ? ' − ' : ' + ') + amount + ' = ' + result + '. Use tens and ones to check the result.' });
         }
       }
     }
