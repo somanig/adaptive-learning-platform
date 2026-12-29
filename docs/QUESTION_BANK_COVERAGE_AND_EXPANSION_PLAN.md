@@ -424,3 +424,16 @@ P6 remains unreconciled: 6,400 legacy questions across 80 files in eight legacy 
 The generated public runtime file `server/data/generatedP6QuestionBank.public.json` contains 6,400 P6 Standard questions: eight canonical micro-topics with 800 questions each. Verification found 6,400 unique IDs, 6,400 unique normalized prompts, 6,400 published and active records, zero human-review flags, and zero quarantined records.
 
 The eight legacy source folders remain the generator input. `scripts/generate-p6-question-bank.ts` maps their legacy IDs to canonical `sg-math-p6-*` IDs when generating runtime records. The audit finding that canonical source folders are absent is a non-blocking organisation/migration debt; it does not mean P6 runtime questions are missing or unpublished. Preserve the source folders; no duplicate copies or archive operation is needed for student availability.
+
+### P5 question-bank gap confirmed — 29 December 2026
+
+Correction: the CI validator reported 80 files / 6,400 questions for its P5–P6 scope, but all 80 matched files are P6; there are currently no P5 question-bank JSON files and no P5 public runtime bank.
+
+P5 lesson seeds:
+- Standard: 8 lessons and 32 seeds (16 guided, 8 independent, 8 transfer).
+- Foundation: 14 lessons and 56 seeds (28 guided, 14 independent, 14 transfer).
+- Retention seeds: 0.
+- Catalog: 16 official P5 Standard micro-topics plus one textbook-supported extension; 17 P5 Foundation micro-topics.
+- Coverage gap: six Standard and three Foundation catalog topics are not represented in the existing lesson batches.
+
+P5 build order: complete missing lesson coverage, then generate 10–20 questions per topic per difficulty level, ensuring guided practice, independent check, transfer and retention coverage. Keep Standard and Foundation question banks separate and store generated records in the question bank, not UI code.
