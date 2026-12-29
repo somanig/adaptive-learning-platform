@@ -634,6 +634,21 @@ function divisionChoiceCandidates(question: DraftQuestion): Variant[] {
     (g: number, n: number, t: number) => 'Which multiplication sentence checks that ' + t + ' objects can be shared equally among ' + g + ' groups with ' + n + ' in each?',
     (g: number, n: number, t: number) => 'A class packs ' + t + ' items into ' + g + ' bags with ' + n + ' in each. Which equation checks the packing?',
     (g: number, n: number, t: number) => 'Recall the equal-group check: ' + g + ' groups of ' + n + ' make ' + t + '. Choose the matching multiplication sentence.',
+    (g: number, n: number, t: number) => 'A teacher arranges ' + t + ' counters in ' + g + ' equal groups. Each group has ' + n + '. Which multiplication sentence is correct?',
+    (g: number, n: number, t: number) => 'At a class activity, ' + g + ' teams receive ' + n + ' cards each. Which equation shows the total of ' + t + ' cards?',
+    (g: number, n: number, t: number) => 'A display has ' + g + ' rows with ' + n + ' objects in each row. Choose the multiplication sentence for ' + t + '.',
+    (g: number, n: number, t: number) => 'Which equation proves that ' + g + ' groups of ' + n + ' contain ' + t + ' objects?',
+    (g: number, n: number, t: number) => 'A shop packs ' + n + ' items into each of ' + g + ' bags. Which multiplication sentence gives ' + t + ' items?',
+    (g: number, n: number, t: number) => 'There are ' + t + ' objects altogether in ' + g + ' equal groups. Each group has ' + n + '. Select the check.',
+    (g: number, n: number, t: number) => 'A pupil makes ' + g + ' equal groups of ' + n + ' counters. Which equation checks the number of counters?',
+    (g: number, n: number, t: number) => 'A tray holds ' + g + ' groups of ' + n + ' shells. Which multiplication sentence shows all ' + t + ' shells?',
+    (g: number, n: number, t: number) => 'Choose the multiplication fact that represents ' + g + ' equal groups containing ' + n + ' each.',
+    (g: number, n: number, t: number) => 'A class shares ' + t + ' stickers into ' + g + ' equal sets of ' + n + '. Which equation checks this?',
+    (g: number, n: number, t: number) => 'Which multiplication sentence shows ' + g + ' lots of ' + n + ' making ' + t + '?',
+    (g: number, n: number, t: number) => 'A garden has ' + g + ' rows of ' + n + ' plants. Which equation checks the total number of ' + t + ' plants?',
+    (g: number, n: number, t: number) => 'The total is ' + t + '. It is made from ' + g + ' equal groups of ' + n + '. Select the matching equation.',
+    (g: number, n: number, t: number) => 'A teacher puts ' + n + ' pencils on each of ' + g + ' tables. Which multiplication fact gives ' + t + '?',
+    (g: number, n: number, t: number) => 'For a maths game, ' + g + ' players each collect ' + n + ' tokens. Which equation shows the total ' + t + '?',
   ];
   for (let groups = 2; groups <= 5; groups += 1) {
     for (let each = 1; each <= 10; each += 1) {
