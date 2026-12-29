@@ -137,7 +137,7 @@ function makeObjective(topicId: string, questions: DraftQuestion[]): LearningObj
         : { ...template.visual, type: visualType, defaultA: 25, defaultB: 100, defaultC: 100, labelA: 'Part', labelB: 'Whole', unit: 'percent' };
   const mathStrand = topic.subStrand === 'Algebra' ? 'Algebra'
     : topic.subStrand === 'Fractions' ? 'Fractions & Decimals' : 'Ratio & Percentage';
-  const objective: LearningObjective = {
+  return {
     ...template,
     id: `p6s_bank_${topicId.replace(/^sg-math-/, '').replace(/[^a-z0-9]+/gi, '_')}`,
     code: `P6S-QB-${topicId.replace(/^sg-math-/, '').toUpperCase().replace(/[^A-Z0-9]+/g, '-')}`,
@@ -179,28 +179,6 @@ function makeObjective(topicId: string, questions: DraftQuestion[]): LearningObj
     })),
     initialReviewStatus: 'approved_published',
     authorId: 'ai_generated_question_bank',
-  };
-
-  // Generated question records are the complete bank. Keep a small, valid
-  // instructional sample on the objective itself for legacy curriculum consumers
-  // and completeness checks; full difficulty/purpose coverage remains in the bank.
-  const guidedItems = questions
-    .filter((question) => question.purpose === 'guided_practice')
-    .slice(0, 2)
-    .map((question) => makeItem(question, objective));
-  const independentItems = questions
-    .filter((question) => question.purpose === 'independent_check')
-    .slice(0, 1)
-    .map((question) => makeItem(question, objective));
-  const transferQuestion = questions.find((question) => question.purpose === 'transfer');
-  const retentionQuestion = questions.find((question) => question.purpose === 'retention_check');
-
-  return {
-    ...objective,
-    guidedItems,
-    independentItems,
-    transferItem: transferQuestion ? makeItem(transferQuestion, objective) : undefined,
-    retentionItem: retentionQuestion ? makeItem(retentionQuestion, objective) : undefined,
   };
 }
 function makeItem(q: DraftQuestion, objective: LearningObjective): PracticeItem {
