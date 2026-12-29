@@ -40,7 +40,7 @@ The generated P6 public and confidential runtime banks are committed as server-o
 
 - Student delivery uses a server-filtered public projection and fail-closed eligibility.
 - Answer evaluation is authoritative and server-side; the browser does not receive canonical answers, accepted equivalents, evaluator specs, correctness flags or L4 material.
-- The generated 6,400-question P6 Standard public bank and its confidential evaluator bank are stored as server-only JSON under `server/data/`; the client keeps only lightweight objective metadata and 43 small static safe fallback records.
+- The generated 6,400-question P6 Standard public bank and its confidential evaluator bank are stored as server-side JSON under `server/data/`; the client bundle and student HTTP responses are tested not to contain confidential fields. **However, the repository is public and the confidential JSON plus authoring drafts are downloadable from GitHub. This is a release-blocking assessment-integrity issue; 'server-only' currently means not shipped to the browser, not private from repository readers.**
 - The P6 runtime generation workflow validates P5/P6 drafts and commits generated server JSON when the P6 generator or P6 draft inputs change.
 - See [Question Bank Runtime Layout](docs/QUESTION_BANK_RUNTIME_LAYOUT.md) for the measured browser bundle reduction and isolation checks.
 
@@ -48,17 +48,18 @@ The generated P6 public and confidential runtime banks are committed as server-o
 
 This repository snapshot is **not production-ready**. Before any real learner data or public launch:
 
-1. Repair P1 duplicate stems and pass strict all-scope validation without weakening guards.
-2. Reconcile all eight legacy P6 folders against canonical `sg-math-p6-*` folders using the required field-by-field diff. No historical files have been deleted; canonical counterparts are currently absent from this GitHub snapshot.
-3. Reconcile or restore the canonical validated-draft publisher from the AI Studio workspace.
-4. Keep the verified server-only P6 JSON runtime artifacts and explicit generation workflow; the generator has already been removed from normal `dev`, `build`, `lint`, and `test` commands. Preserve this fast-path architecture.
-5. Complete learner privacy/consent, retention/deletion, backup/restore, incident response, monitoring, cost ceilings and isolated staging deployment verification.
-6. Complete missing curriculum coverage, including P2–P4, P5 Foundation and remaining P1 topics.
+1. Complete the P6 release scope: 14 Standard and 9 Foundation official micro-topics. The current runtime covers only 8 Standard topics (6,400 questions); 6 Standard topics and all 9 Foundation topics remain unbuilt.
+2. Restore exact authored internal difficulty levels 1–10 in server-side runtime records and test adaptive selection; keep student-facing labels limited to Basic / Medium / Expert.
+3. Contain the public-repository exposure of answer/evaluator material. Move confidential content and authoring drafts to a private data source and address historical public commits; deleting the latest files alone is insufficient.
+4. Provision isolated staging Firebase, migrate public/confidential question records, and verify identity, role/guardian ownership, real persistence, account switching and session recovery.
+5. Select and deploy a reproducible HTTPS staging host with health/readiness checks, monitoring, rate limits, backup/restore and rollback.
+6. Complete consent/privacy, retention/deletion, safeguarding, accessibility, incident response and cost controls before real learner data.
+7. P5, P1 expansion and other grades remain paused until P6 reaches the production acceptance gate.
 
 ## Latest exact-head verification (29 December 2026)
 
-Main commit `0d7996c293c452cd81da0887ddb11162d8284f93` passed Cloud CI run `52448669879`: TypeScript typecheck, 63/63 application verification checks, production frontend/server build, all `tests/*.test.ts` suites, 15/15 Chromium Playwright tests (including the real Node server on port 3000, P5/P6 question delivery, diagnostic/SLP journey and all four workspaces), 9/9 Firestore Rules emulator tests, and P5/P6 draft validation (80 files / 6,400 P6 questions). The CI also emits a read-only duplicate-stem diagnostic. The passing P5/P6 validator does not validate all P1 drafts. A strict all-scope run on the same 240-file repository corpus failed with 2,787 duplicate learner-facing records across 861 prompt groups; the validator remains strict and P1 is not publishable.
+Main commit `f85eeef0b0567ffb2b943ed0ea81c7ef9864b52b` passed Cloud CI run `52503479144` (#1302): typecheck, 78 application verification checks, production frontend/server build, all TypeScript node:test suites, 15/15 Chromium Playwright desktop/mobile tests and 9/9 Firestore Rules emulator tests. The P5/P6 authoring validator checked 80 files / 6,400 P6 questions. PR #84 repaired 2,787 P1 repeated prompts across 861 groups; targeted tests and strict all-scope validation passed before merge. These checks do not certify live Firebase, hosting or production data controls.
 
-The eight legacy P6 folders (80 files / 6,400 questions) have no canonical `sg-math-p6-*` counterparts in this GitHub snapshot. Their identical/modified/unique counts are therefore not computable; no files were deleted or archived. The 560-file / 44,800-question corpus and canonical publisher reported from the separate AI Studio workspace remain unreconciled here.
+The generator maps eight legacy P6 Standard source folders to canonical runtime micro-topic IDs; this source-layout mapping is non-blocking for current delivery. P6 coverage remains incomplete: 8/14 Standard and 0/9 Foundation micro-topics. The current generator discards exact source 1–10 difficulty level metadata. See [P6 Production Readiness Audit](docs/P6_PRODUCTION_READINESS_AUDIT_2026-12-29.md) for the current NO-GO blockers.
 
 No production Firestore writes, rules deployments or production hosting deployments are performed by the development workflow.
