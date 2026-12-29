@@ -2,7 +2,7 @@ import type { LearningObjective, TaskPurpose } from '../../src/types/domain';
 
 export const BULK_GENERATION_LIMITS = {
   maxItemsPerJob: 50,
-  maxItemsPerUtcDay: 100,
+  maxItemsPerUtcDay: 25,
   maxItemsPerObjective: 10,
   supportedPurposes: ['diagnostic_broad', 'diagnostic_targeted', 'teaching', 'guided_practice', 'independent_check', 'transfer', 'retention_check'] as const,
 } as const;
