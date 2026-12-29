@@ -287,10 +287,10 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
                 SELECT 'curriculum' AS dimension UNION ALL
                 SELECT 'mathematics' UNION ALL
                 SELECT 'hintSafety'
-              ) required
+              ) required_areas
               WHERE (SELECT count(DISTINCT r.uid) FROM reviews r
                 WHERE r.question_id=q.id AND r.digest=topics.digest
-                  AND r.dimension=required.dimension AND r.decision='approve') < 2
+                  AND r.dimension=required_areas.dimension AND r.decision='approve') < 2
             ))
           AND NOT EXISTS(SELECT 1 FROM reviews r JOIN questions q ON q.id=r.question_id
             WHERE q.topic_id=topics.id AND q.digest=topics.digest
