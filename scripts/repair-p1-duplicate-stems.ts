@@ -369,6 +369,23 @@ function moneyCandidates(question: DraftQuestion): Variant[] {
       (value: number) => 'The coin counter reads ' + value + '¢ for one coin. Write this value in cents.',
       (value: number) => 'A single coin is worth ' + value + ' cents. What number of cents does it show?',
     );
+
+    const contexts = [
+      'school fair', 'classroom display', 'coin collection', 'museum exhibit', 'shop counter',
+      'class activity', 'library exhibition', 'market stall', 'community event', 'maths game',
+      'treasure hunt', 'school trip', 'coin album', 'classroom maths corner', 'family game',
+      'stationery shop', 'toy shop', 'canteen', 'sports day', 'fundraising stall',
+      'student project', 'learning station', 'money museum', 'display case', 'class newsletter',
+      'puzzle challenge', 'maths club', 'school open house', 'coin sorting activity', 'home activity',
+      'classroom quiz', 'community centre', 'school assembly', 'shopping activity', 'museum visit',
+      'coin exchange game', 'classroom market', 'school bazaar', 'heritage display', 'money lesson',
+    ];
+    for (const context of contexts) {
+      templates.push(
+        (value: number) => 'In the ' + context + ', a Singapore coin marked ' + value + '¢ is shown. What is its value in cents?',
+        (value: number) => 'A pupil sees a ' + value + '¢ coin during the ' + context + '. How many cents is it worth?',
+      );
+    }
     for (const value of denominations) {
       for (const template of templates) {
         variants.push({ promptNumbers: [value], prompt: template(value), answer: String(value),
