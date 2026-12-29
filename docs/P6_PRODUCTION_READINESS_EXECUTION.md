@@ -244,7 +244,7 @@ the other release gates are satisfied.
 
 ## 30 December 2026 — bulk approval and production-pilot status refresh
 
-This section supersedes earlier statements that described the static review manifest as the only review mechanism. The current repository has two distinct release paths: the Firebase/Firestore collaborative review implementation (PR #98) and the separately deployed Cloudflare Workers/D1 P6 pilot (PR #99 and follow-ups #100–#102).
+This section supersedes earlier statements that described the static review manifest as the only review mechanism. The repository contains legacy Firebase/Firestore review work and the Cloudflare Workers/D1 application. By product-owner decision, Cloudflare Workers/D1 is the canonical backend for the already-live platform and all forward P6 development. Firebase/Firestore is not a parallel production path.
 
 ### Verified repository and CI state
 
@@ -259,7 +259,7 @@ This section supersedes earlier statements that described the static review mani
 
 ### What is implemented — and what is not
 
-**Implemented in the Firebase/Firestore review path (PR #98):**
+**Review workflow design previously implemented in Firebase/Firestore (PR #98; reference only):**
 - Per-question review across curriculum alignment, mathematical correctness and hint safety.
 - At least two distinct reviewer accounts required in each review area for each question.
 - Reviewer decisions are saved and audited; reviewers cannot overwrite another reviewer's decision.
@@ -267,7 +267,7 @@ This section supersedes earlier statements that described the static review mani
 - A new review decision withdraws the topic; content digest changes require fresh review.
 - Production learner delivery is gated by a current topic release matching the content digest.
 
-**Implemented in the Cloudflare/D1 pilot (PRs #99–#102):**
+**Cloudflare Workers / D1 live application (PRs #99–#102):**
 - An independent P6 pilot application and D1 question store.
 - Student/reviewer/admin account roles and administrator-controlled account approval.
 - Review and release records; students are intended to see only released questions.
@@ -276,8 +276,8 @@ This section supersedes earlier statements that described the static review mani
 **Not evidenced as implemented:**
 - A bulk approve / approve-selected / approve-all operation for question reviews.
 - A bulk publish operation that releases several topics at once.
-- A completed human review campaign or actual approval records for the 8,800 seeded questions.
-- Any topic released to student delivery in the Cloudflare pilot.
+- A completed human review campaign for all live D1 questions (must be verified from current D1 records).
+- The current live topic-release state (must be read from D1; the historical seed checkpoint is not current-state evidence).
 - A verified production deployment of the Firebase/Firestore collaborative review workflow.
 
 The phrase “bulk approval process” must therefore not be treated as complete. The repository contains review queues and per-question, per-dimension decisions, plus admin topic release. It does not currently document or evidence a safe batch approval action. The Cloudflare seed explicitly starts with zero released topics.
@@ -288,7 +288,7 @@ The Cloudflare pilot documentation says each question needs approval in three ar
 
 ### Required next work
 
-1. Confirm which deployment is the intended production candidate: Cloudflare Workers/D1 pilot or Firebase/Firestore application. Do not mix their user, question or approval stores.
+1. Treat the live Cloudflare Workers/D1 application as canonical. Verify the deployed Worker revision, D1 migration version and current topic-release records. Do not mix its data with Firebase/Firestore.
 2. Add a safe bulk-review workflow if desired: reviewer assignment by topic/level, filtered batch selection, per-question decision records, reviewer identity, digest binding, rationale, timestamps, concurrency protection and immutable audit events.
 3. Do not allow a batch operation to manufacture approvals. Each question must still receive the required independent human decisions in all three review areas from two distinct accounts. Batch tooling may streamline navigation/assignment/submission but cannot replace the evidence.
 4. Add a bulk topic-release queue for administrators only after the individual question approvals and automated gates are complete. Each topic release must remain separately auditable and digest-bound; a failed topic must not block or accidentally release another.
@@ -299,8 +299,8 @@ The Cloudflare pilot documentation says each question needs approval in three ar
 ### Current decision
 
 **Bulk content approval: NOT IMPLEMENTED / NOT STARTED as a production batch operation.**  
-**Per-question collaborative review: IMPLEMENTED in the Firebase/Firestore path; not evidenced as deployed and used for real approvals.**  
-**Cloudflare P6 pilot: deployment is reported by PR #99; 8,800 source questions were seeded and zero topics were released at that checkpoint.**  
+**Cloudflare/D1 per-question review: IMPLEMENTED; the independent-review schema and resumable reviewer queue are being strengthened in the current implementation branch.**  
+**Cloudflare Workers/D1: canonical live backend. PR #99's 8,800-question seed and zero-release state are historical checkpoint details, not current live-state evidence.**  
 **Account request approval: IMPLEMENTED in PR #100; this is not question-bank bulk approval.**  
 **Production release: NO-GO.** No claim of a completed content approval campaign or broad learner release is supported by the repository evidence.
 
@@ -317,3 +317,8 @@ The Cloudflare pilot documentation says each question needs approval in three ar
 - Historical PR #99 evidence that the initial seed had zero released topics must not be represented as the current live release state. Verify current release state directly from the live D1-backed application.
 
 The remaining implementation work is therefore a Cloudflare/D1 enhancement and verification task, not a backend migration decision.
+
+
+### Architecture decision — canonical live backend
+
+Cloudflare Workers / D1 is the accepted system of record for the live platform. Keep all forward P6 work on this stack. Firebase Authentication may remain the identity-token provider, while D1 remains authoritative for application roles, enrolment, content, review decisions, releases and learner progress. Do not migrate live content/users to Firestore or create a parallel production review store. See [ADR 0002](ADR-0002-cloudflare-workers-d1-canonical-live-backend.md).
