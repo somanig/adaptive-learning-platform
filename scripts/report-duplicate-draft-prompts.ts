@@ -65,7 +65,7 @@ for (const [prompt, questions] of duplicates) {
     summary.levelPairs.set(pair, (summary.levelPairs.get(pair) ?? 0) + 1);
     summary.purposes.set(b.purpose, (summary.purposes.get(b.purpose) ?? 0) + 1);
   }
-  if (summary.samples.length < 8) {
+  if (summary.samples.length < 2) {
     summary.samples.push({
       prompt,
       records: questions.map((q) => ({
@@ -74,8 +74,7 @@ for (const [prompt, questions] of duplicates) {
         purpose: q.purpose,
         format: q.format,
         answer: q.answer,
-        workedSolution: q.workedSolution,
-        hintLadder: q.hintLadder,
+        difficulty: q.difficultyLevel,
       })),
       sameAnswer: questions.every((q) => q.answer === questions[0].answer),
       sameSolution: questions.every((q) => q.workedSolution === questions[0].workedSolution),
