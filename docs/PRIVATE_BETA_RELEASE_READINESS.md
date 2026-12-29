@@ -395,3 +395,7 @@ P6 has 6,400 authoring-format drafts across eight of 23 official microtopics; 15
 9. Produce a controlled test environment and adult-led test instructions. No invitation or public registration link exists yet.
 
 Use synthetic learner fixtures only until all gates are passed. Do not enter real child data, do not deploy production Firestore rules, and do not describe the app as MOE-approved or production-ready.
+
+## Answer evaluation authentication
+
+The deterministic answer-evaluation endpoint requires a verified Firebase identity in every environment. The browser client sends its Firebase ID token as a Bearer token and fails closed when no token is available. The only anonymous-evaluation exception is an explicit CI build flag used with Playwright route fixtures; it is not enabled by default and must never be set for staging or production builds.
