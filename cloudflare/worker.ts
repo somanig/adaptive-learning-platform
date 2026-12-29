@@ -215,6 +215,22 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         const rows = await env.DB.prepare('SELECT topic_id,attempts,correct,updated_at FROM progress WHERE uid=?').bind(user.uid).all();
         return json({ progress: rows.results });
       }
+      const reviewQueue = path.match(/^\\/api\\/review-queue\\/([A-Za-z0-9_-]+)$/);
+      if (reviewQueue && method === 'GET') {
+        reviewer(user);
+        const topic = validId(reviewQueue[1]), dimension = url.searchParams.get('dimension') ?? '';
+        if (!dimensions.includes(dimension)) return fail(400, 'Invalid review area.');
+        const remaining = await env.DB.prepare(`SELECT count(*) AS count FROM questions q JOIN topics t ON t.id=q.topic_id
+          WHERE t.id=? AND q.digest=t.digest AND q.valid=1 AND q.example=0
+            AND NOT EXISTS(SELECT 1 FROM reviews r WHERE r.question_id=q.id AND r.digest=t.digest
+              AND r.dimension=? AND r.uid=?)`).bind(topic,dimension,user.uid).first<{count:number}>();
+        const next = await env.DB.prepare(`SELECT q.ordinal FROM questions q JOIN topics t ON t.id=q.topic_id
+          WHERE t.id=? AND q.digest=t.digest AND q.valid=1 AND q.example=0
+            AND NOT EXISTS(SELECT 1 FROM reviews r WHERE r.question_id=q.id AND r.digest=t.digest
+              AND r.dimension=? AND r.uid=?) ORDER BY q.ordinal LIMIT 1`)
+          .bind(topic,dimension,user.uid).first<{ordinal:number}>();
+        return json({ nextOrdinal: next?.ordinal ?? null, remaining: remaining?.count ?? 0 });
+      }
       const reviewPage = path.match(/^\/api\/review\/([A-Za-z0-9_-]+)$/);
       if (reviewPage && method === 'GET') {
         reviewer(user); const topic = validId(reviewPage[1]);
