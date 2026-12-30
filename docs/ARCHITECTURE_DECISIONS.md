@@ -1,10 +1,14 @@
-# Architecture Decision Record 0001 — Adopt the implemented Firebase/Express baseline for the alpha
+# Architecture Decision Record 0001 — Firebase/Express baseline for the source-only alpha (superseded)
 
-- **Status:** Accepted for the alpha release and next controlled pilot; production deployment remains gated.
+- **Status:** Historical decision for v0.1.0-alpha.1 only; superseded for the live platform and all forward P6 development by ADR 0002 (accepted 30 December 2026).
 - **Date:** 29 December 2026
 - **Decision owners:** Product owner and project maintainer
 - **Related workspaces:** WS01 Architecture; WS05 Backend, Database & Login; WS08 Testing, Security & Child Protection; WS09 Deployment, Hosting & Mobile Apps; WS10 Cost, Operations & Sustainability.
-- **Supersedes:** No workspace specification is deleted or silently rewritten. This ADR is a versioned implementation addendum and records a deliberate temporary divergence from the original WS01 target.
+- **Supersedes:** This ADR was the temporary implementation addendum to WS01 for the source-only alpha. ADR 0002 now supersedes its backend choice for the live platform and forward P6 work. The original record is retained for history.
+
+## Current authority
+
+**ADR 0002 is the controlling architecture decision for the live platform and all forward P6 production development.** Cloudflare Workers / D1 is canonical; Firebase Authentication may provide identity tokens; Firestore is not a parallel production data store. This ADR 0001 describes the earlier source-only alpha implementation and must not be used to select or change the live backend.
 
 ## Context
 
@@ -14,13 +18,13 @@ A wholesale migration to Cloudflare/Hono/Supabase immediately before the first r
 
 ## Decision
 
-1. **Adopt the current Firebase/Express stack as the implementation baseline for v0.1.0-alpha.1 and the next controlled pilot.**
+1. **Historical decision:** adopt the then-current Firebase/Express stack for the v0.1.0-alpha.1 source-only release. This decision does not govern the live platform or forward P6 work after ADR 0002.
    - Frontend: React, Vite and TypeScript.
    - API/runtime: Express on supported Node.js LTS.
    - Identity: Firebase Authentication, with server-side Firebase Admin token verification and server-provisioned elevated roles.
    - Data: Firestore with explicit database ID, default-deny rules, least-privilege service identity and emulator-backed rules tests.
    - Production frontend delivery: Express serves the built Vite `dist` output from the same origin as `/api` to avoid unnecessary cross-origin complexity.
-2. **Do not migrate to Cloudflare/Hono/Supabase for this release.** Revisit only if measured cost, regional data needs, portability, performance, or product requirements justify the migration. A future migration requires a separate ADR, parity plan and staged rollback.
+2. **Historical constraint:** the alpha decision deferred a Cloudflare/Hono/Supabase migration. ADR 0002 later selected the existing Cloudflare Workers / D1 platform as canonical for live operation. Do not interpret this historical paragraph as a prohibition on current Cloudflare/D1 development.
 3. **Cloud Run is the preferred hosting candidate, not an approved deployment.** The existing server can serve both the static frontend and API, and Cloud Run supports an attached service account for Firebase Admin ADC. Singapore region `asia-southeast1` is the initial candidate, subject to confirming Firestore database location and latency.
 4. **Do not deploy to Cloud Run under the strict S$0/no-billing constraint.** Cloud Run requires a linked Cloud Billing account and Firebase identifies Cloud Run as unavailable on the Spark plan. Cloud Run has a monthly free usage tier, but that is not the same as a no-billing/no-charge guarantee; any Blaze/Google Cloud use can incur overage. The product owner must explicitly accept billing exposure before provisioning.
 5. **For v0.1.0-alpha.1, publish a source-only GitHub pre-release.** Do not deploy a public service, enable public registration, point at the existing development Firebase project, run migrations, or accept real learner data.
@@ -58,4 +62,4 @@ All P0/P1 gates in [P6 Production Readiness Execution](P6_PRODUCTION_READINESS_E
 
 ## Review trigger
 
-Review this decision before hosted staging, if monthly cost exceeds the agreed cap, if guardian/family data requirements outgrow the current Firestore model, or if regional data residency requirements cannot be met by the selected Firebase/Firestore location.
+This ADR is superseded for live and forward P6 architecture. Refer to ADR 0002 for current architecture decisions. Reopen ADR 0001 only if the project explicitly decides to revive Firebase/Express as a separate supported product or environment.
