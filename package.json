@@ -29,6 +29,7 @@
     "cf:seed:generate": "tsx scripts/generate-cloudflare-p6-seed.ts",
     "cf:measure": "tsx scripts/measure-cloudflare-pilot.ts",
     "cf:config": "tsx scripts/prepare-cloudflare-config.ts",
+    "cf:inspect": "tsx scripts/inspect-cloudflare-readonly.ts",
     "cf:deploy": "tsx scripts/check-cloudflare-deploy.ts && npm run cf:build && wrangler deploy --config wrangler.local.jsonc"
   },
   "dependencies": {

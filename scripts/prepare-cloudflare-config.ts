@@ -13,10 +13,15 @@ if (!/^[a-f0-9]{32}$/i.test(account) || !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[
     process.env.CF_FREE_PLAN_CONFIRMED !== 'yes') {
   throw new Error('Provide a Cloudflare account and D1 ID, a separate Firebase identity project and public web config, and confirm the Free plan.');
 }
+const build = process.env.DEPLOYMENT_BUILD_ID?.trim() ?? '';
+if (build && !/^[A-Za-z0-9._-]{7,64}$/.test(build)) {
+  throw new Error('DEPLOYMENT_BUILD_ID must be 7 to 64 characters: letters, digits, dot, underscore or hyphen.');
+}
 const config = JSON.parse(readFileSync('wrangler.jsonc','utf8'));
 config.account_id = account;
 config.d1_databases[0].database_id = database;
 config.vars = { FIREBASE_PROJECT_ID:project, FIREBASE_WEB_CONFIG:JSON.stringify({projectId:project,
-  apiKey:web.apiKey,authDomain:web.authDomain,appId:web.appId}), CF_FREE_PLAN_CONFIRMED:'yes' };
+  apiKey:web.apiKey,authDomain:web.authDomain,appId:web.appId}), CF_FREE_PLAN_CONFIRMED:'yes',
+  ...(build ? { DEPLOYMENT_BUILD_ID: build } : {}) };
 writeFileSync('wrangler.local.jsonc',JSON.stringify(config,null,2)+'\n',{flag:'wx'});
 console.log('Created wrangler.local.jsonc. This does not deploy or change billing.');

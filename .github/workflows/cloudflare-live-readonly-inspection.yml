@@ -6,10 +6,12 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/cloudflare-live-readonly-inspection.yml'
-      - 'cloudflare/worker.ts'
-      - 'cloudflare/migrations/**'
-      - 'wrangler.jsonc'
+      - 'cloudflare/**'
+      - 'scripts/inspect-cloudflare-readonly.ts'
       - 'scripts/prepare-cloudflare-config.ts'
+      - 'wrangler.jsonc'
+      - 'src/lib/mathEvaluator.ts'
+      - 'src/types/domain.ts'
 
 permissions:
   contents: read
@@ -45,32 +47,8 @@ jobs:
       - name: Validate configuration and create ignored local config
         run: bun run cf:config
 
-      - name: Confirm target D1 database metadata
-        run: bunx wrangler d1 info adaptive-p6-pilot --json --config wrangler.local.jsonc
-
-      - name: Verify D1 Time Travel availability and current bookmark (read-only)
-        run: bunx wrangler d1 time-travel info adaptive-p6-pilot --json --config wrangler.local.jsonc
-
-      - name: List deployed Worker versions
-        run: bunx wrangler deployments list --name adaptive-p6-pilot --json --config wrangler.local.jsonc
-
-      - name: List unapplied D1 migrations (read-only)
-        run: bunx wrangler d1 migrations list adaptive-p6-pilot --remote --config wrangler.local.jsonc
-
-      - name: Inspect D1 table names only (read-only)
-        run: >-
-          bunx wrangler d1 execute adaptive-p6-pilot --remote --json
-          --command "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name"
-          --config wrangler.local.jsonc
-
-      - name: Inspect aggregate topic release state only (read-only)
-        run: >-
-          bunx wrangler d1 execute adaptive-p6-pilot --remote --json
-          --command "SELECT COUNT(*) AS topic_count,
-          COALESCE(SUM(CASE WHEN release_digest = digest AND published_by IS NOT NULL THEN 1 ELSE 0 END), 0) AS released_topic_count,
-          COALESCE(SUM(question_count), 0) AS declared_question_count
-          FROM topics"
-          --config wrangler.local.jsonc
+      - name: Run read-only inspection and record aggregate counts only
+        run: bun run cf:inspect
 
       - name: Confirm no tracked files were changed
         run: git diff --exit-code
