@@ -529,6 +529,63 @@ export async function saveQuestionSignoff(
   return { ok: true, status: 200, signoff: saved, contentHash, reviewPass: row.content_review_pass };
 }
 
+export interface BatchSignoffResult {
+  ok: boolean;
+  status: number;
+  error?: string;
+  approved: number;
+  skipped: number;
+}
+
+/** Sign off every question in a topic that passes all reviewer checks, in a few large writes. */
+export async function signOffPassingQuestions(
+  db: D1Database,
+  params: { topicId: string; reviewerUid: string; comment: string },
+): Promise<BatchSignoffResult> {
+  const comment = params.comment.trim();
+  if (!comment || comment.length > 500) {
+    return { ok: false, status: 400, error: 'A short comment of 1 to 500 characters is required.', approved: 0, skipped: 0 };
+  }
+  const queue = await getReviewQueue(db, params.topicId);
+  if (!queue) return { ok: false, status: 404, error: 'Topic not found.', approved: 0, skipped: 0 };
+  const passing = queue.questions.filter((question) => {
+    if (!question.checks.every((check) => check.passed)) return false;
+    const signed = question.signoff;
+    return !(signed && signed.decision === 'approved' && signed.content_hash === question.contentHash);
+  });
+  const skipped = queue.questions.length - passing.length;
+  const now = new Date().toISOString();
+  // The Worker allows about 50 outbound queries per request, so a whole topic is
+  // written in a few multi-row statements instead of one call per question.
+  const chunkSize = 25;
+  for (let start = 0; start < passing.length; start += chunkSize) {
+    const chunk = passing.slice(start, start + chunkSize);
+    const signValues = chunk.map(() => '(?,?,?,?,?,?,?,?,?)').join(',');
+    await db.prepare(`INSERT INTO question_signoffs(
+        id,topic_id,question_id,review_pass,content_hash,decision,comment,reviewer_uid,created_at)
+      VALUES ${signValues}
+      ON CONFLICT(question_id,review_pass) DO UPDATE SET
+        content_hash=excluded.content_hash,
+        decision=excluded.decision,
+        comment=excluded.comment,
+        reviewer_uid=excluded.reviewer_uid,
+        created_at=excluded.created_at`)
+      .bind(...chunk.flatMap((question) => [
+        crypto.randomUUID(), params.topicId, question.id, question.reviewPass, question.contentHash,
+        'approved', comment, params.reviewerUid, now,
+      ])).run();
+    const eventValues = chunk.map(() => '(?,?,?,?,?,?,?)').join(',');
+    await db.prepare(`INSERT INTO review_events(id,topic_id,question_id,uid,action,details,at)
+      VALUES ${eventValues}`)
+      .bind(...chunk.flatMap((question) => [
+        crypto.randomUUID(), params.topicId, question.id, params.reviewerUid, 'signoff',
+        JSON.stringify({ decision: 'approved', comment, contentHash: question.contentHash, reviewPass: question.reviewPass, batch: true }),
+        now,
+      ])).run();
+  }
+  return { ok: true, status: 200, approved: passing.length, skipped };
+}
+
 async function actorIsAdmin(db: D1Database, actorUid: string): Promise<boolean> {
   const actor = await db.prepare('SELECT role,enabled FROM users WHERE uid=?')
     .bind(actorUid).first<{ role: string; enabled: number }>();
