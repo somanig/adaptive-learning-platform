@@ -96,7 +96,16 @@ The workflow run itself was 4 min 55 s (09:49:12Z to 09:54:07Z). That run was on
 
 ### After
 
-After times will be added from the measured pull request runs before this change is merged.
+All after runs are pull request runs on 30 December 2026 with the tiered workflow at `main` commit `6b8863c3958a0bf7306a958e718c72f84777ff46` (or its immediate parent on the feature branch).
+
+| Tier | Run | Classify | Main tier job | `CI gate` | Whole run |
+|---|---|---|---|---|---|
+| Docs | [Cloud CI #52734042844](https://github.com/somanig/adaptive-learning-platform/actions/runs/52734042844) | 12 s (10:47:53Z to 10:48:05Z) | `Docs checks` 8 s (10:48:08Z to 10:48:16Z) | 3 s (10:48:19Z to 10:48:22Z) | **33 s** (10:47:49Z to 10:48:22Z) |
+| Small | [Cloud CI #52734041758](https://github.com/somanig/adaptive-learning-platform/actions/runs/52734041758) | 11 s (10:47:52Z to 10:48:03Z) | `Small change checks` 44 s (10:48:06Z to 10:48:50Z) | 5 s (10:48:53Z to 10:48:58Z) | **1 min 10 s** (10:47:49Z to 10:48:59Z) |
+| Normal | [Cloud CI #52734043763](https://github.com/somanig/adaptive-learning-platform/actions/runs/52734043763) | 18 s (10:47:54Z to 10:48:12Z) | `Normal change checks` 41 s (10:48:14Z to 10:48:55Z) | 3 s (10:48:58Z to 10:49:01Z) | **1 min 11 s** (10:47:50Z to 10:49:01Z) |
+| Risky | [Cloud CI #52733090128](https://github.com/somanig/adaptive-learning-platform/actions/runs/52733090128) | 13 s (10:41:56Z to 10:42:09Z) | Full existing job 2 min 38 s (10:42:12Z to 10:44:50Z) | 3 s (10:44:53Z to 10:44:56Z) | **3 min 4 s** (10:41:52Z to 10:44:56Z) |
+
+The docs, small and normal runs used temporary pull requests that were closed without merging. The full job steps for the risky tier are unchanged; that run was faster than the earlier baseline, which may be ordinary runner timing. The docs and small tiers met their targets: docs under 1 minute, small under 3 minutes.
 
 ## 6. Rules that keep the tiers safe
 
