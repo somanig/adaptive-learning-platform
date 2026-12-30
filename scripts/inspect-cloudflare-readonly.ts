@@ -67,6 +67,21 @@ const topicAggregate = queryRows<{
   COALESCE(SUM(question_count), 0) AS declared_question_count
   FROM topics`)[0];
 
+const schemaTableNames = queryRows<{ name: string }>(
+  "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name <> 'd1_migrations' AND name <> '_cf_KV' ORDER BY name",
+).map((row) => row.name);
+const schemaMetadata = {
+  tables: schemaTableNames.map((name) => ({
+    name,
+    sql: queryRows<{ sql: string }>(`SELECT sql FROM sqlite_master WHERE type = 'table' AND name = '${name.replaceAll("'", "''")}'`)[0]?.sql ?? null,
+  })),
+  foreign_keys: Object.fromEntries(
+    schemaTableNames
+      .map((name) => [name, queryRows<Record<string, unknown>>(`PRAGMA foreign_key_list("${name.replaceAll('"', '""')}")`)] as const)
+      .filter(([, keys]) => keys.length > 0),
+  ),
+};
+
 const summary = {
   inspection: 'read-only',
   generated_at: new Date().toISOString(),
@@ -99,6 +114,7 @@ const summary = {
     unapplied: unappliedMigrations,
   },
   tables,
+  schema_metadata: schemaMetadata,
   topics: {
     topic_count: Number(topicAggregate?.topic_count ?? 0),
     released_topic_count: Number(topicAggregate?.released_topic_count ?? 0),
