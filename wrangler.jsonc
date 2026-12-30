@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "adaptive-p6-pilot",
-  "main": "cloudflare/worker.ts",
+  "main": "cloudflare/operations.ts",
   "compatibility_date": "2026-12-28",
   "assets": {
     "directory": "./cloudflare-dist",
