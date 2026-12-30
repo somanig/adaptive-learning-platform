@@ -25,7 +25,7 @@ Do not describe P6 as production-ready until every P0 gate has implementation ev
 - The source-only alpha is published; this does not imply a hosted deployment or production approval. Branch protection was previously found disabled and must be enabled before a stable production release; current protection state is not re-verified by this release operation.
 - The implementation is React/Vite/TypeScript with an Express/Node server and Firebase Authentication/Firestore integration. The historical WS01 approved baseline was Cloudflare Pages/Workers + Hono + Supabase. The repository's Firebase direction is the current working implementation, ADR 0001 now formally accepts Firebase/Express as the alpha and controlled-pilot implementation baseline. Cloud Run in Singapore is the preferred hosting candidate, but deployment is deferred under the strict no-billing constraint; see `docs/ARCHITECTURE_DECISIONS.md`.
 - P6 runtime currently contains 6,400 P6 Standard questions across eight microtopics; there is no generated P6 Foundation runtime bank.
-- Current P6 scope map: 14 Standard + 9 Foundation official-syllabus-aligned microtopics (23 total). Eight Standard microtopics currently have 800 records each in the committed legacy artifact; the corrected runtime compiler reduces this to 200 each. Six Standard and all nine Foundation microtopics remain unbuilt.
+- Current P6 scope map: 14 Standard + 9 Foundation official-syllabus-aligned microtopics (23 total). Eight Standard microtopics currently have 800 source candidates each; the runtime compiler publishes 200 per topic (20 at each of ten internal levels). The six remaining Standard and all nine Foundation topics have 150 draft batches and 2,400 draft questions in the repository, but remain excluded from runtime pending independent review.
 - PR #85 is merged. It preserves exact authored internal difficulty 1–10 in server-side evaluator metadata, strips internal difficulty/evaluator fields from student DTOs, adds runtime count/uniqueness checks, and verifies generated artifacts remain committed and clean after regeneration.
 - The repository is public by product-owner decision. Question/evaluator source content is therefore inspectable and is not confidential. Do not rely on source secrecy for high-stakes assessment; continue to enforce the runtime browser/HTTP delivery boundary.
 - Firestore emulator tests are not evidence of live staging rules, live persistence, guardian access, backups, or production deployment.
@@ -42,9 +42,9 @@ Do not describe P6 as production-ready until every P0 gate has implementation ev
 ### 1. Curriculum and content completeness
 - [ ] Reconcile all 14 P6 Standard and 9 P6 Foundation microtopics against the October 2025 MOE syllabus (P6 Standard pp.43–44; Foundation pp.49–50).
 - [ ] Keep Standard and Foundation objectives, questions, evidence and recommendations separate.
-- [ ] Build the six missing Standard microtopics: simple linear equations; circle area/circumference; composite circle measures; missing volume dimensions; composite geometry angles; mean/average relationships.
-- [ ] Build all nine Foundation microtopics: fraction/division; fraction division; decimal multiplication/division/rounding; percentage/discount/GST/interest; triangle/composite area; volume/capacity; triangle geometry/angles; pie charts; mean/average.
-- [ ] Resolve the content-volume mismatch: the repository currently targets 20 questions per purpose per level (80 per topic/level across four purposes), while the product owner's stated planning target is approximately 10–20 total questions per topic per difficulty level. Keep existing content; document an agreed target and purpose distribution before expanding generation.
+- [ ] Complete independent curriculum, mathematics and hint-safety review for the six Standard draft topics: simple linear equations; circle area/circumference; composite circle measures; missing volume dimensions; composite geometry angles; mean/average relationships.
+- [ ] Complete independent curriculum, mathematics and hint-safety review for all nine Foundation draft topics: fraction/division; fraction division; decimal multiplication/division/rounding; percentage/discount/GST/interest; triangle/composite area; volume/capacity; triangle geometry/angles; pie charts; mean/average.
+- [x] Reconcile the content-volume policy: legacy batches contain 20 candidates per purpose and compile to 5 per purpose (20 runtime questions per topic/level); new batches contain 4–5 per purpose (16–20 runtime questions per topic/level). Both satisfy the product-owner target of 10–20 total questions per topic and internal difficulty level.
 - [ ] Ensure guided practice, independent check, transfer and retention check are represented at every supported topic/difficulty cell.
 - [ ] Validate mathematics, syllabus scope, representations, units, accepted answers, worked solutions, hints, distractors and language.
 - [ ] Reject duplicate/near-duplicate prompts and correlated variants that could inflate independent evidence.
@@ -160,18 +160,29 @@ P6 remains **NO-GO** for hosted production and real learner data. P5 remains pau
 - Visual models are selected by topic family (algebra, fractions, ratio, percentage, area/volume, geometry, statistics).
 - Generated objective IDs/codes now distinguish P6 Standard (`p6s`) from Foundation (`p6f`); new worked examples cover simple equations, average and Foundation percentage.
 - Regression tests assert all 23 mappings resolve to existing source objectives and check strand, visual and ID/code mapping.
-- This is **generator readiness only**. It does not create or publish new P6 runtime banks; current verified coverage remains 8/14 Standard and 0/9 Foundation until question drafts are authored, validated and generated. Exact-head CI is pending.
+- This is **generator readiness only**. The 15 additional P6 topics now have source drafts in the repository, but the review manifest has no matching technical-preview or approval entries for them. Runtime coverage therefore remains 8/14 Standard and 0/9 Foundation until independent review evidence is recorded and release gates pass.
 
 - Follow-up hardening in the same branch makes source discovery include `p6f-*` Foundation folders, replaces hard-coded 8-topic/6,400-record aggregate checks with fail-closed counts derived from the complete topic batches, and exposes the generated objective collection as `P6_GENERATED_OBJECTIVES` while retaining a deprecated compatibility alias.
-- The existing authoring validator still requires 20 questions per purpose per level (800 per topic). This is not yet reconciled with the product-owner target of 10–20 questions per topic per level. Do not author/publish the remaining topics until the volume policy is made consistent; no new runtime bank is claimed by this PR.
+- The authoring validator now accepts the two P6 source formats: 20 legacy candidates per purpose or 4–5 new candidates per purpose. The runtime compiler reduces legacy batches to five per purpose and retains new batches, producing 16–20 runtime questions per topic/internal level. The 15 draft-only topics remain blocked from publication pending independent review; this resolves the former volume mismatch without weakening review gates.
 - The first CI run caught a generated-artifact difference when the existing fraction template mapping was changed. That mapping has been restored to preserve the current 6,400-question runtime output; the next exact-head run verifies the corrected generator and committed artifacts.
 
-### P6 volume policy and release coverage gate
+#
+### P6 draft inventory and approval gate — 30 December 2026
+
+- The current `main` branch already contains 150 draft JSON batches for the 15 remaining P6 topics (6 Standard, 9 Foundation): ten internal levels per topic and 16 questions per batch, totalling 2,400 draft questions.
+- The draft records remain `unpublished_draft`, require human review, and have pending curriculum, mathematics and hint-safety statuses.
+- The deterministic P6 mathematics regression test checks all 2,400 draft answers against topic-specific formula expectations. This is arithmetic verification only; it does not replace curriculum, pedagogy, language or hint-safety review.
+- The duplicate-stem diagnostic checked 390 files and 21,600 prompts, reporting zero duplicate prompt groups.
+- The review manifest has no technical-preview or approval entries for these 15 topics. The generated release evidence therefore continues to contain only eight generated Standard topics and 1,600 public runtime questions; all 15 new topics remain excluded.
+- PR #92 is not a safe merge candidate: its branch has the same repository paths as current main but carries older generator/runtime artifacts that do not preserve the current review-gated publication boundary. Do not merge it wholesale.
+
+## P6 volume policy and release coverage gate
 
 New P6 batches target 16–20 original questions per microtopic per internal level,
-with 4–5 questions for each of the four purposes. The existing 80-item batches
-remain valid and are retained. This policy does not relax validation of content,
-scope, hints or duplicates.
+with 4–5 questions for each of the four purposes. The existing 80-candidate source batches
+remain valid and compile to 20 runtime questions per topic/level. New 16–20-item
+batches are retained without padding. This policy does not relax validation of
+content, scope, hints or duplicates.
 
 Run `npm run question-bank:check-p6-production` to inspect the runtime coverage
 matrix. It exits with a failure while any of the 23 official microtopics lacks
