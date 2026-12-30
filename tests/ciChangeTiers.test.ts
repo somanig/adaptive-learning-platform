@@ -35,6 +35,7 @@ test('CI tiers: risky paths always use the risky tier, even for one file', () =>
     'cloudflare/migrations/0007_example.sql',
     'cloudflare/worker.ts',
     'cloudflare/reviewRelease.ts',
+    'tests/browser/phase6.spec.mjs',
     'src/lib/firebase.ts',
     'src/lib/firebaseRuntimeConfig.ts',
     'server/middleware/auth.ts',

@@ -42,6 +42,10 @@ const RISK_FILTERS = [
     test: (file) => /^cloudflare\//.test(file),
   },
   {
+    reason: 'browser accessibility or signed-in e2e test',
+    test: (file) => /^tests\/browser\//.test(file),
+  },
+  {
     reason: 'dependency or build configuration',
     test: (file) =>
       /^(package\.json|bun\.lock|package-lock\.json|bunfig\.toml|tsconfig\.json|vite\.config\.ts|playwright\.config\.mjs)$/.test(
