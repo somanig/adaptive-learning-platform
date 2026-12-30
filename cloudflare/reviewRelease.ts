@@ -102,6 +102,21 @@ export interface BatchReleaseResult {
   error?: string;
 }
 
+export interface TopicSignoffBatchSkipped {
+  questionId: string;
+  checkCode: string;
+}
+
+export interface TopicSignoffBatchResult {
+  ok: boolean;
+  status: number;
+  error?: string;
+  approved: number;
+  skipped: number;
+  approvedQuestionIds: string[];
+  skippedQuestions: TopicSignoffBatchSkipped[];
+}
+
 function parseJsonObject(value: string): Record<string, unknown> | null {
   try {
     const parsed: unknown = JSON.parse(value);
@@ -456,15 +471,6 @@ export async function getReviewQueue(db: D1Database, topicId: string): Promise<R
   };
 }
 
-export interface SaveSignoffResult {
-  ok: boolean;
-  status: number;
-  error?: string;
-  signoff?: SignoffRow;
-  contentHash?: string;
-  reviewPass?: number;
-}
-
 export async function saveQuestionSignoff(
   db: D1Database,
   params: {
@@ -527,6 +533,104 @@ export async function saveQuestionSignoff(
     now,
   ).run();
   return { ok: true, status: 200, signoff: saved, contentHash, reviewPass: row.content_review_pass };
+}
+
+export async function saveTopicSignoffs(
+  db: D1Database,
+  params: { topicId: string; reviewerUid: string; comment: string },
+): Promise<TopicSignoffBatchResult> {
+  const comment = params.comment.trim();
+  if (!comment || comment.length > 500) {
+    return {
+      ok: false, status: 400, error: 'A short comment of 1 to 500 characters is required.',
+      approved: 0, skipped: 0, approvedQuestionIds: [], skippedQuestions: [],
+    };
+  }
+  const actor = await db.prepare('SELECT role,enabled FROM users WHERE uid=?')
+    .bind(params.reviewerUid).first<{ role: string; enabled: number }>();
+  if (!actor || actor.enabled !== 1 || (actor.role !== 'reviewer' && actor.role !== 'admin')) {
+    return {
+      ok: false, status: 403, error: 'Reviewer access required.',
+      approved: 0, skipped: 0, approvedQuestionIds: [], skippedQuestions: [],
+    };
+  }
+  const topic = await loadTopic(db, params.topicId);
+  if (!topic) {
+    return {
+      ok: false, status: 404, error: 'Topic not found.',
+      approved: 0, skipped: 0, approvedQuestionIds: [], skippedQuestions: [],
+    };
+  }
+  const questions = await loadQuestions(db, params.topicId);
+  if (!questions.length) {
+    return {
+      ok: false, status: 400, error: 'Topic has no questions.',
+      approved: 0, skipped: 0, approvedQuestionIds: [], skippedQuestions: [],
+    };
+  }
+
+  const skippedQuestions: TopicSignoffBatchSkipped[] = [];
+  const approvedQuestionIds: string[] = [];
+  const statements: D1Statement[] = [];
+  const now = new Date().toISOString();
+  for (const question of questions) {
+    if (question.digest !== topic.digest) {
+      skippedQuestions.push({ questionId: question.id, checkCode: 'topic_digest_mismatch' });
+      continue;
+    }
+    let checks: QuestionCheck[];
+    try {
+      checks = evaluateQuestionChecks(question).checks;
+    } catch (error) {
+      skippedQuestions.push({ questionId: question.id, checkCode: 'question_evaluation_failed' });
+      continue;
+    }
+    const failed = checks.find((check) => !check.passed);
+    if (failed) {
+      skippedQuestions.push({ questionId: question.id, checkCode: failed.code });
+      continue;
+    }
+    const contentHash = await computeQuestionContentHash(question);
+    approvedQuestionIds.push(question.id);
+    statements.push(db.prepare(`INSERT INTO question_signoffs(
+        id,topic_id,question_id,review_pass,content_hash,decision,comment,reviewer_uid,created_at)
+      VALUES(?,?,?,?,?,?,?,?,?)
+      ON CONFLICT(question_id,review_pass) DO UPDATE SET
+        content_hash=excluded.content_hash,
+        decision=excluded.decision,
+        comment=excluded.comment,
+        reviewer_uid=excluded.reviewer_uid,
+        created_at=excluded.created_at`)
+      .bind(
+        crypto.randomUUID(),
+        params.topicId,
+        question.id,
+        question.content_review_pass,
+        contentHash,
+        'approved',
+        comment,
+        params.reviewerUid,
+        now,
+      ));
+  }
+  if (statements.length) await db.batch(statements);
+  return {
+    ok: true,
+    status: 200,
+    approved: approvedQuestionIds.length,
+    skipped: skippedQuestions.length,
+    approvedQuestionIds,
+    skippedQuestions,
+  };
+}
+
+export interface SaveSignoffResult {
+  ok: boolean;
+  status: number;
+  error?: string;
+  signoff?: SignoffRow;
+  contentHash?: string;
+  reviewPass?: number;
 }
 
 async function actorIsAdmin(db: D1Database, actorUid: string): Promise<boolean> {
