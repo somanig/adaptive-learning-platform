@@ -108,6 +108,10 @@ async function main(): Promise<void> {
   const fromMigrations = new Set(migrationList.map((trigger) => trigger.name));
   const triggers = [...migrationList, ...existingTriggers.results.filter((trigger) => !fromMigrations.has(trigger.name))];
 
+  const tursoTables = new Set(
+    (await db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all<{ name: string }>()).results.map((row) => row.name),
+  );
+
   const ordered = topoSort(d1Tables);
 
   const counts: { table: string; d1: number; tursoBefore: number; tursoAfter: number }[] = [];
@@ -115,6 +119,17 @@ async function main(): Promise<void> {
   await db.exec('PRAGMA foreign_keys = OFF');
   for (const tableName of ordered) {
     if (!validIdentifier(tableName)) throw new Error(`Unsafe table name: ${tableName}`);
+    if (!tursoTables.has(tableName)) {
+      // Legacy live tables with no migration file (for example enrollment_events).
+      const missingCountRow = queryD1<{ n: number }>(`SELECT COUNT(*) AS n FROM ${quoteIdentifier(tableName)}`)[0];
+      const missingCount = Number(missingCountRow?.n ?? 0);
+      if (missingCount > 0) {
+        throw new Error(`Turso has no table ${tableName} but D1 has ${missingCount} rows. Stop.`);
+      }
+      console.log(`Skipping ${tableName}: not in Turso, 0 rows in D1.`);
+      counts.push({ table: tableName, d1: 0, tursoBefore: 0, tursoAfter: 0 });
+      continue;
+    }
     const tursoCountRow = await db.prepare(`SELECT COUNT(*) AS n FROM ${quoteIdentifier(tableName)}`).first<{ n: number }>();
     const tursoBefore = Number(tursoCountRow?.n ?? 0);
     if (tursoBefore > 0 && !allowNonEmpty) {
