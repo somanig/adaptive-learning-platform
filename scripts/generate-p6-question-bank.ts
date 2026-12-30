@@ -4,7 +4,7 @@ import { CURRICULUM_OBJECTIVES } from '../server/data/curriculum';
 import { MOE_SYLLABUS_TOPICS } from '../src/data/moeSyllabus2025';
 import { SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG } from '../src/data/mathTopicCatalog';
 import type { LearningObjective, PracticeItem } from '../src/types/domain';
-import { getP6GeneratedObjectiveIdentity, getP6MathStrand, getP6VisualType, isP6QuestionBankSourcePath, P6_QUESTION_BANK_TEMPLATE_IDS, P6_QUESTIONS_PER_INTERNAL_LEVEL, P6_QUESTIONS_PER_PURPOSE_PER_LEVEL } from './p6QuestionBankConfig';
+import { getP6GeneratedObjectiveIdentity, getP6MathStrand, getP6VisualType, isP6QuestionBankSourcePath, P6_QUESTION_BANK_TEMPLATE_IDS, P6_QUESTIONS_PER_INTERNAL_LEVEL, P6_QUESTIONS_PER_PURPOSE_PER_LEVEL, P6_CANDIDATE_QUESTIONS_PER_PURPOSE_PER_LEVEL, selectP6RuntimeQuestions } from './p6QuestionBankConfig';
 import type { ConfidentialQuestionRecord, PublicQuestionRecord } from '../src/types/questionBank';
 import { buildCanonicalQuestionBundle, toPublicQuestion } from '../server/lib/questionBankValidator';
 import { normalizeStudentFacingPrompt } from '../src/lib/questionBankPrompt';
@@ -277,17 +277,14 @@ for (const [topicId, topicBatches] of batches) {
     batch.questions.map((question) => ({ ...question, internalDifficultyLevel: batch.target.internalDifficultyLevel })),
   );
   if (candidateQuestions.length !== 800) throw new Error(`P6 topic ${topicId}: expected 800 reviewed-candidate drafts, found ${candidateQuestions.length}`);
-  // Each purpose has 20 authored candidates at each internal level, arranged in
-  // five four-question subtopic blocks. Select one from each block, preserving
-  // all four purposes and the full subtopic spread while publishing 20 total
-  // questions per topic/internal level (5 per purpose).
-  const questions = purposes.flatMap((purpose) => {
-    const candidates = candidateQuestions.filter((question) => question.purpose === purpose);
-    if (candidates.length !== 200) throw new Error(`P6 topic ${topicId}: expected 200 ${purpose} candidates across ten levels; found ${candidates.length}`);
-    const selected = candidates.filter((_, index) => index % 4 === 0);
-    if (selected.length !== 50) throw new Error(`P6 topic ${topicId}: expected 50 selected ${purpose} questions across ten levels; found ${selected.length}`);
-    return selected;
-  });
+  // Each purpose has 20 authored candidates per internal level. Select one
+  // from each of five four-question subtopic blocks, publishing 5 per purpose.
+  const questions = topicBatches.flatMap((batch) =>
+    selectP6RuntimeQuestions(batch.questions).map((question) => ({
+      ...question,
+      internalDifficultyLevel: batch.target.internalDifficultyLevel,
+    })),
+  );
   const objective = makeObjective(topicId, questions);
   objectives.push(objective);
   const publishedPurposeCounts = Object.fromEntries(purposes.map((purpose) => [purpose, 0])) as Record<(typeof purposes)[number], number>;

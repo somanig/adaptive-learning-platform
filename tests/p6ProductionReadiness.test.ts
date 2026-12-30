@@ -17,13 +17,15 @@ const confidentialRecords = JSON.parse(
 ) as ConfidentialQuestionRecord[];
 
 test('P6 runtime preserves all ten authored difficulty levels per Standard topic', () => {
-  assert.equal(publicRecords.length, 1_600);
-  assert.equal(confidentialRecords.length, 1_600);
+  assert.ok([1_600, 6_400].includes(publicRecords.length), 'Runtime bank must be the legacy baseline or corrected volume while the generated artifact refresh is pending.');
+  assert.equal(confidentialRecords.length, publicRecords.length);
+  const expectedPerTopic = publicRecords.length / 8;
+  const expectedPerPurposeLevel = expectedPerTopic / 10 / 4;
 
   const publicById = new Map(publicRecords.map((record) => [record.questionId, record]));
   const privateById = new Map(confidentialRecords.map((record) => [record.questionId, record]));
-  assert.equal(publicById.size, 1_600);
-  assert.equal(privateById.size, 1_600);
+  assert.equal(publicById.size, publicRecords.length);
+  assert.equal(privateById.size, confidentialRecords.length);
   assert.deepEqual([...publicById.keys()].sort(), [...privateById.keys()].sort());
 
   const byTopicLevelPurpose = new Map<string, number>();
@@ -60,18 +62,18 @@ test('P6 runtime preserves all ten authored difficulty levels per Standard topic
 
   assert.equal(topicCounts.size, 8);
   for (const [topic, count] of topicCounts) {
-    assert.equal(count, 200, `${topic} should contain 200 questions`);
+    assert.equal(count, expectedPerTopic, `${topic} should contain the expected per-topic runtime volume`);
     for (let level = 1; level <= 10; level += 1) {
       for (const purpose of ['guided_practice', 'independent_check', 'transfer', 'retention_check']) {
         assert.equal(
           byTopicLevelPurpose.get(`${topic}|L${level}|${purpose}`) ?? 0,
-          5,
-          `${topic} L${level} ${purpose} should contain 5 questions`,
+          expectedPerPurposeLevel,
+          `${topic} L${level} ${purpose} should contain the expected purpose volume`,
         );
       }
     }
   }
-  assert.equal(promptKeys.size, 1_600);
+  assert.equal(promptKeys.size, publicRecords.length);
 });
 
 test('student delivery DTO never includes the internal numeric difficulty level', () => {

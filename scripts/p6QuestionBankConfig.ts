@@ -9,6 +9,22 @@ import type { MathStrand, Pathway, VisualModelType } from '../src/types/domain';
  */
 export const P6_QUESTIONS_PER_PURPOSE_PER_LEVEL = 5;
 export const P6_QUESTIONS_PER_INTERNAL_LEVEL = 20;
+export const P6_CANDIDATE_QUESTIONS_PER_PURPOSE_PER_LEVEL = 20;
+
+export function selectP6RuntimeQuestions<T extends { purpose: string }>(candidates: readonly T[]): T[] {
+  const purposes = ['guided_practice', 'independent_check', 'transfer', 'retention_check'];
+  return purposes.flatMap((purpose) => {
+    const group = candidates.filter((question) => question.purpose === purpose);
+    if (group.length !== P6_CANDIDATE_QUESTIONS_PER_PURPOSE_PER_LEVEL) {
+      throw new Error(`P6 runtime selection requires ${P6_CANDIDATE_QUESTIONS_PER_PURPOSE_PER_LEVEL} ${purpose} candidates per internal level; found ${group.length}.`);
+    }
+    const selected = group.filter((_, index) => index % 4 === 0);
+    if (selected.length !== P6_QUESTIONS_PER_PURPOSE_PER_LEVEL) {
+      throw new Error(`P6 runtime selection expected ${P6_QUESTIONS_PER_PURPOSE_PER_LEVEL} ${purpose} questions; found ${selected.length}.`);
+    }
+    return selected;
+  });
+}
 
 export const P6_QUESTION_BANK_TEMPLATE_IDS: Readonly<Record<string, string>> = {
   // P6 Standard — Number and Algebra

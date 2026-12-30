@@ -10,6 +10,7 @@ import {
   P6_QUESTION_BANK_TEMPLATE_IDS,
   P6_QUESTIONS_PER_INTERNAL_LEVEL,
   P6_QUESTIONS_PER_PURPOSE_PER_LEVEL,
+  selectP6RuntimeQuestions,
 } from '../scripts/p6QuestionBankConfig';
 import type { MathStrand, VisualModelType } from '../src/types/domain';
 
@@ -79,4 +80,20 @@ test('P6 runtime volume is 20 questions per topic and internal difficulty level 
   assert.equal(P6_QUESTIONS_PER_INTERNAL_LEVEL, 20);
   assert.equal(P6_QUESTIONS_PER_PURPOSE_PER_LEVEL, 5);
   assert.equal(P6_QUESTIONS_PER_PURPOSE_PER_LEVEL * 4, P6_QUESTIONS_PER_INTERNAL_LEVEL);
+});
+
+test('P6 runtime selection keeps 20 questions per internal level across four purposes', () => {
+  assert.equal(P6_QUESTIONS_PER_INTERNAL_LEVEL, 20);
+  assert.equal(P6_QUESTIONS_PER_PURPOSE_PER_LEVEL, 5);
+  const purposes = ['guided_practice', 'independent_check', 'transfer', 'retention_check'];
+  const candidates = purposes.flatMap((purpose) =>
+    Array.from({ length: 20 }, (_, index) => ({ purpose, index })),
+  );
+  const selected = selectP6RuntimeQuestions(candidates);
+  assert.equal(selected.length, 20);
+  for (const purpose of purposes) {
+    const group = selected.filter((question) => question.purpose === purpose);
+    assert.equal(group.length, 5);
+    assert.deepEqual(group.map((question) => question.index), [0, 4, 8, 12, 16]);
+  }
 });
