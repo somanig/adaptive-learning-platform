@@ -117,3 +117,9 @@ The docs, small and normal runs used temporary pull requests that were closed wi
 - Changes to `.github/workflows/**`, `scripts/classifyCiChange.mjs` and branch protection settings are risky by design, so they run the full job.
 - Use synthetic data only. Do not touch live data, deploy, or use Cloudflare credentials for normal development checks.
 - Go through a pull request to `main`. Wait for `CI gate` to pass on the exact head commit before merge.
+
+## 7. Auto-merge for docs and small changes
+
+Docs and small tier pull requests use GitHub auto-merge with squash. GitHub merges the pull request as soon as `CI gate` passes on the head commit. No one has to watch the checks and click merge.
+
+The full check still runs on `main` after the merge. Normal and risky changes are merged by a person after review. Auto-merge never skips a check; it only removes the wait between a green gate and the merge.
