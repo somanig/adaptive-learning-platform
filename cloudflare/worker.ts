@@ -139,7 +139,10 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
       }
       if (!path.startsWith('/api/')) return json({ error: 'Not found.' }, 404);
       if (path === '/api/enrollment' && (method === 'GET' || method === 'POST')) {
-        const {uid,token} = await authenticate(request,env,verify);\n        await enforceRateLimit(env.USER_API_LIMITER, uid);\n        if (method === 'POST') await enforceRateLimit(env.USER_WRITE_LIMITER, uid);\n        const email=verifiedEmail(token);
+        const {uid,token} = await authenticate(request,env,verify);
+        await enforceRateLimit(env.USER_API_LIMITER, uid);
+        if (method === 'POST') await enforceRateLimit(env.USER_WRITE_LIMITER, uid);
+        const email=verifiedEmail(token);
         const existing=await env.DB.prepare('SELECT role,enabled FROM users WHERE uid=?').bind(uid).first<{role:Role;enabled:number}>();
         if (existing) return json({status:existing.enabled ? 'enrolled' : 'disabled'});
         const bootstrap=await env.DB.prepare('SELECT email,claimed_uid FROM bootstrap_admin WHERE singleton=1').first<{email:string|null;claimed_uid:string|null}>();
