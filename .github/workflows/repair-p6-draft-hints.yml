@@ -1,0 +1,54 @@
+name: Repair P6 draft hint quality
+on:
+  push:
+    branches:
+      - p6/fix-draft-hint-quality-20261230
+    paths:
+      - 'scripts/p6DraftHintBuilder.ts'
+      - 'scripts/repair-p6-draft-hints.ts'
+      - 'content/drafts/question-bank/p6-*/**'
+      - 'content/drafts/question-bank/p6f-*/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: repair-p6-draft-hint-quality
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: p6/fix-draft-hint-quality-20261230
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+      - name: Repair the 15 unpublished P6 topic banks
+        run: bunx tsx scripts/repair-p6-draft-hints.ts
+      - name: Typecheck
+        run: bun run lint
+      - name: Run application verification
+        run: bun run test
+      - name: Validate P5/P6 draft bank
+        run: bun run question-bank:validate-drafts
+      - name: Build application
+        run: bun run build
+      - name: Commit repaired draft sources
+        run: |
+          if git diff --quiet; then
+            echo "No draft repair changes were needed."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add content/drafts/question-bank
+            git commit -m "content: repair P6 draft hint quality and calibration notes"
+            git push origin HEAD:p6/fix-draft-hint-quality-20261230
+          fi

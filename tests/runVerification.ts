@@ -35,6 +35,7 @@ import {
 } from '../src/lib/mathEvaluator';
 import type { EvaluatorSpec, LearningObjective, ObjectiveProgressRecord } from '../src/types/domain';
 import { normalizeStudentFacingPrompt } from '../src/lib/questionBankPrompt';
+import { buildP6DraftHintLadder, hasP6SpecificHintLadder } from '../scripts/p6DraftHintBuilder';
 import { retainAuthScopedLearners, retainAuthScopedSessions } from '../src/lib/authWorkspaceIsolation';
 import { getVisibleWorkspaceIds } from '../src/lib/workspaceAccess';
 
@@ -105,7 +106,24 @@ test('P6 Standard generated question banks are student-visible and server-evalua
   assert.equal(evaluated?.eligibleForStudent, true);
 });
 
-// ---------------- Role-based workspace visibility ----------------
+test('P6 draft hint ladders use topic-specific methods and avoid generic placeholder hints', () => {
+  const algebra = buildP6DraftHintLadder('sg-math-p6-algebra-equations', 'guided_practice');
+  const circle = buildP6DraftHintLadder('sg-math-p6-circle', 'transfer');
+  const average = buildP6DraftHintLadder('sg-math-p6-average', 'retention_check');
+  assert.match(algebra.L1, /equation balanced/i);
+  assert.match(circle.L1, /circumference/i);
+  assert.match(average.L1, /average/i);
+  assert.notEqual(algebra.L0, circle.L0);
+  assert.equal(hasP6SpecificHintLadder('sg-math-p6-algebra-equations', algebra), true);
+  assert.equal(hasP6SpecificHintLadder('sg-math-p6-algebra-equations', {
+    L0: 'Identify the quantities and what the question asks you to find.',
+    L1: 'Keep the equation balanced by applying the same operation to both sides.',
+    L2: 'Write the relationship using the given values before calculating.',
+    L3: 'Check whether your result satisfies the original relationship and has the requested units.',
+  }), false);
+});
+
+ // ---------------- Role-based workspace visibility ----------------
 test('workspace access: signed-in users only see assigned workspaces while admin and demo retain preview', () => {
   assert.deepEqual(getVisibleWorkspaceIds(true, 'student'), ['student']);
   assert.deepEqual(getVisibleWorkspaceIds(true, 'parent'), ['parent']);

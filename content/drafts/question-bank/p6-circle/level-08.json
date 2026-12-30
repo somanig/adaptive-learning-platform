@@ -46,7 +46,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "difficultyCalibrationNote": "Uncalibrated draft tier 8 of ten. Generated numeric complexity is not evidence of learning difficulty; curriculum and assessment reviewers must verify progression against prerequisite knowledge, reasoning steps, representations and student-response evidence.",
       "questionId": "draft_p6_circle_l08_0_0",
       "variantFamilyId": "vf_p6_circle_skill_0",
       "purpose": "guided_practice",
@@ -57,10 +57,10 @@
       "answer": "5016",
       "workedSolution": "Circumference = 2 × 22/7 × 798 = 5016 cm.",
       "hintLadder": {
-        "L0": "Identify the quantities and what the question asks you to find.",
-        "L1": "Use the relationship between radius, diameter, circumference and area.",
-        "L2": "Write the relationship using the given values before calculating.",
-        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+        "L0": "Before calculating, Check whether the given measure is a radius or diameter and whether the question asks for circumference or area.",
+        "L1": "Use C = 2πr (or πd) for circumference and A = πr² for area.",
+        "L2": "If a diameter is given, halve it before using a formula that needs the radius; substitute the stated value of π.",
+        "L3": "Check that circumference has length units and area has square units; also confirm diameter is twice the radius."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -100,7 +100,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "difficultyCalibrationNote": "Uncalibrated draft tier 8 of ten. Generated numeric complexity is not evidence of learning difficulty; curriculum and assessment reviewers must verify progression against prerequisite knowledge, reasoning steps, representations and student-response evidence.",
       "questionId": "draft_p6_circle_l08_0_1",
       "variantFamilyId": "vf_p6_circle_skill_1",
       "purpose": "guided_practice",
@@ -111,10 +111,10 @@
       "answer": "2036650",
       "workedSolution": "Area = 22/7 × 805² = 2036650 cm².",
       "hintLadder": {
-        "L0": "Identify the quantities and what the question asks you to find.",
-        "L1": "Use the relationship between radius, diameter, circumference and area.",
-        "L2": "Write the relationship using the given values before calculating.",
-        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+        "L0": "Before calculating, Check whether the given measure is a radius or diameter and whether the question asks for circumference or area.",
+        "L1": "Use C = 2πr (or πd) for circumference and A = πr² for area.",
+        "L2": "If a diameter is given, halve it before using a formula that needs the radius; substitute the stated value of π.",
+        "L3": "Check that circumference has length units and area has square units; also confirm diameter is twice the radius."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -154,7 +154,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "difficultyCalibrationNote": "Uncalibrated draft tier 8 of ten. Generated numeric complexity is not evidence of learning difficulty; curriculum and assessment reviewers must verify progression against prerequisite knowledge, reasoning steps, representations and student-response evidence.",
       "questionId": "draft_p6_circle_l08_0_2",
       "variantFamilyId": "vf_p6_circle_skill_2",
       "purpose": "guided_practice",
@@ -165,10 +165,10 @@
       "answer": "812",
       "workedSolution": "Radius = diameter ÷ 2 = 812 cm.",
       "hintLadder": {
-        "L0": "Identify the quantities and what the question asks you to find.",
-        "L1": "Use the relationship between radius, diameter, circumference and area.",
-        "L2": "Write the relationship using the given values before calculating.",
-        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+        "L0": "Before calculating, Check whether the given measure is a radius or diameter and whether the question asks for circumference or area.",
+        "L1": "Use C = 2πr (or πd) for circumference and A = πr² for area.",
+        "L2": "If a diameter is given, halve it before using a formula that needs the radius; substitute the stated value of π.",
+        "L3": "Check that circumference has length units and area has square units; also confirm diameter is twice the radius."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -208,7 +208,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "difficultyCalibrationNote": "Uncalibrated draft tier 8 of ten. Generated numeric complexity is not evidence of learning difficulty; curriculum and assessment reviewers must verify progression against prerequisite knowledge, reasoning steps, representations and student-response evidence.",
       "questionId": "draft_p6_circle_l08_0_3",
       "variantFamilyId": "vf_p6_circle_skill_3",
       "purpose": "guided_practice",
@@ -219,10 +219,10 @@
       "answer": "1638",
       "workedSolution": "Diameter = circumference ÷ π = 1638 cm.",
       "hintLadder": {
-        "L0": "Identify the quantities and what the question asks you to find.",
-        "L1": "Use the relationship between radius, diameter, circumference and area.",
-        "L2": "Write the relationship using the given values before calculating.",
-        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+        "L0": "Before calculating, Check whether the given measure is a radius or diameter and whether the question asks for circumference or area.",
+        "L1": "Use C = 2πr (or πd) for circumference and A = πr² for area.",
+        "L2": "If a diameter is given, halve it before using a formula that needs the radius; substitute the stated value of π.",
+        "L3": "Check that circumference has length units and area has square units; also confirm diameter is twice the radius."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -262,7 +262,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "difficultyCalibrationNote": "Uncalibrated draft tier 8 of ten. Generated numeric complexity is not evidence of learning difficulty; curriculum and assessment reviewers must verify progression against prerequisite knowledge, reasoning steps, representations and student-response evidence.",
       "questionId": "draft_p6_circle_l08_1_0",
       "variantFamilyId": "vf_p6_circle_skill_0",
       "purpose": "independent_check",
@@ -273,10 +273,10 @@
       "answer": "5192",
       "workedSolution": "Circumference = 2 × 22/7 × 826 = 5192 cm.",
       "hintLadder": {
-        "L0": "Identify the quantities and what the question asks you to find.",
-        "L1": "Use the relationship between radius, diameter, circumference and area.",
-        "L2": "Write the relationship using the given values before calculating.",
-        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+        "L0": "Plan your method: Check whether the given measure is a radius or diameter and whether the question asks for circumference or area.",
+        "L1": "Use C = 2πr (or πd) for circumference and A = πr² for area.",
+        "L2": "If a diameter is given, halve it before using a formula that needs the radius; substitute the stated value of π.",
+        "L3": "Check that circumference has length units and area has square units; also confirm diameter is twice the radius."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -316,7 +316,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "difficultyCalibrationNote": "Uncalibrated draft tier 8 of ten. Generated numeric complexity is not evidence of learning difficulty; curriculum and assessment reviewers must verify progression against prerequisite knowledge, reasoning steps, representations and student-response evidence.",
       "questionId": "draft_p6_circle_l08_1_1",
       "variantFamilyId": "vf_p6_circle_skill_1",
       "purpose": "independent_check",
@@ -327,10 +327,10 @@
       "answer": "2180794",
       "workedSolution": "Area = 22/7 × 833² = 2180794 cm².",
       "hintLadder": {
-        "L0": "Identify the quantities and what the question asks you to find.",
-        "L1": "Use the relationship between radius, diameter, circumference and area.",
-        "L2": "Write the relationship using the given values before calculating.",
-        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+        "L0": "Plan your method: Check whether the given measure is a radius or diameter and whether the question asks for circumference or area.",
+        "L1": "Use C = 2πr (or πd) for circumference and A = πr² for area.",
+        "L2": "If a diameter is given, halve it before using a formula that needs the radius; substitute the stated value of π.",
+        "L3": "Check that circumference has length units and area has square units; also confirm diameter is twice the radius."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -370,7 +370,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "difficultyCalibrationNote": "Uncalibrated draft tier 8 of ten. Generated numeric complexity is not evidence of learning difficulty; curriculum and assessment reviewers must verify progression against prerequisite knowledge, reasoning steps, representations and student-response evidence.",
       "questionId": "draft_p6_circle_l08_1_2",
       "variantFamilyId": "vf_p6_circle_skill_2",
       "purpose": "independent_check",
@@ -381,10 +381,10 @@
       "answer": "840",
       "workedSolution": "Radius = diameter ÷ 2 = 840 cm.",
       "hintLadder": {
-        "L0": "Identify the quantities and what the question asks you to find.",
-        "L1": "Use the relationship between radius, diameter, circumference and area.",
-        "L2": "Write the relationship using the given values before calculating.",
-        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+        "L0": "Plan your method: Check whether the given measure is a radius or diameter and whether the question asks for circumference or area.",
+        "L1": "Use C = 2πr (or πd) for circumference and A = πr² for area.",
+        "L2": "If a diameter is given, halve it before using a formula that needs the radius; substitute the stated value of π.",
+        "L3": "Check that circumference has length units and area has square units; also confirm diameter is twice the radius."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -424,7 +424,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "difficultyCalibrationNote": "Uncalibrated draft tier 8 of ten. Generated numeric complexity is not evidence of learning difficulty; curriculum and assessment reviewers must verify progression against prerequisite knowledge, reasoning steps, representations and student-response evidence.",
       "questionId": "draft_p6_circle_l08_1_3",
       "variantFamilyId": "vf_p6_circle_skill_3",
       "purpose": "independent_check",
@@ -435,10 +435,10 @@
       "answer": "1694",
       "workedSolution": "Diameter = circumference ÷ π = 1694 cm.",
       "hintLadder": {
-        "L0": "Identify the quantities and what the question asks you to find.",
-        "L1": "Use the relationship between radius, diameter, circumference and area.",
-        "L2": "Write the relationship using the given values before calculating.",
-        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+        "L0": "Plan your method: Check whether the given measure is a radius or diameter and whether the question asks for circumference or area.",
+        "L1": "Use C = 2πr (or πd) for circumference and A = πr² for area.",
+        "L2": "If a diameter is given, halve it before using a formula that needs the radius; substitute the stated value of π.",
+        "L3": "Check that circumference has length units and area has square units; also confirm diameter is twice the radius."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -478,7 +478,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "difficultyCalibrationNote": "Uncalibrated draft tier 8 of ten. Generated numeric complexity is not evidence of learning difficulty; curriculum and assessment reviewers must verify progression against prerequisite knowledge, reasoning steps, representations and student-response evidence.",
       "questionId": "draft_p6_circle_l08_2_0",
       "variantFamilyId": "vf_p6_circle_skill_0",
       "purpose": "transfer",
@@ -489,10 +489,10 @@
       "answer": "5368",
       "workedSolution": "Circumference = 2 × 22/7 × 854 = 5368 cm.",
       "hintLadder": {
-        "L0": "Identify the quantities and what the question asks you to find.",
-        "L1": "Use the relationship between radius, diameter, circumference and area.",
-        "L2": "Write the relationship using the given values before calculating.",
-        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+        "L0": "Translate the situation into mathematics: Check whether the given measure is a radius or diameter and whether the question asks for circumference or area.",
+        "L1": "Use C = 2πr (or πd) for circumference and A = πr² for area.",
+        "L2": "If a diameter is given, halve it before using a formula that needs the radius; substitute the stated value of π.",
+        "L3": "Check that circumference has length units and area has square units; also confirm diameter is twice the radius."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -532,7 +532,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "difficultyCalibrationNote": "Uncalibrated draft tier 8 of ten. Generated numeric complexity is not evidence of learning difficulty; curriculum and assessment reviewers must verify progression against prerequisite knowledge, reasoning steps, representations and student-response evidence.",
       "questionId": "draft_p6_circle_l08_2_1",
       "variantFamilyId": "vf_p6_circle_skill_1",
       "purpose": "transfer",
@@ -543,10 +543,10 @@
       "answer": "2329866",
       "workedSolution": "Area = 22/7 × 861² = 2329866 cm².",
       "hintLadder": {
-        "L0": "Identify the quantities and what the question asks you to find.",
-        "L1": "Use the relationship between radius, diameter, circumference and area.",
-        "L2": "Write the relationship using the given values before calculating.",
-        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+        "L0": "Translate the situation into mathematics: Check whether the given measure is a radius or diameter and whether the question asks for circumference or area.",
+        "L1": "Use C = 2πr (or πd) for circumference and A = πr² for area.",
+        "L2": "If a diameter is given, halve it before using a formula that needs the radius; substitute the stated value of π.",
+        "L3": "Check that circumference has length units and area has square units; also confirm diameter is twice the radius."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -586,7 +586,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "difficultyCalibrationNote": "Uncalibrated draft tier 8 of ten. Generated numeric complexity is not evidence of learning difficulty; curriculum and assessment reviewers must verify progression against prerequisite knowledge, reasoning steps, representations and student-response evidence.",
       "questionId": "draft_p6_circle_l08_2_2",
       "variantFamilyId": "vf_p6_circle_skill_2",
       "purpose": "transfer",
@@ -597,10 +597,10 @@
       "answer": "868",
       "workedSolution": "Radius = diameter ÷ 2 = 868 cm.",
       "hintLadder": {
-        "L0": "Identify the quantities and what the question asks you to find.",
-        "L1": "Use the relationship between radius, diameter, circumference and area.",
-        "L2": "Write the relationship using the given values before calculating.",
-        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+        "L0": "Translate the situation into mathematics: Check whether the given measure is a radius or diameter and whether the question asks for circumference or area.",
+        "L1": "Use C = 2πr (or πd) for circumference and A = πr² for area.",
+        "L2": "If a diameter is given, halve it before using a formula that needs the radius; substitute the stated value of π.",
+        "L3": "Check that circumference has length units and area has square units; also confirm diameter is twice the radius."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -640,7 +640,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "difficultyCalibrationNote": "Uncalibrated draft tier 8 of ten. Generated numeric complexity is not evidence of learning difficulty; curriculum and assessment reviewers must verify progression against prerequisite knowledge, reasoning steps, representations and student-response evidence.",
       "questionId": "draft_p6_circle_l08_2_3",
       "variantFamilyId": "vf_p6_circle_skill_3",
       "purpose": "transfer",
@@ -651,10 +651,10 @@
       "answer": "1750",
       "workedSolution": "Diameter = circumference ÷ π = 1750 cm.",
       "hintLadder": {
-        "L0": "Identify the quantities and what the question asks you to find.",
-        "L1": "Use the relationship between radius, diameter, circumference and area.",
-        "L2": "Write the relationship using the given values before calculating.",
-        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+        "L0": "Translate the situation into mathematics: Check whether the given measure is a radius or diameter and whether the question asks for circumference or area.",
+        "L1": "Use C = 2πr (or πd) for circumference and A = πr² for area.",
+        "L2": "If a diameter is given, halve it before using a formula that needs the radius; substitute the stated value of π.",
+        "L3": "Check that circumference has length units and area has square units; also confirm diameter is twice the radius."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -694,7 +694,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "difficultyCalibrationNote": "Uncalibrated draft tier 8 of ten. Generated numeric complexity is not evidence of learning difficulty; curriculum and assessment reviewers must verify progression against prerequisite knowledge, reasoning steps, representations and student-response evidence.",
       "questionId": "draft_p6_circle_l08_3_0",
       "variantFamilyId": "vf_p6_circle_skill_0",
       "purpose": "retention_check",
@@ -705,10 +705,10 @@
       "answer": "5544",
       "workedSolution": "Circumference = 2 × 22/7 × 882 = 5544 cm.",
       "hintLadder": {
-        "L0": "Identify the quantities and what the question asks you to find.",
-        "L1": "Use the relationship between radius, diameter, circumference and area.",
-        "L2": "Write the relationship using the given values before calculating.",
-        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+        "L0": "Recall the key information first: Check whether the given measure is a radius or diameter and whether the question asks for circumference or area.",
+        "L1": "Use C = 2πr (or πd) for circumference and A = πr² for area.",
+        "L2": "If a diameter is given, halve it before using a formula that needs the radius; substitute the stated value of π.",
+        "L3": "Check that circumference has length units and area has square units; also confirm diameter is twice the radius."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -748,7 +748,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "difficultyCalibrationNote": "Uncalibrated draft tier 8 of ten. Generated numeric complexity is not evidence of learning difficulty; curriculum and assessment reviewers must verify progression against prerequisite knowledge, reasoning steps, representations and student-response evidence.",
       "questionId": "draft_p6_circle_l08_3_1",
       "variantFamilyId": "vf_p6_circle_skill_1",
       "purpose": "retention_check",
@@ -759,10 +759,10 @@
       "answer": "2483866",
       "workedSolution": "Area = 22/7 × 889² = 2483866 cm².",
       "hintLadder": {
-        "L0": "Identify the quantities and what the question asks you to find.",
-        "L1": "Use the relationship between radius, diameter, circumference and area.",
-        "L2": "Write the relationship using the given values before calculating.",
-        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+        "L0": "Recall the key information first: Check whether the given measure is a radius or diameter and whether the question asks for circumference or area.",
+        "L1": "Use C = 2πr (or πd) for circumference and A = πr² for area.",
+        "L2": "If a diameter is given, halve it before using a formula that needs the radius; substitute the stated value of π.",
+        "L3": "Check that circumference has length units and area has square units; also confirm diameter is twice the radius."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -802,7 +802,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "difficultyCalibrationNote": "Uncalibrated draft tier 8 of ten. Generated numeric complexity is not evidence of learning difficulty; curriculum and assessment reviewers must verify progression against prerequisite knowledge, reasoning steps, representations and student-response evidence.",
       "questionId": "draft_p6_circle_l08_3_2",
       "variantFamilyId": "vf_p6_circle_skill_2",
       "purpose": "retention_check",
@@ -813,10 +813,10 @@
       "answer": "896",
       "workedSolution": "Radius = diameter ÷ 2 = 896 cm.",
       "hintLadder": {
-        "L0": "Identify the quantities and what the question asks you to find.",
-        "L1": "Use the relationship between radius, diameter, circumference and area.",
-        "L2": "Write the relationship using the given values before calculating.",
-        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+        "L0": "Recall the key information first: Check whether the given measure is a radius or diameter and whether the question asks for circumference or area.",
+        "L1": "Use C = 2πr (or πd) for circumference and A = πr² for area.",
+        "L2": "If a diameter is given, halve it before using a formula that needs the radius; substitute the stated value of π.",
+        "L3": "Check that circumference has length units and area has square units; also confirm diameter is twice the radius."
       },
       "evaluator": {
         "type": "deterministic_numeric",
@@ -856,7 +856,7 @@
       "requiresHumanReview": true,
       "difficultyLevel": 8,
       "studentFacingDifficulty": "Expert",
-      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "difficultyCalibrationNote": "Uncalibrated draft tier 8 of ten. Generated numeric complexity is not evidence of learning difficulty; curriculum and assessment reviewers must verify progression against prerequisite knowledge, reasoning steps, representations and student-response evidence.",
       "questionId": "draft_p6_circle_l08_3_3",
       "variantFamilyId": "vf_p6_circle_skill_3",
       "purpose": "retention_check",
@@ -867,10 +867,10 @@
       "answer": "1806",
       "workedSolution": "Diameter = circumference ÷ π = 1806 cm.",
       "hintLadder": {
-        "L0": "Identify the quantities and what the question asks you to find.",
-        "L1": "Use the relationship between radius, diameter, circumference and area.",
-        "L2": "Write the relationship using the given values before calculating.",
-        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+        "L0": "Recall the key information first: Check whether the given measure is a radius or diameter and whether the question asks for circumference or area.",
+        "L1": "Use C = 2πr (or πd) for circumference and A = πr² for area.",
+        "L2": "If a diameter is given, halve it before using a formula that needs the radius; substitute the stated value of π.",
+        "L3": "Check that circumference has length units and area has square units; also confirm diameter is twice the radius."
       },
       "evaluator": {
         "type": "deterministic_numeric",

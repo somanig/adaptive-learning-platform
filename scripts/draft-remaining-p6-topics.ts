@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG } from '../src/data/mathTopicCatalog';
 import { P6_QUESTION_PURPOSES } from '../src/lib/questionBankVolumePolicy';
+import { buildP6DraftHintLadder } from './p6DraftHintBuilder';
 
 type Task = { prompt: string; answer: number; solution: string };
 type Factory = (n: number, variant: number) => Task;
@@ -169,17 +170,12 @@ if (write) {
           officialSyllabusRef: topic.officialSyllabusRef, publicationStatus: 'unpublished_draft',
           sourceProvenance: 'ai_generated', requiresHumanReview: true, difficultyLevel: level,
           studentFacingDifficulty: band,
-          difficultyCalibrationNote: 'Provisional level ' + level + ' of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.',
+          difficultyCalibrationNote: 'Uncalibrated draft tier ' + level + ' of ten. The generated numeric complexity is not evidence of learning difficulty; curriculum and assessment reviewers must verify progression against prerequisite knowledge, reasoning steps, representations and student-response evidence.',
           questionId: 'draft_' + id, variantFamilyId: 'vf_' + slug.replace(/-/g,'_') + '_skill_' + v,
           purpose, studentHintPolicy: purpose === 'independent_check' || purpose === 'retention_check'
             ? 'Unassisted. No hints before submission.' : 'Hints may guide the learner to the relevant relationship.',
           format: useFraction ? 'fraction_input' : 'numeric_input', prompt: useFraction ? result.prompt.replace('Give a decimal.', 'Give a fraction in simplest form.') : result.prompt, options: [], answer, workedSolution: result.solution,
-          hintLadder: {
-            L0: 'Identify the quantities and what the question asks you to find.',
-            L1: methodHints[topic.id],
-            L2: 'Write the relationship using the given values before calculating.',
-            L3: 'Check whether your result satisfies the original relationship and has the requested units.',
-          },
+          hintLadder: buildP6DraftHintLadder(topic.id, purpose),
           evaluator: { type: useFraction ? 'deterministic_fraction' : 'deterministic_numeric', canonicalAnswer: answer, acceptedEquivalentAnswers: [] },
           misconceptionTags: ['incorrect_relationship'], representation: topic.parentTopic,
           difficulty: { numberComplexity: demand, steps: demand, abstraction: demand, representation: 2,
