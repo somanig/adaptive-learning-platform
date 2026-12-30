@@ -23,8 +23,9 @@ export interface Env {
   USER_API_LIMITER: RateLimitBinding;
   USER_WRITE_LIMITER: RateLimitBinding;
 }
-type Role = 'student' | 'reviewer' | 'admin';
+type Role = 'student' | 'guardian' | 'reviewer' | 'admin';
 type Identity = { uid: string; role: Role };
+export const CONSENT_TEXT_VERSION = 'sg-primary-maths-child-consent-v1';
 type Verify = (token: string, project: string) => Promise<string>;
 const idPattern = /^[A-Za-z0-9_-]{1,128}$/;
 const dimensions = ['curriculum','mathematics','hintSafety'];
@@ -120,8 +121,18 @@ function verifiedEmail(token:string):string {
   if (typeof email !== 'string' || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(401,'Verified email required.');
   return email.trim().toLowerCase();
 }
-function reviewer(user: Identity) { if (user.role === 'student') fail(403, 'Reviewer access required.'); }
+function reviewer(user: Identity) { if (user.role !== 'reviewer' && user.role !== 'admin') fail(403, 'Reviewer access required.'); }
+function guardian(user: Identity) { if (user.role !== 'guardian') fail(403, 'Guardian access required.'); }
 function admin(user: Identity) { if (user.role !== 'admin') fail(403, 'Administrator access required.'); }
+type ChildRow = { id: string; display_name: string; primary_guardian_uid: string; learner_uid: string | null; created_at: string };
+async function childForGuardian(env: Env, user: Identity, childId: string): Promise<ChildRow> {
+  const child = await env.DB.prepare(`SELECT cp.id,cp.display_name,cp.primary_guardian_uid,cp.learner_uid,cp.created_at
+    FROM child_profiles cp JOIN guardian_children gc ON gc.child_id=cp.id
+    WHERE cp.id=? AND gc.guardian_uid=? AND cp.deleted_at IS NULL`).bind(childId,user.uid)
+    .first<ChildRow>();
+  if (!child) return fail(404, 'Child profile not found.');
+  return child;
+}
 async function hash(value: string) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2,'0')).join('');
@@ -180,7 +191,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
       const enrollment=path.match(/^\/api\/enrollments\/([A-Za-z0-9_-]+)$/);
       if (enrollment && method === 'POST') {
         admin(user); const uid=validId(enrollment[1]), body=await bodyOf(request);
-        if (!['approve','deny'].includes(String(body.decision)) || !['student','reviewer'].includes(String(body.role))) return fail(400,'Invalid enrollment decision.');
+        if (!['approve','deny'].includes(String(body.decision)) || !['student','guardian','reviewer'].includes(String(body.role))) return fail(400,'Invalid enrollment decision.');
         const now=new Date().toISOString();
         const results=await env.DB.batch([
           env.DB.prepare(`INSERT INTO users(uid,role,enabled) SELECT uid,?,1 FROM enrollment_requests WHERE uid=? AND status='pending'
@@ -218,6 +229,11 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
       }
       if (path === '/api/answers' && method === 'POST') {
         if (user.role !== 'student') return fail(403, 'Student access required.');
+        const consentBlocked = await env.DB.prepare(`SELECT cp.id FROM child_profiles cp
+          WHERE cp.learner_uid=? AND cp.deleted_at IS NULL AND NOT EXISTS(
+            SELECT 1 FROM consent_records c WHERE c.child_id=cp.id AND c.status='active')`)
+          .bind(user.uid).first<{id:string}>();
+        if (consentBlocked) return fail(403, 'Active guardian consent is required for this child.');
         const body = await bodyOf(request), questionId = validId(typeof body.questionId === 'string' ? body.questionId : null);
         const attemptId = validId(typeof body.attemptId === 'string' ? body.attemptId : null);
         if (typeof body.answer !== 'string' || body.answer.length > 160 || typeof body.skipped !== 'boolean') return fail(400, 'Invalid answer.');
@@ -245,6 +261,131 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
       if (path === '/api/progress' && method === 'GET') {
         const rows = await env.DB.prepare('SELECT topic_id,attempts,correct,updated_at FROM progress WHERE uid=?').bind(user.uid).all();
         return json({ progress: rows.results });
+      }
+      if (path === '/api/guardian/children' && method === 'GET') {
+        guardian(user);
+        const rows = await env.DB.prepare(`SELECT cp.id,cp.display_name,cp.learner_uid,cp.created_at,
+          (SELECT c.status FROM consent_records c WHERE c.child_id=cp.id AND c.status='active' LIMIT 1) AS consent_status,
+          (SELECT c.consent_text_version FROM consent_records c WHERE c.child_id=cp.id AND c.status='active' LIMIT 1) AS consent_text_version,
+          (SELECT c.granted_at FROM consent_records c WHERE c.child_id=cp.id AND c.status='active' LIMIT 1) AS consent_granted_at
+          FROM child_profiles cp JOIN guardian_children gc ON gc.child_id=cp.id
+          WHERE gc.guardian_uid=? AND cp.deleted_at IS NULL ORDER BY cp.created_at, cp.id`).bind(user.uid).all<{
+            id:string; display_name:string; learner_uid:string|null; created_at:string;
+            consent_status:string|null; consent_text_version:string|null; consent_granted_at:string|null }>();
+        return json({ consentTextVersion: CONSENT_TEXT_VERSION, children: rows.results.map((row) => ({
+          id:row.id, displayName:row.display_name, learnerUid:row.learner_uid, createdAt:row.created_at,
+          consentStatus:row.consent_status ?? 'none', consentTextVersion:row.consent_text_version,
+          consentGrantedAt:row.consent_granted_at,
+        })) });
+      }
+      if (path === '/api/guardian/children' && method === 'POST') {
+        guardian(user);
+        const body = await bodyOf(request);
+        if (typeof body.displayName !== 'string' || !body.displayName.trim() || body.displayName.trim().length > 80)
+          return fail(400, 'A child display name is required.');
+        let learnerUid: string | null = null;
+        if (body.learnerUid !== undefined && body.learnerUid !== null && body.learnerUid !== '') {
+          learnerUid = validId(typeof body.learnerUid === 'string' ? body.learnerUid : null);
+          const student = await env.DB.prepare("SELECT uid FROM users WHERE uid=? AND role='student' AND enabled=1")
+            .bind(learnerUid).first<{uid:string}>();
+          if (!student) return fail(400, 'Student account not found.');
+          const claimed = await env.DB.prepare('SELECT id FROM child_profiles WHERE learner_uid=?').bind(learnerUid).first<{id:string}>();
+          if (claimed) return fail(409, 'Student account is already linked to a child profile.');
+        }
+        const id = crypto.randomUUID(), now = new Date().toISOString();
+        await env.DB.prepare(`INSERT INTO child_profiles(id,display_name,primary_guardian_uid,learner_uid,created_at)
+          VALUES(?,?,?,?,?)`).bind(id,body.displayName.trim(),user.uid,learnerUid,now).run();
+        return json({ child: { id, displayName: body.displayName.trim(), learnerUid, createdAt: now,
+          consentStatus: 'none', consentTextVersion: null, consentGrantedAt: null } });
+      }
+      const guardianChildExport = path.match(/^\/api\/guardian\/children\/([A-Za-z0-9_-]+)\/export$/);
+      if (guardianChildExport && method === 'GET') {
+        guardian(user); const childId = validId(guardianChildExport[1]);
+        const child = await childForGuardian(env, user, childId);
+        const [links, consents, attempts, progress] = await Promise.all([
+          env.DB.prepare('SELECT guardian_uid,linked_at FROM guardian_children WHERE child_id=? ORDER BY guardian_uid')
+            .bind(child.id).all(),
+          env.DB.prepare(`SELECT id,guardian_uid,consent_text_version,status,granted_at,withdrawn_at,withdrawn_by
+            FROM consent_records WHERE child_id=? ORDER BY granted_at, id`).bind(child.id).all(),
+          child.learner_uid ? env.DB.prepare(`SELECT id,question_id,topic_id,outcome,score,request_hash,created_at
+            FROM attempts WHERE uid=? ORDER BY created_at, id`).bind(child.learner_uid).all() : Promise.resolve({ results: [] }),
+          child.learner_uid ? env.DB.prepare('SELECT topic_id,attempts,correct,updated_at FROM progress WHERE uid=? ORDER BY topic_id')
+            .bind(child.learner_uid).all() : Promise.resolve({ results: [] }),
+        ]);
+        return json({ exportedAt: new Date().toISOString(),
+          child: { id: child.id, displayName: child.display_name, learnerUid: child.learner_uid, createdAt: child.created_at },
+          guardianLinks: links.results, consentRecords: consents.results, attempts: attempts.results, progress: progress.results,
+        }, 200, { 'Content-Disposition': `attachment; filename="child-${child.id}-export.json"` });
+      }
+      const guardianConsentWithdraw = path.match(/^\/api\/guardian\/children\/([A-Za-z0-9_-]+)\/consent\/withdraw$/);
+      if (guardianConsentWithdraw && method === 'POST') {
+        guardian(user); const childId = validId(guardianConsentWithdraw[1]);
+        const child = await childForGuardian(env, user, childId), now = new Date().toISOString();
+        const withdrawn = await env.DB.prepare(`UPDATE consent_records SET status='withdrawn',withdrawn_at=?,withdrawn_by=?
+          WHERE child_id=? AND status='active' RETURNING id`).bind(now,user.uid,child.id).first<{id:string}>();
+        if (!withdrawn) return fail(409, 'No active consent to withdraw.');
+        return json({ withdrawn: true, consentId: withdrawn.id, withdrawnAt: now });
+      }
+      const guardianConsent = path.match(/^\/api\/guardian\/children\/([A-Za-z0-9_-]+)\/consent$/);
+      if (guardianConsent && method === 'POST') {
+        guardian(user); const childId = validId(guardianConsent[1]);
+        const child = await childForGuardian(env, user, childId), body = await bodyOf(request);
+        if (body.consentTextVersion !== undefined && (typeof body.consentTextVersion !== 'string' ||
+          !body.consentTextVersion.trim() || body.consentTextVersion.trim().length > 64)) return fail(400, 'Invalid consent text version.');
+        const version = typeof body.consentTextVersion === 'string' ? body.consentTextVersion.trim() : CONSENT_TEXT_VERSION;
+        const id = crypto.randomUUID(), now = new Date().toISOString();
+        await env.DB.batch([
+          env.DB.prepare(`UPDATE consent_records SET status='withdrawn',withdrawn_at=?,withdrawn_by=?
+            WHERE child_id=? AND status='active'`).bind(now,user.uid,child.id),
+          env.DB.prepare(`INSERT INTO consent_records(id,child_id,guardian_uid,consent_text_version,status,granted_at)
+            VALUES(?,?,?,?,'active',?)`).bind(id,child.id,user.uid,version,now),
+        ]);
+        return json({ consent: { id, childId: child.id, guardianUid: user.uid, consentTextVersion: version,
+          status: 'active', grantedAt: now } });
+      }
+      const guardianDeletion = path.match(/^\/api\/guardian\/children\/([A-Za-z0-9_-]+)\/deletion-requests$/);
+      if (guardianDeletion && method === 'POST') {
+        guardian(user); const childId = validId(guardianDeletion[1]);
+        const child = await childForGuardian(env, user, childId);
+        const count = async (sql: string, value: string) => (await env.DB.prepare(sql).bind(value).first<{count:number}>())?.count ?? 0;
+        const learnerUid = child.learner_uid;
+        const counts = {
+          childProfileDeleted: 1,
+          guardianLinksDeleted: await count('SELECT count(*) AS count FROM guardian_children WHERE child_id=?', child.id),
+          consentRecordsDeleted: await count('SELECT count(*) AS count FROM consent_records WHERE child_id=?', child.id),
+          attemptsDeleted: learnerUid ? await count('SELECT count(*) AS count FROM attempts WHERE uid=?', learnerUid) : 0,
+          progressDeleted: learnerUid ? await count('SELECT count(*) AS count FROM progress WHERE uid=?', learnerUid) : 0,
+          learnerAccountDeleted: learnerUid ? await count("SELECT count(*) AS count FROM users WHERE uid=? AND role='student'", learnerUid) : 0,
+        };
+        const requestId = crypto.randomUUID(), auditId = crypto.randomUUID(), now = new Date().toISOString();
+        const statements = [
+          env.DB.prepare(`INSERT INTO deletion_requests(id,child_id,requested_by,status,requested_at)
+            VALUES(?,?,?,'pending',?)`).bind(requestId,child.id,user.uid,now),
+        ];
+        if (learnerUid) {
+          statements.push(env.DB.prepare('DELETE FROM attempts WHERE uid=?').bind(learnerUid));
+          statements.push(env.DB.prepare('DELETE FROM progress WHERE uid=?').bind(learnerUid));
+        }
+        statements.push(env.DB.prepare('DELETE FROM consent_records WHERE child_id=?').bind(child.id));
+        statements.push(env.DB.prepare('DELETE FROM guardian_children WHERE child_id=?').bind(child.id));
+        statements.push(env.DB.prepare('DELETE FROM child_profiles WHERE id=?').bind(child.id));
+        if (learnerUid) statements.push(env.DB.prepare("DELETE FROM users WHERE uid=? AND role='student'").bind(learnerUid));
+        statements.push(env.DB.prepare(`UPDATE deletion_requests SET status='completed',completed_at=?,child_id=NULL
+          WHERE id=? AND status='pending'`).bind(now,requestId));
+        statements.push(env.DB.prepare(`INSERT INTO deletion_audit(id,request_id,performed_by,performed_at,details_json)
+          VALUES(?,?,?,?,?)`).bind(auditId,requestId,user.uid,now,JSON.stringify(counts)));
+        await env.DB.batch(statements);
+        return json({ requestId, status: 'completed', completedAt: now, deleted: counts });
+      }
+      const guardianChild = path.match(/^\/api\/guardian\/children\/([A-Za-z0-9_-]+)$/);
+      if (guardianChild && method === 'GET') {
+        guardian(user); const childId = validId(guardianChild[1]);
+        const child = await childForGuardian(env, user, childId);
+        const consents = await env.DB.prepare(`SELECT id,guardian_uid,consent_text_version,status,granted_at,withdrawn_at,withdrawn_by
+          FROM consent_records WHERE child_id=? ORDER BY granted_at, id`).bind(child.id).all();
+        return json({ consentTextVersion: CONSENT_TEXT_VERSION,
+          child: { id: child.id, displayName: child.display_name, learnerUid: child.learner_uid, createdAt: child.created_at },
+          consentRecords: consents.results });
       }
       const reviewQueue = path.match(/^\/api\/review-queue\/([A-Za-z0-9_-]+)$/);
       if (reviewQueue && method === 'GET') {
