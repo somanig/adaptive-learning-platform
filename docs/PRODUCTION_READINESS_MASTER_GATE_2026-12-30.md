@@ -33,7 +33,7 @@ This document is the operational source of truth for production readiness. It su
 | Gate | Current status | Evidence required to close |
 |---|---|---|
 | Main branch CI | PASS on commit above; rerun after each merge | Exact-head CI green |
-| Main branch protection | OPEN | Require PR, block force-push/deletion, require Cloud CI, resolve conversations |
+| Main branch protection | NOT VERIFIED / LIKELY OPEN | GitHub rulesets API returned an empty list; classic branch-protection read was denied to the connected GitHub integration (403). Repository owner must verify in Settings and enable PR-only, required CI, no force-push/deletion, and conversation resolution |
 | API rate limiting | IMPLEMENTED IN SOURCE (PR #119); deployment OPEN | Exact-head CI passed; confirm namespace IDs are unique account-wide and verify throttling in isolated staging |
 | API response security headers | IMPLEMENTED IN SOURCE (PR #119); deployment OPEN | Verify headers against deployed responses in isolated staging |
 | Authentication token verification | IMPLEMENTED in Worker; live end-to-end verification OPEN | Positive/negative tests on isolated staging |
@@ -179,9 +179,16 @@ Cloudflare's D1 documentation states that Time Travel is automatic for supported
 
 - The merged Worker uses IP, authenticated-user and authenticated-user-write limiters (240, 120 and 30 events per 60-second window respectively).
 - Cloudflare documents these counters as approximate and location-scoped. They are a useful abuse-control layer, not a strict global quota.
-- Wrangler config currently declares namespace IDs `9026123001`, `9026123002` and `9026123003`. Uniqueness against all other namespaces in the account has not yet been independently verified. Do not deploy until verified.
+- Wrangler config declares namespace IDs `9026123001`, `9026123002` and `9026123003`. Cloudflare documentation requires each ID to be unique within the account; the connected read-only inspection did not enumerate every Worker binding in the account, so cross-Worker uniqueness is not independently verified. Keep deployment blocked until an account-level review confirms these IDs are unused elsewhere or replace them with IDs confirmed unused.
 - No Worker deployment or binding change was made by this merge.
 
 ### Updated decision
 
 The source-hardening PR is merged and its exact-head CI passed. Time Travel availability is confirmed. The platform remains **NO-GO** for real learner data and child onboarding because the live database has zero released topics, the independent-review migration is pending, guardian/consent/privacy workflows are incomplete, restore recovery is untested, and deployment provenance is unverified.
+
+
+### GitHub repository governance check
+
+- The GitHub Rulesets endpoint returned an empty array for this repository.
+- Reading classic branch protection for `main` returned HTTP 403 (the connected GitHub integration lacks the required administration permission). Therefore branch protection is **not verified**, rather than conclusively absent.
+- A repository owner should inspect Settings → Branches / Rulesets and enforce pull-request-only changes, required Cloud CI, conversation resolution, no force-push and no branch deletion.
