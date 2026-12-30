@@ -195,3 +195,17 @@ Production release remains blocked on end-to-end learner/guardian ownership and 
 ## 29 December 2026 — P6 production readiness correction
 
 P6 production readiness is now the top priority; P5 authoring is paused. The verified runtime has 6,400 P6 Standard questions across eight of 14 Standard micro-topics; all nine Foundation micro-topics have no runtime questions. The generator currently loses the exact authored 1–10 difficulty level. The repository is public and its tracked `server/data/generatedP6QuestionBank.private.json` plus question-authoring drafts expose canonical answers and evaluator details to repository readers. The browser bundle is clean, but the repository itself is not confidential. See `docs/P6_PRODUCTION_READINESS_AUDIT_2026-12-29.md` for the full NO-GO release gate.
+
+
+## 30 December 2026 — verified architecture and release correction
+
+This section supersedes earlier current-state counts above; older sections remain historical.
+
+- Canonical main: `05821c90e6bdd69a3272fa227306714aca0af9e6`. Main Cloud CI [#52675620356](https://github.com/somanig/adaptive-learning-platform/actions/runs/52675620356) passed, including Worker dry-run validation, 64 app verification checks, all TypeScript suites, desktop/mobile browser smoke tests and Firestore rules emulator tests.
+- Cloudflare Worker/D1 is the canonical pilot backend. Firebase Authentication is the identity token provider; do not reintroduce a parallel Firebase/Firestore production datastore.
+- P6 runtime generated on main: 1,600 records across 8 topics (20 per level in the legacy 80-candidate batches). Draft source is not equivalent to runtime records or reviewed/released content.
+- Live D1 inspection: 23 topic rows, 0 released topics, 8,800 declared questions; migration `0003_independent_reviewers.sql` remains unapplied. Time Travel info command succeeds, but no restore drill or recovery objective is proven.
+- The public GitHub repository still contains canonical-answer/evaluator content in tracked server-only and draft files. “Server-only” describes browser bundle placement, not repository confidentiality. Move answer keys and unreleased question content to private storage before any public or real-learner pilot.
+- There is no GitHub Actions Cloudflare deployment workflow yet. The existing config workflow performs a Wrangler dry run; the local `cf:deploy` script is not a governed release pipeline.
+- Rate-limit namespace IDs are configured but not proven unique across the Cloudflare account. Do not deploy the new bindings until uniqueness is verified.
+- Production remains NO-GO pending private content boundary, backup/restore drill, safe schema migration, deployment provenance, guardian/consent/privacy/retention controls, monitoring/incident response and independent child-safety review.
