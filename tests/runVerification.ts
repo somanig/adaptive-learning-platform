@@ -71,7 +71,7 @@ test('P6 technical-preview banks are excluded from the student-delivery artifact
   const corpus = getServerStaticFallbackCorpus();
   assert.equal(corpus.publicRecords.filter((record) => record.objectiveId.startsWith('p6s_bank_')).length, 0,
     'Unapproved P6 technical-preview records must not enter the public runtime artifact.');
-  assert.equal(corpus.confidentialById.size, 1600, 'Server-side preview evaluator corpus remains available for controlled review tooling.');
+  assert.equal([...corpus.confidentialById.values()].filter((record) => record.objectiveId.startsWith('p6s_bank_')).length, 1600, 'Server-side P6 preview evaluator corpus remains available for controlled review tooling.');
   const serverQuestionRepository = new QuestionBankRepository();
   const delivered = await serverQuestionRepository.queryPublicQuestions({
     objectiveId: generatedObjectives[0].id,
