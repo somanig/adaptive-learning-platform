@@ -265,7 +265,7 @@ test('synthetic batch release refuses every topic in the transaction when one to
 
     const second = await call('release-batch', 'admin-1', { topicIds: ['topic-ready'] });
     assert.equal(second.status, 200);
-    assert.equal(Number((sqlite.prepare('SELECT count(*) AS n FROM release_audit').get() as { n: number }).n), 0);
+    assert.equal(Number((sqlite.prepare('SELECT count(*) AS n FROM release_audit').get() as { n: number }).n), 1);
   } finally { sqlite.close(); }
 });
 
