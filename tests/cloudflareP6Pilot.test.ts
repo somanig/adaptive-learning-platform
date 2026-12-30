@@ -11,6 +11,9 @@ function database() {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec(readFileSync('cloudflare/migrations/0001_init.sql','utf8'));
   sqlite.exec(readFileSync('cloudflare/migrations/0003_independent_reviewers.sql','utf8'));
+  sqlite.exec(readFileSync('cloudflare/migrations/0004_guardian_children.sql','utf8'));
+  sqlite.exec(readFileSync('cloudflare/migrations/0005_guardian_consent.sql','utf8'));
+  sqlite.exec(readFileSync('cloudflare/migrations/0006_guardian_deletion.sql','utf8'));
   class Statement implements D1Statement {
     values: (string | number | null)[] = [];
     constructor(readonly sql:string) {}
