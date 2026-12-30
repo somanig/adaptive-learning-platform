@@ -18,6 +18,7 @@ export interface Env {
   DB: D1Database;
   FIREBASE_PROJECT_ID?: string;
   FIREBASE_WEB_CONFIG?: string;
+  DEPLOYMENT_BUILD_ID?: string;
   API_IP_LIMITER: RateLimitBinding;
   USER_API_LIMITER: RateLimitBinding;
   USER_WRITE_LIMITER: RateLimitBinding;
@@ -26,7 +27,7 @@ type Role = 'student' | 'reviewer' | 'admin';
 type Identity = { uid: string; role: Role };
 type Verify = (token: string, project: string) => Promise<string>;
 const idPattern = /^[A-Za-z0-9_-]{1,128}$/;
-const dimensions = ['curriculum', 'mathematics', 'hintSafety'];
+const dimensions = ['curriculum','mathematics','hintSafety'];
 const json = (data: unknown, status = 200, extraHeaders: Record<string,string> = {}) => Response.json(data, { status, headers: {
   'Cache-Control': 'no-store',
   'X-Content-Type-Options': 'nosniff',
@@ -139,8 +140,9 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         try { config = JSON.parse(env.FIREBASE_WEB_CONFIG ?? '{}'); } catch { /* unconfigured */ }
         const ready = Boolean(env.FIREBASE_PROJECT_ID && config.projectId === env.FIREBASE_PROJECT_ID &&
           typeof config.apiKey === 'string' && typeof config.authDomain === 'string' && typeof config.appId === 'string');
-        return json(ready ? { configured: true, firebase: { projectId: config.projectId, apiKey: config.apiKey,
-          authDomain: config.authDomain, appId: config.appId } } : { configured: false });
+        const build = env.DEPLOYMENT_BUILD_ID?.trim() || null;
+        return json(ready ? { configured: true, build, firebase: { projectId: config.projectId, apiKey: config.apiKey,
+          authDomain: config.authDomain, appId: config.appId } } : { configured: false, build });
       }
       if (!path.startsWith('/api/')) return json({ error: 'Not found.' }, 404);
       if (path === '/api/enrollment' && (method === 'GET' || method === 'POST')) {
