@@ -45,6 +45,8 @@ New batches contain 16 questions per topic and internal level (4 per purpose), w
 
 - The `main` tree contains all 150 source batches across the 15 topics (10 levels each). The same 15 topics were already present on `main`; this PR only records the audit and release boundary.
 - Cloud CI run [#52653781227](https://github.com/somanig/adaptive-learning-platform/actions/runs/52653781227) passed on the parent main commit. Its draft validator reported **230 files checked and 8,800 questions checked** across P5/P6.
+- The independent P6 mathematics regression test checks all 2,400 draft answers against topic-specific formula expectations; CI passed this test. This is deterministic arithmetic verification, not a substitute for curriculum, pedagogy, language, or hint-safety review.
 - The generated release evidence lists 23 expected P6 topics but only 8 generated technical-preview topics. The 15 new topics have no technical-preview or approval manifest entries and remain excluded from runtime delivery.
+- The draft validator's report was clarified to distinguish the non-P6 minimum (20 per purpose) from P6 accepted source distributions (4, 5, or 20 per purpose) and compiled runtime volume (16 or 20 per topic/level).
 - The current generated runtime remains limited to the eight existing Standard technical-preview topics. The 15 additional topics remain unpublished pending curriculum, mathematics and hint-safety review.
 - No production deployment or live database migration is part of this change.
