@@ -13,15 +13,35 @@ export interface D1Database {
   prepare(sql: string): D1Statement;
   batch(statements: D1Statement[]): Promise<D1Result[]>;
 }
-export interface Env { DB: D1Database; FIREBASE_PROJECT_ID?: string; FIREBASE_WEB_CONFIG?: string }
+export interface RateLimitBinding { limit(options: { key: string; delta?: number }): Promise<{ success: boolean }> }
+export interface Env {
+  DB: D1Database;
+  FIREBASE_PROJECT_ID?: string;
+  FIREBASE_WEB_CONFIG?: string;
+  API_IP_LIMITER: RateLimitBinding;
+  USER_API_LIMITER: RateLimitBinding;
+  USER_WRITE_LIMITER: RateLimitBinding;
+}
 type Role = 'student' | 'reviewer' | 'admin';
 type Identity = { uid: string; role: Role };
 type Verify = (token: string, project: string) => Promise<string>;
 const idPattern = /^[A-Za-z0-9_-]{1,128}$/;
 const dimensions = ['curriculum', 'mathematics', 'hintSafety'];
-const json = (data: unknown, status = 200) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
+const json = (data: unknown, status = 200, extraHeaders: Record<string,string> = {}) => Response.json(data, { status, headers: {
+  'Cache-Control': 'no-store',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'no-referrer',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  ...extraHeaders,
+} });
 class HttpError extends Error { constructor(public status: number, message: string) { super(message); } }
 const fail = (status: number, message: string): never => { throw new HttpError(status, message); };
+async function enforceRateLimit(binding: RateLimitBinding, key: string): Promise<void> {
+  const { success } = await binding.limit({ key });
+  if (!success) fail(429, 'Too many requests. Please wait and try again.');
+}
 const validId = (value: string | null): string => value && idPattern.test(value) ? value : fail(400, 'Invalid identifier.');
 
 let certificates: { keys: Record<string, string>; expires: number } | undefined;
@@ -119,7 +139,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
       }
       if (!path.startsWith('/api/')) return json({ error: 'Not found.' }, 404);
       if (path === '/api/enrollment' && (method === 'GET' || method === 'POST')) {
-        const {uid,token} = await authenticate(request,env,verify), email=verifiedEmail(token);
+        const {uid,token} = await authenticate(request,env,verify);\n        await enforceRateLimit(env.USER_API_LIMITER, uid);\n        if (method === 'POST') await enforceRateLimit(env.USER_WRITE_LIMITER, uid);\n        const email=verifiedEmail(token);
         const existing=await env.DB.prepare('SELECT role,enabled FROM users WHERE uid=?').bind(uid).first<{role:Role;enabled:number}>();
         if (existing) return json({status:existing.enabled ? 'enrolled' : 'disabled'});
         const bootstrap=await env.DB.prepare('SELECT email,claimed_uid FROM bootstrap_admin WHERE singleton=1').first<{email:string|null;claimed_uid:string|null}>();
@@ -301,7 +321,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
       }
       return fail(404, 'Not found.');
     } catch (error) {
-      if (error instanceof HttpError) return json({ error: error.message }, error.status);
+      if (error instanceof HttpError) return json({ error: error.message }, error.status, error.status === 429 ? { 'Retry-After': '60' } : {});
       console.error('Cloudflare pilot request failed', error instanceof Error ? error.name : 'unknown');
       return json({ error: 'Service unavailable.' }, 503);
     }
