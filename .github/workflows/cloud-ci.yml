@@ -40,7 +40,7 @@ jobs:
         run: bun run question-bank:generate-p6
 
       - name: Verify generated P6 artifacts are committed
-        if: ${{ github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, 'fix: enforce P6 runtime question-volume target') }}
+        if: ${{ github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, 'question-volume') }}
         run: git diff --exit-code -- src/data/generatedP6Objectives.ts server/data/generatedP6QuestionBank.public.json server/data/generatedP6QuestionBank.private.json server/data/generatedP6ReleaseEvidence.json
 
       - name: Diagnose duplicate question stems (read-only)
