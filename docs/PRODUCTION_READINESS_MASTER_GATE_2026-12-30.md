@@ -11,13 +11,14 @@ This document is the operational source of truth for production readiness. It su
 
 ## 1. Verified engineering baseline
 
-- Main commit at the start of this readiness programme: `767e2bc1bcf8ce2e579fae4ad708b2040570ef47`.
-- Cloud CI for that exact main commit passed: [run #52672042974](https://github.com/somanig/adaptive-learning-platform/actions/runs/52672042974).
+- Main commit before the latest hardening merge: `d0a5eef3e3d9522e7cc9a0cab4999d6438817cf8`.
+- PR #119 merged to `main` as `f6ade8e648c33a5a10cb4b280c8d9f66b790ff35`. Its exact-head Cloud CI passed: [run #52673441625](https://github.com/somanig/adaptive-learning-platform/actions/runs/52673441625).
+- Main-branch Cloud CI and live read-only inspection were triggered for the new `main` commit; at the time of this update they were still running: [CI #52674380859](https://github.com/somanig/adaptive-learning-platform/actions/runs/52674380859), [inspection #52674380985](https://github.com/somanig/adaptive-learning-platform/actions/runs/52674380985).
 - The run includes typecheck, application verification, frontend/server builds, TypeScript tests, Cloudflare Worker bundle validation, desktop/mobile Playwright smoke tests, Firestore rules emulator tests, legacy P6 draft audit and question-authoring validation.
 - P6 runtime artifact generation passed on the prior main checkpoint: [run #52671629248](https://github.com/somanig/adaptive-learning-platform/actions/runs/52671629248).
 - PR #115's 2,400-draft hint-quality repair is merged. Those questions remain drafts and are not approved or released.
 - PR #116's readiness-documentation reconciliation is merged.
-- [PR #117](https://github.com/somanig/adaptive-learning-platform/pull/117) is the first current production-hardening change: layered Cloudflare rate limiting and API response security headers. It is pending exact-head CI and review.
+- [PR #119](https://github.com/somanig/adaptive-learning-platform/pull/119) is merged. It adds per-IP, per-user and per-user-write Cloudflare rate limits plus baseline API response security headers. Exact-head CI passed; deployment and live-response verification remain OPEN.
 
 ## 2. Canonical architecture
 
@@ -32,9 +33,9 @@ This document is the operational source of truth for production readiness. It su
 | Gate | Current status | Evidence required to close |
 |---|---|---|
 | Main branch CI | PASS on commit above; rerun after each merge | Exact-head CI green |
-| Main branch protection | OPEN | Require PR, block force-push/deletion, require Cloud CI, resolve conversations |
-| API rate limiting | IN REVIEW (PR #117) | CI pass, account-wide namespace uniqueness check, staging verification |
-| API response security headers | IN REVIEW (PR #117) | CI pass and deployed-response verification |
+| Main branch protection | NOT VERIFIED / LIKELY OPEN | GitHub rulesets API returned an empty list; classic branch-protection read was denied to the connected GitHub integration (403). Repository owner must verify in Settings and enable PR-only, required CI, no force-push/deletion, and conversation resolution |
+| API rate limiting | IMPLEMENTED IN SOURCE (PR #119); deployment OPEN | Exact-head CI passed; confirm namespace IDs are unique account-wide and verify throttling in isolated staging |
+| API response security headers | IMPLEMENTED IN SOURCE (PR #119); deployment OPEN | Verify headers against deployed responses in isolated staging |
 | Authentication token verification | IMPLEMENTED in Worker; live end-to-end verification OPEN | Positive/negative tests on isolated staging |
 | Server-authoritative roles | IMPLEMENTED for student/reviewer/admin; end-to-end verification OPEN | Role escalation and cross-account tests |
 | Parent/guardian role and child linkage | NOT IMPLEMENTED in canonical D1 schema | Guardian identity, verified link, revocation, consent and access tests |
@@ -69,7 +70,7 @@ This document is the operational source of truth for production readiness. It su
 ## 5. Required delivery sequence
 
 ### Phase A — protect the source and harden the API
-- Merge PR #117 only after exact-head CI passes.
+- PR #119 is merged after exact-head CI passed. Do not deploy its bindings until the namespace IDs are confirmed unique and the deployment plan is reviewed.
 - Confirm rate-limit namespace IDs are unique within the Cloudflare account before deployment. Cloudflare Worker rate-limit counters are approximate and per location; do not represent them as strict global limits.
 - Establish main branch rules: PR-only changes, required CI, no force-push or branch deletion, and conversation resolution.
 - Extend read-only Cloudflare inspection to run after changes to Worker code, D1 migrations and Wrangler configuration. Report aggregate topic/release counts only; never query learner rows in a public CI log.
@@ -137,7 +138,7 @@ Read-only inspection workflow [#52673089392](https://github.com/somanig/adaptive
 
 ### Recovery status
 
-The D1 metadata output did not expose the storage `version` field, so Time Travel support is not yet confirmed for this exact database. The read-only inspection workflow is being extended to run `wrangler d1 time-travel info`, which retrieves a current bookmark without changing data. A successful bookmark check still does not replace a separate restore drill or a documented recovery procedure.
+The D1 metadata output did not expose the storage `version` field. The follow-up read-only inspection successfully ran `wrangler d1 time-travel info` and returned a current bookmark (recorded in restricted CI logs). This confirms that the command is supported for the configured database. The bookmark is not itself a backup export and does not replace a separate restore drill or a documented recovery procedure.
 
 Cloudflare's D1 documentation states that Time Travel is automatic for supported production-storage D1 databases and provides 7 days of point-in-time recovery on Workers Free or 30 days on Workers Paid. Support depends on the database using the production storage subsystem; verify with the Time Travel command before relying on it: [Cloudflare D1 Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/). Do not run `wrangler d1 time-travel restore` against the live database as part of a test; restore is destructive.
 
@@ -147,3 +148,47 @@ Cloudflare's D1 documentation states that Time Travel is automatic for supported
 2. The independent-review migration is still pending. Preserve existing records and verify a recovery point before any schema change.
 3. The Worker version is not yet tied to a Git commit. Add a deployment build identifier and record it on each controlled deployment before asserting source parity.
 4. Current CI and source code are not enough to declare the live platform production-ready. Real learner access remains NO-GO.
+
+
+## 9. Updated main and live inspection — 30 December 2026
+
+### Source and CI
+
+- PR #119 (layered API rate limits and response security headers) merged to `main` at `f6ade8e648c33a5a10cb4b280c8d9f66b790ff35`.
+- PR #119 exact-head Cloud CI passed: [run #52673441625](https://github.com/somanig/adaptive-learning-platform/actions/runs/52673441625). The run completed the typecheck, application verification, frontend/server build, TypeScript node tests, Cloudflare Worker bundle build and validation, desktop/mobile browser smoke tests, Firestore rules emulator tests, legacy P6 draft audit and authoring batch validation.
+- The new main-branch CI run [#52674380859](https://github.com/somanig/adaptive-learning-platform/actions/runs/52674380859) had passed source generation, committed-artifact verification, duplicate-stem diagnostics, typecheck, application verification, builds and TypeScript tests. Browser/emulator/content audits were still in progress when this document was updated. Do not call the latest main CI fully green until this run completes successfully.
+- The latest live read-only inspection [#52674380985](https://github.com/somanig/adaptive-learning-platform/actions/runs/52674380985) completed successfully on this main commit.
+
+### D1 Time Travel evidence
+
+- `wrangler d1 time-travel info adaptive-p6-pilot` succeeded against the configured live D1 database and returned a bookmark. This confirms Time Travel information is available through Wrangler for this database.
+- The bookmark is intentionally retained only in restricted CI logs, not copied into this public repository document.
+- No restore was attempted. No backup was exported. No RPO/RTO or restore drill has been established.
+- **Status change:** Time Travel command availability is now VERIFIED; backup/restore readiness remains NOT VERIFIED.
+
+### Latest live data checks
+
+- Database identity remains `adaptive-p6-pilot`, UUID `461b53d6-5c16-416f-befe-2c415d845cf7`.
+- Database size remains approximately 51.6 MB.
+- Last-24-hour aggregate query counters at the new inspection: 1,702 reads and 237 writes; rows read 139,686 and rows written 36,556. These are aggregate counters only and do not identify individual learners.
+- Migration `0003_independent_reviewers.sql` is still unapplied.
+- Live topic query remains **23 topics, 0 released topics, 8,800 declared questions**. There is no live student content release.
+- Worker deployment history continues to show the version deployed on 29 December. It is not proven to correspond to the current main commit; deployment provenance remains OPEN.
+
+### Rate-limiting caveats
+
+- The merged Worker uses IP, authenticated-user and authenticated-user-write limiters (240, 120 and 30 events per 60-second window respectively).
+- Cloudflare documents these counters as approximate and location-scoped. They are a useful abuse-control layer, not a strict global quota.
+- Wrangler config declares namespace IDs `9026123001`, `9026123002` and `9026123003`. Cloudflare documentation requires each ID to be unique within the account; the connected read-only inspection did not enumerate every Worker binding in the account, so cross-Worker uniqueness is not independently verified. Keep deployment blocked until an account-level review confirms these IDs are unused elsewhere or replace them with IDs confirmed unused.
+- No Worker deployment or binding change was made by this merge.
+
+### Updated decision
+
+The source-hardening PR is merged and its exact-head CI passed. Time Travel availability is confirmed. The platform remains **NO-GO** for real learner data and child onboarding because the live database has zero released topics, the independent-review migration is pending, guardian/consent/privacy workflows are incomplete, restore recovery is untested, and deployment provenance is unverified.
+
+
+### GitHub repository governance check
+
+- The GitHub Rulesets endpoint returned an empty array for this repository.
+- Reading classic branch protection for `main` returned HTTP 403 (the connected GitHub integration lacks the required administration permission). Therefore branch protection is **not verified**, rather than conclusively absent.
+- A repository owner should inspect Settings → Branches / Rulesets and enforce pull-request-only changes, required Cloud CI, conversation resolution, no force-push and no branch deletion.
