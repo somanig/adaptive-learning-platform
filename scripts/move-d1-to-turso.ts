@@ -148,8 +148,18 @@ async function main(): Promise<void> {
 
     const quotedColumns = columns.map(quoteIdentifier).join(', ');
     const placeholders = columns.map(() => '?').join(', ');
-    const insertSql = `INSERT OR REPLACE INTO ${quoteIdentifier(tableName)} (${quotedColumns}) VALUES (${placeholders})`;
-    const insertStatement = db.prepare(insertSql);
+    // One statement carries many rows, because one row per round trip is very slow.
+    const rowsPerStatement = Math.max(1, Math.floor(900 / columns.length));
+    const insertSqlByCount = new Map<number, string>();
+    const insertSqlFor = (count: number): string => {
+      let sql = insertSqlByCount.get(count);
+      if (!sql) {
+        const values = Array.from({ length: count }, () => `(${placeholders})`).join(', ');
+        sql = `INSERT OR REPLACE INTO ${quoteIdentifier(tableName)} (${quotedColumns}) VALUES ${values}`;
+        insertSqlByCount.set(count, sql);
+      }
+      return sql;
+    };
 
     const pageSize = 500;
     let offset = 0;
@@ -158,8 +168,10 @@ async function main(): Promise<void> {
         `SELECT * FROM ${quoteIdentifier(tableName)} LIMIT ${pageSize} OFFSET ${offset}`,
       );
       if (!rows.length) break;
-      for (const row of rows) {
-        insertStatement.bind(...columns.map((col) => row[col] ?? null));
+      for (let start = 0; start < rows.length; start += rowsPerStatement) {
+        const chunk = rows.slice(start, start + rowsPerStatement);
+        const insertStatement = db.prepare(insertSqlFor(chunk.length));
+        insertStatement.bind(...chunk.flatMap((row) => columns.map((col) => row[col] ?? null)));
         await insertStatement.run();
       }
       offset += rows.length;
