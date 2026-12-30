@@ -107,6 +107,7 @@ async function authenticate(request: Request, env: Env, verify: Verify): Promise
 }
 async function identify(request: Request, env: Env, verify: Verify): Promise<Identity> {
   const { uid } = await authenticate(request,env,verify);
+  await enforceRateLimit(env.USER_API_LIMITER, uid);
   const user = await env.DB.prepare('SELECT role FROM users WHERE uid=? AND enabled=1').bind(uid).first<{role: Role}>();
   if (!user) return fail(403, 'This account has not been enrolled.');
   return { uid, role: user.role };
@@ -168,6 +169,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         return json({status:user ? (user.enabled ? 'enrolled' : 'disabled') : requestRow?.status ?? 'not_requested',canBootstrap:canBootstrap && !user});
       }
       const user = await identify(request, env, verify);
+      if (method === 'POST') await enforceRateLimit(env.USER_WRITE_LIMITER, user.uid);
       if (path === '/api/enrollments' && method === 'GET') {
         admin(user);
         const rows=await env.DB.prepare("SELECT uid,email,status,created_at FROM enrollment_requests WHERE status='pending' ORDER BY created_at LIMIT 100").all();
