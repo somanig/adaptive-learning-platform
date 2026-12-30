@@ -30,3 +30,19 @@ test('new and changed content requires independent, digest-bound review evidence
   manifest.approvals[id].hintSafety.evidence = '';
   assert.equal(p6ReviewDecision(id, 'digest', manifest), 'blocked');
 });
+
+
+test('technical-preview and blocked P6 content cannot be student-published', async () => {
+  const { p6PublicationFields } = await import('../scripts/p6ContentReview');
+  assert.equal(p6PublicationFields('approved'), null);
+  assert.deepEqual(p6PublicationFields('technical_preview'), {
+    approvalStatus: 'validated',
+    publicationStatus: 'unpublished_draft',
+    isActive: false,
+  });
+  assert.deepEqual(p6PublicationFields('blocked'), {
+    approvalStatus: 'validated',
+    publicationStatus: 'unpublished_draft',
+    isActive: false,
+  });
+});
