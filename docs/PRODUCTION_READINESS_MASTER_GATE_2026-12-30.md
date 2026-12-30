@@ -211,7 +211,7 @@ The corrected legacy audit is merged in PR #121. Its exact-head Cloud CI passed:
 
 From the exact-head PR #121 CI run:
 
-- P6 runtime generation: **8 topics, 1,600 source questions, 1,600 eligible generated public records, 0 blocked by deterministic publication checks**. This is generated runtime evidence, not evidence of a live D1 release.
+- P6 runtime generation: **8 topics, 1,600 source questions, 1,600 generated runtime records passed deterministic publication filters**. This is generated runtime evidence, not evidence of educator approval or a live D1 release.
 - Duplicate-stem diagnostic: **390 files, 21,600 questions, 21,600 unique normalized prompts, zero duplicate prompt groups**.
 - Draft-bank validator: **230 files, 8,800 questions checked, status PASS**.
 - P6 source batches preserve 80 candidates per level for the older batches, while the runtime volume policy selects 16–20 questions per internal level. Newer 16–20-candidate batches preserve balanced 4–5-per-purpose content.
@@ -220,7 +220,7 @@ From the exact-head PR #121 CI run:
 
 ### Coverage interpretation
 
-- The source generator maps all **23 official P6 Standard/Foundation topics** to templates, but only **8 topics** currently have complete approved source batches that generated runtime records in this CI run.
+- The source generator maps all **23 official P6 Standard/Foundation topics** to templates, but only **8 topics** currently have complete source batches that generated runtime records in this CI run.
 - The other 15 template mappings are not proof of authored content or learner delivery.
 - The live D1 database remains **23 topic records, 0 released topics, 8,800 declared questions** as of the latest read-only inspection. No topic is currently eligible for live student delivery from that database.
 - The 1,600 generated runtime records, 8,800 draft-bank candidate records and 8,800 D1 declared question count are three different measures and must not be added together or treated as a single approved question total.
