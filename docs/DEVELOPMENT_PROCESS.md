@@ -28,6 +28,7 @@ Risky paths include:
 
 - `cloudflare/migrations/**` and any `*.sql` file;
 - `cloudflare/**` (Worker API surface, Cloudflare bundle, review and release code);
+- `tests/browser/**` (browser accessibility checks and signed-in end-to-end tests);
 - sign-in, auth, session, token, identity, guardian and consent files, including `firebase*`, `firestore.rules` and auth middleware;
 - `.github/workflows/**` and `.github/rulesets/**`;
 - deployment or live-maintenance scripts, `wrangler*.json*`, and the CI helper scripts;
@@ -48,6 +49,8 @@ Then run:
 ```bash
 bun run verify:fast
 ```
+
+Accessibility and signed-in browser end-to-end checks run in the risky tier with the existing Playwright smoke path. They do not run in the small or normal tiers, so those tiers stay fast.
 
 `verify:fast` runs only these checks:
 
