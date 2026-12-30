@@ -14,7 +14,7 @@ test('Cloudflare /api/config reports the deployment build identifier from WORKER
   const allow = { limit: async () => ({ success: true }) };
   const worker = createWorker(async (token) => token);
   const env = {
-    DB: emptyDatabase(),
+    DATABASE: emptyDatabase(),
     FIREBASE_PROJECT_ID: 'test-project',
     FIREBASE_WEB_CONFIG: JSON.stringify({ projectId: 'test-project', apiKey: 'public-key', authDomain: 'test-project.firebaseapp.com', appId: 'test-app' }),
     DEPLOYMENT_BUILD_ID: 'a'.repeat(40),
