@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { normalizeStudentFacingPrompt } from '../src/lib/questionBankPrompt';
+import { isCanonicalSourceAlias, type P6SourceBatchIdentity } from './p6LegacyAudit';
 
 const root = join(process.cwd(), 'content', 'drafts', 'question-bank');
 const pairs = [
@@ -99,6 +100,11 @@ for (const [legacyId, canonicalId] of pairs) {
   const canonicalPath = join(root, canonicalId);
   if (!existsSync(canonicalPath)) {
     comparisonAvailable = false;
+    const sourceBatches = collectJsonFiles(join(root, legacyId)).map((file) =>
+      JSON.parse(readFileSync(file, 'utf8')) as { target?: P6SourceBatchIdentity },
+    );
+    const batchTargets = sourceBatches.map((batch) => batch.target ?? {});
+    const isCanonicalAlias = isCanonicalSourceAlias(legacyId, canonicalId, batchTargets);
     results.push({
       legacyId,
       canonicalId,
@@ -111,9 +117,13 @@ for (const [legacyId, canonicalId] of pairs) {
       modified: null,
       uniqueLegacy: null,
       uniqueCanonical: null,
-      comparisonStatus: 'canonical_missing',
+      comparisonStatus: isCanonicalAlias ? 'canonical_source_alias' : 'canonical_missing',
+      sourceFolderIsCanonicalInput: isCanonicalAlias,
+      sourceDifficultyLevels: batchTargets.map((batch) => batch.internalDifficultyLevel).sort((a, b) => Number(a) - Number(b)),
       safeToArchiveLegacy: false,
-      action: 'preserve legacy files; canonical comparison is unavailable',
+      action: isCanonicalAlias
+        ? 'this legacy-named folder is the sole current source mapped to the canonical topic; preserve it; no separate canonical copy exists for field-level comparison'
+        : 'preserve legacy files; canonical source mapping or comparison is unavailable',
     });
     continue;
   }
@@ -176,12 +186,14 @@ for (const [legacyId, canonicalId] of pairs) {
 }
 
 const summary = {
-  status: comparisonAvailable ? 'comparison_complete_for_present_canonical_folders' : 'canonical_folders_missing_comparison_incomplete',
+  status: comparisonAvailable ? 'comparison_complete_for_present_canonical_folders' : 'comparison_incomplete_source_aliases_or_missing_folders',
   comparedFields,
   totalLegacyFiles: results.reduce((sum, item) => sum + item.legacyFiles, 0),
   totalLegacyQuestions: results.reduce((sum, item) => sum + item.legacyQuestions, 0),
   totalDuplicateLegacyIds: results.reduce((sum, item) => sum + (item.duplicateLegacyIds?.length ?? 0), 0),
+  canonicalSourceAliases: results.filter((item) => item.comparisonStatus === 'canonical_source_alias').map((item) => ({ legacyFolder: item.legacyId, canonicalTopicId: item.canonicalId })),
   canonicalMissingTopics: results.filter((item) => item.comparisonStatus === 'canonical_missing').map((item) => item.canonicalId),
+  fieldLevelComparisonUnavailableTopics: results.filter((item) => item.comparisonStatus !== 'compared').map((item) => item.canonicalId),
   comparisonCountsComplete: comparisonAvailable,
   identical: comparisonAvailable ? results.reduce((sum, item) => sum + (item.identical ?? 0), 0) : null,
   modified: comparisonAvailable ? results.reduce((sum, item) => sum + (item.modified ?? 0), 0) : null,
