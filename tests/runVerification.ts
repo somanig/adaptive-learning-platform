@@ -65,19 +65,22 @@ const makeEvalSpec = (overrides: Partial<EvaluatorSpec> = {}): EvaluatorSpec => 
   ...overrides,
 });
 
-test('P6 Standard generated question banks are student-visible and server-evaluable', async () => {
+test('P6 technical-preview banks remain inactive until independent review approval', async () => {
   const generatedObjectives = CLIENT_CURRICULUM_OBJECTIVES.filter((objective) => objective.id.startsWith('p6s_bank_'));
   assert.equal(generatedObjectives.length, 8);
   const corpus = getServerStaticFallbackCorpus();
-  assert.equal(corpus.publicRecords.filter((record) => record.objectiveId.startsWith('p6s_bank_')).length, 1600);
+  const generatedRecords = corpus.publicRecords.filter((record) => record.objectiveId.startsWith('p6s_bank_'));
+  assert.equal(generatedRecords.length, 1600);
+  assert.ok(generatedRecords.every((record) =>
+    record.approvalStatus === 'validated' &&
+    record.publicationStatus === 'unpublished_draft' &&
+    record.isActive === false,
+  ), 'P6 technical-preview records must be inactive and unpublished.');
   for (const objective of generatedObjectives) {
-    const eligible = corpus.publicRecords.filter((record) =>
+    const eligible = generatedRecords.filter((record) =>
       record.objectiveId === objective.id && isQuestionEligibleForStudentDelivery(record),
     );
-    assert.ok(eligible.length > 0, `No eligible P6 questions for ${objective.id}`);
-    for (const purpose of ['guided_practice', 'independent_check', 'transfer', 'retention_check'] as const) {
-      assert.ok(eligible.some((record) => record.purpose === purpose), `Missing ${purpose} for ${objective.id}`);
-    }
+    assert.equal(eligible.length, 0, `Unapproved P6 questions became eligible for ${objective.id}`);
   }
   const serverQuestionRepository = new QuestionBankRepository();
   const delivered = await serverQuestionRepository.queryPublicQuestions({
@@ -86,24 +89,21 @@ test('P6 Standard generated question banks are student-visible and server-evalua
     purpose: 'guided_practice',
     limit: 5,
   });
-  assert.ok(delivered.items.length > 0, 'Server repository did not retrieve generated Guided Practice questions.');
-  assert.equal(delivered.source, 'static_fallback');
-  const guided = corpus.publicRecords.find((record) =>
-    record.objectiveId === generatedObjectives[0].id &&
-    record.purpose === 'guided_practice' &&
-    isQuestionEligibleForStudentDelivery(record),
+  assert.equal(delivered.items.length, 0, 'Unapproved P6 technical-preview questions must not be delivered.');
+  const candidate = generatedRecords.find((record) =>
+    record.objectiveId === generatedObjectives[0].id && record.purpose === 'guided_practice',
   );
-  if (!guided) throw new Error('Generated P6 guided question was not found.');
-  assert.equal(guided.difficultyLevel, undefined, 'Internal 1–10 difficulty must not be in the public fallback record.');
-  const confidential = corpus.confidentialById.get(guided.questionId);
-  if (!confidential) throw new Error('Server-only evaluator record was not generated.');
+  if (!candidate) throw new Error('Generated P6 guided candidate was not found.');
+  assert.equal(candidate.difficultyLevel, undefined, 'Internal 1–10 difficulty must not be in the public record.');
+  const confidential = corpus.confidentialById.get(candidate.questionId);
+  if (!confidential) throw new Error('Server-side evaluator record was not generated.');
   const evaluated = evaluateServerStaticQuestionAnswer({
-    questionId: guided.questionId,
+    questionId: candidate.questionId,
     rawInput: confidential.canonicalAnswer,
     isSkipped: false,
   });
   assert.equal(evaluated?.outcome, 'correct');
-  assert.equal(evaluated?.eligibleForStudent, true);
+  assert.equal(evaluated?.eligibleForStudent, false);
 });
 
 test('P6 draft hint ladders use topic-specific methods and avoid generic placeholder hints', () => {
