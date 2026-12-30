@@ -39,8 +39,10 @@ The post-merge main Cloud CI is running against the current main HEAD. Do not tr
 ## 4. Branch reconciliation
 
 - PR #92 was closed after comparing repository trees. It has no paths unique to its branch; the remaining differences are older generator/configuration code, generated artifacts, tests and documentation that predate the current review-manifest gate. No unique source drafts were discarded.
-- Do not bulk-merge old branches based on ahead/behind counts. Squash merges change ancestry, so inspect actual file/tree differences and port only still-valid unique changes.
-- Keep `main` as the only pull target for other work locations. Do not force-push or delete historical branches until any unique unmerged code has been audited.
+- Historical branch refs were audited against the current main tree. No missing implementation path was found that should be merged wholesale. Several branches retain older versions of files that have since been superseded by newer main implementations.
+- The high-divergence `fix/cloud-ci-topic-key-validation` branch still has 35 file differences, primarily P6 prompt/hint wording revisions plus older CI/code snapshots. Its auth-isolation and prompt-normalization helpers are already represented by current main implementations, but the alternate P6 wording changes are not in main. Keep this branch as a content-review candidate: changing those eight technical-preview topic source files would change their review digests and must not be merged without independent review and a new release decision.
+- Legacy-only files found on historical branches — `docs/PRODUCTION_READINESS_AUDIT_2026-12-29.md`, `docs/WORKSPACE_RECONCILIATION_2026-12-29.md`, `scripts/report-p1-duplicate-stems.ts`, `scripts/report-question-bank-duplicate-stems.ts`, and `tests/firestoreRules.test.ts` — are superseded by the current P6 readiness/reconciliation docs, `scripts/report-duplicate-draft-prompts.ts`, and `tests/firestoreRules.test.mjs` (which includes the former rule tests plus additional coverage).
+- Do not bulk-merge old branches based on ahead/behind counts. Squash merges change ancestry, so inspect actual file/tree differences and port only still-valid unique changes. Keep `main` as the only pull target for other work locations. Do not force-push or delete historical branches until any unique unmerged code has been audited.
 
 ## 5. Pull the canonical main branch elsewhere
 
