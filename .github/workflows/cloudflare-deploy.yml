@@ -114,5 +114,5 @@ jobs:
           path: |
             cloudflare-deployment-record.json
             cloudflare-deployment-summary.md
-          if-no-files-found: warning
+          if-no-files-found: warn
           retention-days: 90
