@@ -54,6 +54,8 @@ export function ReviewReleasePanel({ user, topicId, role }: {
   const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
   const [index, setIndex] = useState(0);
   const [comments, setComments] = useState<Record<string, string>>({});
+  const [bulkComment, setBulkComment] = useState('');
+  const [bulkResult, setBulkResult] = useState<{ approved: number; skipped: number } | null>(null);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -106,6 +108,23 @@ export function ReviewReleasePanel({ user, topicId, role }: {
       setMessage('Released in batch ' + result.batchId + ': ' + result.releasedTopics.join(', '));
     });
   }
+  async function saveBulkSignoffs() {
+    if (!queue) return;
+    const comment = bulkComment.trim();
+    if (!comment) { setError('Add one short comment for the whole batch.'); return; }
+    const confirmed = window.confirm(
+      'Sign off all passing questions in "' + queue.topic.title + '" (' + queue.summary.total + ' questions) with one comment? Questions that fail a check will be skipped.'
+    );
+    if (!confirmed) return;
+    await run(async () => {
+      const result = await api<{ approved: number; skipped: number }>(user, 'signoff-batch/' + encodeURIComponent(topicId), { comment });
+      setBulkComment('');
+      setBulkResult({ approved: result.approved, skipped: result.skipped });
+      await loadQueue(topicId);
+      if (role === 'admin') await loadTopics();
+      setMessage('Batch sign-off complete: ' + result.approved + ' approved, ' + result.skipped + ' skipped.');
+    });
+  }
   async function releaseCurrent() {
     await run(async () => {
       const result = await api<{ batchId: string; releasedTopics: string[] }>(user, 'release-batch', { topicIds: [topicId] });
@@ -138,6 +157,15 @@ export function ReviewReleasePanel({ user, topicId, role }: {
         <button disabled={busy || !queue.gate.canRelease} onClick={() => void releaseCurrent()}>Release this topic</button>
         <button disabled={busy || !queue.topic.released} onClick={() => void withdrawCurrent()}>Withdraw this topic</button>
       </div>}
+    </article>}
+    {queue && <article>
+      <h3>Bulk sign-off</h3>
+      <p className="muted">Topic {queue.topic.title} · {queue.summary.total} questions. Every question that passes all checks is signed off as approved with one shared comment. Questions that fail a check are skipped.</p>
+      {bulkResult && <p role="status">Last batch: {bulkResult.approved} approved, {bulkResult.skipped} skipped.</p>}
+      <label>Batch comment <textarea maxLength={500} value={bulkComment} onChange={(e) => setBulkComment(e.target.value)} /></label>
+      <div className="row">
+        <button disabled={busy || !bulkComment.trim()} onClick={() => void saveBulkSignoffs()}>Sign off all passing questions</button>
+      </div>
     </article>}
     {queue && question && <article>
       <h3>Reviewer queue · question {index + 1} of {queue.questions.length}</h3>
