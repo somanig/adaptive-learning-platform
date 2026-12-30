@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  actions: write
 
 concurrency:
   group: cloudflare-phase2-controlled-live
@@ -73,5 +74,5 @@ jobs:
           path: |
             phase2-evidence.json
             phase2-log.txt
-          if-no-files-found: warning
+          if-no-files-found: warn
           retention-days: 90
