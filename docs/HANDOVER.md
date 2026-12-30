@@ -179,7 +179,8 @@ Backup and restore use Cloudflare D1 Time Travel and SQL exports.
 - Restore points: the governed workflow checks Time Travel and records that a restore point exists before any change. It does not store the bookmark in the repository.
 - Restore drill: the governed workflow proves recovery on a separate temporary D1 database and deletes it after verification. Refer to `docs/PHASE1_PHASE2_COMPLETION_2026-12-30.md` for the recorded drill result.
 - Production restore: only the repository owner authorises a restore. Use the Cloudflare dashboard or Wrangler Time Travel restore with a verified bookmark. Take a fresh restore point before any rollback that writes data.
-- Worker rollback: Cloudflare keeps Worker versions. Roll back to the previous version in the Cloudflare dashboard or with Wrangler, or redeploy an earlier reviewed `main` commit through the governed workflow.
+- Worker rollback: Cloudflare keeps Worker versions. Use the documented dry-run-first script and steps in [Operations runbook](OPERATIONS_RUNBOOK.md), or redeploy an earlier reviewed `main` commit through the governed workflow.
+- Topic release undo: withdraw the topic in the admin panel or with the safe script in [Operations runbook](OPERATIONS_RUNBOOK.md). Withdrawal keeps learner evidence (`attempts` and `progress`) and writes a `release_audit` row.
 - Rollback decision: if smoke tests fail or errors rise, stop release work. The owner decides whether to roll back the Worker, restore D1, or both.
 - RPO is bounded by the Time Travel retention window. The recorded drill took about 45 seconds for export, import, verification and cleanup.
 
@@ -232,9 +233,9 @@ Runbook: `docs/CONTENT_REVIEW_AND_RELEASE.md`.
 - Content release: all 23 topics are still at 0 released. Human review and release are needed.
 - Adaptive question selection.
 - Learning profile and parent summary.
-- Monitoring and alerting.
-- Accessibility.
-- Full end-to-end tests.
+- Monitoring and alerting: the cheap health endpoint and counters are described in [Operations runbook](OPERATIONS_RUNBOOK.md). Alert thresholds and an external alert receiver still need an owner decision.
+- Accessibility: automated checks cover the main learner screens in the risky browser test tier. Manual assistive-technology review is still needed.
+- Full end-to-end tests: one synthetic signed-in learner browser test covers the main path. Broader journeys are still open.
 - Rate-limit namespace ID uniqueness across the Cloudflare account: confirm `9026123001`, `9026123002` and `9026123003` are unique.
 - Owner decision: how should existing student accounts be linked to a guardian?
 - Real learner onboarding stays blocked until the open items and remaining production gates are closed. Use synthetic data only.

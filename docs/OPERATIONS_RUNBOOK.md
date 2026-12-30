@@ -132,6 +132,6 @@ After withdrawal, check:
 
 - The topic is no longer listed for students and `GET /api/next?topic=<topic-id>` returns `question: null` for a synthetic student.
 - `release_audit` has a `withdraw` row with the reason. Use the read-only inspection or admin audit evidence; do not print learner rows.
-- Learner evidence is still present. A test in `tests/reviewRelease.test.ts` checks that attempts and progress stay after withdrawal.
+- Learner evidence is still present. A test in `tests/operationsRollback.test.ts` checks that attempts and progress stay after withdrawal.
 
 To release the topic again after a fix, it must pass the release gate again. Do not create sign-offs or releases in SQL, seeds, scripts or documentation.
