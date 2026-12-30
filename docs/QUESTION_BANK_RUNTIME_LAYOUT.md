@@ -65,3 +65,17 @@ P1 is not cleared by the P5/P6 validator. The separate strict all-scope diagnost
 The current runtime contains 6,400 P6 Standard questions across eight of 14 Standard micro-topics. All nine Foundation micro-topics have zero runtime questions. All 6,400 public IDs match one-to-one with confidential records; all prompts are unique; all are marked published, active and non-quarantined. Each topic has 200 questions in each of the four practice purposes. These generated static records are not a live Firestore migration or production deployment.
 
 The generator change in PR #85 preserves `target.internalDifficultyLevel` (1–10) in server-side evaluator metadata and strips numeric difficulty from the student DTO. The PR adds exact-level, purpose-count and DTO regression tests; these changes must pass exact-head CI before merge.
+
+
+## 30 December 2026 — current runtime and content reconciliation
+
+This correction supersedes earlier current-state counts and the earlier claim that canonical counterparts are absent.
+
+- Main `05821c90e6bdd69a3272fa227306714aca0af9e6`; main Cloud CI [#52675620356](https://github.com/somanig/adaptive-learning-platform/actions/runs/52675620356) passed.
+- The P6 generator currently emits **1,600 runtime records across 8 topics**. The 6,400 records in 80 legacy-named files are source candidates (80 per level), not current runtime delivery.
+- The corrected audit maps all eight legacy-named folders to canonical topic IDs (including explicit alias `p6s-fraction-division` → `sg-math-p6-fraction-divide`). It found zero duplicate legacy question IDs and zero missing canonical IDs among those eight pairs.
+- No separate canonical copy exists for the eight source aliases, so field-level parity is unavailable. Do not archive or delete those folders.
+- The P5–P6 draft validator passed 230 files / 8,800 questions. Generated runtime records, candidate drafts and D1 declared counts are separate measures.
+- Live D1 remains 23 topics / 0 released topics / 8,800 declared questions. There is no live student delivery.
+- The repository is public; “server-only” JSON is still readable by repository users. Answer/evaluator content must move to private storage before production.
+- Only 8 of 23 P6 topic templates currently generate runtime content. The other 15 remain coverage gaps. P5 remains paused.
