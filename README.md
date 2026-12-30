@@ -4,6 +4,8 @@ A child-centred adaptive learning platform, initially focused on Singapore Prima
 
 **Version 0.1.0-alpha.1 is a public source-only technical preview, not a hosted product or production launch.** Use synthetic data only. Do not onboard children or enter real learner information until the production gates are closed.
 
+**New developer? Start with the [developer handover guide](docs/HANDOVER.md).**
+
 ## Live platform architecture
 
 **Cloudflare Workers / D1 is the canonical backend for the live P6 platform and all forward P6 production work.** The Worker verifies Firebase Authentication identity tokens; D1 is authoritative for application roles, enrolment, question content, review decisions, releases and learner progress. Firebase/Firestore is not a parallel production data store.

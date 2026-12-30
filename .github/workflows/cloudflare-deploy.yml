@@ -81,9 +81,7 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Validate configuration and create ignored local config
-        run: bun run cf:config
-        env:
-          DEPLOYMENT_BUILD_ID: ${{ github.sha }}
+        run: DEPLOYMENT_BUILD_ID="$(git rev-parse HEAD)" bun run cf:config
 
       - name: Validate deployment configuration
         run: bunx tsx scripts/check-cloudflare-deploy.ts
