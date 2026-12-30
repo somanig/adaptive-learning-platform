@@ -12,7 +12,13 @@ A child-centred adaptive learning platform, initially focused on Singapore Prima
 - Architecture decision: [ADR 0002 — Cloudflare Workers / D1](docs/ADR-0002-cloudflare-workers-d1-canonical-live-backend.md)
 - Deployment and review guide: [Cloudflare P6 pilot notes](docs/CLOUDFLARE_P6_PILOT.md)
 
-The repository now contains a manually triggered, non-deploying Cloudflare configuration validation workflow. It checks repository configuration, builds the Cloudflare application and runs Wrangler dry-run packaging validation. It does not deploy, migrate D1, seed records or change billing. See [Cloudflare Configuration Validation](.github/workflows/cloudflare-config-validation.yml).
+The repository contains these Cloudflare workflows:
+
+- [Configuration Validation](.github/workflows/cloudflare-config-validation.yml): manual, non-deploying check of repository configuration, Cloudflare build and Wrangler dry-run packaging. It does not deploy, migrate D1, seed records or change billing.
+- [Live Read-only Inspection](.github/workflows/cloudflare-live-readonly-inspection.yml): runs on `main` changes to Worker code, D1 migrations, Wrangler config and related sources. It records the deployed Worker version, D1 identity, migration history, table inventory and aggregate topic counts only. It never reads learner rows.
+- [Production Deploy](.github/workflows/cloudflare-deploy.yml): manual only, with the protected GitHub Environment `production`. It deploys the reviewed `main` commit with a `DEPLOYMENT_BUILD_ID`, records the Worker version for that commit and runs read-only synthetic smoke tests. No push trigger exists.
+
+Branch protection, the `production` environment and required approval settings can only be set by the repository owner. Follow [GitHub branch protection and environment guide](docs/GITHUB_BRANCH_PROTECTION_GUIDE.md).
 
 ## Current P6 content scope
 
@@ -24,12 +30,21 @@ The repository now contains a manually triggered, non-deploying Cloudflare confi
 
 ## Development
 
-Prerequisites: Bun and Node.js 24.
+Prerequisites: **Bun 1.5.0** and Node.js 24. The current `bun.lock` uses the newer lockfile format; older Bun versions (for example 1.3.x) fail with `Unknown lockfile version` on `bun install --frozen-lockfile`. Check your version with `bun --version`. If needed, install Bun 1.5.0 into your home folder:
+
+```bash
+curl -fsSL https://bun.com/install | BUN_INSTALL="$HOME/.bun" bash -s "bun-v1.5.0"
+"$HOME/.bun/bin/bun" --version
+```
+
+Then install and run:
 
 ```bash
 bun install --frozen-lockfile
 bun run dev
 ```
+
+Local Cloudflare inspection needs the ignored `wrangler.local.jsonc` plus Cloudflare and Firebase values in your environment (see [Cloudflare P6 pilot notes](docs/CLOUDFLARE_P6_PILOT.md)). Do not commit them.
 
 | Command | Purpose |
 |---|---|
