@@ -15,6 +15,7 @@ test('recognizes a complete ten-level legacy-named folder as the current canonic
   assert.equal(isCanonicalSourceAlias('p6-algebra-simplify', 'sg-math-p6-algebra-simplify', batches), true);
   const fractionAlias = batches.map((batch) => ({ ...batch, microTopicId: 'sg-math-p6-fraction-divide' }));
   assert.equal(isCanonicalSourceAlias('p6s-fraction-division', 'sg-math-p6-fraction-divide', fractionAlias), true);
+  assert.equal(isCanonicalSourceAlias('p6s-fraction-division', 'sg-math-p6-algebra-simplify', fractionAlias), false);
 });
 
 test('does not misclassify incomplete, mixed-topic or duplicate-level folders as canonical aliases', () => {
