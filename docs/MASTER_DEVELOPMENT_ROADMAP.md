@@ -746,3 +746,16 @@ Verified current state:
 Execution sequence: (1) contain the public-repository answer-key exposure and design private content storage/history handling; (2) restore exact 1–10 calibration; (3) complete the remaining six Standard and nine Foundation P6 topics; (4) validate all P6 content and public/private parity; (5) provision isolated staging Firebase and migrate with rollback; (6) verify authentication, roles, guardian ownership and learner persistence; (7) deploy staging with monitoring, backups and recovery; (8) complete privacy, consent, child-safety and accessibility reviews. No real child data or production deployment before all P0/P1 gates pass.
 
 Full evidence and acceptance criteria: `docs/P6_PRODUCTION_READINESS_AUDIT_2026-12-29.md`. P5 remains paused.
+
+
+## 30 December 2026 — verified current-state correction
+
+This correction supersedes older status/count statements above where they conflict. Earlier entries are retained as historical records, not current state.
+
+- Canonical main is `05821c90e6bdd69a3272fa227306714aca0af9e6`; exact main Cloud CI [#52675620356](https://github.com/somanig/adaptive-learning-platform/actions/runs/52675620356) passed all configured stages, including 64 app verification checks, TypeScript suites, Cloudflare Worker dry-run build, desktop/mobile Playwright, Firestore rules emulator, legacy P6 audit and draft validation.
+- Current P6 runtime generation is **1,600 records across 8 topics**, not 6,400 runtime records. The 6,400 figure is source-candidate questions in 80 legacy-named batch files. The generator selects 16–20 runtime questions per internal difficulty level, 10 levels per topic, with student-facing bands Basic / Medium / Expert.
+- The P5–P6 draft validator passed **230 files / 8,800 questions**. This is draft validation, not educator approval, publication, or learner delivery.
+- Corrected legacy audit found **80 files / 6,400 candidate questions / 0 duplicate legacy IDs**. Eight folders are source aliases mapping to canonical IDs; there are no missing canonical IDs within those eight alias pairs. There is no second copy for field-level comparison, and all source folders remain preserved/non-archivable.
+- Only 8 of 23 P6 Standard/Foundation topic templates currently generate runtime records. The other 15 do not have generated runtime banks. Live D1 remains 23 topic records, 0 released topics, 8,800 declared questions.
+- P5 authoring remains paused. No real learner data, student onboarding or public release is approved.
+- The GitHub repository is public and includes source/draft/private question-bank artifacts. Canonical answers/evaluator data must be moved behind a private content boundary before a real production pilot; browser response isolation does not protect public Git history.
