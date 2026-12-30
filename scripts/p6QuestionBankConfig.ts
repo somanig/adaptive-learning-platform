@@ -15,10 +15,13 @@ export function selectP6RuntimeQuestions<T extends { purpose: string }>(candidat
   const purposes = ['guided_practice', 'independent_check', 'transfer', 'retention_check'];
   return purposes.flatMap((purpose) => {
     const group = candidates.filter((question) => question.purpose === purpose);
-    if (group.length !== P6_CANDIDATE_QUESTIONS_PER_PURPOSE_PER_LEVEL) {
-      throw new Error(`P6 runtime selection requires ${P6_CANDIDATE_QUESTIONS_PER_PURPOSE_PER_LEVEL} ${purpose} candidates per internal level; found ${group.length}.`);
+    if (group.length === P6_QUESTIONS_PER_PURPOSE_PER_LEVEL) return group;
+    if (group.length === P6_CANDIDATE_QUESTIONS_PER_PURPOSE_PER_LEVEL) {
+      // Legacy batches have 20 candidates per purpose. Retain one from each
+      // of four evenly spaced candidate blocks to preserve breadth.
+      return [group[0], group[5], group[10], group[15]];
     }
-    return group;
+    throw new Error(`P6 runtime selection requires 4 new or 20 legacy ${purpose} candidates per internal level; found ${group.length}.`);
   });
 }
 

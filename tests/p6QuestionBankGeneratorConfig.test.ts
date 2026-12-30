@@ -97,3 +97,16 @@ test('P6 runtime selection keeps 20 questions per internal level across four pur
     assert.deepEqual(group.map((question) => question.index), [0, 1, 2, 3]);
   }
 });
+
+test('P6 runtime selection downsamples legacy 20-candidate purposes to four evenly spaced questions', () => {
+  const purposes = ['guided_practice', 'independent_check', 'transfer', 'retention_check'];
+  const candidates = purposes.flatMap((purpose) =>
+    Array.from({ length: 20 }, (_, index) => ({ purpose, index })),
+  );
+  const selected = selectP6RuntimeQuestions(candidates);
+  assert.equal(selected.length, 16);
+  for (const purpose of purposes) {
+    const group = selected.filter((question) => question.purpose === purpose);
+    assert.deepEqual(group.map((question) => question.index), [0, 5, 10, 15]);
+  }
+});

@@ -276,9 +276,9 @@ for (const [topicId, topicBatches] of batches) {
   const candidateQuestions = topicBatches.flatMap((batch) =>
     batch.questions.map((question) => ({ ...question, internalDifficultyLevel: batch.target.internalDifficultyLevel })),
   );
-  if (candidateQuestions.length !== 160) throw new Error(`P6 topic ${topicId}: expected 160 authored drafts (16 per internal level), found ${candidateQuestions.length}`);
-  // Each internal level has four authored questions per purpose. All 16
-  // are retained: this is within the product's 10–20 questions per level target.
+  if (![160, 800].includes(candidateQuestions.length)) throw new Error(`P6 topic ${topicId}: expected 160 new or 800 legacy authored drafts, found ${candidateQuestions.length}`);
+  // New topic batches provide four questions per purpose; legacy batches
+  // provide twenty. Both compile to four per purpose (16 per internal level).
   const questions = topicBatches.flatMap((batch) =>
     selectP6RuntimeQuestions(batch.questions).map((question) => ({
       ...question,
