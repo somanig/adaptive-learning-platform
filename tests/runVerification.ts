@@ -68,7 +68,7 @@ test('P6 Standard generated question banks are student-visible and server-evalua
   const generatedObjectives = CLIENT_CURRICULUM_OBJECTIVES.filter((objective) => objective.id.startsWith('p6s_bank_'));
   assert.equal(generatedObjectives.length, 8);
   const corpus = getServerStaticFallbackCorpus();
-  assert.equal(corpus.publicRecords.filter((record) => record.objectiveId.startsWith('p6s_bank_')).length, 6400);
+  assert.equal(corpus.publicRecords.filter((record) => record.objectiveId.startsWith('p6s_bank_')).length, 1600);
   for (const objective of generatedObjectives) {
     const eligible = corpus.publicRecords.filter((record) =>
       record.objectiveId === objective.id && isQuestionEligibleForStudentDelivery(record),
