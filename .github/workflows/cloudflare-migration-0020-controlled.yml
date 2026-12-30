@@ -1,0 +1,78 @@
+name: Cloudflare Migration 0020 Controlled Live Steps
+
+# Manual, governed live migration run: non-production restore drill, then migration 0020_ops_monitoring.sql only.
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Type RUN_MIGRATION_0020_OPS_MONITORING'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: cloudflare-migration-0020-controlled
+  cancel-in-progress: false
+
+jobs:
+  migration-0020:
+    name: Restore drill then controlled migration 0020
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
+      CF_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
+      CF_D1_DATABASE_ID: ${{ vars.CF_D1_DATABASE_ID }}
+      CF_FREE_PLAN_CONFIRMED: ${{ vars.CF_FREE_PLAN_CONFIRMED }}
+      FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+      FIREBASE_WEB_CONFIG: ${{ secrets.FIREBASE_WEB_CONFIG }}
+    steps:
+      - name: Confirm explicit confirmation text
+        run: |
+          if [ "${{ inputs.confirmation }}" != "RUN_MIGRATION_0020_OPS_MONITORING" ]; then
+            echo "Confirmation text does not match." >&2
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Validate configuration and create ignored local config
+        run: bun run cf:config
+
+      - name: Run restore drill and controlled migration 0020
+        run: |
+          if ! bunx tsx scripts/run-migration-0020-controlled-steps.ts > migration-0020-log.txt 2>&1; then
+            cat migration-0020-log.txt
+            exit 1
+          fi
+          cat migration-0020-log.txt
+          cat migration-0020-log.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload aggregate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: migration-0020-evidence-${{ github.run_id }}
+          path: |
+            migration-0020-evidence.json
+            migration-0020-log.txt
+          if-no-files-found: warning
+          retention-days: 90
