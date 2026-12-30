@@ -1,5 +1,5 @@
 import { readP6SourceDigests, readP6ReviewManifest, p6ReviewDecision } from './p6ContentReview';
-import { isValidPurposeDistribution } from '../src/lib/questionBankVolumePolicy';
+import { isValidPurposeDistribution, selectP6RuntimeQuestions } from '../src/lib/questionBankVolumePolicy';
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { CURRICULUM_OBJECTIVES } from '../server/data/curriculum';
@@ -73,7 +73,10 @@ for (const [topicId, topicBatches] of batches) {
   }
   topicBatches.sort((a, b) => a.target.internalDifficultyLevel - b.target.internalDifficultyLevel);
   const questions = topicBatches.flatMap((batch) =>
-    batch.questions.map((question) => ({ ...question, internalDifficultyLevel: batch.target.internalDifficultyLevel })),
+    selectP6RuntimeQuestions(batch.questions).map((question) => ({
+      ...question,
+      internalDifficultyLevel: batch.target.internalDifficultyLevel,
+    })),
   );
   for (const batch of topicBatches) {
     const counts = Object.fromEntries(purposes.map((purpose) => [
@@ -126,13 +129,14 @@ for (const [topicId, topicBatches] of batches) {
     publishedPurposeCounts[q.purpose as (typeof purposes)[number]] += 1;
   }
   for (const purpose of purposes) {
-    if (publishedPurposeCounts[purpose] === 0) throw new Error(`P6 topic ${topicId} has no eligible ${purpose} questions after validation`);
+    if (publishedPurposeCounts[purpose] < 40 || publishedPurposeCounts[purpose] > 50) throw new Error(`P6 topic ${topicId} requires 4–5 eligible ${purpose} questions at each of ten internal levels; found ${publishedPurposeCounts[purpose]}.`);
   }
 }
 if (objectives.length === 0 || objectives.length !== batches.size) {
   throw new Error(`P6 generation requires at least one complete topic; built ${objectives.length} from ${batches.size} topic batches.`);
 }
-const expectedQuestionCount = [...batches.values()].flat().reduce((sum, batch) => sum + batch.questions.length, 0);
+const allBatches = [...batches.values()].flat();
+const expectedQuestionCount = allBatches.reduce((sum, batch) => sum + selectP6RuntimeQuestions(batch.questions).length, 0);
 
 if (publicRecords.length !== expectedQuestionCount) {
   throw new Error(`P6 publication gate withheld ${expectedQuestionCount - publicRecords.length} of ${expectedQuestionCount} questions; see blockedDetails in the generator report.`);
@@ -152,7 +156,7 @@ for (const record of privateRecords) {
   internalLevelCounts.set(level!, (internalLevelCounts.get(level!) ?? 0) + 1);
 }
 for (let level = 1; level <= 10; level += 1) {
-  const expectedQuestionsPerLevel = [...batches.values()].flat().filter((batch) => batch.target.internalDifficultyLevel === level).reduce((sum, batch) => sum + batch.questions.length, 0);
+  const expectedQuestionsPerLevel = allBatches.filter((batch) => batch.target.internalDifficultyLevel === level).reduce((sum, batch) => sum + selectP6RuntimeQuestions(batch.questions).length, 0);
   if (internalLevelCounts.get(level) !== expectedQuestionsPerLevel) {
     throw new Error(`P6 internal difficulty level ${level} must contain ${expectedQuestionsPerLevel} questions; found ${internalLevelCounts.get(level) ?? 0}.`);
   }
