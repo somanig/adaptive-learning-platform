@@ -129,6 +129,10 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
   return { async fetch(request: Request, env: Env): Promise<Response> {
     try {
       const url = new URL(request.url), path = url.pathname, method = request.method;
+      if (path.startsWith('/api/')) {
+        const ipKey = request.headers.get('CF-Connecting-IP') ?? 'local-development';
+        await enforceRateLimit(env.API_IP_LIMITER, ipKey);
+      }
       if (path === '/api/config' && method === 'GET') {
         let config: Record<string, unknown> = {};
         try { config = JSON.parse(env.FIREBASE_WEB_CONFIG ?? '{}'); } catch { /* unconfigured */ }
