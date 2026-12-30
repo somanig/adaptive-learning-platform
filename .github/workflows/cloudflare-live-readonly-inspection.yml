@@ -6,6 +6,10 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/cloudflare-live-readonly-inspection.yml'
+      - 'cloudflare/worker.ts'
+      - 'cloudflare/migrations/**'
+      - 'wrangler.jsonc'
+      - 'scripts/prepare-cloudflare-config.ts'
 
 permissions:
   contents: read
@@ -54,6 +58,15 @@ jobs:
         run: >-
           bunx wrangler d1 execute adaptive-p6-pilot --remote --json
           --command "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name"
+          --config wrangler.local.jsonc
+
+      - name: Inspect aggregate topic release state only (read-only)
+        run: >-
+          bunx wrangler d1 execute adaptive-p6-pilot --remote --json
+          --command "SELECT COUNT(*) AS topic_count,
+          COALESCE(SUM(CASE WHEN release_digest = digest AND published_by IS NOT NULL THEN 1 ELSE 0 END), 0) AS released_topic_count,
+          COALESCE(SUM(question_count), 0) AS declared_question_count
+          FROM topics"
           --config wrangler.local.jsonc
 
       - name: Confirm no tracked files were changed
