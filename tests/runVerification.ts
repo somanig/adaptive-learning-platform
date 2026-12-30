@@ -139,28 +139,23 @@ test('question prompts: purpose labels do not disguise duplicate learner-facing 
 });
 
 // ---------------- Question publication safety contract ----------------
-test('server evaluation falls back to validated static P6 records when Firestore has no matching ID', async () => {
+test('server evaluation refuses unapproved P6 technical-preview records when Firestore has no matching ID', async () => {
   const corpus = getServerStaticFallbackCorpus();
-  const question = corpus.publicRecords.find((record) =>
-    record.objectiveId.startsWith('p6s_bank_') &&
-    record.purpose === 'guided_practice' &&
-    isQuestionEligibleForStudentDelivery(record),
+  const confidential = [...corpus.confidentialById.values()].find((record) =>
+    record.objectiveId.startsWith('p6s_bank_') && record.questionId.includes('_gp_'),
   );
-  if (!question) throw new Error('No generated P6 question available for fallback test.');
-  const confidential = corpus.confidentialById.get(question.questionId);
-  if (!confidential) throw new Error('Generated P6 confidential record is missing.');
+  if (!confidential) throw new Error('Generated P6 confidential preview record is missing.');
   const partialFirestore = {
     sourceKind: 'firestore',
     getPublicById: async () => null,
   } as unknown as QuestionBankBackingStore;
   const repository = new QuestionBankRepository({ store: partialFirestore });
   const result = await repository.evaluateQuestionSubmission({
-    questionId: question.questionId,
+    questionId: confidential.questionId,
     rawInput: confidential.canonicalAnswer,
     isSkipped: false,
   });
-  assert.equal(result?.outcome, 'correct');
-  assert.equal(result?.source, 'static_fallback');
+  assert.equal(result, null, 'Unapproved P6 preview content must not be evaluated through student fallback.');
 });
 
 test('question policy: only active published non-quarantined records reach students', () => {
