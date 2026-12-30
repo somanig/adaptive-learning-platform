@@ -212,6 +212,7 @@ The corrected legacy audit is merged in PR #121. Its exact-head Cloud CI passed:
 From the exact-head PR #121 CI run:
 
 - P6 runtime generation: **8 topics, 1,600 source questions, 1,600 generated runtime records passed deterministic publication filters**. This is generated runtime evidence, not evidence of educator approval or a live D1 release.
+- The generated release-evidence artifact lists **0 approved topics** and 8 technical-preview topic digests. Therefore the 1,600 generated records are technical-preview artifacts only; no P6 topic has the two-reviewer curriculum/mathematics/hint-safety approval required for production release.
 - Duplicate-stem diagnostic: **390 files, 21,600 questions, 21,600 unique normalized prompts, zero duplicate prompt groups**.
 - Draft-bank validator: **230 files, 8,800 questions checked, status PASS**. The 10 internal difficulty levels and four purpose categories are validated; P6 runtime output remains 16–20 questions per level overall, not 20 per purpose.
 - P6 source batches preserve 80 candidates per level for the older batches, while the runtime volume policy selects 16–20 questions per internal level. Newer 16–20-candidate batches preserve balanced 4–5-per-purpose content.
