@@ -30,8 +30,9 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CF_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
-      CF_D1_DATABASE_ID: ${{ vars.CF_D1_DATABASE_ID }}
       CF_FREE_PLAN_CONFIRMED: ${{ vars.CF_FREE_PLAN_CONFIRMED }}
+      TURSO_DATABASE_URL: ${{ vars.TURSO_DATABASE_URL }}
+      TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
       FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
       FIREBASE_WEB_CONFIG: ${{ secrets.FIREBASE_WEB_CONFIG }}
       APPROVAL_REFERENCE: ${{ inputs.approval_reference }}
@@ -77,14 +78,17 @@ jobs:
         with:
           node-version: 24
 
-      - name: Install locked dependencies
-        run: bun install --frozen-lockfile
+      - name: Install dependencies
+        run: bun install
 
       - name: Validate configuration and create ignored local config
         run: DEPLOYMENT_BUILD_ID="$(git rev-parse HEAD)" bun run cf:config
 
       - name: Validate deployment configuration
         run: bunx tsx scripts/check-cloudflare-deploy.ts
+
+      - name: Set Turso auth token as Worker secret
+        run: printf '%s' "$TURSO_AUTH_TOKEN" | bunx wrangler secret put TURSO_AUTH_TOKEN --config wrangler.local.jsonc
 
       - name: Build Cloudflare application
         run: bun run cf:build

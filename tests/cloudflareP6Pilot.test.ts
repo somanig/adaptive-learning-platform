@@ -43,7 +43,7 @@ test('Cloudflare pilot enforces independent review, release and idempotent stude
     for (const [uid,role] of [['s1','student'],['s2','student'],['r1','reviewer'],['r2','reviewer'],['a','admin']])
       sqlite.prepare('INSERT INTO users(uid,role) VALUES(?,?)').run(uid,role);
     const allowRateLimit = { limit: async () => ({ success: true }) };
-    const worker=createWorker(async (token) => token), env={DB:db,FIREBASE_PROJECT_ID:'test',
+    const worker=createWorker(async (token) => token), env={DATABASE: db,FIREBASE_PROJECT_ID:'test',
       API_IP_LIMITER:allowRateLimit,USER_API_LIMITER:allowRateLimit,USER_WRITE_LIMITER:allowRateLimit};
     async function call(path:string, uid:string, body?:object) {
       const response=await worker.fetch(new Request('https://pilot.test/api/'+path,{method:body?'POST':'GET',
@@ -128,16 +128,16 @@ test('Cloudflare pilot applies IP, per-user and write rate limits with retry gui
           ...(method === 'POST' ? {'Content-Type':'application/json'} : {})},
         ...(method === 'POST' ? {body:JSON.stringify({questionId:'q',attemptId:'a',answer:'1',skipped:false})} : {})}),env);
     }
-    const ipLimited = await request({DB:db,FIREBASE_PROJECT_ID:'test',API_IP_LIMITER:blockedIp,
+    const ipLimited = await request({DATABASE: db,FIREBASE_PROJECT_ID:'test',API_IP_LIMITER:blockedIp,
       USER_API_LIMITER:allow,USER_WRITE_LIMITER:allow},'config');
     assert.equal(ipLimited.status,429);
     assert.equal(ipLimited.headers.get('Retry-After'),'60');
 
-    const userLimited = await request({DB:db,FIREBASE_PROJECT_ID:'test',API_IP_LIMITER:allow,
+    const userLimited = await request({DATABASE: db,FIREBASE_PROJECT_ID:'test',API_IP_LIMITER:allow,
       USER_API_LIMITER:blockedUser,USER_WRITE_LIMITER:allow},'topics');
     assert.equal(userLimited.status,429);
 
-    const writeLimited = await request({DB:db,FIREBASE_PROJECT_ID:'test',API_IP_LIMITER:allow,
+    const writeLimited = await request({DATABASE: db,FIREBASE_PROJECT_ID:'test',API_IP_LIMITER:allow,
       USER_API_LIMITER:allow,USER_WRITE_LIMITER:blockedWrite},'answers','student-1','POST');
     assert.equal(writeLimited.status,429);
     assert.equal(writeLimited.headers.get('X-Content-Type-Options'),'nosniff');

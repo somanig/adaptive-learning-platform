@@ -258,3 +258,15 @@ The required status check on `main` is `CI gate`. It passes only when the requir
 - Do not commit secrets or secret values.
 - Never re-apply an already applied migration. Never run migrations by hand.
 - Never run `wrangler deploy` from a workspace. Use the governed deploy workflow.
+
+## 15. Turso database
+
+The live database moved from Cloudflare D1 to Turso. The Cloudflare Worker still hosts the site and API. The Worker reads Turso through `cloudflare/database.ts` using `env.TURSO_DATABASE_URL` and `env.TURSO_AUTH_TOKEN`. There is no D1 binding in `wrangler.jsonc`.
+
+- Turso URL: `libsql://adaptive-p6-pilot-gksomani.aws-ap-southeast-1.turso.io` (repo variable `TURSO_DATABASE_URL`).
+- Auth token: repo secret `TURSO_AUTH_TOKEN`, also set as the Worker secret `TURSO_AUTH_TOKEN` during deploy.
+- Schema and migrations: apply all files in `cloudflare/migrations` in order with `bunx tsx scripts/tursoMigrations.ts` (module `scripts/tursoMigrations.ts`). The runner tracks applied files in `schema_migrations` and is idempotent. Migration `0020_ops_monitoring.sql` is included.
+
+Data move: run `.github/workflows/cloudflare-turso-data-move.yml` manually with confirmation `MOVE_LIVE_DATA_TO_TURSO`. It reads D1 with SELECT only, creates the schema in Turso, copies every table in foreign-key-safe order, and verifies per-table row counts. It never deletes Turso rows without saying so loudly.
+
+Rollback to the previous Worker version: use the safe rollback script in the operations runbook. A Worker rollback changes only code, not Turso data.

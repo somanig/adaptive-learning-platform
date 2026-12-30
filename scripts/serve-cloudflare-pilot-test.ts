@@ -79,7 +79,7 @@ async function syntheticVerify(token: string) {
 const { db, sqlite } = makeDatabase();
 const allow = { limit: async () => ({ success: true }) };
 const env = {
-  DB: db,
+  DATABASE: db,
   FIREBASE_PROJECT_ID: 'synthetic-project',
   FIREBASE_WEB_CONFIG: JSON.stringify({
     projectId: 'synthetic-project',

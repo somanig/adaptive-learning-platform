@@ -37,7 +37,7 @@ test('verified enrollment bootstraps once and requires administrator approval', 
       const response=await worker.fetch(new Request('https://pilot.test/api/'+path,{
         method:body?'POST':'GET',headers:{Authorization:'Bearer '+bearer},
         ...(body?{body:JSON.stringify(body)}:{})
-      }),{DB:db,FIREBASE_PROJECT_ID:'test',API_IP_LIMITER:allowRateLimit,USER_API_LIMITER:allowRateLimit,USER_WRITE_LIMITER:allowRateLimit});
+      }),{DATABASE: db,FIREBASE_PROJECT_ID:'test',API_IP_LIMITER:allowRateLimit,USER_API_LIMITER:allowRateLimit,USER_WRITE_LIMITER:allowRateLimit});
       return {status:response.status,data:await response.json() as any};
     }
     const a=token('admin','admin@example.com'), s=token('student','student@example.com');

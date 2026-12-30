@@ -48,7 +48,7 @@ function makeDatabase() {
 function harness() {
   const { db, sqlite } = makeDatabase();
   const allow = { limit: async () => ({ success: true }) };
-  const env = { DB: db, FIREBASE_PROJECT_ID: 'test', API_IP_LIMITER: allow, USER_API_LIMITER: allow, USER_WRITE_LIMITER: allow };
+  const env = { DATABASE: db, FIREBASE_PROJECT_ID: 'test', API_IP_LIMITER: allow, USER_API_LIMITER: allow, USER_WRITE_LIMITER: allow };
   const worker = createOperationalWorker(async (token) => token);
   async function call(path: string, options: { uid?: string; body?: object; requestEnv?: typeof env } = {}) {
     const pending: Promise<unknown>[] = [];
@@ -135,7 +135,7 @@ test('health endpoint reports unavailable database without writing counters', as
     const allow = { limit: async () => ({ success: true }) };
     const pending: Promise<unknown>[] = [];
     const response = await worker.fetch(new Request('https://pilot.test/api/health'), {
-      DB: failingDatabase, API_IP_LIMITER: allow, USER_API_LIMITER: allow, USER_WRITE_LIMITER: allow,
+      DATABASE: failingDatabase, API_IP_LIMITER: allow, USER_API_LIMITER: allow, USER_WRITE_LIMITER: allow,
     }, { waitUntil: (promise) => { pending.push(promise); } });
     await Promise.all(pending);
     assert.equal(response.status, 503);

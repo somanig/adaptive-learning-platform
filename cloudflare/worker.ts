@@ -1,22 +1,13 @@
 import { decodeJwt, decodeProtectedHeader, importX509, jwtVerify } from 'jose';
 import { evaluateDeterministicAnswer } from '../src/lib/mathEvaluator';
 import type { EvaluatorSpec } from '../src/types/domain';
-import { evaluateTopicReleaseGate, getReviewQueue, listTopicReleaseGates, releaseTopics, saveQuestionSignoff, saveTopicSignoffs, withdrawTopics } from './reviewRelease';
-
-export interface D1Result<T = Record<string, unknown>> { results: T[]; meta: { changes: number; rows_read: number; rows_written: number } }
-export interface D1Statement {
-  bind(...values: unknown[]): D1Statement;
-  first<T = Record<string, unknown>>(): Promise<T | null>;
-  all<T = Record<string, unknown>>(): Promise<D1Result<T>>;
-  run(): Promise<D1Result>;
-}
-export interface D1Database {
-  prepare(sql: string): D1Statement;
-  batch(statements: D1Statement[]): Promise<D1Result[]>;
-}
+import { evaluateTopicReleaseGate, getReviewQueue, listTopicReleaseGates, releaseTopics, saveQuestionSignoff, withdrawTopics } from './reviewRelease';
+import { databaseFromEnv, type Database } from './database';
 export interface RateLimitBinding { limit(options: { key: string; delta?: number }): Promise<{ success: boolean }> }
 export interface Env {
-  DB: D1Database;
+  DATABASE?: Database;
+  TURSO_DATABASE_URL?: string;
+  TURSO_AUTH_TOKEN?: string;
   FIREBASE_PROJECT_ID?: string;
   FIREBASE_WEB_CONFIG?: string;
   DEPLOYMENT_BUILD_ID?: string;
@@ -111,7 +102,8 @@ async function authenticate(request: Request, env: Env, verify: Verify): Promise
 async function identify(request: Request, env: Env, verify: Verify): Promise<Identity> {
   const { uid } = await authenticate(request,env,verify);
   await enforceRateLimit(env.USER_API_LIMITER, uid);
-  const user = await env.DB.prepare('SELECT role FROM users WHERE uid=? AND enabled=1').bind(uid).first<{role: Role}>();
+  const db = env.DATABASE ?? databaseFromEnv(env);
+  const user = await db.prepare('SELECT role FROM users WHERE uid=? AND enabled=1').bind(uid).first<{role: Role}>();
   if (!user) return fail(403, 'This account has not been enrolled.');
   return { uid, role: user.role };
 }
@@ -127,7 +119,8 @@ function guardian(user: Identity) { if (user.role !== 'guardian') fail(403, 'Gua
 function admin(user: Identity) { if (user.role !== 'admin') fail(403, 'Administrator access required.'); }
 type ChildRow = { id: string; display_name: string; primary_guardian_uid: string; learner_uid: string | null; created_at: string };
 async function childForGuardian(env: Env, user: Identity, childId: string): Promise<ChildRow> {
-  const child = await env.DB.prepare(`SELECT cp.id,cp.display_name,cp.primary_guardian_uid,cp.learner_uid,cp.created_at
+  const db = env.DATABASE ?? databaseFromEnv(env);
+  const child = await db.prepare(`SELECT cp.id,cp.display_name,cp.primary_guardian_uid,cp.learner_uid,cp.created_at
     FROM child_profiles cp JOIN guardian_children gc ON gc.child_id=cp.id
     WHERE cp.id=? AND gc.guardian_uid=? AND cp.deleted_at IS NULL`).bind(childId,user.uid)
     .first<ChildRow>();
@@ -142,6 +135,7 @@ async function hash(value: string) {
 export function createWorker(verify: Verify = verifyFirebaseToken) {
   return { async fetch(request: Request, env: Env): Promise<Response> {
     try {
+      const db = env.DATABASE ?? databaseFromEnv(env);
       const url = new URL(request.url), path = url.pathname, method = request.method;
       if (path.startsWith('/api/')) {
         const ipKey = request.headers.get('CF-Connecting-IP') ?? 'local-development';
@@ -162,31 +156,31 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         await enforceRateLimit(env.USER_API_LIMITER, uid);
         if (method === 'POST') await enforceRateLimit(env.USER_WRITE_LIMITER, uid);
         const email=verifiedEmail(token);
-        const existing=await env.DB.prepare('SELECT role,enabled FROM users WHERE uid=?').bind(uid).first<{role:Role;enabled:number}>();
+        const existing=await db.prepare('SELECT role,enabled FROM users WHERE uid=?').bind(uid).first<{role:Role;enabled:number}>();
         if (existing) return json({status:existing.enabled ? 'enrolled' : 'disabled'});
-        const bootstrap=await env.DB.prepare('SELECT email,claimed_uid FROM bootstrap_admin WHERE singleton=1').first<{email:string|null;claimed_uid:string|null}>();
+        const bootstrap=await db.prepare('SELECT email,claimed_uid FROM bootstrap_admin WHERE singleton=1').first<{email:string|null;claimed_uid:string|null}>();
         const canBootstrap=Boolean(bootstrap?.email === email && !bootstrap.claimed_uid);
         if (method === 'POST' && canBootstrap) {
-          await env.DB.batch([
-            env.DB.prepare(`INSERT INTO users(uid,role,enabled) SELECT ?,'admin',1 FROM bootstrap_admin
+          await db.batch([
+            db.prepare(`INSERT INTO users(uid,role,enabled) SELECT ?,'admin',1 FROM bootstrap_admin
               WHERE singleton=1 AND email=? AND claimed_uid IS NULL AND NOT EXISTS(SELECT 1 FROM users WHERE role='admin')`)
               .bind(uid,email),
-            env.DB.prepare(`UPDATE bootstrap_admin SET claimed_uid=?,email=NULL WHERE singleton=1 AND email=?
+            db.prepare(`UPDATE bootstrap_admin SET claimed_uid=?,email=NULL WHERE singleton=1 AND email=?
               AND EXISTS(SELECT 1 FROM users WHERE uid=? AND role='admin')`).bind(uid,email,uid),
           ]);
         } else if (method === 'POST') {
-          await env.DB.prepare(`INSERT INTO enrollment_requests(uid,email,status,created_at) VALUES(?,?,'pending',?)
+          await db.prepare(`INSERT INTO enrollment_requests(uid,email,status,created_at) VALUES(?,?,'pending',?)
             ON CONFLICT(uid) DO NOTHING`).bind(uid,email,new Date().toISOString()).run();
         }
-        const user=await env.DB.prepare('SELECT enabled FROM users WHERE uid=?').bind(uid).first<{enabled:number}>();
-        const requestRow=await env.DB.prepare('SELECT status FROM enrollment_requests WHERE uid=?').bind(uid).first<{status:string}>();
+        const user=await db.prepare('SELECT enabled FROM users WHERE uid=?').bind(uid).first<{enabled:number}>();
+        const requestRow=await db.prepare('SELECT status FROM enrollment_requests WHERE uid=?').bind(uid).first<{status:string}>();
         return json({status:user ? (user.enabled ? 'enrolled' : 'disabled') : requestRow?.status ?? 'not_requested',canBootstrap:canBootstrap && !user});
       }
       const user = await identify(request, env, verify);
       if (method === 'POST') await enforceRateLimit(env.USER_WRITE_LIMITER, user.uid);
       if (path === '/api/enrollments' && method === 'GET') {
         admin(user);
-        const rows=await env.DB.prepare("SELECT uid,email,status,created_at FROM enrollment_requests WHERE status='pending' ORDER BY created_at LIMIT 100").all();
+        const rows=await db.prepare("SELECT uid,email,status,created_at FROM enrollment_requests WHERE status='pending' ORDER BY created_at LIMIT 100").all();
         return json({requests:rows.results});
       }
       const enrollment=path.match(/^\/api\/enrollments\/([A-Za-z0-9_-]+)$/);
@@ -194,11 +188,11 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         admin(user); const uid=validId(enrollment[1]), body=await bodyOf(request);
         if (!['approve','deny'].includes(String(body.decision)) || !['student','guardian','reviewer'].includes(String(body.role))) return fail(400,'Invalid enrollment decision.');
         const now=new Date().toISOString();
-        const results=await env.DB.batch([
-          env.DB.prepare(`INSERT INTO users(uid,role,enabled) SELECT uid,?,1 FROM enrollment_requests WHERE uid=? AND status='pending'
+        const results=await db.batch([
+          db.prepare(`INSERT INTO users(uid,role,enabled) SELECT uid,?,1 FROM enrollment_requests WHERE uid=? AND status='pending'
             AND ?='approve' AND EXISTS(SELECT 1 FROM users WHERE uid=? AND role='admin' AND enabled=1) ON CONFLICT(uid) DO NOTHING`)
             .bind(body.role,uid,body.decision,user.uid),
-          env.DB.prepare(`UPDATE enrollment_requests SET status=?,decided_at=?,decided_by=? WHERE uid=? AND status='pending'
+          db.prepare(`UPDATE enrollment_requests SET status=?,decided_at=?,decided_by=? WHERE uid=? AND status='pending'
             AND EXISTS(SELECT 1 FROM users WHERE uid=? AND role='admin' AND enabled=1) RETURNING uid`)
             .bind(body.decision === 'approve' ? 'approved' : 'denied',now,user.uid,uid,user.uid),
         ]);
@@ -207,7 +201,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
       }
       if (path === '/api/me' && method === 'GET') return json(user);
       if (path === '/api/topics' && method === 'GET') {
-        const rows = await env.DB.prepare(`SELECT id,objective_id,digest,objective_json,question_count,release_digest
+        const rows = await db.prepare(`SELECT id,objective_id,digest,objective_json,question_count,release_digest
           FROM topics ${user.role === 'student' ? 'WHERE release_digest=digest AND published_by IS NOT NULL' : ''} ORDER BY id`).all<{
             id: string; objective_id: string; digest: string; objective_json: string; question_count: number; release_digest: string | null }>();
         return json({ topics: rows.results.map((r) => {
@@ -222,7 +216,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         const topic = validId(url.searchParams.get('topic'));
         const after = Number(url.searchParams.get('after') ?? -1);
         if (!Number.isSafeInteger(after) || after < -1) return fail(400, 'Invalid cursor.');
-        const row = await env.DB.prepare(`SELECT q.public_json,q.ordinal FROM questions q JOIN topics t ON t.id=q.topic_id
+        const row = await db.prepare(`SELECT q.public_json,q.ordinal FROM questions q JOIN topics t ON t.id=q.topic_id
           WHERE q.topic_id=? AND q.ordinal>? AND q.digest=t.digest AND t.release_digest=t.digest
           AND t.published_by IS NOT NULL AND q.valid=1 AND q.example=0 ORDER BY q.ordinal LIMIT 1`).bind(topic,after)
           .first<{public_json: string; ordinal: number}>();
@@ -230,7 +224,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
       }
       if (path === '/api/answers' && method === 'POST') {
         if (user.role !== 'student') return fail(403, 'Student access required.');
-        const consentBlocked = await env.DB.prepare(`SELECT cp.id FROM child_profiles cp
+        const consentBlocked = await db.prepare(`SELECT cp.id FROM child_profiles cp
           WHERE cp.learner_uid=? AND cp.deleted_at IS NULL AND NOT EXISTS(
             SELECT 1 FROM consent_records c WHERE c.child_id=cp.id AND c.status='active')`)
           .bind(user.uid).first<{id:string}>();
@@ -238,7 +232,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         const body = await bodyOf(request), questionId = validId(typeof body.questionId === 'string' ? body.questionId : null);
         const attemptId = validId(typeof body.attemptId === 'string' ? body.attemptId : null);
         if (typeof body.answer !== 'string' || body.answer.length > 160 || typeof body.skipped !== 'boolean') return fail(400, 'Invalid answer.');
-        const row = await env.DB.prepare(`SELECT q.topic_id,q.digest,q.private_json FROM questions q JOIN topics t ON t.id=q.topic_id
+        const row = await db.prepare(`SELECT q.topic_id,q.digest,q.private_json FROM questions q JOIN topics t ON t.id=q.topic_id
           WHERE q.id=? AND q.valid=1 AND q.example=0 AND q.digest=t.digest AND t.release_digest=t.digest AND t.published_by IS NOT NULL`)
           .bind(questionId).first<{topic_id:string; digest:string; private_json:string}>();
         if (!row) return fail(404, 'Question is not released.');
@@ -247,25 +241,25 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         if (result.outcome === 'invalid_format') return json({ outcome: result.outcome, feedback: result.feedback });
         const requestHash = await hash(JSON.stringify([questionId,body.answer,body.skipped]));
         const id = `${user.uid}:${attemptId}`, now = new Date().toISOString();
-        const inserted = await env.DB.prepare(`INSERT INTO attempts(id,uid,question_id,topic_id,outcome,score,request_hash,created_at)
+        const inserted = await db.prepare(`INSERT INTO attempts(id,uid,question_id,topic_id,outcome,score,request_hash,created_at)
           SELECT ?,?,q.id,q.topic_id,?,?,?,? FROM questions q JOIN topics t ON t.id=q.topic_id
           WHERE q.id=? AND q.digest=? AND q.digest=t.digest AND t.release_digest=t.digest AND t.published_by IS NOT NULL
           AND q.valid=1 AND q.example=0 AND EXISTS(SELECT 1 FROM users WHERE uid=? AND enabled=1 AND role='student')
           ON CONFLICT(id) DO NOTHING RETURNING id`).bind(id,user.uid,result.outcome,result.score,requestHash,now,questionId,row.digest,user.uid)
           .first<{id:string}>();
         if (!inserted) {
-          const existing = await env.DB.prepare('SELECT request_hash FROM attempts WHERE id=? AND uid=?').bind(id,user.uid).first<{request_hash:string}>();
+          const existing = await db.prepare('SELECT request_hash FROM attempts WHERE id=? AND uid=?').bind(id,user.uid).first<{request_hash:string}>();
           if (!existing || existing.request_hash !== requestHash) return fail(409, 'Attempt changed or question was withdrawn.');
         }
         return json({ outcome: result.outcome, score: result.score, feedback: result.feedback });
       }
       if (path === '/api/progress' && method === 'GET') {
-        const rows = await env.DB.prepare('SELECT topic_id,attempts,correct,updated_at FROM progress WHERE uid=?').bind(user.uid).all();
+        const rows = await db.prepare('SELECT topic_id,attempts,correct,updated_at FROM progress WHERE uid=?').bind(user.uid).all();
         return json({ progress: rows.results });
       }
       if (path === '/api/guardian/children' && method === 'GET') {
         guardian(user);
-        const rows = await env.DB.prepare(`SELECT cp.id,cp.display_name,cp.learner_uid,cp.created_at,
+        const rows = await db.prepare(`SELECT cp.id,cp.display_name,cp.learner_uid,cp.created_at,
           (SELECT c.status FROM consent_records c WHERE c.child_id=cp.id AND c.status='active' LIMIT 1) AS consent_status,
           (SELECT c.consent_text_version FROM consent_records c WHERE c.child_id=cp.id AND c.status='active' LIMIT 1) AS consent_text_version,
           (SELECT c.granted_at FROM consent_records c WHERE c.child_id=cp.id AND c.status='active' LIMIT 1) AS consent_granted_at
@@ -287,14 +281,14 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         let learnerUid: string | null = null;
         if (body.learnerUid !== undefined && body.learnerUid !== null && body.learnerUid !== '') {
           learnerUid = validId(typeof body.learnerUid === 'string' ? body.learnerUid : null);
-          const student = await env.DB.prepare("SELECT uid FROM users WHERE uid=? AND role='student' AND enabled=1")
+          const student = await db.prepare("SELECT uid FROM users WHERE uid=? AND role='student' AND enabled=1")
             .bind(learnerUid).first<{uid:string}>();
           if (!student) return fail(400, 'Student account not found.');
-          const claimed = await env.DB.prepare('SELECT id FROM child_profiles WHERE learner_uid=?').bind(learnerUid).first<{id:string}>();
+          const claimed = await db.prepare('SELECT id FROM child_profiles WHERE learner_uid=?').bind(learnerUid).first<{id:string}>();
           if (claimed) return fail(409, 'Student account is already linked to a child profile.');
         }
         const id = crypto.randomUUID(), now = new Date().toISOString();
-        await env.DB.prepare(`INSERT INTO child_profiles(id,display_name,primary_guardian_uid,learner_uid,created_at)
+        await db.prepare(`INSERT INTO child_profiles(id,display_name,primary_guardian_uid,learner_uid,created_at)
           VALUES(?,?,?,?,?)`).bind(id,body.displayName.trim(),user.uid,learnerUid,now).run();
         return json({ child: { id, displayName: body.displayName.trim(), learnerUid, createdAt: now,
           consentStatus: 'none', consentTextVersion: null, consentGrantedAt: null } });
@@ -304,13 +298,13 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         guardian(user); const childId = validId(guardianChildExport[1]);
         const child = await childForGuardian(env, user, childId);
         const [links, consents, attempts, progress] = await Promise.all([
-          env.DB.prepare('SELECT guardian_uid,linked_at FROM guardian_children WHERE child_id=? ORDER BY guardian_uid')
+          db.prepare('SELECT guardian_uid,linked_at FROM guardian_children WHERE child_id=? ORDER BY guardian_uid')
             .bind(child.id).all(),
-          env.DB.prepare(`SELECT id,guardian_uid,consent_text_version,status,granted_at,withdrawn_at,withdrawn_by
+          db.prepare(`SELECT id,guardian_uid,consent_text_version,status,granted_at,withdrawn_at,withdrawn_by
             FROM consent_records WHERE child_id=? ORDER BY granted_at, id`).bind(child.id).all(),
-          child.learner_uid ? env.DB.prepare(`SELECT id,question_id,topic_id,outcome,score,request_hash,created_at
+          child.learner_uid ? db.prepare(`SELECT id,question_id,topic_id,outcome,score,request_hash,created_at
             FROM attempts WHERE uid=? ORDER BY created_at, id`).bind(child.learner_uid).all() : Promise.resolve({ results: [] }),
-          child.learner_uid ? env.DB.prepare('SELECT topic_id,attempts,correct,updated_at FROM progress WHERE uid=? ORDER BY topic_id')
+          child.learner_uid ? db.prepare('SELECT topic_id,attempts,correct,updated_at FROM progress WHERE uid=? ORDER BY topic_id')
             .bind(child.learner_uid).all() : Promise.resolve({ results: [] }),
         ]);
         return json({ exportedAt: new Date().toISOString(),
@@ -322,7 +316,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
       if (guardianConsentWithdraw && method === 'POST') {
         guardian(user); const childId = validId(guardianConsentWithdraw[1]);
         const child = await childForGuardian(env, user, childId), now = new Date().toISOString();
-        const withdrawn = await env.DB.prepare(`UPDATE consent_records SET status='withdrawn',withdrawn_at=?,withdrawn_by=?
+        const withdrawn = await db.prepare(`UPDATE consent_records SET status='withdrawn',withdrawn_at=?,withdrawn_by=?
           WHERE child_id=? AND status='active' RETURNING id`).bind(now,user.uid,child.id).first<{id:string}>();
         if (!withdrawn) return fail(409, 'No active consent to withdraw.');
         return json({ withdrawn: true, consentId: withdrawn.id, withdrawnAt: now });
@@ -335,10 +329,10 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           !body.consentTextVersion.trim() || body.consentTextVersion.trim().length > 64)) return fail(400, 'Invalid consent text version.');
         const version = typeof body.consentTextVersion === 'string' ? body.consentTextVersion.trim() : CONSENT_TEXT_VERSION;
         const id = crypto.randomUUID(), now = new Date().toISOString();
-        await env.DB.batch([
-          env.DB.prepare(`UPDATE consent_records SET status='withdrawn',withdrawn_at=?,withdrawn_by=?
+        await db.batch([
+          db.prepare(`UPDATE consent_records SET status='withdrawn',withdrawn_at=?,withdrawn_by=?
             WHERE child_id=? AND status='active'`).bind(now,user.uid,child.id),
-          env.DB.prepare(`INSERT INTO consent_records(id,child_id,guardian_uid,consent_text_version,status,granted_at)
+          db.prepare(`INSERT INTO consent_records(id,child_id,guardian_uid,consent_text_version,status,granted_at)
             VALUES(?,?,?,?,'active',?)`).bind(id,child.id,user.uid,version,now),
         ]);
         return json({ consent: { id, childId: child.id, guardianUid: user.uid, consentTextVersion: version,
@@ -348,7 +342,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
       if (guardianDeletion && method === 'POST') {
         guardian(user); const childId = validId(guardianDeletion[1]);
         const child = await childForGuardian(env, user, childId);
-        const count = async (sql: string, value: string) => (await env.DB.prepare(sql).bind(value).first<{count:number}>())?.count ?? 0;
+        const count = async (sql: string, value: string) => (await db.prepare(sql).bind(value).first<{count:number}>())?.count ?? 0;
         const learnerUid = child.learner_uid;
         const counts = {
           childProfileDeleted: 1,
@@ -360,29 +354,29 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         };
         const requestId = crypto.randomUUID(), auditId = crypto.randomUUID(), now = new Date().toISOString();
         const statements = [
-          env.DB.prepare(`INSERT INTO deletion_requests(id,child_id,requested_by,status,requested_at)
+          db.prepare(`INSERT INTO deletion_requests(id,child_id,requested_by,status,requested_at)
             VALUES(?,?,?,'pending',?)`).bind(requestId,child.id,user.uid,now),
         ];
         if (learnerUid) {
-          statements.push(env.DB.prepare('DELETE FROM attempts WHERE uid=?').bind(learnerUid));
-          statements.push(env.DB.prepare('DELETE FROM progress WHERE uid=?').bind(learnerUid));
+          statements.push(db.prepare('DELETE FROM attempts WHERE uid=?').bind(learnerUid));
+          statements.push(db.prepare('DELETE FROM progress WHERE uid=?').bind(learnerUid));
         }
-        statements.push(env.DB.prepare('DELETE FROM consent_records WHERE child_id=?').bind(child.id));
-        statements.push(env.DB.prepare('DELETE FROM guardian_children WHERE child_id=?').bind(child.id));
-        statements.push(env.DB.prepare('DELETE FROM child_profiles WHERE id=?').bind(child.id));
-        if (learnerUid) statements.push(env.DB.prepare("DELETE FROM users WHERE uid=? AND role='student'").bind(learnerUid));
-        statements.push(env.DB.prepare(`UPDATE deletion_requests SET status='completed',completed_at=?,child_id=NULL
+        statements.push(db.prepare('DELETE FROM consent_records WHERE child_id=?').bind(child.id));
+        statements.push(db.prepare('DELETE FROM guardian_children WHERE child_id=?').bind(child.id));
+        statements.push(db.prepare('DELETE FROM child_profiles WHERE id=?').bind(child.id));
+        if (learnerUid) statements.push(db.prepare("DELETE FROM users WHERE uid=? AND role='student'").bind(learnerUid));
+        statements.push(db.prepare(`UPDATE deletion_requests SET status='completed',completed_at=?,child_id=NULL
           WHERE id=? AND status='pending'`).bind(now,requestId));
-        statements.push(env.DB.prepare(`INSERT INTO deletion_audit(id,request_id,performed_by,performed_at,details_json)
+        statements.push(db.prepare(`INSERT INTO deletion_audit(id,request_id,performed_by,performed_at,details_json)
           VALUES(?,?,?,?,?)`).bind(auditId,requestId,user.uid,now,JSON.stringify(counts)));
-        await env.DB.batch(statements);
+        await db.batch(statements);
         return json({ requestId, status: 'completed', completedAt: now, deleted: counts });
       }
       const guardianChild = path.match(/^\/api\/guardian\/children\/([A-Za-z0-9_-]+)$/);
       if (guardianChild && method === 'GET') {
         guardian(user); const childId = validId(guardianChild[1]);
         const child = await childForGuardian(env, user, childId);
-        const consents = await env.DB.prepare(`SELECT id,guardian_uid,consent_text_version,status,granted_at,withdrawn_at,withdrawn_by
+        const consents = await db.prepare(`SELECT id,guardian_uid,consent_text_version,status,granted_at,withdrawn_at,withdrawn_by
           FROM consent_records WHERE child_id=? ORDER BY granted_at, id`).bind(child.id).all();
         return json({ consentTextVersion: CONSENT_TEXT_VERSION,
           child: { id: child.id, displayName: child.display_name, learnerUid: child.learner_uid, createdAt: child.created_at },
@@ -393,11 +387,11 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         reviewer(user);
         const topic = validId(reviewQueue[1]), dimension = url.searchParams.get('dimension') ?? '';
         if (!dimensions.includes(dimension)) return fail(400, 'Invalid review area.');
-        const remaining = await env.DB.prepare(`SELECT count(*) AS count FROM questions q JOIN topics t ON t.id=q.topic_id
+        const remaining = await db.prepare(`SELECT count(*) AS count FROM questions q JOIN topics t ON t.id=q.topic_id
           WHERE t.id=? AND q.digest=t.digest AND q.valid=1
             AND NOT EXISTS(SELECT 1 FROM reviews r WHERE r.question_id=q.id AND r.digest=t.digest
               AND r.dimension=? AND r.uid=?)`).bind(topic,dimension,user.uid).first<{count:number}>();
-        const next = await env.DB.prepare(`SELECT q.ordinal FROM questions q JOIN topics t ON t.id=q.topic_id
+        const next = await db.prepare(`SELECT q.ordinal FROM questions q JOIN topics t ON t.id=q.topic_id
           WHERE t.id=? AND q.digest=t.digest AND q.valid=1
             AND NOT EXISTS(SELECT 1 FROM reviews r WHERE r.question_id=q.id AND r.digest=t.digest
               AND r.dimension=? AND r.uid=?) ORDER BY q.ordinal LIMIT 1`)
@@ -409,11 +403,11 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         reviewer(user); const topic = validId(reviewPage[1]);
         const ordinal = Number(url.searchParams.get('ordinal') ?? 0);
         if (!Number.isSafeInteger(ordinal) || ordinal < 0) return fail(400, 'Invalid ordinal.');
-        const row = await env.DB.prepare(`SELECT q.id,q.review_json,t.digest,t.objective_json,t.question_count,t.release_digest
+        const row = await db.prepare(`SELECT q.id,q.review_json,t.digest,t.objective_json,t.question_count,t.release_digest
           FROM questions q JOIN topics t ON t.id=q.topic_id WHERE t.id=? AND q.ordinal=? AND q.digest=t.digest`)
           .bind(topic,ordinal).first<{id:string; review_json:string; digest:string; objective_json:string; question_count:number; release_digest:string|null}>();
         if (!row) return fail(404, 'Question not found.');
-        const decisions = await env.DB.prepare('SELECT dimension,uid,decision,note FROM reviews WHERE question_id=? AND digest=?')
+        const decisions = await db.prepare('SELECT dimension,uid,decision,note FROM reviews WHERE question_id=? AND digest=?')
           .bind(row.id,row.digest).all();
         return json({ question: JSON.parse(row.review_json), objective: JSON.parse(row.objective_json), digest: row.digest,
           total: row.question_count, released: row.release_digest === row.digest, decisions: decisions.results });
@@ -424,7 +418,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         if (!dimensions.includes(String(body.dimension)) || !['approve','changes_requested'].includes(String(body.decision)) ||
           typeof body.note !== 'string' || body.note.length > 1000 || (body.decision === 'changes_requested' && !body.note.trim()) || typeof body.digest !== 'string')
           return fail(400, 'Invalid review.');
-        const saved = await env.DB.prepare(`INSERT INTO reviews(question_id,dimension,digest,uid,decision,note,updated_at)
+        const saved = await db.prepare(`INSERT INTO reviews(question_id,dimension,digest,uid,decision,note,updated_at)
           SELECT q.id,?,?,?,?,?,? FROM questions q JOIN topics t ON t.id=q.topic_id
           WHERE q.id=? AND t.id=? AND q.digest=t.digest AND t.digest=?
           AND EXISTS(SELECT 1 FROM users WHERE uid=? AND enabled=1 AND role IN ('reviewer','admin'))
@@ -439,7 +433,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
       const signoffQueue = path.match(/^\/api\/signoff-queue\/([A-Za-z0-9_-]+)$/);
       if (signoffQueue && method === 'GET') {
         reviewer(user); const topicId = validId(signoffQueue[1]);
-        const queue = await getReviewQueue(env.DB, topicId);
+        const queue = await getReviewQueue(db, topicId);
         if (!queue) return fail(404, 'Topic not found.');
         return json(queue);
       }
@@ -451,41 +445,30 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           return fail(400, 'A decision and a short comment are required.');
         if (body.expectedContentHash !== undefined && (typeof body.expectedContentHash !== 'string' || body.expectedContentHash.length > 128))
           return fail(400, 'Invalid content hash.');
-        const result = await saveQuestionSignoff(env.DB, {
+        const result = await saveQuestionSignoff(db, {
           topicId, questionId, reviewerUid: user.uid, decision: body.decision, comment: body.comment,
           ...(typeof body.expectedContentHash === 'string' ? { expectedContentHash: body.expectedContentHash } : {}),
         });
         if (!result.ok) return fail(result.status, result.error ?? 'Sign-off failed.');
         return json({ saved: true, signoff: result.signoff, contentHash: result.contentHash, reviewPass: result.reviewPass });
       }
-      const signoffBatch = path.match(/^\/api\/signoff-batch\/([A-Za-z0-9_-]+)$/);
-      if (signoffBatch && method === 'POST') {
-        reviewer(user); const topicId = validId(signoffBatch[1]);
-        const body = await bodyOf(request);
-        if (typeof body.comment !== 'string') return fail(400, 'A short comment is required.');
-        const result = await saveTopicSignoffs(env.DB, {
-          topicId, reviewerUid: user.uid, comment: body.comment,
-        });
-        if (!result.ok) return fail(result.status, result.error ?? 'Bulk sign-off failed.');
-        return json({ approved: result.approved, skipped: result.skipped, approvedQuestionIds: result.approvedQuestionIds, skippedQuestions: result.skippedQuestions });
-      }
       const releaseGate = path.match(/^\/api\/release-gate\/([A-Za-z0-9_-]+)$/);
       if (releaseGate && method === 'GET') {
         reviewer(user); const topicId = validId(releaseGate[1]);
-        const gate = await evaluateTopicReleaseGate(env.DB, topicId);
+        const gate = await evaluateTopicReleaseGate(db, topicId);
         if (!gate.topicExists) return fail(404, 'Topic not found.');
         return json(gate);
       }
       if (path === '/api/release-gates' && method === 'GET') {
         reviewer(user);
-        return json({ topics: await listTopicReleaseGates(env.DB) });
+        return json({ topics: await listTopicReleaseGates(db) });
       }
       if (path === '/api/release-batch' && method === 'POST') {
         admin(user); const body = await bodyOf(request);
         const raw = Array.isArray(body.topicIds) ? body.topicIds : typeof body.topicId === 'string' ? [body.topicId] : [];
         if (!raw.length || raw.length > 50 || !raw.every((id) => typeof id === 'string' && idPattern.test(id)))
           return fail(400, 'Invalid topic list.');
-        const result = await releaseTopics(env.DB, raw as string[], user.uid);
+        const result = await releaseTopics(db, raw as string[], user.uid);
         if (!result.ok) return json({ released: false, refused: result.refused, error: result.error ?? 'One or more topics failed the release gate.' }, 409);
         return json({ released: true, batchId: result.batchId, releasedTopics: result.released });
       }
@@ -495,7 +478,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         if (!raw.length || raw.length > 50 || !raw.every((id) => typeof id === 'string' && idPattern.test(id)))
           return fail(400, 'Invalid topic list.');
         if (typeof body.note !== 'string') return fail(400, 'A reason is required.');
-        const result = await withdrawTopics(env.DB, raw as string[], user.uid, body.note);
+        const result = await withdrawTopics(db, raw as string[], user.uid, body.note);
         if (!result.ok) return json({ withdrawn: false, refused: result.refused, error: result.error ?? 'One or more topics could not be withdrawn.' }, 409);
         return json({ withdrawn: true, batchId: result.batchId, withdrawnTopics: result.withdrawn });
       }
@@ -504,17 +487,17 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         admin(user); const topic = validId(publish[2]), body = await bodyOf(request), now = new Date().toISOString();
         if (publish[1] === 'withdraw') {
           if (typeof body.note !== 'string' || !body.note.trim() || body.note.length > 1000) return fail(400, 'A reason is required.');
-          await env.DB.batch([
-            env.DB.prepare(`INSERT INTO review_events SELECT lower(hex(randomblob(16))),id,NULL,?,'withdraw',?,? FROM topics
+          await db.batch([
+            db.prepare(`INSERT INTO review_events SELECT lower(hex(randomblob(16))),id,NULL,?,'withdraw',?,? FROM topics
               WHERE id=? AND release_digest IS NOT NULL AND EXISTS(SELECT 1 FROM users WHERE uid=? AND enabled=1 AND role='admin')`)
               .bind(user.uid,JSON.stringify({note:body.note}),now,topic,user.uid),
-            env.DB.prepare(`UPDATE topics SET release_digest=NULL,published_by=NULL,published_at=NULL WHERE id=?
+            db.prepare(`UPDATE topics SET release_digest=NULL,published_by=NULL,published_at=NULL WHERE id=?
               AND EXISTS(SELECT 1 FROM users WHERE uid=? AND enabled=1 AND role='admin')`).bind(topic,user.uid),
           ]);
           return json({ withdrawn: true });
         }
         if (typeof body.digest !== 'string') return fail(400, 'A revision is required.');
-        const released = await env.DB.prepare(`UPDATE topics SET release_digest=digest,published_by=?,published_at=?
+        const released = await db.prepare(`UPDATE topics SET release_digest=digest,published_by=?,published_at=?
           WHERE id=? AND digest=? AND EXISTS(SELECT 1 FROM users WHERE uid=? AND enabled=1 AND role='admin')
           AND question_count=(SELECT count(*) FROM questions q WHERE q.topic_id=topics.id AND q.digest=topics.digest AND q.valid=1)
           AND NOT EXISTS(SELECT 1 FROM questions q WHERE q.topic_id=topics.id AND q.digest=topics.digest AND
@@ -544,3 +527,6 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
   } };
 }
 export default createWorker();
+
+// Backwards-compatible aliases for older tests and helpers.
+export type { Database as D1Database, DatabaseStatement as D1Statement, DatabaseResult as D1Result } from './database';

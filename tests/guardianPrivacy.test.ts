@@ -88,7 +88,7 @@ function harness() {
   const allow = { limit: async () => ({ success: true }) };
   const worker = createWorker(async (token) => token);
   const env = {
-    DB: db,
+    DATABASE: db,
     FIREBASE_PROJECT_ID: 'test',
     API_IP_LIMITER: allow,
     USER_API_LIMITER: allow,
