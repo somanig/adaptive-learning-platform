@@ -189,8 +189,8 @@ test('1. client and server catalogs share 94 source objectives plus 8 generated 
   const serverFallback = getServerStaticFallbackCorpus();
   const generatedQuestionIds = new Set(generatedP6PublicQuestions.map((question) => question.questionId));
   const serverGeneratedP6 = serverFallback.publicRecords.filter((question) => generatedQuestionIds.has(question.questionId));
-  assert.equal(serverGeneratedP6.length, 6400, 'All generated P6 Standard questions must remain server-served');
-  assert.equal(serverFallback.publicRecords.filter((question) => question.cohort === 'P6_Standard').length, 6436, 'The P6 Standard server corpus also retains 36 historical static seeds');
+  assert.equal(serverGeneratedP6.length, 1600, 'All generated P6 Standard questions must remain server-served');
+  assert.equal(serverFallback.publicRecords.filter((question) => question.cohort === 'P6_Standard').length, 1636, 'The P6 Standard server corpus also retains 36 historical static seeds');
   for (const rec of fallback) {
     assert.equal(isQuestionEligibleForStudentDelivery(rec), true);
     const json = JSON.stringify(rec);
