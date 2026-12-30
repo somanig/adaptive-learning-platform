@@ -234,3 +234,12 @@ From the exact-head PR #121 CI run:
 ### Updated content release decision
 
 The P6 content pipeline is technically reproducible. The legacy audit reports zero duplicate IDs across its 6,400 inspected questions; the duplicate-prompt diagnostic and draft-bank validation both passed in main CI. However, only eight of 23 topics generated runtime records, there is no separate canonical copy for the eight legacy-named source folders, and the live D1 has zero released topics. The P6 content release gate remains **OPEN / NO-GO** for student delivery.
+
+
+### Deployment automation gap confirmed
+
+- The repository currently contains Cloudflare configuration-validation and live read-only inspection workflows, but **no GitHub Actions workflow that deploys the Worker to Cloudflare**.
+- The local `cf:deploy` script performs a configuration check, builds the app and invokes Wrangler using the ignored `wrangler.local.jsonc`. This is not a governed, auditable production release pipeline.
+- The tracked `wrangler.jsonc` intentionally contains a zero UUID placeholder for the D1 binding; deployment depends on generating the ignored local config from protected GitHub variables/secrets.
+- Rate-limit namespace IDs are fixed in the tracked config. The current read-only workflow does not enumerate account-wide Worker bindings, so uniqueness is not yet proven.
+- **Release gate:** before production deployment, add a protected GitHub Environment and manual, approval-gated deployment workflow; verify all three rate-limit namespace IDs are unique account-wide; require a verified database backup/recovery drill and schema compatibility; and record the deployed Worker version against the exact main commit. No automatic push-to-production trigger should be added.
