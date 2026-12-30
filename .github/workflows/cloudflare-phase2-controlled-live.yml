@@ -1,11 +1,11 @@
 name: Cloudflare Phase 2 Controlled Live Steps
 
-# Manual, temporary controlled run: non-production restore drill, then migration 0003.
+# Manual, governed live maintenance run: non-production restore drill, then the pending migrations in order.
 on:
   workflow_dispatch:
     inputs:
       confirmation:
-        description: 'Type RUN_PHASE2_RESTORE_DRILL_AND_MIGRATION_0003'
+        description: 'Type RUN_RESTORE_DRILL_AND_APPLY_PENDING_MIGRATIONS'
         required: true
         type: string
 
@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   phase2:
-    name: Restore drill then controlled migration 0003
+    name: Restore drill then controlled pending migrations
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
@@ -33,7 +33,7 @@ jobs:
     steps:
       - name: Confirm explicit confirmation text
         run: |
-          if [ "${{ inputs.confirmation }}" != "RUN_PHASE2_RESTORE_DRILL_AND_MIGRATION_0003" ]; then
+          if [ "${{ inputs.confirmation }}" != "RUN_RESTORE_DRILL_AND_APPLY_PENDING_MIGRATIONS" ]; then
             echo "Confirmation text does not match." >&2
             exit 1
           fi
@@ -57,7 +57,7 @@ jobs:
       - name: Validate configuration and create ignored local config
         run: bun run cf:config
 
-      - name: Run restore drill and controlled migration 0003
+      - name: Run restore drill and controlled pending migrations
         run: |
           if ! bunx tsx scripts/run-phase2-controlled-steps.ts > phase2-log.txt 2>&1; then
             cat phase2-log.txt
