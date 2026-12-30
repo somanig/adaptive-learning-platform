@@ -1,3 +1,7 @@
+const explicitFolderAliases: Readonly<Record<string, string>> = {
+  'p6s-fraction-division': 'sg-math-p6-fraction-divide',
+};
+
 export interface P6SourceBatchIdentity {
   microTopicId?: string;
   internalDifficultyLevel?: number;
@@ -17,8 +21,8 @@ export function isCanonicalSourceAlias(
   canonicalTopicId: string,
   batches: P6SourceBatchIdentity[],
 ): boolean {
-  // Folder names are legacy aliases; the explicit pair mapping in the audit is authoritative.
-  if (!legacyFolderId || !batches.length) return false;
+  const mappedFolderTopic = explicitFolderAliases[legacyFolderId] ?? canonicalizeP6TopicId(legacyFolderId);
+  if (!batches.length || mappedFolderTopic !== canonicalTopicId) return false;
   const levels = batches.map((batch) => batch.internalDifficultyLevel);
   return batches.every((batch) =>
     typeof batch.microTopicId === 'string' && canonicalizeP6TopicId(batch.microTopicId) === canonicalTopicId
