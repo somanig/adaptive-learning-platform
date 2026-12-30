@@ -39,7 +39,9 @@ try {
       VALUES(?,?,?,?,?,?,?,?,?,1,0)`).bind('q'+i,'synthetic','v1',i,'guided_practice',1,JSON.stringify({questionId:'q'+i}),JSON.stringify({evaluator}),'{}'));
     await raw.batch(batch);
   }
-  const worker=createWorker(async token=>token), env={DB:db,FIREBASE_PROJECT_ID:'synthetic'};
+  const allowRateLimit = { limit: async () => ({ success: true }) };
+  const worker=createWorker(async token=>token), env={DB:db,FIREBASE_PROJECT_ID:'synthetic',
+    API_IP_LIMITER:allowRateLimit,USER_API_LIMITER:allowRateLimit,USER_WRITE_LIMITER:allowRateLimit};
   async function call(path:string, uid:string, body?:object) {
     operation=body ? 'answer' : 'browse';
     byOperation[operation] ??= {rowsRead:0,rowsWritten:0,queries:0,workerRequests:0};

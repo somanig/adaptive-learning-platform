@@ -117,3 +117,33 @@ This document is the operational source of truth for production readiness. It su
 - [Cloudflare Workers Rate Limiting API](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) — approximate, per-location counters; strict global limits need a different design.
 - [GitHub protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
 - [GitHub repository rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
+
+
+## 8. Live Cloudflare/D1 read-only audit — 30 December 2026
+
+Read-only inspection workflow [#52673089392](https://github.com/somanig/adaptive-learning-platform/actions/runs/52673089392) passed against the configured account. It confirmed the configured D1 UUID and Worker/database names match the repository's deployment configuration. The inspection performed no database writes and did not read learner rows or personal data.
+
+### Live D1 facts observed
+
+- Database: `adaptive-p6-pilot`; UUID `461b53d6-5c16-416f-befe-2c415d845cf7`.
+- Created 29 December 2026; 12 tables; reported size 51,605,504 bytes.
+- Read replication disabled; reported region APAC.
+- Last-24-hour platform metrics at inspection: 1,702 read queries, 237 write queries, 139,605 rows read and 36,556 rows written. These are aggregate platform counters, not a classification of learner activity.
+- Wrangler reports `0003_independent_reviewers.sql` under **Migrations to be applied**. It remains unapplied. Do not deploy Worker code requiring the new reviewer key until recovery and migration order are proven.
+- Aggregate D1 topic query: **23 topics, 0 currently released topics, 8,800 declared questions**. This is a live D1 count, not evidence that 8,800 questions are complete, approved or learner-accessible.
+- The prior historical repository runtime report of 8/14 Standard and 0/9 Foundation is not the same metric as the live D1 topic count. Reconcile source catalogue, runtime artifacts, and D1 rows before declaring coverage.
+- The latest listed Worker deployment was created 29 December 2026 at 19:38 UTC, with version `af0be4ec-75f3-49b1-9638-f75dd4eabc0e` serving 100%. The inspection did not establish which source commit produced that version. Deployment parity is still OPEN.
+- The inspection's D1 queries all reported zero rows written. No migration, seed, release, deployment or restore was performed.
+
+### Recovery status
+
+The D1 metadata output did not expose the storage `version` field, so Time Travel support is not yet confirmed for this exact database. The read-only inspection workflow is being extended to run `wrangler d1 time-travel info`, which retrieves a current bookmark without changing data. A successful bookmark check still does not replace a separate restore drill or a documented recovery procedure.
+
+Cloudflare's D1 documentation states that Time Travel is automatic for supported production-storage D1 databases and provides 7 days of point-in-time recovery on Workers Free or 30 days on Workers Paid. Support depends on the database using the production storage subsystem; verify with the Time Travel command before relying on it: [Cloudflare D1 Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/). Do not run `wrangler d1 time-travel restore` against the live database as part of a test; restore is destructive.
+
+### Immediate consequences
+
+1. The live database has 23 topic records but **zero released topics**. There is no basis to enable student delivery of live content.
+2. The independent-review migration is still pending. Preserve existing records and verify a recovery point before any schema change.
+3. The Worker version is not yet tied to a Git commit. Add a deployment build identifier and record it on each controlled deployment before asserting source parity.
+4. Current CI and source code are not enough to declare the live platform production-ready. Real learner access remains NO-GO.
