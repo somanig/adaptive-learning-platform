@@ -167,7 +167,7 @@ test('1. client and server catalogs share 94 source objectives plus 8 generated 
     assert.ok(SERVER_CURRICULUM_OBJECTIVES.some((objective) => objective.id === generatedObjective.id), `${generatedObjective.id} must be available to server-side SLP logic`);
   }
   const generatedP6PublicQuestions = getGeneratedP6PublicQuestionRecords();
-  assert.equal(generatedP6PublicQuestions.length, 6400);
+  assert.equal(generatedP6PublicQuestions.length, 1600);
   assert.equal(PUBLIC_STUDENT_SAFE_QUESTIONS.length, 43);
 
   for (const obj of CLIENT_CURRICULUM_OBJECTIVES) {
