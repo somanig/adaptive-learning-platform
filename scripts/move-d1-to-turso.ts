@@ -74,30 +74,24 @@ async function main(): Promise<void> {
   const allowNonEmpty = process.env.ALLOW_NON_EMPTY_TURSO === 'true';
   const db = createDatabase(createClient({ url: tursoUrl, authToken: tursoToken }));
 
-  // 1. Full schema in Turso, including 0020.
   const migrationResult = await applyTursoMigrations({ db, migrationsDir });
   console.log('Migrations applied:', migrationResult.applied.length, 'skipped:', migrationResult.skipped.length);
 
-  // 2. Read live D1 schema (read-only SELECT).
   const d1Tables = queryD1<{ name: string; sql: string }>(
     "SELECT name, sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name <> 'd1_migrations' ORDER BY name",
   );
   if (!d1Tables.length) throw new Error('No tables found in live D1. Stop.');
 
-  // 3. Capture and drop triggers before copying data.
   const triggers = await db.prepare("SELECT name, sql FROM sqlite_master WHERE type='trigger'").all<{ name: string; sql: string }>();
   for (const trigger of triggers.results) {
     if (!validIdentifier(trigger.name)) throw new Error(`Unsafe trigger name: ${trigger.name}`);
     await db.prepare(`DROP TRIGGER IF EXISTS ${quoteIdentifier(trigger.name)}`).run();
   }
 
-  // 4. Foreign-key-safe order.
   const ordered = topoSort(d1Tables);
 
-  // 5. Copy each table.
   const counts: { table: string; d1: number; tursoBefore: number; tursoAfter: number }[] = [];
   if (!db.exec) throw new Error('Database layer cannot disable foreign keys.');
-  await db.exec('PRAGMA foreign_keys = OFF');
   await db.exec('PRAGMA foreign_keys = OFF');
   for (const tableName of ordered) {
     if (!validIdentifier(tableName)) throw new Error(`Unsafe table name: ${tableName}`);
@@ -107,7 +101,7 @@ async function main(): Promise<void> {
       throw new Error(`Turso table ${tableName} already has ${tursoBefore} rows. Run only after Turso is empty, or set ALLOW_NON_EMPTY_TURSO=true with explicit instruction.`);
     }
     if (tursoBefore > 0) {
-      console.warn(`WARNING: Turso table ${tableName} already has ${tursoBefore} rows; copying with upserts, no rows are deleted.`);
+      console.warn(`WARNING: Turso table ${tableName} already has ${tursoBefore} rows; copying with upserts, no rows will be deleted.`);
     }
 
     const d1CountRow = queryD1<{ n: number }>(`SELECT COUNT(*) AS n FROM ${quoteIdentifier(tableName)}`)[0];
@@ -146,14 +140,12 @@ async function main(): Promise<void> {
     throw new Error(`Foreign key check failed: ${JSON.stringify(fkProblems.results)}`);
   }
 
-  // 6. Recreate triggers.
   for (const trigger of triggers.results) {
     if (!trigger.sql) continue;
     if (!db.exec) throw new Error('Database layer cannot recreate triggers.');
     await db.exec(trigger.sql);
   }
 
-  // 7. Verify counts.
   console.log('Per-table counts (D1 -> Turso):');
   for (const item of counts) {
     console.log(`${item.table}: ${item.d1} -> ${item.tursoAfter}`);
@@ -175,7 +167,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((error) => {
-  console.error(error instanceof Error ? error.message : String(error));
   console.error(error instanceof Error ? error.message : String(error));
   process.exit(1);
 });
