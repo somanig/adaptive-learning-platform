@@ -8,7 +8,7 @@ import { createWorker, type D1Database, type D1Statement, type D1Result } from '
 test('verified enrollment bootstraps once and requires administrator approval', async () => {
   const sqlite=new DatabaseSync(':memory:');
   try {
-    for (const file of ['0001_init.sql','0002_enrollment.sql'])
+    for (const file of ['0001_init.sql','0002_enrollment.sql','0003_independent_reviewers.sql','0004_guardian_children.sql','0005_guardian_consent.sql','0006_guardian_deletion.sql'])
       sqlite.exec(readFileSync('cloudflare/migrations/'+file,'utf8'));
     sqlite.prepare('INSERT INTO bootstrap_admin(singleton,email) VALUES(1,?)').run('admin@example.com');
     class Statement implements D1Statement {

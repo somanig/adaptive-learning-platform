@@ -5,7 +5,9 @@ import { applyActionCode, ActionCodeOperation, checkActionCode, createUserWithEm
 import './style.css';
 import { verificationCodeFromLink } from './verificationLink';
 
-type Identity = {uid:string; role:'student'|'reviewer'|'admin'};
+type Identity = {uid:string; role:'student'|'guardian'|'reviewer'|'admin'};
+type GuardianChild = {id:string; displayName:string; learnerUid:string|null; createdAt:string;
+  consentStatus:string; consentTextVersion:string|null; consentGrantedAt:string|null};
 type Enrollment = {status:string; canBootstrap?:boolean};
 type Pending = {uid:string; email:string; created_at:string};
 type Topic = {id:string; title:string; pathway:string; digest:string; total:number; released:boolean; summary?:string;
@@ -30,12 +32,14 @@ function Pilot() {
   const [email,setEmail] = useState(''), [password,setPassword] = useState(''), [error,setError] = useState('');
   const [register,setRegister] = useState(false), [enrollment,setEnrollment] = useState<Enrollment|null>(null);
   const [verificationLink,setVerificationLink] = useState('');
-  const [pending,setPending] = useState<Pending[]>([]), [roles,setRoles] = useState<Record<string,'student'|'reviewer'>>({});
+  const [pending,setPending] = useState<Pending[]>([]), [roles,setRoles] = useState<Record<string,'student'|'guardian'|'reviewer'>>({});
   const [topics,setTopics] = useState<Topic[]>([]), [topicId,setTopicId] = useState('');
   const [question,setQuestion] = useState<Question|null>(null), [cursor,setCursor] = useState(-1);
   const [answer,setAnswer] = useState(''), [hint,setHint] = useState(0), [feedback,setFeedback] = useState('');
   const [review,setReview] = useState<ReviewPage|null>(null), [ordinal,setOrdinal] = useState(0);
   const [dimension,setDimension] = useState('curriculum'), [note,setNote] = useState(''), [busy,setBusy] = useState(false);
+  const [children,setChildren] = useState<GuardianChild[]>([]), [consentVersion,setConsentVersion] = useState('');
+  const [newChildName,setNewChildName] = useState(''), [newLearnerUid,setNewLearnerUid] = useState(''), [guardianMessage,setGuardianMessage] = useState('');
   const attempt = useRef('');
   const run = async (work:()=>Promise<void>) => { setBusy(true); setError(''); try { await work(); }
     catch (e) {
@@ -58,8 +62,13 @@ function Pilot() {
     setEnrollment(state);
     if (state.status !== 'enrolled') return;
     const me=await call<Identity>(u,'me'); setIdentity(me);
+    if (me.role==='guardian') { await loadChildren(u); return; }
     const list=await call<{topics:Topic[]}>(u,'topics'); setTopics(list.topics); setTopicId(list.topics[0]?.id ?? '');
     if (me.role==='admin') await loadPending(u);
+  }
+  async function loadChildren(u:User) {
+    const result=await call<{children:GuardianChild[];consentTextVersion:string}>(u,'guardian/children');
+    setChildren(result.children); setConsentVersion(result.consentTextVersion);
   }
   async function loadPending(u:User) {
     const list=await call<{requests:Pending[]}>(u,'enrollments'); setPending(list.requests);
@@ -75,6 +84,7 @@ function Pilot() {
     setVerificationLink(''); await reload(user); await user.getIdToken(true); window.location.reload();
   }
   useEffect(() => auth ? onAuthStateChanged(auth,(u) => { setUser(u); setIdentity(null); setEnrollment(null); setPending([]); setTopics([]); setQuestion(null); setReview(null);
+    setChildren([]); setGuardianMessage('');
     if (u?.emailVerified) void openAccount(u).catch((e:Error) => setError(e.message));
   }) : undefined, [auth]);
   const topic = topics.find((t) => t.id === topicId);
@@ -104,6 +114,41 @@ function Pilot() {
     if (!review) return;
     await call(user,'review/'+topicId+'/'+review.question.questionId,{dimension,decision,note,digest:review.digest});
     await loadReview(ordinal); setFeedback('Review saved.');
+  }
+  async function linkChild() {
+    if (!user) return;
+    setGuardianMessage('');
+    await call(user,'guardian/children',{displayName:newChildName,...(newLearnerUid.trim() ? {learnerUid:newLearnerUid.trim()} : {})});
+    setNewChildName(''); setNewLearnerUid(''); await loadChildren(user); setGuardianMessage('Child profile linked to your guardian account.');
+  }
+  async function giveConsent(child:GuardianChild) {
+    if (!user) return;
+    setGuardianMessage('');
+    await call(user,'guardian/children/'+encodeURIComponent(child.id)+'/consent',{});
+    await loadChildren(user); setGuardianMessage('Consent recorded for '+child.displayName+'.');
+  }
+  async function withdrawConsent(child:GuardianChild) {
+    if (!user) return;
+    setGuardianMessage('');
+    await call(user,'guardian/children/'+encodeURIComponent(child.id)+'/consent/withdraw',{});
+    await loadChildren(user); setGuardianMessage('Consent withdrawn. Further collection for '+child.displayName+' is blocked.');
+  }
+  async function exportChild(child:GuardianChild) {
+    if (!user) return;
+    setGuardianMessage('');
+    const token=await user.getIdToken();
+    const response=await fetch('/api/guardian/children/'+encodeURIComponent(child.id)+'/export',{headers:{Authorization:'Bearer '+token}});
+    if (!response.ok) { const data=await response.json().catch(() => ({})) as {error?:string}; throw new Error(data.error ?? 'Export failed.'); }
+    const url=URL.createObjectURL(await response.blob());
+    const link=document.createElement('a'); link.href=url; link.download='child-'+child.id+'-export.json';
+    document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+    setGuardianMessage('Export downloaded for '+child.displayName+'.');
+  }
+  async function deleteChild(child:GuardianChild) {
+    if (!user || !window.confirm('Delete all data for '+child.displayName+'? This cannot be undone.')) return;
+    setGuardianMessage('');
+    await call(user,'guardian/children/'+encodeURIComponent(child.id)+'/deletion-requests',{});
+    await loadChildren(user); setGuardianMessage('Deletion completed for '+child.displayName+'.');
   }
   return <main><header><h1>P6 Mathematics</h1>{user && <button disabled={busy} onClick={() => void run(async () => { if(auth) await signOut(auth); setError(''); })}>Sign out</button>}</header>
     {error && <p className="error" role="alert">{error}</p>}
@@ -144,13 +189,33 @@ function Pilot() {
       })}>{enrollment.canBootstrap ? 'Activate administrator account' : 'Request access'}</button>}</section>}
     {user && identity?.role==='admin' && <section><h2>Account approvals</h2>
       {!pending.length && <p>No pending requests.</p>}
-      {pending.map((p) => <div key={p.uid}><p>{p.email}</p><label>Role <select value={roles[p.uid] ?? 'student'} onChange={(e) => setRoles({...roles,[p.uid]:e.target.value as 'student'|'reviewer'})}>
-        <option value="student">Student</option><option value="reviewer">Reviewer</option></select></label>
+      {pending.map((p) => <div key={p.uid}><p>{p.email}</p><label>Role <select value={roles[p.uid] ?? 'student'} onChange={(e) => setRoles({...roles,[p.uid]:e.target.value as 'student'|'guardian'|'reviewer'})}>
+        <option value="student">Student</option><option value="guardian">Guardian</option><option value="reviewer">Reviewer</option></select></label>
         <div className="row">{['approve','deny'].map((decision) => <button key={decision} disabled={busy} onClick={() => void run(async () => {
           await call(user,'enrollments/'+p.uid,{decision,role:roles[p.uid] ?? 'student'}); await loadPending(user);
         })}>{decision==='approve' ? 'Approve' : 'Deny'}</button>)}</div></div>)}
       <button disabled={busy} onClick={() => void run(() => loadPending(user))}>Refresh requests</button></section>}
-    {user && identity && <><p className="muted">Signed in as {identity.role}</p><section><label>Topic <select value={topicId} disabled={busy} onChange={(e) => void selectTopic(e.target.value)}>
+    {user && identity?.role === 'guardian' && <section><h2>Guardian and child data</h2>
+      <p className="muted">Consent text version: {consentVersion || 'current version'}. Each child profile is visible only to its linked guardian account.</p>
+      {guardianMessage && <p role="status">{guardianMessage}</p>}
+      <form onSubmit={(e) => { e.preventDefault(); void run(linkChild); }}>
+        <label>Child display name <input required maxLength={80} value={newChildName} onChange={(e) => setNewChildName(e.target.value)}/></label>
+        <label>Student account ID (optional) <input value={newLearnerUid} onChange={(e) => setNewLearnerUid(e.target.value)}/></label>
+        <button disabled={busy || !newChildName.trim()}>Link a child</button>
+      </form>
+      {!children.length && <p>No linked children yet.</p>}
+      {children.map((child) => <article key={child.id}><h3>{child.displayName}</h3>
+        <p className="muted">Child profile {child.id}{child.learnerUid ? ' · Student account '+child.learnerUid : ' · No student account linked'}</p>
+        <p>{child.consentStatus === 'active' ? 'Consent active · '+child.consentTextVersion+' · granted '+child.consentGrantedAt : 'Consent not active · further collection is blocked'}</p>
+        <div className="row">
+          {child.consentStatus === 'active'
+            ? <button disabled={busy} onClick={() => void run(() => withdrawConsent(child))}>Withdraw consent</button>
+            : <button disabled={busy} onClick={() => void run(() => giveConsent(child))}>Give consent</button>}
+          <button disabled={busy} onClick={() => void run(() => exportChild(child))}>Export data (JSON)</button>
+          <button disabled={busy} onClick={() => void run(() => deleteChild(child))}>Delete child data</button>
+        </div></article>)}
+    </section>}
+    {user && identity && identity.role !== 'guardian' && <><p className="muted">Signed in as {identity.role}</p><section><label>Topic <select value={topicId} disabled={busy} onChange={(e) => void selectTopic(e.target.value)}>
       {topics.map((t) => <option key={t.id} value={t.id}>{t.title} · {t.pathway}{identity.role==='student' ? '' : ` · ${t.released ? 'Released' : 'Not released'} · ${t.total} questions`}</option>)}</select></label>
       {!topics.length && <p>No released topics are available.</p>}
       {topic && identity.role === 'student' && <><p>{topic.summary}</p>{topic.example && <details><summary>Worked example</summary><p>{topic.example.problem}</p>
