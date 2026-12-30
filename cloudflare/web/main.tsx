@@ -4,6 +4,7 @@ import { initializeApp, type FirebaseOptions } from 'firebase/app';
 import { applyActionCode, ActionCodeOperation, checkActionCode, createUserWithEmailAndPassword, getAuth, GoogleAuthProvider, onAuthStateChanged, reload, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut, type Auth, type User } from 'firebase/auth';
 import './style.css';
 import { verificationCodeFromLink } from './verificationLink';
+import { ReviewReleasePanel } from './ReviewReleasePanel';
 
 type Identity = {uid:string; role:'student'|'guardian'|'reviewer'|'admin'};
 type GuardianChild = {id:string; displayName:string; learnerUid:string|null; createdAt:string;
@@ -254,6 +255,7 @@ function Pilot() {
         await call(user,'withdraw/'+topicId,{note}); await loadReview(ordinal); setFeedback('Topic withdrawn.');
       })}>Withdraw topic</button>}</div>}
       {feedback && <p role="status">{feedback}</p>}</article>}
+    {user && (identity.role === 'reviewer' || identity.role === 'admin') && topicId && <ReviewReleasePanel user={user} topicId={topicId} role={identity.role} />}
     </>}
   </main>;
 }
