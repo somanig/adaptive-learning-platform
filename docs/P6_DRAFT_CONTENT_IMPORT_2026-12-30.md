@@ -1,16 +1,16 @@
-# P6 Draft Content Import — 30 December 2026
+# P6 Draft Content Inventory and Review Gates — 30 December 2026
 
 ## Scope
 
-This change ports the isolated P6 Standard/Foundation draft question batches from the earlier question-bank generator branch into the current `main` architecture. It intentionally excludes the unrelated Cloudflare application, migrations, and backend changes from that divergent branch.
+This audit confirms that the isolated P6 Standard/Foundation draft question batches from the earlier question-bank generator branch are already present in the current `main` branch. No question-source files need to be ported from PR #92. The earlier branch also contains unrelated Cloudflare application, migration, and backend changes; those are deliberately excluded from this focused documentation PR.
 
-- 15 additional P6 microtopics: 6 Standard and 9 Foundation.
+- 15 additional P6 microtopics already represented in `main`: 6 Standard and 9 Foundation.
 - 10 internal difficulty-level batches per microtopic.
 - 150 JSON source batches in total.
 - 16 original draft questions per batch: 4 guided practice, 4 independent check, 4 transfer, and 4 retention check.
 - 2,400 draft question records in total.
 
-## Added P6 Standard topics
+## P6 Standard draft topics already present on main
 
 - Solving simple linear equations
 - Average
@@ -19,7 +19,7 @@ This change ports the isolated P6 Standard/Foundation draft question batches fro
 - Composite circles
 - Volume with an unknown dimension
 
-## Added P6 Foundation topics
+## P6 Foundation draft topics already present on main
 
 - Average
 - Decimal operations
@@ -35,15 +35,16 @@ This change ports the isolated P6 Standard/Foundation draft question batches fro
 
 All imported questions remain unpublished drafts. They carry `requiresHumanReview: true`; curriculum, mathematics, and hint-leak review statuses are pending. The current P6 content review manifest contains no approval entries for these new topics. Therefore the runtime generator must continue to exclude them until a complete source-digest-matched review record is supplied by the required independent reviewers.
 
-The import does not grant technical-preview status, approve content, publish questions, change learner-facing content, or authorize real learner data. It only makes the draft source batches available for controlled review.
+The audit does not grant technical-preview status, approve content, publish questions, change learner-facing content, or authorize real learner data. The 15 topics are absent from the technical-preview and approval entries in `server/data/p6ContentReviewManifest.json`, so the generator excludes them from the runtime bank.
 
 ## Volume policy
 
 New batches contain 16 questions per topic and internal level (4 per purpose), within the product target of 10–20 questions per topic and level. The current generator also supports the legacy source batches that contain 20 candidates per purpose and compiles those to the configured runtime selection. This keeps existing technical-preview content compatible while avoiding artificial padding of the new drafts.
 
-## Verification required
+## Verified repository evidence
 
-- CI must validate all 150 JSON batches and run the full application/browser/security test suite.
-- The P6 content review workflow must report the 15 new topics as blocked/unapproved until independent review evidence is recorded.
-- Generated runtime evidence must continue to list only topics with a matching approved or technical-preview source digest.
+- The `main` tree contains all 150 source batches across the 15 topics (10 levels each). The same 15 topics were already present on `main`; this PR only records the audit and release boundary.
+- Cloud CI run [#52653781227](https://github.com/somanig/adaptive-learning-platform/actions/runs/52653781227) passed on the parent main commit. Its draft validator reported **230 files checked and 8,800 questions checked** across P5/P6.
+- The generated release evidence lists 23 expected P6 topics but only 8 generated technical-preview topics. The 15 new topics have no technical-preview or approval manifest entries and remain excluded from runtime delivery.
+- The current generated runtime remains limited to the eight existing Standard technical-preview topics. The 15 additional topics remain unpublished pending curriculum, mathematics and hint-safety review.
 - No production deployment or live database migration is part of this change.
