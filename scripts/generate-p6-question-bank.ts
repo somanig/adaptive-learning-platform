@@ -171,7 +171,12 @@ for (const purpose of purposes) {
 }
 mkdirSync(join(process.cwd(), 'src', 'data'), { recursive: true });
 mkdirSync(join(process.cwd(), 'server', 'data'), { recursive: true });
-// Only independently approved and active records enter the student-delivery artifact.\nwriteFileSync(publicPath, JSON.stringify(publicRecords.filter((record) =>\n  record.approvalStatus === 'approved_published' && record.publicationStatus === 'published' && record.isActive,\n)));
+// Only independently approved and active records enter the student-delivery artifact.
+writeFileSync(publicPath, JSON.stringify(publicRecords.filter((record) =>
+  record.approvalStatus === 'approved_published' &&
+  record.publicationStatus === 'published' &&
+  record.isActive,
+)));
 writeFileSync(objectivesPath,
   `// AUTO-GENERATED lightweight public curriculum metadata. Do not edit by hand.\nimport type { LearningObjective } from '../types/domain';\nexport const P6_GENERATED_OBJECTIVES = JSON.parse(${JSON.stringify(JSON.stringify(objectives))}) as LearningObjective[];\n\n/** @deprecated Legacy alias; this array includes all generated P6 pathways. */\nexport const P6_STANDARD_GENERATED_OBJECTIVES = P6_GENERATED_OBJECTIVES;\n`);
 writeFileSync(privatePath, JSON.stringify(privateRecords));
