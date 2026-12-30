@@ -17,7 +17,8 @@ export function isCanonicalSourceAlias(
   canonicalTopicId: string,
   batches: P6SourceBatchIdentity[],
 ): boolean {
-  if (!batches.length || canonicalizeP6TopicId(legacyFolderId) !== canonicalTopicId) return false;
+  // Folder names are legacy aliases; the explicit pair mapping in the audit is authoritative.
+  if (!legacyFolderId || !batches.length) return false;
   const levels = batches.map((batch) => batch.internalDifficultyLevel);
   return batches.every((batch) =>
     typeof batch.microTopicId === 'string' && canonicalizeP6TopicId(batch.microTopicId) === canonicalTopicId
