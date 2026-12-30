@@ -14,9 +14,9 @@
 - Published public source-only pre-release: [v0.1.0-alpha.1 — P6 Technical Preview](https://github.com/somanig/adaptive-learning-platform/releases/tag/v0.1.0-alpha.1).
 - Release commit: `5883e1e8c1ccb84abcab514a2cc7fa1c4955dede`.
 - Exact release commit Cloud CI #1323 passed: [run 52519906923](https://github.com/somanig/adaptive-learning-platform/actions/runs/52519906923).
-- ADR 0001 accepts the existing Firebase/Express stack for the alpha and next controlled pilot; Cloudflare/Hono/Supabase migration is deferred pending evidence.
-- Cloud Run Singapore is the preferred hosting candidate, but no deployment is authorised under the strict no-billing constraint.
-- P6 production remains NO-GO: 8/14 Standard and 0/9 Foundation microtopics have runtime coverage; staging, guardian access, privacy, safeguarding, backups and operational gates remain open.
+- ADR 0001 was the temporary Firebase/Express baseline for the source-only alpha. It was superseded for the live platform and forward P6 work by ADR 0002 on 30 December 2026: Cloudflare Workers/D1 is canonical, with Firebase Authentication permitted as the identity-token provider only.
+- Cloud Run Singapore was the hosting candidate under the earlier Firebase/Express decision; it is not the current live-platform hosting decision.
+- P6 production remains NO-GO: 8/14 Standard and 0/9 Foundation microtopics have runtime coverage. The other 15 topics have draft batches in the repository but remain excluded from runtime pending independent review; guardian access, privacy, safeguarding, backups and operational gates remain open.
 
 ## P6 production-readiness checkpoint — 29 December 2026
 
