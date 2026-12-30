@@ -1,4 +1,4 @@
-import { readP6SourceDigests, readP6ReviewManifest, p6ReviewDecision } from './p6ContentReview';
+import { readP6SourceDigests, readP6ReviewManifest, p6ReviewDecision, p6PublicationFields } from './p6ContentReview';
 import { isValidPurposeDistribution, selectP6RuntimeQuestions } from '../src/lib/questionBankVolumePolicy';
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -122,6 +122,11 @@ for (const [topicId, topicBatches] of batches) {
     // delivery DTO strips this field; the UI continues to show only Basic/Medium/Expert.
     bundle.confidentialRecord.internalDifficultyLevel = q.internalDifficultyLevel;
     const publicRecord = toPublicQuestion(bundle.publicRecord);
+    // Structural validation is not educator approval. Keep technical-preview content
+    // explicitly inactive/unpublished until the digest-bound independent review is complete.
+    const reviewDecision = p6ReviewDecision(topicId, sourceDigests[topicId] ?? '', reviewManifest);
+    const publicationFields = p6PublicationFields(reviewDecision);
+    if (publicationFields) Object.assign(publicRecord, publicationFields);
     // Public runtime records contain only difficulty bands/vectors; exact 1–10 is confidential server metadata.
     delete publicRecord.difficultyLevel;
     publicRecords.push(publicRecord);
@@ -166,7 +171,13 @@ for (const purpose of purposes) {
 }
 mkdirSync(join(process.cwd(), 'src', 'data'), { recursive: true });
 mkdirSync(join(process.cwd(), 'server', 'data'), { recursive: true });
-writeFileSync(publicPath, JSON.stringify(publicRecords));
+// Only independently approved and active records enter the student-delivery artifact.
+const deliverablePublicRecords = publicRecords.filter((record) =>
+  record.approvalStatus === 'approved_published' &&
+  record.publicationStatus === 'published' &&
+  record.isActive,
+);
+writeFileSync(publicPath, JSON.stringify(deliverablePublicRecords));
 writeFileSync(objectivesPath,
   `// AUTO-GENERATED lightweight public curriculum metadata. Do not edit by hand.\nimport type { LearningObjective } from '../types/domain';\nexport const P6_GENERATED_OBJECTIVES = JSON.parse(${JSON.stringify(JSON.stringify(objectives))}) as LearningObjective[];\n\n/** @deprecated Legacy alias; this array includes all generated P6 pathways. */\nexport const P6_STANDARD_GENERATED_OBJECTIVES = P6_GENERATED_OBJECTIVES;\n`);
 writeFileSync(privatePath, JSON.stringify(privateRecords));
@@ -186,6 +197,6 @@ writeFileSync(join(process.cwd(), 'server', 'data', 'generatedP6ReleaseEvidence.
 
 console.log(JSON.stringify({
   status: 'generated', topicCount: objectives.length, sourceQuestions: seenIds.size,
-  publishedQuestions: publicRecords.length, blockedQuestions: blocked, blockedDetails,
-  byPurpose: Object.fromEntries(purposes.map((purpose) => [purpose, publicRecords.filter((q) => q.purpose === purpose).length])),
+  publishedQuestions: deliverablePublicRecords.length, blockedQuestions: blocked, blockedDetails,
+  byPurpose: Object.fromEntries(purposes.map((purpose) => [purpose, deliverablePublicRecords.filter((q) => q.purpose === purpose).length])),
 }, null, 2));

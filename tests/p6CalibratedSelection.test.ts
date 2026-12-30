@@ -8,33 +8,31 @@ import { loadServerEnv } from '../server/lib/env';
 import { createQuestionBankClientAdapter } from '../src/lib/questionBankClientAdapter';
 import type { QuestionBankRepository } from '../server/lib/questionBankRepository';
 
-test('P6 selection uses authored levels, honours purpose and rejects withdrawn records', async () => {
+test('P6 selection refuses technical-preview content before independent approval', async () => {
   const corpus = getServerStaticFallbackCorpus();
-  const sample = corpus.publicRecords.find((q) => q.level === 'P6' && q.pathway === 'Standard' &&
-    q.purpose === 'guided_practice' && corpus.confidentialById.get(q.questionId)?.internalDifficultyLevel === 1);
-  assert.ok(sample);
+  const candidate = [...corpus.confidentialById.values()].find((q) =>
+    q.objectiveId.startsWith('p6s_bank_') && q.internalDifficultyLevel === 1,
+  );
+  assert.ok(candidate);
   const repo = {
-    getPublicQuestionById: async (id: string) => ({ item: corpus.publicById.get(id) ?? null, source: 'static_fallback' }),
-    getConfidentialQuestionDetail: async () => { throw new Error('Unexpected private lookup'); },
+    getPublicQuestionById: async () => ({ item: null, source: 'static_fallback' }),
+    getConfidentialQuestionDetail: async () => { throw new Error('Unapproved preview must not trigger private lookup'); },
   } as unknown as Pick<QuestionBankRepository, 'getPublicQuestionById' | 'getConfidentialQuestionDetail'>;
   const request = {
-    objectiveId: sample.objectiveId, level: 'P6' as const, pathway: 'Standard' as const,
+    objectiveId: candidate.objectiveId, level: 'P6' as const, pathway: 'Standard' as const,
     purpose: 'guided_practice' as const, targetLevel: 10, exposedQuestionIds: [],
     recentVariantFamilies: [], recentFormats: [], allowPurposeFallback: false,
   };
-  const chosen = await selectCalibratedP6Question(request, repo);
-  assert.ok(chosen);
-  assert.equal(chosen.question.purpose, request.purpose);
-  assert.equal(corpus.confidentialById.get(chosen.question.questionId)?.internalDifficultyLevel, 10);
-  const withdrawn = { ...repo, getPublicQuestionById: async () => ({ item: null, source: 'static_fallback' as const }) };
-  assert.equal(await selectCalibratedP6Question(request, withdrawn), null);
+  assert.equal(await selectCalibratedP6Question(request, repo), null);
   assert.equal(await selectCalibratedP6Question({ ...request, pathway: 'Foundation' }, repo), null);
 });
 
-test('P6 selection HTTP response excludes authored level and answer keys', async () => {
+test('P6 selection HTTP response returns no technical-preview question before approval', async () => {
   const corpus = getServerStaticFallbackCorpus();
-  const sample = corpus.publicRecords.find((q) => q.level === 'P6' && q.pathway === 'Standard' && q.purpose === 'guided_practice' && corpus.confidentialById.get(q.questionId)?.internalDifficultyLevel === 1);
-  assert.ok(sample);
+  const candidate = [...corpus.confidentialById.values()].find((q) =>
+    q.objectiveId.startsWith('p6s_bank_') && q.internalDifficultyLevel === 1,
+  );
+  assert.ok(candidate);
   const app = createServerApp({ env: loadServerEnv({ NODE_ENV: 'test', FIREBASE_USE_ADC: 'false' }) });
   const server = http.createServer(app);
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -43,14 +41,11 @@ test('P6 selection HTTP response excludes authored level and answer keys', async
   try {
     const response = await fetch('http://127.0.0.1:' + address.port + '/api/question-bank/select-p6', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ objectiveId: sample.objectiveId, level: 'P6', pathway: 'Standard', purpose: 'guided_practice', targetLevel: 1 }),
+      body: JSON.stringify({ objectiveId: candidate.objectiveId, level: 'P6', pathway: 'Standard', purpose: 'guided_practice', targetLevel: 1 }),
     });
     assert.equal(response.status, 200);
     const body = await response.json() as { question: Record<string, unknown> | null };
-    assert.ok(body.question);
-    for (const field of ['difficultyLevel', 'internalDifficultyLevel', 'canonicalAnswer', 'evaluator']) {
-      assert.equal(field in body.question, false);
-    }
+    assert.equal(body.question, null);
   } finally {
     await new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
   }

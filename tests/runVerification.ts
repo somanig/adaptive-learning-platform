@@ -65,20 +65,13 @@ const makeEvalSpec = (overrides: Partial<EvaluatorSpec> = {}): EvaluatorSpec => 
   ...overrides,
 });
 
-test('P6 Standard generated question banks are student-visible and server-evaluable', async () => {
+test('P6 technical-preview banks are excluded from the student-delivery artifact until independent review approval', async () => {
   const generatedObjectives = CLIENT_CURRICULUM_OBJECTIVES.filter((objective) => objective.id.startsWith('p6s_bank_'));
   assert.equal(generatedObjectives.length, 8);
   const corpus = getServerStaticFallbackCorpus();
-  assert.equal(corpus.publicRecords.filter((record) => record.objectiveId.startsWith('p6s_bank_')).length, 1600);
-  for (const objective of generatedObjectives) {
-    const eligible = corpus.publicRecords.filter((record) =>
-      record.objectiveId === objective.id && isQuestionEligibleForStudentDelivery(record),
-    );
-    assert.ok(eligible.length > 0, `No eligible P6 questions for ${objective.id}`);
-    for (const purpose of ['guided_practice', 'independent_check', 'transfer', 'retention_check'] as const) {
-      assert.ok(eligible.some((record) => record.purpose === purpose), `Missing ${purpose} for ${objective.id}`);
-    }
-  }
+  assert.equal(corpus.publicRecords.filter((record) => record.objectiveId.startsWith('p6s_bank_')).length, 0,
+    'Unapproved P6 technical-preview records must not enter the public runtime artifact.');
+  assert.equal([...corpus.confidentialById.values()].filter((record) => record.objectiveId.startsWith('p6s_bank_')).length, 1600, 'Server-side P6 preview evaluator corpus remains available for controlled review tooling.');
   const serverQuestionRepository = new QuestionBankRepository();
   const delivered = await serverQuestionRepository.queryPublicQuestions({
     objectiveId: generatedObjectives[0].id,
@@ -86,26 +79,17 @@ test('P6 Standard generated question banks are student-visible and server-evalua
     purpose: 'guided_practice',
     limit: 5,
   });
-  assert.ok(delivered.items.length > 0, 'Server repository did not retrieve generated Guided Practice questions.');
-  assert.equal(delivered.source, 'static_fallback');
-  const guided = corpus.publicRecords.find((record) =>
-    record.objectiveId === generatedObjectives[0].id &&
-    record.purpose === 'guided_practice' &&
-    isQuestionEligibleForStudentDelivery(record),
+  assert.equal(delivered.items.length, 0, 'Unapproved P6 technical-preview questions must not be delivered.');
+  const candidate = [...corpus.confidentialById.values()].find((record) =>
+    record.objectiveId === generatedObjectives[0].id && record.questionId.includes('_gp_'),
   );
-  if (!guided) throw new Error('Generated P6 guided question was not found.');
-  assert.equal(guided.difficultyLevel, undefined, 'Internal 1–10 difficulty must not be in the public fallback record.');
-  const confidential = corpus.confidentialById.get(guided.questionId);
-  if (!confidential) throw new Error('Server-only evaluator record was not generated.');
-  const evaluated = evaluateServerStaticQuestionAnswer({
-    questionId: guided.questionId,
-    rawInput: confidential.canonicalAnswer,
+  if (!candidate) throw new Error('Server-side P6 guided candidate was not generated.');
+  assert.equal(evaluateServerStaticQuestionAnswer({
+    questionId: candidate.questionId,
+    rawInput: candidate.canonicalAnswer,
     isSkipped: false,
-  });
-  assert.equal(evaluated?.outcome, 'correct');
-  assert.equal(evaluated?.eligibleForStudent, true);
+  }), null, 'Unapproved content must not be evaluable through the student-facing static endpoint.');
 });
-
 test('P6 draft hint ladders use topic-specific methods and avoid generic placeholder hints', () => {
   const algebra = buildP6DraftHintLadder('sg-math-p6-algebra-equations', 'guided_practice');
   const circle = buildP6DraftHintLadder('sg-math-p6-circle', 'transfer');
@@ -155,28 +139,23 @@ test('question prompts: purpose labels do not disguise duplicate learner-facing 
 });
 
 // ---------------- Question publication safety contract ----------------
-test('server evaluation falls back to validated static P6 records when Firestore has no matching ID', async () => {
+test('server evaluation refuses unapproved P6 technical-preview records when Firestore has no matching ID', async () => {
   const corpus = getServerStaticFallbackCorpus();
-  const question = corpus.publicRecords.find((record) =>
-    record.objectiveId.startsWith('p6s_bank_') &&
-    record.purpose === 'guided_practice' &&
-    isQuestionEligibleForStudentDelivery(record),
+  const confidential = [...corpus.confidentialById.values()].find((record) =>
+    record.objectiveId.startsWith('p6s_bank_') && record.questionId.includes('_gp_'),
   );
-  if (!question) throw new Error('No generated P6 question available for fallback test.');
-  const confidential = corpus.confidentialById.get(question.questionId);
-  if (!confidential) throw new Error('Generated P6 confidential record is missing.');
+  if (!confidential) throw new Error('Generated P6 confidential preview record is missing.');
   const partialFirestore = {
     sourceKind: 'firestore',
     getPublicById: async () => null,
   } as unknown as QuestionBankBackingStore;
   const repository = new QuestionBankRepository({ store: partialFirestore });
   const result = await repository.evaluateQuestionSubmission({
-    questionId: question.questionId,
+    questionId: confidential.questionId,
     rawInput: confidential.canonicalAnswer,
     isSkipped: false,
   });
-  assert.equal(result?.outcome, 'correct');
-  assert.equal(result?.source, 'static_fallback');
+  assert.equal(result, null, 'Unapproved P6 preview content must not be evaluated through student fallback.');
 });
 
 test('question policy: only active published non-quarantined records reach students', () => {
