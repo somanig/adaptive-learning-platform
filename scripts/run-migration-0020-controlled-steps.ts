@@ -1,5 +1,3 @@
-// Controlled live migration: non-production restore drill, then migration 0020_ops_monitoring.sql only.
-// Reports aggregate counts and schema metadata only. Never prints learner or review rows.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -11,12 +9,10 @@ const exportFile = 'd1-export.sql';
 const migrationsDir = 'cloudflare/migrations';
 const evidenceFile = 'migration-0020-evidence.json';
 
-// Exact ordered set allowed for this governed run. Any other pending set stops the run before changes.
 const expectedPending = [
   '0020_ops_monitoring.sql',
 ];
 
-// These migrations must already be recorded live and must never be applied again.
 const requiredPreviouslyApplied = [
   '0001_init.sql',
   '0002_enrollment.sql',
@@ -105,7 +101,6 @@ function saveEvidence(): void {
   writeFileSync(evidenceFile, JSON.stringify(evidence, null, 2) + '\n');
 }
 
-// ---------- 1. Restore point and non-production restore drill ----------
 const timeTravelBefore = JSON.parse(wrangler(['d1', 'time-travel', 'info', liveDb, '--json', '--config', config])) as { bookmark?: string };
 if (!timeTravelBefore.bookmark) throw new Error('Time Travel did not return a restore point bookmark. Stop.');
 evidence.restore_point = { time_travel_available: true, captured_at: new Date().toISOString() };
@@ -152,7 +147,6 @@ if ((evidence.restore_drill as { verified?: boolean } | undefined)?.verified !==
   throw new Error('Restore drill did not verify. Stop.');
 }
 
-// ---------- 2. Pending set, previously applied rows and file checksums ----------
 const migrationListBefore = wrangler(['d1', 'migrations', 'list', liveDb, '--remote', '--config', config]);
 const pendingBefore = [...new Set(migrationListBefore.match(/\d{4}_[A-Za-z0-9_.-]+\.sql/g) ?? [])].sort();
 const appliedBefore = queryRows<{ name: string }>(liveDb, config, 'SELECT name FROM d1_migrations ORDER BY id').map((row) => row.name);
@@ -185,10 +179,8 @@ if (!timeTravelMigration.bookmark) throw new Error('No restore point before migr
 evidence.migration_restore_point = { time_travel_available: true, captured_at: new Date().toISOString() };
 saveEvidence();
 
-// ---------- 3. Apply the pending migration once ----------
 wrangler(['d1', 'migrations', 'apply', liveDb, '--remote', '--config', config, '--force']);
 
-// ---------- 4. Verify schema, tables, indexes and row counts ----------
 const appliedAfter = queryRows<{ name: string }>(liveDb, config, 'SELECT name FROM d1_migrations ORDER BY id').map((row) => row.name);
 const pendingAfter = wrangler(['d1', 'migrations', 'list', liveDb, '--remote', '--config', config]);
 const unappliedAfter = [...new Set(pendingAfter.match(/\d{4}_[A-Za-z0-9_.-]+\.sql/g) ?? [])].sort();
