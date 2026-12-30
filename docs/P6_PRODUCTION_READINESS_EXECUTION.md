@@ -361,3 +361,14 @@ Cloudflare Workers / D1 is the accepted system of record for the live platform. 
 - Cloudflare Workers/D1 remains the canonical live backend; Firebase Authentication is the identity-token provider only.
 - The Firebase/Firestore references in older documentation describe legacy/reference implementation and must not be interpreted as a second production backend.
 - The README and release tracker are being aligned to this decision. Historical content counts and deployment snapshots are not current live-state evidence.
+
+
+## 30 December 2026 — P6 draft hint-quality repair (PR #115)
+
+- PR [#115](https://github.com/somanig/adaptive-learning-platform/pull/115) was merged as `189773255d2e68edb0020114e3d75df3074d4ff8`.
+- All 150 unpublished P6 draft batches (2,400 questions) were updated with topic-specific hint ladders for the 15 topics that do not yet have released runtime content. Hint openings vary by purpose: guided practice, independent check, transfer and retention check.
+- Generated difficulty tiers are now explicitly labelled uncalibrated. Numeric scaling or arithmetic complexity is not treated as proof of learning difficulty.
+- Exact-head Cloud CI [run #52667602717](https://github.com/somanig/adaptive-learning-platform/actions/runs/52667602717) passed all checks, including browser smoke tests and Firestore rules emulator tests.
+- The change does not approve or publish any of these drafts. Independent review of mathematical correctness, syllabus fit, pedagogy, language, age appropriateness and hint safety remains required.
+- The eight existing Standard technical-preview banks remain unchanged because their source digests are tied to current review evidence. Revisions require a new review cycle.
+- Post-merge main Cloud CI and P6 runtime-generation workflows were queued at the time of this update; their final results must be verified separately.

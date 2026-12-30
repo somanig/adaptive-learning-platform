@@ -14,7 +14,7 @@
 | #113 — architecture records reconciled with ADR 0002 | Merged as `51f3c45054d480fbb8fe3280a7a5a6de778c66de` | [#52657806230](https://github.com/somanig/adaptive-learning-platform/actions/runs/52657806230) — success |
 | #92 — old P6 generator branch | Closed as superseded; not merged | Not applicable |
 
-The post-merge main Cloud CI is running against the current main HEAD. Do not treat the final main verification as complete until that run concludes successfully.
+The P6 draft-quality repair PR #115 was squash-merged as `189773255d2e68edb0020114e3d75df3074d4ff8`. Its exact-head Cloud CI run [#52667602717](https://github.com/somanig/adaptive-learning-platform/actions/runs/52667602717) completed successfully, including desktop/mobile browser smoke tests, Firestore rules emulator tests, legacy draft audit and authoring-batch validation. Post-merge main Cloud CI [#52671629246](https://github.com/somanig/adaptive-learning-platform/actions/runs/52671629246) and P6 runtime generation [#52671629248](https://github.com/somanig/adaptive-learning-platform/actions/runs/52671629248) were queued at the time of this documentation update; verify both before treating current main as fully green.
 
 ## 2. P6 source, runtime and review evidence
 
@@ -70,3 +70,12 @@ Before switching branches, commit or back up any uncommitted local work. Do not 
 ## 6. Release decision
 
 The repository has a verified source and CI baseline, but this reconciliation does **not** certify production readiness. P6 runtime coverage is 8/14 Standard and 0/9 Foundation. The 15 additional topic banks are draft-only. Live deployment parity, D1 backup/restore, pending migration, content approval, child-safety/privacy and operational evidence remain separate release gates.
+
+
+## 7. P6 draft-quality repair — PR #115
+
+- PR [#115 — improve P6 draft hint quality](https://github.com/somanig/adaptive-learning-platform/pull/115) was squash-merged to main as `189773255d2e68edb0020114e3d75df3074d4ff8`.
+- Exact-head Cloud CI [run #52667602717](https://github.com/somanig/adaptive-learning-platform/actions/runs/52667602717) passed, including typecheck, application verification, production build, TypeScript suites, Cloudflare Worker bundle validation, desktop/mobile Playwright smoke tests, Firestore rules emulator tests, legacy P6 draft audit and question-authoring validation.
+- All 150 unpublished P6 draft files (2,400 questions) now use topic-specific hint ladders and purpose-sensitive opening guidance. Draft difficulty notes explicitly state that generated numeric tiers are uncalibrated.
+- The changes remain draft-only. No review-manifest entries were created, no topic was released, and runtime coverage was not expanded by this content repair.
+- The eight existing Standard technical-preview topic banks were not edited because their content is digest-bound to existing review evidence. Any wording change to those banks requires a separate content revision and fresh independent review.
