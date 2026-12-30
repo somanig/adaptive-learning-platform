@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { createClient } from '@libsql/client';
 import { createDatabase, type Database } from '../cloudflare/database';
 import { applyTursoMigrations } from './tursoMigrations';
@@ -67,6 +68,20 @@ function topoSort(tables: { name: string; sql: string }[]): string[] {
   return result;
 }
 
+/** Every CREATE TRIGGER statement in the migration files, deduplicated by trigger name. */
+function migrationTriggers(migrationsDir: string): { name: string; sql: string }[] {
+  const seen = new Map<string, string>();
+  for (const file of readdirSync(migrationsDir).filter((name) => name.endsWith('.sql')).sort()) {
+    const sql = readFileSync(join(migrationsDir, file), 'utf8');
+    for (const match of sql.matchAll(/CREATE\s+TRIGGER[\s\S]*?END;/gi)) {
+      const statement = match[0].trim();
+      const name = /CREATE\s+TRIGGER(?:\s+IF\s+NOT\s+EXISTS)?\s+[\"'`]?([A-Za-z_][A-Za-z0-9_]*)/i.exec(statement)?.[1];
+      if (name) seen.set(name, statement);
+    }
+  }
+  return [...seen.entries()].map(([name, sql]) => ({ name, sql }));
+}
+
 async function main(): Promise<void> {
   const tursoUrl = process.env.TURSO_DATABASE_URL?.trim();
   const tursoToken = process.env.TURSO_AUTH_TOKEN?.trim();
@@ -78,15 +93,20 @@ async function main(): Promise<void> {
   console.log('Migrations applied:', migrationResult.applied.length, 'skipped:', migrationResult.skipped.length);
 
   const d1Tables = queryD1<{ name: string; sql: string }>(
-    "SELECT name, sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name <> 'd1_migrations' ORDER BY name",
+    "SELECT name, sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '\\_cf\\_%' ESCAPE '\\' AND name <> 'd1_migrations' ORDER BY name",
   );
   if (!d1Tables.length) throw new Error('No tables found in live D1. Stop.');
 
-  const triggers = await db.prepare("SELECT name, sql FROM sqlite_master WHERE type='trigger'").all<{ name: string; sql: string }>();
-  for (const trigger of triggers.results) {
+  const existingTriggers = await db.prepare("SELECT name, sql FROM sqlite_master WHERE type='trigger'").all<{ name: string; sql: string }>();
+  for (const trigger of existingTriggers.results) {
     if (!validIdentifier(trigger.name)) throw new Error(`Unsafe trigger name: ${trigger.name}`);
     await db.prepare(`DROP TRIGGER IF EXISTS ${quoteIdentifier(trigger.name)}`).run();
   }
+  // Triggers are recreated from the migration files, so a rerun after a partial
+  // copy still restores every trigger even when Turso was left without them.
+  const migrationList = migrationTriggers(migrationsDir);
+  const fromMigrations = new Set(migrationList.map((trigger) => trigger.name));
+  const triggers = [...migrationList, ...existingTriggers.results.filter((trigger) => !fromMigrations.has(trigger.name))];
 
   const ordered = topoSort(d1Tables);
 
@@ -140,7 +160,7 @@ async function main(): Promise<void> {
     throw new Error(`Foreign key check failed: ${JSON.stringify(fkProblems.results)}`);
   }
 
-  for (const trigger of triggers.results) {
+  for (const trigger of triggers) {
     if (!trigger.sql) continue;
     if (!db.exec) throw new Error('Database layer cannot recreate triggers.');
     await db.exec(trigger.sql);
@@ -159,7 +179,7 @@ async function main(): Promise<void> {
     tables: counts.map((item) => ({ table: item.table, rows: item.d1 })),
     migrations_applied: migrationResult.applied,
     migrations_skipped: migrationResult.skipped,
-    triggers_recreated: triggers.results.length,
+    triggers_recreated: triggers.length,
     finished_at: new Date().toISOString(),
   };
   writeFileSync(evidenceFile, JSON.stringify(evidence, null, 2) + '\n');
