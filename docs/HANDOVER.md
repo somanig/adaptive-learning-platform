@@ -61,6 +61,8 @@ Common commands:
 |---|---|
 | `bun run dev` | Start the local Node development server on port 3000 |
 | `bun run lint` | TypeScript typecheck |
+| `bun run typecheck` | TypeScript typecheck (same compiler check as lint) |
+| `bun run verify:fast` | Fast local check: lint, typecheck and unit tests only |
 | `bun run test` | Application verification suite |
 | `bun run build` | Build the browser app and Node server |
 | `bun run cf:build` | Build the Cloudflare Worker bundle |
@@ -155,8 +157,8 @@ Known reconciliation item: `0003_admin_profile.sql` is recorded in live `d1_migr
 
 Production deploy is manual only. There is no push trigger.
 
-1. Merge your pull request to `main` only after the required check `Typecheck, verification, browser smoke tests and production build` passes on the exact head commit.
-2. Wait for Cloud CI on the merged `main` commit to pass.
+1. Merge your pull request to `main` only after the required check `CI gate` passes on the exact head commit. The gate runs only the tier job that the change needs; see [Development process and checks](DEVELOPMENT_PROCESS.md).
+2. Wait for Cloud CI on the merged `main` commit to pass. Pushes to `main` always run the full checks.
 3. Dispatch `.github/workflows/cloudflare-deploy.yml` on `main` with an `approval_reference` input. Example: `owner-approved-go-live-2026-12-30`.
 4. The GitHub Environment `production` holds the run for owner approval. Only the repository owner can approve it.
 5. After approval, the workflow checks that Cloud CI passed on the exact checked-out commit.
@@ -222,7 +224,7 @@ Runbook: `docs/CONTENT_REVIEW_AND_RELEASE.md`.
 - D1 maintenance: restore drill, ordered migration workflow, checksums and aggregate verification evidence.
 - Guardian and consent layer: guardian role, child profiles, consent records, withdrawal, scoped JSON export and deletion with content-free audit (`docs/GUARDIAN_CONSENT_EXPORT_DELETION.md`).
 - Content review and release tooling: per-question sign-offs, release gate, batch release/withdraw and audit (`docs/CONTENT_REVIEW_AND_RELEASE.md`).
-- Branch protection and required Cloud CI check on `main`.
+- Branch protection and the required `CI gate` check on `main`.
 - Guardian, consent, review and release automated tests with synthetic data.
 
 ## 12. What is still open
@@ -237,13 +239,19 @@ Runbook: `docs/CONTENT_REVIEW_AND_RELEASE.md`.
 - Owner decision: how should existing student accounts be linked to a guardian?
 - Real learner onboarding stays blocked until the open items and remaining production gates are closed. Use synthetic data only.
 
-## 13. Rules to keep
+## 13. Development process and checks
+
+Cloud CI uses risk-based tiers: docs only, small code, normal code and risky. The tier is picked from the changed paths. Read [Development process and checks](DEVELOPMENT_PROCESS.md) for the tier rules, the risky path list, the local `bun run verify:fast` command and the measured run times.
+
+The required status check on `main` is `CI gate`. It passes only when the required job for the selected tier passes. Typecheck and unit tests run for every code change. Risky changes, including migrations, sign-in and auth, deployment workflows, Worker API surface and dependencies, always run the full existing job with browser smoke tests.
+
+## 14. Rules to keep
 
 - Use synthetic data only. Never query or print learner rows in reports or logs.
 - No fake reviewer sign-offs and no fake releases.
 - Every change goes through a pull request.
-- The required check `Typecheck, verification, browser smoke tests and production build` must be green on the exact head commit before merge.
-- Never weaken a check in `scripts/`.
+- The required check `CI gate` must be green on the exact head commit before merge. Risky changes must still pass the full job.
+- Never weaken a check in `scripts/` or remove a test to make CI faster.
 - Do not touch the `Resume` repository.
 - Do not commit secrets or secret values.
 - Never re-apply an already applied migration. Never run migrations by hand.

@@ -1,10 +1,10 @@
 # GitHub branch protection and production environment guide
 
 This document lists the repository settings that only the repository owner can set.
-A file in the repository cannot enforce them. The current state is **not verified**:
-the rulesets API returned an empty list, and reading classic branch protection failed
-with HTTP 403 for the connected integration. Do not treat `main` as protected until
-the owner confirms these settings in the GitHub repository.
+A file in the repository cannot enforce them. On 30 December 2026 the active repository
+ruleset `Protect main` requires the status check `CI gate`, blocks branch deletion and
+blocks force pushes. Read [Development process and checks](DEVELOPMENT_PROCESS.md) for
+how the tiered Cloud CI jobs work and why `CI gate` is the required check.
 
 ## 1. Ruleset for `main`
 
@@ -12,7 +12,7 @@ A reference ruleset is in [`.github/rulesets/main-branch-protection.json`](../.g
 It sets these rules for `refs/heads/main`:
 
 - require a pull request before merging, with one approval and conversation resolution;
-- require the Cloud CI status check `Typecheck, verification, browser smoke tests and production build`, and require the branch to be up to date with `main`;
+- require the Cloud CI status check `CI gate`, and require the branch to be up to date with `main`;
 - block force-pushes (`non_fast_forward`);
 - block branch deletion.
 
@@ -21,14 +21,13 @@ It sets these rules for `refs/heads/main`:
 1. Open **Settings → Rules → Rulesets → New ruleset → Import a ruleset**.
 2. Select `.github/rulesets/main-branch-protection.json`.
 3. Set the enforcement status to **Active**, then create the ruleset.
-4. Open a test pull request and confirm that a failing or missing Cloud CI check blocks merging.
+4. Open a test pull request and confirm that a failing or missing `CI gate` check blocks merging.
 
 If the repository does not show **Import a ruleset**, create the ruleset manually with
 the same rules: **New branch ruleset**, target `main`, and add **Restrict deletions**,
 **Block force pushes**, **Require a pull request before merging** (require approvals,
 dismiss stale approvals, require conversation resolution) and **Require status checks
-to pass** (add `Typecheck, verification, browser smoke tests and production build`
-and set **Require branches to be up to date**).
+to pass** (add `CI gate` and set **Require branches to be up to date**).
 
 ### Option B — GitHub API
 

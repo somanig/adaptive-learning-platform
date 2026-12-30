@@ -54,6 +54,7 @@ Local Cloudflare inspection needs the ignored `wrangler.local.jsonc` plus Cloudf
 | `bun run build` | Build browser assets and Node server |
 | `bun run start` | Run the built server |
 | `bun run lint` | TypeScript typecheck |
+| `bun run verify:fast` | Fast local check: lint, typecheck and unit tests (see [Development process and checks](docs/DEVELOPMENT_PROCESS.md)) |
 | `bun run test` | Application verification suite |
 | `bun run question-bank:validate-drafts` | Validate P5/P6-scope draft files |
 | `bun run question-bank:validate-all-drafts` | Strict all-scope validation |
