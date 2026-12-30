@@ -15,8 +15,147 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  classify:
+    name: Classify change tier
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      tier: ${{ steps.classify.outputs.tier }}
+      changed_files: ${{ steps.classify.outputs.changed_files }}
+      reason: ${{ steps.classify.outputs.reason }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Make base commit available
+        if: ${{ github.event_name == 'pull_request' }}
+        run: git fetch --no-tags origin "${{ github.event.pull_request.base.sha }}"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Classify changed paths
+        id: classify
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/classifyCiChange.mjs
+
+  docs:
+    name: Docs checks
+    needs: classify
+    if: ${{ needs.classify.outputs.tier == 'docs' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Make base commit available
+        run: git fetch --no-tags origin "${{ github.event.pull_request.base.sha }}"
+
+      - name: Check Markdown links in changed files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/verifyDocsLinks.mjs "$BASE_SHA" "$HEAD_SHA"
+
+  fast:
+    name: Small change checks
+    needs: classify
+    if: ${{ needs.classify.outputs.tier == 'small' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Cache Bun dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-deps-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            bun-deps-${{ runner.os }}-
+
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Run lint, typecheck and unit tests
+        run: bun run verify:fast
+
+  normal:
+    name: Normal change checks
+    needs: classify
+    if: ${{ needs.classify.outputs.tier == 'normal' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Cache Bun dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-deps-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            bun-deps-${{ runner.os }}-
+
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Run lint, typecheck and unit tests
+        run: bun run verify:fast
+
+      - name: Build frontend and server
+        env:
+          VITE_APP_ENV: staging
+          VITE_FIREBASE_API_KEY: ci-public-placeholder-key
+          VITE_FIREBASE_AUTH_DOMAIN: adaptive-learning-ci.firebaseapp.com
+          VITE_FIREBASE_PROJECT_ID: adaptive-learning-ci
+          VITE_FIREBASE_APP_ID: 1:000000000000:web:ci
+          VITE_FIREBASE_STORAGE_BUCKET: adaptive-learning-ci.appspot.com
+          VITE_FIREBASE_MESSAGING_SENDER_ID: '000000000000'
+          VITE_FIRESTORE_DATABASE_ID: ci-test-db
+          VITE_E2E_ALLOW_ANONYMOUS_EVALUATION: 'true'
+        run: bun run build
+
+      - name: Run built-bundle security tests
+        run: bunx tsx --test tests/phase21SecurityIsolation.test.ts tests/p6ProductionReadiness.test.ts
+
+  # Existing full checks. Runs for risky pull requests, pushes to main and manual runs.
   validate:
     name: Typecheck, verification, browser smoke tests and production build
+    needs: classify
+    if: ${{ needs.classify.outputs.tier == 'risky' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -93,7 +232,6 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-
       - name: Set up Java for Firestore Emulator
         uses: actions/setup-java@v5
         with:
@@ -111,3 +249,50 @@ jobs:
 
       - name: Validate question authoring draft batches
         run: bun run question-bank:validate-drafts
+
+  # One stable check for branch protection. It passes only when the required
+  # job for the selected tier passed.
+  gate:
+    name: CI gate
+    needs: [classify, docs, fast, normal, validate]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check required result for tier
+        env:
+          TIER: ${{ needs.classify.outputs.tier }}
+          DOCS_RESULT: ${{ needs.docs.result }}
+          FAST_RESULT: ${{ needs.fast.result }}
+          NORMAL_RESULT: ${{ needs.normal.result }}
+          VALIDATE_RESULT: ${{ needs.validate.result }}
+        run: |
+          set -euo pipefail
+          case "${TIER}" in
+            docs)
+              REQUIRED_RESULT="${DOCS_RESULT}"
+              REQUIRED_JOB="docs"
+              ;;
+            small)
+              REQUIRED_RESULT="${FAST_RESULT}"
+              REQUIRED_JOB="fast"
+              ;;
+            normal)
+              REQUIRED_RESULT="${NORMAL_RESULT}"
+              REQUIRED_JOB="normal"
+              ;;
+            risky)
+              REQUIRED_RESULT="${VALIDATE_RESULT}"
+              REQUIRED_JOB="validate"
+              ;;
+            *)
+              echo "Unknown or missing change tier: '${TIER}'" >&2
+              exit 1
+              ;;
+          esac
+          echo "Change tier: ${TIER}"
+          echo "Required job: ${REQUIRED_JOB} (${REQUIRED_RESULT})"
+          if [ "${REQUIRED_RESULT}" != "success" ]; then
+            echo "Required CI job did not pass for tier ${TIER}." >&2
+            exit 1
+          fi
