@@ -32,7 +32,7 @@ Do not describe P6 as production-ready until every P0 gate has implementation ev
 
 - The former runtime rule required 20 questions for each of four purposes at each of ten internal difficulty levels: 800 questions per topic. This contradicted the product-owner target of 10–20 total questions per topic per level.
 - The corrected runtime target for these authoring batches is 16 questions per topic per internal difficulty level: 4 guided practice, 4 independent check, 4 transfer and 4 retention check.
-- The source authoring batches contain 4 authored drafts per purpose and level. The generator validates and retains all 16 per topic/level; no sampling or synthetic duplication is used.
+- New source batches contain 4 authored drafts per purpose and level; legacy batches contain 20. The generator normalizes both to 4 per purpose and retains 16 per topic/level. Legacy batches select four evenly spaced candidates per purpose; no synthetic duplication is used.
 - The runtime artifact target for the eight currently generated Standard topics is 1,280 questions (160 per topic). This does not imply curriculum or mathematics review approval; all candidate drafts remain subject to the existing human-review gates.
 
 ## Release classification
