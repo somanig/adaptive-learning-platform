@@ -417,3 +417,22 @@ The strict all-scope validator was separately executed on the same 240-file / 19
 The large P6 public and confidential question banks are now server-only JSON (`server/data/generatedP6QuestionBank.public.json`, 16,953,535 bytes; `server/data/generatedP6QuestionBank.private.json`, 18,544,901 bytes). The browser bundle no longer imports the 18 MB question-bank TypeScript monolith. Standard `dev`, `build`, `lint` and `test` commands no longer regenerate P6 data; generation is explicit and the runtime artifacts are refreshed by the dedicated workflow. The latest measured browser JavaScript is 1,690.86 kB (422.68 kB gzip), versus the prior 18,643.40 kB (1,050.42 kB gzip).
 
 Remaining release blockers include P1 source-level duplicate repair and all-scope validation, reconciliation of the missing canonical AI Studio corpus/publisher, field-by-field legacy P6 comparison, missing P2-P4/P5 Foundation coverage, isolated staging Firebase Admin credentials and role provisioning, verified guardian/learner ownership, consent/privacy and retention/deletion controls, backup/restore, incident response, monitoring/cost ceilings, and independent child-safety review. No live Firestore writes, rules deployments or production hosting deployments were performed.
+
+
+## 30 December 2026 — current release decision and evidence
+
+This is the latest release decision and supersedes earlier “current” figures above. Historical records remain for audit history.
+
+**Decision: NO-GO for real learner data, student onboarding, unsupervised child testing or public launch.**
+
+Verified:
+- Main `05821c90e6bdd69a3272fa227306714aca0af9e6`; main Cloud CI [#52675620356](https://github.com/somanig/adaptive-learning-platform/actions/runs/52675620356) passed all configured checks.
+- Desktop/mobile Playwright and Firestore rules emulator tests passed in that run.
+- P6 generator emits 1,600 runtime records across 8 topics, 16–20 per internal level. This is not full 23-topic coverage and not human approval.
+- Draft validator passed 230 files / 8,800 P5–P6 draft questions.
+- Live Cloudflare D1: 23 topic records, zero released topics, 8,800 declared questions. No student content is released from D1.
+- Time Travel information is available, but a backup/restore drill is not complete.
+- The public repository contains canonical answer/evaluator content in tracked source/draft artifacts; private content isolation is a mandatory blocker.
+- No governed Cloudflare deployment workflow exists. No production deployment or D1 migration has been performed.
+
+Still required: private question-bank storage and history cleanup; guardian identity/ownership and consent; role provisioning; retention/deletion; safe D1 backup and restore; migration rehearsal and schema compatibility; account-wide rate-limit namespace verification; staging deployment and version provenance; monitoring, rollback and incident response; accessibility and independent child-safety/content review. Use synthetic fixtures only until every gate has evidence.
