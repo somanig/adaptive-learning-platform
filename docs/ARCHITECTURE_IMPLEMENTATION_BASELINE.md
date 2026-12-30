@@ -1,14 +1,26 @@
 # Architecture Implementation Baseline and Reconciliation
 
 **Date:** 28 December 2026  
-**Status:** Implementation baseline and decision register — not a replacement for approved WS01  
-**Related documents:** WS01 Product Architecture & Technology Decisions; Master Development Roadmap v1.4; Product Improvement Roadmap v1.1
+**Status:** Historical implementation snapshot (28 December 2026); superseded for the live platform and forward P6 development by ADR 0002, accepted 30 December 2026.  
+**Current controlling document:** [ADR 0002 — Cloudflare Workers / D1 as canonical live backend](ADR-0002-cloudflare-workers-d1-canonical-live-backend.md).  
+**Related documents:** WS01 Product Architecture & Technology Decisions; Master Development Roadmap; P6 Production Readiness Execution.
+
+## Current architecture authority — 30 December 2026
+
+**Read this before the historical sections below.** The implementation facts and decisions in sections 2–9 were captured on 28–29 December and are retained for audit history; they are not the current backend decision.
+
+- **Canonical live backend:** Cloudflare Workers / D1, as accepted in ADR 0002.
+- **Identity:** Firebase Authentication may remain the identity-token provider used by the Worker. It does not make Firestore a production content or learner-state store.
+- **System of record:** D1 for application roles, enrolment, questions, reviews, releases, attempts and progress.
+- **Legacy/reference code:** Firebase/Firestore and Express paths may remain temporarily for compatibility and test coverage, but are not a parallel production backend for forward P6 development.
+- **Deployment boundary:** an existing Worker and non-empty D1 database were observed in a read-only inspection. Exact parity with current main was not established. Do not apply pending migration 0003 or deploy dependent code until a recoverable backup and restore path are verified.
+- **Release boundary:** a successful build or emulator test is not production approval. Privacy, child safeguarding, guardian access, independent content review, backups, monitoring and operational gates remain mandatory.
 
 ## 1. Purpose
 
-This document records what the repository currently implements, distinguishes it from the earlier WS01 architecture baseline, and lists decisions that must be formally resolved before production. It prevents the team from accidentally reverting working code to an older proposal or treating an implementation choice as an approved production architecture.
+This historical record distinguishes the original WS01 proposal and the temporary Firebase/Express alpha implementation from the current Cloudflare Workers / D1 architecture. Use ADR 0002 for current decisions; do not use the dated historical sections below to select or change the live backend.
 
-## 2. Current implementation facts
+## 2. Implementation facts recorded 28 December 2026 (historical)
 
 | Layer | Observed implementation | Confidence / boundary |
 |---|---|---|
@@ -31,7 +43,7 @@ That baseline remains part of the decision history. The active repository has si
 
 This is not evidence that the original WS01 approval has been formally superseded. A versioned WS01 decision/addendum and cross-workspace impact review are still required before a production architecture is approved.
 
-## 4. Current working architecture
+## 4. Historical Firebase/Express working architecture for the source-only alpha
 
 For synthetic-data product development only:
 
@@ -45,7 +57,7 @@ For synthetic-data product development only:
 
 Do not introduce Supabase or Cloudflare service dependencies simply to match the older WS01 baseline. Equally, do not treat the current Firebase integration as production-ready or assume a final hosting/API runtime.
 
-## 5. Decisions still open
+## 5. Decisions recorded as open on 28 December 2026 (historical)
 
 | Decision | Current position | Required resolution |
 |---|---|---|
@@ -77,9 +89,9 @@ The following are release blockers for real learner data:
 - Firebase read-only connectivity was previously exercised, but this is not a live persistence/security certification.
 - No production hosting, production Firestore rules deployment, live migration, paid service or real learner-data use is authorised by this document.
 
-## 8. Architecture decision gate
+## 8. Historical architecture decision gate
 
-Before any pilot or production work, Workspace 01 must issue a versioned architecture decision/addendum that:
+This gate was superseded by ADR 0002 on 30 December 2026. The current live-platform architecture decision is already recorded. The remaining work is implementation parity and evidence, not a new choice between Firebase and Cloudflare. The historical gate originally required Workspace 01 to issue a versioned architecture decision/addendum that:
 
 - confirms or replaces the current working Firebase direction;
 - selects the API/server runtime and hosting;
@@ -88,7 +100,7 @@ Before any pilot or production work, Workspace 01 must issue a versioned archite
 - records the operational cost model and security controls;
 - maps impacts to WS05, WS08, WS09 and WS10.
 
-Until that decision is complete, the working architecture is suitable only for continued synthetic-data development and test validation.
+That historical statement is superseded. Current release status and outstanding Cloudflare/D1 verification gates are tracked in ADR 0002 and P6 Production Readiness Execution.
 
 ## 9. GitHub implementation checkpoint — 28 December 2026
 
