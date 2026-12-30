@@ -1,0 +1,900 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "p6f-volume_l8",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-29",
+  "target": {
+    "microTopicId": "sg-math-p6f-volume",
+    "internalDifficultyLevel": 8,
+    "studentFacingDifficulty": "Expert",
+    "questionsPerPurpose": 4,
+    "totalQuestions": 16,
+    "purposeCounts": {
+      "guided_practice": 4,
+      "independent_check": 4,
+      "transfer": 4,
+      "retention_check": 4
+    }
+  },
+  "researchBasis": {
+    "official": "P6 Foundation Volume 2.1–2.3, p.49",
+    "researchUse": "Original draft mapped to the official topic catalogue. Independent review required."
+  },
+  "subtopicCoverage": [
+    {
+      "outcome": "Calculate cube and cuboid volume"
+    },
+    {
+      "outcome": "Find liquid volume in rectangular tanks"
+    },
+    {
+      "outcome": "Relate litres or millilitres to cm³"
+    }
+  ],
+  "questions": [
+    {
+      "microTopicId": "sg-math-p6f-volume",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Volume, liquid capacity and cubic-centimetre relationships",
+      "officialTopicId": "moe25_p6f_av_2",
+      "officialSyllabusRef": "P6 Foundation Volume 2.1–2.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_volume_l08_0_0",
+      "variantFamilyId": "vf_p6f_volume_skill_0",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A cuboid measures 115 cm by 5 cm by 4 cm. Find its volume in cm³.",
+      "options": [],
+      "answer": "2300",
+      "workedSolution": "Volume = length × width × height = 2300 cm³.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use cubic units for volume and the capacity relationship for liquids.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2300",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-volume",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Volume, liquid capacity and cubic-centimetre relationships",
+      "officialTopicId": "moe25_p6f_av_2",
+      "officialSyllabusRef": "P6 Foundation Volume 2.1–2.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_volume_l08_0_1",
+      "variantFamilyId": "vf_p6f_volume_skill_1",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A cube has edge length 116 cm. Find its volume in cm³.",
+      "options": [],
+      "answer": "1560896",
+      "workedSolution": "Multiply the edge length by itself three times.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use cubic units for volume and the capacity relationship for liquids.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "1560896",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-volume",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Volume, liquid capacity and cubic-centimetre relationships",
+      "officialTopicId": "moe25_p6f_av_2",
+      "officialSyllabusRef": "P6 Foundation Volume 2.1–2.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_volume_l08_0_2",
+      "variantFamilyId": "vf_p6f_volume_skill_2",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A rectangular tank has base 117 cm by 10 cm and water depth 5 cm. Find the water volume in mL.",
+      "options": [],
+      "answer": "5850",
+      "workedSolution": "The volume in cm³ equals the number of millilitres.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use cubic units for volume and the capacity relationship for liquids.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5850",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-volume",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Volume, liquid capacity and cubic-centimetre relationships",
+      "officialTopicId": "moe25_p6f_av_2",
+      "officialSyllabusRef": "P6 Foundation Volume 2.1–2.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_volume_l08_0_3",
+      "variantFamilyId": "vf_p6f_volume_skill_3",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A container holds 118 litres. How many cm³ is that?",
+      "options": [],
+      "answer": "118000",
+      "workedSolution": "One litre is 1000 cm³, so multiply by 1000.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use cubic units for volume and the capacity relationship for liquids.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "118000",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-volume",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Volume, liquid capacity and cubic-centimetre relationships",
+      "officialTopicId": "moe25_p6f_av_2",
+      "officialSyllabusRef": "P6 Foundation Volume 2.1–2.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_volume_l08_1_0",
+      "variantFamilyId": "vf_p6f_volume_skill_0",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A cuboid measures 119 cm by 5 cm by 4 cm. Find its volume in cm³.",
+      "options": [],
+      "answer": "2380",
+      "workedSolution": "Volume = length × width × height = 2380 cm³.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use cubic units for volume and the capacity relationship for liquids.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2380",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-volume",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Volume, liquid capacity and cubic-centimetre relationships",
+      "officialTopicId": "moe25_p6f_av_2",
+      "officialSyllabusRef": "P6 Foundation Volume 2.1–2.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_volume_l08_1_1",
+      "variantFamilyId": "vf_p6f_volume_skill_1",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A cube has edge length 120 cm. Find its volume in cm³.",
+      "options": [],
+      "answer": "1728000",
+      "workedSolution": "Multiply the edge length by itself three times.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use cubic units for volume and the capacity relationship for liquids.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "1728000",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-volume",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Volume, liquid capacity and cubic-centimetre relationships",
+      "officialTopicId": "moe25_p6f_av_2",
+      "officialSyllabusRef": "P6 Foundation Volume 2.1–2.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_volume_l08_1_2",
+      "variantFamilyId": "vf_p6f_volume_skill_2",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A rectangular tank has base 121 cm by 10 cm and water depth 5 cm. Find the water volume in mL.",
+      "options": [],
+      "answer": "6050",
+      "workedSolution": "The volume in cm³ equals the number of millilitres.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use cubic units for volume and the capacity relationship for liquids.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6050",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-volume",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Volume, liquid capacity and cubic-centimetre relationships",
+      "officialTopicId": "moe25_p6f_av_2",
+      "officialSyllabusRef": "P6 Foundation Volume 2.1–2.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_volume_l08_1_3",
+      "variantFamilyId": "vf_p6f_volume_skill_3",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A container holds 122 litres. How many cm³ is that?",
+      "options": [],
+      "answer": "122000",
+      "workedSolution": "One litre is 1000 cm³, so multiply by 1000.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use cubic units for volume and the capacity relationship for liquids.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "122000",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-volume",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Volume, liquid capacity and cubic-centimetre relationships",
+      "officialTopicId": "moe25_p6f_av_2",
+      "officialSyllabusRef": "P6 Foundation Volume 2.1–2.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_volume_l08_2_0",
+      "variantFamilyId": "vf_p6f_volume_skill_0",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A cuboid measures 123 cm by 5 cm by 4 cm. Find its volume in cm³.",
+      "options": [],
+      "answer": "2460",
+      "workedSolution": "Volume = length × width × height = 2460 cm³.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use cubic units for volume and the capacity relationship for liquids.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2460",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-volume",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Volume, liquid capacity and cubic-centimetre relationships",
+      "officialTopicId": "moe25_p6f_av_2",
+      "officialSyllabusRef": "P6 Foundation Volume 2.1–2.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_volume_l08_2_1",
+      "variantFamilyId": "vf_p6f_volume_skill_1",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A cube has edge length 124 cm. Find its volume in cm³.",
+      "options": [],
+      "answer": "1906624",
+      "workedSolution": "Multiply the edge length by itself three times.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use cubic units for volume and the capacity relationship for liquids.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "1906624",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-volume",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Volume, liquid capacity and cubic-centimetre relationships",
+      "officialTopicId": "moe25_p6f_av_2",
+      "officialSyllabusRef": "P6 Foundation Volume 2.1–2.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_volume_l08_2_2",
+      "variantFamilyId": "vf_p6f_volume_skill_2",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A rectangular tank has base 125 cm by 10 cm and water depth 5 cm. Find the water volume in mL.",
+      "options": [],
+      "answer": "6250",
+      "workedSolution": "The volume in cm³ equals the number of millilitres.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use cubic units for volume and the capacity relationship for liquids.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6250",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-volume",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Volume, liquid capacity and cubic-centimetre relationships",
+      "officialTopicId": "moe25_p6f_av_2",
+      "officialSyllabusRef": "P6 Foundation Volume 2.1–2.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_volume_l08_2_3",
+      "variantFamilyId": "vf_p6f_volume_skill_3",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A container holds 126 litres. How many cm³ is that?",
+      "options": [],
+      "answer": "126000",
+      "workedSolution": "One litre is 1000 cm³, so multiply by 1000.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use cubic units for volume and the capacity relationship for liquids.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "126000",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-volume",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Volume, liquid capacity and cubic-centimetre relationships",
+      "officialTopicId": "moe25_p6f_av_2",
+      "officialSyllabusRef": "P6 Foundation Volume 2.1–2.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_volume_l08_3_0",
+      "variantFamilyId": "vf_p6f_volume_skill_0",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A cuboid measures 127 cm by 5 cm by 4 cm. Find its volume in cm³.",
+      "options": [],
+      "answer": "2540",
+      "workedSolution": "Volume = length × width × height = 2540 cm³.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use cubic units for volume and the capacity relationship for liquids.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2540",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-volume",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Volume, liquid capacity and cubic-centimetre relationships",
+      "officialTopicId": "moe25_p6f_av_2",
+      "officialSyllabusRef": "P6 Foundation Volume 2.1–2.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_volume_l08_3_1",
+      "variantFamilyId": "vf_p6f_volume_skill_1",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A cube has edge length 128 cm. Find its volume in cm³.",
+      "options": [],
+      "answer": "2097152",
+      "workedSolution": "Multiply the edge length by itself three times.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use cubic units for volume and the capacity relationship for liquids.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2097152",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-volume",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Volume, liquid capacity and cubic-centimetre relationships",
+      "officialTopicId": "moe25_p6f_av_2",
+      "officialSyllabusRef": "P6 Foundation Volume 2.1–2.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_volume_l08_3_2",
+      "variantFamilyId": "vf_p6f_volume_skill_2",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A rectangular tank has base 129 cm by 10 cm and water depth 5 cm. Find the water volume in mL.",
+      "options": [],
+      "answer": "6450",
+      "workedSolution": "The volume in cm³ equals the number of millilitres.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use cubic units for volume and the capacity relationship for liquids.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "6450",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-volume",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Volume, liquid capacity and cubic-centimetre relationships",
+      "officialTopicId": "moe25_p6f_av_2",
+      "officialSyllabusRef": "P6 Foundation Volume 2.1–2.3, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_volume_l08_3_3",
+      "variantFamilyId": "vf_p6f_volume_skill_3",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A container holds 130 litres. How many cm³ is that?",
+      "options": [],
+      "answer": "130000",
+      "workedSolution": "One litre is 1000 cm³, so multiply by 1000.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Use cubic units for volume and the capacity relationship for liquids.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "130000",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}

@@ -1,0 +1,900 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "p6-composite-circle_l8",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-29",
+  "target": {
+    "microTopicId": "sg-math-p6-composite-circle",
+    "internalDifficultyLevel": 8,
+    "studentFacingDifficulty": "Expert",
+    "questionsPerPurpose": 4,
+    "totalQuestions": 16,
+    "purposeCounts": {
+      "guided_practice": 4,
+      "independent_check": 4,
+      "transfer": 4,
+      "retention_check": 4
+    }
+  },
+  "researchBasis": {
+    "official": "P6 Standard Area and Circumference 1.2–1.3, p.44",
+    "researchUse": "Original draft mapped to the official topic catalogue. Independent review required."
+  },
+  "subtopicCoverage": [
+    {
+      "outcome": "Find semicircle and quarter-circle measures"
+    },
+    {
+      "outcome": "Combine circle parts with rectangles, squares and triangles"
+    },
+    {
+      "outcome": "Separate boundary length from area"
+    }
+  ],
+  "questions": [
+    {
+      "microTopicId": "sg-math-p6-composite-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Perimeter and area of semicircles, quarter circles and composite figures",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.2–1.3, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_circle_l08_0_0",
+      "variantFamilyId": "vf_p6_composite_circle_skill_0",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A semicircle has radius 1596 cm. Using π = 22/7, find its area in cm².",
+      "options": [],
+      "answer": "4002768",
+      "workedSolution": "Area = 1/2 × 22/7 × 1596² = 4002768 cm².",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the circular parts and distinguish area from the outside boundary.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4002768",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Perimeter and area of semicircles, quarter circles and composite figures",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.2–1.3, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_circle_l08_0_1",
+      "variantFamilyId": "vf_p6_composite_circle_skill_1",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A quarter-circle garden has radius 1610 m. Using π = 22/7, find its area in m².",
+      "options": [],
+      "answer": "2036650",
+      "workedSolution": "Area = 1/4 × 22/7 × 1610² = 2036650 m².",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the circular parts and distinguish area from the outside boundary.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2036650",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Perimeter and area of semicircles, quarter circles and composite figures",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.2–1.3, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_circle_l08_0_2",
+      "variantFamilyId": "vf_p6_composite_circle_skill_2",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Find the full perimeter in cm of a semicircle of radius 1624 cm, using π = 22/7.",
+      "options": [],
+      "answer": "8352",
+      "workedSolution": "Add the semicircular arc and diameter: 22/7 × 1624 + 3248.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the circular parts and distinguish area from the outside boundary.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "8352",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Perimeter and area of semicircles, quarter circles and composite figures",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.2–1.3, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_circle_l08_0_3",
+      "variantFamilyId": "vf_p6_composite_circle_skill_3",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A rectangle 1642 cm by 1638 cm has a semicircle attached outside along its 1638 cm side. Find the total area in cm² using π = 22/7.",
+      "options": [],
+      "answer": "3743649",
+      "workedSolution": "The shared side is the diameter, so the semicircle radius is 819 cm. Add the rectangle and semicircle areas.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the circular parts and distinguish area from the outside boundary.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3743649",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Perimeter and area of semicircles, quarter circles and composite figures",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.2–1.3, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_circle_l08_1_0",
+      "variantFamilyId": "vf_p6_composite_circle_skill_0",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A semicircle has radius 1652 cm. Using π = 22/7, find its area in cm².",
+      "options": [],
+      "answer": "4288592",
+      "workedSolution": "Area = 1/2 × 22/7 × 1652² = 4288592 cm².",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the circular parts and distinguish area from the outside boundary.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4288592",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Perimeter and area of semicircles, quarter circles and composite figures",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.2–1.3, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_circle_l08_1_1",
+      "variantFamilyId": "vf_p6_composite_circle_skill_1",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A quarter-circle garden has radius 1666 m. Using π = 22/7, find its area in m².",
+      "options": [],
+      "answer": "2180794",
+      "workedSolution": "Area = 1/4 × 22/7 × 1666² = 2180794 m².",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the circular parts and distinguish area from the outside boundary.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2180794",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Perimeter and area of semicircles, quarter circles and composite figures",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.2–1.3, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_circle_l08_1_2",
+      "variantFamilyId": "vf_p6_composite_circle_skill_2",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Find the full perimeter in cm of a semicircle of radius 1680 cm, using π = 22/7.",
+      "options": [],
+      "answer": "8640",
+      "workedSolution": "Add the semicircular arc and diameter: 22/7 × 1680 + 3360.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the circular parts and distinguish area from the outside boundary.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "8640",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Perimeter and area of semicircles, quarter circles and composite figures",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.2–1.3, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_circle_l08_1_3",
+      "variantFamilyId": "vf_p6_composite_circle_skill_3",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A rectangle 1698 cm by 1694 cm has a semicircle attached outside along its 1694 cm side. Find the total area in cm² using π = 22/7.",
+      "options": [],
+      "answer": "4003769",
+      "workedSolution": "The shared side is the diameter, so the semicircle radius is 847 cm. Add the rectangle and semicircle areas.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the circular parts and distinguish area from the outside boundary.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4003769",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Perimeter and area of semicircles, quarter circles and composite figures",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.2–1.3, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_circle_l08_2_0",
+      "variantFamilyId": "vf_p6_composite_circle_skill_0",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A semicircle has radius 1708 cm. Using π = 22/7, find its area in cm².",
+      "options": [],
+      "answer": "4584272",
+      "workedSolution": "Area = 1/2 × 22/7 × 1708² = 4584272 cm².",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the circular parts and distinguish area from the outside boundary.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4584272",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Perimeter and area of semicircles, quarter circles and composite figures",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.2–1.3, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_circle_l08_2_1",
+      "variantFamilyId": "vf_p6_composite_circle_skill_1",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A quarter-circle garden has radius 1722 m. Using π = 22/7, find its area in m².",
+      "options": [],
+      "answer": "2329866",
+      "workedSolution": "Area = 1/4 × 22/7 × 1722² = 2329866 m².",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the circular parts and distinguish area from the outside boundary.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2329866",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Perimeter and area of semicircles, quarter circles and composite figures",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.2–1.3, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_circle_l08_2_2",
+      "variantFamilyId": "vf_p6_composite_circle_skill_2",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Find the full perimeter in cm of a semicircle of radius 1736 cm, using π = 22/7.",
+      "options": [],
+      "answer": "8928",
+      "workedSolution": "Add the semicircular arc and diameter: 22/7 × 1736 + 3472.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the circular parts and distinguish area from the outside boundary.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "8928",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Perimeter and area of semicircles, quarter circles and composite figures",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.2–1.3, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_circle_l08_2_3",
+      "variantFamilyId": "vf_p6_composite_circle_skill_3",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A rectangle 1754 cm by 1750 cm has a semicircle attached outside along its 1750 cm side. Find the total area in cm² using π = 22/7.",
+      "options": [],
+      "answer": "4272625",
+      "workedSolution": "The shared side is the diameter, so the semicircle radius is 875 cm. Add the rectangle and semicircle areas.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the circular parts and distinguish area from the outside boundary.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4272625",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Perimeter and area of semicircles, quarter circles and composite figures",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.2–1.3, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_circle_l08_3_0",
+      "variantFamilyId": "vf_p6_composite_circle_skill_0",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A semicircle has radius 1764 cm. Using π = 22/7, find its area in cm².",
+      "options": [],
+      "answer": "4889808",
+      "workedSolution": "Area = 1/2 × 22/7 × 1764² = 4889808 cm².",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the circular parts and distinguish area from the outside boundary.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4889808",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Perimeter and area of semicircles, quarter circles and composite figures",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.2–1.3, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_circle_l08_3_1",
+      "variantFamilyId": "vf_p6_composite_circle_skill_1",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A quarter-circle garden has radius 1778 m. Using π = 22/7, find its area in m².",
+      "options": [],
+      "answer": "2483866",
+      "workedSolution": "Area = 1/4 × 22/7 × 1778² = 2483866 m².",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the circular parts and distinguish area from the outside boundary.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2483866",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Perimeter and area of semicircles, quarter circles and composite figures",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.2–1.3, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_circle_l08_3_2",
+      "variantFamilyId": "vf_p6_composite_circle_skill_2",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Find the full perimeter in cm of a semicircle of radius 1792 cm, using π = 22/7.",
+      "options": [],
+      "answer": "9216",
+      "workedSolution": "Add the semicircular arc and diameter: 22/7 × 1792 + 3584.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the circular parts and distinguish area from the outside boundary.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "9216",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-composite-circle",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Area and Circumference of Circle",
+      "microTopicTitle": "Perimeter and area of semicircles, quarter circles and composite figures",
+      "officialTopicId": "moe25_p6s_av_1",
+      "officialSyllabusRef": "P6 Standard Area and Circumference 1.2–1.3, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 8,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 8 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_composite_circle_l08_3_3",
+      "variantFamilyId": "vf_p6_composite_circle_skill_3",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A rectangle 1810 cm by 1806 cm has a semicircle attached outside along its 1806 cm side. Find the total area in cm² using π = 22/7.",
+      "options": [],
+      "answer": "4550217",
+      "workedSolution": "The shared side is the diameter, so the semicircle radius is 903 cm. Add the rectangle and semicircle areas.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the circular parts and distinguish area from the outside boundary.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "4550217",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Area and Circumference of Circle",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}

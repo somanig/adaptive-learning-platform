@@ -1,3 +1,4 @@
+import { isValidPurposeDistribution } from '../src/lib/questionBankVolumePolicy';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { PUBLIC_STUDENT_SAFE_QUESTIONS } from '../src/data/curriculumCatalog';
@@ -70,7 +71,7 @@ for (const file of filesToValidate) {
   const requestedTopicId = String(target.microTopicId);
   const topic = taxonomy.get(requestedTopicId) ?? taxonomy.get(`sg-math-${requestedTopicId}`);
   if (!topic) fail(file, `Unknown microTopicId ${String(target.microTopicId)}.`);
-  if (batch.questions.length !== PURPOSES.length * TARGET_PER_PURPOSE) {
+  if (topic.grade !== 'P6' && batch.questions.length !== PURPOSES.length * TARGET_PER_PURPOSE) {
     fail(file, `Expected ${PURPOSES.length * TARGET_PER_PURPOSE} questions; found ${batch.questions.length}.`);
   }
 
@@ -140,9 +141,15 @@ for (const file of filesToValidate) {
     }
   }
 
-  for (const purpose of PURPOSES) {
-    if (purposeCounts[purpose] !== TARGET_PER_PURPOSE) {
-      fail(file, `Purpose ${purpose} requires exactly ${TARGET_PER_PURPOSE} questions; found ${purposeCounts[purpose]}.`);
+  if (topic.grade === 'P6') {
+    if (!isValidPurposeDistribution(purposeCounts)) {
+      fail(file, 'P6 batches require either 20 per purpose (legacy) or 4–5 per purpose (16–20 total).');
+    }
+  } else {
+    for (const purpose of PURPOSES) {
+      if (purposeCounts[purpose] !== TARGET_PER_PURPOSE) {
+        fail(file, `Purpose ${purpose} requires exactly ${TARGET_PER_PURPOSE} questions; found ${purposeCounts[purpose]}.`);
+      }
     }
   }
 }

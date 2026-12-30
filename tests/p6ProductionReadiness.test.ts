@@ -17,13 +17,13 @@ const confidentialRecords = JSON.parse(
 ) as ConfidentialQuestionRecord[];
 
 test('P6 runtime preserves all ten authored difficulty levels per Standard topic', () => {
-  assert.equal(publicRecords.length, 6_400);
-  assert.equal(confidentialRecords.length, 6_400);
+  assert.equal(publicRecords.length, 1_600);
+  assert.equal(confidentialRecords.length, 1_600);
 
   const publicById = new Map(publicRecords.map((record) => [record.questionId, record]));
   const privateById = new Map(confidentialRecords.map((record) => [record.questionId, record]));
-  assert.equal(publicById.size, 6_400);
-  assert.equal(privateById.size, 6_400);
+  assert.equal(publicById.size, 1_600);
+  assert.equal(privateById.size, 1_600);
   assert.deepEqual([...publicById.keys()].sort(), [...privateById.keys()].sort());
 
   const byTopicLevelPurpose = new Map<string, number>();
@@ -60,18 +60,18 @@ test('P6 runtime preserves all ten authored difficulty levels per Standard topic
 
   assert.equal(topicCounts.size, 8);
   for (const [topic, count] of topicCounts) {
-    assert.equal(count, 800, `${topic} should contain 800 questions`);
+    assert.equal(count, 200, `${topic} should contain 200 questions`);
     for (let level = 1; level <= 10; level += 1) {
       for (const purpose of ['guided_practice', 'independent_check', 'transfer', 'retention_check']) {
         assert.equal(
           byTopicLevelPurpose.get(`${topic}|L${level}|${purpose}`) ?? 0,
-          20,
-          `${topic} L${level} ${purpose} should contain 20 questions`,
+          5,
+          `${topic} L${level} ${purpose} should contain 5 questions`,
         );
       }
     }
   }
-  assert.equal(promptKeys.size, 6_400);
+  assert.equal(promptKeys.size, 1_600);
 });
 
 test('student delivery DTO never includes the internal numeric difficulty level', () => {

@@ -3,8 +3,38 @@ import { readFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
 import { collection, doc, getDoc, getDocs, query, setDoc, serverTimestamp, Timestamp, where } from 'firebase/firestore';
+import { initializeApp, deleteApp } from 'firebase-admin/app';
+import { getFirestore } from 'firebase-admin/firestore';
+import { FirestoreP6ReviewStore, getP6ReviewCatalog } from '../server/services/p6CollaborativeReview.ts';
 
 const projectId = 'demo-adaptive-learning-rules';
+
+test('P6 review transactions preserve concurrent decisions and withdraw releases', async () => {
+  // Never allow this test to connect to a live Firebase project.
+  assert.match(process.env.FIRESTORE_EMULATOR_HOST ?? '', /^(127\.0\.0\.1|localhost):\d+$/);
+  const app = initializeApp({ projectId }, 'p6-review-emulator-test');
+  try {
+    const store = new FirestoreP6ReviewStore(getFirestore(app));
+    const source = getP6ReviewCatalog().values().next().value;
+    const topic = { ...source, id: 'sg-math-p6-emulator-test', questions: [source.questions[0]] };
+    const questionId = topic.questions[0].questionId;
+    const decision = (uid) => ({ uid, decision: 'approve', note: '', at: new Date().toISOString() });
+    await Promise.all([
+      store.decide(topic, questionId, 'curriculum', decision('reviewer_a')),
+      store.decide(topic, questionId, 'mathematics', decision('reviewer_b')),
+    ]);
+    await store.decide(topic, questionId, 'hintSafety', decision('reviewer_a'));
+    assert.equal((await store.getProgress([topic.id]))[0].completeCount, 1);
+    await store.publish(topic, 'admin_a');
+    assert.equal((await store.getRelease(topic.id)).publishedBy, 'admin_a');
+    await store.decide(topic, questionId, 'hintSafety', decision('reviewer_a'));
+    assert.equal(await store.getRelease(topic.id), null);
+    assert.equal((await store.getActivity(topic.id)).length, 5);
+  } finally {
+    await deleteApp(app);
+  }
+});
+
 let testEnv;
 
 const verifiedUser = (uid) => testEnv.authenticatedContext(uid, {
@@ -45,11 +75,11 @@ before(async () => {
     });
     await setDoc(doc(db, 'admins/admin_1'), { grantedAt: now, grantedBy: 'bootstrap_provisioning' });
     await setDoc(doc(db, 'questionBankPublic/published_safe'), {
-      questionId: 'published_safe', publicationStatus: 'published',
+      questionId: 'published_safe', level: 'P5', publicationStatus: 'published',
       isActive: true, quarantineStatus: 'none', prompt: 'Synthetic public prompt',
     });
     await setDoc(doc(db, 'questionBankPublic/quarantined_item'), {
-      questionId: 'quarantined_item', publicationStatus: 'published',
+      questionId: 'quarantined_item', level: 'P5', publicationStatus: 'published',
       isActive: true, quarantineStatus: 'quarantined_hint_leak', prompt: 'Synthetic quarantined prompt',
     });
     await setDoc(doc(db, 'questionBankPublic/missing_quarantine_status'), {
@@ -60,6 +90,10 @@ before(async () => {
       questionId: 'draft_item', publicationStatus: 'draft',
       isActive: false, quarantineStatus: 'none', prompt: 'Synthetic draft prompt',
     });
+    await setDoc(doc(db, 'questionBankPublic/p6_preview'), {
+      questionId: 'p6_preview', level: 'P6', publicationStatus: 'published', isActive: true, quarantineStatus: 'none',
+    });
+    await setDoc(doc(db, 'p6ReviewTopics/topic_a/questions/question_a'), { topicDigest: 'test' });
     await setDoc(doc(db, 'questionBankConfidential/published_safe'), {
       questionId: 'published_safe', canonicalAnswer: 'confidential synthetic answer',
     });
@@ -134,6 +168,7 @@ test('public question list requires eligibility constraints in the query', async
   const student = verifiedUser('student_list');
   const safeQuery = query(
     collection(student, 'questionBankPublic'),
+    where('level', '==', 'P5'),
     where('publicationStatus', '==', 'published'),
     where('isActive', '==', true),
     where('quarantineStatus', '==', 'none'),
@@ -163,4 +198,16 @@ test('question bank and confidential records are immutable from client SDKs', as
   await assertFails(setDoc(doc(reviewer, 'questionBankConfidential/new_item'), {
     questionId: 'new_item', canonicalAnswer: 'not writable from client',
   }));
+});
+
+test('P6 preview and review records cannot be read or changed through client SDKs', async () => {
+  const student = verifiedUser('student_p6');
+  const reviewer = testEnv.authenticatedContext('reviewer_1', {
+    email: 'reviewer@example.test', email_verified: true,
+  }).firestore();
+  for (const db of [student, reviewer]) {
+    await assertFails(getDoc(doc(db, 'questionBankPublic/p6_preview')));
+    await assertFails(getDoc(doc(db, 'p6ReviewTopics/topic_a/questions/question_a')));
+    await assertFails(setDoc(doc(db, 'p6ReviewTopics/topic_a'), { release: { digest: 'forged' } }));
+  }
 });

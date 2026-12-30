@@ -7,6 +7,9 @@ import type { MathStrand, Pathway, VisualModelType } from '../src/types/domain';
  * Templates supply structure only; topic learning focus and provenance come
  * from the canonical micro-topic catalogue.
  */
+export const P6_QUESTIONS_PER_PURPOSE_PER_LEVEL = 5;
+export const P6_QUESTIONS_PER_INTERNAL_LEVEL = 20;
+
 export const P6_QUESTION_BANK_TEMPLATE_IDS: Readonly<Record<string, string>> = {
   // P6 Standard — Number and Algebra
   'sg-math-p6-fraction-divide': 'p6s_frp_connect',

@@ -1,0 +1,900 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "p6-volume-unknown_l7",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-29",
+  "target": {
+    "microTopicId": "sg-math-p6-volume-unknown",
+    "internalDifficultyLevel": 7,
+    "studentFacingDifficulty": "Medium",
+    "questionsPerPurpose": 4,
+    "totalQuestions": 16,
+    "purposeCounts": {
+      "guided_practice": 4,
+      "independent_check": 4,
+      "transfer": 4,
+      "retention_check": 4
+    }
+  },
+  "researchBasis": {
+    "official": "P6 Standard Volume 2.1–2.4, p.44",
+    "researchUse": "Original draft mapped to the official topic catalogue. Independent review required."
+  },
+  "subtopicCoverage": [
+    {
+      "outcome": "Find a cuboid dimension given volume and other dimensions"
+    },
+    {
+      "outcome": "Find cube edge length from volume within taught scope"
+    },
+    {
+      "outcome": "Relate base area, height and volume"
+    }
+  ],
+  "questions": [
+    {
+      "microTopicId": "sg-math-p6-volume-unknown",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Finding missing dimensions from volume",
+      "officialTopicId": "moe25_p6s_av_2",
+      "officialSyllabusRef": "P6 Standard Volume 2.1–2.4, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_volume_unknown_l07_0_0",
+      "variantFamilyId": "vf_p6_volume_unknown_skill_0",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A cuboid has volume 2000 cm³, length 100 cm and width 4 cm. Find its height in cm.",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "Height = 2000 ÷ (100 × 4) = 5 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the volume to the base area and the perpendicular height.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-volume-unknown",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Finding missing dimensions from volume",
+      "officialTopicId": "moe25_p6s_av_2",
+      "officialSyllabusRef": "P6 Standard Volume 2.1–2.4, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_volume_unknown_l07_0_1",
+      "variantFamilyId": "vf_p6_volume_unknown_skill_1",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A cube has volume 1030301 cm³. Find its edge length in cm.",
+      "options": [],
+      "answer": "101",
+      "workedSolution": "101 × 101 × 101 = 1030301.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the volume to the base area and the perpendicular height.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "101",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-volume-unknown",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Finding missing dimensions from volume",
+      "officialTopicId": "moe25_p6s_av_2",
+      "officialSyllabusRef": "P6 Standard Volume 2.1–2.4, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_volume_unknown_l07_0_2",
+      "variantFamilyId": "vf_p6_volume_unknown_skill_2",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A tank has base area 408 cm² and volume 2040 cm³. Find its height in cm.",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "Height = volume ÷ base area = 5 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the volume to the base area and the perpendicular height.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-volume-unknown",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Finding missing dimensions from volume",
+      "officialTopicId": "moe25_p6s_av_2",
+      "officialSyllabusRef": "P6 Standard Volume 2.1–2.4, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_volume_unknown_l07_0_3",
+      "variantFamilyId": "vf_p6_volume_unknown_skill_3",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A cuboid has volume 2060 cm³, width 4 cm and height 5 cm. Find its length in cm.",
+      "options": [],
+      "answer": "103",
+      "workedSolution": "Length = volume ÷ width ÷ height = 103 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the volume to the base area and the perpendicular height.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "103",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-volume-unknown",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Finding missing dimensions from volume",
+      "officialTopicId": "moe25_p6s_av_2",
+      "officialSyllabusRef": "P6 Standard Volume 2.1–2.4, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_volume_unknown_l07_1_0",
+      "variantFamilyId": "vf_p6_volume_unknown_skill_0",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A cuboid has volume 2080 cm³, length 104 cm and width 4 cm. Find its height in cm.",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "Height = 2080 ÷ (104 × 4) = 5 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the volume to the base area and the perpendicular height.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-volume-unknown",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Finding missing dimensions from volume",
+      "officialTopicId": "moe25_p6s_av_2",
+      "officialSyllabusRef": "P6 Standard Volume 2.1–2.4, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_volume_unknown_l07_1_1",
+      "variantFamilyId": "vf_p6_volume_unknown_skill_1",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A cube has volume 1157625 cm³. Find its edge length in cm.",
+      "options": [],
+      "answer": "105",
+      "workedSolution": "105 × 105 × 105 = 1157625.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the volume to the base area and the perpendicular height.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "105",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-volume-unknown",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Finding missing dimensions from volume",
+      "officialTopicId": "moe25_p6s_av_2",
+      "officialSyllabusRef": "P6 Standard Volume 2.1–2.4, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_volume_unknown_l07_1_2",
+      "variantFamilyId": "vf_p6_volume_unknown_skill_2",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A tank has base area 424 cm² and volume 2120 cm³. Find its height in cm.",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "Height = volume ÷ base area = 5 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the volume to the base area and the perpendicular height.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-volume-unknown",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Finding missing dimensions from volume",
+      "officialTopicId": "moe25_p6s_av_2",
+      "officialSyllabusRef": "P6 Standard Volume 2.1–2.4, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_volume_unknown_l07_1_3",
+      "variantFamilyId": "vf_p6_volume_unknown_skill_3",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A cuboid has volume 2140 cm³, width 4 cm and height 5 cm. Find its length in cm.",
+      "options": [],
+      "answer": "107",
+      "workedSolution": "Length = volume ÷ width ÷ height = 107 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the volume to the base area and the perpendicular height.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "107",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-volume-unknown",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Finding missing dimensions from volume",
+      "officialTopicId": "moe25_p6s_av_2",
+      "officialSyllabusRef": "P6 Standard Volume 2.1–2.4, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_volume_unknown_l07_2_0",
+      "variantFamilyId": "vf_p6_volume_unknown_skill_0",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A cuboid has volume 2160 cm³, length 108 cm and width 4 cm. Find its height in cm.",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "Height = 2160 ÷ (108 × 4) = 5 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the volume to the base area and the perpendicular height.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-volume-unknown",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Finding missing dimensions from volume",
+      "officialTopicId": "moe25_p6s_av_2",
+      "officialSyllabusRef": "P6 Standard Volume 2.1–2.4, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_volume_unknown_l07_2_1",
+      "variantFamilyId": "vf_p6_volume_unknown_skill_1",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A cube has volume 1295029 cm³. Find its edge length in cm.",
+      "options": [],
+      "answer": "109",
+      "workedSolution": "109 × 109 × 109 = 1295029.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the volume to the base area and the perpendicular height.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "109",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-volume-unknown",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Finding missing dimensions from volume",
+      "officialTopicId": "moe25_p6s_av_2",
+      "officialSyllabusRef": "P6 Standard Volume 2.1–2.4, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_volume_unknown_l07_2_2",
+      "variantFamilyId": "vf_p6_volume_unknown_skill_2",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A tank has base area 440 cm² and volume 2200 cm³. Find its height in cm.",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "Height = volume ÷ base area = 5 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the volume to the base area and the perpendicular height.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-volume-unknown",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Finding missing dimensions from volume",
+      "officialTopicId": "moe25_p6s_av_2",
+      "officialSyllabusRef": "P6 Standard Volume 2.1–2.4, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_volume_unknown_l07_2_3",
+      "variantFamilyId": "vf_p6_volume_unknown_skill_3",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A cuboid has volume 2220 cm³, width 4 cm and height 5 cm. Find its length in cm.",
+      "options": [],
+      "answer": "111",
+      "workedSolution": "Length = volume ÷ width ÷ height = 111 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the volume to the base area and the perpendicular height.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "111",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-volume-unknown",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Finding missing dimensions from volume",
+      "officialTopicId": "moe25_p6s_av_2",
+      "officialSyllabusRef": "P6 Standard Volume 2.1–2.4, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_volume_unknown_l07_3_0",
+      "variantFamilyId": "vf_p6_volume_unknown_skill_0",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A cuboid has volume 2240 cm³, length 112 cm and width 4 cm. Find its height in cm.",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "Height = 2240 ÷ (112 × 4) = 5 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the volume to the base area and the perpendicular height.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-volume-unknown",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Finding missing dimensions from volume",
+      "officialTopicId": "moe25_p6s_av_2",
+      "officialSyllabusRef": "P6 Standard Volume 2.1–2.4, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_volume_unknown_l07_3_1",
+      "variantFamilyId": "vf_p6_volume_unknown_skill_1",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A cube has volume 1442897 cm³. Find its edge length in cm.",
+      "options": [],
+      "answer": "113",
+      "workedSolution": "113 × 113 × 113 = 1442897.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the volume to the base area and the perpendicular height.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "113",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-volume-unknown",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Finding missing dimensions from volume",
+      "officialTopicId": "moe25_p6s_av_2",
+      "officialSyllabusRef": "P6 Standard Volume 2.1–2.4, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_volume_unknown_l07_3_2",
+      "variantFamilyId": "vf_p6_volume_unknown_skill_2",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A tank has base area 456 cm² and volume 2280 cm³. Find its height in cm.",
+      "options": [],
+      "answer": "5",
+      "workedSolution": "Height = volume ÷ base area = 5 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the volume to the base area and the perpendicular height.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "5",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6-volume-unknown",
+      "grade": "P6",
+      "pathway": "Standard",
+      "strand": "Measurement and Geometry",
+      "parentTopic": "Volume of Cube and Cuboid",
+      "microTopicTitle": "Finding missing dimensions from volume",
+      "officialTopicId": "moe25_p6s_av_2",
+      "officialSyllabusRef": "P6 Standard Volume 2.1–2.4, p.44",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 7,
+      "studentFacingDifficulty": "Medium",
+      "difficultyCalibrationNote": "Provisional level 7 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6_volume_unknown_l07_3_3",
+      "variantFamilyId": "vf_p6_volume_unknown_skill_3",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A cuboid has volume 2300 cm³, width 4 cm and height 5 cm. Find its length in cm.",
+      "options": [],
+      "answer": "115",
+      "workedSolution": "Length = volume ÷ width ÷ height = 115 cm.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Relate the volume to the base area and the perpendicular height.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "115",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Volume of Cube and Cuboid",
+      "difficulty": {
+        "numberComplexity": 3,
+        "steps": 3,
+        "abstraction": 3,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 3,
+        "languageLoad": 2,
+        "scaffolding": 2,
+        "transferDemand": 3
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}

@@ -8,6 +8,8 @@ import {
   getP6VisualType,
   isP6QuestionBankSourcePath,
   P6_QUESTION_BANK_TEMPLATE_IDS,
+  P6_QUESTIONS_PER_INTERNAL_LEVEL,
+  P6_QUESTIONS_PER_PURPOSE_PER_LEVEL,
 } from '../scripts/p6QuestionBankConfig';
 import type { MathStrand, VisualModelType } from '../src/types/domain';
 
@@ -71,4 +73,10 @@ test('P6 question-bank source discovery includes Standard, legacy and Foundation
   assert.equal(isP6QuestionBankSourcePath('p6s-fraction-division/level-01.json'), true);
   assert.equal(isP6QuestionBankSourcePath('p6f-frac-div/level-01.json'), true);
   assert.equal(isP6QuestionBankSourcePath('p5-standard/topic/level-01.json'), false);
+});
+
+test('P6 runtime volume is 20 questions per topic and internal difficulty level across four purposes', () => {
+  assert.equal(P6_QUESTIONS_PER_INTERNAL_LEVEL, 20);
+  assert.equal(P6_QUESTIONS_PER_PURPOSE_PER_LEVEL, 5);
+  assert.equal(P6_QUESTIONS_PER_PURPOSE_PER_LEVEL * 4, P6_QUESTIONS_PER_INTERNAL_LEVEL);
 });

@@ -1,0 +1,900 @@
+{
+  "schemaVersion": "question-authoring-draft-v1",
+  "batchId": "p6f-percent_l10",
+  "status": "draft_requires_curriculum_and_math_review",
+  "createdAt": "2026-12-29",
+  "target": {
+    "microTopicId": "sg-math-p6f-percent",
+    "internalDifficultyLevel": 10,
+    "studentFacingDifficulty": "Expert",
+    "questionsPerPurpose": 4,
+    "totalQuestions": 16,
+    "purposeCounts": {
+      "guided_practice": 4,
+      "independent_check": 4,
+      "transfer": 4,
+      "retention_check": 4
+    }
+  },
+  "researchBasis": {
+    "official": "P6 Foundation Percentage 1.1–1.4, p.49",
+    "researchUse": "Original draft mapped to the official topic catalogue. Independent review required."
+  },
+  "subtopicCoverage": [
+    {
+      "outcome": "Express parts as percentages"
+    },
+    {
+      "outcome": "Find a percentage part"
+    },
+    {
+      "outcome": "Solve discount, GST and annual interest contexts"
+    }
+  ],
+  "questions": [
+    {
+      "microTopicId": "sg-math-p6f-percent",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Percentage",
+      "microTopicTitle": "Percentage notation, part of a whole, discount, GST and interest",
+      "officialTopicId": "moe25_p6f_pct_1",
+      "officialSyllabusRef": "P6 Foundation Percentage 1.1–1.4, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_percent_l10_0_0",
+      "variantFamilyId": "vf_p6f_percent_skill_0",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Find 25% of 2920.",
+      "options": [],
+      "answer": "730",
+      "workedSolution": "A quarter of 2920 is 730.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the reference amount and the percentage applied to it.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "730",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Percentage",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-percent",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Percentage",
+      "microTopicTitle": "Percentage notation, part of a whole, discount, GST and interest",
+      "officialTopicId": "moe25_p6f_pct_1",
+      "officialSyllabusRef": "P6 Foundation Percentage 1.1–1.4, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_percent_l10_0_1",
+      "variantFamilyId": "vf_p6f_percent_skill_1",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A bag costs $2940. After a 10% discount, what is its price in dollars?",
+      "options": [],
+      "answer": "2646",
+      "workedSolution": "Subtract the discount from the original price.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the reference amount and the percentage applied to it.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2646",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Percentage",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-percent",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Percentage",
+      "microTopicTitle": "Percentage notation, part of a whole, discount, GST and interest",
+      "officialTopicId": "moe25_p6f_pct_1",
+      "officialSyllabusRef": "P6 Foundation Percentage 1.1–1.4, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_percent_l10_0_2",
+      "variantFamilyId": "vf_p6f_percent_skill_2",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "An item costs $2960 before 9% GST. What is the total price in dollars?",
+      "options": [],
+      "answer": "3226.4",
+      "workedSolution": "Add 9% of the price to the original price.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the reference amount and the percentage applied to it.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3226.4",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Percentage",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-percent",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Percentage",
+      "microTopicTitle": "Percentage notation, part of a whole, discount, GST and interest",
+      "officialTopicId": "moe25_p6f_pct_1",
+      "officialSyllabusRef": "P6 Foundation Percentage 1.1–1.4, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_percent_l10_0_3",
+      "variantFamilyId": "vf_p6f_percent_skill_3",
+      "purpose": "guided_practice",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A deposit of $2980 earns simple interest at 5% for one year. Find the interest in dollars.",
+      "options": [],
+      "answer": "149",
+      "workedSolution": "Multiply the deposit by 0.05 to find one year of interest.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the reference amount and the percentage applied to it.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "149",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Percentage",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-percent",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Percentage",
+      "microTopicTitle": "Percentage notation, part of a whole, discount, GST and interest",
+      "officialTopicId": "moe25_p6f_pct_1",
+      "officialSyllabusRef": "P6 Foundation Percentage 1.1–1.4, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_percent_l10_1_0",
+      "variantFamilyId": "vf_p6f_percent_skill_0",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Find 25% of 3000.",
+      "options": [],
+      "answer": "750",
+      "workedSolution": "A quarter of 3000 is 750.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the reference amount and the percentage applied to it.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "750",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Percentage",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-percent",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Percentage",
+      "microTopicTitle": "Percentage notation, part of a whole, discount, GST and interest",
+      "officialTopicId": "moe25_p6f_pct_1",
+      "officialSyllabusRef": "P6 Foundation Percentage 1.1–1.4, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_percent_l10_1_1",
+      "variantFamilyId": "vf_p6f_percent_skill_1",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A bag costs $3020. After a 10% discount, what is its price in dollars?",
+      "options": [],
+      "answer": "2718",
+      "workedSolution": "Subtract the discount from the original price.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the reference amount and the percentage applied to it.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2718",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Percentage",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-percent",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Percentage",
+      "microTopicTitle": "Percentage notation, part of a whole, discount, GST and interest",
+      "officialTopicId": "moe25_p6f_pct_1",
+      "officialSyllabusRef": "P6 Foundation Percentage 1.1–1.4, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_percent_l10_1_2",
+      "variantFamilyId": "vf_p6f_percent_skill_2",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "An item costs $3040 before 9% GST. What is the total price in dollars?",
+      "options": [],
+      "answer": "3313.6",
+      "workedSolution": "Add 9% of the price to the original price.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the reference amount and the percentage applied to it.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3313.6",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Percentage",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-percent",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Percentage",
+      "microTopicTitle": "Percentage notation, part of a whole, discount, GST and interest",
+      "officialTopicId": "moe25_p6f_pct_1",
+      "officialSyllabusRef": "P6 Foundation Percentage 1.1–1.4, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_percent_l10_1_3",
+      "variantFamilyId": "vf_p6f_percent_skill_3",
+      "purpose": "independent_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A deposit of $3060 earns simple interest at 5% for one year. Find the interest in dollars.",
+      "options": [],
+      "answer": "153",
+      "workedSolution": "Multiply the deposit by 0.05 to find one year of interest.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the reference amount and the percentage applied to it.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "153",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Percentage",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-percent",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Percentage",
+      "microTopicTitle": "Percentage notation, part of a whole, discount, GST and interest",
+      "officialTopicId": "moe25_p6f_pct_1",
+      "officialSyllabusRef": "P6 Foundation Percentage 1.1–1.4, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_percent_l10_2_0",
+      "variantFamilyId": "vf_p6f_percent_skill_0",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "Find 25% of 3080.",
+      "options": [],
+      "answer": "770",
+      "workedSolution": "A quarter of 3080 is 770.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the reference amount and the percentage applied to it.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "770",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Percentage",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-percent",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Percentage",
+      "microTopicTitle": "Percentage notation, part of a whole, discount, GST and interest",
+      "officialTopicId": "moe25_p6f_pct_1",
+      "officialSyllabusRef": "P6 Foundation Percentage 1.1–1.4, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_percent_l10_2_1",
+      "variantFamilyId": "vf_p6f_percent_skill_1",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A bag costs $3100. After a 10% discount, what is its price in dollars?",
+      "options": [],
+      "answer": "2790",
+      "workedSolution": "Subtract the discount from the original price.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the reference amount and the percentage applied to it.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2790",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Percentage",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-percent",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Percentage",
+      "microTopicTitle": "Percentage notation, part of a whole, discount, GST and interest",
+      "officialTopicId": "moe25_p6f_pct_1",
+      "officialSyllabusRef": "P6 Foundation Percentage 1.1–1.4, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_percent_l10_2_2",
+      "variantFamilyId": "vf_p6f_percent_skill_2",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "An item costs $3120 before 9% GST. What is the total price in dollars?",
+      "options": [],
+      "answer": "3400.8",
+      "workedSolution": "Add 9% of the price to the original price.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the reference amount and the percentage applied to it.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3400.8",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Percentage",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-percent",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Percentage",
+      "microTopicTitle": "Percentage notation, part of a whole, discount, GST and interest",
+      "officialTopicId": "moe25_p6f_pct_1",
+      "officialSyllabusRef": "P6 Foundation Percentage 1.1–1.4, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_percent_l10_2_3",
+      "variantFamilyId": "vf_p6f_percent_skill_3",
+      "purpose": "transfer",
+      "studentHintPolicy": "Hints may guide the learner to the relevant relationship.",
+      "format": "numeric_input",
+      "prompt": "A deposit of $3140 earns simple interest at 5% for one year. Find the interest in dollars.",
+      "options": [],
+      "answer": "157",
+      "workedSolution": "Multiply the deposit by 0.05 to find one year of interest.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the reference amount and the percentage applied to it.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "157",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Percentage",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-percent",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Percentage",
+      "microTopicTitle": "Percentage notation, part of a whole, discount, GST and interest",
+      "officialTopicId": "moe25_p6f_pct_1",
+      "officialSyllabusRef": "P6 Foundation Percentage 1.1–1.4, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_percent_l10_3_0",
+      "variantFamilyId": "vf_p6f_percent_skill_0",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "Find 25% of 3160.",
+      "options": [],
+      "answer": "790",
+      "workedSolution": "A quarter of 3160 is 790.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the reference amount and the percentage applied to it.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "790",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Percentage",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-percent",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Percentage",
+      "microTopicTitle": "Percentage notation, part of a whole, discount, GST and interest",
+      "officialTopicId": "moe25_p6f_pct_1",
+      "officialSyllabusRef": "P6 Foundation Percentage 1.1–1.4, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_percent_l10_3_1",
+      "variantFamilyId": "vf_p6f_percent_skill_1",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A bag costs $3180. After a 10% discount, what is its price in dollars?",
+      "options": [],
+      "answer": "2862",
+      "workedSolution": "Subtract the discount from the original price.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the reference amount and the percentage applied to it.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "2862",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Percentage",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-percent",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Percentage",
+      "microTopicTitle": "Percentage notation, part of a whole, discount, GST and interest",
+      "officialTopicId": "moe25_p6f_pct_1",
+      "officialSyllabusRef": "P6 Foundation Percentage 1.1–1.4, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_percent_l10_3_2",
+      "variantFamilyId": "vf_p6f_percent_skill_2",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "An item costs $3200 before 9% GST. What is the total price in dollars?",
+      "options": [],
+      "answer": "3488",
+      "workedSolution": "Add 9% of the price to the original price.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the reference amount and the percentage applied to it.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "3488",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Percentage",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    },
+    {
+      "microTopicId": "sg-math-p6f-percent",
+      "grade": "P6",
+      "pathway": "Foundation",
+      "strand": "Number and Algebra",
+      "parentTopic": "Percentage",
+      "microTopicTitle": "Percentage notation, part of a whole, discount, GST and interest",
+      "officialTopicId": "moe25_p6f_pct_1",
+      "officialSyllabusRef": "P6 Foundation Percentage 1.1–1.4, p.49",
+      "publicationStatus": "unpublished_draft",
+      "sourceProvenance": "ai_generated",
+      "requiresHumanReview": true,
+      "difficultyLevel": 10,
+      "studentFacingDifficulty": "Expert",
+      "difficultyCalibrationNote": "Provisional level 10 of ten. Curriculum reviewers must confirm the intended difficulty and evidence purpose.",
+      "questionId": "draft_p6f_percent_l10_3_3",
+      "variantFamilyId": "vf_p6f_percent_skill_3",
+      "purpose": "retention_check",
+      "studentHintPolicy": "Unassisted. No hints before submission.",
+      "format": "numeric_input",
+      "prompt": "A deposit of $3220 earns simple interest at 5% for one year. Find the interest in dollars.",
+      "options": [],
+      "answer": "161",
+      "workedSolution": "Multiply the deposit by 0.05 to find one year of interest.",
+      "hintLadder": {
+        "L0": "Identify the quantities and what the question asks you to find.",
+        "L1": "Identify the reference amount and the percentage applied to it.",
+        "L2": "Write the relationship using the given values before calculating.",
+        "L3": "Check whether your result satisfies the original relationship and has the requested units."
+      },
+      "evaluator": {
+        "type": "deterministic_numeric",
+        "canonicalAnswer": "161",
+        "acceptedEquivalentAnswers": []
+      },
+      "misconceptionTags": [
+        "incorrect_relationship"
+      ],
+      "representation": "Percentage",
+      "difficulty": {
+        "numberComplexity": 4,
+        "steps": 4,
+        "abstraction": 4,
+        "representation": 2,
+        "contextFamiliarity": 2,
+        "reasoningDemand": 4,
+        "languageLoad": 2,
+        "scaffolding": 1,
+        "transferDemand": 4
+      },
+      "curriculumReviewStatus": "pending",
+      "mathematicsReviewStatus": "pending",
+      "hintLeakReviewStatus": "pending"
+    }
+  ]
+}

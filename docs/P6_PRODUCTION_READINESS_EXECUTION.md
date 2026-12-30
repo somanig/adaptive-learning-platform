@@ -1,6 +1,6 @@
 # P6 Production Readiness — Execution Tracker
 
-**Date:** 29 December 2026 (SGT)  
+**Date:** 30 December 2026 (SGT)  
 **Status:** v0.1.0-alpha.1 source pre-release published; **NO-GO for hosted production / real learner data**  
 **Priority:** P6 Standard and P6 Foundation only; P5 expansion paused  
 **Target:** Safe, reliable P6 learning experience on a selected, isolated hosting platform  
@@ -22,11 +22,18 @@ Do not describe P6 as production-ready until every P0 gate has implementation ev
 - Dedicated P6 generation workflow run #4 / ID `52515617608` also completed successfully on the same commit.
 - The source-only alpha is published; this does not imply a hosted deployment or production approval. Branch protection was previously found disabled and must be enabled before a stable production release; current protection state is not re-verified by this release operation.
 - The implementation is React/Vite/TypeScript with an Express/Node server and Firebase Authentication/Firestore integration. The historical WS01 approved baseline was Cloudflare Pages/Workers + Hono + Supabase. The repository's Firebase direction is the current working implementation, ADR 0001 now formally accepts Firebase/Express as the alpha and controlled-pilot implementation baseline. Cloud Run in Singapore is the preferred hosting candidate, but deployment is deferred under the strict no-billing constraint; see `docs/ARCHITECTURE_DECISIONS.md`.
-- P6 runtime currently contains 6,400 P6 Standard questions across eight microtopics; there is no generated P6 Foundation runtime bank.
-- Current P6 scope map: 14 Standard + 9 Foundation official-syllabus-aligned microtopics (23 total). Eight Standard microtopics have 800 runtime records each; six Standard and all nine Foundation microtopics remain unbuilt.
+- The current main runtime baseline contains 6,400 P6 Standard questions across eight microtopics. PR #92 corrects the generated runtime target to 1,600 questions (20 per topic per internal difficulty level across four purposes). There is no generated P6 Foundation runtime bank.
+- Current P6 scope map: 14 Standard + 9 Foundation official-syllabus-aligned microtopics (23 total). The eight existing Standard topics currently have 800 runtime records each on main. The corrected target is 200 runtime records per topic (20 at each of ten internal difficulty levels); six Standard and all nine Foundation microtopics remain unbuilt.
 - PR #85 is merged. It preserves exact authored internal difficulty 1–10 in server-side evaluator metadata, strips internal difficulty/evaluator fields from student DTOs, adds runtime count/uniqueness checks, and verifies generated artifacts remain committed and clean after regeneration.
 - The repository is public by product-owner decision. Question/evaluator source content is therefore inspectable and is not confidential. Do not rely on source secrecy for high-stakes assessment; continue to enforce the runtime browser/HTTP delivery boundary.
 - Firestore emulator tests are not evidence of live staging rules, live persistence, guardian access, backups, or production deployment.
+
+## Question-volume policy correction — 30 December 2026
+
+- The former runtime rule required 20 questions for each of four purposes at each of ten internal difficulty levels: 800 questions per topic. This contradicted the product-owner target of 10–20 total questions per topic per level.
+- The corrected runtime target is 20 questions per topic per internal difficulty level: 5 guided practice, 5 independent check, 5 transfer and 5 retention check.
+- The source authoring batches retain 20 candidate drafts per purpose and level. The generator selects five per purpose using the five four-question subtopic blocks, preserving the intended topic coverage while publishing only 20 per topic/level.
+- The runtime artifact and regression-test target is 1,600 questions across the eight currently generated Standard topics (200 per topic). This does not imply curriculum or mathematics review approval; all candidate drafts remain subject to the existing human-review gates.
 
 ## Release classification
 
@@ -42,7 +49,7 @@ Do not describe P6 as production-ready until every P0 gate has implementation ev
 - [ ] Keep Standard and Foundation objectives, questions, evidence and recommendations separate.
 - [ ] Build the six missing Standard microtopics: simple linear equations; circle area/circumference; composite circle measures; missing volume dimensions; composite geometry angles; mean/average relationships.
 - [ ] Build all nine Foundation microtopics: fraction/division; fraction division; decimal multiplication/division/rounding; percentage/discount/GST/interest; triangle/composite area; volume/capacity; triangle geometry/angles; pie charts; mean/average.
-- [ ] Resolve the content-volume mismatch: the repository currently targets 20 questions per purpose per level (80 per topic/level across four purposes), while the product owner's stated planning target is approximately 10–20 total questions per topic per difficulty level. Keep existing content; document an agreed target and purpose distribution before expanding generation.
+- [x] Resolve the content-volume mismatch in PR #92: the runtime target is 20 questions per topic per internal difficulty level overall, distributed as 5 guided-practice, 5 independent-check, 5 transfer and 5 retention-check questions. Across ten internal difficulty levels this is 200 published questions per topic. The 80 authored source records per level remain a candidate pool; the generator deterministically selects one from each of five four-question subtopic blocks per purpose. Exact-head CI and regenerated-artifact verification are still required.
 - [ ] Ensure guided practice, independent check, transfer and retention check are represented at every supported topic/difficulty cell.
 - [ ] Validate mathematics, syllabus scope, representations, units, accepted answers, worked solutions, hints, distractors and language.
 - [ ] Reject duplicate/near-duplicate prompts and correlated variants that could inflate independent evidence.

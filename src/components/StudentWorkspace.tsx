@@ -129,6 +129,22 @@ export const StudentWorkspace: React.FC<Props> = ({
   const [browseLevel, setBrowseLevel] = useState<GradeLevel>(learner.level);
   const [browsePathway, setBrowsePathway] = useState<Pathway>(learner.pathway);
   const [browseStrand, setBrowseStrand] = useState<MathStrand | 'all'>('all');
+  const [managedP6, setManagedP6] = useState(import.meta.env?.VITE_APP_ENV === 'production');
+  const [releasedP6, setReleasedP6] = useState<LearningObjective[]>([]);
+  useEffect(() => {
+    let active = true;
+    void fetch('/api/p6-review/published-objectives').then(async (response) => {
+      if (!response.ok) return;
+      const data = await response.json() as { managed: boolean; objectives: LearningObjective[] };
+      if (active && Array.isArray(data.objectives)) {
+        setManagedP6(data.managed); setReleasedP6(data.objectives);
+      }
+    }).catch(() => { /* Production stays closed until the release service responds. */ });
+    return () => { active = false; };
+  }, []);
+  const visibleObjectives = useMemo(() => managedP6
+    ? [...CURRICULUM_OBJECTIVES.filter((o) => o.level !== 'P6'), ...releasedP6]
+    : CURRICULUM_OBJECTIVES, [managedP6, releasedP6]);
   const [browseQuery, setBrowseQuery] = useState('');
 
   const exposedQuestionIds = useMemo(
@@ -173,7 +189,7 @@ export const StudentWorkspace: React.FC<Props> = ({
     ],
   );
 
-  const [recommendation, setRecommendation] = useState(syncRecommendation);
+  const [rawRecommendation, setRecommendation] = useState(syncRecommendation);
 
   useEffect(() => {
     setRecommendation(syncRecommendation);
@@ -208,15 +224,23 @@ export const StudentWorkspace: React.FC<Props> = ({
   ]);
 
   const activeLevelObjectives = useMemo(
-    () => getObjectivesForLearner(learner.level, learner.pathway),
-    [learner.level, learner.pathway],
+    () => visibleObjectives.filter((o) => o.level === learner.level && o.pathway === learner.pathway),
+    [visibleObjectives, learner.level, learner.pathway],
   );
 
   const browseObjectives = useMemo(
-    () => getObjectivesForLearner(browseLevel, browsePathway),
-    [browseLevel, browsePathway],
+    () => visibleObjectives.filter((o) => o.level === browseLevel && o.pathway === browsePathway),
+    [visibleObjectives, browseLevel, browsePathway],
   );
 
+  const managedObjective = managedP6 && learner.level === 'P6'
+    ? activeLevelObjectives.find((o) => o.id === rawRecommendation.objective.id) ?? activeLevelObjectives[0]
+    : undefined;
+  const recommendation = managedObjective ? {
+    ...rawRecommendation, objective: managedObjective, selectedQuestion: undefined, selectedTask: undefined,
+    studentHeadline: 'Explore ' + managedObjective.title,
+    studentRationale: 'This topic is available for your learning pathway.',
+  } : rawRecommendation;
   const availableBrowseStrands = useMemo(() => {
     const set = new Set<MathStrand>();
     browseObjectives.forEach((o) => set.add(o.strand));
@@ -254,6 +278,13 @@ export const StudentWorkspace: React.FC<Props> = ({
     (o) => learner.progress[o.id]?.status === 'demonstrated_independently',
   ).length;
 
+  if (managedP6 && overlay.kind === 'lesson' && overlay.objective.level === 'P6' &&
+      !releasedP6.some((o) => o.id === overlay.objective.id)) {
+    return <div role="status">This lesson is no longer available. <button onClick={() => setOverlay({ kind: 'none' })}>Return to topics</button></div>;
+  }
+  if (managedP6 && learner.level === 'P6' && activeLevelObjectives.length === 0 && overlay.kind === 'none') {
+    return <div role="status" className="rounded-xl border bg-white p-5">P6 lessons are awaiting administrator release. Please check again later.</div>;
+  }
   const recTheme = getStrandTheme(recommendation.objective.strand);
 
   // Full-focus overlays separate active learning from broad navigation (WS04 §6)
@@ -332,7 +363,7 @@ export const StudentWorkspace: React.FC<Props> = ({
       setOverlay({ kind: 'diagnostic', paused: sess });
       return;
     }
-    const obj = sess.objectiveId ? getObjectiveById(sess.objectiveId) : undefined;
+    const obj = sess.objectiveId ? visibleObjectives.find((o) => o.id === sess.objectiveId) : undefined;
     if (obj) {
       setOverlay({ kind: 'lesson', objective: obj, paused: sess });
     }
@@ -411,7 +442,7 @@ export const StudentWorkspace: React.FC<Props> = ({
                   <p className="text-base font-bold text-[#182230] truncate">
                     {latestPaused.sessionType === 'diagnostic'
                       ? 'Getting-started questions'
-                      : getObjectiveById(latestPaused.objectiveId ?? '')?.title ?? 'Paused lesson'}
+                      : visibleObjectives.find((o) => o.id === latestPaused.objectiveId)?.title ?? 'Paused lesson'}
                   </p>
                 </div>
               </div>
@@ -726,7 +757,7 @@ export const StudentWorkspace: React.FC<Props> = ({
 
           {/* Connected topic journey list */}
           <SurfaceCard tone="white" padding="none" className="overflow-hidden divide-y divide-[#F0ECE3]">
-            {CURRICULUM_OBJECTIVES.filter(
+            {visibleObjectives.filter(
               (o) => (o.level === learner.level && o.pathway === learner.pathway) || learner.progress[o.id],
             ).map((obj) => {
               const p = learner.progress[obj.id];

@@ -2,9 +2,9 @@
 
 **Project:** Making Working Apps — Adaptive Learning Platform  
 **Document:** Master Development Roadmap  
-**Version:** 1.8  
-**Date:** 29 December 2026  
-**Status:** Working execution baseline — v0.1.0-alpha.1 source pre-release published; P6 hosted production remains NO-GO  
+**Version:** 1.9  
+**Date:** 30 December 2026  
+**Status:** Working execution baseline — v0.1.0-alpha.1 source pre-release published; Cloudflare Workers/D1 P6 deployment is live; full P6 production-readiness gates remain open  
 **Controlling reference:** Workspace 00 remains the master product authority. Specialist workspaces retain their domain authority. This roadmap coordinates implementation; it does not replace, merge, rename, or supersede any workspace specification.
 
 ---
@@ -139,24 +139,26 @@ WS01 v1.0 records an approved baseline of:
 - Provider-independent AI service layer, with local Ollama for development where practical.
 - Modular monolith first; avoid premature microservices.
 
-### 5.2 Later implementation direction — controlled reconciliation required
+### 5.2 Current live implementation — Cloudflare Workers / D1
 
-Subsequent project work generated a React/TypeScript application through Google AI Studio, synced it to the private GitHub repository, and adopted Firebase/Firestore in the working implementation. The Firebase project and Firestore database were created; a read-only connectivity check succeeded. On 28 December the product owner instructed: **“Continue coding. For now assume approved.”** This authorises proceeding with the Firebase/Firestore working baseline for current implementation, subject to the stated boundaries below.
+The product owner has confirmed that the platform is already live and has explicitly selected **Cloudflare Workers / D1 as the canonical backend** for the live P6 platform and all forward P6 development. This decision supersedes earlier roadmap wording that treated Firebase/Firestore as the active implementation baseline or Cloudflare as a separate pilot candidate.
 
 Therefore:
-- Do not revert the working application to Supabase merely because WS01 v1.0 predates the later implementation.
-- Treat Firebase/Firestore as the active implementation direction for current code and synthetic-data development.
-- Record this as an implementation-direction change requiring a versioned WS01 architecture decision/addendum and impact reconciliation across WS05, WS08, WS09 and WS10. Do not claim the original WS01 v1.0 has been formally replaced until that controlled update is completed.
-- Hosting and API/server runtime remain unresolved. Do not silently decide between Firebase hosting/functions, Express/Node, Cloudflare Workers/Hono or another runtime.
-- Reconcile authentication, storage, rules, server-side business logic, backup/recovery, monitoring and total cost before any live release.
-- Keep the provider-independent AI boundary. Kaggle is for model experimentation/compute, not the system of record. GitHub `main` is the code source of truth.
+- Preserve the existing live Cloudflare Workers application and D1 data. Do not migrate live users, content or review records to Firebase/Firestore.
+- Keep the D1 database as the system of record for P6 topics, question content, review decisions, topic releases, attempts and progress.
+- The current Cloudflare pilot uses Firebase Authentication for identity tokens; this does not make Firestore the content or application database. The Worker verifies Firebase ID tokens and enforces D1 role/enrolment records.
+- Implement all P6 reviewer, admin, student and adaptive learning improvements in the Cloudflare Workers/D1 application.
+- Reuse relevant concepts from the Firebase/Firestore code only by porting the required behaviour into the Cloudflare/D1 implementation. Do not run two production review or question stores.
+- Apply D1 schema changes only through versioned Wrangler migrations, with a backup/recovery plan and exact deployed-commit evidence.
+- Preserve the provider-independent AI boundary. GitHub `main` remains the code source of truth.
 
 ### 5.3 Current safety and cost boundaries
 
 - Target: no-cost development where practical; no paid service or tier upgrade without separate explicit approval.
-- No production hosting deployment or production Firestore rules deployment as part of this roadmap's current development work.
-- No real learner/child data, no production migration and no public pilot until required privacy, security and safeguarding gates are passed.
-- CI passing does not prove live Firebase, production security, data isolation or operational readiness.
+- Do not perform destructive live D1 changes, reset the database, reseed production content or modify live approval/release records as part of routine development.
+- Use synthetic data for automated tests and end-to-end verification. Do not create fabricated human content approvals in the live database.
+- Keep child privacy, account security, role isolation, monitoring, backup/recovery and safeguarding gates active. “Consider all approved” authorises engineering execution and routine technical decisions; it does not waive legal, child-safety, content-integrity or production data safeguards.
+- CI passing does not prove that a live deployment is current or that live D1 data is correct.
 
 ## 6. Workspace authority and implementation ownership
 

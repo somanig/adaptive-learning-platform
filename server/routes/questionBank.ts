@@ -1,3 +1,6 @@
+import { FirestoreP6ReviewStore, findManagedQuestion, getP6ReviewCatalog, type P6ReviewStore } from '../services/p6CollaborativeReview';
+import { queryReleasedP6, getReleasedP6Question, selectReleasedP6, evaluateReleasedP6 } from '../services/p6ManagedDelivery';
+import { selectCalibratedP6Question } from '../services/p6CalibratedSelection';
 import express, { type Request, type RequestHandler, type Router } from 'express';
 import type { Query } from 'firebase-admin/firestore';
 import type { CohortKey, ContentLifecycleStatus, GradeLevel, Pathway } from '../../src/types/domain';
@@ -131,11 +134,18 @@ export interface QuestionBankRouterOptions {
   env?: ServerEnvConfig;
   authMiddleware?: RequestHandler;
   store?: QuestionBankBackingStore;
+  p6ReviewStore?: P6ReviewStore;
 }
 
 export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}): Router {
   const router = express.Router();
   const env = options.env ?? loadServerEnv();
+  const managedStore = (): P6ReviewStore => {
+    if (options.p6ReviewStore) return options.p6ReviewStore;
+    const db = getAdminFirestore(env);
+    if (!db) throw new ApiError(503, 'REVIEW_STORE_UNAVAILABLE', 'P6 release storage is unavailable.');
+    return new FirestoreP6ReviewStore(db);
+  };
   const authMiddleware = options.authMiddleware ?? defaultRequireAuth;
   const optionalAuthMiddleware: RequestHandler = (req, res, next) => {
     if (!req.headers.authorization) {
@@ -659,7 +669,15 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         cursor: readStringQuery(req, 'cursor') ?? null,
       };
 
+      if (env.isProduction && (filter.level === 'P6' || filter.cohort === 'P6_Standard' ||
+          filter.cohort === 'P6_Foundation' || (filter.objectiveId &&
+          [...getP6ReviewCatalog().values()].some((t) => t.objective.id === filter.objectiveId)))) {
+        const result = await queryReleasedP6(managedStore(), filter);
+        res.json({ ok: true, ...result, items: result.items.map(toStudentDeliveryQuestion) });
+        return;
+      }
       const result = await repository.queryPublicQuestions(filter, reviewerAllowed);
+      if (env.isProduction) result.items = result.items.filter((q) => q.level !== 'P6');
       res.status(200).json({
         ok: true,
         requestId: (req as RequestWithMeta).requestId,
@@ -680,7 +698,14 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         return;
       }
       const reviewerAllowed = isVerifiedReviewer(req);
+      if (env.isProduction && findManagedQuestion(questionId)) {
+        const bundle = await getReleasedP6Question(managedStore(), questionId);
+        if (!bundle) throw new ApiError(404, 'QUESTION_NOT_FOUND', 'Question is not released.');
+        res.json({ ok: true, source: 'static_fallback', question: toStudentDeliveryQuestion(bundle.publicRecord) });
+        return;
+      }
       const found = await repository.getPublicQuestionById(questionId, reviewerAllowed);
+      if (env.isProduction && found.item?.level === 'P6') throw new ApiError(404, 'QUESTION_NOT_FOUND', 'Question is not released.');
       if (!found.item) {
         next(new ApiError(404, 'QUESTION_NOT_FOUND', 'Public question record was not found.'));
         return;
@@ -694,6 +719,49 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
     } catch (err) {
       next(err);
     }
+  });
+
+  // Select P6 practice using server-only authored calibration. No numeric level
+  // or confidential evaluator is included in the returned question.
+  router.post('/select-p6', async (req, res, next) => {
+    try {
+      const body = (req.body ?? {}) as Record<string, unknown>;
+      const objectiveId = typeof body.objectiveId === 'string' ? body.objectiveId : '';
+      const pathway = body.pathway;
+      const targetLevel = body.targetLevel;
+      const purpose = body.purpose;
+      const stringList = (value: unknown): string[] | null =>
+        Array.isArray(value) && value.length <= 100 && value.every((item) =>
+          typeof item === 'string' && item.length <= 128) ? value : null;
+      const exposedQuestionIds = stringList(body.exposedQuestionIds ?? []);
+      const recentVariantFamilies = stringList(body.recentVariantFamilies ?? []);
+      const recentFormats = stringList(body.recentFormats ?? []);
+      if (!VALID_ID_RE.test(objectiveId) || body.level !== 'P6' ||
+          (pathway !== 'Standard' && pathway !== 'Foundation') ||
+          !Number.isInteger(targetLevel) || Number(targetLevel) < 1 || Number(targetLevel) > 10 ||
+          (purpose !== undefined && !VALID_PURPOSES.has(purpose as QuestionPurpose)) ||
+          !exposedQuestionIds || !recentVariantFamilies || !recentFormats) {
+        next(new ApiError(400, 'INVALID_SELECTION_REQUEST', 'Invalid P6 selection request.'));
+        return;
+      }
+      if (env.isProduction) {
+        const selected = await selectReleasedP6(managedStore(), {
+          objectiveId, pathway, targetLevel: Number(targetLevel), purpose: purpose as QuestionPurpose | undefined,
+          exposedQuestionIds, recentVariantFamilies, recentFormats, allowPurposeFallback: body.allowPurposeFallback === true,
+        });
+        res.json({ ok: true, question: selected ? toStudentDeliveryQuestion(selected) : null, source: selected ? 'static_fallback' : null });
+        return;
+      }
+      const selected = await selectCalibratedP6Question({
+        objectiveId, level: 'P6', pathway, targetLevel: Number(targetLevel),
+        purpose: purpose as QuestionPurpose | undefined, exposedQuestionIds, recentVariantFamilies,
+        recentFormats, allowPurposeFallback: body.allowPurposeFallback === true,
+      }, repository);
+      res.json({
+        ok: true, question: selected ? toStudentDeliveryQuestion(selected.question) : null,
+        source: selected?.source ?? null,
+      });
+    } catch (err) { next(err); }
   });
 
   // Authenticated deterministic evaluation for published, student-safe questions only.
@@ -721,6 +789,16 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
       }
 
       const reviewerAllowed = isVerifiedReviewer(req);
+      if (env.isProduction) {
+        if (findManagedQuestion(questionId)) {
+          const evaluation = await evaluateReleasedP6(managedStore(), questionId, rawInput, isSkipped);
+          if (!evaluation) throw new ApiError(404, 'QUESTION_NOT_FOUND', 'Question is not released.');
+          res.json({ ok: true, evaluatedAt: new Date().toISOString(), ...evaluation });
+          return;
+        }
+        const found = await repository.getPublicQuestionById(questionId, false);
+        if (found.item?.level === 'P6') throw new ApiError(404, 'QUESTION_NOT_FOUND', 'Question is not released.');
+      }
       const evaluation = await repository.evaluateQuestionSubmission({
         questionId,
         rawInput,
@@ -772,6 +850,7 @@ export function createQuestionBankRouter(options: QuestionBankRouterOptions = {}
         reviewerAllowed,
       );
 
+      if (env.isProduction) result.items = result.items.filter((item) => item.level !== 'P6');
       res.status(200).json({
         ok: true,
         requestId: (req as RequestWithMeta).requestId,

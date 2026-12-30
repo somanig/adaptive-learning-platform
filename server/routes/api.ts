@@ -1,3 +1,6 @@
+import { createP6ReviewRouter } from './p6Review';
+import type { P6ReviewStore } from '../services/p6CollaborativeReview';
+import { isP6ContentReleaseReady } from '../lib/p6ReleaseReadiness';
 import express, { type RequestHandler, type Router } from 'express';
 import { loadServerEnv, type ServerEnvConfig } from '../lib/env';
 import { getAdminFirestore, getFirebaseAdminStatus, type FirebaseAdminStatus } from '../lib/firebaseAdmin';
@@ -20,7 +23,10 @@ export interface ApiRouterOptions {
   getAiStatus?: () => GeminiFoundationStatus;
   /** Injectable read-only dependency probe for production readiness tests. */
   checkFirestore?: () => Promise<boolean>;
+  /** Injectable for readiness tests. */
+  checkP6Content?: () => boolean;
   questionBankStore?: QuestionBankBackingStore;
+  p6ReviewStore?: P6ReviewStore;
 }
 
 export function createApiRouter(options: ApiRouterOptions = {}): Router {
@@ -90,6 +96,10 @@ export function createApiRouter(options: ApiRouterOptions = {}): Router {
         firestoreAvailable = false;
       }
     }
+    let p6ContentReady = false;
+    if (env.isProduction) {
+      try { p6ContentReady = (options.checkP6Content ?? isP6ContentReleaseReady)(); } catch { p6ContentReady = false; }
+    }
     const ready = !env.isProduction || (firebaseAdmin.configured && firestoreAvailable);
     res.setHeader('Cache-Control', 'no-store');
     res.status(ready ? 200 : 503).json({
@@ -98,6 +108,7 @@ export function createApiRouter(options: ApiRouterOptions = {}): Router {
       dependencies: {
         firebaseAdmin: firebaseAdmin.configured ? 'available' : 'unavailable',
         firestore: !env.isProduction ? 'not_required' : firestoreAvailable ? 'available' : 'unavailable',
+        p6Content: !env.isProduction ? 'not_required' : p6ContentReady ? 'fully_reviewed' : 'managed_review',
       },
     });
   });
@@ -149,6 +160,8 @@ export function createApiRouter(options: ApiRouterOptions = {}): Router {
     });
   });
 
+  router.use('/p6-review', createP6ReviewRouter({ env, auth: authMiddleware, store: options.p6ReviewStore }));
+
   // Central Question Bank API (public student-safe queries, confidential reviewer endpoints, and migrations).
   router.use(
     '/question-bank',
@@ -156,6 +169,7 @@ export function createApiRouter(options: ApiRouterOptions = {}): Router {
       env,
       authMiddleware,
       store: options.questionBankStore,
+      p6ReviewStore: options.p6ReviewStore,
     }),
   );
 

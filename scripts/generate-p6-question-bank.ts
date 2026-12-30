@@ -4,7 +4,7 @@ import { CURRICULUM_OBJECTIVES } from '../server/data/curriculum';
 import { MOE_SYLLABUS_TOPICS } from '../src/data/moeSyllabus2025';
 import { SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG } from '../src/data/mathTopicCatalog';
 import type { LearningObjective, PracticeItem } from '../src/types/domain';
-import { getP6GeneratedObjectiveIdentity, getP6MathStrand, getP6VisualType, isP6QuestionBankSourcePath, P6_QUESTION_BANK_TEMPLATE_IDS } from './p6QuestionBankConfig';
+import { getP6GeneratedObjectiveIdentity, getP6MathStrand, getP6VisualType, isP6QuestionBankSourcePath, P6_QUESTION_BANK_TEMPLATE_IDS, P6_QUESTIONS_PER_INTERNAL_LEVEL, P6_QUESTIONS_PER_PURPOSE_PER_LEVEL } from './p6QuestionBankConfig';
 import type { ConfidentialQuestionRecord, PublicQuestionRecord } from '../src/types/questionBank';
 import { buildCanonicalQuestionBundle, toPublicQuestion } from '../server/lib/questionBankValidator';
 import { normalizeStudentFacingPrompt } from '../src/lib/questionBankPrompt';
@@ -273,10 +273,21 @@ for (const [topicId, topicBatches] of batches) {
     throw new Error(`P6 topic ${topicId}: expected exactly one source batch for each internal difficulty level 1–10`);
   }
   topicBatches.sort((a, b) => a.target.internalDifficultyLevel - b.target.internalDifficultyLevel);
-  const questions = topicBatches.flatMap((batch) =>
+  const candidateQuestions = topicBatches.flatMap((batch) =>
     batch.questions.map((question) => ({ ...question, internalDifficultyLevel: batch.target.internalDifficultyLevel })),
   );
-  if (questions.length !== 800) throw new Error(`P6 topic ${topicId}: expected 800 questions, found ${questions.length}`);
+  if (candidateQuestions.length !== 800) throw new Error(`P6 topic ${topicId}: expected 800 reviewed-candidate drafts, found ${candidateQuestions.length}`);
+  // Each purpose has 20 authored candidates at each internal level, arranged in
+  // five four-question subtopic blocks. Select one from each block, preserving
+  // all four purposes and the full subtopic spread while publishing 20 total
+  // questions per topic/internal level (5 per purpose).
+  const questions = purposes.flatMap((purpose) => {
+    const candidates = candidateQuestions.filter((question) => question.purpose === purpose);
+    if (candidates.length !== 200) throw new Error(`P6 topic ${topicId}: expected 200 ${purpose} candidates across ten levels; found ${candidates.length}`);
+    const selected = candidates.filter((_, index) => index % 4 === 0);
+    if (selected.length !== 50) throw new Error(`P6 topic ${topicId}: expected 50 selected ${purpose} questions across ten levels; found ${selected.length}`);
+    return selected;
+  });
   const objective = makeObjective(topicId, questions);
   objectives.push(objective);
   const publishedPurposeCounts = Object.fromEntries(purposes.map((purpose) => [purpose, 0])) as Record<(typeof purposes)[number], number>;
@@ -320,14 +331,14 @@ for (const [topicId, topicBatches] of batches) {
     publishedPurposeCounts[q.purpose as (typeof purposes)[number]] += 1;
   }
   for (const purpose of purposes) {
-    if (publishedPurposeCounts[purpose] === 0) throw new Error(`P6 topic ${topicId} has no eligible ${purpose} questions after validation`);
+    if (publishedPurposeCounts[purpose] !== P6_QUESTIONS_PER_PURPOSE_PER_LEVEL * 10) throw new Error(`P6 topic ${topicId} requires ${P6_QUESTIONS_PER_PURPOSE_PER_LEVEL * 10} eligible ${purpose} questions across ten internal difficulty levels; found ${publishedPurposeCounts[purpose]}.`);
   }
 }
 if (objectives.length === 0 || objectives.length !== batches.size) {
   throw new Error(`P6 generation requires at least one complete topic; built ${objectives.length} from ${batches.size} topic batches.`);
 }
-const expectedQuestionCount = objectives.length * 800;
-const expectedQuestionsPerLevel = objectives.length * 80;
+const expectedQuestionCount = objectives.length * P6_QUESTIONS_PER_INTERNAL_LEVEL * 10;
+const expectedQuestionsPerLevel = objectives.length * P6_QUESTIONS_PER_INTERNAL_LEVEL;
 if (publicRecords.length !== expectedQuestionCount) {
   throw new Error(`P6 publication gate withheld ${expectedQuestionCount - publicRecords.length} of ${expectedQuestionCount} questions; see blockedDetails in the generator report.`);
 }

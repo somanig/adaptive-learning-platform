@@ -1,3 +1,4 @@
+import { P6ReviewWorkspace } from './P6ReviewWorkspace';
 import React, { useMemo, useState } from 'react';
 import {
   Activity,
@@ -49,6 +50,7 @@ interface RoleEntry {
 
 interface Props {
   adaptiveConfig: AdaptiveConfig;
+  getAuthToken: () => Promise<string | null>;
   onSaveConfig: (next: AdaptiveConfig) => void;
   learners: SyntheticLearner[];
   reviews: ContentReviewRecord[];
@@ -78,6 +80,7 @@ function gateTone(status: string): {
 }
 
 export const AdminWorkspace: React.FC<Props> = ({
+  getAuthToken,
   adaptiveConfig,
   onSaveConfig,
   learners,
@@ -270,6 +273,10 @@ export const AdminWorkspace: React.FC<Props> = ({
       </SurfaceCard>
 
       {/* Tabs */}
+      <details className="rounded-xl border bg-white p-3">
+        <summary className="cursor-pointer font-semibold">P6 collaborative review and publishing</summary>
+        <P6ReviewWorkspace getAuthToken={getAuthToken} />
+      </details>
       <SegmentedTabs
         ariaLabel="Administrator governance sections"
         accent="coral"

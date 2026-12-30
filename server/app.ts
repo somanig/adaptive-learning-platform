@@ -1,3 +1,4 @@
+import { createApiRateLimiter } from './middleware/apiRateLimit';
 import express, { type Express } from 'express';
 import { getAllowedOrigins, loadServerEnv, type ServerEnvConfig } from './lib/env';
 import {
@@ -60,6 +61,7 @@ export function createServerApp(options: ServerAppOptions = {}): Express {
 
   app.use(attachRequestId);
   app.use(requestLogger);
+  if (env.isProduction) app.use('/api', createApiRateLimiter());
   app.use('/api', express.json({ limit: '64kb' }));
 
   app.use('/api', createApiRouter({ env, ...options.apiOptions }));

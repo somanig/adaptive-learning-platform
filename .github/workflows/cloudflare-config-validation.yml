@@ -1,0 +1,46 @@
+name: Cloudflare Configuration Validation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-config-validation
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate production configuration without deployment
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CF_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
+      CF_D1_DATABASE_ID: ${{ vars.CF_D1_DATABASE_ID }}
+      CF_FREE_PLAN_CONFIRMED: ${{ vars.CF_FREE_PLAN_CONFIRMED }}
+      FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+      FIREBASE_WEB_CONFIG: ${{ secrets.FIREBASE_WEB_CONFIG }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Validate required configuration and create ignored local config
+        run: bun run cf:config
+
+      - name: Build Cloudflare application
+        run: bun run cf:build
+
+      - name: Validate Worker bundle with Wrangler dry run
+        run: bunx wrangler deploy --dry-run --outdir .cloudflare/worker-build --config wrangler.local.jsonc
+
+      - name: Confirm no tracked files were changed
+        run: git diff --exit-code
