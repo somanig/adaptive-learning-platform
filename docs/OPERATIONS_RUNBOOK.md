@@ -135,3 +135,11 @@ After withdrawal, check:
 - Learner evidence is still present. A test in `tests/operationsRollback.test.ts` checks that attempts and progress stay after withdrawal.
 
 To release the topic again after a fix, it must pass the release gate again. Do not create sign-offs or releases in SQL, seeds, scripts or documentation.
+
+## 4. Turso data move and rollback
+
+### Data move
+Run `.github/workflows/cloudflare-turso-data-move.yml` manually. Type `MOVE_LIVE_DATA_TO_TURSO` in the confirmation input. The job reads D1 with SELECT statements only, creates the full schema in Turso, copies every table in foreign-key-safe order, and checks per-table row counts. It prints only table names and counts. It stops on any mismatch. Set `allow_non_empty_turso` to true only with explicit instruction; the job warns loudly and still never deletes rows.
+
+### Rollback to the previous Worker version
+A Worker rollback changes only the running Worker code. It does not change Turso data. Follow section 2 of this runbook and use `scripts/rollback-cloudflare-worker.ts`. After rollback, check `GET /api/health`: `ok` should be `true` and `build` should match the previous commit.
