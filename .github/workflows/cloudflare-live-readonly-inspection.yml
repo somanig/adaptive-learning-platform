@@ -48,6 +48,9 @@ jobs:
       - name: Confirm target D1 database metadata
         run: bunx wrangler d1 info adaptive-p6-pilot --json --config wrangler.local.jsonc
 
+      - name: Verify D1 Time Travel availability and current bookmark (read-only)
+        run: bunx wrangler d1 time-travel info adaptive-p6-pilot --json --config wrangler.local.jsonc
+
       - name: List deployed Worker versions
         run: bunx wrangler deployments list --name adaptive-p6-pilot --json --config wrangler.local.jsonc
 
