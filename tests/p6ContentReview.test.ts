@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { p6ReviewDecision, readP6ReviewManifest, readP6SourceDigests, type P6ReviewManifest } from '../scripts/p6ContentReview';
+import { p6PublicationFields, p6ReviewDecision, readP6ReviewManifest, readP6SourceDigests, type P6ReviewManifest } from '../scripts/p6ContentReview';
+import { deriveBasePublicationStatus } from '../src/lib/questionBankPolicy';
 
 const review = (reviewerId: string) => ({
   reviewerId, evidence: 'review-record/' + reviewerId, approvedAt: '2026-01-01T00:00:00Z',
@@ -29,4 +30,19 @@ test('new and changed content requires independent, digest-bound review evidence
   assert.equal(p6ReviewDecision(id, 'modified', manifest), 'blocked');
   manifest.approvals[id].hintSafety.evidence = '';
   assert.equal(p6ReviewDecision(id, 'digest', manifest), 'blocked');
+});
+
+test('technical-preview and blocked P6 content cannot be student-published', () => {
+  const unpublished = {
+    approvalStatus: 'validated',
+    ...deriveBasePublicationStatus('validated'),
+  };
+  assert.deepEqual(unpublished, {
+    approvalStatus: 'validated',
+    publicationStatus: 'unpublished_draft',
+    isActive: false,
+  });
+  assert.equal(p6PublicationFields('approved'), null);
+  assert.deepEqual(p6PublicationFields('technical_preview'), unpublished);
+  assert.deepEqual(p6PublicationFields('blocked'), unpublished);
 });

@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { isP6QuestionBankSourcePath } from './p6QuestionBankConfig';
+import { deriveBasePublicationStatus } from '../src/lib/questionBankPolicy';
 
 export interface P6ReviewManifest {
   schemaVersion: 1;
@@ -62,6 +63,19 @@ export function p6ReviewDecision(id: string, digest: string, manifest: P6ReviewM
     return 'blocked';
   }
   return manifest.technicalPreview[id] === digest ? 'technical_preview' : 'blocked';
+}
+
+/**
+ * Technical-preview or blocked content must never be marked as student-publishable.
+ * The source batch may pass structural/evaluator checks while still lacking independent
+ * curriculum, mathematics and hint-safety approval.
+ */
+export function p6PublicationFields(decision: 'approved' | 'technical_preview' | 'blocked') {
+  if (decision === 'approved') return null;
+  return {
+    approvalStatus: 'validated' as const,
+    ...deriveBasePublicationStatus('validated'),
+  };
 }
 
 export function readP6ReviewManifest(): P6ReviewManifest {

@@ -168,7 +168,7 @@ test.describe('student learning journey and session recovery', () => {
 
 
 test.describe('generated P6 Standard question-bank delivery', () => {
-  test('Percentage increase and decrease opens a real Guided Practice question instead of the preparing empty state', async ({ page }) => {
+  test('unapproved Percentage increase and decrease preview shows a clear preparing state', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('navigation', { name: 'Workspace selector' })
       .getByRole('button', { name: 'Student', exact: true }).click();
@@ -188,10 +188,8 @@ test.describe('generated P6 Standard question-bank delivery', () => {
     }
 
     await page.getByRole('button', { name: 'Try guided practice' }).click();
-    await expect(page.getByText(/Practice questions for this topic are being prepared/i)).toHaveCount(0);
-    const practiceForm = page.locator('form:visible').first();
-    await expect(practiceForm).toBeVisible();
-    expect((await practiceForm.innerText()).trim().length).toBeGreaterThan(30);
+    await expect(page.getByText(/Practice questions for this topic are being prepared/i)).toBeVisible();
+    await expect(page.locator('form:visible')).toHaveCount(0);
   });
 });
 

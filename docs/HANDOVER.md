@@ -238,6 +238,7 @@ Runbook: `docs/CONTENT_REVIEW_AND_RELEASE.md`.
 - Rate-limit namespace ID uniqueness across the Cloudflare account: confirm `9026123001`, `9026123002` and `9026123003` are unique.
 - Owner decision: how should existing student accounts be linked to a guardian?
 - Real learner onboarding stays blocked until the open items and remaining production gates are closed. Use synthetic data only.
+- Data note: answer content and answer-side data sit in the public Git history of this repository. This blocks real learner data until that history is cleaned or the repository is made private.
 
 ## 13. Development process and checks
 
