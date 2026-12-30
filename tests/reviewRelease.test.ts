@@ -268,3 +268,41 @@ test('synthetic batch release refuses every topic in the transaction when one to
     assert.equal(Number((sqlite.prepare('SELECT count(*) AS n FROM release_audit').get() as { n: number }).n), 1);
   } finally { sqlite.close(); }
 });
+
+test('realistic live question shape loads through getReviewQueue without throwing', async () => {
+  const { sqlite, db } = harness();
+  try {
+    seedTopic(sqlite, 'topic-live', 1);
+    const publicJson = JSON.stringify({
+      questionId: 'live-q1', stem: 'Solve 2x = 8.', optionsPublic: [], hintsSafe: {}, format: 'numeric',
+      publicationStatus: 'published', quarantineStatus: 'none', requiresHumanReview: false, isActive: true,
+    });
+    const privateJson = JSON.stringify({
+      evaluator: {
+        evaluatorId: 'live_eval_sg_math_p6_algebra_equations_q1',
+        evaluatorVersion: '1.0.0',
+        evaluatorType: 'deterministic_numeric',
+        canonicalAnswer: '4',
+        acceptedEquivalents: [7, '7', 4],
+        unit: '',
+        tolerance: 0,
+        allowEquivalentForms: true,
+        requireSimplified: false,
+        stemAllowedNumbers: ['4'],
+      },
+      explanation: 'Live explanation.',
+    });
+    const reviewJson = JSON.stringify({
+      prompt: 'Solve 2x = 8.', answer: '4', options: [], hintLadder: { L0: 'Live hint' },
+      workedSolution: 'Live worked solution.',
+    });
+    sqlite.prepare(`INSERT INTO questions(id,topic_id,digest,ordinal,purpose,difficulty,public_json,private_json,review_json,valid,example,content_review_pass)
+      VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`).run(
+      'live-q1', 'topic-live', 'v1', 0, 'guided_practice', 5,
+      publicJson, privateJson, reviewJson, 1, 0, 1,
+    );
+    const queue = await getReviewQueue(db, 'topic-live');
+    assert.ok(queue);
+    assert.equal(queue.questions.length, 1);
+  } finally { sqlite.close(); }
+});

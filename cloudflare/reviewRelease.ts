@@ -182,6 +182,16 @@ export function evaluateQuestionChecks(question: QuestionRow) {
     ? evaluator as Partial<EvaluatorSpec>
     : null;
   const canonicalAnswer = nonEmptyString(evaluatorObject?.canonicalAnswer);
+  const normalizedEvaluator = evaluatorObject
+    ? {
+        ...evaluatorObject,
+        acceptedEquivalents: Array.isArray(evaluatorObject.acceptedEquivalents)
+          ? evaluatorObject.acceptedEquivalents
+              .filter((value) => value !== null && value !== undefined)
+              .map((value) => (typeof value === 'string' ? value : String(value)))
+          : evaluatorObject.acceptedEquivalents,
+      }
+    : null;
   const answerText = nonEmptyString(reviewData.answer);
   let answerPassed = false;
   let answerMessage = '';
@@ -189,14 +199,19 @@ export function evaluateQuestionChecks(question: QuestionRow) {
     answerMessage = 'The question review record has no answer.';
   } else if (!canonicalAnswer) {
     answerMessage = 'The evaluator has no canonical answer.';
-  } else if (!evaluatorObject || typeof evaluatorObject.evaluatorType !== 'string') {
+  } else if (!normalizedEvaluator || typeof normalizedEvaluator.evaluatorType !== 'string') {
     answerMessage = 'The evaluator specification is missing or invalid.';
   } else {
-    const outcome = evaluateDeterministicAnswer(canonicalAnswer, evaluatorObject as EvaluatorSpec, false);
-    answerPassed = outcome.outcome === 'correct' && outcome.score === 1;
-    answerMessage = answerPassed
-      ? 'Canonical answer passes the deterministic evaluator self-check.'
-      : `Evaluator self-check failed with outcome ${outcome.outcome}.`;
+    try {
+      const outcome = evaluateDeterministicAnswer(canonicalAnswer, normalizedEvaluator as EvaluatorSpec, false);
+      answerPassed = outcome.outcome === 'correct' && outcome.score === 1;
+      answerMessage = answerPassed
+        ? 'Canonical answer passes the deterministic evaluator self-check.'
+        : `Evaluator self-check failed with outcome ${outcome.outcome}.`;
+    } catch (error) {
+      answerPassed = false;
+      answerMessage = `Evaluator self-check threw: ${error instanceof Error ? error.message : String(error)}.`;
+    }
   }
   checks.push({
     code: 'valid_answer',
@@ -294,7 +309,17 @@ async function buildGate(
         ordinal: question.ordinal,
       });
     }
-    const { checks } = evaluateQuestionChecks(question);
+    let checks: QuestionCheck[];
+    try {
+      checks = evaluateQuestionChecks(question).checks;
+    } catch (error) {
+      checks = [{
+        code: 'question_evaluation_failed',
+        label: 'Question checks could not be evaluated',
+        passed: false,
+        message: `Question checks could not be evaluated: ${error instanceof Error ? error.message : String(error)}.`,
+      }];
+    }
     for (const check of checks.filter((item) => !item.passed)) {
       issues.push({
         code: `question:${question.id}:${check.code}`,
@@ -373,24 +398,50 @@ export async function getReviewQueue(db: D1Database, topicId: string): Promise<R
   let missing = 0;
   const queueQuestions: QueueQuestion[] = [];
   for (const question of questions) {
-    const { checks, publicData, privateData, reviewData } = evaluateQuestionChecks(question);
-    const contentHash = await computeQuestionContentHash(question);
-    const signoff = current.get(`${question.id}:${question.content_review_pass}`) ?? null;
-    if (!signoff || signoff.content_hash !== contentHash) missing += 1;
-    else if (signoff.decision === 'approved') approved += 1;
-    else rejected += 1;
-    queueQuestions.push({
-      id: question.id,
-      ordinal: question.ordinal,
-      purpose: question.purpose,
-      text: questionText(publicData, reviewData),
-      answer: questionAnswer(reviewData, privateData),
-      dimensions: REVIEW_DIMENSIONS,
-      checks,
-      contentHash,
-      reviewPass: question.content_review_pass,
-      signoff,
-    });
+    try {
+      const { checks, publicData, privateData, reviewData } = evaluateQuestionChecks(question);
+      const contentHash = await computeQuestionContentHash(question);
+      const signoff = current.get(`${question.id}:${question.content_review_pass}`) ?? null;
+      if (!signoff || signoff.content_hash !== contentHash) missing += 1;
+      else if (signoff.decision === 'approved') approved += 1;
+      else rejected += 1;
+      queueQuestions.push({
+        id: question.id,
+        ordinal: question.ordinal,
+        purpose: question.purpose,
+        text: questionText(publicData, reviewData),
+        answer: questionAnswer(reviewData, privateData),
+        dimensions: REVIEW_DIMENSIONS,
+        checks,
+        contentHash,
+        reviewPass: question.content_review_pass,
+        signoff,
+      });
+    } catch (error) {
+      const message = `Question could not be loaded: ${error instanceof Error ? error.message : String(error)}.`;
+      const contentHash = await computeQuestionContentHash(question).catch(() => '');
+      const signoff = current.get(`${question.id}:${question.content_review_pass}`) ?? null;
+      if (!signoff || signoff.content_hash !== contentHash) missing += 1;
+      else if (signoff.decision === 'approved') approved += 1;
+      else rejected += 1;
+      queueQuestions.push({
+        id: question.id,
+        ordinal: question.ordinal,
+        purpose: question.purpose,
+        text: question.id,
+        answer: '',
+        dimensions: REVIEW_DIMENSIONS,
+        checks: [{
+          code: 'question_load_failed',
+          label: 'Question could not be loaded for review',
+          passed: false,
+          message,
+        }],
+        contentHash,
+        reviewPass: question.content_review_pass,
+        signoff,
+      });
+    }
   }
   return {
     topic: {

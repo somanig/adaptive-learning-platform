@@ -144,7 +144,7 @@ export function evaluateDeterministicAnswer(
   if (spec.evaluatorType === 'exact_choice') {
     const targetNorm = spec.canonicalAnswer.trim().toLowerCase();
     const inputNorm = trimmed.toLowerCase();
-    const eqList = (spec.acceptedEquivalents ?? []).map((e) => e.trim().toLowerCase());
+    const eqList = (spec.acceptedEquivalents ?? []).map((e) => String(e).trim().toLowerCase());
     const matched = inputNorm === targetNorm || eqList.includes(inputNorm);
     return {
       outcome: matched ? 'correct' : 'incorrect',
@@ -227,7 +227,7 @@ export function evaluateDeterministicAnswer(
   let equivalentMatch = false;
   if (!exactEqual && allowEquiv && spec.acceptedEquivalents) {
     equivalentMatch = spec.acceptedEquivalents.some((eq) => {
-      const pEq = parseRational(eq);
+      const pEq = parseRational(String(eq));
       return pEq ? rationalsEqual(parsedInput, pEq) : false;
     });
   }
