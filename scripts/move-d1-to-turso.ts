@@ -149,7 +149,8 @@ async function main(): Promise<void> {
     const quotedColumns = columns.map(quoteIdentifier).join(', ');
     const placeholders = columns.map(() => '?').join(', ');
     // One statement carries many rows, because one row per round trip is very slow.
-    const rowsPerStatement = Math.max(1, Math.floor(900 / columns.length));
+    // Keep each statement small enough that the upload stays reliable.
+    const rowsPerStatement = Math.max(1, Math.floor(200 / columns.length));
     const insertSqlByCount = new Map<number, string>();
     const insertSqlFor = (count: number): string => {
       let sql = insertSqlByCount.get(count);
@@ -170,9 +171,21 @@ async function main(): Promise<void> {
       if (!rows.length) break;
       for (let start = 0; start < rows.length; start += rowsPerStatement) {
         const chunk = rows.slice(start, start + rowsPerStatement);
-        const insertStatement = db.prepare(insertSqlFor(chunk.length));
-        insertStatement.bind(...chunk.flatMap((row) => columns.map((col) => row[col] ?? null)));
-        await insertStatement.run();
+        let lastError: unknown;
+        for (let attempt = 1; attempt <= 3; attempt += 1) {
+          try {
+            const insertStatement = db.prepare(insertSqlFor(chunk.length));
+            insertStatement.bind(...chunk.flatMap((row) => columns.map((col) => row[col] ?? null)));
+            await insertStatement.run();
+            lastError = undefined;
+            break;
+          } catch (error) {
+            lastError = error;
+            console.warn(`Retry ${attempt} for ${tableName} rows ${offset + start}:`, error instanceof Error ? error.message : String(error));
+            await new Promise((resolve) => setTimeout(resolve, 500 * attempt));
+          }
+        }
+        if (lastError) throw lastError;
       }
       offset += rows.length;
     }
