@@ -1,4 +1,5 @@
-import { describe, expect, test } from 'bun:test';
+import assert from 'node:assert/strict';
+import { describe, test } from 'node:test';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -17,20 +18,20 @@ describe('Turso data layer', () => {
     await db.prepare('INSERT INTO t (value) VALUES (?)').bind('a').run();
     await db.prepare('INSERT INTO t (value) VALUES (?)').bind('b').run();
     const first = await db.prepare('SELECT value FROM t ORDER BY id').bind().first<{ value: string }>();
-    expect(first?.value).toBe('a');
+    assert.equal(first?.value, 'a');
     const all = await db.prepare('SELECT value FROM t ORDER BY id').bind().all<{ value: string }>();
-    expect(all.results.map((r) => r.value)).toEqual(['a', 'b']);
+    assert.deepEqual(all.results.map((r) => r.value), ['a', 'b']);
     const batch = await db.batch([
       db.prepare('INSERT INTO t (value) VALUES (?)').bind('c'),
       db.prepare('INSERT INTO t (value) VALUES (?)').bind('d'),
     ]);
-    expect(batch).toHaveLength(2);
+    assert.equal(batch.length, 2);
     const count = await db.prepare('SELECT count(*) AS n FROM t').first<{ n: number }>();
-    expect(count?.n).toBe(4);
+    assert.equal(count?.n, 4);
   });
 
   test('databaseFromEnv requires TURSO_DATABASE_URL', () => {
-    expect(() => databaseFromEnv({})).toThrow('TURSO_DATABASE_URL is not configured.');
+    assert.throws(() => databaseFromEnv({}), /TURSO_DATABASE_URL is not configured\./);
   });
 });
 
@@ -39,12 +40,12 @@ describe('Turso migration runner', () => {
     const path = localDbPath();
     const db = createDatabase(createClient({ url: `file:${path}` }));
     const result = await applyTursoMigrations({ db, migrationsDir: 'cloudflare/migrations' });
-    expect(result.applied.length).toBeGreaterThan(0);
+    assert.ok(result.applied.length > 0);
     const row = await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='ops_daily_counters'")
       .first<{ name: string }>();
-    expect(row?.name).toBe('ops_daily_counters');
+    assert.equal(row?.name, 'ops_daily_counters');
     const second = await applyTursoMigrations({ db, migrationsDir: 'cloudflare/migrations' });
-    expect(second.applied).toHaveLength(0);
+    assert.equal(second.applied.length, 0);
   });
 });
 
@@ -52,6 +53,7 @@ describe('Worker health check', () => {
   test('health endpoint returns ok against a local libsql database', async () => {
     const db = createDatabase(createClient({ url: `file:${localDbPath()}` }));
     await applyTursoMigrations({ db, migrationsDir: 'cloudflare/migrations' });
+    await db.prepare('PRAGMA foreign_keys = OFF').run();
     await db.prepare("INSERT INTO attempts(id,uid,question_id,topic_id,outcome,score,request_hash,created_at) VALUES('a','u','q','t','correct',1,'h','2026-12-30T00:00:00.000Z')").run();
     const { createOperationalWorker } = await import('../cloudflare/operations');
     const worker = createOperationalWorker(async () => 'uid');
@@ -63,9 +65,9 @@ describe('Worker health check', () => {
       USER_WRITE_LIMITER: { limit: async () => ({ success: true }) },
     } as any;
     const response = await worker.fetch(new Request('http://localhost/api/health'), env);
-    expect(response.status).toBe(200);
+    assert.equal(response.status, 200);
     const body = await response.json() as { ok: boolean; database: string };
-    expect(body.ok).toBe(true);
-    expect(body.database).toBe('ok');
+    assert.equal(body.ok, true);
+    assert.equal(body.database, 'ok');
   });
 });
