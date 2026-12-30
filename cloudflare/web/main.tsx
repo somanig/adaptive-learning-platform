@@ -216,7 +216,7 @@ function Pilot() {
         </div></article>)}
     </section>}
     {user && identity && identity.role !== 'guardian' && <><p className="muted">Signed in as {identity.role}</p><section><label>Topic <select value={topicId} disabled={busy} onChange={(e) => void selectTopic(e.target.value)}>
-      {topics.map((t) => <option key={t.id} value={t.id}>{t.title} · {t.pathway}{identity.role==='student' ? '' : ` · ${t.released ? 'Released' : 'Not released'} · ${t.total} questions`}</option>)}
+      {topics.map((t) => <option key={t.id} value={t.id}>{t.title} · {t.pathway}{identity.role==='student' ? '' : ` · ${t.released ? 'Released' : 'Not released'} · ${t.total} questions`}</option>)}</select></label>
       {!topics.length && <p>No released topics are available.</p>}
       {topic && identity.role === 'student' && <><p>{topic.summary}</p>{topic.example && <details><summary>Worked example</summary><p>{topic.example.problem}</p>
         {topic.example.steps.map((s,i) => <p key={i}>{s.title} · {s.explanation}</p>)}<p>{topic.example.finalAnswer}</p></details>}
