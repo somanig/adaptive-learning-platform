@@ -1,7 +1,7 @@
 import { decodeJwt, decodeProtectedHeader, importX509, jwtVerify } from 'jose';
 import { evaluateDeterministicAnswer } from '../src/lib/mathEvaluator';
 import type { EvaluatorSpec } from '../src/types/domain';
-import { evaluateTopicReleaseGate, getReviewQueue, listTopicReleaseGates, releaseTopics, saveQuestionSignoff, withdrawTopics } from './reviewRelease';
+import { evaluateTopicReleaseGate, getReviewQueue, listTopicReleaseGates, releaseTopics, saveQuestionSignoff, signOffPassingQuestions, withdrawTopics } from './reviewRelease';
 import { databaseFromEnv, type Database } from './database';
 export interface RateLimitBinding { limit(options: { key: string; delta?: number }): Promise<{ success: boolean }> }
 export interface Env {
@@ -451,6 +451,15 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         });
         if (!result.ok) return fail(result.status, result.error ?? 'Sign-off failed.');
         return json({ saved: true, signoff: result.signoff, contentHash: result.contentHash, reviewPass: result.reviewPass });
+      }
+      const signoffBatch = path.match(/^\/api\/signoff-batch\/([A-Za-z0-9_-]+)$/);
+      if (signoffBatch && method === 'POST') {
+        reviewer(user); const topicId = validId(signoffBatch[1]);
+        const body = await bodyOf(request);
+        if (typeof body.comment !== 'string') return fail(400, 'A short comment is required.');
+        const result = await signOffPassingQuestions(db, { topicId, reviewerUid: user.uid, comment: body.comment });
+        if (!result.ok) return fail(result.status, result.error ?? 'Batch sign-off failed.');
+        return json({ approved: result.approved, skipped: result.skipped });
       }
       const releaseGate = path.match(/^\/api\/release-gate\/([A-Za-z0-9_-]+)$/);
       if (releaseGate && method === 'GET') {
