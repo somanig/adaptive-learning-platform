@@ -213,7 +213,7 @@ From the exact-head PR #121 CI run:
 
 - P6 runtime generation: **8 topics, 1,600 source questions, 1,600 generated runtime records passed deterministic publication filters**. This is generated runtime evidence, not evidence of educator approval or a live D1 release.
 - Duplicate-stem diagnostic: **390 files, 21,600 questions, 21,600 unique normalized prompts, zero duplicate prompt groups**.
-- Draft-bank validator: **230 files, 8,800 questions checked, status PASS**.
+- Draft-bank validator: **230 files, 8,800 questions checked, status PASS**. The 10 internal difficulty levels and four purpose categories are validated; P6 runtime output remains 16–20 questions per level overall, not 20 per purpose.
 - P6 source batches preserve 80 candidates per level for the older batches, while the runtime volume policy selects 16–20 questions per internal level. Newer 16–20-candidate batches preserve balanced 4–5-per-purpose content.
 - Student-facing bands remain Basic / Medium / Expert; internal 1–10 difficulty is not exposed.
 - Passing deterministic checks does not substitute for independent human review or release approval.
@@ -228,9 +228,9 @@ From the exact-head PR #121 CI run:
 ### Main CI after PR #121
 
 - Main commit: `05821c90e6bdd69a3272fa227306714aca0af9e6`.
-- Main CI run [#52675620356](https://github.com/somanig/adaptive-learning-platform/actions/runs/52675620356) was still in progress when this section was prepared. Typecheck, app verification, builds and TypeScript tests had passed; Worker bundle and browser/emulator/content checks were still pending.
-- PR #121 exact-head CI is green, but do not describe the new main commit as fully verified until run #52675620356 completes successfully.
+- Main CI run [#52675620356](https://github.com/somanig/adaptive-learning-platform/actions/runs/52675620356) completed successfully on the exact main SHA. It passed source generation and committed-artifact checks, duplicate-stem diagnostics, typecheck, all 64 application verification checks, all TypeScript node:test suites, frontend/server builds, Cloudflare Worker bundle validation, desktop/mobile Playwright smoke tests, Firestore rules emulator tests, the legacy P6 source audit and P5–P6 draft-bank validation.
+- PR #121 exact-head CI also passed: [run #52675237175](https://github.com/somanig/adaptive-learning-platform/actions/runs/52675237175).
 
 ### Updated content release decision
 
-The P6 content pipeline is technically reproducible and the automated diagnostics report no duplicate IDs or normalized prompts in the inspected source set. However, only eight of 23 topics generated runtime records, there is no separate canonical copy for the eight legacy-named source folders, and the live D1 has zero released topics. The P6 content release gate remains **OPEN / NO-GO** for student delivery.
+The P6 content pipeline is technically reproducible. The legacy audit reports zero duplicate IDs across its 6,400 inspected questions; the duplicate-prompt diagnostic and draft-bank validation both passed in main CI. However, only eight of 23 topics generated runtime records, there is no separate canonical copy for the eight legacy-named source folders, and the live D1 has zero released topics. The P6 content release gate remains **OPEN / NO-GO** for student delivery.
