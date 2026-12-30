@@ -192,3 +192,45 @@ The source-hardening PR is merged and its exact-head CI passed. Time Travel avai
 - The GitHub Rulesets endpoint returned an empty array for this repository.
 - Reading classic branch protection for `main` returned HTTP 403 (the connected GitHub integration lacks the required administration permission). Therefore branch protection is **not verified**, rather than conclusively absent.
 - A repository owner should inspect Settings → Branches / Rulesets and enforce pull-request-only changes, required Cloud CI, conversation resolution, no force-push and no branch deletion.
+
+
+## 10. P6 content and source audit — 30 December 2026
+
+The corrected legacy audit is merged in PR #121. Its exact-head Cloud CI passed: [run #52675237175](https://github.com/somanig/adaptive-learning-platform/actions/runs/52675237175).
+
+### Verified source-batch findings
+
+- The audit found **80 legacy-named source files containing 6,400 questions** across eight P6 topic folders.
+- There are **zero duplicate legacy question IDs** in those folders.
+- All eight folders are now correctly identified as **canonical source aliases**: their ten level batches map to the canonical topic IDs used by the P6 generator.
+- There are **zero genuinely missing canonical topics** in this eight-folder alias set.
+- There is no separate canonical folder copy for these pairs, so a field-by-field legacy-versus-canonical comparison cannot be performed. All eight folders remain preserved and non-archivable. No content was deleted or changed by the audit.
+- This does not prove that all questions are mathematically correct or educator-approved; the source content remains subject to independent review.
+
+### Current generation and draft validation
+
+From the exact-head PR #121 CI run:
+
+- P6 runtime generation: **8 topics, 1,600 source questions, 1,600 eligible generated public records, 0 blocked by deterministic publication checks**. This is generated runtime evidence, not evidence of a live D1 release.
+- Duplicate-stem diagnostic: **390 files, 21,600 questions, 21,600 unique normalized prompts, zero duplicate prompt groups**.
+- Draft-bank validator: **230 files, 8,800 questions checked, status PASS**.
+- P6 source batches preserve 80 candidates per level for the older batches, while the runtime volume policy selects 16–20 questions per internal level. Newer 16–20-candidate batches preserve balanced 4–5-per-purpose content.
+- Student-facing bands remain Basic / Medium / Expert; internal 1–10 difficulty is not exposed.
+- Passing deterministic checks does not substitute for independent human review or release approval.
+
+### Coverage interpretation
+
+- The source generator maps all **23 official P6 Standard/Foundation topics** to templates, but only **8 topics** currently have complete approved source batches that generated runtime records in this CI run.
+- The other 15 template mappings are not proof of authored content or learner delivery.
+- The live D1 database remains **23 topic records, 0 released topics, 8,800 declared questions** as of the latest read-only inspection. No topic is currently eligible for live student delivery from that database.
+- The 1,600 generated runtime records, 8,800 draft-bank candidate records and 8,800 D1 declared question count are three different measures and must not be added together or treated as a single approved question total.
+
+### Main CI after PR #121
+
+- Main commit: `05821c90e6bdd69a3272fa227306714aca0af9e6`.
+- Main CI run [#52675620356](https://github.com/somanig/adaptive-learning-platform/actions/runs/52675620356) was still in progress when this section was prepared. Typecheck, app verification, builds and TypeScript tests had passed; Worker bundle and browser/emulator/content checks were still pending.
+- PR #121 exact-head CI is green, but do not describe the new main commit as fully verified until run #52675620356 completes successfully.
+
+### Updated content release decision
+
+The P6 content pipeline is technically reproducible and the automated diagnostics report no duplicate IDs or normalized prompts in the inspected source set. However, only eight of 23 topics generated runtime records, there is no separate canonical copy for the eight legacy-named source folders, and the live D1 has zero released topics. The P6 content release gate remains **OPEN / NO-GO** for student delivery.
