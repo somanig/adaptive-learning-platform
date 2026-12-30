@@ -64,6 +64,20 @@ export function p6ReviewDecision(id: string, digest: string, manifest: P6ReviewM
   return manifest.technicalPreview[id] === digest ? 'technical_preview' : 'blocked';
 }
 
+/**
+ * Technical-preview or blocked content must never be marked as student-publishable.
+ * The source batch may pass structural/evaluator checks while still lacking independent
+ * curriculum, mathematics and hint-safety approval.
+ */
+export function p6PublicationFields(decision: 'approved' | 'technical_preview' | 'blocked') {
+  if (decision === 'approved') return null;
+  return {
+    approvalStatus: 'validated' as const,
+    publicationStatus: 'unpublished_draft' as const,
+    isActive: false as const,
+  };
+}
+
 export function readP6ReviewManifest(): P6ReviewManifest {
   return JSON.parse(readFileSync(join(process.cwd(), 'server', 'data', 'p6ContentReviewManifest.json'), 'utf8')) as P6ReviewManifest;
 }
