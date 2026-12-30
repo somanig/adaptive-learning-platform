@@ -80,7 +80,16 @@
 - Exact PR-head Cloud CI #1380 passed on `eb282e8285ef3787528f804af71d86277c916353`: https://github.com/somanig/adaptive-learning-platform/actions/runs/52639149534.
 - The run completed the full Cloud CI job, including desktop/mobile browser smoke tests, Firestore emulator tests, legacy P6 draft audit and authoring-batch validation.
 - Added `.github/workflows/cloudflare-config-validation.yml`: manually triggered configuration validation, Cloudflare build and Wrangler dry-run only. It does not deploy or change D1.
-- The manual configuration workflow has not yet been dispatched; no successful configuration-validation run is claimed.
+- The manual configuration workflow was dispatched from `main` and passed on 30 December 2026: [run #2](https://github.com/somanig/adaptive-learning-platform/actions/runs/52642029684). Configuration validation, Cloudflare application build, Wrangler dry-run packaging and tracked-file cleanliness all passed. This is configuration/build evidence only; it does not prove the live Worker revision, D1 migration state, backup/restore or topic-release state.
 - No live Worker deployment, D1 migration, backup, seed, topic release or real learner-data operation was performed.
 - Next: dispatch configuration validation on main; verify live Worker/D1/migrations/release state; back up D1 and verify restore; then separately apply migration 0003, deploy the matching Worker, and run synthetic end-to-end tests.
 - Production remains **NO-GO for real learner data** pending P6 content/review completion, guardian/consent/privacy controls and operational recovery evidence.
+
+
+## 30 December 2026 — configuration validation passed
+
+- Manual workflow run: `52642029684` (run number 2), triggered by the product owner on `main` at commit `ef286bb03042552d27afce9ec137c572c36a6805`.
+- All eight substantive workflow steps passed: locked dependency install; strict configuration validation and ignored local config creation; Cloudflare application build; Wrangler dry-run bundle validation; and confirmation that no tracked files changed.
+- Evidence: https://github.com/somanig/adaptive-learning-platform/actions/runs/52642029684
+- No deployment, D1 migration, seed/import, topic release or real learner-data write was performed by this workflow.
+- Next gate: verify the existing live Worker and D1 identities, applied migration history and current topic-release state; then verify a recoverable D1 backup before any schema change. Do not infer these facts from configuration validation.
