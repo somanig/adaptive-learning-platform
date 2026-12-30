@@ -1,4 +1,4 @@
-import { readP6SourceDigests, readP6ReviewManifest, p6ReviewDecision } from './p6ContentReview';
+import { readP6SourceDigests, readP6ReviewManifest, p6ReviewDecision, p6PublicationFields } from './p6ContentReview';
 import { isValidPurposeDistribution, selectP6RuntimeQuestions } from '../src/lib/questionBankVolumePolicy';
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -122,6 +122,11 @@ for (const [topicId, topicBatches] of batches) {
     // delivery DTO strips this field; the UI continues to show only Basic/Medium/Expert.
     bundle.confidentialRecord.internalDifficultyLevel = q.internalDifficultyLevel;
     const publicRecord = toPublicQuestion(bundle.publicRecord);
+    // Structural validation is not educator approval. Keep technical-preview content
+    // explicitly inactive/unpublished until the digest-bound independent review is complete.
+    const reviewDecision = p6ReviewDecision(topicId, sourceDigests[topicId] ?? '', reviewManifest);
+    const publicationFields = p6PublicationFields(reviewDecision);
+    if (publicationFields) Object.assign(publicRecord, publicationFields);
     // Public runtime records contain only difficulty bands/vectors; exact 1–10 is confidential server metadata.
     delete publicRecord.difficultyLevel;
     publicRecords.push(publicRecord);
