@@ -65,23 +65,13 @@ const makeEvalSpec = (overrides: Partial<EvaluatorSpec> = {}): EvaluatorSpec => 
   ...overrides,
 });
 
-test('P6 technical-preview banks remain inactive until independent review approval', async () => {
+test('P6 technical-preview banks are excluded from the student-delivery artifact until independent review approval', async () => {
   const generatedObjectives = CLIENT_CURRICULUM_OBJECTIVES.filter((objective) => objective.id.startsWith('p6s_bank_'));
   assert.equal(generatedObjectives.length, 8);
   const corpus = getServerStaticFallbackCorpus();
-  const generatedRecords = corpus.publicRecords.filter((record) => record.objectiveId.startsWith('p6s_bank_'));
-  assert.equal(generatedRecords.length, 1600);
-  assert.ok(generatedRecords.every((record) =>
-    record.approvalStatus === 'validated' &&
-    record.publicationStatus === 'unpublished_draft' &&
-    record.isActive === false,
-  ), 'P6 technical-preview records must be inactive and unpublished.');
-  for (const objective of generatedObjectives) {
-    const eligible = generatedRecords.filter((record) =>
-      record.objectiveId === objective.id && isQuestionEligibleForStudentDelivery(record),
-    );
-    assert.equal(eligible.length, 0, `Unapproved P6 questions became eligible for ${objective.id}`);
-  }
+  assert.equal(corpus.publicRecords.filter((record) => record.objectiveId.startsWith('p6s_bank_')).length, 0,
+    'Unapproved P6 technical-preview records must not enter the public runtime artifact.');
+  assert.equal(corpus.confidentialById.size, 1600, 'Server-side preview evaluator corpus remains available for controlled review tooling.');
   const serverQuestionRepository = new QuestionBankRepository();
   const delivered = await serverQuestionRepository.queryPublicQuestions({
     objectiveId: generatedObjectives[0].id,
@@ -90,22 +80,16 @@ test('P6 technical-preview banks remain inactive until independent review approv
     limit: 5,
   });
   assert.equal(delivered.items.length, 0, 'Unapproved P6 technical-preview questions must not be delivered.');
-  const candidate = generatedRecords.find((record) =>
-    record.objectiveId === generatedObjectives[0].id && record.purpose === 'guided_practice',
+  const candidate = [...corpus.confidentialById.values()].find((record) =>
+    record.objectiveId === generatedObjectives[0].id && record.questionId.includes('_gp_'),
   );
-  if (!candidate) throw new Error('Generated P6 guided candidate was not found.');
-  assert.equal(candidate.difficultyLevel, undefined, 'Internal 1–10 difficulty must not be in the public record.');
-  const confidential = corpus.confidentialById.get(candidate.questionId);
-  if (!confidential) throw new Error('Server-side evaluator record was not generated.');
-  const evaluated = evaluateServerStaticQuestionAnswer({
+  if (!candidate) throw new Error('Server-side P6 guided candidate was not generated.');
+  assert.equal(evaluateServerStaticQuestionAnswer({
     questionId: candidate.questionId,
-    rawInput: confidential.canonicalAnswer,
+    rawInput: candidate.canonicalAnswer,
     isSkipped: false,
-  });
-  assert.equal(evaluated?.outcome, 'correct');
-  assert.equal(evaluated?.eligibleForStudent, false);
+  }), null, 'Unapproved content must not be evaluable through the student-facing static endpoint.');
 });
-
 test('P6 draft hint ladders use topic-specific methods and avoid generic placeholder hints', () => {
   const algebra = buildP6DraftHintLadder('sg-math-p6-algebra-equations', 'guided_practice');
   const circle = buildP6DraftHintLadder('sg-math-p6-circle', 'transfer');
