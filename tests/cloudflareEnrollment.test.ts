@@ -29,6 +29,7 @@ test('verified enrollment bootstraps once and requires administrator approval', 
       catch(e) { sqlite.exec('ROLLBACK'); throw e; }
     }};
     // The test verifier substitutes for Firebase signature verification.
+    const allowRateLimit = { limit: async () => ({ success: true }) };
     const worker=createWorker(async token=>String(decodeJwt(token).sub));
     const token=(uid:string,email:string,verified=true) =>
       'e30.'+Buffer.from(JSON.stringify({sub:uid,email,email_verified:verified})).toString('base64url')+'.test';
@@ -36,7 +37,7 @@ test('verified enrollment bootstraps once and requires administrator approval', 
       const response=await worker.fetch(new Request('https://pilot.test/api/'+path,{
         method:body?'POST':'GET',headers:{Authorization:'Bearer '+bearer},
         ...(body?{body:JSON.stringify(body)}:{})
-      }),{DB:db,FIREBASE_PROJECT_ID:'test'});
+      }),{DB:db,FIREBASE_PROJECT_ID:'test',API_IP_LIMITER:allowRateLimit,USER_API_LIMITER:allowRateLimit,USER_WRITE_LIMITER:allowRateLimit});
       return {status:response.status,data:await response.json() as any};
     }
     const a=token('admin','admin@example.com'), s=token('student','student@example.com');
