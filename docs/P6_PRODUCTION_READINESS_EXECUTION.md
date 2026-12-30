@@ -22,8 +22,8 @@ Do not describe P6 as production-ready until every P0 gate has implementation ev
 - Dedicated P6 generation workflow run #4 / ID `52515617608` also completed successfully on the same commit.
 - The source-only alpha is published; this does not imply a hosted deployment or production approval. Branch protection was previously found disabled and must be enabled before a stable production release; current protection state is not re-verified by this release operation.
 - The implementation is React/Vite/TypeScript with an Express/Node server and Firebase Authentication/Firestore integration. The historical WS01 approved baseline was Cloudflare Pages/Workers + Hono + Supabase. The repository's Firebase direction is the current working implementation, ADR 0001 now formally accepts Firebase/Express as the alpha and controlled-pilot implementation baseline. Cloud Run in Singapore is the preferred hosting candidate, but deployment is deferred under the strict no-billing constraint; see `docs/ARCHITECTURE_DECISIONS.md`.
-- The current main runtime baseline contains 6,400 P6 Standard questions across eight microtopics. PR #92 corrects the generated runtime target to 1,600 questions (20 per topic per internal difficulty level across four purposes). There is no generated P6 Foundation runtime bank.
-- Current P6 scope map: 14 Standard + 9 Foundation official-syllabus-aligned microtopics (23 total). The eight existing Standard topics currently have 800 runtime records each on main. The corrected target is 200 runtime records per topic (20 at each of ten internal difficulty levels); six Standard and all nine Foundation microtopics remain unbuilt.
+- The current main runtime baseline contains 6,400 P6 Standard questions across eight microtopics. PR #92 aligns generated runtime volume to 16 questions per topic per internal difficulty level across four purposes. There is no generated P6 Foundation runtime bank.
+- Current P6 scope map: 14 Standard + 9 Foundation official-syllabus-aligned microtopics (23 total). The eight existing Standard topics currently have 800 runtime records each on main. The corrected target is 160 runtime records per topic (16 at each of ten internal difficulty levels); six Standard and all nine Foundation microtopics remain unbuilt.
 - PR #85 is merged. It preserves exact authored internal difficulty 1–10 in server-side evaluator metadata, strips internal difficulty/evaluator fields from student DTOs, adds runtime count/uniqueness checks, and verifies generated artifacts remain committed and clean after regeneration.
 - The repository is public by product-owner decision. Question/evaluator source content is therefore inspectable and is not confidential. Do not rely on source secrecy for high-stakes assessment; continue to enforce the runtime browser/HTTP delivery boundary.
 - Firestore emulator tests are not evidence of live staging rules, live persistence, guardian access, backups, or production deployment.
@@ -31,9 +31,9 @@ Do not describe P6 as production-ready until every P0 gate has implementation ev
 ## Question-volume policy correction — 30 December 2026
 
 - The former runtime rule required 20 questions for each of four purposes at each of ten internal difficulty levels: 800 questions per topic. This contradicted the product-owner target of 10–20 total questions per topic per level.
-- The corrected runtime target is 20 questions per topic per internal difficulty level: 5 guided practice, 5 independent check, 5 transfer and 5 retention check.
-- The source authoring batches retain 20 candidate drafts per purpose and level. The generator selects five per purpose using the five four-question subtopic blocks, preserving the intended topic coverage while publishing only 20 per topic/level.
-- The runtime artifact and regression-test target is 1,600 questions across the eight currently generated Standard topics (200 per topic). This does not imply curriculum or mathematics review approval; all candidate drafts remain subject to the existing human-review gates.
+- The corrected runtime target for these authoring batches is 16 questions per topic per internal difficulty level: 4 guided practice, 4 independent check, 4 transfer and 4 retention check.
+- The source authoring batches contain 4 authored drafts per purpose and level. The generator validates and retains all 16 per topic/level; no sampling or synthetic duplication is used.
+- The runtime artifact target for the eight currently generated Standard topics is 1,280 questions (160 per topic). This does not imply curriculum or mathematics review approval; all candidate drafts remain subject to the existing human-review gates.
 
 ## Release classification
 

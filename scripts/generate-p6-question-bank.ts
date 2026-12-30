@@ -276,9 +276,9 @@ for (const [topicId, topicBatches] of batches) {
   const candidateQuestions = topicBatches.flatMap((batch) =>
     batch.questions.map((question) => ({ ...question, internalDifficultyLevel: batch.target.internalDifficultyLevel })),
   );
-  if (candidateQuestions.length !== 800) throw new Error(`P6 topic ${topicId}: expected 800 reviewed-candidate drafts, found ${candidateQuestions.length}`);
-  // Each purpose has 20 authored candidates per internal level. Select one
-  // from each of five four-question subtopic blocks, publishing 5 per purpose.
+  if (candidateQuestions.length !== 160) throw new Error(`P6 topic ${topicId}: expected 160 authored drafts (16 per internal level), found ${candidateQuestions.length}`);
+  // Each internal level has four authored questions per purpose. All 16
+  // are retained: this is within the product's 10–20 questions per level target.
   const questions = topicBatches.flatMap((batch) =>
     selectP6RuntimeQuestions(batch.questions).map((question) => ({
       ...question,

@@ -7,9 +7,9 @@ import type { MathStrand, Pathway, VisualModelType } from '../src/types/domain';
  * Templates supply structure only; topic learning focus and provenance come
  * from the canonical micro-topic catalogue.
  */
-export const P6_QUESTIONS_PER_PURPOSE_PER_LEVEL = 5;
-export const P6_QUESTIONS_PER_INTERNAL_LEVEL = 20;
-export const P6_CANDIDATE_QUESTIONS_PER_PURPOSE_PER_LEVEL = 20;
+export const P6_QUESTIONS_PER_PURPOSE_PER_LEVEL = 4;
+export const P6_QUESTIONS_PER_INTERNAL_LEVEL = 16;
+export const P6_CANDIDATE_QUESTIONS_PER_PURPOSE_PER_LEVEL = 4;
 
 export function selectP6RuntimeQuestions<T extends { purpose: string }>(candidates: readonly T[]): T[] {
   const purposes = ['guided_practice', 'independent_check', 'transfer', 'retention_check'];
@@ -18,11 +18,7 @@ export function selectP6RuntimeQuestions<T extends { purpose: string }>(candidat
     if (group.length !== P6_CANDIDATE_QUESTIONS_PER_PURPOSE_PER_LEVEL) {
       throw new Error(`P6 runtime selection requires ${P6_CANDIDATE_QUESTIONS_PER_PURPOSE_PER_LEVEL} ${purpose} candidates per internal level; found ${group.length}.`);
     }
-    const selected = group.filter((_, index) => index % 4 === 0);
-    if (selected.length !== P6_QUESTIONS_PER_PURPOSE_PER_LEVEL) {
-      throw new Error(`P6 runtime selection expected ${P6_QUESTIONS_PER_PURPOSE_PER_LEVEL} ${purpose} questions; found ${selected.length}.`);
-    }
-    return selected;
+    return group;
   });
 }
 

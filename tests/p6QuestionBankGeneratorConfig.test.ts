@@ -76,24 +76,24 @@ test('P6 question-bank source discovery includes Standard, legacy and Foundation
   assert.equal(isP6QuestionBankSourcePath('p5-standard/topic/level-01.json'), false);
 });
 
-test('P6 runtime volume is 20 questions per topic and internal difficulty level across four purposes', () => {
-  assert.equal(P6_QUESTIONS_PER_INTERNAL_LEVEL, 20);
-  assert.equal(P6_QUESTIONS_PER_PURPOSE_PER_LEVEL, 5);
+test('P6 runtime volume is 16 questions per topic and internal difficulty level across four purposes', () => {
+  assert.equal(P6_QUESTIONS_PER_INTERNAL_LEVEL, 16);
+  assert.equal(P6_QUESTIONS_PER_PURPOSE_PER_LEVEL, 4);
   assert.equal(P6_QUESTIONS_PER_PURPOSE_PER_LEVEL * 4, P6_QUESTIONS_PER_INTERNAL_LEVEL);
 });
 
 test('P6 runtime selection keeps 20 questions per internal level across four purposes', () => {
-  assert.equal(P6_QUESTIONS_PER_INTERNAL_LEVEL, 20);
-  assert.equal(P6_QUESTIONS_PER_PURPOSE_PER_LEVEL, 5);
+  assert.equal(P6_QUESTIONS_PER_INTERNAL_LEVEL, 16);
+  assert.equal(P6_QUESTIONS_PER_PURPOSE_PER_LEVEL, 4);
   const purposes = ['guided_practice', 'independent_check', 'transfer', 'retention_check'];
   const candidates = purposes.flatMap((purpose) =>
-    Array.from({ length: 20 }, (_, index) => ({ purpose, index })),
+    Array.from({ length: 4 }, (_, index) => ({ purpose, index })),
   );
   const selected = selectP6RuntimeQuestions(candidates);
-  assert.equal(selected.length, 20);
+  assert.equal(selected.length, 16);
   for (const purpose of purposes) {
     const group = selected.filter((question) => question.purpose === purpose);
-    assert.equal(group.length, 5);
-    assert.deepEqual(group.map((question) => question.index), [0, 4, 8, 12, 16]);
+    assert.equal(group.length, 4);
+    assert.deepEqual(group.map((question) => question.index), [0, 1, 2, 3]);
   }
 });
