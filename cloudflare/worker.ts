@@ -1,6 +1,7 @@
 import { decodeJwt, decodeProtectedHeader, importX509, jwtVerify } from 'jose';
 import { evaluateDeterministicAnswer } from '../src/lib/mathEvaluator';
 import type { EvaluatorSpec } from '../src/types/domain';
+import { evaluateTopicReleaseGate, getReviewQueue, listTopicReleaseGates, releaseTopics, saveQuestionSignoff, withdrawTopics } from './reviewRelease';
 
 export interface D1Result<T = Record<string, unknown>> { results: T[]; meta: { changes: number; rows_read: number; rows_written: number } }
 export interface D1Statement {
@@ -434,6 +435,58 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           .first();
         if (!saved) return fail(409, 'Review belongs to another reviewer or content changed.');
         return json({ saved: true });
+      }
+      const signoffQueue = path.match(/^\/api\/signoff-queue\/([A-Za-z0-9_-]+)$/);
+      if (signoffQueue && method === 'GET') {
+        reviewer(user); const topicId = validId(signoffQueue[1]);
+        const queue = await getReviewQueue(env.DB, topicId);
+        if (!queue) return fail(404, 'Topic not found.');
+        return json(queue);
+      }
+      const signoffSave = path.match(/^\/api\/signoff\/([A-Za-z0-9_-]+)\/([A-Za-z0-9_-]+)$/);
+      if (signoffSave && method === 'POST') {
+        reviewer(user); const topicId = validId(signoffSave[1]), questionId = validId(signoffSave[2]);
+        const body = await bodyOf(request);
+        if (typeof body.decision !== 'string' || typeof body.comment !== 'string')
+          return fail(400, 'A decision and a short comment are required.');
+        if (body.expectedContentHash !== undefined && (typeof body.expectedContentHash !== 'string' || body.expectedContentHash.length > 128))
+          return fail(400, 'Invalid content hash.');
+        const result = await saveQuestionSignoff(env.DB, {
+          topicId, questionId, reviewerUid: user.uid, decision: body.decision, comment: body.comment,
+          ...(typeof body.expectedContentHash === 'string' ? { expectedContentHash: body.expectedContentHash } : {}),
+        });
+        if (!result.ok) return fail(result.status, result.error ?? 'Sign-off failed.');
+        return json({ saved: true, signoff: result.signoff, contentHash: result.contentHash, reviewPass: result.reviewPass });
+      }
+      const releaseGate = path.match(/^\/api\/release-gate\/([A-Za-z0-9_-]+)$/);
+      if (releaseGate && method === 'GET') {
+        reviewer(user); const topicId = validId(releaseGate[1]);
+        const gate = await evaluateTopicReleaseGate(env.DB, topicId);
+        if (!gate.topicExists) return fail(404, 'Topic not found.');
+        return json(gate);
+      }
+      if (path === '/api/release-gates' && method === 'GET') {
+        reviewer(user);
+        return json({ topics: await listTopicReleaseGates(env.DB) });
+      }
+      if (path === '/api/release-batch' && method === 'POST') {
+        admin(user); const body = await bodyOf(request);
+        const raw = Array.isArray(body.topicIds) ? body.topicIds : typeof body.topicId === 'string' ? [body.topicId] : [];
+        if (!raw.length || raw.length > 50 || !raw.every((id) => typeof id === 'string' && idPattern.test(id)))
+          return fail(400, 'Invalid topic list.');
+        const result = await releaseTopics(env.DB, raw as string[], user.uid);
+        if (!result.ok) return json({ released: false, refused: result.refused, error: result.error ?? 'One or more topics failed the release gate.' }, 409);
+        return json({ released: true, batchId: result.batchId, releasedTopics: result.released });
+      }
+      if (path === '/api/withdraw-batch' && method === 'POST') {
+        admin(user); const body = await bodyOf(request);
+        const raw = Array.isArray(body.topicIds) ? body.topicIds : typeof body.topicId === 'string' ? [body.topicId] : [];
+        if (!raw.length || raw.length > 50 || !raw.every((id) => typeof id === 'string' && idPattern.test(id)))
+          return fail(400, 'Invalid topic list.');
+        if (typeof body.note !== 'string') return fail(400, 'A reason is required.');
+        const result = await withdrawTopics(env.DB, raw as string[], user.uid, body.note);
+        if (!result.ok) return json({ withdrawn: false, refused: result.refused, error: result.error ?? 'One or more topics could not be withdrawn.' }, 409);
+        return json({ withdrawn: true, batchId: result.batchId, withdrawnTopics: result.withdrawn });
       }
       const publish = path.match(/^\/api\/(release|withdraw)\/([A-Za-z0-9_-]+)$/);
       if (publish && method === 'POST') {
