@@ -547,7 +547,7 @@ function nets(): Question | null {
 function triangleGeometry(row: CurriculumRow): Question | null {
   const a = randInt(30, 75);
   const b = randInt(30, 75);
-  if (row.objective_text.toLowerCase().includes('angle sum') || Math.random() < 0.6) {
+  if (row.objective_text.toLowerCase().includes('angle sum') || row.objective_text.toLowerCase().includes('unknown angles')) {
     const c = 180 - a - b;
     return makeQuestion({
       text: 'Two angles of a triangle are ' + a + '° and ' + b + '°. What is the third angle?',
@@ -579,13 +579,22 @@ function circleGeometry(row: CurriculumRow): Question | null {
   const pi = 3.14;
   if (objective.includes('composite')) {
     const length = randInt(4, 12);
-    const width = randInt(4, 10);
-    const area = Math.round((length * width + 0.5 * pi * radius * radius) * 100) / 100;
+    const width = 2 * radius;
+    if (Math.random() < 0.5) {
+      const area = Math.round((length * width + 0.5 * pi * radius * radius) * 100) / 100;
+      return makeQuestion({
+        text: 'A composite shape consists of a ' + length + ' cm by ' + width + ' cm rectangle joined along its ' + width + ' cm side to a semicircle of radius ' + radius + ' cm. Using π = 3.14, find its total area in cm².',
+        format: 'numeric', answer: area.toFixed(2),
+        steps: ['Rectangle area = ' + length + ' × ' + width + ' = ' + length * width + ' cm².', 'Semicircle area = ½ × 3.14 × ' + radius + ' × ' + radius + '.', 'Add the two areas: ' + area.toFixed(2) + ' cm².'],
+        difficulty: 'hard', misconceptionTag: 'composite_area_circle',
+      });
+    }
+    const perimeter = Math.round((2 * length + width + pi * radius) * 100) / 100;
     return makeQuestion({
-      text: 'A composite shape consists of a ' + length + ' cm by ' + width + ' cm rectangle joined to a semicircle of radius ' + radius + ' cm. Using π = 3.14, find its total area in cm².',
-      format: 'numeric', answer: area.toFixed(2),
-      steps: ['Rectangle area = ' + length + ' × ' + width + ' = ' + length * width + ' cm².', 'Semicircle area = ½ × 3.14 × ' + radius + ' × ' + radius + '.', 'Add the two areas: ' + area.toFixed(2) + ' cm².'],
-      difficulty: 'hard', misconceptionTag: 'composite_area_circle',
+      text: 'A rectangle of length ' + length + ' cm and width ' + width + ' cm is joined along its ' + width + ' cm side to a semicircle of radius ' + radius + ' cm. Using π = 3.14, find the outside perimeter of the composite shape in cm.',
+      format: 'numeric', answer: perimeter.toFixed(2),
+      steps: ['The shared side is inside the shape, so do not include it.', 'Outside perimeter = 2 × ' + length + ' + ' + width + ' + 3.14 × ' + radius + '.', 'The outside perimeter is ' + perimeter.toFixed(2) + ' cm.'],
+      difficulty: 'hard', misconceptionTag: 'composite_perimeter_circle',
     });
   }
   if (objective.includes('semicircle') || objective.includes('quarter circle')) {
