@@ -105,64 +105,99 @@
 
 ---
 
-# TASK-027 implementation addendum
+# TASK-027 full prototype port report
 
 **Branch:** `agent/gpt1/task-027-content-pipeline`  
 **Base:** `main` at `cfe4f99ae0719d1651505f8c5f722abd52eb926a`  
-**Scope:** `api/content/` only. No merge, deployment or migration execution.
+**Pull request:** [#239](https://github.com/somanig/adaptive-learning-platform/pull/239)  
+**Scope:** `api/content/` only. No merge, deployment, migration execution or new dependency.
 
 ## Source files read
 
-- `docs/ARCHITECTURE.md`: Phase 4 and §7 content pipeline requirements.
-- `docs/CODING_RULES.md`: module ownership, strict typing, fail-closed policy, privacy, tests and add-only migration rules.
-- `server/lib/questionBankRepository.ts`: repository behaviour and student-delivery eligibility.
-- `api/content/ports.ts`, `memory.ts`, `questionBankRepository.ts`, `README.md`, `REPORT.md`, `migrations/0001_content.sql`, and `tests/questionBankRepository.test.ts`.
-- Prototype review/release implementation and tests: `cloudflare/reviewRelease.ts`, `tests/reviewRelease.test.ts`, `tests/reviewReleaseHelpers.ts`, `cloudflare/migrations/0003_independent_reviewers.sql`, and `cloudflare/migrations/0011_release_audit.sql`.
+The source review covered the complete repository implementation and the pilot's review/release flow. Files read:
 
-## Work completed
+- `docs/ARCHITECTURE.md`: Phase 4 and §7, including the released-bank-only mastery rule and content pipeline done condition.
+- `docs/CODING_RULES.md`: F1–F7, M1–M4, T1–T4, S1–S4, P1–P3, Q1–Q4 and D1–D3.
+- `server/lib/questionBankRepository.ts` (1,198 lines): full question-bank query, pagination, eligibility, confidential evaluation and student-safe projection path.
+- `cloudflare/reviewRelease.ts` (754 lines): content checks, hashing, queue, sign-offs, batch sign-off, release gate, release batches, withdrawal and release audit writes.
+- `cloudflare/worker.ts` (571 lines): review/sign-off/release routes and check-session serving predicates.
+- `cloudflare/web/ReviewReleasePanel.tsx`: queue, release-gate listing, individual sign-off, batch sign-off, batch release and withdrawal calls.
+- `tests/reviewRelease.test.ts` (309 lines) and `tests/reviewReleaseHelpers.ts` (9 lines): prototype route assertions and synthetic database harness.
+- `tests/phase5ReviewerWorkspace.test.ts`, `tests/p6CollaborativeReview.test.ts` and `tests/p6ContentReview.test.ts`: reviewer listing, independent review and digest-bound publication rules.
+- `cloudflare/migrations/0003_independent_reviewers.sql`, `0010_question_signoffs.sql` and `0011_release_audit.sql`: reviewer/audit schema and content-pass invalidation behaviour.
+- Existing module boundary and repository files: `api/content/ports.ts`, `memory.ts`, `questionBankRepository.ts`, `types/questionBank.ts`, `lib/questionBankPolicy.ts`, `migrations/0001_content.sql`, `tests/contentStore.test.ts`, `tests/questionBankRepository.test.ts`, `README.md` and the original `REPORT.md`.
 
-- Added reviewer-role-gated submission of draft bank items to the review queue.
-- Added one reviewer decision per item, recording reviewer ID, decision, notes and time. Duplicate sign-offs are refused.
-- Added an objective release gate: every non-retired bank item must have exactly one approval. Generated items are excluded.
-- Added release records containing objective, item IDs, actor and time. Released bank items transition to `released`.
-- Added fail-closed check-session lookup. Draft, in-review, approved-but-unreleased, retired and generated items are refused. A released item must also be present in an objective release record.
-- Extended `ContentStore` and `MemoryContentStore` with `putReviewIfAbsent`.
-- Added an add-only unique index migration. It was not run.
-- Added isolated synthetic tests for full flow, role refusal, duplicate sign-off, incomplete release, actor/time and check delivery.
-- No dependency or root package script change. The existing `test:unit` script already includes `test:content`.
+## Prototype rules and queries ported
 
-## TASK-027 file inventory
+1. **Queue reads:** load the objective/topic, its questions ordered by ordinal and ID, and sign-offs ordered by question and descending review pass. The queue includes question text, answer, the three review dimensions, automated checks, current sign-off, review pass and approved/rejected/missing summary.
+2. **Content binding:** SHA-256 binds a decision to the exact reviewer-visible question snapshot. A changed snapshot is stale. The prototype's content-pass trigger increments the review pass and withdraws an existing release.
+3. **Automated checks:** stored validity; published state; no quarantine; no extra human-review flag; deterministic evaluator self-check. Every failed check becomes a release-gate issue with an item reference and reason.
+4. **Reviewer identity:** queue, sign-off and batch sign-off require reviewer or administrator role. Sign-off records the authenticated actor, decision and time. Student/guardian roles are refused.
+5. **Sign-off input:** decision is approve/reject (the module retains its existing `needs_changes` compatibility value); a trimmed comment is required and limited to 1–500 characters. An optional expected content hash must match the current snapshot.
+6. **One effective decision:** the store enforces one sign-off per item and review pass. An individual second sign-off on that pass is refused. A changed content hash creates a new pass and preserves earlier history. The prototype batch path signs off all passing items and skips items already approved for the current hash.
+7. **Release gate:** an objective with no questions is blocked. Every non-retired bank item must pass all checks, have a current content-hash-bound approval and be in an approved/released state. Generated items do not enter the check bank.
+8. **Release listing:** the prototype lists all topics with title, pathway, question count, released state and full gate. The port exposes objective-scoped queues and a sorted objective release-gate listing.
+9. **Release transaction:** administrator only; 1–50 objective IDs; duplicate IDs are collapsed. Every gate is evaluated before any write. If one objective fails, the entire batch is refused. Each successful objective gets a release record with actor/time/item IDs and a release audit row with actor/time/item count/approved count.
+10. **Repeat release:** an unchanged, already released objective can be released again. The prototype writes another release audit row; the port writes a new release record and a new audit row for every release.
+11. **Withdrawal:** administrator only; 1–50 objective IDs; 1–1,000 character reason; only currently released objectives. Batch withdrawal is all-or-none, deactivates release records, returns items to approved state and writes release-audit and review-event metadata.
+12. **Serving:** the pilot `/api/next` and `/api/answers` queries require current question/topic digest, released topic digest, publisher, valid non-example question and no prior attempt for the next question. The repository also requires published, active, non-quarantined public records. The new check-session lookup is stricter: it additionally requires the item status, current sign-off, active objective release and matching released content hash.
 
-| File | Lines | Purpose and test coverage |
-|---|---:|---|
-| `api/content/ports.ts` | 142 | Adds the unique-review write capability to `ContentStore`; type-checked by module tests |
-| `api/content/memory.ts` | 81 | In-memory duplicate-decision guard; covered by review-flow tests |
-| `api/content/reviewRelease.ts` | 229 | Queue submission, reviewer decisions, objective release and check-session policy; covered by review-flow tests |
-| `api/content/tests/reviewRelease.test.ts` | 121 | Full flow, non-reviewer refusal, duplicate sign-off, incomplete release, release actor/time, draft/retired/unreleased refusal, released item delivery |
-| `api/content/migrations/0002_content_review_release.sql` | 5 | Add-only unique index; not executed |
-| `api/content/README.md` | 42 | Module/store description plus review, release and check-delivery policy |
-| `api/content/REPORT.md` | 169 | Original TASK-014 report plus this TASK-027 addendum |
-| **Total** | **789** | |
+The older three-dimension `/api/review` route family was reviewed separately. It implements a different independent-review policy (two distinct reviewers per dimension); it is not mixed into this task's one-sign-off-per-item release flow.
 
-The line counts are the observed file lengths at this commit.
+## Implementation
+
+- Split the port into `reviewChecks.ts`, `reviewQueue.ts`, `reviewSignoff.ts` and `reviewRelease.ts`, each below 500 lines.
+- Extended `ContentStore` and `MemoryContentStore` for review-pass sign-offs, atomic batch sign-off, review events, release records, release audits, atomic batch release and atomic withdrawal.
+- Preserved `putReviewIfAbsent` and its memory implementation. The additional upsert path supports the prototype batch behaviour while individual duplicate sign-offs are refused.
+- Added an add-only schema migration for sign-off history, metadata-only review events, release snapshots and release audit rows. It was not run.
+- Added `QuestionBankRepository.getReleasedCheckSessionQuestion`; it never falls back to static content for check sessions.
+- No child/learner data is written to event or audit records. Free-form reviewer comments remain on the review decision only; event details contain decision/hash/pass metadata. Withdrawal reasons are validated but not copied into audit rows.
+
+## File inventory
+
+| File | Change | Lines now | Purpose and test coverage |
+|---|---|---:|---|
+| `api/content/README.md` | changed | 65 | Store boundary, queue, pass/hash rules, release, withdrawal, serving and privacy |
+| `api/content/REPORT.md` | changed | 204 | Source review, prototype inventory, checks and open items |
+| `api/content/ports.ts` | changed | 194 | Review, event, release, audit and atomic store contracts; store tests |
+| `api/content/memory.ts` | changed | 151 | Memory implementation of unique pass sign-off, event/audit lists and batch commits; store tests |
+| `api/content/reviewChecks.ts` | added | 221 | Prototype checks, stable content hashing and review-pass matching; reviewChecks tests |
+| `api/content/reviewQueue.ts` | added | 314 | Objective queue, summaries, release gate and gate listing; reviewQueue/release tests |
+| `api/content/reviewSignoff.ts` | added | 287 | Actor checks, submit, individual sign-off and batch sign-off; reviewSignoff tests |
+| `api/content/reviewRelease.ts` | changed | 403 | Atomic release/withdrawal, audit records and released-only check delivery; releaseFlow/checkSession tests |
+| `api/content/questionBankRepository.ts` | changed | 325 | Released-only check-session repository entry point; checkSession tests |
+| `api/content/migrations/0002_content_review_release.sql` | added | 5 | Retained add-only unique review index; not executed |
+| `api/content/migrations/0003_content_review_release_audit.sql` | added | 62 | Add-only review-pass, event, release snapshot and audit schema; not executed |
+| `api/content/tests/reviewReleaseFixtures.ts` | added | 115 | Shared synthetic bank fixtures and deterministic clocks/IDs |
+| `api/content/tests/reviewChecks.test.ts` | added | 189 | All check types, missing records, hash changes and review-pass history |
+| `api/content/tests/reviewQueue.test.ts` | added | 182 | Queue details, summary, objective scoping, stale/missing/rejected gates and listing |
+| `api/content/tests/reviewSignoff.test.ts` | added | 263 | Reviewer/admin roles, wrong state, note/hash validation, duplicate decision, batch sign-off and privacy |
+| `api/content/tests/releaseFlow.test.ts` | added | 242 | Missing approval, no releasable items, actor checks, atomic/repeat release, audit and withdrawal |
+| `api/content/tests/checkSession.test.ts` | added | 175 | Draft/retired/generated/unreleased refusal, released delivery, stale content and repository lookup |
+| `api/content/tests/reviewStore.test.ts` | added | 144 | Unique pass, upsert, audit listing, clone isolation and atomic store commits |
+| `api/content/tests/contentStore.test.ts` | changed | 99 | Updated store contract fixtures and existing question-bank interface tests |
+| **Total current lines across changed files** |  | **3640** | **19 changed paths; no file exceeds 500 lines** |
+
+The GitHub pull-request diff reports 2,810 added lines before the final documentation update. The final PR diff count is the authoritative addition count; the file-table total counts complete current file lengths, including pre-existing lines in changed files.
 
 ## Checks
 
 | Check | Result |
 |---|---|
-| `npm install` | Not run; repository dependencies were not installed in this environment |
-| `npm install --legacy-peer-deps` | Not run |
-| `npx tsc --noEmit` | Not run locally; CI verification is required |
-| `npm run test:content` | New test file added; not run locally |
-| `npm run test:unit` | Existing script includes `npm run test:content`; not run locally |
-| CI gate | Pending pull-request workflow |
+| `npm install` | Not run locally; no repository checkout/dependency environment is available through this GitHub editing session |
+| `npm install --legacy-peer-deps` | Not run for the same reason |
+| `npx tsc --noEmit` | Not run locally; final-head CI typecheck is required |
+| `npm run test:content` | Not run locally; dedicated suites added and final-head CI is required |
+| `npm run test:unit` | Not run locally; root script already chains `test:content`; final-head CI is required |
+| CI gate | Pending final-head workflow run at report authoring time |
 | Migration execution | Not run, as required |
-| Changed-file scope | All seven changed paths are under `api/content/` |
 | New package dependencies | None |
+| Changed-file scope | All changed paths are under `api/content/` |
+| Child/learner data in code, tests, docs, event or audit records | None; synthetic fixtures only and metadata-only audit lines |
 
 ## Open items
 
-- CI must pass typecheck, `test:content` and `test:unit` on the pull request before this work is considered ready.
-- The production `ContentStore` adapter must implement `putReviewIfAbsent` transactionally; the in-memory implementation enforces the invariant synchronously.
-- The unique index migration must be applied only through the controlled migration path after a restore point.
-- The current module exposes a check-session item policy function; its eventual route/session caller must use this function rather than the general practice-delivery query.
+- A production `ContentStore` adapter must implement the new atomic methods transactionally and map the add-only tables. This task only updates the port and in-memory implementation; no production adapter is present in `api/content/`.
+- The production check-session route must call `QuestionBankRepository.getReleasedCheckSessionQuestion` (or the equivalent released-only port function) rather than the general published-catalog query.
+- Apply `0002`/ `0003` only through the controlled migration path after the required backup. Neither migration was run.
+- Final acceptance depends on the CI gate being green on the final PR head. No merge or deployment was performed.
