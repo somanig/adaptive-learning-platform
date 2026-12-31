@@ -85,7 +85,7 @@ export class MemoryContentStore extends InMemoryQuestionBankStore implements Con
   public async listReleases(objectiveId?: string): Promise<ContentRelease[]> {
     return [...this.releases.values()]
       .filter((release) => !objectiveId || release.objectiveId === objectiveId)
-      .sort((a, b) => a.at.localeCompare(b.at))
+      .sort((left, right) => left.at.localeCompare(right.at) || left.id.localeCompare(right.id))
       .map(clone);
   }
 
@@ -96,7 +96,7 @@ export class MemoryContentStore extends InMemoryQuestionBankStore implements Con
   public async listReleaseAudits(objectiveId?: string): Promise<ContentReleaseAudit[]> {
     return this.releaseAudits
       .filter((audit) => !objectiveId || audit.objectiveId === objectiveId)
-      .sort((left, right) => left.at.localeCompare(right.at))
+      .sort((left, right) => left.at.localeCompare(right.at) || left.id.localeCompare(right.id))
       .map(clone);
   }
 
