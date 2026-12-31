@@ -1,3 +1,4 @@
+import { decodeProtectedHeader, importX509, jwtVerify } from 'jose';
 import type { Env } from './env';
 import { getDb } from './db';
 import { generateQuestion, checkAnswer } from '../shared/questionGenerator';
@@ -6,48 +7,105 @@ import type { Question, CurriculumRow } from '../shared/questionGenerator';
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-User-Id',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
 };
+
+type Verify = (token: string, project: string) => Promise<string>;
+let certificates: { keys: Record<string, string>; expires: number } | undefined;
+let certificateRequest: Promise<void> | undefined;
+let lastKeyRefresh = 0;
+const importedKeys = new Map<string, Awaited<ReturnType<typeof importX509>>>();
+
+async function refreshCertificates(): Promise<void> {
+  const response = await fetch('https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com');
+  if (!response.ok) throw new Error('Firebase signing keys unavailable');
+  const keys = await response.json() as Record<string, string>;
+  const maxAge = Number(response.headers.get('Cache-Control')?.match(/max-age=(\d+)/)?.[1] ?? 300);
+  certificates = { keys, expires: Date.now() + Math.max(30, Math.min(maxAge, 86400)) * 1000 };
+  lastKeyRefresh = Date.now();
+  importedKeys.clear();
+}
+
+export async function verifyFirebaseToken(token: string, project: string): Promise<string> {
+  const header = decodeProtectedHeader(token);
+  if (header.alg !== 'RS256' || typeof header.kid !== 'string') throw new Error('Invalid token header');
+  if (!certificates || certificates.expires <= Date.now() ||
+      (!certificates.keys[header.kid] && Date.now() - lastKeyRefresh > 60000)) {
+    certificateRequest ??= refreshCertificates().finally(() => { certificateRequest = undefined; });
+    await certificateRequest;
+  }
+  const certificate = certificates?.keys[header.kid];
+  if (!certificate) throw new Error('Unknown Firebase signing key');
+  let key = importedKeys.get(header.kid);
+  if (!key) {
+    key = await importX509(certificate, 'RS256');
+    importedKeys.set(header.kid, key);
+  }
+  const { payload } = await jwtVerify(token, key, {
+    algorithms: ['RS256'],
+    issuer: `https://securetoken.google.com/${project}`,
+    audience: project,
+    requiredClaims: ['exp', 'iat', 'sub', 'auth_time', 'email_verified'],
+  });
+  const now = Math.floor(Date.now() / 1000);
+  if (payload.aud !== project || payload.email_verified !== true ||
+      typeof payload.sub !== 'string' || !payload.sub.length || payload.sub.length > 128 ||
+      typeof payload.iat !== 'number' || payload.iat > now ||
+      typeof payload.auth_time !== 'number' || payload.auth_time > now) {
+    throw new Error('Invalid Firebase token claims');
+  }
+  return payload.sub;
+}
+
+async function authenticatedUid(request: Request, env: Env, verify: Verify): Promise<string | null> {
+  if (!env.FIREBASE_PROJECT_ID) return null;
+  const match = request.headers.get('Authorization')?.match(/^Bearer ([^\s]+)$/);
+  const token = match?.[1];
+  if (!token) return null;
+  try {
+    return await verify(token, env.FIREBASE_PROJECT_ID);
+  } catch {
+    return null;
+  }
+}
 
 function jsonResponse(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { 'Content-Type': 'application/json', ...CORS_HEADERS },
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...CORS_HEADERS },
   });
 }
 
-function getUid(request: Request, url: URL): string | null {
-  const header = request.headers.get('X-User-Id');
-  if (header && header.trim()) return header.trim();
-  const q = url.searchParams.get('uid');
-  if (q && q.trim()) return q.trim();
-  const auth = request.headers.get('Authorization');
-  if (auth && auth.toLowerCase().startsWith('bearer ')) {
-    const token = auth.slice(7).trim();
-    if (token) return token;
+function firebaseWebConfig(env: Env): Record<string, string> | null {
+  if (!env.FIREBASE_PROJECT_ID || !env.FIREBASE_WEB_CONFIG) return null;
+  try {
+    const value = JSON.parse(env.FIREBASE_WEB_CONFIG) as Record<string, unknown>;
+    if (value.projectId !== env.FIREBASE_PROJECT_ID ||
+        typeof value.apiKey !== 'string' || typeof value.authDomain !== 'string' ||
+        typeof value.appId !== 'string') return null;
+    return {
+      apiKey: value.apiKey,
+      authDomain: value.authDomain,
+      projectId: env.FIREBASE_PROJECT_ID,
+      appId: value.appId,
+    };
+  } catch {
+    return null;
   }
-  return null;
 }
 
-async function handleNext(request: Request, env: Env, url: URL): Promise<Response> {
-  const uid = getUid(request, url);
-  if (!uid) return jsonResponse({ error: 'Sign-in required.' }, 401);
-
+async function handleNext(env: Env, url: URL): Promise<Response> {
   const curriculumId = url.searchParams.get('curriculumId');
   if (!curriculumId) return jsonResponse({ error: 'curriculumId is required.' }, 400);
-
   const db = getDb(env);
   if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
-
   try {
     const rowResult = await db.execute({
       sql: `SELECT id, subject, level, pathway, content_strand, sub_strand, topic, objective_code, objective_text, notes
             FROM curriculum WHERE id = ?`,
       args: [curriculumId],
     });
-    if (rowResult.rows.length === 0) {
-      return jsonResponse({ error: 'Curriculum item not found.' }, 404);
-    }
+    if (rowResult.rows.length === 0) return jsonResponse({ error: 'Curriculum item not found.' }, 404);
     const r = rowResult.rows[0]!;
     const curriculumRow: CurriculumRow = {
       id: String(r.id),
@@ -61,18 +119,11 @@ async function handleNext(request: Request, env: Env, url: URL): Promise<Respons
       objective_text: String(r.objective_text),
       notes: r.notes === null ? null : String(r.notes),
     };
-
     const question = generateQuestion(curriculumRow);
-    if (!question) {
-      return jsonResponse({ error: 'No question template for this topic yet.' }, 404);
-    }
-
-    const attemptId = crypto.randomUUID();
-    const curriculumTitle = curriculumRow.topic;
-
+    if (!question) return jsonResponse({ error: 'No question template for this topic yet.' }, 404);
     return jsonResponse({
-      attemptId,
-      curriculumTitle,
+      attemptId: crypto.randomUUID(),
+      curriculumTitle: curriculumRow.topic,
       curriculumId: curriculumRow.id,
       question,
     });
@@ -81,42 +132,28 @@ async function handleNext(request: Request, env: Env, url: URL): Promise<Respons
   }
 }
 
-async function handleAnswer(request: Request, env: Env, url: URL): Promise<Response> {
-  const uid = getUid(request, url);
-  if (!uid) return jsonResponse({ error: 'Sign-in required.' }, 401);
-
+async function handleAnswer(uid: string, request: Request, env: Env): Promise<Response> {
   let body: Record<string, unknown>;
   try {
-    body = (await request.json()) as Record<string, unknown>;
+    body = await request.json() as Record<string, unknown>;
   } catch {
     return jsonResponse({ error: 'Invalid JSON body.' }, 400);
   }
-
-  const attemptId = body?.attemptId;
-  const curriculumId = body?.curriculumId;
-  const answer = body?.answer;
-  const question = body?.question as Question | undefined;
-
-  if (!attemptId || typeof attemptId !== 'string') {
-    return jsonResponse({ error: 'attemptId is required.' }, 400);
-  }
-  if (!curriculumId || typeof curriculumId !== 'string') {
-    return jsonResponse({ error: 'curriculumId is required.' }, 400);
-  }
-  if (typeof answer !== 'string') {
-    return jsonResponse({ error: 'answer is required.' }, 400);
-  }
+  const attemptId = body.attemptId;
+  const curriculumId = body.curriculumId;
+  const answer = body.answer;
+  const question = body.question as Question | undefined;
+  if (typeof attemptId !== 'string' || !attemptId) return jsonResponse({ error: 'attemptId is required.' }, 400);
+  if (typeof curriculumId !== 'string' || !curriculumId) return jsonResponse({ error: 'curriculumId is required.' }, 400);
+  if (typeof answer !== 'string') return jsonResponse({ error: 'answer is required.' }, 400);
   if (!question || typeof question.text !== 'string' || typeof question.answer !== 'string') {
     return jsonResponse({ error: 'question is required.' }, 400);
   }
-
   const db = getDb(env);
   if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
-
   try {
-    // Dedup: if this attempt was already recorded, return the stored outcome.
     const existing = await db.execute({
-      sql: `SELECT outcome, answer_text FROM practice_attempts WHERE id = ?`,
+      sql: 'SELECT outcome, answer_text FROM practice_attempts WHERE id = ?',
       args: [attemptId],
     });
     if (existing.rows.length > 0) {
@@ -128,59 +165,43 @@ async function handleAnswer(request: Request, env: Env, url: URL): Promise<Respo
         duplicate: true,
       });
     }
-
     const outcome = checkAnswer(question, answer) ? 'correct' : 'incorrect';
     await db.execute({
       sql: `INSERT INTO practice_attempts
             (id, uid, curriculum_id, question_json, difficulty, answer_text, outcome)
             VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      args: [
-        attemptId,
-        uid,
-        curriculumId,
-        JSON.stringify(question),
-        question.difficulty,
-        answer,
-        outcome,
-      ],
+      args: [attemptId, uid, curriculumId, JSON.stringify(question), question.difficulty, answer, outcome],
     });
-
-    return jsonResponse({
-      outcome,
-      correctAnswer: question.answer,
-      steps: question.steps,
-      duplicate: false,
-    });
+    return jsonResponse({ outcome, correctAnswer: question.answer, steps: question.steps, duplicate: false });
   } finally {
     db.close();
   }
 }
 
-export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
-    const url = new URL(request.url);
+export function createWorker(verify: Verify = verifyFirebaseToken) {
+  return {
+    async fetch(request: Request, env: Env): Promise<Response> {
+      const url = new URL(request.url);
+      if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS });
+      if (url.pathname === '/api/health') return jsonResponse({ ok: true, service: 'medhora-worker' });
+      if (url.pathname === '/api/config' && request.method === 'GET') {
+        const firebase = firebaseWebConfig(env);
+        return jsonResponse(firebase ? { configured: true, firebase } : { configured: false });
+      }
+      if (url.pathname === '/api/subjects') return jsonResponse({ subjects: [] });
 
-    if (request.method === 'OPTIONS') {
-      return new Response(null, { status: 204, headers: CORS_HEADERS });
-    }
+      const isPractice = (url.pathname === '/api/practice/next' && request.method === 'GET') ||
+        (url.pathname === '/api/practice/answer' && request.method === 'POST');
+      if (isPractice) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        if (url.pathname === '/api/practice/next') return handleNext(env, url);
+        return handleAnswer(uid, request, env);
+      }
+      return jsonResponse({ error: 'Not found.' }, 404);
+    },
+  };
+}
 
-    if (url.pathname === '/api/health') {
-      // keep lightweight
-      return jsonResponse({ ok: true, service: 'medhora-worker' });
-    }
-
-    if (url.pathname === '/api/subjects') {
-      return jsonResponse({ subjects: [] });
-    }
-
-    if (url.pathname === '/api/practice/next' && request.method === 'GET') {
-      return handleNext(request, env, url);
-    }
-
-    if (url.pathname === '/api/practice/answer' && request.method === 'POST') {
-      return handleAnswer(request, env, url);
-    }
-
-    return jsonResponse({ error: 'Not found' }, 404);
-  },
-};
+export default createWorker();

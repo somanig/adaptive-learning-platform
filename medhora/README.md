@@ -11,7 +11,7 @@ Tagline: *Learn Smarter. Grow Further.*
 - Web app: React + TypeScript + Vite
 - Backend: Cloudflare Workers
 - Database: Turso (libSQL), accessed only from server code
-- Authentication: Firebase Authentication (wired in a later phase)
+- Authentication: Firebase Authentication with Google sign-in; the Worker verifies Firebase ID tokens
 
 ## Project layout
 
@@ -46,7 +46,7 @@ Tagline: *Learn Smarter. Grow Further.*
    cp .env.example .env
    ```
 
-   Set `VITE_API_BASE_URL` for the web app. Keep all secrets server-side.
+   Set `VITE_API_BASE_URL` to the MEDHORA Worker URL. The browser loads the public Firebase web configuration from the Worker’s `/api/config` endpoint; do not put Firebase configuration or server secrets in source control.
 
 3. Run the web app:
 
@@ -60,8 +60,11 @@ Tagline: *Learn Smarter. Grow Further.*
    npm run worker:dev
    ```
 
-   Set Worker secrets with `wrangler secret put TURSO_DATABASE_URL` and
-   `wrangler secret put TURSO_AUTH_TOKEN`.
+   Set Worker secrets with `wrangler secret put TURSO_DATABASE_URL`,
+   `wrangler secret put TURSO_AUTH_TOKEN`, `wrangler secret put FIREBASE_PROJECT_ID`
+   and `wrangler secret put FIREBASE_WEB_CONFIG`. Use the existing pilot Firebase
+   project. `FIREBASE_WEB_CONFIG` is its JSON web-app config; the Worker returns
+   only the public client fields from `GET /api/config`.
 
 ## Database
 
@@ -153,7 +156,7 @@ Notes on the import:
 
 ## Open items (later phases)
 
-- Firebase Authentication sign-in and sign-up flows
+- Parent sign-up, guardian consent and parent/admin screens
 - Admin authentication and role enforcement in the Worker
 - Curriculum import and editing UI
 - Student and parent dashboards
@@ -179,3 +182,28 @@ npm run verify
 suite (including the 2,880-question curriculum coverage test), and the
 production build. The geometry templates use local arithmetic and fixed
 mathematical rules; they do not call an AI service.
+
+## Student Google sign-in
+
+The practice page uses Firebase Authentication and Google sign-in. It does not
+accept a typed development ID, a query-string UID or an `X-User-Id` header.
+
+Configure the MEDHORA Worker with the same Firebase identity project used by the
+P6 pilot:
+
+- `FIREBASE_PROJECT_ID`: the Firebase project ID.
+- `FIREBASE_WEB_CONFIG`: the Firebase web app configuration JSON. Keep it in
+  Worker configuration, not in the repository. The Worker exposes only
+  `apiKey`, `authDomain`, `projectId` and `appId` from this value at
+  `GET /api/config`.
+
+The Google provider and the MEDHORA host domain must already be enabled/authorised
+in that Firebase project. This task does not change Firebase Console settings.
+The browser signs in with Google, obtains a Firebase ID token and sends it as
+`Authorization: Bearer <id-token>` to both practice endpoints. The Worker checks
+the token signature, issuer, audience, expiry and verified-email claim before
+using the Firebase UID for attempt records.
+
+For local development, set `VITE_API_BASE_URL` to the Worker URL in the ignored
+local `.env` file. For a local Worker, set the four Worker variables/secrets
+listed above. Do not place private credentials in any `VITE_*` variable.

@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { onAuthStateChanged, type Auth, type User } from 'firebase/auth';
+import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
 import p1 from '../../data/curriculum-p1.json';
 import p2 from '../../data/curriculum-p2.json';
 import p3 from '../../data/curriculum-p3.json';
@@ -8,7 +10,6 @@ import p5f from '../../data/curriculum-p5-foundation.json';
 import p6 from '../../data/curriculum-p6.json';
 
 const curriculum = [...p1, ...p2, ...p3, ...p4, ...p5s, ...p5f, ...p6];
-
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? '';
 
 type CurriculumRow = {
@@ -35,8 +36,14 @@ type Question = {
 
 const rows = curriculum as CurriculumRow[];
 
+function curriculumRowId(row: CurriculumRow): string {
+  return `${row.subject}-${row.level}-${row.pathway}-${row.objective_code}`;
+}
+
 export default function PracticePage() {
-  const [uid, setUid] = useState<string>(() => localStorage.getItem('medhora_dev_uid') ?? '');
+  const [auth, setAuth] = useState<Auth | null>(null);
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
   const [level, setLevel] = useState<number>(1);
   const [curriculumId, setCurriculumId] = useState<string>('');
   const [question, setQuestion] = useState<Question | null>(null);
@@ -47,32 +54,67 @@ export default function PracticePage() {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
 
-  const topics = useMemo(
-    () => rows.filter((r) => r.level === level),
-    [level],
-  );
+  const topics = useMemo(() => rows.filter((row) => row.level === level), [level]);
 
   useEffect(() => {
-    if (topics.length > 0) {
-      const first = topics[0];
-      if (!first) return;
-      // ids are not in json; build a stable key from objective_code
-      setCurriculumId(first.objective_code);
-    }
-  }, [topics]);
+    let active = true;
+    let unsubscribe = () => {};
+    getFirebaseAuth().then((firebaseAuth) => {
+      if (!active) return;
+      setAuth(firebaseAuth);
+      unsubscribe = onAuthStateChanged(firebaseAuth, (nextUser) => {
+        setUser(nextUser);
+        setAuthReady(true);
+        setError('');
+      });
+    }).catch((cause: unknown) => {
+      if (!active) return;
+      setError(cause instanceof Error ? cause.message : 'Google sign-in is unavailable.');
+      setAuthReady(true);
+    });
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, []);
 
-  // Map objective_code to a curriculum id is not available client-side; the worker looks up by id.
-  // The curriculum table id equals subject-level-pathway-objective_code, matching the loader.
-  function curriculumRowId(row: CurriculumRow): string {
-    return `${row.subject}-${row.level}-${row.pathway}-${row.objective_code}`;
+  useEffect(() => {
+    if (topics.length > 0 && !topics.some((row) => row.objective_code === curriculumId)) {
+      setCurriculumId(topics[0]!.objective_code);
+    }
+  }, [topics, curriculumId]);
+
+  async function handleSignIn() {
+    if (!auth) return;
+    setLoading(true);
+    setError('');
+    try {
+      await signInWithGoogle(auth);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Google sign-in failed.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleSignOut() {
+    if (!auth) return;
+    setLoading(true);
+    try {
+      await signOutMedhora(auth);
+      setQuestion(null);
+      setResult(null);
+      setAnswer('');
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Sign-out failed.');
+    } finally {
+      setLoading(false);
+    }
   }
 
   async function loadNext() {
-    if (!uid.trim()) {
-      setError('Sign in is required. Practice opens after sign-in is connected.');
-      return;
-    }
-    const row = rows.find((r) => r.objective_code === curriculumId && r.level === level);
+    if (!user) return;
+    const row = rows.find((item) => item.objective_code === curriculumId && item.level === level);
     if (!row) {
       setError('Choose a topic first.');
       return;
@@ -82,146 +124,119 @@ export default function PracticePage() {
     setResult(null);
     setAnswer('');
     try {
+      const token = await user.getIdToken();
       const id = curriculumRowId(row);
-      const res = await fetch(`${API_BASE}/api/practice/next?curriculumId=${encodeURIComponent(id)}&after=${Date.now()}`, {
-        headers: { 'X-User-Id': uid.trim() },
+      const response = await fetch(`${API_BASE}/api/practice/next?curriculumId=${encodeURIComponent(id)}&after=${Date.now()}`, {
+        headers: { Authorization: `Bearer ${token}` },
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? 'Failed to load question.');
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error ?? 'Failed to load question.');
       setQuestion(data.question);
       setAttemptId(data.attemptId);
       setCurriculumTitle(data.curriculumTitle);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Failed to load question.');
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Failed to load question.');
     } finally {
       setLoading(false);
     }
   }
 
   async function checkAnswer() {
-    if (!question || !attemptId) return;
-    const row = rows.find((r) => r.objective_code === curriculumId && r.level === level);
+    if (!question || !attemptId || !user) return;
+    const row = rows.find((item) => item.objective_code === curriculumId && item.level === level);
     if (!row) return;
     setLoading(true);
     setError('');
     try {
+      const token = await user.getIdToken();
       const id = curriculumRowId(row);
-      const res = await fetch(`${API_BASE}/api/practice/answer`, {
+      const response = await fetch(`${API_BASE}/api/practice/answer`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-User-Id': uid.trim() },
-        body: JSON.stringify({
-          attemptId,
-          curriculumId: id,
-          answer,
-          question,
-        }),
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ attemptId, curriculumId: id, answer, question }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? 'Failed to check answer.');
-      setResult({
-        outcome: data.outcome,
-        correctAnswer: data.correctAnswer,
-        steps: data.steps,
-      });
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Failed to check answer.');
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error ?? 'Failed to check answer.');
+      setResult({ outcome: data.outcome, correctAnswer: data.correctAnswer, steps: data.steps });
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Failed to check answer.');
     } finally {
       setLoading(false);
     }
   }
 
-  if (!uid.trim()) {
+  if (!authReady) {
+    return <main className="practice-page"><p role="status">Loading secure sign-in…</p></main>;
+  }
+
+  if (!user) {
     return (
       <main className="practice-page">
-        <h1>Practice</h1>
-        <p className="practice-placeholder">
-          Sign in is not connected yet. Practice will be available once sign-in is wired.
-        </p>
-        <label className="practice-dev">
-          Development practice ID (temporary):
-          <input
-            value={uid}
-            onChange={(e) => setUid(e.target.value)}
-            onBlur={() => localStorage.setItem('medhora_dev_uid', uid)}
-            placeholder="any id, e.g. dev-1"
-          />
-        </label>
+        <section className="practice-auth-card">
+          <h1>Welcome to MEDHORA</h1>
+          <p>Sign in with your Google account to start your maths practice.</p>
+          <button onClick={handleSignIn} disabled={loading || !auth}>
+            {loading ? 'Opening Google…' : 'Continue with Google'}
+          </button>
+          {error && <p className="practice-error" role="alert">{error}</p>}
+          <p className="practice-auth-note">Your sign-in is handled securely by Google and Firebase.</p>
+        </section>
       </main>
     );
   }
 
   return (
     <main className="practice-page">
+      <div className="practice-account">
+        <span>Signed in as {user.displayName || user.email || 'Google account'}</span>
+        <button className="practice-signout" onClick={handleSignOut} disabled={loading}>Sign out</button>
+      </div>
       <h1>Practice</h1>
       <div className="practice-controls">
         <label>
           Level
-          <select value={level} onChange={(e) => setLevel(Number(e.target.value))}>
-            {[1, 2, 3, 4, 5, 6].map((l) => (
-              <option key={l} value={l}>Primary {l}</option>
-            ))}
+          <select value={level} onChange={(event) => setLevel(Number(event.target.value))}>
+            {[1, 2, 3, 4, 5, 6].map((item) => <option key={item} value={item}>Primary {item}</option>)}
           </select>
         </label>
         <label>
           Topic
-          <select value={curriculumId} onChange={(e) => setCurriculumId(e.target.value)}>
-            {topics.map((t) => (
-              <option key={t.objective_code} value={t.objective_code}>
-                {t.topic} ({t.content_strand})
+          <select value={curriculumId} onChange={(event) => setCurriculumId(event.target.value)}>
+            {topics.map((topic) => (
+              <option key={topic.objective_code} value={topic.objective_code}>
+                {topic.topic} ({topic.content_strand})
               </option>
             ))}
           </select>
         </label>
         <button onClick={loadNext} disabled={loading}>Start / Next question</button>
       </div>
-
-      {error && <p className="practice-error">{error}</p>}
-
+      {error && <p className="practice-error" role="alert">{error}</p>}
       {question && (
         <section className="practice-question">
           <p className="practice-title">{curriculumTitle}</p>
           <p className="practice-difficulty">Difficulty: {question.difficulty}</p>
           <p className="practice-text">{question.text}</p>
-
           {question.format === 'multiple_choice' ? (
             <div className="practice-choices">
-              {question.choices?.map((c) => (
-                <label key={c}>
-                  <input
-                    type="radio"
-                    name="choice"
-                    value={c}
-                    checked={answer === c}
-                    onChange={() => setAnswer(c)}
-                  />
-                  {c}
+              {question.choices?.map((choice) => (
+                <label key={choice}>
+                  <input type="radio" name="choice" value={choice} checked={answer === choice} onChange={() => setAnswer(choice)} />
+                  {choice}
                 </label>
               ))}
             </div>
           ) : (
-            <input
-              className="practice-answer"
-              value={answer}
-              onChange={(e) => setAnswer(e.target.value)}
-              placeholder="Your answer"
-            />
+            <input className="practice-answer" value={answer} onChange={(event) => setAnswer(event.target.value)} placeholder="Your answer" />
           )}
-
           <button onClick={checkAnswer} disabled={loading || !answer.trim()}>Check</button>
-
           {result && (
             <div className="practice-result">
               <p className={result.outcome === 'correct' ? 'practice-correct' : 'practice-incorrect'}>
                 {result.outcome === 'correct' ? 'Correct!' : 'Not quite.'}
               </p>
-              {result.outcome !== 'correct' && (
-                <p>Correct answer: {result.correctAnswer}</p>
-              )}
-              <ol className="practice-steps">
-                {result.steps.map((s, i) => (
-                  <li key={i}>{s}</li>
-                ))}
-              </ol>
+              {result.outcome !== 'correct' && <p>Correct answer: {result.correctAnswer}</p>}
+              <ol className="practice-steps">{result.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
               <button onClick={loadNext} disabled={loading}>Next question</button>
             </div>
           )}

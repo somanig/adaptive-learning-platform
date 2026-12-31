@@ -1,3 +1,18 @@
+## 2026-12-31 - ChatGPT - TASK-003 verification follow-up
+
+- What: rechecked the existing Firebase sign-in implementation and its open pull request. No code changes were needed in this follow-up.
+- Branch / PR: `gpt/medhora-auth`, [PR #170](https://github.com/somanig/adaptive-learning-platform/pull/170), exact head `da43ef7e9d5ee7df0a3fc6a28e235642d44efe44`.
+- Checks: Cloud CI run [#1607](https://github.com/somanig/adaptive-learning-platform/actions/runs/52886818226) completed successfully on that exact head. The full risky-tier job and required `CI gate` passed. The Medhora-specific `cd medhora && npm install && npm run verify` remains unrun; the root workflow does not invoke it and this session cannot resolve GitHub/npm to obtain dependencies.
+- Open: TASK-003 remains blocked pending Medhora package verification. No merge or deployment.
+
+## 2026-12-31 - ChatGPT - TASK-003 / PR #170
+
+- What: added Google sign-in and sign-out to Medhora; exposed the Firebase web app's public config through the Worker; verified Firebase ID tokens on both practice endpoints and used the verified UID for practice attempts; removed the temporary development ID and X-User-Id authentication path; added token-auth tests and documented configuration.
+- Branch / PR: `gpt/medhora-auth`, [PR #170](https://github.com/somanig/adaptive-learning-platform/pull/170), head `da96b3e3f50e957296106f0edb862c65b9ab09dc` before the task-board report commit.
+- Files: 13 files, all under `medhora/` (Worker auth, Firebase client setup, practice and landing screens, tests, package dependencies, styles, README and environment examples).
+- Checks: `npm run verify` in `medhora/` was not run. A network-enabled clone attempt failed because this runtime could not resolve `github.com`. Cloud CI run #1605 selected the full risky tier and was in progress at the last check; the existing root workflow does not run the Medhora package verification command.
+- Open: blocked pending `cd medhora && npm install && npm run verify` in a network-enabled checkout and a green required CI gate. No Firebase Console changes, merge or deployment.
+
 ## 2026-12-31 - ChatGPT - TASK-002 / PR #168
 
 - What: added deterministic geometry templates for the 33 previously uncovered Medhora curriculum rows; strengthened the generator coverage test to check ten generated questions per each of the 288 curriculum rows, including answer self-checks and multiple-choice choice membership; documented the local verification command.

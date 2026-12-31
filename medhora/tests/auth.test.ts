@@ -1,0 +1,83 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { getDb } from '../worker/db';
+import { createWorker } from '../worker/index';
+
+vi.mock('../worker/db', () => ({ getDb: vi.fn() }));
+
+const execute = vi.fn();
+const close = vi.fn();
+const mockDb = { execute, close };
+const env = {
+  ENVIRONMENT: 'test',
+  FIREBASE_PROJECT_ID: 'medhora-pilot-project',
+  TURSO_DATABASE_URL: 'libsql://test.example',
+};
+
+const worker = createWorker(async (token) => {
+  if (token === 'valid-token') return 'firebase-user-123';
+  throw new Error('Invalid token');
+});
+
+const question = {
+  text: 'What is 1 + 1?',
+  format: 'numeric' as const,
+  answer: '2',
+  steps: ['Add the two numbers.', 'The answer is 2.'],
+  difficulty: 'easy' as const,
+  misconceptionTag: 'addition',
+};
+
+function answerRequest(headers: Record<string, string> = {}) {
+  return new Request('https://medhora.test/api/practice/answer', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...headers },
+    body: JSON.stringify({
+      attemptId: 'attempt-1',
+      curriculumId: 'curriculum-1',
+      answer: '2',
+      question,
+    }),
+  });
+}
+
+describe('Medhora Worker Firebase authentication', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    execute.mockResolvedValue({ rows: [] });
+    vi.mocked(getDb).mockReturnValue(mockDb as unknown as ReturnType<typeof getDb>);
+  });
+
+  it('rejects a practice request without an ID token', async () => {
+    const response = await worker.fetch(answerRequest(), env);
+    expect(response.status).toBe(401);
+    expect(getDb).not.toHaveBeenCalled();
+  });
+
+  it('rejects a bad Firebase ID token', async () => {
+    const response = await worker.fetch(answerRequest({
+      Authorization: 'Bearer invalid-token',
+    }), env);
+    expect(response.status).toBe(401);
+    expect(getDb).not.toHaveBeenCalled();
+  });
+
+  it('accepts a verified Firebase ID token and records the answer under its UID', async () => {
+    const response = await worker.fetch(answerRequest({
+      Authorization: 'Bearer valid-token',
+    }), env);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ outcome: 'correct', duplicate: false });
+    expect(execute).toHaveBeenCalledTimes(2);
+    expect(execute).toHaveBeenNthCalledWith(2, expect.objectContaining({
+      args: expect.arrayContaining(['firebase-user-123']),
+    }));
+  });
+
+  it('does not accept a caller-supplied development user ID', async () => {
+    const response = await worker.fetch(answerRequest({
+      'X-User-Id': 'pretend-user',
+    }), env);
+    expect(response.status).toBe(401);
+    expect(getDb).not.toHaveBeenCalled();
+  });
+});
