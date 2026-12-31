@@ -113,7 +113,7 @@ describe('Medhora Worker Firebase authentication', () => {
     [{ persona: 'student', fullName: 'A', age: 11, primaryLevel: 7, mathsPathway: null, practiseAsStudent: true }, 'level'],
     [{ persona: 'student', fullName: 'A', age: 11, primaryLevel: 6, mathsPathway: null, practiseAsStudent: true }, 'pathway'],
     [{ persona: 'student', fullName: 'A', age: 11, primaryLevel: 3, mathsPathway: 'standard', practiseAsStudent: true }, 'pathway'],
-  ])('rejects an invalid onboarding profile (%s)', async (profile) => {
+  ])('rejects an invalid onboarding profile (%s)', async (profile, _reason) => {
     const response = await worker.fetch(new Request('https://medhora.test/api/me/profile', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer valid-token' },
