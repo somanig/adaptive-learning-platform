@@ -1,20 +1,19 @@
 # Agent state
 
-Updated: 2026-12-31 08:35 SGT (Freebuff)
+Updated: 2026-12-31 09:55 SGT (Freebuff)
 
 ## Live
 
 - URL: https://adaptive-p6-pilot.gksomani.workers.dev
-- Build: bfbcbf01fa13a00ca24833969198f6057dc189b0
+- Build: 606b80013cba7ab997c9e6d494d567abf6c10935
 - Database: Turso `adaptive-p6-pilot` (Singapore)
 - Released topics: none yet
 
 ## Merge batch in progress
 
-- Branch: none
-- Changed lines so far: 0 of 5000
+- Branch: `feat/medhora-app`
+- Changed lines so far: 5545 of 5000 (import ready, waiting for merge)
 - Early-merge exceptions: none
-- Medhora: code lives in `medhora/`, branch `feat/medhora-app`, 0 of 5000 lines toward the merge batch.
 
 ## Handover
 
@@ -30,7 +29,11 @@ Updated: 2026-12-31 08:35 SGT (Freebuff)
 | 3 | Learning screens | open | idle | |
 | 4 | Review and admin screens | open | idle | |
 | 5 | Quality and delivery | open | idle | |
-| 6 | Medhora | open | idle | feat/medhora-app |
+| 6 | Medhora | Freebuff | active | `feat/medhora-app` |
+
+## Task control
+
+- Tasks for other agents are set by Freebuff in `docs/AGENT_TASKS.md`. Agents do not create or change tasks.
 
 ## Open decisions and blockers
 
