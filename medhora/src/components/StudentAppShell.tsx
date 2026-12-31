@@ -123,12 +123,35 @@ export default function StudentAppShell(props: Props) {
           </div>
           <div className="mh-topbar-actions">
             <div className="mh-popover-wrap">
-              <button className="mh-pill mh-gold" onClick={() => setPointsOpen(!pointsOpen)} aria-expanded={pointsOpen}>◉ Points unavailable</button>
-              {pointsOpen && <div className="mh-popover"><strong>Points economy</strong><p>Points will appear here when the learning rewards system is connected.</p><button onClick={() => { setPointsOpen(false); navigate('Practice'); }}>Go to Practice</button></div>}
+              <button className="mh-pill mh-gold" onClick={() => setPointsOpen(!pointsOpen)} aria-expanded={pointsOpen}>
+                ◉ {summary?.points ?? 0} pts
+              </button>
+              {pointsOpen && (
+                <div className="mh-popover">
+                  <strong>Points</strong>
+                  <p>
+                    {summary && summary.attempts > 0
+                      ? '10 points for each correct answer and 4 points for each wrong answer.'
+                      : '0 points so far. Answer a practice question to earn your first points.'}
+                  </p>
+                  <button onClick={() => { setPointsOpen(false); navigate('Practice'); }}>Go to Practice</button>
+                </div>
+              )}
             </div>
             <div className="mh-popover-wrap">
-              <button className="mh-pill mh-gold" onClick={() => setStreakOpen(!streakOpen)} aria-expanded={streakOpen}>♨ Streak unavailable</button>
-              {streakOpen && <div className="mh-popover"><strong>Practice streak</strong><p>Your streak will appear when daily streak tracking is available.</p></div>}
+              <button className="mh-pill mh-gold" onClick={() => setStreakOpen(!streakOpen)} aria-expanded={streakOpen}>
+                ♨ {summary?.streakDays ?? 0} {(summary?.streakDays ?? 0) === 1 ? 'day' : 'days'} streak
+              </button>
+              {streakOpen && (
+                <div className="mh-popover">
+                  <strong>Daily streak</strong>
+                  <p>
+                    {summary && summary.attempts > 0
+                      ? 'Consecutive days in Singapore time with at least one answered question.'
+                      : '0 day streak so far. Answer a question today to start your streak.'}
+                  </p>
+                </div>
+              )}
             </div>
             <div className="mh-popover-wrap">
               <button className="mh-icon-button" aria-label="Updates" onClick={() => setUpdatesOpen(!updatesOpen)}>♧<i /></button>

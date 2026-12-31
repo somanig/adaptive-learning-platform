@@ -228,7 +228,9 @@ function decimalsAddSub(row: CurriculumRow): Question | null {
 
 function decimalsTimes10(row: CurriculumRow): Question | null {
   void row;
-  const a = (randInt(1, 999)) / 100;
+  let raw = randInt(1, 999);
+  if (raw % 100 === 0) raw += randInt(1, 99);
+  const a = raw / 100;
   const factor = ([10, 100, 1000] as number[])[randInt(0, 2)]!;
   const ans = Math.round(a * factor * 1000) / 1000;
   return makeQuestion({

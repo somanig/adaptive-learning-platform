@@ -3,6 +3,7 @@ import type { Client } from '@libsql/client/web';
 import type { Env } from './env';
 import { getDb } from './db';
 import { handleGuardianRoute, hasActiveConsent } from './guardian';
+import { computePoints, computeDailyStreak } from './pointsStreak';
 import { generateQuestion, checkAnswer } from '../shared/questionGenerator';
 import type { Question, CurriculumRow } from '../shared/questionGenerator';
 
@@ -313,7 +314,7 @@ export async function getEnabledRole(db: Db, uid: string): Promise<string | null
 }
 
 export async function getStudentSummary(db: Db, uid: string) {
-  const [counts, recent, topics, activity, activityDates] = await Promise.all([
+  const [counts, recent, topics, activity, activityDates, allAttempts] = await Promise.all([
     db.execute({ sql: `SELECT COUNT(*) AS attempts,
       SUM(CASE WHEN outcome = 'correct' THEN 1 ELSE 0 END) AS correct,
       SUM(CASE WHEN outcome = 'incorrect' THEN 1 ELSE 0 END) AS incorrect,
@@ -333,7 +334,13 @@ export async function getStudentSummary(db: Db, uid: string) {
       MAX(created_at) AS lastActive FROM practice_attempts WHERE uid = ?`, args: [uid] }),
     db.execute({ sql: `SELECT DISTINCT date(created_at) AS day FROM practice_attempts
       WHERE uid = ? AND date(created_at) >= date('now','-6 days') ORDER BY day`, args: [uid] }),
+    db.execute({ sql: `SELECT id, outcome, created_at FROM practice_attempts WHERE uid = ?`, args: [uid] }),
   ]);
+  const attemptRows = allAttempts.rows.map((row) => ({
+    id: String(row.id),
+    outcome: String(row.outcome),
+    created_at: String(row.created_at),
+  }));
   const count = (counts.rows[0] ?? {}) as Record<string, unknown>;
   const active = (activity.rows[0] ?? {}) as Record<string, unknown>;
   return {
@@ -343,6 +350,8 @@ export async function getStudentSummary(db: Db, uid: string) {
     topicsPractised: numberValue(count.topics),
     activityDaysLast7: numberValue(active.activityDays),
     lastActive: nullableString(active.lastActive),
+    points: computePoints(attemptRows),
+    streakDays: computeDailyStreak(attemptRows),
     activityDatesLast7: activityDates.rows.map((row) => String(row.day)),
     recentAttempts: recent.rows.map((row) => ({
       attemptId: String(row.attemptId),
