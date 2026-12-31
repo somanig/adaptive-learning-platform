@@ -165,6 +165,9 @@ export async function decideItemReview(
   if (evaluation.signoff) {
     return { ok: false, status: 409, error: 'A reviewer decision already exists for this content pass.' };
   }
+  if (options.expectedContentHash !== undefined && options.expectedContentHash.length > 128) {
+    return { ok: false, status: 400, error: 'Invalid content hash.' };
+  }
   if (options.expectedContentHash && options.expectedContentHash !== evaluation.contentHash) {
     return { ok: false, status: 409, error: 'Question content changed. Reload and review the current text.' };
   }
