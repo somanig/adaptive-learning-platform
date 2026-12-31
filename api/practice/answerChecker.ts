@@ -57,4 +57,7 @@ export function checkAnswer(question: CheckableQuestion, response: string): bool
   const actual = numericValue(response);
   return expected !== null && actual !== null && Math.abs(expected - actual) < 1e-6;
 }
-export const defaultAnswerChecker: AnswerChecker = { check: checkAnswer };
+export const defaultAnswerChecker: AnswerChecker = {
+  check: checkAnswer,
+  evaluate: evaluatePracticeAnswer,
+};
