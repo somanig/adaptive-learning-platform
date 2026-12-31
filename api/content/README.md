@@ -30,18 +30,7 @@ The content module owns curriculum metadata, question-bank policy, static fallba
 
 Run `npm run test:content` for the content-module tests. The root `test:unit` command includes this script so pull-request CI runs the same suite.
 
-## Review queue and release flow (TASK-027)
-
-`reviewRelease.ts` adds reviewer-only queue submission, one immutable decision per item, objective release gates and release records. A reviewer decision records the reviewer ID, decision, notes and timestamp. A second decision for the same item is refused.
-
-An objective release requires every non-retired bank item for that objective to have exactly one approval. The release record names the objective, included item IDs, releasing actor and time. Generated items are not eligible for this check-bank release path.
-
-Check-session callers must use `getCheckSessionItem`. It fails closed unless the item is a bank item with released status and is named in an objective release record. Draft, in-review, approved-but-unreleased, retired and generated items are refused.
-
-`migrations/0002_content_review_release.sql` adds a unique index enforcing one review row per item. It is add-only and was not executed. A production `ContentStore` adapter must implement `putReviewIfAbsent` transactionally.
-
-
-## Review queue and objective release flow
+## Review queue and objective release flow (TASK-027)
 
 The review pipeline is implemented behind the existing `ContentStore` boundary. It does not import the pilot Worker, Firebase, Firestore, or network clients.
 
