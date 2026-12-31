@@ -236,12 +236,13 @@ async function updateStudentProfile(db: Db, uid: string, body: Record<string, un
   if (!Number.isInteger(level) || Number(level) < 1 || Number(level) > 6) return { error: 'Level must be a whole number from 1 to 6.' };
   if (Number(level) <= 4 && pathway !== null) return { error: 'Primary 1–4 students must have no pathway.' };
   if (Number(level) >= 5 && pathway !== 'standard' && pathway !== 'foundation') return { error: 'Primary 5–6 students must use Standard or Foundation.' };
+  const normalizedPathway = pathway === 'standard' || pathway === 'foundation' ? pathway : null;
   const student = await db.execute({ sql: "SELECT uid FROM users WHERE uid = ? AND role = 'student' AND enabled = 1", args: [uid] });
   if (!student.rows.length) return { error: 'Student not found.' };
   await db.execute({ sql: `INSERT INTO student_profiles (uid, primary_level, maths_pathway, created_at, updated_at)
     VALUES (?, ?, ?, datetime('now'), datetime('now'))
     ON CONFLICT(uid) DO UPDATE SET primary_level = excluded.primary_level,
-      maths_pathway = excluded.maths_pathway, updated_at = datetime('now')`, args: [uid, Number(level), pathway] });
+      maths_pathway = excluded.maths_pathway, updated_at = datetime('now')`, args: [uid, Number(level), normalizedPathway] });
   return { updated: true };
 }
 
