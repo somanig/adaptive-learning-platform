@@ -4,7 +4,7 @@ MEDHORA is an adaptive learning platform for Singapore Primary Mathematics, Prim
 
 - **Live app today:** MEDHORA in `medhora/` at `https://medhora.gksomani.workers.dev` (Worker `medhora`).
 - **Legacy live Worker:** the old P6 pilot in `cloudflare/` at `https://adaptive-p6-pilot.gksomani.workers.dev`. It is being retired.
-- **Planned, not live:** one unified API Worker in `api/worker/` with modules under `api/`. The modules exist on `main` as plain TypeScript with tests; the Worker and routes are open tasks and serve nothing today.
+- **Partial, not live:** one unified API Worker in `api/worker/`. The modules and the Worker skeleton exist on `main` as plain TypeScript with in-memory tests. Production wiring is fail-closed and the Worker is not deployed, so it serves no live route today. Moving the MEDHORA read and write routes is still open.
 - **Database:** Turso (libSQL), one shared database. Firebase Authentication is for sign-in only.
 
 Architecture: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Handover guide for a new coder: [`docs/HANDOVER.md`](docs/HANDOVER.md). One-page agent brief: [`docs/AGENT_CONTEXT.md`](docs/AGENT_CONTEXT.md).
@@ -23,20 +23,20 @@ The repository is public. Use synthetic data only. Real names, emails, ages, ans
 ## Folders
 
 - `medhora/` — the live MEDHORA app: React UI, Worker, curriculum data, migrations, scripts and tests.
-- `api/` — finished plain TypeScript modules on `main`: `shared`, `practice`, `identity`, `guardian`, `content`, `generator`, `curriculum`, the Turso adapters for `shared`, `identity` and `practice` (`api/adapters/turso/`), and the add-only data merge (`api/migrations/merge/`). Modules have a store interface, in-memory test store, add-only SQL migration (unrun) and tests. Built for the planned single API Worker.
+- `api/` — finished plain TypeScript modules on `main`: `shared`, `practice`, `identity`, `guardian`, `content`, `generator`, `curriculum`, `learning`, `admin`, `backup`, the partial API Worker skeleton (`api/worker/`), the Turso adapters for `shared`, `identity` and `practice` (`api/adapters/turso/`), and the add-only data merge (`api/migrations/merge/`). Modules have a store interface, in-memory test store, add-only SQL migration (unrun) and tests. Built for the single API Worker.
 - `cloudflare/` — legacy P6 pilot Worker, release logic, web UI and migrations.
-- `src/` and `server/` — prototype front end and local Node server. Not live. Kept until the learning engine and tutor are ported.
+- `src/` and `server/` — prototype front end and local Node server. Not live. The learning engine was ported in TASK-013; the tutor port is in open PR #234 and these folders retire in TASK-043.
 - `content/` — draft question batches and reports.
 - `scripts/` — build, validation, repository safety, docs link check, inspection, migration and deploy helpers.
 - `tests/` — automated tests with synthetic data.
 - `docs/` — runbooks, decisions, task board and handover guide.
 - `.github/workflows/` — Cloud CI, read-only inspection, controlled maintenance and manual deploy workflows.
 
-Not on `main` yet: `api/worker`, `api/learning`, `api/admin`, `api/tutor` and the Turso adapters for content, guardian, admin and learning (TASK-022). They are open tasks or open pull requests.
+Not on `main` yet: `api/tutor` (TASK-020, open PR #234), the Turso adapters for content, guardian, admin and learning (TASK-022, open PR #267), the MEDHORA read routes on the API Worker (TASK-024, open PR #264), the learning-engine wiring (TASK-030, open PR #268) and the rollback runbook plus argument test (TASK-049, open PR #269). `api/worker`, `api/learning`, `api/admin` and `api/backup` are on `main`.
 
 ## Checks and results
 
-These commands were run in a clone of `main` at `abd63f7` and re-checked on `a64410e` on 31 December 2026 (Node.js v24.22.1, Bun 1.3.14):
+These commands were run in a clone of `main` at `abd63f7` and re-checked on `a64410e` on 31 December 2026 (Node.js v24.22.1, Bun 1.3.14). The reconciliation on `e353d7c` ran only the docs link and repository safety checks, and both passed:
 
 | Command | Purpose | Result |
 |---|---|---|
@@ -51,6 +51,8 @@ These commands were run in a clone of `main` at `abd63f7` and re-checked on `a64
 | `npm run test:adapters` | Turso adapter tests for shared, identity and practice | 15 passed |
 | `npm run test:curriculum` | Curriculum loader and mapper tests | 18 passed |
 | `npm run test:merge` | Add-only data merge tests | 20 passed |
+| `npm run test:worker` | API Worker route tests (not re-run in the docs refresh) | CI runs this suite |
+| `npm run test:learning`, `test:admin`, `test:backup` | Learning, admin and backup module tests (not re-run in the docs refresh) | CI runs these suites |
 | `npm run test:unit` | Application verification and all root and module tests | Passed |
 | `node scripts/checkRepoSafety.mjs` | Repository safety check on changed files | Passed |
 | `node scripts/verifyDocsLinks.mjs --all-docs` | Relative Markdown link check | Passed: 93 files |
@@ -70,7 +72,7 @@ The Worker verifies the Firebase ID token on every protected request, then reads
 - One shared Turso database holds MEDHORA and pilot tables. Turso is the database today. Cloudflare D1 is history only.
 - Migrations are **add-only**: add tables and columns, never drop or rename an old table or column in the same release (rule D1 in [`docs/CODING_RULES.md`](docs/CODING_RULES.md)).
 - **Coding tasks never run migrations or scripts against live Turso.** Module migrations under `api/*/migrations/` and the MEDHORA migrations in `medhora/migrations/` are applied only through the approved deploy path, after a backup.
-- The MEDHORA deploy workflow applies `medhora/migrations/` and imports curriculum data on `main`. A backup guard before every migration is an open task, not on `main` yet. See [`docs/BACKUP_AND_RESTORE.md`](docs/BACKUP_AND_RESTORE.md) and [`docs/DATABASE.md`](docs/DATABASE.md).
+- The MEDHORA deploy workflow runs the backup guard (`scripts/backupGuard.ts`, TASK-041) before it applies `medhora/migrations/` and imports curriculum data on `main`. The legacy pilot deploy workflow has the same guard. The rollback runbook and restore argument test are in open PR #269 (TASK-049). See [`docs/BACKUP_AND_RESTORE.md`](docs/BACKUP_AND_RESTORE.md) and [`docs/DATABASE.md`](docs/DATABASE.md).
 
 ## Deploy and rollback
 
