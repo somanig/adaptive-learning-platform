@@ -78,7 +78,9 @@ export async function recordAttempt(store: PracticeStore, checker: AnswerChecker
   if (session.learnerId !== input.learnerId) throw new Error('Session does not belong to this learner.');
   if (session.endedAt !== null) throw new Error('Practice session has ended.');
   if (session.objectiveId !== input.objectiveId) throw new Error('Attempt objective does not match the session.');
-  const correct = input.skipped ? false : checker.check(input.question, input.response);
+  const evaluation = checker.evaluate?.(input.question, input.response, Boolean(input.skipped));
+  if (evaluation?.outcome === 'invalid_format') throw new Error('Answer has invalid format.');
+  const correct = input.skipped ? false : evaluation ? evaluation.outcome === 'correct' : checker.check(input.question, input.response);
   const outcome: AttemptOutcome = input.skipped ? 'skipped' : correct ? 'correct' : 'incorrect';
   const attempt: PracticeAttempt = {
     id: input.attemptId, sessionId: input.sessionId, learnerId: input.learnerId,
