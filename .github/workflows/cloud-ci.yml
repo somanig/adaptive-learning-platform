@@ -225,8 +225,8 @@ jobs:
       - name: Run identity module tests
         run: bun run test:identity
 
-      - name: Run data merge tests
-        run: bun run test:merge
+      - name: Run adapter tests
+        run: bun run test:adapters
 
       - name: Build Cloudflare pilot and validate Worker bundle
         run: |

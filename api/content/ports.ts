@@ -23,6 +23,12 @@ import type {
 export type ContentSource = 'bank' | 'generated';
 export type ContentItemStatus = 'draft' | 'in_review' | 'approved' | 'released' | 'retired';
 export type ReviewDecision = 'approve' | 'reject' | 'needs_changes';
+export type ContentActorRole = 'student' | 'guardian' | 'reviewer' | 'admin';
+
+export interface ContentActor {
+  id: string;
+  role: ContentActorRole;
+}
 
 export interface ContentItem {
   id: string;
@@ -41,14 +47,49 @@ export interface ItemReview {
   decision: ReviewDecision;
   notes: string;
   at: string;
+  reviewPass: number;
+  contentHash: string;
+}
+
+export type ReviewEventAction = 'submit' | 'signoff' | 'batch_signoff' | 'withdraw';
+
+export interface ReviewEvent {
+  id: string;
+  objectiveId: string;
+  itemId: string | null;
+  actorId: string;
+  action: ReviewEventAction;
+  at: string;
+  details: Readonly<Record<string, string | number | boolean | null>>;
+}
+
+export type ReleaseAuditAction = 'release' | 'withdraw';
+
+export interface ContentReleaseAudit {
+  id: string;
+  /** Monotonic store-assigned order for committed audit writes. */
+  writeSequence?: number;
+  batchId: string;
+  action: ReleaseAuditAction;
+  objectiveId: string;
+  actorId: string;
+  at: string;
+  itemCount: number;
+  approvedCount: number;
+  note: string | null;
 }
 
 export interface ContentRelease {
   id: string;
+  /** Monotonic store-assigned order for committed release writes. */
+  writeSequence?: number;
   objectiveId: string | null;
   itemIds: readonly string[];
+  itemContentHashes: Readonly<Record<string, string>>;
   releasedBy: string;
   at: string;
+  batchId: string;
+  active: boolean;
 }
 
 export interface GeneratedItem {
@@ -108,8 +149,30 @@ export interface ContentStore {
   putItem(item: ContentItem): Promise<void>;
   listReviews(itemId: string): Promise<ItemReview[]>;
   putReview(review: ItemReview): Promise<void>;
+  putReviewIfAbsent(review: ItemReview): Promise<boolean>;
+  upsertReviewForPass(review: ItemReview): Promise<ItemReview>;
+  commitReviewBatch(
+    reviews: readonly ItemReview[],
+    events: readonly ReviewEvent[],
+    updatedItems: readonly ContentItem[],
+  ): Promise<void>;
+  listReviewEvents(objectiveId?: string): Promise<ReviewEvent[]>;
+  appendReviewEvent(event: ReviewEvent): Promise<void>;
   listReleases(objectiveId?: string): Promise<ContentRelease[]>;
   putRelease(release: ContentRelease): Promise<void>;
+  listReleaseAudits(objectiveId?: string): Promise<ContentReleaseAudit[]>;
+  appendReleaseAudit(audit: ContentReleaseAudit): Promise<void>;
+  commitReleaseBatch(
+    releases: readonly ContentRelease[],
+    audits: readonly ContentReleaseAudit[],
+    updatedItems: readonly ContentItem[],
+  ): Promise<void>;
+  commitWithdrawalBatch(
+    releaseIds: readonly string[],
+    audits: readonly ContentReleaseAudit[],
+    updatedItems: readonly ContentItem[],
+    events: readonly ReviewEvent[],
+  ): Promise<void>;
   getGeneratedItem(id: string): Promise<GeneratedItem | null>;
   listGeneratedItems(objectiveId?: string): Promise<GeneratedItem[]>;
   putGeneratedItem(item: GeneratedItem): Promise<void>;

@@ -34,25 +34,20 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
-### TASK-026 - Merge old practice tables and role names with add-only migrations
+### TASK-021 - Turso adapters for shared, identity and practice
 - Agent: freebuff
-- Lane: 17, Data
-- Branch: `agent/freebuff/task-026-data-merge` from main
+- Lane: 14, Data adapters
+- Branch: `agent/freebuff/task-021-turso-core-adapters` from main
 - Status: review
-- Objective: `practice_attempts` rows copy into `attempts`, and `parent` users become `guardian`, through add-only SQL and a backfill script with a dry run. Carries out Phase 3.
-- Scope: create `api/migrations/merge/` with SQL, backfill script, checks and tests. Never drop an old table or column. Do not run anything on live Turso.
-- Rules: copy in batches, record counts before and after, skip rows already copied, and fail the run if counts do not match. Role rename refuses unknown roles. The script needs an explicit `--apply` flag; the default is a dry run.
-- Tests: fake SQL client; dry run changes nothing, apply copies once, rerun copies nothing, count mismatch fails, unknown role refuses.
-- CI: add a test step. Do not deploy.
-- Done when: `api/migrations/merge/` holds the add-only SQL, backfill script, checks, tests, README and REPORT.md, the tests pass locally and in CI, and the CI gate is green on the pull request.
-- Checks: `npm run test:merge`, `npx tsc --noEmit`, `node scripts/checkRepoSafety.mjs`, and the CI gate on the pull request. Do not deploy.
+- Needs first: TASK-015, TASK-016, TASK-017 on main.
+- Objective: the store interfaces of `api/shared/`, `api/identity/` and `api/practice/` have real Turso adapters, tested against a fake SQL client. Carries out sections 5.3, 5.4 and 5.5.
+- Scope: create `api/adapters/turso/` for these three modules only, plus `api/adapters/sqlClient.ts` (one small SQL interface), test wiring, README and REPORT.md. Do not change the ports unless a method is truly missing. Do not run migrations or touch live Turso.
+- What to port: read `cloudflare/database.ts` and its query helpers. Implement `SharedStore`, `IdentityStore` and `PracticeStore` over the add-only migrations already in those modules. Every query uses parameters. Store reads stay scoped to the caller. No Firestore imports.
+- Tests: a fake SQL client that records SQL and params; cover insert, read by id, scoped read, disabled profile, duplicate attempt once, and that no answer or learner text goes into audit lines.
+- CI: add `test:adapters`, chain into `test:unit`. Report: source files read, file table with line counts, checks. Do not deploy.
 
 #### Agent report
-Done on branch `agent/freebuff/task-026-data-merge` (pull request to main). Added add-only SQL `api/migrations/merge/0001_merge.sql`, the backfill script with dry run by default and an explicit `--apply` flag, schema/count/role checks, fake SQL client tests, README.md and REPORT.md. Added `test:merge` to root `package.json`, chained it into `test:unit`, and added one CI step to the validate job because that tier does not run `test:unit`. Nothing was run against Turso; no merge and no deploy.
-
-Open items for Gopal: the merge maps legacy generated questions to `generated_item_id = 'legacy-' || id` and creates one deterministic legacy session per old attempt so the new `attempts` constraints hold; `medhora_profiles.persona = 'parent'` is not renamed (it is an application profile, not a role); the `guardian_links` overlap stays with TASK-022; a live run needs a backup first and the deploy path per D2.
-
-Full file table and checks: `api/migrations/merge/REPORT.md`.
+Implemented `api/adapters/sqlClient.ts` and `api/adapters/turso/` with `TursoSharedStore`, `TursoIdentityStore` and `TursoPracticeStore` over the existing add-only migrations. The ports did not change. Tests use a fake SQL client that records SQL and params and cover insert, read by id, scoped reads, disabled profile, duplicate attempt counted once, and audit lines with no answer or learner text. Added `test:adapters`, chained it into `test:unit`, added a CI step, plus README and REPORT. Schema gaps noted for later add-only migrations: `profiles` has no `enabled` column, `attempts` has no `outcome` column, and identity `guardian_links` has no `status` column. Migration not run, nothing deployed.
 
 ### TASK-020 - Port the AI tutor behind an off flag into api/tutor
 - Agent: chatgpt
@@ -65,7 +60,7 @@ Full file table and checks: `api/migrations/merge/REPORT.md`.
 - Tests: port the existing tutor tests and add tests for the new interfaces. Cover: flag off refuses; personal data is stripped; answer leak is blocked; every call is logged once; missing provider is refused. All must pass.
 - CI: add `test:tutor` in root `package.json` and chain it into `test:unit`. If `package.json` conflicts, rebase on main and keep all scripts.
 - README: add `api/tutor/README.md` that says what the module owns, the `TutorProvider`, `TutorStore` and `FlagReader` interfaces, the off-by-default rule, and how to run its tests.
-- Size: about 2000 to 3000 lines of code, tests and docs across many small files. Rules: `docs/CODING_RULES.md`, one job per file, 500 aim, 1200 limit, tests in their own files today. Do not pad.
+- Size: about 2000 to 3000 lines of code, tests and docs across many small files. Rules: `docs/CODING_RULES.md`, one job per file, 500 aim, 1200 limit, tests in their own files, no padding.
 - Done when: `api/tutor/` holds the ported tutor logic behind the off flag, its tests pass locally and in CI, no Gemini or Firebase import remains, the README and a report table with line counts are there, and the CI gate is green on the pull request.
 - Checks: the new tests pass locally and in CI, the existing checks still pass, and the CI gate is green. Do not deploy.
 
@@ -132,7 +127,7 @@ Full file table and checks: `api/guardian/REPORT.md`.
 - Branch: `agent/gpt6/task-017-identity-module` from main
 - Status: done
 - Objective: sign-in checks and the three roles (student, guardian, admin) now live in a new folder `api/identity/` as plain TypeScript with its tests passing. It has one store interface and no Firestore or Gemini imports. Carries out `docs/ARCHITECTURE.md` section 4.1 (the identity row), section 5.3 and Phase 2.
-- Scope: create the new folder `api/identity/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not touch `medhora/`, `api/learning/`, `api/content/`, `api/shared/`, `src/`, `server/`, `cloudflare/` or the existing tests.
+- Scope: create the new folder `api/identity/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not touch `medhora/`, `api/learning/`, `api/content/`, `api/practice/`, `api/shared/`, `src/`, `server/`, `cloudflare/` or the existing tests.
 - What to port: read the real sign-in and role checks in the repo: the session check in `medhora/worker/` and `cloudflare/`, the Firebase token check, the admin check in `medhora/worker/`, the guardian link check added by TASK-012, and the role checks in `server/`. Copy that logic into `api/identity/` as small files: profile lookup, role guard, session read, and a request guard that returns a safe error for a missing or wrong role. Copy the real tests that cover them. Do not write a slim new version from memory.
 - Store interface: define `IdentityStore` in `api/identity/ports.ts` with read methods for a profile by id and a guardian link by child id. Add an in-memory version in `api/identity/memory.ts` for tests. Also define a small `TokenVerifier` interface so the module does not import Firebase directly. Do not copy or wrap `api/shared/`: use its error and check helpers only if they are already on main, and say so in the report.
 - Roles: only `student`, `guardian` and `admin` exist. An unknown role is refused, never treated as admin. A child may not read another child's profile. A guardian may read only children linked to them. Admin is checked by role only.
