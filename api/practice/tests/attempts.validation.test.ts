@@ -98,3 +98,18 @@ test('returns the persisted result for a duplicate even if the caller retries la
   assert.equal(duplicate.duplicate, true);
   assert.equal(duplicate.attempt.at, '2026-12-31T00:01:00.000Z');
 });
+
+test('invalid deterministic formats are not persisted as incorrect attempts', async () => {
+  const store = await fixture();
+  const invalidQuestion = {
+    text: 'Enter a fraction.', answer: '3/4', format: 'numeric' as const,
+    evaluator: {
+      evaluatorId: 'format-check', evaluatorVersion: '1',
+      evaluatorType: 'deterministic_fraction' as const, canonicalAnswer: '3/4',
+    },
+  };
+  await assert.rejects(() => recordAttempt(store, defaultAnswerChecker, {
+    ...base, question: invalidQuestion, response: 'three quarters',
+  }), /invalid format/);
+  assert.equal((await store.listAttemptsByLearner('learner-valid')).length, 0);
+});
