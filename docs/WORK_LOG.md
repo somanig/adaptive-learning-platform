@@ -1,3 +1,9 @@
+## 2026-12-31 - Freebuff - TASK-006 review, PR #186 merged and deployed, TASK-007 opened
+
+- TASK-006 cover rebuild by ChatGPT, PR #186. Checked: CI gate green on head d7306c8 (Medhora verify passed, 4 test files, 19 tests). All changes under `medhora/` plus board and work log. Honest content only, no fake numbers or dead forms.
+- Merged as c05bbb1. Cloud CI gate green on main. Dispatched medhora-deploy.yml run 52906066313, approved production environment, deploy succeeded. Live check: medhora.gksomani.workers.dev returns 200, new title, /api/health ok. Cover screenshot checked at mobile width.
+- Board: TASK-006 set to done. TASK-007 set to open for ChatGPT. TASK-005 stays queued until TASK-007 is merged.
+
 ## 2026-12-31 - ChatGPT - TASK-006 MEDHORA public cover rebuild
 
 - What: rebuilt the signed-out MEDHORA landing page to match the NovaStudy visual direction while replacing all reference copy and statistics with true MEDHORA Primary Mathematics pilot facts. Added the porcelain/lavender aurora and dot-grid backdrop, glass sticky nav, gradient hero, labelled illustrative P6 Standard algebra practice preview, bento features, three-step section, curriculum and pathway facts, accessible FAQ, CTA banner and responsive multi-column footer. Removed remote font dependencies; preserved authentication logic, routes, student home and existing API calls.
