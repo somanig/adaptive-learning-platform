@@ -44,12 +44,9 @@ What the agent did, files changed, check results, anything still open.
 - Checks: `npm run verify` inside `medhora/`, plus CI gate green.
 
 #### Agent report
-Reviewed the existing cover/home implementation against `docs/design/MEDHORA_LOOK.md` and inspected the latest Cloud CI failure. The new Medhora verification job exposed two stale assertions in `medhora/tests/landing.test.tsx`: it still expected the old tagline “Learn Smarter. Grow Further.” and old “free for everyone” wording, neither of which matches the approved current landing-page copy. Updated those assertions to check the current multi-subject tagline and the visible “Always free” messages; no production UI behavior or checks were weakened.
+Rechecked the cover and student home against `docs/design/MEDHORA_LOOK.md` and inspected the latest exact-head Cloud CI run. The previous test fix corrected the stale wording assertions, but CI run [#1626](https://github.com/somanig/adaptive-learning-platform/actions/runs/52892892112) then exposed one remaining assertion mismatch: the rendered H1 omits spaces between its three lines because the markup uses explicit line breaks. Updated `medhora/tests/landing.test.tsx` to assert the actual rendered heading text with a regular expression; no tests were removed or weakened. Fix commit: `0efc4f691d7683c57041f0f4d5608fb7210cd4fc`.
 
-The preceding CI run [#1623](https://github.com/somanig/adaptive-learning-platform/actions/runs/52891942924) confirmed lint and typecheck passed, but Medhora tests failed on those two outdated copy assertions; 14 of 16 tests passed. The required CI gate consequently failed. A fix was committed to this branch as `e25088f9aff8e348d113b9fcda05aa29a19d53f2`. At the latest check, GitHub had not yet reported a new CI run for that exact commit, so the fix is not yet verified. The local `npm run verify` has not been run in this session.
-
-The current home still cannot show real topic progress, streaks or recent activity: the existing Worker has no student-summary endpoint and this task prohibits Worker/API changes. The UI correctly avoids fabricated metrics. PR #174 remains open; GitHub currently reports the branch as not mergeable and it is two commits behind `main`. No merge or deployment.
-
+At the latest check, no pull-request CI run was yet visible for the fix commit, so `npm run verify` and the required CI gate are not confirmed green. The branch is three commits behind `main` and diverged by 17 commits. The existing authenticated home still does not provide the real topic progress, streak, recent activity and weekly learning data described in the design reference. The current Worker has no student-summary/activity endpoint, and this task explicitly prohibits Worker/API changes. The current front end therefore cannot meet the real-data home requirement within scope. PR #174 remains open; no merge or deployment.
 ### TASK-003 - Student sign-in for the Medhora app
 - Agent: chatgpt
 - Lane: 6, Medhora
