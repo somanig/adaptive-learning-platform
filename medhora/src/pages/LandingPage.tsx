@@ -148,6 +148,22 @@ export default function LandingPage() {
                       <span className="preview-kicker">A CLEAR NEXT STEP</span>
                       <div className="preview-path"><span>Question</span><i>↓</i><span>Feedback</span><i>↓</i><span>Next practice</span></div>
                     </div>
+                    <div className="preview-aside-card preview-progress-card">
+                      <span className="preview-kicker">PROGRESS CARD EXAMPLE</span>
+                      <h3>Learning over time</h3>
+                      <div className="preview-progress-visual">
+                        <div>
+                          <svg viewBox="0 0 210 58" role="img" aria-label="Illustrative progress chart with no learner data">
+                            <defs><linearGradient id="preview-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#A78BFA" stopOpacity=".38"/><stop offset="100%" stopColor="#A78BFA" stopOpacity="0"/></linearGradient></defs>
+                            <path d="M2 48 C25 44 29 30 52 34 S84 42 105 25 S140 34 161 16 S190 20 208 6 L208 58 L2 58Z" fill="url(#preview-area)"/>
+                            <path d="M2 48 C25 44 29 30 52 34 S84 42 105 25 S140 34 161 16 S190 20 208 6" fill="none" stroke="#7C3AED" strokeWidth="2.5" strokeLinecap="round"/>
+                          </svg>
+                          <div className="preview-bars"><i/><i/><i/></div>
+                        </div>
+                        <div className="preview-ring" aria-hidden="true"><span>EX</span></div>
+                      </div>
+                      <small className="preview-illustration-note">Illustrative layout only — no learner metrics.</small>
+                    </div>
                   </aside>
                 </div>
                 <div className="preview-footnote"><span>Example screen only</span><span>Not a learner record or progress report</span></div>
