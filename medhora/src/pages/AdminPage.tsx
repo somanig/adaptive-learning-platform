@@ -3,7 +3,7 @@ import { onAuthStateChanged, type User } from 'firebase/auth';
 import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
 import { medhoraRequest, type AdminOverview, type AdminStudent, type StudentSummary } from '../lib/api';
 
-type StudentDetail = StudentSummary & { student: AdminStudent };
+type StudentDetail = StudentSummary & { student: Pick<AdminStudent, 'uid' | 'displayName' | 'level' | 'pathway'> };
 
 export default function AdminPage() {
   const [user, setUser] = useState<User | null>(null);
@@ -83,6 +83,7 @@ export default function AdminPage() {
 
   if (!authReady) return <main className="admin-shell"><p role="status">Checking secure access…</p></main>;
   if (!user) return <main className="admin-shell"><section className="admin-panel admin-auth"><h1>MEDHORA administration</h1><p>Sign in with an enabled administrator account to continue.</p><button className="button-primary" onClick={signIn}>Continue with Google</button>{error && <p role="alert">{error}</p>}</section></main>;
+  if (error === 'Administrator access required.') return <main className="admin-shell"><section className="admin-panel admin-auth"><h1>Administrator access only</h1><p>This account does not have the administrator role. The dashboard and student records are not available.</p><button className="admin-text-button" onClick={signOut}>Sign out</button></section></main>;
 
   return <main className="admin-shell">
     <header className="admin-header"><a href="/" className="admin-brand">MEDHORA <span>ADMIN</span></a><div>{user.email}<button className="admin-text-button" onClick={signOut}>Sign out</button></div></header>
