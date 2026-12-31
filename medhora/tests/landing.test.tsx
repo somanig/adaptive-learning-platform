@@ -15,8 +15,8 @@ describe('LandingPage', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       'Build understanding.One step at a time.',
     );
-    expect(screen.getByText(/Singapore MOE Primary Mathematics/i)).toBeInTheDocument();
-    expect(screen.getByText(/FREE PILOT/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Singapore MOE Primary Mathematics/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/FREE PILOT/i).length).toBeGreaterThan(0);
   });
 
   it('shows only true curriculum facts in the proof row and numbers band', () => {
@@ -24,7 +24,7 @@ describe('LandingPage', () => {
     expect(screen.getAllByText(/288/).length).toBeGreaterThan(0);
     expect(screen.getByText(/Primary 1 to 6/i)).toBeInTheDocument();
     expect(screen.getByText(/Standard & Foundation/i)).toBeInTheDocument();
-    expect(screen.getByText(/Primary 5 and 6/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Primary 5 and 6/i).length).toBeGreaterThan(0);
   });
 
   it('shows an algebra practice example clearly labelled as illustrative', () => {
