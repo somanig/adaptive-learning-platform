@@ -4,6 +4,7 @@ import type { EvaluatorSpec } from '../src/types/domain';
 import { evaluateTopicReleaseGate, getReviewQueue, listTopicReleaseGates, releaseTopics, saveQuestionSignoff, signOffPassingQuestions, withdrawTopics } from './reviewRelease';
 import { databaseFromEnv, type Database } from './database';
 import { chooseAdaptiveDifficulty } from './adaptiveSelection';
+import { getAdminOverview, listAdminUsers, updateAdminUser } from './adminDashboard';
 export interface RateLimitBinding { limit(options: { key: string; delta?: number }): Promise<{ success: boolean }> }
 export interface Env {
   DATABASE?: Database;
@@ -199,6 +200,23 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         ]);
         if (!results[1].results.length) return fail(409,'Request is no longer pending.');
         return json({saved:true});
+      }
+      if (path === '/api/admin/overview' && method === 'GET') {
+        admin(user);
+        return json(await getAdminOverview(db));
+      }
+      if (path === '/api/admin/users' && method === 'GET') {
+        admin(user);
+        return json({ users: await listAdminUsers(db) });
+      }
+      const adminUser = path.match(/^\/api\/admin\/users\/([A-Za-z0-9_-]+)$/);
+      if (adminUser && method === 'POST') {
+        admin(user);
+        const targetUid = validId(adminUser[1]);
+        const body = await bodyOf(request);
+        const result = await updateAdminUser(db, user.uid, targetUid, { role: body.role, enabled: body.enabled });
+        if (!result.ok) return fail(result.status, result.error ?? 'Account update failed.');
+        return json({ saved: true, user: result.user });
       }
       if (path === '/api/me' && method === 'GET') return json(user);
       if (path === '/api/topics' && method === 'GET') {
