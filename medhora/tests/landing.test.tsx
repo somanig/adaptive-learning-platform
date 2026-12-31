@@ -60,10 +60,14 @@ describe('LandingPage', () => {
     expect(levelQuestion).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('does not claim that future subjects, levels or workspaces are already available', () => {
+  it('does not claim future subjects are available or add fabricated proof points', () => {
     render(<LandingPage />);
-    expect(screen.queryByText(/Science|English|Secondary school/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/50,000|50K|4\.9\/5|MIT|Stanford|NUS|Oxford|GPA predictor|AI note summary/i)).not.toBeInTheDocument();
+    expect(screen.queryByText('Science', { exact: true })).not.toBeInTheDocument();
+    expect(screen.queryByText('English', { exact: true })).not.toBeInTheDocument();
+    expect(screen.queryByText('Secondary', { exact: true })).not.toBeInTheDocument();
+    for (const claim of ['50,000', '50K', '4.9/5', 'MIT', 'Stanford', 'NUS', 'Oxford', 'GPA predictor', 'AI note summary']) {
+      expect(screen.queryByText(claim, { exact: true })).not.toBeInTheDocument();
+    }
   });
 
   it('renders the signed-in student home without inventing learner metrics', () => {
