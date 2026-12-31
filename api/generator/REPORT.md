@@ -82,7 +82,7 @@ Checks ported: provider status and usable response; JSON parse; exactly one item
 | index.ts | 20 | Public exports for service and legacy modules. |
 | REPORT.md | This file | Source inventory, line counts, checks and open items. |
 
-The module files other than this report total 2,198 lines. Including this report, the module remains within the requested 2,000–3,000-line range. Root package.json is also changed only to keep test:generator chained into test:unit.
+The module files other than this report total 2,198 lines; this report is 115 lines; the complete api/generator module totals 2,313 lines. Root package.json adds 74 lines of test wiring, so the full PR scope totals 2,387 lines including package.json. This is within the requested 2,000–3,000-line range.
 
 ## Requested interface checks
 
