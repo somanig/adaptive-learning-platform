@@ -557,7 +557,7 @@ export async function signOffPassingQuestions(
   const now = new Date().toISOString();
   // The Worker allows about 50 outbound queries per request, so a whole topic is
   // written in a few multi-row statements instead of one call per question.
-  const chunkSize = 25;
+  const chunkSize = 100;
   for (let start = 0; start < passing.length; start += chunkSize) {
     const chunk = passing.slice(start, start + chunkSize);
     const signValues = chunk.map(() => '(?,?,?,?,?,?,?,?,?)').join(',');
