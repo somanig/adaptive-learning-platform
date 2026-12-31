@@ -85,7 +85,7 @@ test('review event listing is objective-scoped, ordered and returns copies', asy
   const all = await store.listReviewEvents();
   assert.deepEqual(all.map((entry) => entry.id), ['event-a', 'event-b']);
   assert.deepEqual((await store.listReviewEvents('objective-a')).map((entry) => entry.id), ['event-a']);
-  (all[0].details as Record<string, unknown>).decision = 'mutated';
+  all[0] = { ...all[0], details: { ...all[0].details, decision: 'mutated' } };
   assert.equal((await store.listReviewEvents('objective-a'))[0].details.decision, 'approve');
 });
 
