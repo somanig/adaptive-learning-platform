@@ -157,13 +157,13 @@ The older three-dimension `/api/review` route family was reviewed separately. It
 
 | File | Change | Lines now | Purpose and test coverage |
 |---|---|---:|---|
-| `api/content/README.md` | changed | 35 | Store boundary, queue, pass/hash rules, release, withdrawal, serving and privacy |
+| `api/content/README.md` | changed | 33 | Store boundary, queue, pass/hash rules, release, withdrawal, serving and privacy |
 | `api/content/REPORT.md` | changed | 204 | Source review, prototype inventory, checks and open items |
 | `api/content/ports.ts` | changed | 200 | Review, event, release, audit and atomic store contracts; store tests |
 | `api/content/memory.ts` | changed | 150 | Memory implementation of unique pass sign-off, event/audit lists and batch commits; store tests |
 | `api/content/reviewChecks.ts` | added | 227 | Prototype checks, stable content hashing and review-pass matching; reviewChecks tests |
 | `api/content/reviewQueue.ts` | added | 412 | Objective queue, summaries, actor-gated queue/gate/audit listings and pathway; reviewQueue/release tests |
-| `api/content/reviewSignoff.ts` | added | 289 | Actor checks, submit, individual sign-off and batch sign-off; reviewSignoff tests |
+| `api/content/reviewSignoff.ts` | added | 293 | Actor checks, submit, individual sign-off and batch sign-off; reviewSignoff tests |
 | `api/content/reviewRelease.ts` | changed | 423 | Atomic release/withdrawal, audit records and released-only check delivery; releaseFlow/checkSession tests |
 | `api/content/questionBankRepository.ts` | changed | 325 | Released-only check-session repository entry point; checkSession tests |
 | `api/content/migrations/0002_content_review_release.sql` | added | 5 | Retained add-only unique review index; not executed |
@@ -176,9 +176,9 @@ The older three-dimension `/api/review` route family was reviewed separately. It
 | `api/content/tests/checkSession.test.ts` | added | 175 | Draft/retired/generated/unreleased refusal, released delivery, stale content and repository lookup |
 | `api/content/tests/reviewStore.test.ts` | added | 144 | Unique pass, upsert, audit listing, clone isolation and atomic store commits |
 | `api/content/tests/contentStore.test.ts` | changed | 99 | Updated store contract fixtures and existing question-bank interface tests |
-| **Total current lines across changed files** |  | **3759** | **19 changed paths; no file exceeds 500 lines** |
+| **Total current lines across changed files** |  | **3761** | **19 changed paths; no file exceeds 500 lines** |
 
-The current GitHub pull-request diff reports 2,998 additions and 12 deletions. The file-table total counts complete current file lengths, including pre-existing lines in changed files.
+The current GitHub pull-request diff reports 3,000 additions and 12 deletions. The file-table total counts complete current file lengths, including pre-existing lines in changed files.
 
 ## Checks
 
