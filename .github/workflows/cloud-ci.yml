@@ -222,6 +222,9 @@ jobs:
       - name: Run every TypeScript node:test suite after build
         run: bunx tsx --test tests/*.test.ts
 
+      - name: Run identity module tests
+        run: bun run test:identity
+
       - name: Build Cloudflare pilot and validate Worker bundle
         run: |
           bun run cf:build
