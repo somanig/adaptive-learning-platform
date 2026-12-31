@@ -41,6 +41,7 @@ export async function hasActiveConsent(db: Client, learnerUid: string): Promise<
     sql: `SELECT 1 FROM guardian_links gl
           JOIN consents c ON c.learner_id = gl.learner_id AND c.guardian_user_id = gl.guardian_user_id
           WHERE gl.learner_id = ? AND gl.status = 'active' AND c.withdrawn_at IS NULL
+            AND c.scope IN ('practice', 'all')
           LIMIT 1`,
     args: [learnerUid],
   });
@@ -75,7 +76,8 @@ export async function handleConsentStatus(db: Client, uid: string): Promise<Resp
   const consentRes = await db.execute({
     sql: `SELECT c.scope FROM consents c
           JOIN guardian_links gl ON gl.learner_id = c.learner_id AND gl.guardian_user_id = c.guardian_user_id
-          WHERE c.learner_id = ? AND gl.status = 'active' AND c.withdrawn_at IS NULL`,
+          WHERE c.learner_id = ? AND gl.status = 'active' AND c.withdrawn_at IS NULL
+            AND c.scope IN ('practice', 'all')`,
     args: [uid],
   });
   const scopes = consentRes.rows.map((r) => String(r.scope));
@@ -141,7 +143,7 @@ async function handleListChildren(db: Client, guardianUid: string): Promise<Resp
       fullName: row.full_name ? String(row.full_name) : null,
       primaryLevel: row.primary_level !== null && row.primary_level !== undefined ? Number(row.primary_level) : null,
       mathsPathway: row.maths_pathway ? String(row.maths_pathway) : null,
-      consentActive: scopes.length > 0,
+      consentActive: scopes.includes('practice') || scopes.includes('all'),
       scopes,
       linkedAt: String(row.created_at),
     });
@@ -191,11 +193,14 @@ async function handleConsentUpdate(db: Client, guardianUid: string, request: Req
       });
     }
   } else {
-    await db.execute({
-      sql: `UPDATE consents SET withdrawn_at = datetime('now')
-            WHERE learner_id = ? AND guardian_user_id = ? AND scope = ? AND withdrawn_at IS NULL`,
-      args: [learnerId, guardianUid, scope],
-    });
+    const scopesToWithdraw = scope === 'all' ? ['all', 'practice', 'analytics'] : [scope];
+    for (const one of scopesToWithdraw) {
+      await db.execute({
+        sql: `UPDATE consents SET withdrawn_at = datetime('now')
+              WHERE learner_id = ? AND guardian_user_id = ? AND scope = ? AND withdrawn_at IS NULL`,
+        args: [learnerId, guardianUid, one],
+      });
+    }
   }
   return jsonResponse({ ok: true, learnerId, scope, granted });
 }
