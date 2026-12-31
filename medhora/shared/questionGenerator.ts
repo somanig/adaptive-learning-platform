@@ -1,0 +1,558 @@
+export type QuestionFormat = 'numeric' | 'multiple_choice';
+
+export type Question = {
+  text: string;
+  format: QuestionFormat;
+  answer: string;
+  steps: string[];
+  difficulty: 'easy' | 'medium' | 'hard';
+  misconceptionTag: string;
+  choices?: string[];
+};
+
+export type CurriculumRow = {
+  id?: string;
+  subject: string;
+  level: number;
+  pathway: string;
+  content_strand: string;
+  sub_strand: string | null;
+  topic: string;
+  objective_code: string;
+  objective_text: string;
+  notes?: string | null;
+};
+
+function randInt(min: number, max: number): number {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function gcd(a: number, b: number): number {
+  a = Math.abs(a);
+  b = Math.abs(b);
+  while (b) {
+    const t = b;
+    b = a % b;
+    a = t;
+  }
+  return a || 1;
+}
+
+function simplify(num: number, den: number): [number, number] {
+  const g = gcd(num, den);
+  return [num / g, den / g];
+}
+
+
+function toValue(s: string): number | null {
+  const t = s.trim().toLowerCase().replace(/,/g, '');
+  if (t.includes('/')) {
+    const parts = t.split('/');
+    if (parts.length !== 2) return null;
+    const n = Number(parts[0]);
+    const d = Number(parts[1]);
+    if (!Number.isFinite(n) || !Number.isFinite(d) || d === 0) return null;
+    return n / d;
+  }
+  const n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+
+export function checkAnswer(question: Question, input: string): boolean {
+  if (question.format === 'multiple_choice') {
+    return input.trim().toLowerCase() === question.answer.trim().toLowerCase();
+  }
+  const a = toValue(question.answer);
+  const b = toValue(input);
+  if (a === null || b === null) return false;
+  return Math.abs(a - b) < 1e-6;
+}
+
+function makeQuestion(q: Question): Question | null {
+  if (q.steps.length < 2 || q.steps.length > 4) return null;
+  if (!q.text.trim() || !q.answer.trim()) return null;
+  if (!checkAnswer(q, q.answer)) return null;
+  return q;
+}
+
+// --- Templates ---
+
+function wholeAddSub(row: CurriculumRow): Question | null {
+  void row;
+  const max = row.level <= 2 ? 20 : row.level <= 4 ? 1000 : 100000;
+  const a = randInt(1, max);
+  const b = randInt(1, max);
+  if (Math.random() < 0.5) {
+    return makeQuestion({
+      text: `What is ${a} + ${b}?`,
+      format: 'numeric',
+      answer: String(a + b),
+      steps: [`Add the two numbers: ${a} + ${b}.`, `The answer is ${a + b}.`],
+      difficulty: row.level <= 2 ? 'easy' : 'medium',
+      misconceptionTag: 'place_value_addition',
+    });
+  }
+  const big = Math.max(a, b);
+  const small = Math.min(a, b);
+  return makeQuestion({
+    text: `What is ${big} - ${small}?`,
+    format: 'numeric',
+    answer: String(big - small),
+    steps: [`Subtract the smaller number from the larger: ${big} - ${small}.`, `The answer is ${big - small}.`],
+    difficulty: row.level <= 2 ? 'easy' : 'medium',
+    misconceptionTag: 'subtraction_borrowing',
+  });
+}
+
+function wholeMulDiv(row: CurriculumRow): Question | null {
+  void row;
+  const a = randInt(2, 12);
+  const b = randInt(2, 12);
+  if (Math.random() < 0.5) {
+    return makeQuestion({
+      text: `What is ${a} × ${b}?`,
+      format: 'numeric',
+      answer: String(a * b),
+      steps: [`Multiply ${a} by ${b}.`, `The answer is ${a * b}.`],
+      difficulty: 'easy',
+      misconceptionTag: 'multiplication_table',
+    });
+  }
+  const product = a * b;
+  return makeQuestion({
+    text: `What is ${product} ÷ ${a}?`,
+    format: 'numeric',
+    answer: String(b),
+    steps: [`Divide ${product} by ${a}.`, `${a} × ${b} = ${product}, so the answer is ${b}.`],
+    difficulty: 'easy',
+    misconceptionTag: 'division_inverse',
+  });
+}
+
+function money(row: CurriculumRow): Question | null {
+  void row;
+  const a = randInt(1, 50);
+  const b = randInt(1, a);
+  const centsA = randInt(0, 99);
+  const centsB = randInt(0, centsA > 0 ? centsA : 99);
+  const totalA = (a * 100 + centsA) / 100;
+  const totalB = (b * 100 + centsB) / 100;
+  const left = Math.round((totalA - totalB) * 100) / 100;
+  return makeQuestion({
+    text: `Maya has $${totalA.toFixed(2)} and spends $${totalB.toFixed(2)}. How much money does she have left?`,
+    format: 'numeric',
+    answer: left.toFixed(2),
+    steps: [`Subtract the amount spent from the amount she had: ${totalA.toFixed(2)} - ${totalB.toFixed(2)}.`, `She has $${left.toFixed(2)} left.`],
+    difficulty: 'medium',
+    misconceptionTag: 'money_decimal',
+  });
+}
+
+function fractionsAddLike(row: CurriculumRow): Question | null {
+  void row;
+  const d = randInt(2, 12);
+  const a = randInt(1, d - 1);
+  const b = randInt(1, d - 1);
+  const [n, dd] = simplify(a + b, d);
+  return makeQuestion({
+    text: `What is ${a}/${d} + ${b}/${d}?`,
+    format: 'numeric',
+    answer: `${n}/${dd}`,
+    steps: [`Add the numerators: ${a} + ${b} = ${a + b}.`, `Keep the denominator ${d}.`, `Simplify if possible: ${n}/${dd}.`],
+    difficulty: 'easy',
+    misconceptionTag: 'fraction_add_denominator',
+  });
+}
+
+function fractionOfSet(row: CurriculumRow): Question | null {
+  void row;
+  const d = randInt(2, 10);
+  const n = randInt(1, d - 1);
+  const total = randInt(2, 12) * d;
+  const ans = (total * n) / d;
+  return makeQuestion({
+    text: `What is ${n}/${d} of ${total}?`,
+    format: 'numeric',
+    answer: String(ans),
+    steps: [`Multiply ${total} by ${n}: ${total} × ${n} = ${total * n}.`, `Divide by ${d}: ${total * n} ÷ ${d} = ${ans}.`],
+    difficulty: 'medium',
+    misconceptionTag: 'fraction_of_quantity',
+  });
+}
+
+function mixedNumbers(row: CurriculumRow): Question | null {
+  void row;
+  const whole = randInt(1, 5);
+  const num = randInt(1, 3);
+  const den = randInt(4, 6);
+  const add = randInt(1, 4);
+  const newWhole = whole + add;
+
+  return makeQuestion({
+    text: `What is ${whole} ${num}/${den} + ${add}?`,
+    format: 'numeric',
+    answer: `${newWhole * den + num}/${den}`,
+    steps: [`Add the whole numbers: ${whole} + ${add} = ${newWhole}.`, `Keep the fraction ${num}/${den}.`, `So the answer is ${newWhole} ${num}/${den} = ${(newWhole * den + num)}/${den}.`],
+    difficulty: 'medium',
+    misconceptionTag: 'mixed_number_addition',
+  });
+}
+
+function decimalsAddSub(row: CurriculumRow): Question | null {
+  void row;
+  const a = (randInt(1, 99)) / 10;
+  const b = (randInt(1, 99)) / 10;
+  if (Math.random() < 0.5) {
+    const s = Math.round((a + b) * 10) / 10;
+    return makeQuestion({
+      text: `What is ${a.toFixed(1)} + ${b.toFixed(1)}?`,
+      format: 'numeric',
+      answer: s.toFixed(1),
+      steps: [`Add the decimals: ${a.toFixed(1)} + ${b.toFixed(1)}.`, `The answer is ${s.toFixed(1)}.`],
+      difficulty: 'easy',
+      misconceptionTag: 'decimal_place_value',
+    });
+  }
+  const big = Math.max(a, b);
+  const small = Math.min(a, b);
+  const s = Math.round((big - small) * 10) / 10;
+  return makeQuestion({
+    text: `What is ${big.toFixed(1)} - ${small.toFixed(1)}?`,
+    format: 'numeric',
+    answer: s.toFixed(1),
+    steps: [`Subtract: ${big.toFixed(1)} - ${small.toFixed(1)}.`, `The answer is ${s.toFixed(1)}.`],
+    difficulty: 'easy',
+    misconceptionTag: 'decimal_place_value',
+  });
+}
+
+function decimalsTimes10(row: CurriculumRow): Question | null {
+  void row;
+  const a = (randInt(1, 999)) / 100;
+  const factor = ([10, 100, 1000] as number[])[randInt(0, 2)]!;
+  const ans = Math.round(a * factor * 1000) / 1000;
+  return makeQuestion({
+    text: `What is ${a} × ${factor}?`,
+    format: 'numeric',
+    answer: String(ans),
+    steps: [`Multiply ${a} by ${factor}.`, `The answer is ${ans}.`],
+    difficulty: 'easy',
+    misconceptionTag: 'decimal_shift',
+  });
+}
+
+function percentageOf(row: CurriculumRow): Question | null {
+  void row;
+  const p = ([10, 20, 25, 50, 75] as number[])[randInt(0, 4)]!;
+  const n = randInt(2, 20) * 4;
+  const ans = (n * p) / 100;
+  return makeQuestion({
+    text: `What is ${p}% of ${n}?`,
+    format: 'numeric',
+    answer: Number.isInteger(ans) ? String(ans) : ans.toFixed(2),
+    steps: [`Find ${p}% of ${n}: ${n} × ${p} ÷ 100.`, `The answer is ${ans}.`],
+    difficulty: 'medium',
+    misconceptionTag: 'percentage_of_quantity',
+  });
+}
+
+function ratioDivide(row: CurriculumRow): Question | null {
+  void row;
+  const a = randInt(1, 5);
+  const b = randInt(1, 5);
+  const unit = randInt(2, 6);
+  const total = (a + b) * unit;
+  const first = a * unit;
+  return makeQuestion({
+    text: `Divide ${total} in the ratio ${a}:${b}. What is the first part?`,
+    format: 'numeric',
+    answer: String(first),
+    steps: [`Total parts = ${a} + ${b} = ${a + b}.`, `One part = ${total} ÷ ${a + b} = ${unit}.`, `First part = ${a} × ${unit} = ${first}.`],
+    difficulty: 'medium',
+    misconceptionTag: 'ratio_parts',
+  });
+}
+
+function rateSpeed(row: CurriculumRow): Question | null {
+  void row;
+  const dist = randInt(10, 100);
+  const time = randInt(2, 10);
+  const speed = Math.round((dist / time) * 10) / 10;
+  return makeQuestion({
+    text: `A cyclist travels ${dist} km in ${time} hours. What is the average speed in km/h?`,
+    format: 'numeric',
+    answer: String(speed),
+    steps: [`Speed = distance ÷ time.`, `${dist} ÷ ${time} = ${speed}.`, `The average speed is ${speed} km/h.`],
+    difficulty: 'medium',
+    misconceptionTag: 'rate_formula',
+  });
+}
+
+function algebraSolve(row: CurriculumRow): Question | null {
+  void row;
+  const x = randInt(1, 12);
+  const a = randInt(1, 20);
+  const b = x + a;
+  return makeQuestion({
+    text: `Solve for x: x + ${a} = ${b}`,
+    format: 'numeric',
+    answer: String(x),
+    steps: [`Subtract ${a} from both sides: x = ${b} - ${a}.`, `x = ${x}.`],
+    difficulty: 'medium',
+    misconceptionTag: 'algebra_isolate',
+  });
+}
+
+function algebraMultiply(row: CurriculumRow): Question | null {
+  void row;
+  const coeff = randInt(2, 6);
+  const x = randInt(1, 10);
+  const rhs = coeff * x;
+  return makeQuestion({
+    text: `Solve for x: ${coeff}x = ${rhs}`,
+    format: 'numeric',
+    answer: String(x),
+    steps: [`Divide both sides by ${coeff}: x = ${rhs} ÷ ${coeff}.`, `x = ${x}.`],
+    difficulty: 'medium',
+    misconceptionTag: 'algebra_divide',
+  });
+}
+
+function lengthAdd(row: CurriculumRow): Question | null {
+  void row;
+  const a = randInt(1, 50);
+  const b = randInt(1, 50);
+  return makeQuestion({
+    text: `A ribbon is ${a} cm long. Another ribbon is ${b} cm long. What is their total length in cm?`,
+    format: 'numeric',
+    answer: String(a + b),
+    steps: [`Add the two lengths: ${a} + ${b}.`, `Total length = ${a + b} cm.`],
+    difficulty: 'easy',
+    misconceptionTag: 'length_addition',
+  });
+}
+
+function perimeterRect(row: CurriculumRow): Question | null {
+  void row;
+  const l = randInt(2, 12);
+  const w = randInt(2, 12);
+  const p = 2 * (l + w);
+  return makeQuestion({
+    text: `A rectangle has length ${l} cm and width ${w} cm. What is its perimeter in cm?`,
+    format: 'numeric',
+    answer: String(p),
+    steps: [`Perimeter = 2 × (length + width).`, `2 × (${l} + ${w}) = ${p}.`],
+    difficulty: 'medium',
+    misconceptionTag: 'perimeter_formula',
+  });
+}
+
+function areaRect(row: CurriculumRow): Question | null {
+  void row;
+  const l = randInt(2, 12);
+  const w = randInt(2, 12);
+  const a = l * w;
+  return makeQuestion({
+    text: `A rectangle has length ${l} cm and width ${w} cm. What is its area in cm²?`,
+    format: 'numeric',
+    answer: String(a),
+    steps: [`Area = length × width.`, `${l} × ${w} = ${a}.`],
+    difficulty: 'medium',
+    misconceptionTag: 'area_formula',
+  });
+}
+
+function areaTriangle(row: CurriculumRow): Question | null {
+  void row;
+  const base = randInt(2, 12) * 2;
+  const height = randInt(2, 12);
+  const area = (base * height) / 2;
+  return makeQuestion({
+    text: `A triangle has base ${base} cm and height ${height} cm. What is its area in cm²?`,
+    format: 'numeric',
+    answer: Number.isInteger(area) ? String(area) : area.toFixed(1),
+    steps: [`Area = (base × height) ÷ 2.`, `${base} × ${height} ÷ 2 = ${area}.`],
+    difficulty: 'medium',
+    misconceptionTag: 'triangle_area',
+  });
+}
+
+function volumeCuboid(row: CurriculumRow): Question | null {
+  void row;
+  const l = randInt(2, 6);
+  const w = randInt(2, 6);
+  const h = randInt(2, 6);
+  const v = l * w * h;
+  return makeQuestion({
+    text: `A cuboid has length ${l} cm, width ${w} cm and height ${h} cm. What is its volume in cm³?`,
+    format: 'numeric',
+    answer: String(v),
+    steps: [`Volume = length × width × height.`, `${l} × ${w} × ${h} = ${v}.`],
+    difficulty: 'medium',
+    misconceptionTag: 'volume_formula',
+  });
+}
+
+function anglesStraight(row: CurriculumRow): Question | null {
+  void row;
+  const a = randInt(20, 160);
+  const b = 180 - a;
+  return makeQuestion({
+    text: `Two angles lie on a straight line. One angle is ${a}°. What is the other angle?`,
+    format: 'numeric',
+    answer: String(b),
+    steps: [`Angles on a straight line sum to 180°.`, `180 - ${a} = ${b}.`],
+    difficulty: 'easy',
+    misconceptionTag: 'straight_line_angles',
+  });
+}
+
+function average(row: CurriculumRow): Question | null {
+  void row;
+  const n = randInt(3, 5);
+  const vals = Array.from({ length: n }, () => randInt(1, 20));
+  const total = vals.reduce((s, v) => s + v, 0);
+  const avg = total / n;
+  return makeQuestion({
+    text: `What is the average of ${vals.join(', ')}?`,
+    format: 'numeric',
+    answer: Number.isInteger(avg) ? String(avg) : avg.toFixed(2),
+    steps: [`Add the numbers: ${vals.join(' + ')} = ${total}.`, `Divide by ${n}: ${total} ÷ ${n} = ${avg}.`],
+    difficulty: 'medium',
+    misconceptionTag: 'average_formula',
+  });
+}
+
+function factorsMultiples(row: CurriculumRow): Question | null {
+  void row;
+  const n = randInt(2, 12);
+  const m = randInt(1, 6) * n;
+  return makeQuestion({
+    text: `Is ${n} a factor of ${m}? Answer 1 for yes, 0 for no.`,
+    format: 'numeric',
+    answer: m % n === 0 ? '1' : '0',
+    steps: [`Check whether ${m} ÷ ${n} is a whole number.`, `${m} ÷ ${n} = ${m / n}.`, m % n === 0 ? 'Yes, so the answer is 1.' : 'No, so the answer is 0.'],
+    difficulty: 'easy',
+    misconceptionTag: 'factor_multiple',
+  });
+}
+
+function decimalsFractionConvert(row: CurriculumRow): Question | null {
+  void row;
+  const den = randInt(0, 1) === 0 ? 10 : 100;
+  const num = randInt(1, den - 1);
+  const val = num / den;
+  return makeQuestion({
+    text: `Express ${num}/${den} as a decimal.`,
+    format: 'numeric',
+    answer: val.toFixed(den === 10 ? 1 : 2),
+    steps: [`${num}/${den} = ${num} ÷ ${den}.`, `The decimal is ${val.toFixed(den === 10 ? 1 : 2)}.`],
+    difficulty: 'easy',
+    misconceptionTag: 'decimal_conversion',
+  });
+}
+
+
+
+// Router
+
+export function generateQuestion(row: CurriculumRow): Question | null {
+  void row;
+  const topic = row.topic.toLowerCase();
+  const sub = (row.sub_strand ?? '').toLowerCase();
+  const strand = row.content_strand;
+
+  // Number and Algebra
+  if (strand === 'Number and Algebra') {
+    if (topic.includes('addition and subtraction') && !topic.includes('fraction') && !topic.includes('decimal') && !topic.includes('money')) {
+      // whole numbers
+      if (row.level <= 4 || row.pathway) return wholeAddSub(row);
+    }
+    if (topic.includes('multiplication and division') && !topic.includes('decimal') && !topic.includes('fraction')) {
+      return wholeMulDiv(row);
+    }
+    if (topic === 'money') return money(row);
+    if (topic.includes('fraction of a whole')) return fractionsAddLike(row);
+    if (topic.includes('fraction of a set')) return fractionOfSet(row);
+    if (topic.includes('mixed numbers')) return mixedNumbers(row);
+    if (topic.includes('equivalent fractions')) return fractionsAddLike(row);
+    if (topic.includes('addition and subtraction') && topic.includes('fraction')) return fractionsAddLike(row);
+    if (topic.includes('decimals up to')) return decimalsFractionConvert(row);
+    if (sub.includes('decimal') && topic.includes('addition and subtraction')) return decimalsAddSub(row);
+    if (sub.includes('decimal') && topic.includes('multiplication and division')) return decimalsTimes10(row);
+    if (topic.includes('four operations') && topic.includes('decimal')) {
+      if (Math.random() < 0.5) return decimalsAddSub(row);
+      return decimalsTimes10(row);
+    }
+    if (topic.includes('four operations') && topic.includes('fraction')) {
+      if (row.level >= 5) return mixedNumbers(row);
+      return fractionsAddLike(row);
+    }
+    if (topic.includes('percentage')) return percentageOf(row);
+    if (topic.includes('rate')) return rateSpeed(row);
+    if (topic.includes('ratio')) return ratioDivide(row);
+    if (topic === 'algebra') {
+      if (Math.random() < 0.5) return algebraSolve(row);
+      return algebraMultiply(row);
+    }
+    if (topic.includes('numbers up to') && !topic.includes('fraction')) {
+      if (Math.random() < 0.5) return wholeAddSub(row);
+      return wholeMulDiv(row);
+    }
+    if (topic.includes('factors and multiples')) return factorsMultiples(row);
+    if (topic.includes('four operations') && !topic.includes('fraction') && !topic.includes('decimal')) {
+      if (Math.random() < 0.5) return wholeAddSub(row);
+      return wholeMulDiv(row);
+    }
+    if (topic.includes('fraction and division')) return fractionOfSet(row);
+    if (topic.includes('concepts of fractions')) return fractionsAddLike(row);
+  }
+
+  // Measurement and Geometry
+  if (strand === 'Measurement and Geometry') {
+    if (topic.includes('length') && !topic.includes('perimeter')) return lengthAdd(row);
+    if (topic.includes('area and perimeter') || topic.includes('area of triangle')) {
+      if (Math.random() < 0.5) return perimeterRect(row);
+      if (topic.includes('triangle')) return areaTriangle(row);
+      return areaRect(row);
+    }
+    if (topic.includes('volume')) return volumeCuboid(row);
+    if (topic.includes('angles')) return anglesStraight(row);
+    if (topic.includes('time')) {
+      const a = randInt(1, 12);
+      const b = randInt(1, 59);
+      return makeQuestion({
+        text: `What is ${a} hours and ${b} minutes in minutes?`,
+        format: 'numeric',
+        answer: String(a * 60 + b),
+        steps: [`Convert hours to minutes: ${a} × 60 = ${a * 60}.`, `Add the minutes: ${a * 60} + ${b} = ${a * 60 + b}.`],
+        difficulty: 'easy',
+        misconceptionTag: 'time_conversion',
+      });
+    }
+  }
+
+  // Statistics
+  if (strand === 'Statistics') {
+    if (topic.includes('average')) return average(row);
+    if (topic.includes('bar graphs') || topic.includes('picture graphs') || topic.includes('pie charts') || topic.includes('tables')) {
+      return average(row);
+    }
+  }
+
+  return null;
+}
+
+export function supportedTopics(): string[] {
+  return [
+    'Numbers up to 100', 'Numbers up to 1000', 'Numbers up to 10 000', 'Numbers up to 100 000', 'Numbers up to 10 million',
+    'Addition and Subtraction', 'Multiplication and Division', 'Money',
+    'Fraction of a Whole', 'Fraction of a Set', 'Mixed Numbers and Improper Fractions',
+    'Equivalent fractions', 'Addition and Subtraction (fractions)', 'Four Operations (fractions)',
+    'Fraction and Division', 'Concepts of Fractions', 'Four Operations',
+    'Decimals up to 3 decimal places', 'Addition and Subtraction (decimals)', 'Multiplication and Division (decimals)',
+    'Percentage', 'Rate', 'Ratio', 'Algebra',
+    'Length', 'Time', 'Area and Perimeter', 'Area of Triangle', 'Volume of Cube and Cuboid',
+    'Angles', 'Average', 'Tables, Line Graphs and Pie Charts', 'Bar Graphs', 'Picture Graphs',
+  ];
+}
