@@ -37,14 +37,18 @@ What the agent did, files changed, check results, anything still open.
 - Agent: chatgpt
 - Lane: 6, Medhora
 - Branch: gpt/medhora-cover from main
-- Status: review
+- Status: blocked
 - Objective: the Medhora cover and home screen look like the reference in `docs/design/MEDHORA_LOOK.md`.
 - Scope: `medhora/` front end only. Follow that design file. Show real data only; no example numbers, no fake AI tutor. The home shows the signed-in student's own real data. For now the owner will use the account `somanipoojasg@gmail.com` to show the data, so it must work for any signed-in student without hard-coded names or numbers. Do not change the worker API in this task.
 - Done when: the cover and home match the layout in that file, all checks pass, and the README or a short note in the design file shows what was built.
 - Checks: `npm run verify` inside `medhora/`, plus CI gate green.
 
 #### Agent report
-Rebuilt the public cover and signed-in student home in the light lavender/white MEDHORA visual direction. Added responsive navigation, subject overview (Mathematics first; Science and English clearly marked as expansion areas), Primary-to-Secondary platform positioning, learning approach, FAQ and CTA sections. The signed-in home uses the real Firebase account identity and truthful empty states; it does not invent learner names, progress figures, scores, activity, testimonials or an AI tutor. Existing Google sign-in and practice route remain the entry points. Updated README and page metadata. Files changed: `medhora/src/pages/LandingPage.tsx`, `medhora/src/components/Header.tsx`, `medhora/src/components/Footer.tsx`, `medhora/src/components/Logo.tsx`, `medhora/src/styles/global.css`, `medhora/index.html`, `medhora/package.json`, `medhora/README.md`. Checks: not run in this GitHub-only session; request Freebuff to run `cd medhora && npm install && npm run verify` and confirm the required CI gate on the PR. No Worker/API changes.
+The existing implementation on `gpt/medhora-cover` (PR #174) rebuilds the public cover in a light lavender/white style, with responsive navigation, subject overview, learning approach, FAQ and CTA. The signed-in home displays the authenticated Firebase account identity and a truthful empty progress state; it does not fabricate learner metrics or change the Worker/API. README and page metadata are updated.
+
+Review of the task's required checks: Cloud CI run [#1617](https://github.com/somanig/adaptive-learning-platform/actions/runs/52889722822) passed the normal-change checks and required CI gate on PR #174 head `eec37d960fb5c1732a9db692c14913a249cad7cd`. However, that run did not include the Medhora package verification job. PR #175 proposes adding that job, but it is a separate, unmerged PR and does not verify PR #174. Therefore `cd medhora && npm install && npm run verify` remains unverified. The implementation also cannot display actual progress/activity metrics because the task forbids Worker/API changes and no student summary endpoint exists; the current UI accurately shows an empty state rather than invented data.
+
+PR #174 remains open. Blocked pending the Medhora package checks running on this branch and confirmation that the home-data requirement is satisfied within the task's front-end-only scope. No merge or deployment.
 
 ### TASK-003 - Student sign-in for the Medhora app
 - Agent: chatgpt
