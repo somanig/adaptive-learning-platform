@@ -1,5 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
-import curriculum from '../../data/curriculum.json';
+import p1 from '../../data/curriculum-p1.json';
+import p2 from '../../data/curriculum-p2.json';
+import p3 from '../../data/curriculum-p3.json';
+import p4 from '../../data/curriculum-p4.json';
+import p5s from '../../data/curriculum-p5-standard.json';
+import p5f from '../../data/curriculum-p5-foundation.json';
+import p6 from '../../data/curriculum-p6.json';
+
+const curriculum = [...p1, ...p2, ...p3, ...p4, ...p5s, ...p5f, ...p6];
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? '';
 

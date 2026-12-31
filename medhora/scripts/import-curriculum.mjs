@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
-const dataPath = join(root, 'data', 'curriculum.json');
 
 const url = process.env.TURSO_DATABASE_URL;
 const authToken = process.env.TURSO_AUTH_TOKEN;
@@ -15,7 +14,21 @@ if (!url) {
   process.exit(1);
 }
 
-const rows = JSON.parse(readFileSync(dataPath, 'utf8'));
+const partFiles = [
+  'curriculum-p1.json',
+  'curriculum-p2.json',
+  'curriculum-p3.json',
+  'curriculum-p4.json',
+  'curriculum-p5-standard.json',
+  'curriculum-p5-foundation.json',
+  'curriculum-p6.json',
+];
+const rows = [];
+for (const file of partFiles) {
+  const partPath = join(root, 'data', file);
+  const part = JSON.parse(readFileSync(partPath, 'utf8'));
+  rows.push(...part);
+}
 const db = createClient({ url, authToken });
 
 let inserted = 0;
