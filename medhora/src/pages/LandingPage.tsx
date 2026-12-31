@@ -4,6 +4,7 @@ import { onAuthStateChanged } from 'firebase/auth';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { getFirebaseAuth, signOutMedhora } from '../lib/firebase';
+import { medhoraRequest, type StudentSummary } from '../lib/api';
 
 const faqs = [
   { q: 'How do I access the MEDHORA pilot?', a: 'Choose Create account or Sign in. The current practice experience uses Google sign-in through Firebase. Once signed in, you can start a Mathematics practice session.' },
@@ -19,6 +20,21 @@ function Sparkle({ size = 22 }: { size?: number }) {
 
 export function StudentHome({ user }: { user: User }) {
   const [signingOut, setSigningOut] = useState(false);
+  const [summary, setSummary] = useState<StudentSummary | null>(null);
+  const [summaryLoading, setSummaryLoading] = useState(true);
+  const [summaryError, setSummaryError] = useState('');
+  useEffect(() => {
+    let active = true;
+    medhoraRequest<StudentSummary>(user, '/api/me/summary').then((data) => { if (active) setSummary(data); })
+      .catch((error: unknown) => { if (active) setSummaryError(error instanceof Error ? error.message : 'Learning summary is unavailable.'); })
+      .finally(() => { if (active) setSummaryLoading(false); });
+    return () => { active = false; };
+  }, [user]);
+  const activeDates = new Set(summary?.activityDatesLast7 ?? []);
+  const learningWeek = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(); date.setUTCHours(0, 0, 0, 0); date.setUTCDate(date.getUTCDate() - 6 + index);
+    return { key: date.toISOString().slice(0, 10), label: date.toLocaleDateString(undefined, { weekday: 'short', timeZone: 'UTC' }) };
+  });
   const displayName = user.displayName?.trim().split(/\s+/)[0] || 'learner';
   async function handleSignOut() {
     setSigningOut(true);
@@ -35,7 +51,7 @@ export function StudentHome({ user }: { user: User }) {
       <header className="student-topbar">
         <div className="container student-topbar-inner">
           <a href="/" aria-label="MEDHORA home"><span className="brand-mark"><Sparkle size={21}/></span><span className="brand-word">MEDHORA</span></a>
-          <div className="student-topbar-actions"><span className="student-streak" title="Learning streak data is not connected"><span aria-hidden="true">✦</span> Streak unavailable</span><button className="student-bell" type="button" disabled aria-label="Notifications are not available yet">♧</button><div className="student-account"><span className="student-avatar">{(user.displayName || user.email || 'S').charAt(0).toUpperCase()}</span><span className="student-email">{user.displayName || user.email}</span><button onClick={handleSignOut} disabled={signingOut} className="text-button">{signingOut ? 'Signing out…' : 'Sign out'}</button></div></div>
+          <div className="student-topbar-actions"><span className="student-streak" title="Days with saved practice activity in the last seven days"><span aria-hidden="true">✦</span> {summaryLoading ? "Loading activity…" : summary ? summary.activityDaysLast7 + " active days" : "Activity unavailable"}</span><button className="student-bell" type="button" disabled aria-label="Notifications are not available yet">♧</button><div className="student-account"><span className="student-avatar">{(user.displayName || user.email || 'S').charAt(0).toUpperCase()}</span><span className="student-email">{user.displayName || user.email}</span><button onClick={handleSignOut} disabled={signingOut} className="text-button">{signingOut ? 'Signing out…' : 'Sign out'}</button></div></div>
         </div>
       </header>
       <main className="container student-content student-dashboard">
@@ -48,12 +64,13 @@ export function StudentHome({ user }: { user: User }) {
           <div className="student-orbit" aria-hidden="true"><div className="orbit-ring"/><div className="orbit-core"><Sparkle size={52}/></div><span className="orbit-dot dot-one"/><span className="orbit-dot dot-two"/><span className="orbit-dot dot-three"/></div>
         </section>
         <section className="student-summary" aria-labelledby="student-summary-title">
-          <div className="student-section-heading"><div><p className="eyebrow">YOUR LEARNING SNAPSHOT</p><h2 id="student-summary-title">Your progress, at a glance</h2></div><span className="student-data-note">Your personal summary is not connected yet</span></div>
+          <div className="student-section-heading"><div><p className="eyebrow">YOUR LEARNING SNAPSHOT</p><h2 id="student-summary-title">Your progress, at a glance</h2></div><span className="student-data-note">{summaryLoading ? 'Loading your saved learning…' : summaryError || 'From your saved practice activity'}</span></div>
           <div className="student-summary-grid">
-            <article><span className="summary-icon lilac">✦</span><strong>Not available</strong><span>Learning streak</span><small>Shown when your activity summary is connected</small></article>
-            <article><span className="summary-icon mint">✓</span><strong>Not available</strong><span>Practice attempts</span><small>Shown from your saved attempts</small></article>
-            <article><span className="summary-icon peach">◈</span><strong>Not available</strong><span>Topics explored</span><small>Shown from your learning history</small></article>
-            <article><span className="summary-icon sky">↗</span><strong>Not available</strong><span>Recent learning</span><small>Shown from your latest activity</small></article>
+            <article><span className="summary-icon lilac">✦</span><strong>{summary ? summary.attempts : '—'}</strong><span>Practice attempts</span><small>All saved attempts</small></article>
+            <article><span className="summary-icon mint">✓</span><strong>{summary ? summary.correct : '—'}</strong><span>Correct answers</span><small>Recorded as correct</small></article>
+            <article><span className="summary-icon peach">↗</span><strong>{summary ? summary.incorrect : '—'}</strong><span>Incorrect answers</span><small>Questions to revisit</small></article>
+            <article><span className="summary-icon sky">◈</span><strong>{summary ? summary.topicsPractised : '—'}</strong><span>Topics explored</span><small>Distinct curriculum topics</small></article>
+            <article><span className="summary-icon lilac">◷</span><strong>{summary ? summary.activityDaysLast7 : '—'}</strong><span>Active days</span><small>In the last seven days</small></article>
           </div>
         </section>
         <section className="student-next-card">
@@ -62,11 +79,11 @@ export function StudentHome({ user }: { user: User }) {
           <div className="student-learning-cycle" aria-label="Learning journey"><span>Discover</span><i>›</i><span>Understand</span><i>›</i><span>Practise</span><i>›</i><span>Grow</span></div>
         </section>
         <div className="student-content-grid">
-          <section className="student-section-card"><div className="student-section-heading"><div><p className="eyebrow">YOUR MATHEMATICS JOURNEY</p><h2>Grow topic by topic</h2></div><a href="/practice" className="text-link">Open practice →</a></div><div className="student-topic-grid"><article><span className="topic-icon lilac">∑</span><div><h3>Number &amp; Algebra</h3><p>Topic insights are not connected yet.</p></div><span className="topic-status">Awaiting data</span></article><article><span className="topic-icon mint">◇</span><div><h3>Measurement</h3><p>Your topic history will appear here.</p></div><span className="topic-status">Awaiting data</span></article><article><span className="topic-icon peach">△</span><div><h3>Geometry</h3><p>Your topic history will appear here.</p></div><span className="topic-status">Awaiting data</span></article><article><span className="topic-icon sky">▥</span><div><h3>Statistics</h3><p>Your topic history will appear here.</p></div><span className="topic-status">Awaiting data</span></article></div></section>
-          <section className="student-section-card"><div className="student-section-heading"><div><p className="eyebrow">LITTLE STEPS, REAL PROGRESS</p><h2>Recent activity</h2></div></div><div className="student-activity-empty"><span className="empty-sparkle">✦</span><div><h3>Activity history is not connected yet</h3><p>Your own completed practice will appear here when the summary service is available.</p></div></div></section>
+          <section className="student-section-card"><div className="student-section-heading"><div><p className="eyebrow">YOUR MATHEMATICS JOURNEY</p><h2>Grow topic by topic</h2></div><a href="/practice" className="text-link">Open practice →</a></div><div className="student-topic-grid">{summary?.accuracyByTopic.length ? summary.accuracyByTopic.map((topic) => <article key={topic.topic}><span className="topic-icon lilac">∑</span><div><h3>{topic.topic}</h3><p>{topic.correct} correct · {topic.incorrect} incorrect</p></div><span className="topic-status">{topic.accuracy === null ? 'No scored answers' : topic.accuracy + '% accuracy'}</span></article>) : <div className="student-empty-state compact"><span className="empty-sparkle">✦</span><div><h3>{summaryLoading ? 'Loading topic insights' : summaryError ? 'Topic insights unavailable' : 'Your topic journey starts here'}</h3><p>{summaryError || 'Complete practice questions and your saved topic insights will appear here.'}</p></div></div>}</div></section>
+          <section className="student-section-card"><div className="student-section-heading"><div><p className="eyebrow">LITTLE STEPS, REAL PROGRESS</p><h2>Recent activity</h2></div></div>{summary?.recentAttempts.length ? <div className="student-recent-list">{summary.recentAttempts.map((attempt) => <article key={attempt.attemptId}><span className="recent-outcome">{attempt.outcome === 'correct' ? '✓' : attempt.outcome === 'incorrect' ? '↗' : '·'}</span><div><strong>{attempt.topic}</strong><small>{new Date(attempt.createdAt.replace(' ', 'T') + (attempt.createdAt.endsWith('Z') ? '' : 'Z')).toLocaleString()}</small></div><span className="recent-result">{attempt.outcome}</span></article>)}</div> : <div className="student-activity-empty"><span className="empty-sparkle">✦</span><div><h3>{summaryLoading ? 'Loading your activity' : summaryError ? 'Activity unavailable' : 'No saved practice yet'}</h3><p>{summaryError || 'Your completed practice will appear here after you answer questions.'}</p></div></div>}</section>
         </div>
         <section className="student-guidance"><div className="guidance-icon"><Sparkle size={25}/></div><div className="guidance-main"><p className="eyebrow">A LITTLE HELP, A LOT OF CLARITY</p><h2>Every question is a chance to understand more.</h2><p>Use practice questions, helpful feedback and worked steps to make sense of each idea.</p><div className="guidance-prompts"><a href="/practice">I want to practise a topic <span>→</span></a><a href="/practice">I want to learn from worked steps <span>→</span></a></div></div><a href="/practice" className="button-light">Start practising <span aria-hidden="true">→</span></a></section>
-        <section className="student-week-card"><div className="student-section-heading"><div><p className="eyebrow">A LITTLE EVERY DAY</p><h2>Your learning week</h2></div><span className="student-data-note">Activity days are not connected yet</span></div><div className="student-week-days" aria-label="Weekly activity is not available yet">{['M','T','W','T','F','S','S'].map((day,index)=><div key={index}><span>{day}</span><i>·</i></div>)}</div><p>Your personal activity history will fill this in when it is available. There are no assumed or pre-marked learning days.</p></section>
+        <section className="student-week-card"><div className="student-section-heading"><div><p className="eyebrow">A LITTLE EVERY DAY</p><h2>Your learning week</h2></div><span className="student-data-note">{summaryLoading ? 'Loading activity…' : summary ? summary.activityDaysLast7 + ' of 7 days with practice' : summaryError || 'Activity unavailable'}</span></div><div className="student-week-days" aria-label="Saved practice activity over the last seven days">{learningWeek.map((day) => <div key={day.key}><span>{day.label}</span><i className={activeDates.has(day.key) ? 'is-active' : ''}>{activeDates.has(day.key) ? '✓' : '·'}</i></div>)}</div><p>{summary?.activityDaysLast7 ? 'These days are based on your saved practice attempts.' : summaryLoading ? 'Your saved practice days will appear here.' : summaryError || 'No practice activity has been recorded in the last seven days.'}</p></section>
         <section className="student-lesson-card"><div className="lesson-art" aria-hidden="true"><span>½</span><b>+</b><span>½</span></div><div><p className="eyebrow">LEARN THROUGH EXAMPLES</p><h2>See the thinking behind the answer.</h2><p>Worked steps are available as part of Mathematics practice. Choose a topic to explore an example question.</p><a href="/practice" className="text-link">Explore worked steps →</a></div></section>
         <section className="student-quote"><span aria-hidden="true">✦</span><p>Understanding grows one thoughtful step at a time.</p><small>THE MEDHORA LEARNING APPROACH</small></section>
         <section className="student-mission"><span aria-hidden="true">♡</span><div><h2>Learning is for everyone. It always will be.</h2><p>MEDHORA is free for students, families and educators.</p></div><strong>Always free</strong></section>

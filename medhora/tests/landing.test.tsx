@@ -1,7 +1,10 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { User } from 'firebase/auth';
 import { vi } from 'vitest';
 import LandingPage, { StudentHome } from '../src/pages/LandingPage';
+import { medhoraRequest } from '../src/lib/api';
+
+vi.mock('../src/lib/api', () => ({ medhoraRequest: vi.fn() }));
 
 vi.mock('../src/lib/firebase', () => ({
   getFirebaseAuth: vi.fn(() => new Promise(() => {})),
@@ -70,13 +73,40 @@ describe('LandingPage', () => {
     }
   });
 
-  it('renders the signed-in student home without inventing learner metrics', () => {
+  it('renders the signed-in student home using the saved learning summary', async () => {
+    vi.mocked(medhoraRequest).mockResolvedValue({
+      attempts: 8, correct: 6, incorrect: 2, topicsPractised: 3,
+      activityDaysLast7: 2, activityDatesLast7: ['2026-12-30', '2026-12-31'],
+      lastActive: '2026-12-31 10:00:00',
+      recentAttempts: [{ attemptId: 'a1', curriculumId: 'c1', topic: 'Fractions', outcome: 'correct', createdAt: '2026-12-31 10:00:00' }],
+      accuracyByTopic: [{ topic: 'Fractions', correct: 3, incorrect: 1, accuracy: 75 }],
+    } as never);
     const user = { displayName: 'Sample Learner', email: 'learner@example.test' } as unknown as User;
     render(<StudentHome user={user} />);
     expect(screen.getByRole('heading', { name: /Welcome back, Sample/i })).toBeInTheDocument();
-    expect(screen.getByText(/Your personal summary is not connected yet/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/Not available/i).length).toBeGreaterThanOrEqual(4);
-    expect(screen.getByText(/Activity days are not connected yet/i)).toBeInTheDocument();
-    expect(screen.queryByText(/\b(?:90|95|100)%\b/)).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByText('8')).toBeInTheDocument());
+    expect(screen.getByText('6')).toBeInTheDocument();
+    expect(screen.getAllByText('2').length).toBeGreaterThan(0);
+    expect(screen.getByText('Incorrect answers')).toBeInTheDocument();
+    expect(screen.getByText('3')).toBeInTheDocument();
+    expect(screen.getAllByText(/2 active days/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Fractions').length).toBeGreaterThan(0);
+    expect(screen.getByText('75% accuracy')).toBeInTheDocument();
+    expect(screen.queryByText(/Your personal summary is not connected yet/i)).not.toBeInTheDocument();
+    expect(medhoraRequest).toHaveBeenCalledWith(user, '/api/me/summary');
+  });
+
+  it('shows honest empty states when the saved learning summary has no attempts', async () => {
+    vi.mocked(medhoraRequest).mockResolvedValue({
+      attempts: 0, correct: 0, incorrect: 0, topicsPractised: 0,
+      activityDaysLast7: 0, activityDatesLast7: [], lastActive: null,
+      recentAttempts: [], accuracyByTopic: [],
+    } as never);
+    const user = { displayName: 'New Learner', getIdToken: vi.fn() } as unknown as User;
+    render(<StudentHome user={user} />);
+    await waitFor(() => expect(screen.getAllByText('0').length).toBeGreaterThan(0));
+    expect(screen.getByText('No saved practice yet')).toBeInTheDocument();
+    expect(screen.getByText('Your topic journey starts here')).toBeInTheDocument();
+    expect(screen.getByText(/No practice activity has been recorded/i)).toBeInTheDocument();
   });
 });

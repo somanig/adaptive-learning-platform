@@ -1,4 +1,5 @@
 import { decodeProtectedHeader, importX509, jwtVerify } from 'jose';
+import type { Client } from '@libsql/client/web';
 import type { Env } from './env';
 import { getDb } from './db';
 import { generateQuestion, checkAnswer } from '../shared/questionGenerator';
@@ -6,11 +7,12 @@ import type { Question, CurriculumRow } from '../shared/questionGenerator';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Methods': 'GET, POST, PATCH, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization',
 };
 
 type Verify = (token: string, project: string) => Promise<string>;
+type Db = Pick<Client, 'execute' | 'close'>;
 let certificates: { keys: Record<string, string>; expires: number } | undefined;
 let certificateRequest: Promise<void> | undefined;
 let lastKeyRefresh = 0;
@@ -289,6 +291,154 @@ async function handleAnswer(uid: string, request: Request, env: Env): Promise<Re
   }
 }
 
+
+function numberValue(value: unknown): number {
+  const parsed = Number(value ?? 0);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function nullableString(value: unknown): string | null {
+  return value === null || value === undefined ? null : String(value);
+}
+
+export async function getEnabledRole(db: Db, uid: string): Promise<string | null> {
+  const result = await db.execute({ sql: 'SELECT role, enabled FROM users WHERE uid = ?', args: [uid] });
+  const row = result.rows[0];
+  if (!row || numberValue(row.enabled) !== 1) return null;
+  return String(row.role);
+}
+
+export async function getStudentSummary(db: Db, uid: string) {
+  const [counts, recent, topics, activity, activityDates] = await Promise.all([
+    db.execute({ sql: `SELECT COUNT(*) AS attempts,
+      SUM(CASE WHEN outcome = 'correct' THEN 1 ELSE 0 END) AS correct,
+      SUM(CASE WHEN outcome = 'incorrect' THEN 1 ELSE 0 END) AS incorrect,
+      COUNT(DISTINCT COALESCE(c.topic, p.curriculum_id)) AS topics
+      FROM practice_attempts p LEFT JOIN curriculum c ON c.id = p.curriculum_id WHERE p.uid = ?`, args: [uid] }),
+    db.execute({ sql: `SELECT p.id AS attemptId, p.curriculum_id AS curriculumId, COALESCE(c.topic, p.curriculum_id) AS topic,
+      p.outcome AS outcome, p.created_at AS createdAt
+      FROM practice_attempts p LEFT JOIN curriculum c ON c.id = p.curriculum_id
+      WHERE p.uid = ? ORDER BY p.created_at DESC, p.id DESC LIMIT 10`, args: [uid] }),
+    db.execute({ sql: `SELECT COALESCE(c.topic, p.curriculum_id) AS topic,
+      SUM(CASE WHEN p.outcome = 'correct' THEN 1 ELSE 0 END) AS correct,
+      SUM(CASE WHEN p.outcome = 'incorrect' THEN 1 ELSE 0 END) AS incorrect
+      FROM practice_attempts p LEFT JOIN curriculum c ON c.id = p.curriculum_id
+      WHERE p.uid = ? AND p.outcome IN ('correct','incorrect')
+      GROUP BY COALESCE(c.topic, p.curriculum_id) ORDER BY topic`, args: [uid] }),
+    db.execute({ sql: `SELECT COUNT(DISTINCT CASE WHEN date(created_at) >= date('now','-6 days') THEN date(created_at) END) AS activityDays,
+      MAX(created_at) AS lastActive FROM practice_attempts WHERE uid = ?`, args: [uid] }),
+    db.execute({ sql: `SELECT DISTINCT date(created_at) AS day FROM practice_attempts
+      WHERE uid = ? AND date(created_at) >= date('now','-6 days') ORDER BY day`, args: [uid] }),
+  ]);
+  const count = (counts.rows[0] ?? {}) as Record<string, unknown>;
+  const active = (activity.rows[0] ?? {}) as Record<string, unknown>;
+  return {
+    attempts: numberValue(count.attempts),
+    correct: numberValue(count.correct),
+    incorrect: numberValue(count.incorrect),
+    topicsPractised: numberValue(count.topics),
+    activityDaysLast7: numberValue(active.activityDays),
+    lastActive: nullableString(active.lastActive),
+    activityDatesLast7: activityDates.rows.map((row) => String(row.day)),
+    recentAttempts: recent.rows.map((row) => ({
+      attemptId: String(row.attemptId),
+      curriculumId: String(row.curriculumId),
+      topic: String(row.topic),
+      outcome: String(row.outcome),
+      createdAt: String(row.createdAt),
+    })),
+    accuracyByTopic: topics.rows.map((row) => {
+      const correct = numberValue(row.correct);
+      const incorrect = numberValue(row.incorrect);
+      const total = correct + incorrect;
+      return { topic: String(row.topic), correct, incorrect, accuracy: total ? Math.round(correct / total * 100) : null };
+    }),
+  };
+}
+
+async function requireAdmin(db: Db, uid: string): Promise<boolean> {
+  return (await getEnabledRole(db, uid)) === 'admin';
+}
+
+export async function getAdminSummary(db: Db) {
+  const [students, attempts, activity, coverage] = await Promise.all([
+    db.execute({ sql: `SELECT COUNT(*) AS total FROM medhora_profiles p
+      LEFT JOIN users u ON u.uid = p.uid
+      WHERE p.persona = 'student' AND (u.uid IS NULL OR u.enabled = 1)`, args: [] }),
+    db.execute({ sql: `SELECT COUNT(*) AS total,
+      SUM(CASE WHEN outcome = 'correct' THEN 1 ELSE 0 END) AS correct,
+      SUM(CASE WHEN outcome = 'incorrect' THEN 1 ELSE 0 END) AS incorrect
+      FROM practice_attempts`, args: [] }),
+    db.execute({ sql: `SELECT COUNT(DISTINCT date(created_at)) AS total FROM practice_attempts
+      WHERE date(created_at) >= date('now','-6 days')`, args: [] }),
+    db.execute({ sql: `SELECT
+      (SELECT COUNT(DISTINCT p.curriculum_id) FROM practice_attempts p INNER JOIN curriculum c ON c.id = p.curriculum_id) AS practised,
+      (SELECT COUNT(*) FROM curriculum) AS total`, args: [] }),
+  ]);
+  const s = (students.rows[0] ?? {}) as Record<string, unknown>;
+  const a = (attempts.rows[0] ?? {}) as Record<string, unknown>;
+  const d = (activity.rows[0] ?? {}) as Record<string, unknown>;
+  const c = (coverage.rows[0] ?? {}) as Record<string, unknown>;
+  return {
+    students: numberValue(s.total), attempts: numberValue(a.total),
+    correct: numberValue(a.correct), incorrect: numberValue(a.incorrect),
+    activeDaysLast7: numberValue(d.total), objectivesPractised: numberValue(c.practised),
+    curriculumObjectives: numberValue(c.total),
+  };
+}
+
+async function listStudents(db: Db, search: string) {
+  const term = `%${search.slice(0, 100)}%`;
+  const result = await db.execute({ sql: `SELECT p.uid, p.full_name AS displayName,
+    p.primary_level AS level, p.maths_pathway AS pathway,
+    COUNT(a.id) AS attempts, MAX(a.created_at) AS lastActive
+    FROM medhora_profiles p
+    LEFT JOIN users u ON u.uid = p.uid
+    LEFT JOIN practice_attempts a ON a.uid = p.uid
+    WHERE p.persona = 'student' AND (u.uid IS NULL OR u.enabled = 1)
+      AND (? = '' OR p.full_name LIKE ? OR p.uid LIKE ?)
+    GROUP BY p.uid, p.full_name, p.primary_level, p.maths_pathway
+    ORDER BY p.full_name COLLATE NOCASE LIMIT 200`, args: [search, term, term] });
+  return result.rows.map((row) => ({
+    uid: String(row.uid), displayName: String(row.displayName),
+    level: row.level === null ? null : numberValue(row.level),
+    pathway: nullableString(row.pathway), attempts: numberValue(row.attempts),
+    lastActive: nullableString(row.lastActive),
+  }));
+}
+
+async function studentDetail(db: Db, uid: string) {
+  const result = await db.execute({ sql: `SELECT p.uid, p.full_name AS displayName,
+    p.primary_level AS level, p.maths_pathway AS pathway
+    FROM medhora_profiles p LEFT JOIN users u ON u.uid = p.uid
+    WHERE p.uid = ? AND p.persona = 'student' AND (u.uid IS NULL OR u.enabled = 1)`, args: [uid] });
+  if (!result.rows.length) return null;
+  const row = result.rows[0]!;
+  const summary = await getStudentSummary(db, uid);
+  return {
+    student: {
+      uid: String(row.uid), displayName: String(row.displayName),
+      level: row.level === null ? null : numberValue(row.level),
+      pathway: nullableString(row.pathway),
+    },
+    ...summary,
+  };
+}
+
+async function updateStudentProfile(db: Db, uid: string, body: Record<string, unknown>) {
+  const level = body.level;
+  const pathway = body.pathway;
+  if (!Number.isInteger(level) || Number(level) < 1 || Number(level) > 6) return { error: 'Level must be a whole number from 1 to 6.' };
+  if (Number(level) <= 4 && pathway !== null) return { error: 'Primary 1–4 students must have no pathway.' };
+  if (Number(level) >= 5 && pathway !== 'standard' && pathway !== 'foundation') return { error: 'Primary 5–6 students must use Standard or Foundation.' };
+  const normalizedPathway = pathway === 'standard' || pathway === 'foundation' ? pathway : null;
+  const student = await db.execute({ sql: "SELECT uid FROM medhora_profiles WHERE uid = ? AND persona = 'student'", args: [uid] });
+  if (!student.rows.length) return { error: 'Student not found.' };
+  await db.execute({ sql: `UPDATE medhora_profiles SET primary_level = ?, maths_pathway = ?, updated_at = datetime('now')
+    WHERE uid = ? AND persona = 'student'`, args: [Number(level), normalizedPathway, uid] });
+  return { updated: true };
+}
+
 export function createWorker(verify: Verify = verifyFirebaseToken) {
   return {
     async fetch(request: Request, env: Env): Promise<Response> {
@@ -307,6 +457,52 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         const uid = await authenticatedUid(request, env, verify);
         if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
         return handleProfile(uid, request, env);
+      }
+
+      const isSummary = url.pathname === '/api/me/summary' && request.method === 'GET';
+      const isAdmin = url.pathname.startsWith('/api/admin/');
+      if (isSummary || isAdmin) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          if (isSummary) {
+            const profile = await db.execute({ sql: 'SELECT persona, practise_as_student FROM medhora_profiles WHERE uid = ?', args: [uid] });
+            const row = profile.rows[0];
+            if (!row || (String(row.persona) !== 'student' && numberValue(row.practise_as_student) !== 1)) {
+              return jsonResponse({ error: 'A student practice profile is required to view this summary.' }, 403);
+            }
+            return jsonResponse(await getStudentSummary(db, uid));
+          }
+          if (!(await requireAdmin(db, uid))) return jsonResponse({ error: 'Administrator access required.' }, 403);
+          if (url.pathname === '/api/admin/summary' && request.method === 'GET') {
+            return jsonResponse(await getAdminSummary(db));
+          }
+          if (url.pathname === '/api/admin/students' && request.method === 'GET') {
+            return jsonResponse({ students: await listStudents(db, url.searchParams.get('search') ?? '') });
+          }
+          const detail = url.pathname.match(/^\/api\/admin\/students\/([^/]+)$/);
+          if (detail && request.method === 'GET') {
+            let studentUid: string;
+            try { studentUid = decodeURIComponent(detail[1]!); } catch { return jsonResponse({ error: 'Invalid student ID.' }, 400); }
+            const data = await studentDetail(db, studentUid);
+            return data ? jsonResponse(data) : jsonResponse({ error: 'Student not found.' }, 404);
+          }
+          const update = url.pathname.match(/^\/api\/admin\/students\/([^/]+)\/profile$/);
+          if (update && request.method === 'PATCH') {
+            let studentUid: string;
+            try { studentUid = decodeURIComponent(update[1]!); } catch { return jsonResponse({ error: 'Invalid student ID.' }, 400); }
+            let body: Record<string, unknown>;
+            try { body = await request.json() as Record<string, unknown>; } catch { return jsonResponse({ error: 'Invalid JSON body.' }, 400); }
+            const result = await updateStudentProfile(db, studentUid, body);
+            return 'error' in result ? jsonResponse(result, 400) : jsonResponse(result);
+          }
+          return jsonResponse({ error: 'Not found.' }, 404);
+        } finally {
+          db.close();
+        }
       }
 
       const isPractice = (url.pathname === '/api/practice/next' && request.method === 'GET') ||

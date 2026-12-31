@@ -148,14 +148,26 @@ Verified by Freebuff: PR #190 CI gate green on head 8c008b4 (Medhora verify: lin
 - Agent: chatgpt
 - Lane: 6, Medhora
 - Branch: gpt/medhora-admin from main
-- Status: open
+- Status: review
 - Objective: an admin can open an admin dashboard in the Medhora app and see how the platform is doing, and manage students. Also give the signed-in student home real data: add a worker endpoint `GET /api/me/summary` that returns the signed-in student's own saved data from the shared Turso database: attempts count, correct and wrong counts, distinct topics practised, activity days in the last 7 days, recent attempts (topic, outcome, time, up to 10), accuracy by topic, and last active time. Return an honest empty summary when the student has no attempts yet. The student home must show this real data in its snapshot, recent activity and learning week sections, and keep its empty wording when the summary is empty.
 - Scope: `medhora/` only. Use the existing `practice_attempts` table. Never query Turso from the browser. Never invent numbers, names or activity. Add an `admin` role check on the worker and hide the dashboard from non-admins. The dashboard shows real counts from the database: students, attempts, questions answered right or wrong, active days, and coverage of the 288 curriculum objectives. It has a students list with a search box, each student's level and pathway, and one student page showing that student's recent attempts, accuracy by topic and last active time. An admin can open any student's page, including the owner's demo account `somanipoojasg@gmail.com`. Keep it read-only except for one action: changing a student's level or pathway. Clean Medhora style. No fake rows.
 - Done when: admin-only routes return 403 for a normal student, the student home renders real data from `/api/me/summary` and an honest empty state when there is none, the pages render from real data, tests cover the role check, the summary query and the counting queries, and all checks pass.
 - Checks: `npm run verify` inside `medhora/`, plus CI gate green.
 
 #### Agent report
-Not started yet.
+Implemented TASK-005 on `gpt/medhora-admin` and submitted PR [#192](https://github.com/somanig/adaptive-learning-platform/pull/192).
+
+- Added authenticated `GET /api/me/summary`. The Worker verifies the Firebase UID, checks the saved student-practice profile, and returns that learner's attempt totals, correct/incorrect counts, distinct topics, seven-day activity, up to ten recent attempts, topic accuracy and last activity.
+- Connected the signed-in student home to the summary. It now displays real attempt, correct, incorrect, topic and activity-day counts, topic accuracy, recent attempts and the seven-day activity view. Loading, API-error and empty-history states remain explicit.
+- Added the `/admin` workspace with platform counts, searchable student profiles, student detail, recent attempts, topic accuracy and last-active time.
+- Added server-side enabled-admin role checks for all `/api/admin/*` routes. Non-admin accounts receive 403. The only write endpoint updates a student's saved Primary level and pathway.
+- Used the existing shared Turso tables (`medhora_profiles`, `practice_attempts`, `curriculum` and `users`). No new database or migration. Browser code uses authenticated Worker APIs only.
+- Added Worker tests for UID-scoped summaries, empty histories, admin 403, aggregate counts, student search and validated profile updates; added student-home and admin-workspace UI tests.
+- Updated the Medhora README with the API and access model.
+
+Files changed: `medhora/worker/index.ts`, `medhora/src/lib/api.ts`, `medhora/src/pages/AdminPage.tsx`, `medhora/src/pages/LandingPage.tsx`, `medhora/src/App.tsx`, `medhora/src/styles/global.css`, `medhora/tests/admin.test.ts`, `medhora/tests/admin-page.test.tsx`, `medhora/tests/landing.test.tsx`, `medhora/README.md`.
+
+Verification: source and query paths reviewed. Local `npm run verify` was not available because the runtime could not resolve `github.com` for a checkout. No Cloud CI run was present for the latest PR head when checked. Freebuff review and exact-head CI verification are pending. No merge, live database access, migration or deployment performed.
 
 ### TASK-008 - Student app shell and home in the owner's reference format
 - Agent: chatgpt
