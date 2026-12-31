@@ -104,9 +104,11 @@ test('admin endpoints refuse anonymous and non-admin callers with 401 and 403', 
   assert.equal((await call('admin/overview', null)).status, 401);
   assert.equal((await call('admin/users', null)).status, 401);
   assert.equal((await call('admin/users/stu-1', null, { role: 'admin' })).status, 401);
+  assert.equal((await call('admin/questions', null)).status, 401);
   for (const uid of ['stu-1', 'rev-1']) {
     assert.equal((await call('admin/overview', uid)).status, 403);
     assert.equal((await call('admin/users', uid)).status, 403);
+    assert.equal((await call('admin/questions', uid)).status, 403);
     assert.equal((await call('admin/users/stu-1', uid, { role: 'admin' })).status, 403);
   }
   // A disabled admin is refused.
@@ -114,6 +116,7 @@ test('admin endpoints refuse anonymous and non-admin callers with 401 and 403', 
   sqlite.prepare("UPDATE users SET enabled=0 WHERE uid='admin-1'").run();
   assert.equal((await call2('admin/overview', 'admin-1')).status, 403);
   assert.equal((await call2('admin/users', 'admin-1')).status, 403);
+  assert.equal((await call2('admin/questions', 'admin-1')).status, 403);
 });
 
 test('admin overview reports counts, release gates and read-only audit entries', async () => {
@@ -189,4 +192,49 @@ test('admin can approve requests and change roles, and cannot change own account
   assert.equal((await call('admin/users/admin-1', 'admin-1', { enabled: false })).status, 409);
   assert.equal((await call('admin/users/admin-1', 'admin-1', { role: 'student' })).status, 409);
   assert.equal(sqlite.prepare("SELECT role,enabled FROM users WHERE uid='admin-1'").get()?.role, 'admin');
+});
+
+test('approve questions tab lists waiting questions and approves through the sign-off endpoint', async () => {
+  const { sqlite, call } = harness();
+  const listing = await call('admin/questions', 'admin-1');
+  assert.equal(listing.status, 200);
+  assert.equal(listing.data.waitingCount, 1);
+  assert.equal(listing.data.totalCount, 1);
+  assert.equal(listing.data.topics.length, 1);
+  const topic = listing.data.topics[0];
+  assert.equal(topic.id, 'topic-1');
+  assert.equal(topic.pendingChange, false);
+  assert.equal(topic.canRelease, false);
+  const question = topic.questions[0];
+  assert.equal(question.id, 'question-1');
+  assert.equal(question.status, 'waiting');
+  assert.equal(question.checksPassed, true);
+  assert.match(question.text, /Synthetic question/);
+  assert.equal(typeof question.contentHash, 'string');
+  assert.ok(question.contentHash.length > 0);
+
+  // The existing sign-off endpoint still requires a comment.
+  const approved = await call('signoff/topic-1/question-1', 'admin-1', {
+    decision: 'approved',
+    comment: 'Synthetic admin approval',
+    expectedContentHash: question.contentHash,
+  });
+  assert.equal(approved.status, 200);
+  const afterApproval = await call('admin/questions', 'admin-1');
+  assert.equal(afterApproval.data.waitingCount, 0);
+  assert.equal(afterApproval.data.topics[0].questions[0].status, 'approved');
+  assert.equal(afterApproval.data.topics[0].questions[0].signoff.comment, 'Synthetic admin approval');
+  assert.equal(afterApproval.data.topics[0].canRelease, true);
+
+  // Editing the question starts a new review pass and shows it as changed.
+  const row = sqlite.prepare("SELECT public_json FROM questions WHERE id='question-1'").get() as { public_json: string };
+  const edited = JSON.parse(row.public_json);
+  edited.stem = 'Synthetic question with a pending change';
+  sqlite.prepare("UPDATE questions SET public_json=? WHERE id='question-1'").run(JSON.stringify(edited));
+  const afterEdit = await call('admin/questions', 'admin-1');
+  assert.equal(afterEdit.data.waitingCount, 1);
+  assert.equal(afterEdit.data.topics[0].pendingChange, true);
+  assert.equal(afterEdit.data.topics[0].questions[0].status, 'changed');
+  assert.equal(afterEdit.data.topics[0].questions[0].changedAfterApproval, true);
+  assert.equal(afterEdit.data.topics[0].canRelease, false);
 });
