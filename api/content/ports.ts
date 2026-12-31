@@ -141,7 +141,11 @@ export interface ContentStore {
   putReview(review: ItemReview): Promise<void>;
   putReviewIfAbsent(review: ItemReview): Promise<boolean>;
   upsertReviewForPass(review: ItemReview): Promise<ItemReview>;
-  commitReviewBatch(reviews: readonly ItemReview[], events: readonly ReviewEvent[]): Promise<void>;
+  commitReviewBatch(
+    reviews: readonly ItemReview[],
+    events: readonly ReviewEvent[],
+    updatedItems: readonly ContentItem[],
+  ): Promise<void>;
   listReviewEvents(objectiveId?: string): Promise<ReviewEvent[]>;
   appendReviewEvent(event: ReviewEvent): Promise<void>;
   listReleases(objectiveId?: string): Promise<ContentRelease[]>;

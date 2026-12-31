@@ -65,9 +65,11 @@ export class MemoryContentStore extends InMemoryQuestionBankStore implements Con
   public async commitReviewBatch(
     reviews: readonly ItemReview[],
     events: readonly ReviewEvent[],
+    updatedItems: readonly ContentItem[],
   ): Promise<void> {
     for (const review of reviews) await this.upsertReviewForPass(review);
     for (const event of events) this.reviewEvents.push(clone(event));
+    for (const item of updatedItems) this.items.set(item.id, clone(item));
   }
 
   public async listReviewEvents(objectiveId?: string): Promise<ReviewEvent[]> {
