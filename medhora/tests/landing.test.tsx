@@ -71,7 +71,7 @@ describe('LandingPage', () => {
     } as never);
     const user = { displayName: 'Sample Learner', email: 'learner@example.test' } as unknown as User;
     render(<StudentHome user={user} />);
-    expect(await screen.findByText('Fractions')).toBeInTheDocument();
+    expect((await screen.findAllByText('Fractions')).length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText('67% accuracy')).toBeInTheDocument();
     expect(screen.getByText('3')).toBeInTheDocument();
     expect(screen.getByText('2 active days')).toBeInTheDocument();
