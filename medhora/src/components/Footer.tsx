@@ -22,6 +22,11 @@ export default function Footer() {
           <a href="/#levels">Standard and Foundation</a>
         </div>
         <div className="footer-column">
+          <h3>Information</h3>
+          <a href="/#data-and-privacy">Data and privacy</a>
+          <a href="/#faq">Pilot information</a>
+        </div>
+        <div className="footer-column">
           <h3>Get started</h3>
           <a href="/practice">Create account</a>
           <a href="/practice">Sign in</a>
