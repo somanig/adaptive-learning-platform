@@ -1,4 +1,5 @@
 # Execution plan: remaining tasks
+Full roadmap coverage list (TASK-051 to TASK-121, all 74 roadmap items): docs/tasks/ROADMAP_TASKS.md
 
 Branch: `agent/cursor/build-remaining`, cut from `main`. One commit per task, message `TASK-0NN: short title`. Push after each task. One draft pull request at the start, ready at the end. Never merge, never deploy, never run a migration.
 
