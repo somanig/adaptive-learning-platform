@@ -14,8 +14,8 @@ Roles: Freebuff, pilot lead, second coder. gpt1 is out of the project. No task g
 1. TASK-013 learning engine port: done, merged.
 2. TASK-019 admin module: done, merged.
 3. TASK-041 backup before every migration and deploy guard: done, merged.
-4. TASK-042 flag rollout plan and kill switches: running.
-These four need no other task.
+4. TASK-042 flag rollout plan and kill switches: done, merged.
+Room 1 is complete. Freebuff opens a new room from `docs/AGENT_CONTEXT.md` for the next batch.
 
 ### pilot lead
 1. TASK-021 Turso adapters for shared, identity and practice: done, merged.
