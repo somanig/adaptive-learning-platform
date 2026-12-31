@@ -106,26 +106,26 @@ test('second sign-off on the same item and content pass is refused', async () =>
   const store = new MemoryContentStore();
   await seedBankItem(store, 'signoff-once');
   await submitItemForReview(store, 'signoff-once', reviewer, fixedOptions('once-submit'));
-  const first = await decideItemReview(
-    store,
-    'signoff-once',
-    'approve',
-    'Synthetic approval.',
-    reviewer,
-    fixedOptions('once-first'),
-  );
-  assert.equal(first.ok, true);
-  await store.putItem({ ...(await store.getItem('signoff-once'))!, status: 'in_review' });
-  const second = await decideItemReview(
-    store,
-    'signoff-once',
-    'reject',
-    'Synthetic second decision.',
-    reviewerTwo,
-    fixedOptions('once-second'),
-  );
-  assert.equal(second.ok, false);
-  assert.equal(second.status, 409);
+  const results = await Promise.all([
+    decideItemReview(
+      store,
+      'signoff-once',
+      'approve',
+      'Synthetic approval.',
+      reviewer,
+      fixedOptions('once-first'),
+    ),
+    decideItemReview(
+      store,
+      'signoff-once',
+      'reject',
+      'Synthetic second decision.',
+      reviewerTwo,
+      fixedOptions('once-second'),
+    ),
+  ]);
+  assert.equal(results.filter((result) => result.ok).length, 1);
+  assert.equal(results.filter((result) => result.status === 409).length, 1);
   assert.equal((await store.listReviews('signoff-once')).length, 1);
 });
 

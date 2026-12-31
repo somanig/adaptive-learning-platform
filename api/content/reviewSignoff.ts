@@ -198,7 +198,11 @@ export async function decideItemReview(
       reviewPass: evaluation.reviewPass,
     },
   );
-  await store.commitReviewBatch([review], [reviewEvent], [updated]);
+  if (!(await store.putReviewIfAbsent(review))) {
+    return { ok: false, status: 409, error: 'A reviewer decision already exists for this content pass.' };
+  }
+  await store.putItem(updated);
+  await store.appendReviewEvent(reviewEvent);
   return {
     ok: true,
     status: 200,
