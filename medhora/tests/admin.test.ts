@@ -4,7 +4,7 @@ import { createWorker, getAdminSummary, getEnabledRole, getStudentSummary } from
 
 vi.mock('../worker/db', () => ({ getDb: vi.fn() }));
 
-const execute = vi.fn();
+const execute = vi.fn(async (_query: { sql: string; args?: unknown[] }) => ({ rows: [] as Record<string, unknown>[] }));
 const close = vi.fn();
 const mockDb = { execute, close };
 const env = { ENVIRONMENT: 'test', FIREBASE_PROJECT_ID: 'medhora-test-project', TURSO_DATABASE_URL: 'libsql://test.example' };
@@ -33,7 +33,7 @@ describe('Medhora learner summary and administrator access', () => {
     expect(execute).toHaveBeenCalledWith(expect.objectContaining({ args: ['disabled-user'] }));
   });
 
-  it('returns a 403 to a normal student on every admin API', async () => {
+  it('returns a 403 to a normal student on an admin API', async () => {
     execute.mockResolvedValueOnce({ rows: [{ role: 'student', enabled: 1 }] });
     const response = await worker.fetch(request('/api/admin/summary'), env);
     expect(response.status).toBe(403);
