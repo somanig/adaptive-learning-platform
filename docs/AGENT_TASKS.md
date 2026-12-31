@@ -42,7 +42,7 @@ What the agent did, files changed, check results, anything still open.
 - Status: done
 - Objective: the repo has one architecture document that every task points to, and the merge rules match Gopal's v2 decision.
 - Scope:
-  - **Gopal, on GitHub:** turn off **Allow auto-merge**, so a merge is always a deliberate act by a named person or agent. Keep the "Protect main" ruleset: pull request required, `CI gate` required, no force pushes, no deleting `main`. Leave required approvals at 0, so anyone Gopal names can merge.
+  - **Gopal, on GitHub (decided 2026-12-31):** keep the repo settings as they are. Allow auto-merge stays on. Secret scanning and push protection stay off. Keep the "Protect main" ruleset: pull request required, `CI gate` required, no force pushes, no deleting `main`. Leave required approvals at 0, so anyone Gopal names can merge.
   - Add `docs/ARCHITECTURE.md` (MEDHORA Architecture Design v1.1, exactly as written). Add a line at the top saying only Gopal may change it.
   - Add `.github/pull_request_template.md` with the fields TASK-ID, PR, branch, `docs/gpt1/REPORT.md` filled (yes/no), checks run, and "Merged on Gopal's instruction:".
   - In `docs/AGENT_TASKS.md`: parallel tasks allowed, every task names its architecture section, and Freebuff merges by default while anyone Gopal names may merge.
@@ -52,22 +52,20 @@ What the agent did, files changed, check results, anything still open.
 - Checks: CI gate green.
 
 #### Agent report
-Done by Freebuff in PR #202 on branch `agent/freebuff/task-011-rules` (head 6650f42). Added `docs/ARCHITECTURE.md` with the v1.1 design and the line that only Gopal may change it, added `.github/pull_request_template.md`, changed the board rules for parallel tasks and for who may merge, added safety rules S11 to S15 to the board and to `docs/gpt1/PROTOCOL.md` and `docs/HANDOVER.md` section 18, made Turso the system of record in `README.md`, `docs/AGENT_STATE.md` and `docs/HANDOVER.md`, and marked `docs/PRODUCT_IMPROVEMENT_ROADMAP.md` as superseded. CI gate passed. Merged as 40bfadb. Still for Gopal on GitHub: turn off Allow auto-merge. Auto-merge was still on when this was written.
+Done by Freebuff in PR #202 on branch `agent/freebuff/task-011-rules` (head 6650f42). Added `docs/ARCHITECTURE.md` with the v1.1 design and the line that only Gopal may change it, added `.github/pull_request_template.md`, changed the board rules for parallel tasks and for who may merge, added safety rules S11 to S15 to the board and to `docs/gpt1/PROTOCOL.md` and `docs/HANDOVER.md` section 18, made Turso the system of record in `README.md`, `docs/AGENT_STATE.md` and `docs/HANDOVER.md`, and marked `docs/PRODUCT_IMPROVEMENT_ROADMAP.md` as superseded. CI gate passed. Merged as 40bfadb. Gopal decided on 2026-12-31 to keep the GitHub settings as they are: Allow auto-merge stays on, and secret scanning and push protection stay off.
 
 ### TASK-012 - Protect what stays public
-- Agent: freebuff (with Gopal for the dashboard steps)
+- Agent: freebuff
 - Lane: 0, Repo and process
 - Branch: `agent/freebuff/task-012-public-safety` from main
 - Status: queued, do not start until TASK-010 and TASK-011 are done
-- Note: Gopal dropped the part about moving answer files to the database on 2026-12-31. Questions and answers stay public.
+- Note: Gopal dropped two parts on 2026-12-31. Answer files stay in the repo, and the GitHub settings stay as they are: secret scanning and push protection stay off. No key was ever committed, so the tokens stay the same.
 - Objective: the repo stays public, but nothing new that is sensitive can be added, and the current files have no PDFs or answer files. Carries out architecture section 10 and safety rules S4, S8 to S10.
 - Scope:
-  1. **Gopal:** switch on secret scanning and push protection (Settings, Code security).
-  2. **Gopal:** change the Cloudflare API token, the Turso auth token and any other key ever committed. Freebuff updates the GitHub secrets and Worker secrets through the governed deploy, then confirms both live apps pass their smoke tests.
-  3. Remove `public/assets/aistudio/*.pdf` from the current files. Gopal keeps his own copy outside GitHub.
-  4. Add a CI check that fails a pull request adding answer files, PDFs, `.env` files or text that looks like a secret.
-  5. Do not rewrite Git history. Do not change the repo's visibility.
-- Done when: secret scanning and push protection are on, the current files have no PDFs, the new CI check blocks a test pull request containing a fake secret, and both live apps pass their smoke tests.
+  1. Remove `public/assets/aistudio/*.pdf` from the current files. Gopal keeps his own copy outside GitHub.
+  2. Add a CI check that fails a pull request adding answer files, PDFs, `.env` files or text that looks like a secret.
+  3. Do not rewrite Git history. Do not change the repo's visibility.
+- Done when: the current files have no PDFs, the new CI check blocks a test pull request containing a fake secret, and both live apps pass their smoke tests.
 - Checks: CI gate green; the MEDHORA and pilot smoke tests pass.
 
 #### Agent report
