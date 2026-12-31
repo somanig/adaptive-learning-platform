@@ -66,7 +66,7 @@ describe('MEDHORA learning summaries and administrator access', () => {
       recentAttempts: [{ attemptId: 'attempt-1', topic: 'Fractions', outcome: 'correct' }],
       accuracyByTopic: [{ topic: 'Fractions', correct: 2, incorrect: 1, accuracy: 67 }],
     });
-    expect(execute).toHaveBeenCalledTimes(6);
+    expect(execute).toHaveBeenCalledTimes(7);
     expect(execute.mock.calls[0]?.[0].args).toEqual(['firebase-student-1']);
     for (const call of execute.mock.calls.slice(1)) {
       expect(call[0].args).toEqual(['firebase-student-1']);
