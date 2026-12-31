@@ -1,3 +1,10 @@
+## 2026-12-31 - ChatGPT - TASK-001 / PR #161 CI follow-up
+
+- What: corrected the learner-screen accessible labels used by the browser smoke tests and improved primary-action contrast without changing or weakening tests.
+- Files: `cloudflare/web/main.tsx`, `cloudflare/web/style.css`; task tracking in `docs/AGENT_TASKS.md`.
+- Checks: Cloud CI run #1592 on exact head `fac2e186297fac811709c337c36bd0b63e62c584` passed. Required `CI gate` passed; the full risky job passed, including TypeScript tests, Cloudflare Worker bundle validation, Chromium installation and desktop/mobile browser smoke tests.
+- Open: PR #161 was merged by the repository owner at merge commit `606b80013cba7ab997c9e6d494d567abf6c10935`. ChatGPT did not merge or deploy. Await Freebuff review of TASK-001.
+
 ## 2026-12-31 - ChatGPT - PR #162 CI follow-up
 
 - What: isolated the synthetic browser accessibility journey from the preceding learner journey. The test server now provisions a synthetic student row for each synthetic test identity, preventing the first test's completed question from being consumed by the next test.
