@@ -221,14 +221,12 @@ export default function LandingPage() {
               <h2 style={{ fontSize: 32, fontWeight: 700, margin: '0 0 12px' }}>Start learning today</h2>
               <p style={{ color: 'var(--color-text-muted)', margin: '0 0 28px', maxWidth: 520, marginLeft: 'auto', marginRight: 'auto' }}>
                 Medhora is free for every learner. Sign in securely with Google to begin practising;
-                no account is required to explore this page.
+                Choose Sign in to open your secure practice session.
               </p>
               <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
                 <button
                   type="button"
-                  disabled
-                  aria-disabled="true"
-                  title="Sign-up opens soon"
+                  onClick={() => { window.location.href = '/practice'; }}
                   style={{
                     padding: '14px 26px',
                     borderRadius: 'var(--radius-sm)',
@@ -237,17 +235,15 @@ export default function LandingPage() {
                     fontSize: 16,
                     fontWeight: 600,
                     border: 'none',
-                    cursor: 'not-allowed',
-                    opacity: 0.7,
+                    cursor: 'pointer',
+                    opacity: 1,
                   }}
                 >
                   Sign up free
                 </button>
                 <button
                   type="button"
-                  disabled
-                  aria-disabled="true"
-                  title="Sign-in opens soon"
+                  onClick={() => { window.location.href = '/practice'; }}
                   style={{
                     padding: '14px 26px',
                     borderRadius: 'var(--radius-sm)',
