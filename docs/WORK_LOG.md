@@ -1,1 +1,81 @@
-__WORKLOG__
+Add the newest entry at the top. One entry per pull request or session. Read the top entries before you start work.
+
+## 2026-12-31 - Freebuff - TASK-004 review, PR #174 and TASK-005 opened
+
+- What: checked ChatGPT's PR #174 for TASK-004 (Medhora cover and student home). Ran `npm install` and `npm run verify` in `medhora/` on the PR head: lint, typecheck, 18 tests and production build passed. Merged as 386acf2 and deployed live.
+- Blocker cleared: TASK-005 is now open for ChatGPT on branch `gpt/medhora-admin`. It adds a worker endpoint `GET /api/me/summary` with the signed-in student's real saved data, so the student home shows real progress instead of placeholder text.
+- Also: Cloud CI runs Medhora checks on every change, and Medhora-only changes use a fast tier.
+- Note: PR #181 replaced this work log with placeholder text by mistake. Restored here.
+
+## 2026-12-31 - ChatGPT - TASK-003 verification follow-up
+
+- What: rechecked the existing Firebase sign-in implementation and its open pull request. No code changes were needed in this follow-up.
+- Branch / PR: `gpt/medhora-auth`, [PR #170](https://github.com/somanig/adaptive-learning-platform/pull/170), exact head `da43ef7e9d5ee7df0a3fc6a28e235642d44efe44`.
+- Checks: Cloud CI run [#1607](https://github.com/somanig/adaptive-learning-platform/actions/runs/52886818226) completed successfully on that exact head. The full risky-tier job and required `CI gate` passed. The Medhora-specific `cd medhora && npm install && npm run verify` remains unrun; the root workflow does not invoke it and this session cannot resolve GitHub/npm to obtain dependencies.
+- Open: TASK-003 remains blocked pending Medhora package verification. No merge or deployment.
+
+## 2026-12-31 - ChatGPT - TASK-003 / PR #170
+
+- What: added Google sign-in and sign-out to Medhora; exposed the Firebase web app's public config through the Worker; verified Firebase ID tokens on both practice endpoints and used the verified UID for practice attempts; removed the temporary development ID and X-User-Id authentication path; added token-auth tests and documented configuration.
+- Branch / PR: `gpt/medhora-auth`, [PR #170](https://github.com/somanig/adaptive-learning-platform/pull/170), head `da96b3e3f50e957296106f0edb862c65b9ab09dc` before the task-board report commit.
+- Files: 13 files, all under `medhora/` (Worker auth, Firebase client setup, practice and landing screens, tests, package dependencies, styles, README and environment examples).
+- Checks: `npm run verify` in `medhora/` was not run. A network-enabled clone attempt failed because this runtime could not resolve `github.com`. Cloud CI run #1605 selected the full risky tier and was in progress at the last check; the existing root workflow does not run the Medhora package verification command.
+- Open: blocked pending `cd medhora && npm install && npm run verify` in a network-enabled checkout and a green required CI gate. No Firebase Console changes, merge or deployment.
+
+## 2026-12-31 - ChatGPT - TASK-002 / PR #168
+
+- What: added deterministic geometry templates for the 33 previously uncovered Medhora curriculum rows; strengthened the generator coverage test to check ten generated questions per each of the 288 curriculum rows, including answer self-checks and multiple-choice choice membership; documented the local verification command.
+- Branch / PR: `gpt/medhora-geometry`, [PR #168](https://github.com/somanig/adaptive-learning-platform/pull/168), head `a5dd29138ce401bcc0c8d5f9ef76938be6b92fc8`.
+- Files: `medhora/shared/questionGenerator.ts`, `medhora/tests/generator.test.ts`, `medhora/README.md`.
+- Checks: not completed. `npm run verify` in `medhora/` could not be run because this session's runtime could not access GitHub/npm to obtain source and dependencies. Root Cloud CI does not invoke the Medhora package's verify command. Root CI run #1600 had not completed at the last check.
+- Blocker: a network-enabled checkout is needed to run `cd medhora && npm install && npm run verify`. No merge or deployment performed.
+
+## 2026-12-31 - ChatGPT - PR #162 CI follow-up
+
+- What: isolated the synthetic browser accessibility journey from the preceding learner journey. The test server now provisions a synthetic student row for each synthetic test identity, preventing the first test's completed question from being consumed by the next test.
+- Files: `tests/browser/phase6.spec.mjs`, `scripts/serve-cloudflare-pilot-test.ts`, `docs/AGENT_STATE.md`.
+- Checks: previous exact-head Cloud CI passed typecheck, application verification, all TypeScript suites and builds; 16 of 17 browser tests passed. The accessibility journey failed because the shared synthetic learner had already consumed the only seeded question. A fresh full risky CI run is required for this fix.
+- Open: await exact-head full Cloud CI and Freebuff review; no merge or deployment.
+
+## 2026-12-31 - ChatGPT - PR #162 follow-up
+
+- What: corrected adaptive question cursor filtering so both purpose discovery and difficulty selection consider only questions with an ordinal strictly greater than the current cursor. This prevents a learner from being sent backwards to an earlier unattempted question.
+- Files: `cloudflare/worker.ts`.
+- Checks: the prior CI run passed typecheck, application verification, all TypeScript tests, frontend/server build and Cloudflare Worker build; browser smoke tests and Firestore emulator checks were still running when this follow-up was made. A fresh full Cloud CI run is required for this commit.
+- Open: await exact-head Cloud CI and Freebuff review; no merge or deployment.
+
+# Work log
+
+## 2026-12-31 - ChatGPT - PR #161
+
+- What: improved the MEDHORA P6 student practice flow and applied the MEDHORA visual identity to the pilot UI. Fixed the hard-coded hint limit so the UI follows the actual hint count; prevent advancing to another question before an answer or skip is recorded; show a clear end-of-topic state so students cannot accidentally restart the same question sequence from the beginning.
+- Files: `cloudflare/web/main.tsx`, `cloudflare/web/style.css`, `cloudflare/web/index.html`, `docs/AGENT_STATE.md`, `docs/WORK_LOG.md`.
+- Checks: source changes inspected; automated checks not run locally because this GitHub-only session has no checked-out repository/runtime. Cloud CI must run the risky tier on the exact PR head.
+- Open: full student journey, persisted progress/adaptive selection, all curriculum pathways, AI generation/validation/marking/tutor, personalised video, parent/admin acceptance and child-safety release gates remain incomplete. No production deployment or live data changes.
+
+## 2026-12-31 - Freebuff - Medhora app import
+
+- What: imported the Medhora app into `medhora/`: React + TypeScript + Vite web app, Cloudflare Worker, Turso migrations, 288 curriculum objectives (P1-P6), practice engine, tests and README. Supabase is not used.
+- Folder: `medhora/`
+- Checks: `npm run verify` passed (lint, typecheck, 12 tests, production build). Covered rows: 255; 33 geometry rows uncovered.
+- Open: Firebase sign-in, geometry question templates for the 33 uncovered rows, deployment, AI later.
+
+## 2026-12-31 08:26 SGT - Freebuff - PR #158
+
+- What: after a wrong answer or skip, the student screen shows a walkthrough with the worked solution, the correct answer, and the hint steps.
+- Files: `cloudflare/worker.ts`, `cloudflare/web/main.tsx`.
+- Checks: local `verify:fast`, CI gate passed.
+- Open: worked solutions in the content are one line each. A fuller walkthrough needs better content.
+
+## 2026-12-31 08:12 SGT - Freebuff - PR #157
+
+- What: an admin account can also learn as a student. The role `admin` can call the student endpoints and sees the student section in the UI.
+- Files: `cloudflare/worker.ts`, `cloudflare/web/main.tsx`.
+- Checks: local `verify:fast`, CI gate passed.
+- Also: live database role of somanipoojasg@gmail.com set to admin.
+
+## 2026-12-31 07:56 SGT - Freebuff - PR #155
+
+- What: added the missing `POST /api/signoff-batch/{topicId}` route so "Sign off all passing questions" works.
+- Files: `cloudflare/reviewRelease.ts`, `cloudflare/worker.ts`.
+- Checks: local typecheck, CI gate passed.
