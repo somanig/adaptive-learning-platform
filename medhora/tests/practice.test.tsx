@@ -1,0 +1,86 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { onAuthStateChanged, type Auth, type User } from 'firebase/auth';
+import { getFirebaseAuth } from '../src/lib/firebase';
+import PracticePage from '../src/pages/PracticePage';
+
+vi.mock('firebase/auth', () => ({ onAuthStateChanged: vi.fn() }));
+vi.mock('../src/lib/firebase', () => ({
+  getFirebaseAuth: vi.fn(),
+  signInWithGoogle: vi.fn(),
+  signOutMedhora: vi.fn(),
+}));
+
+const user = {
+  displayName: 'Sample Learner',
+  email: 'learner@example.test',
+  getIdToken: vi.fn().mockResolvedValue('valid-token'),
+} as unknown as User;
+
+function response(data: unknown) {
+  return { ok: true, json: async () => data } as Response;
+}
+
+describe('MEDHORA onboarding and topic picker', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(getFirebaseAuth).mockResolvedValue({} as Auth);
+    vi.mocked(onAuthStateChanged).mockImplementation((_auth, callback) => {
+      callback(user);
+      return vi.fn();
+    });
+  });
+
+  it('shows the setup form for a signed-in user with no saved profile', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(response({ profile: null }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<PracticePage />);
+
+    expect(await screen.findByText('A few details first')).toBeInTheDocument();
+    expect(screen.getByLabelText(/i am a/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/full name/i)).toHaveValue('Sample Learner');
+    expect(screen.getByLabelText(/^age$/i)).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Maths practice' })).not.toBeInTheDocument();
+  });
+
+  it('filters topics by the saved P6 pathway and sends the exact curriculum row ID', async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(response({
+        profile: {
+          persona: 'student',
+          fullName: 'Sample Learner',
+          age: 11,
+          primaryLevel: 6,
+          mathsPathway: 'standard',
+          practiseAsStudent: true,
+        },
+      }))
+      .mockResolvedValueOnce(response({
+        attemptId: 'attempt-1',
+        curriculumTitle: 'Algebra',
+        question: {
+          text: 'Solve for x: x + 3 = 8',
+          format: 'numeric',
+          answer: '5',
+          steps: ['Subtract 3 from both sides.', 'x = 5.'],
+          difficulty: 'medium',
+          misconceptionTag: 'algebra_isolate',
+        },
+      }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<PracticePage />);
+
+    const topicPicker = await screen.findByLabelText('Topic');
+    const algebraOption = screen.getByRole('option', { name: 'Algebra' }) as HTMLOptionElement;
+    const exactCurriculumId = algebraOption.value;
+    expect(exactCurriculumId).toMatch(/^mathematics-6-standard-/);
+    fireEvent.change(topicPicker, { target: { value: exactCurriculumId } });
+    fireEvent.click(screen.getByRole('button', { name: /start \/ next question/i }));
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    expect(String(fetchMock.mock.calls[1]?.[0])).toContain(`curriculumId=${exactCurriculumId}`);
+    expect(await screen.findByText('Solve for x: x + 3 = 8')).toBeInTheDocument();
+  });
+});
