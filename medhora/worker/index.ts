@@ -2,6 +2,7 @@ import { decodeProtectedHeader, importX509, jwtVerify } from 'jose';
 import type { Client } from '@libsql/client/web';
 import type { Env } from './env';
 import { getDb } from './db';
+import { handleGuardianRoute, hasActiveConsent } from './guardian';
 import { generateQuestion, checkAnswer } from '../shared/questionGenerator';
 import type { Question, CurriculumRow } from '../shared/questionGenerator';
 
@@ -208,6 +209,9 @@ async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
     const profile = profileResult.rows[0]!;
     if (String(profile.persona) !== 'student' && Number(profile.practise_as_student) !== 1) {
       return jsonResponse({ error: 'Choose student practice in your profile to continue.' }, 403);
+    }
+    if (String(profile.persona) === 'student' && !(await hasActiveConsent(db, uid))) {
+      return jsonResponse({ error: 'Guardian consent is required before practising.', code: 'CONSENT_REQUIRED' }, 403);
     }
     const rowResult = await db.execute({
       sql: `SELECT id, subject, level, pathway, content_strand, sub_strand, topic, objective_code, objective_text, notes
@@ -500,6 +504,21 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
             return 'error' in result ? jsonResponse(result, 400) : jsonResponse(result);
           }
           return jsonResponse({ error: 'Not found.' }, 404);
+        } finally {
+          db.close();
+        }
+      }
+
+      const isGuardian = url.pathname === '/api/me/consent-status' || url.pathname.startsWith('/api/guardian/');
+      if (isGuardian) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          const res = await handleGuardianRoute(db, uid, url, request);
+          if (res) return res;
         } finally {
           db.close();
         }
