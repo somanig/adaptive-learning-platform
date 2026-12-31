@@ -20,6 +20,12 @@ export class MemoryContentStore extends InMemoryQuestionBankStore implements Con
   private readonly generated = new Map<string, GeneratedItem>();
   private readonly reviewEvents: ReviewEvent[] = [];
   private readonly releaseAudits: ContentReleaseAudit[] = [];
+  private writeSequence = 0;
+
+  private nextWriteSequence(): number {
+    this.writeSequence += 1;
+    return this.writeSequence;
+  }
 
   public async getItem(id: string): Promise<ContentItem | null> {
     const item = this.items.get(id);
@@ -85,18 +91,26 @@ export class MemoryContentStore extends InMemoryQuestionBankStore implements Con
   public async listReleases(objectiveId?: string): Promise<ContentRelease[]> {
     return [...this.releases.values()]
       .filter((release) => !objectiveId || release.objectiveId === objectiveId)
-      .sort((left, right) => left.at.localeCompare(right.at) || left.id.localeCompare(right.id))
+      .sort((left, right) =>
+        (left.writeSequence ?? Number.MAX_SAFE_INTEGER) - (right.writeSequence ?? Number.MAX_SAFE_INTEGER)
+        || left.at.localeCompare(right.at)
+        || left.id.localeCompare(right.id),
+      )
       .map(clone);
   }
 
   public async putRelease(release: ContentRelease): Promise<void> {
-    this.releases.set(release.id, clone(release));
+    this.releases.set(release.id, { ...clone(release), writeSequence: this.nextWriteSequence() });
   }
 
   public async listReleaseAudits(objectiveId?: string): Promise<ContentReleaseAudit[]> {
     return this.releaseAudits
       .filter((audit) => !objectiveId || audit.objectiveId === objectiveId)
-      .sort((left, right) => left.at.localeCompare(right.at) || left.id.localeCompare(right.id))
+      .sort((left, right) =>
+        (left.writeSequence ?? Number.MAX_SAFE_INTEGER) - (right.writeSequence ?? Number.MAX_SAFE_INTEGER)
+        || left.at.localeCompare(right.at)
+        || left.id.localeCompare(right.id),
+      )
       .map(clone);
   }
 
@@ -110,8 +124,12 @@ export class MemoryContentStore extends InMemoryQuestionBankStore implements Con
     updatedItems: readonly ContentItem[],
   ): Promise<void> {
     for (const item of updatedItems) this.items.set(item.id, clone(item));
-    for (const release of releases) this.releases.set(release.id, clone(release));
-    for (const audit of audits) this.releaseAudits.push(clone(audit));
+    for (const release of releases) {
+      this.releases.set(release.id, { ...clone(release), writeSequence: this.nextWriteSequence() });
+    }
+    for (const audit of audits) {
+      this.releaseAudits.push({ ...clone(audit), writeSequence: this.nextWriteSequence() });
+    }
   }
 
   public async commitWithdrawalBatch(
@@ -125,7 +143,9 @@ export class MemoryContentStore extends InMemoryQuestionBankStore implements Con
       if (release) this.releases.set(releaseId, { ...clone(release), active: false });
     }
     for (const item of updatedItems) this.items.set(item.id, clone(item));
-    for (const audit of audits) this.releaseAudits.push(clone(audit));
+    for (const audit of audits) {
+      this.releaseAudits.push({ ...clone(audit), writeSequence: this.nextWriteSequence() });
+    }
     for (const event of events) this.reviewEvents.push(clone(event));
   }
 
