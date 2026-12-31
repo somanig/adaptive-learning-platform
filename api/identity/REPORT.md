@@ -43,25 +43,25 @@ Existing branch files also read while fixing and extending the implementation:
 
 | File | Change | Purpose | Lines now | Tests covering it |
 |---|---|---|---:|---|
-| `api/identity/ports.ts` | changed | IdentityStore, TokenVerifier, profile, link and consent types | 48 | memory, port contract, guardian access, session tests |
-| `api/identity/memory.ts` | changed | In-memory store with exact guardian-owner lookup and defensive copies | 43 | memory, IdentityStore contract |
-| `api/identity/profileLookup.ts` | changed | Own-profile, student, guardian and admin profile access rules | 60 | profileLookup, profileLookup.boundaries, authFlow |
-| `api/identity/roleGuard.ts` | unchanged | Three-role allow-list and admin/student/guardian guards | 26 | roleGuard, roleGuard.boundaries, request guard |
-| `api/identity/sessionRead.ts` | changed | Bearer parsing, normalized claim checks and injectable clock | 47 | sessionRead, sessionRead.security, request guard |
-| `api/identity/firebaseTokenVerifier.ts` | changed | Firebase RS256 signature and claim verification | 96 | firebaseTokenVerifier, sessionRead.security |
-| `api/identity/requestGuard.ts` | changed | Safe request, profile, guardian-child and admin guards | 91 | requestGuard, requestRoleEnforcement, authFlow, guardianFlow, requestGuard.errors |
+| `api/identity/ports.ts` | added | IdentityStore, TokenVerifier, profile, link and consent types | 48 | memory, port contract, guardian access, session tests |
+| `api/identity/memory.ts` | added | In-memory store with exact guardian-owner lookup and defensive copies | 43 | memory, IdentityStore contract |
+| `api/identity/profileLookup.ts` | added | Own-profile, student, guardian and admin profile access rules | 60 | profileLookup, profileLookup.boundaries, authFlow |
+| `api/identity/roleGuard.ts` | added | Three-role allow-list and admin/student/guardian guards | 26 | roleGuard, roleGuard.boundaries, request guard |
+| `api/identity/sessionRead.ts` | added | Bearer parsing, normalized claim checks and injectable clock | 47 | sessionRead, sessionRead.security, request guard |
+| `api/identity/firebaseTokenVerifier.ts` | added | Firebase RS256 signature and claim verification | 96 | firebaseTokenVerifier, sessionRead.security |
+| `api/identity/requestGuard.ts` | added | Safe request, profile, guardian-child and admin guards | 91 | requestGuard, requestRoleEnforcement, authFlow, guardianFlow, requestGuard.errors |
 | `api/identity/roleResolution.ts` | added | Enabled server-side role resolution | 19 | roleResolution, authFlow |
 | `api/identity/guardianAccess.ts` | added | Guardian identity, owned active links and consent checks | 56 | guardianAccess, guardianAccess.contract, guardianFlow |
-| `api/identity/index.ts` | changed | Public module exports | 10 | Typecheck and importing test suites |
-| `api/identity/migrations/0001_identity.sql` | unchanged | Add-only profiles and guardian_links schema; no passwords | 18 | SQL/source review; not executed |
-| `api/identity/README.md` | changed | Module ownership, ports, roles, consent and test command | 48 | Documentation review |
-| `api/identity/tests/roleGuard.test.ts` | unchanged | Basic allowed and refused role cases | 21 | itself |
-| `api/identity/tests/profileLookup.test.ts` | changed | Profile access and exact scoped store reads | 77 | itself |
-| `api/identity/tests/sessionRead.test.ts` | changed | Bearer, expiry, verified-email and verifier failure cases | 59 | itself |
-| `api/identity/tests/requestGuard.test.ts` | changed | Valid-session wrong-role and cross-student 403 regressions | 69 | itself |
-| `api/identity/tests/memory.test.ts` | changed | Defensive copies, exact keys and store mutation behaviour | 54 | itself |
-| `api/identity/tests/requestRoleEnforcement.test.ts` | changed | Spoofed headers and unknown stored roles | 45 | itself |
-| `api/identity/tests/guardianAccess.test.ts` | changed | Guardian role, link ownership, active status and consent scope | 94 | itself |
+| `api/identity/index.ts` | added | Public module exports | 10 | Typecheck and importing test suites |
+| `api/identity/migrations/0001_identity.sql` | added | Add-only profiles and guardian_links schema; no passwords | 18 | SQL/source review; not executed |
+| `api/identity/README.md` | added | Module ownership, ports, roles, consent and test command | 48 | Documentation review |
+| `api/identity/tests/roleGuard.test.ts` | added | Basic allowed and refused role cases | 21 | itself |
+| `api/identity/tests/profileLookup.test.ts` | added | Profile access and exact scoped store reads | 77 | itself |
+| `api/identity/tests/sessionRead.test.ts` | added | Bearer, expiry, verified-email and verifier failure cases | 59 | itself |
+| `api/identity/tests/requestGuard.test.ts` | added | Valid-session wrong-role and cross-student 403 regressions | 69 | itself |
+| `api/identity/tests/memory.test.ts` | added | Defensive copies, exact keys and store mutation behaviour | 54 | itself |
+| `api/identity/tests/requestRoleEnforcement.test.ts` | added | Spoofed headers and unknown stored roles | 45 | itself |
+| `api/identity/tests/guardianAccess.test.ts` | added | Guardian role, link ownership, active status and consent scope | 94 | itself |
 | `api/identity/tests/roleResolution.test.ts` | added | Enabled role lookup and role-only admin check | 46 | itself |
 | `api/identity/tests/firebaseTokenVerifier.test.ts` | added | Header rejection, key-service outage and project configuration | 47 | itself |
 | `api/identity/tests/profileLookup.boundaries.test.ts` | added | Non-disclosure, disabled profiles, invalid ids and role boundaries | 66 | itself |
