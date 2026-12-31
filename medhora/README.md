@@ -157,9 +157,8 @@ Notes on the import:
 ## Open items (later phases)
 
 - Parent sign-up, guardian consent and parent/admin screens
-- Admin authentication and role enforcement in the Worker
 - Curriculum import and editing UI
-- Student and parent dashboards
+- Parent dashboard and guardian-facing learning reports
 - Adaptive practice and progress tracking
 - AI assistance features
 
