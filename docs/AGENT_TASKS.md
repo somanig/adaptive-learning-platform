@@ -87,12 +87,43 @@ Fixed both failures on commits 61fd757 and fac2e18. Required CI gate passed. Ver
 
 ## Next in queue, do not start until Freebuff marks it open
 
+### TASK-006 - Medhora cover page rebuild to match the NovaStudy reference
+- Agent: chatgpt
+- Lane: 6, Medhora
+- Branch: gpt/medhora-cover-v2 from main
+- Status: open
+- Objective: rebuild the public Medhora cover page (the signed-out page at `/`) so it looks and feels like the reference file `docs/design/reference/nova-study-cover.md` in layout, colours, fonts, motion and polish, at least 90 percent the same. Use the Medhora brand and name, not NovaStudy. The reference is visual direction only. Its copy, statistics, testimonials and features are not true for Medhora and must be replaced with real Medhora content.
+- Copy rules: write simple English. Real facts only: MOE Primary Mathematics, Primary 1 to Primary 6, Standard and Foundation pathways, 288 learning objectives, adaptive practice with instant marking and step-by-step answers, free pilot. Do not write fake numbers, fake ratings, fake quotes, fake universities, fake features such as AI note summaries, study groups, GPA prediction, offline mode or an app store, or a newsletter form that does nothing. No Apple sign-in button unless it works. Keep one clear action: Create account / Sign in with the real Firebase Google and email sign-in that already works. Do not change the auth logic.
+- Scope: `medhora/` only. Keep the existing routes, the signed-in student home and the API calls working. Replace the signed-out landing view in `medhora/src/pages/LandingPage.tsx` and add styles or small local components as needed inside `medhora/src`. Keep it lightweight: no Tailwind CDN script, no external font dependency that blocks render, no new runtime dependency unless already in `package.json`. Use the existing design tokens and fonts, or extend them in the app CSS. The reference look to keep: pale porcelain background, soft lavender aurora blobs and dot grid, frosted glass sticky navbar, centred bold headline with violet gradient second line, one primary dark violet button and one white button, 3D dashboard preview with tabs, bento feature cards with hover glow, 3 steps, FAQ accordion, soft lavender call-to-action banner, clean multi column footer. Sections that do not apply to Medhora can be left out or swapped for a true Medhora section such as the Primary 1 to 6 levels and pathways. Remove the reference's fake dashboard numbers and replace the preview with a real-looking Medhora practice example clearly labelled as an example. Mobile view must work well at 390px wide.
+- Done when: the signed-out `/` looks like the reference at desktop and mobile width, every link and button works, sign-in opens the real working flow, no fake claims or dead forms remain, `npm run verify` passes and CI gate is green.
+- Checks: `npm run verify` inside `medhora/`, plus CI gate green.
+
+#### Agent report
+Not started yet.
+
+### TASK-007 - Sign-up questions and topic-accurate practice for Medhora
+- Agent: chatgpt
+- Lane: 6, Medhora
+- Branch: gpt/medhora-onboarding from main
+- Status: queued, do not start until TASK-006 is merged and Freebuff marks this open
+- Objective: two parts. Part 1, first sign-in questions. After a person signs in for the first time and has no Medhora profile yet, show a short setup form before the student home. It asks: I am a parent, student or teacher. Primary level: Primary 1 to Primary 6. Pathway: Standard or Foundation for Primary 5 and Primary 6 only. Full name. Age. Save the answers to the shared Turso database for that signed-in account, allow the person to edit them later from the home page, and send parents and teachers to a simple honest page that explains their view is coming soon instead of the student practice screen, unless they choose to practise as a student. Never guess answers. Show the form only when the profile is missing.
+- Part 2, topic-accurate questions. When a learner picks a level, pathway and topic, every question must belong to that topic and that level. For example, Primary 6 Algebra must give algebra questions that ask to solve for x. Fix the practice picker so it filters by the learner's saved level and pathway and lists topic names once, not every objective in a flat list, and sends the exact curriculum row id to the worker. Check every topic's generator for level and topic fit. Primary 6 questions must not be Primary 3 level sums. Fix any topic whose generator gives a question from another topic. Keep the honest message when a topic has no template yet.
+- Scope: `medhora/` only. Add a migration in `medhora/migrations/` for the new profile columns or table, update the worker and the student home, and import the migration in the deploy workflow path if the repo already auto-applies migrations. Tests: the setup endpoint saves and returns the profile and rejects bad role, level, pathway or age; a signed-in user without a profile gets the setup form; the picker sends the exact row id for the saved level and pathway; for every Primary 6 Algebra row the generated question contains x and is algebra. Add a test that every curriculum row with a question template returns a question whose topic matches its topic name where a clear check exists, and list any known gaps in the task report.
+- Done when: new users answer the setup form once and land on the right home, the profile is stored and editable, the practice picker uses level and pathway, Primary 6 Algebra gives algebra questions, tests cover the above, `npm run verify` passes and CI gate is green.
+- Checks: `npm run verify` inside `medhora/`, plus CI gate green.
+
+#### Agent report
+Not started yet.
+
 ### TASK-005 - Admin dashboard and real student data for Medhora
 - Agent: chatgpt
 - Lane: 6, Medhora
 - Branch: gpt/medhora-admin from main
-- Status: open
-- Objective: an admin can open an admin dashboard in the Medhora app and see how the platform is doing, and manage students. Also give the signed-in student home real data: add a worker endpoint `GET /api/me/summary` that returns the signed-in student's own saved data from the shared Turso database: attempts count, correct and wrong counts, distinct topics practised, activity days in the last 7 days, recent attempts (topic, outcome, time, up to 10), accuracy by topic, and last active time. Return an honest empty summary when the student has no attempts yet. The student home in `medhora/src/pages/LandingPage.tsx` must show this real data in its snapshot, recent activity and learning week sections, and keep its empty wording when the summary is empty. This replaces the 'not connected' placeholder text.
+- Status: queued, do not start until Freebuff marks this open
+- Objective: an admin can open an admin dashboard in the Medhora app and see how the platform is doing, and manage students. Also give the signed-in student home real data: add a worker endpoint `GET /api/me/summary` that returns the signed-in student's own saved data from the shared Turso database: attempts count, correct and wrong counts, distinct topics practised, activity days in the last 7 days, recent attempts (topic, outcome, time, up to 10), accuracy by topic, and last active time. Return an honest empty summary when the student has no attempts yet. The student home must show this real data in its snapshot, recent activity and learning week sections, and keep its empty wording when the summary is empty.
 - Scope: `medhora/` only. Use the existing `practice_attempts` table. Never query Turso from the browser. Never invent numbers, names or activity. Add an `admin` role check on the worker and hide the dashboard from non-admins. The dashboard shows real counts from the database: students, attempts, questions answered right or wrong, active days, and coverage of the 288 curriculum objectives. It has a students list with a search box, each student's level and pathway, and one student page showing that student's recent attempts, accuracy by topic and last active time. An admin can open any student's page, including the owner's demo account `somanipoojasg@gmail.com`. Keep it read-only except for one action: changing a student's level or pathway. Clean Medhora style. No fake rows.
 - Done when: admin-only routes return 403 for a normal student, the student home renders real data from `/api/me/summary` and an honest empty state when there is none, the pages render from real data, tests cover the role check, the summary query and the counting queries, and all checks pass.
 - Checks: `npm run verify` inside `medhora/`, plus CI gate green.
+
+#### Agent report
+Not started yet.
