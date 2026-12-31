@@ -159,3 +159,23 @@ Notes on the import:
 - Student and parent dashboards
 - Adaptive practice and progress tracking
 - AI assistance features
+
+## Question generator coverage checks
+
+The deterministic question generator is tested against all 288 imported curriculum
+rows. The generator coverage test creates ten questions for each row and checks
+that every result has a supported format, a non-empty prompt, two to four worked
+steps, a valid self-checking answer, and (for multiple-choice questions) a choice
+list containing the correct answer.
+
+Run the full Medhora checks from this directory:
+
+```bash
+npm ci
+npm run verify
+```
+
+`npm run verify` runs ESLint, TypeScript type-checking, the complete Vitest
+suite (including the 2,880-question curriculum coverage test), and the
+production build. The geometry templates use local arithmetic and fixed
+mathematical rules; they do not call an AI service.
