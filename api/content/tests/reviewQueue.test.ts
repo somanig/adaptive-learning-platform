@@ -11,7 +11,7 @@ import {
   listObjectiveReleaseGatesForActor,
 } from '../reviewQueue';
 import { decideItemReview, submitItemForReview } from '../reviewSignoff';
-import { admin, fixedOptions, reviewer, seedBankItem } from './reviewReleaseFixtures';
+import { fixedOptions, reviewer, seedBankItem, student } from './reviewReleaseFixtures';
 
 test('review queue lists objective questions, answer, dimensions, checks and current sign-off', async () => {
   const store = new MemoryContentStore();
