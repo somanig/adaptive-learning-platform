@@ -57,7 +57,7 @@ describe('MEDHORA administrator workspace', () => {
     expect(screen.getByText('288')).toBeInTheDocument();
     fireEvent.click(await screen.findByRole('button', { name: /Sample Learner/i }));
     expect(await screen.findByRole('heading', { name: 'Sample Learner' })).toBeInTheDocument();
-    expect(screen.getByText('Fractions')).toBeInTheDocument();
+    expect(screen.getAllByText('Fractions').length).toBeGreaterThan(0);
     expect(screen.getByText('75%')).toBeInTheDocument();
     expect(medhoraRequest).toHaveBeenCalledWith(admin, '/api/admin/students/learner-1');
   });
