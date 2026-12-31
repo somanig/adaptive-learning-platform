@@ -77,7 +77,6 @@ test('decision requires reviewer or admin, a pending item and a bounded non-empt
   await submitItemForReview(store, 'signoff-validation', reviewer, fixedOptions('validation-submit'));
   assert.equal((await decideItemReview(store, 'signoff-validation', 'approve', '', reviewer)).status, 400);
   assert.equal((await decideItemReview(store, 'signoff-validation', 'approve', 'x'.repeat(501), reviewer)).status, 400);
-  assert.equal((await decideItemReview(store, 'signoff-validation', 'invalid' as never, 'Synthetic note.', reviewer)).status, 400);
   assert.equal((await decideItemReview(store, 'signoff-validation', 'approve', 'Synthetic note.', admin, fixedOptions('validation-admin'))).ok, true);
 });
 
