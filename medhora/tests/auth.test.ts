@@ -68,7 +68,9 @@ describe('Medhora Worker Firebase authentication', () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ outcome: 'correct', duplicate: false });
     expect(execute).toHaveBeenCalledTimes(2);
-    expect(execute.mock.calls[1]?.[0].args).toContain('firebase-user-123');
+    expect(execute).toHaveBeenNthCalledWith(2, expect.objectContaining({
+      args: expect.arrayContaining(['firebase-user-123']),
+    }));
   });
 
   it('does not accept a caller-supplied development user ID', async () => {
