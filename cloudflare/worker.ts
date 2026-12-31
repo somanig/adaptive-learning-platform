@@ -208,11 +208,11 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           const objective = JSON.parse(r.objective_json);
           return { id: r.id, objectiveId: r.objective_id, title: objective.title, pathway: objective.pathway,
             digest: r.digest, total: r.question_count, released: r.release_digest === r.digest,
-            ...(user.role === 'student' ? { summary: objective.summary, example: objective.workedExample } : {}) };
+            ...(user.role === 'student' || user.role === 'admin' ? { summary: objective.summary, example: objective.workedExample } : {}) };
         }) });
       }
       if (path === '/api/next' && method === 'GET') {
-        if (user.role !== 'student') return fail(403, 'Student access required.');
+        if (user.role !== 'student' && user.role !== 'admin') return fail(403, 'Student access required.');
         const topic = validId(url.searchParams.get('topic'));
         const after = Number(url.searchParams.get('after') ?? -1);
         if (!Number.isSafeInteger(after) || after < -1) return fail(400, 'Invalid cursor.');
@@ -223,7 +223,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         return json(row ? { question: JSON.parse(row.public_json), cursor: row.ordinal } : { question: null });
       }
       if (path === '/api/answers' && method === 'POST') {
-        if (user.role !== 'student') return fail(403, 'Student access required.');
+        if (user.role !== 'student' && user.role !== 'admin') return fail(403, 'Student access required.');
         const consentBlocked = await db.prepare(`SELECT cp.id FROM child_profiles cp
           WHERE cp.learner_uid=? AND cp.deleted_at IS NULL AND NOT EXISTS(
             SELECT 1 FROM consent_records c WHERE c.child_id=cp.id AND c.status='active')`)
@@ -244,7 +244,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         const inserted = await db.prepare(`INSERT INTO attempts(id,uid,question_id,topic_id,outcome,score,request_hash,created_at)
           SELECT ?,?,q.id,q.topic_id,?,?,?,? FROM questions q JOIN topics t ON t.id=q.topic_id
           WHERE q.id=? AND q.digest=? AND q.digest=t.digest AND t.release_digest=t.digest AND t.published_by IS NOT NULL
-          AND q.valid=1 AND q.example=0 AND EXISTS(SELECT 1 FROM users WHERE uid=? AND enabled=1 AND role='student')
+          AND q.valid=1 AND q.example=0 AND EXISTS(SELECT 1 FROM users WHERE uid=? AND enabled=1 AND role IN ('student','admin'))
           ON CONFLICT(id) DO NOTHING RETURNING id`).bind(id,user.uid,result.outcome,result.score,requestHash,now,questionId,row.digest,user.uid)
           .first<{id:string}>();
         if (!inserted) {
