@@ -40,7 +40,7 @@ What the agent did, files changed, check results, anything still open.
 - Status: open
 - Objective: a student can sign in to the Medhora app with Google through Firebase Authentication. The practice endpoints require a signed-in user and stop using the temporary development practice ID.
 - Scope: work inside `medhora/` only. Use the same Firebase project as the pilot. Read the Firebase web config from environment or build config; never commit secrets. Front end: a sign-in screen and sign-out, and the practice page uses the signed-in user's ID instead of the development ID. Worker: verify the Firebase ID token on `GET /api/practice/next` and `POST /api/practice/answer`, and return 401 when it is missing or invalid. You may copy the token-check approach already used in `cloudflare/worker.ts` for the pilot and adapt it. Do not change Firebase console settings, parent sign-up or admin screens. Do not touch files outside `medhora/`.
-- Done when: tests cover a missing token, a bad token and a good token (a stubbed verifier is fine), the building consent of the temporary ID is gone, existing tests pass, and the README lists the environment values needed.
+- Done when: tests cover a missing token, a bad token and a good token (a stubbed verifier is fine), the temporary development ID is gone from the practice flow, existing tests pass, and the README lists the environment values needed.
 - Checks: `npm run verify` inside `medhora/`, plus the repository required check CI gate green on the pull request.
 
 #### Agent report
