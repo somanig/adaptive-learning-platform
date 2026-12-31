@@ -65,7 +65,8 @@ export default function PracticePage() {
   const [auth, setAuth] = useState<Auth | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
-  const [profileReady, setProfileReady] = useState(false);\n  const [profileLoadFailed, setProfileLoadFailed] = useState(false);
+  const [profileReady, setProfileReady] = useState(false);
+  const [profileLoadFailed, setProfileLoadFailed] = useState(false);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [editingProfile, setEditingProfile] = useState(false);
   const [profileForm, setProfileForm] = useState<ProfileForm>(blankForm);
@@ -134,7 +135,8 @@ export default function PracticePage() {
         if (!response.ok) throw new Error(data.error ?? 'Could not load your profile.');
         if (!active) return;
         const saved = data.profile as Profile | null;
-        setProfileLoadFailed(false);\n        setProfile(saved);
+        setProfileLoadFailed(false);
+        setProfile(saved);
         if (saved) {
           setProfileForm({
             persona: saved.persona,
@@ -148,7 +150,10 @@ export default function PracticePage() {
           setProfileForm({ ...blankForm, fullName: user.displayName ?? '' });
         }
       } catch (cause) {
-        if (active) {\n          setProfileLoadFailed(true);\n          setError(cause instanceof Error ? cause.message : 'Could not load your profile.');\n        }
+        if (active) {
+          setProfileLoadFailed(true);
+          setError(cause instanceof Error ? cause.message : 'Could not load your profile.');
+        }
       } finally {
         if (active) setProfileReady(true);
       }
