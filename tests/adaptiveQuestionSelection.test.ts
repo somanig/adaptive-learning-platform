@@ -36,7 +36,7 @@ test('mixed evidence keeps the current difficulty and skips do not count as inco
     { outcome: 'correct', difficulty: 5 },
     { outcome: 'incorrect', difficulty: 5 },
     { outcome: 'correct', difficulty: 4 },
-  ]), 6);
+  ]), 5);
   assert.equal(chooseAdaptiveDifficulty([
     { outcome: 'skipped', difficulty: 8 },
     { outcome: 'skipped', difficulty: 7 },
