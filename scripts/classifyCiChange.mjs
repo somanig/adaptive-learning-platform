@@ -75,7 +75,7 @@ const RISK_FILTERS = [
 
 /**
  * @param {string[]} files
- * @returns {{ tier: 'docs' | 'small' | 'normal' | 'risky', changedFiles: number, reasons: string[] }}
+ * @returns {{ tier: 'docs' | 'small' | 'normal' | 'risky' | 'medhora', changedFiles: number, reasons: string[] }}
  */
 export function classifyChangedFiles(files) {
   const changed = [...new Set(
@@ -97,6 +97,14 @@ export function classifyChangedFiles(files) {
       tier: 'docs',
       changedFiles: changed.length,
       reasons: ['Every changed file is documentation or markdown.'],
+    };
+  }
+
+  if (changed.every((file) => file.startsWith('medhora/') || isDocsOnlyPath(file))) {
+    return {
+      tier: 'medhora',
+      changedFiles: changed.length,
+      reasons: ['Every changed file belongs to Medhora or is documentation.'],
     };
   }
 
@@ -159,6 +167,10 @@ function main() {
       throw new Error('BASE_SHA and HEAD_SHA are required for pull_request events.');
     }
     result = classifyChangedFiles(changedFilesFromGit(base, head));
+  } else if (eventName === 'push' && process.env.BEFORE_SHA && process.env.BEFORE_SHA !== '0000000000000000000000000000000000000000') {
+    const files = execFileSync('git', ['diff', '--name-only', process.env.BEFORE_SHA, 'HEAD'], { encoding: 'utf8' })
+      .split('\n').map((line) => line.trim()).filter(Boolean);
+    result = classifyChangedFiles(files);
   } else {
     result = {
       tier: 'risky',
