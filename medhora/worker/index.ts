@@ -107,7 +107,7 @@ export async function getStudentSummary(db: Db, uid: string) {
       SUM(CASE WHEN outcome = 'incorrect' THEN 1 ELSE 0 END) AS incorrect,
       COUNT(DISTINCT curriculum_id) AS topics
       FROM practice_attempts WHERE uid = ?`, args: [uid] }),
-    db.execute({ sql: `SELECT p.curriculum_id AS curriculumId, COALESCE(c.topic, p.curriculum_id) AS topic,
+    db.execute({ sql: `SELECT p.id AS attemptId, p.curriculum_id AS curriculumId, COALESCE(c.topic, p.curriculum_id) AS topic,
       p.outcome AS outcome, p.created_at AS createdAt
       FROM practice_attempts p LEFT JOIN curriculum c ON c.id = p.curriculum_id
       WHERE p.uid = ? ORDER BY p.created_at DESC, p.id DESC LIMIT 10`, args: [uid] }),
@@ -120,6 +120,7 @@ export async function getStudentSummary(db: Db, uid: string) {
     db.execute({ sql: `SELECT COUNT(DISTINCT CASE WHEN date(created_at) >= date('now','-6 days') THEN date(created_at) END) AS activityDays,
       MAX(created_at) AS lastActive
       FROM practice_attempts WHERE uid = ?`, args: [uid] }),
+    db.execute({ sql: `SELECT DISTINCT date(created_at) AS day FROM practice_attempts\n      WHERE uid = ? AND date(created_at) >= date('now','-6 days') ORDER BY day`, args: [uid] }),
   ]);
   const count = counts.rows[0] ?? {};
   const active = activity.rows[0] ?? {};
@@ -130,7 +131,9 @@ export async function getStudentSummary(db: Db, uid: string) {
     topicsPractised: numberValue(count.topics),
     activityDaysLast7: numberValue(active.activityDays),
     lastActive: nullableString(active.lastActive),
+    activityDatesLast7: activityDates.rows.map((row) => String(row.day)),
     recentAttempts: recent.rows.map((row) => ({
+      attemptId: String(row.attemptId),
       curriculumId: String(row.curriculumId),
       topic: String(row.topic),
       outcome: String(row.outcome),
