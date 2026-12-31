@@ -1,6 +1,6 @@
 # api/adapters
 
-Data adapters that implement module store ports over SQL. This folder holds the shared SQL client and, under `turso/`, the real Turso implementations for the shared, identity and practice modules.
+Data adapters that implement module store ports over SQL. This folder holds the shared SQL client and, under `turso/`, the real Turso implementations for the shared, identity, practice, content, guardian, admin and learning modules. TASK-022 adapters are described in `turso/README.md` and `turso/REPORT.md`.
 
 ## What it owns
 
