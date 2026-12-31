@@ -119,8 +119,8 @@ export async function submitItemForReview(
 }
 
 /**
- * Saves one effective sign-off for the current content pass. The prototype
- * upserts a second decision on the same pass; a content edit creates a new pass.
+ * Saves one effective sign-off for the current content pass. A second individual
+ * decision is refused; the prototype batch path can update an existing rejection.
  */
 export async function decideItemReview(
   store: ContentStore,

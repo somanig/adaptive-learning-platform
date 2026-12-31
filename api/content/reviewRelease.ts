@@ -321,9 +321,12 @@ export async function withdrawObjectives(
     at,
     releases[index].itemIds.length,
     gate.approvedCount,
-    reason,
+    null,
   ));
-  const releaseIds = releases.map((release) => release.id);
+  const allReleaseHistory = await Promise.all(ids.map((objectiveId) => store.listReleases(objectiveId)));
+  const releaseIds = allReleaseHistory.flatMap((history) =>
+    history.filter((release) => release.active).map((release) => release.id),
+  );
   const updatedItems: ContentItem[] = [];
   const events = gates.map((gate, index) =>
     reviewEvent(options, batchId, gate.objectiveId, actor.id, at, releases[index].itemIds.length),
