@@ -44,9 +44,16 @@ What the agent did, files changed, check results, anything still open.
 - Checks: `npm run verify` inside `medhora/`, plus CI gate green.
 
 #### Agent report
-Rechecked the cover and student home against `docs/design/MEDHORA_LOOK.md` and inspected the latest exact-head Cloud CI run. The previous test fix corrected the stale wording assertions, but CI run [#1626](https://github.com/somanig/adaptive-learning-platform/actions/runs/52892892112) then exposed one remaining assertion mismatch: the rendered H1 omits spaces between its three lines because the markup uses explicit line breaks. Updated `medhora/tests/landing.test.tsx` to assert the actual rendered heading text with a regular expression; no tests were removed or weakened. Fix commit: `0efc4f691d7683c57041f0f4d5608fb7210cd4fc`.
+Expanded the signed-in student home into a reference-inspired dashboard structure with truthful unavailable states for learning summary, topic insights, recent activity and weekly history. Added public parent/guardian and educator pathways, clearly labelled as in development. Updated README and added a regression test for the new pathways. No Worker/API, database, authentication or deployment changes.
 
-At the latest check, no pull-request CI run was yet visible for the fix commit, so `npm run verify` and the required CI gate are not confirmed green. The branch is three commits behind `main` and diverged by 17 commits. The existing authenticated home still does not provide the real topic progress, streak, recent activity and weekly learning data described in the design reference. The current Worker has no student-summary/activity endpoint, and this task explicitly prohibits Worker/API changes. The current front end therefore cannot meet the real-data home requirement within scope. PR #174 remains open; no merge or deployment.
+Files changed: `medhora/src/pages/LandingPage.tsx`, `medhora/src/styles/global.css`, `medhora/tests/landing.test.tsx`, `medhora/README.md`.
+
+Checks: Medhora `npm run verify` passed on exact head `9d00410ffd91cd4af4c3de4014fed537ee2006f2` in Cloud CI run [#1636](https://github.com/somanig/adaptive-learning-platform/actions/runs/52895033254): lint, typecheck, 17 tests and production build passed. Repository Normal change checks and required `CI gate` also passed on that exact head. An earlier run exposed an ambiguous text assertion; the test now targets the specific public hero description. No tests were removed or weakened.
+
+Blocked: the current Medhora Worker has no student-summary/history endpoint. The task forbids Worker/API changes, so genuine streak, attempt, topic-progress and activity data cannot be displayed; the home deliberately does not invent them. The branch is four commits behind `main`; PR #174 remains open and unmerged. No rebase, merge or deployment was performed.
+
+Tool coordination: inspected the connected Lovable project read-only as a visual reference; it is a separate app with Supabase and was not edited or connected. Cloudflare inspection covered the existing P6 pilot Worker only; no Cloudflare resources or database were changed. No second database was introduced.
+
 ### TASK-003 - Student sign-in for the Medhora app
 - Agent: chatgpt
 - Lane: 6, Medhora
