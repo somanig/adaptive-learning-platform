@@ -226,7 +226,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         // Keep evidence separate by pedagogical purpose. Skips are deliberately
         // excluded: a pause or skip is not evidence of inability.
         const nextPurpose = await db.prepare(`SELECT q.purpose FROM questions q JOIN topics t ON t.id=q.topic_id
-          WHERE q.topic_id=? AND q.ordinal<>? AND q.digest=t.digest AND t.release_digest=t.digest
+          WHERE q.topic_id=? AND q.ordinal>? AND q.digest=t.digest AND t.release_digest=t.digest
           AND t.published_by IS NOT NULL AND q.valid=1 AND q.example=0
           AND NOT EXISTS(SELECT 1 FROM attempts a WHERE a.uid=? AND a.question_id=q.id)
           ORDER BY q.ordinal LIMIT 1`).bind(topic,after,user.uid).first<{purpose:string}>();
@@ -238,7 +238,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           .bind(user.uid,topic,nextPurpose.purpose).all<{outcome:string;difficulty:number}>();
         const targetDifficulty = chooseAdaptiveDifficulty(history.results);
         const row = await db.prepare(`SELECT q.public_json,q.ordinal FROM questions q JOIN topics t ON t.id=q.topic_id
-          WHERE q.topic_id=? AND q.purpose=? AND q.ordinal<>? AND q.digest=t.digest AND t.release_digest=t.digest
+          WHERE q.topic_id=? AND q.purpose=? AND q.ordinal>? AND q.digest=t.digest AND t.release_digest=t.digest
           AND t.published_by IS NOT NULL AND q.valid=1 AND q.example=0
           AND NOT EXISTS(SELECT 1 FROM attempts a WHERE a.uid=? AND a.question_id=q.id)
           ORDER BY ABS(q.difficulty-?),q.ordinal LIMIT 1`).bind(topic,nextPurpose.purpose,after,user.uid,targetDifficulty)
