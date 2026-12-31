@@ -138,6 +138,7 @@ The required status check on `main` is `CI gate`. It passes only when the requir
 
 - `docs/HANDOVER.md` — full handover guide, including live environment facts, database, deploy, backup and restore, review and release, and the Medhora run and API reference.
 - `docs/OPERATIONS_RUNBOOK.md` — day-to-day operations.
+- `docs/BACKUP_AND_RESTORE.md` — backup and restore drill for the live database.
 - `docs/DEVELOPMENT_PROCESS.md` — CI tiers and checks.
 - `docs/CONTENT_REVIEW_AND_RELEASE.md` — content review and release.
 - `docs/GUARDIAN_CONSENT_EXPORT_DELETION.md` — guardian, consent, export and deletion.

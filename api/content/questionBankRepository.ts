@@ -17,6 +17,7 @@ import {
   getServerStaticFallbackCorpus,
 } from './staticFallback';
 import { toPublicQuestion } from './lib/questionBankValidator';
+import { getCheckSessionItem } from './reviewRelease';
 import {
   DEFAULT_PAGE_LIMIT,
   MAX_PAGE_LIMIT,
@@ -88,6 +89,20 @@ export class QuestionBankRepository {
       return { item: null, source: 'static_fallback' };
     }
     return { item: toPublicQuestion(staticRec), source: 'static_fallback' };
+  }
+
+  /**
+   * Check-session lookup is stricter than the general published-catalog query:
+   * it requires a released ContentItem, a current sign-off and a matching
+   * objective release record. Static fallback is intentionally not eligible.
+   */
+  public async getReleasedCheckSessionQuestion(
+    questionId: string,
+  ): Promise<PublicQuestionRecord | null> {
+    const store = this.resolveStore();
+    if (!store) return null;
+    const result = await getCheckSessionItem(store, questionId);
+    return result.ok ? result.publicRecord ?? null : null;
   }
 
   public async evaluateQuestionSubmission(params: {
