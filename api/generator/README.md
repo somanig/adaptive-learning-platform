@@ -16,7 +16,7 @@ The generator module creates deterministic practice-question drafts from approve
 
 - `GeneratorTemplate` defines an approved template, deterministic generation and answer computation.
 - `GeneratorStore` checks duplicates, saves generated metadata and flags reports.
-- `GeneratorFlagStore` reads global and per-objective switches and allows only an admin to change them.
+- `GeneratorFlagStore` reads global and per-objective switches and allows only an admin to change them. `SharedGeneratorFlagStore` persists these switches through the existing `SharedStore`; `MemoryGeneratorFlagStore` is for isolated tests.
 - `ContentGeneratorStore` adapts the existing `ContentStore` public interface. It writes queue entries as generated content with `in_review` status and stores only seed parameters in the generated-item record.
 
 Both switches default to enabled when no setting exists. A stored false value disables generation. Flag writes require the exact `admin` role; other roles are refused. Storage/read errors are not converted into an enabled state.
