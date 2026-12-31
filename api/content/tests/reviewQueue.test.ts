@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { MemoryContentStore } from '../memory';
-import { evaluateObjectiveReleaseGate, getReviewQueue, listObjectiveReleaseGates } from '../reviewQueue';
+import {
+  evaluateObjectiveReleaseGate,
+  getObjectiveReleaseAuditForActor,
+  getObjectiveReviewEventsForActor,
+  getReviewQueue,
+  getReviewQueueForActor,
+  listObjectiveReleaseGates,
+  listObjectiveReleaseGatesForActor,
+} from '../reviewQueue';
 import { decideItemReview, submitItemForReview } from '../reviewSignoff';
 import { admin, fixedOptions, reviewer, seedBankItem } from './reviewReleaseFixtures';
 
@@ -178,4 +186,18 @@ test('objective release-gates listing returns stable objective summaries', async
 test('review queue returns null for an objective with no stored items', async () => {
   const store = new MemoryContentStore();
   assert.equal(await getReviewQueue(store, 'not-present'), null);
+});
+
+
+test('review queue and reporting queries enforce reviewer/admin actor roles', async () => {
+  const store = new MemoryContentStore();
+  await seedBankItem(store, 'query-actor-item', 'query-actor-objective');
+  assert.equal((await getReviewQueueForActor(store, 'query-actor-objective', student)).status, 403);
+  assert.equal((await getReviewQueueForActor(store, 'query-actor-objective', reviewer)).status, 200);
+  assert.equal((await getReviewQueueForActor(store, 'missing-objective', reviewer)).status, 404);
+  assert.equal((await getReviewQueueForActor(store, 'query-actor-objective', { id: 'bad actor', role: 'reviewer' })).status, 400);
+  assert.equal((await listObjectiveReleaseGatesForActor(store, student)).status, 403);
+  assert.equal((await listObjectiveReleaseGatesForActor(store, reviewer)).status, 200);
+  assert.equal((await getObjectiveReleaseAuditForActor(store, 'query-actor-objective', student)).status, 403);
+  assert.equal((await getObjectiveReviewEventsForActor(store, 'query-actor-objective', reviewer)).status, 200);
 });
