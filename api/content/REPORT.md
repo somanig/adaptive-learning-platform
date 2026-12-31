@@ -201,3 +201,22 @@ The current GitHub pull-request diff reports 3,000 additions and 12 deletions. T
 - The production check-session route must call `QuestionBankRepository.getReleasedCheckSessionQuestion` (or the equivalent released-only port function) rather than the general published-catalog query.
 - Apply `0002`/ `0003` only through the controlled migration path after the required backup. Neither migration was run.
 - The existing risky-tier CI path does not execute `test:unit` or `test:content`; running those commands or adding a workflow step is still required for runtime verification. No workflow change was made because the task scope was limited to `api/content/`; no merge or deployment was performed.
+
+## TASK-027 follow-up — repeat-release identity and deterministic audit ordering
+
+**Status:** Code correction pushed to the existing PR branch; CI gate pending on the updated head. The earlier CI result above predates this follow-up and does not verify this correction.
+
+- `api/content/reviewRelease.ts`: `releaseObjective` now selects the newest release by descending timestamp and then descending release ID. With equal timestamps, a second successful release returns its own distinct release record rather than the first record.
+- `api/content/memory.ts`: release history and release-audit history are sorted by ascending timestamp, then ascending record ID. Equal-time audit records therefore have a deterministic order.
+- Tests were not edited or weakened. The existing repeat-release and audit-order tests remain unchanged.
+- No new package or migration was added. No merge or deployment was performed.
+
+| File | Change | Purpose | Lines now | Tests covering it |
+|---|---|---|---:|---|
+| `api/content/reviewRelease.ts` | changed | Return the latest distinct release record on repeat release | 425 | `api/content/tests/releaseFlow.test.ts` |
+| `api/content/memory.ts` | changed | Stable timestamp/ID ordering for release and audit history | 150 | `api/content/tests/reviewStore.test.ts` |
+| `api/content/tests/releaseFlow.test.ts` | unchanged | Existing repeat-release regression assertion | 243 | Self |
+| `api/content/tests/reviewStore.test.ts` | unchanged | Existing equal-time audit ordering assertion | 144 | Self |
+| `api/content/REPORT.md` | changed | Record this follow-up and supersede stale CI status | 228 | Documentation review |
+
+**Checks:** Source-level patch and diff scope inspected through GitHub. Local runtime tests were not run because this task is being performed through the GitHub connection without a terminal. Awaiting the current-head `CI gate`; no test result is claimed until that gate completes. No new dependencies.
