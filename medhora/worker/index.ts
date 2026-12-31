@@ -60,9 +60,10 @@ export async function verifyFirebaseToken(token: string, project: string): Promi
 async function authenticatedUid(request: Request, env: Env, verify: Verify): Promise<string | null> {
   if (!env.FIREBASE_PROJECT_ID) return null;
   const match = request.headers.get('Authorization')?.match(/^Bearer ([^\s]+)$/);
-  if (!match) return null;
+  const token = match?.[1];
+  if (!token) return null;
   try {
-    return await verify(match[1], env.FIREBASE_PROJECT_ID);
+    return await verify(token, env.FIREBASE_PROJECT_ID);
   } catch {
     return null;
   }
