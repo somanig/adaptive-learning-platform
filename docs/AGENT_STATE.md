@@ -39,4 +39,3 @@ Updated: 2026-12-31 11:55 SGT (Freebuff)
 
 | Lane | Function | Lead agent | Status | Branch |
 | --- | --- | --- | --- | --- |
-| 6 | Medhora | ChatGPT | in progress | `gpt/medhora-cover-v2` |
