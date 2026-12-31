@@ -1,3 +1,10 @@
+## 2026-12-31 - ChatGPT - TASK-004 verification review
+
+- What: reviewed the existing MEDHORA cover/home implementation against `docs/design/MEDHORA_LOOK.md` and the task's real-data/no-Worker-change constraints. The public cover is rebuilt; the authenticated home uses Firebase identity and a truthful empty state rather than invented learner metrics.
+- Branch / PR: `gpt/medhora-cover`, [PR #174](https://github.com/somanig/adaptive-learning-platform/pull/174), head `eec37d960fb5c1732a9db692c14913a249cad7cd`.
+- Checks: Cloud CI run [#1617](https://github.com/somanig/adaptive-learning-platform/actions/runs/52889722822) passed normal-change checks and the required CI gate. It did not run `medhora/npm run verify`. PR #175 adds a Medhora CI job but is separate and unmerged, so it is not evidence for PR #174.
+- Open: `cd medhora && npm install && npm run verify` remains unverified. The home cannot show real progress/activity metrics without a student-summary API, which this task explicitly forbids changing. TASK-004 marked blocked pending verification and resolution of this scope constraint. No merge or deployment.
+
 ## 2026-12-31 - ChatGPT - TASK-004 / MEDHORA cover and home
 
 - What: rebuilt the MEDHORA public cover and authenticated student home in a light lavender/white style, with responsive navigation, multi-subject and Primary-to-Secondary positioning, learning approach, FAQ and clear sign-in actions. Mathematics is clearly described as the first available learning experience; Science, English and Secondary pathways are future expansion areas. The signed-in home uses the real Firebase account identity and honest empty states rather than invented progress, scores, activity, testimonials or AI tutor claims.
