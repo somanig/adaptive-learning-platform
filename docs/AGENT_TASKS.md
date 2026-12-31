@@ -6,9 +6,9 @@ This file is the one place where tasks for other agents are set. Freebuff owns i
 
 - Freebuff writes the tasks, checks finished work against them, fixes or merges it, and then writes the next task.
 - Other agents (ChatGPT, Claude, Gemini and others later) take their next task from here. They do not create, change, reprioritise or reopen tasks, and they do not propose what should be done next.
-- There are three workers now: gpt1 (ChatGPT), CL1 (Claude) and GEM1 (Gemini). A task whose Agent line names `chatgpt` is for gpt1 and follows `docs/gpt1/PROTOCOL.md`. One that names `claude` is for CL1 and follows `docs/cl1/PROTOCOL.md`. One that names `gemini` is for GEM1 and follows `docs/gem1/PROTOCOL.md`. Each writes its report in its own folder: `docs/gpt1/REPORT.md`, `docs/cl1/REPORT.md` or `docs/gem1/REPORT.md`. A task whose Agent line says `to be named by Gopal` is for whoever Gopal gives it to; that person follows the same rules and writes a report in a file named in the task.
+- There are three workers now: gpt1 (ChatGPT), CL1 (Claude) and GEM1 (Gemini). A task whose Agent line names `chatgpt` is for gpt1 and follows `docs/gpt1/PROTOCOL.md`. One that names `claude` is for CL1 and follows `docs/cl1/PROTOCOL.md`. One that names `gemini` is for GEM1 and follows `docs/gem1/PROTOCOL.md`. Each writes its report in its own folder: `docs/gpt1/REPORT.md`, `docs/cl1/REPORT.md` or `docs/gem1/REPORT.md`. A task whose Agent line says `freebuff` is done by Freebuff directly. A task whose Agent line says `to be named by Gopal` is for whoever Gopal gives it to.
 - Other agents only edit the task assigned to them: the Status line and the Agent report section inside that task block. Nothing else in this file.
-- Agents may work on several tasks in parallel, each on its own branch `agent/<name>/task-NNN`. Freebuff never opens two tasks that change the same file at the same time.
+- Freebuff never opens two tasks that change the same file at the same time. Agents may work on several tasks in parallel, each on its own branch `agent/<name>/task-NNN`.
 - Every task names the section of `docs/ARCHITECTURE.md` it carries out.
 - Every task follows `docs/CODING_RULES.md`: one job per file, aim for 500 lines or fewer per file with 1200 as the limit, real tests, no padding.
 - When an agent finishes, it sets Status to review, fills in the Agent report, and stops. It waits for Freebuff.
@@ -19,7 +19,7 @@ This file is the one place where tasks for other agents are set. Freebuff owns i
 
 ```
 ### TASK-000 - short title
-- Agent: chatgpt | claude | gemini | to be named by Gopal
+- Agent: chatgpt | claude | gemini | freebuff | to be named by Gopal
 - Lane: lane number and name
 - Branch: branch the agent must work on
 - Status: open | in progress | review | done | blocked | queued
@@ -35,10 +35,10 @@ What the agent did, files changed, check results, anything still open.
 ## Active tasks
 
 ### TASK-015 - Port shared platform services into api/shared: audit log, feature flags, limits and checks
-- Agent: to be named by Gopal
+- Agent: freebuff (in progress)
 - Lane: 8, Shared platform
-- Branch: `agent/<name>/task-015-shared-services` from main
-- Status: open
+- Branch: `agent/freebuff/task-015-shared-services` from main
+- Status: in progress
 - Objective: rate limiting, the audit log, feature flags, structured errors and input checks now live in a new folder `api/shared/` as plain TypeScript with its tests passing. The AI tutor flags are off by default. Carries out `docs/ARCHITECTURE.md` section 4.1 (the shared row), section 5.5, and Phase 1, and part of Phase 2.
 - Scope: create the new folder `api/shared/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not touch `medhora/`, `api/learning/`, `api/content/`, `src/`, `server/`, `cloudflare/` or the existing tests.
 - What to port: find the existing rate limit, audit log, feature flag, monitoring and input check code in `cloudflare/` and `server/` (for example `server/middleware/` and `server/lib/`) and port the real logic into `api/shared/` as small files: a rate limiter, an audit log writer, feature flags (off by default), structured errors, request validation helpers and a small monitoring hook. Keep the behaviour the same where it still fits. Copy the real tests that cover them. Do not write a slim new version from memory.
@@ -54,13 +54,13 @@ What the agent did, files changed, check results, anything still open.
 - Checks: the new tests pass locally and in CI, and the CI gate is green on the pull request. Do not deploy.
 
 #### Agent report
-(empty)
+Assigned to Freebuff on Gopal's instruction on 2026-12-31.
 
 ### TASK-014 - Port the curriculum and question bank into api/content with a store interface
-- Agent: to be named by Gopal
+- Agent: freebuff (in progress)
 - Lane: 7, Content
-- Branch: `agent/<name>/task-014-content-module` from main
-- Status: open
+- Branch: `agent/freebuff/task-014-content-module` from main
+- Status: in progress
 - Objective: the curriculum and question bank code now lives in a new folder `api/content/` as plain TypeScript with its tests passing. It has one store interface and no Firestore or Gemini imports. Carries out `docs/ARCHITECTURE.md` sections 5.2 and 7, and Phase 4, step 1.
 - Scope: create the new folder `api/content/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not touch `medhora/`, `api/learning/`, `src/`, `server/`, `cloudflare/` or the existing tests.
 - What to port: `src/data/curriculum.ts`, `src/data/curriculumCatalog.ts`, `src/data/generatedP6Objectives.ts`, the question types in `src/types/questionBank.ts`, `src/lib/questionBankPolicy.ts`, `server/lib/questionBankStaticFallback.ts`, `server/lib/questionBankRepository.ts` and any non-UI module they need. Copy the real logic and the real tests.
@@ -73,7 +73,7 @@ What the agent did, files changed, check results, anything still open.
 - Checks: the new tests pass locally and in CI, and the CI gate is green on the pull request. Do not deploy.
 
 #### Agent report
-(empty)
+Assigned to Freebuff on Gopal's instruction on 2026-12-31.
 
 ### TASK-013 - Port the adaptive learning engine into api/learning with its tests
 - Agent: freebuff (in progress)
