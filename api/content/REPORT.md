@@ -163,7 +163,7 @@ The older three-dimension `/api/review` route family was reviewed separately. It
 | `api/content/memory.ts` | changed | 151 | Memory implementation of unique pass sign-off, event/audit lists and batch commits; store tests |
 | `api/content/reviewChecks.ts` | added | 227 | Prototype checks, stable content hashing and review-pass matching; reviewChecks tests |
 | `api/content/reviewQueue.ts` | added | 406 | Objective queue, summaries, release gate and gate listing; reviewQueue/release tests |
-| `api/content/reviewSignoff.ts` | added | 288 | Actor checks, submit, individual sign-off and batch sign-off; reviewSignoff tests |
+| `api/content/reviewSignoff.ts` | added | 289 | Actor checks, submit, individual sign-off and batch sign-off; reviewSignoff tests |
 | `api/content/reviewRelease.ts` | changed | 423 | Atomic release/withdrawal, audit records and released-only check delivery; releaseFlow/checkSession tests |
 | `api/content/questionBankRepository.ts` | changed | 325 | Released-only check-session repository entry point; checkSession tests |
 | `api/content/migrations/0002_content_review_release.sql` | added | 5 | Retained add-only unique review index; not executed |
@@ -171,14 +171,14 @@ The older three-dimension `/api/review` route family was reviewed separately. It
 | `api/content/tests/reviewReleaseFixtures.ts` | added | 115 | Shared synthetic bank fixtures and deterministic clocks/IDs |
 | `api/content/tests/reviewChecks.test.ts` | added | 181 | All check types, missing records, hash changes and review-pass history |
 | `api/content/tests/reviewQueue.test.ts` | added | 204 | Queue details, summary, objective scoping, stale/missing/rejected gates and listing |
-| `api/content/tests/reviewSignoff.test.ts` | added | 263 | Reviewer/admin roles, wrong state, note/hash validation, duplicate decision, batch sign-off and privacy |
+| `api/content/tests/reviewSignoff.test.ts` | added | 265 | Reviewer/admin roles, wrong state, note/hash validation, duplicate decision, batch sign-off and privacy |
 | `api/content/tests/releaseFlow.test.ts` | added | 243 | Missing approval, no releasable items, actor checks, atomic/repeat release, audit and withdrawal |
 | `api/content/tests/checkSession.test.ts` | added | 175 | Draft/retired/generated/unreleased refusal, released delivery, stale content and repository lookup |
 | `api/content/tests/reviewStore.test.ts` | added | 144 | Unique pass, upsert, audit listing, clone isolation and atomic store commits |
 | `api/content/tests/contentStore.test.ts` | changed | 99 | Updated store contract fixtures and existing question-bank interface tests |
-| **Total current lines across changed files** |  | **3769** | **19 changed paths; no file exceeds 500 lines** |
+| **Total current lines across changed files** |  | **3772** | **19 changed paths; no file exceeds 500 lines** |
 
-The current GitHub pull-request diff reports 2,997 additions and 2 deletions. The file-table total counts complete current file lengths, including pre-existing lines in changed files.
+The current GitHub pull-request diff reports 3,000 additions and 2 deletions. The file-table total counts complete current file lengths, including pre-existing lines in changed files.
 
 ## Checks
 
