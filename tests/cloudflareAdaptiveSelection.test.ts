@@ -91,6 +91,11 @@ test('P6 pilot chooses the nearest unattempted difficulty from scored learner ev
     }
 
     assert.equal((await next('topic-up', 's1', 3)).question?.questionId, 'topic-up-high');
+    const unansweredNext = await worker.fetch(new Request(
+      'https://pilot.test/api/next?topic=topic-up&after=7',
+      { headers: { Authorization: 'Bearer s1' } },
+    ), env);
+    assert.equal(unansweredNext.status, 409);
     assert.equal((await next('topic-down', 's2', 3)).question?.questionId, 'topic-down-low');
     // Skips are not incorrect evidence: with no scored responses the target remains at level 1.
     assert.equal((await next('topic-skip', 's3', 2)).question?.questionId, 'topic-skip-floor');
