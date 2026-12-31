@@ -400,6 +400,23 @@ export async function getCheckSessionItem(
 }
 
 
-export { getReviewQueue, evaluateObjectiveReleaseGate, listObjectiveReleaseGates } from './reviewQueue';
+export {
+  getReviewQueue,
+  evaluateObjectiveReleaseGate,
+  listObjectiveReleaseGates,
+  getReviewQueueForActor,
+  getObjectiveReleaseGateForActor,
+  listObjectiveReleaseGatesForActor,
+  getObjectiveReleaseAudit,
+  getObjectiveReviewEvents,
+  getObjectiveReleaseAuditForActor,
+  getObjectiveReviewEventsForActor,
+} from './reviewQueue';
 export { submitItemForReview, decideItemReview, signOffPassingItems } from './reviewSignoff';
-export type { ReviewActor, ReviewReleaseOptions, ReviewResult, BatchSignoffResult } from './reviewSignoff';
+export type {
+  ReviewActor,
+  ReviewReleaseOptions,
+  ReviewResult,
+  BatchSignoffResult,
+  ContentActorRole,
+} from './reviewSignoff';
