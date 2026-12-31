@@ -68,8 +68,9 @@ export function StudentHome({ user }: { user: User }) {
           <div className="student-summary-grid">
             <article><span className="summary-icon lilac">✦</span><strong>{summary ? summary.attempts : '—'}</strong><span>Practice attempts</span><small>All saved attempts</small></article>
             <article><span className="summary-icon mint">✓</span><strong>{summary ? summary.correct : '—'}</strong><span>Correct answers</span><small>Recorded as correct</small></article>
-            <article><span className="summary-icon peach">◈</span><strong>{summary ? summary.topicsPractised : '—'}</strong><span>Topics explored</span><small>Distinct curriculum topics</small></article>
-            <article><span className="summary-icon sky">↗</span><strong>{summary ? summary.activityDaysLast7 : '—'}</strong><span>Active days</span><small>In the last seven days</small></article>
+            <article><span className="summary-icon peach">↗</span><strong>{summary ? summary.incorrect : '—'}</strong><span>Incorrect answers</span><small>Questions to revisit</small></article>
+            <article><span className="summary-icon sky">◈</span><strong>{summary ? summary.topicsPractised : '—'}</strong><span>Topics explored</span><small>Distinct curriculum topics</small></article>
+            <article><span className="summary-icon lilac">◷</span><strong>{summary ? summary.activityDaysLast7 : '—'}</strong><span>Active days</span><small>In the last seven days</small></article>
           </div>
         </section>
         <section className="student-next-card">
