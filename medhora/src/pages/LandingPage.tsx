@@ -242,7 +242,7 @@ export default function LandingPage() {
         <section className="nova-section faq-section" id="faq">
           <div className="container faq-container">
             <div className="nova-section-heading centered-heading"><p className="eyebrow">GOOD TO KNOW</p><h2>Questions, <span>answered.</span></h2><p>Useful details before you begin the free pilot.</p></div>
-            <div className="faq-list">{faqs.map((faq, index) => <article id={index === 4 ? "data-and-privacy" : undefined} className={`faq-item ${openFaq === index ? 'is-open' : ''}`} key={faq.q}><button type="button" className="faq-question" aria-expanded={openFaq === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpenFaq(openFaq === index ? null : index)}>{faq.q}<span aria-hidden="true">+</span></button><div className="faq-answer-wrap" id={`faq-answer-${index}`}><p className="faq-answer">{faq.a}</p></div></article>)}</div>
+            <div className="faq-list">{faqs.map((faq, index) => <article id={index === 4 ? "data-and-privacy" : undefined} className={`faq-item ${openFaq === index ? 'is-open' : ''}`} key={faq.q}><button type="button" className="faq-question" aria-expanded={openFaq === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpenFaq(openFaq === index ? null : index)}>{faq.q}<span aria-hidden="true">+</span></button><div className="faq-answer-wrap" id={`faq-answer-${index}`} aria-hidden={openFaq !== index}><p className="faq-answer">{faq.a}</p></div></article>)}</div>
           </div>
         </section>
 
