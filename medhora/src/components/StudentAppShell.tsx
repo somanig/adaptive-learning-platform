@@ -88,7 +88,6 @@ export default function StudentAppShell(props: Props) {
   const [updatesOpen, setUpdatesOpen] = useState(false);
   const [pointsOpen, setPointsOpen] = useState(false);
   const [streakOpen, setStreakOpen] = useState(false);
-  const [toast, setToast] = useState('');
   const [strand, setStrand] = useState('All strands');
 
   const groupedTopics = useMemo(() => {
@@ -102,7 +101,6 @@ export default function StudentAppShell(props: Props) {
   const levelLabel = `Primary ${profile.primaryLevel}`;
   const closeDrawer = () => setDrawerOpen(false);
   const navigate = (name: string) => { setView(name); closeDrawer(); setMenuOpen(false); };
-  const announce = (message: string) => { setToast(message); window.setTimeout(() => setToast(''), 3000); };
 
   function chooseTopic(topic: string) {
     onTopicChange(topic);
@@ -319,7 +317,6 @@ export default function StudentAppShell(props: Props) {
         <section className="mh-modal" role="dialog" aria-modal="true" aria-labelledby="mh-donate-title"><p className="mh-eyebrow">KEEP LEARNING OPEN</p><h2 id="mh-donate-title">Support Medhora</h2><p>Donations are voluntary. Learning on Medhora stays free.</p><div className="mh-disabled-donation">Public PayNow donations are disabled pending verification.</div><button className="mh-button-primary" onClick={() => setDonateOpen(false)}>Return to Medhora</button></section>
       </div>}
 
-      {toast && <div className="mh-toast" role="status">{toast}</div>}
     </div>
   );
 }
