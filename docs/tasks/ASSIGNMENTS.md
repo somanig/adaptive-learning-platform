@@ -28,16 +28,16 @@ These four need no other task.
 1. TASK-025 curriculum tables and load the 288 objectives: done, merged.
 2. TASK-026 merge old practice tables and role names: done, merged.
 3. TASK-044 refresh handover docs: done, merged.
-4. TASK-045 child-safety and privacy review. Ready now.
+4. TASK-045 child-safety and privacy review: done, merged.
+5. TASK-022 Turso adapters for content, guardian, admin and learning. Ready now: needs TASK-013, TASK-014, TASK-018, TASK-019 and TASK-021, all merged.
+6. TASK-030 connect the learning engine to practice and checks. Ready now: needs TASK-013, TASK-014, TASK-016 and TASK-027, all merged.
 
 ## Room 2
 
 ### Freebuff
-1. TASK-030 connect the learning engine to practice and checks. Needs TASK-013 and TASK-027.
-2. TASK-037 mastery and come-back prompts. Needs TASK-030.
-3. TASK-022 Turso adapters for content, guardian, admin and learning. Needs TASK-013, TASK-019 and TASK-021.
-4. TASK-048 question bank queries at one million rows. Needs TASK-021 and TASK-022.
-5. TASK-043 retire the pilot Worker and prototype folders. Needs TASK-032, TASK-034 and TASK-035. Last task of the set.
+1. TASK-037 mastery and come-back prompts. Needs TASK-030 (now the second coder's task).
+2. TASK-048 question bank queries at one million rows. Needs TASK-022 (now the second coder's task).
+3. TASK-043 retire the pilot Worker and prototype folders. Needs TASK-032, TASK-034 and TASK-035. Last task of the set.
 
 ### pilot lead
 1. TASK-020 tutor: finish the rebase on PR #234. Ready now.
