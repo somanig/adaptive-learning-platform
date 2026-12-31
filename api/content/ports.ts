@@ -67,6 +67,8 @@ export type ReleaseAuditAction = 'release' | 'withdraw';
 
 export interface ContentReleaseAudit {
   id: string;
+  /** Monotonic store-assigned order for committed audit writes. */
+  writeSequence?: number;
   batchId: string;
   action: ReleaseAuditAction;
   objectiveId: string;
@@ -79,6 +81,8 @@ export interface ContentReleaseAudit {
 
 export interface ContentRelease {
   id: string;
+  /** Monotonic store-assigned order for committed release writes. */
+  writeSequence?: number;
   objectiveId: string | null;
   itemIds: readonly string[];
   itemContentHashes: Readonly<Record<string, string>>;
