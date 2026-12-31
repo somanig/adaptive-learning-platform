@@ -34,6 +34,29 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
+### TASK-018 - Port guardian links, consent, export and delete into api/guardian with a store interface
+- Agent: to be named by Gopal
+- Lane: 11, Guardian
+- Branch: `agent/<name>/task-018-guardian-module` from main
+- Status: open
+- Objective: parent-child links, consent records, data export and data deletion now live in a new folder `api/guardian/` as plain TypeScript with its tests passing. It has one store interface and no Firestore or Gemini imports. Carries out `docs/ARCHITECTURE.md` section 4.1 (the guardian row), section 5.3 and Phase 5.
+- Scope: create the new folder `api/guardian/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not touch `medhora/`, `api/identity/`, `api/learning/`, `api/content/`, `api/practice/`, `api/shared/`, `src/`, `server/`, `cloudflare/` or the existing tests.
+- What to port: read the real guardian code added by TASK-012 and the pilot's guardian code: `medhora/worker/guardian.ts`, the guardian routes in `medhora/worker/index.ts`, the guardian tables in `medhora/migrations/0006_guardian.sql`, `cloudflare/database.ts` and `cloudflare/worker.ts` (guardian link, consent and deletion), and the guardian assertions in `medhora/tests/guardian-worker.test.ts`. Copy that logic into `api/guardian/` as small files: link a guardian to a child by a short code, list linked children, grant or withdraw consent for a scope, check whether consent is active, build the export for a child, and delete a child's records while keeping one audit line with no child data. Copy the real tests that cover them. Do not write a slim new version from memory.
+- Store interface: define `GuardianStore` in `api/guardian/ports.ts` with read and write methods for guardian links, consents and data requests. Add an in-memory version in `api/guardian/memory.ts` for tests. Keep audit writes behind a small interface so the module does not import `api/shared/` directly.
+- Roles and rules: a guardian reads and changes only children with an active link whose guardian id matches the caller. A student without a link and active consent is blocked from practice. Only the practice or all consent scope lets a child practise. Withdrawing consent blocks practice again. Deletion removes the child's profile, attempts and linked records and marks the request done. An unknown scope is refused.
+- Schema: add one add-only SQL file `api/guardian/migrations/0001_guardian.sql` with the tables from section 5.3 that this module owns: `guardian_links`, `consents` and `data_requests`, using the names and columns listed there. Do not duplicate the `profiles` or `guardian_links` tables from `api/identity/`; note the overlap in the report. Do not run the migration anywhere.
+- Privacy: consent withdrawal and deletion keep an audit line without child data. Never put real names, emails, ages or learner data in tests or in git. Use made-up sample ids only.
+- Tests: port the existing guardian tests and add tests for the new interfaces. Cover: the full journey from link to consent to export to withdrawal to delete; a wrong guardian is refused; a child is blocked without active consent and allowed with it; an unknown scope is refused; export returns only the child's linked records; deletion removes them and leaves an audit line with no child data. All of them must pass.
+- CI: make the new tests run in CI. Add a script `test:guardian` in the root `package.json` and chain it into the existing unit test command that CI runs. You may edit the root `package.json` scripts and the CI workflow for this, and nothing else outside `api/guardian/`. If `package.json` has a merge conflict, rebase on main and keep all new scripts.
+- README: add `api/guardian/README.md` that says what the module owns, the `GuardianStore` interface, the consent and deletion rules, and how to run its tests.
+- Size: this is a large task. Expect at least about 2000 lines of code, tests and docs across many small files, and aim to stay under 3000.
+- Coding rules: follow `docs/CODING_RULES.md`. One job per file. Aim for 500 lines or fewer per file, 1200 is the limit. Keep tests in their own files today. Do not pad or repeat code to reach the size.
+- Done when: `api/guardian/` holds the ported guardian logic with the `GuardianStore` interface, the ported tests pass in the CI run on the pull request, no Firestore or Gemini import remains in `api/guardian/`, the migration file and the README are there, the existing checks still pass, and the CI gate is green.
+- Checks: the new tests pass locally and in CI, and the CI gate is green on the pull request. Do not deploy.
+
+#### Agent report
+(empty)
+
 ### TASK-017 - Port sign-in checks and roles into api/identity with a store interface
 - Agent: to be named by Gopal
 - Lane: 10, Identity
