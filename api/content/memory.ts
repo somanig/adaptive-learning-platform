@@ -119,6 +119,7 @@ export class MemoryContentStore extends InMemoryQuestionBankStore implements Con
     releaseIds: readonly string[],
     audits: readonly ContentReleaseAudit[],
     updatedItems: readonly ContentItem[],
+    events: readonly ReviewEvent[],
   ): Promise<void> {
     for (const releaseId of releaseIds) {
       const release = this.releases.get(releaseId);
@@ -126,6 +127,7 @@ export class MemoryContentStore extends InMemoryQuestionBankStore implements Con
     }
     for (const item of updatedItems) this.items.set(item.id, clone(item));
     for (const audit of audits) this.releaseAudits.push(clone(audit));
+    for (const event of events) this.reviewEvents.push(clone(event));
   }
 
   public async getGeneratedItem(id: string): Promise<GeneratedItem | null> {

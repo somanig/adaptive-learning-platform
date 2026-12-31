@@ -1,24 +1,27 @@
 import type {
-  ContentItem,
   ContentRelease,
+  ContentReleaseAudit,
   ContentStore,
-  ItemReview,
-  ReviewDecision,
+  ReviewEvent,
 } from './ports';
+import type { PublicQuestionRecord } from './types/questionBank';
+import { isQuestionEligibleForStudentDelivery } from './lib/questionBankPolicy';
+import { getReviewQueue, evaluateObjectiveReleaseGate } from './reviewQueue';
+import type { ReviewActor, ReviewReleaseOptions } from './reviewSignoff';
 
-export type ContentActorRole = 'student' | 'guardian' | 'reviewer' | 'admin';
-
-export interface ContentActor {
-  id: string;
-  role: ContentActorRole;
+export interface RefusedObjective {
+  objectiveId: string;
+  reasons: string[];
 }
 
-export interface ReviewResult {
+export interface BatchReleaseResult {
   ok: boolean;
   status: 200 | 400 | 403 | 404 | 409;
+  batchId: string | null;
+  released: string[];
+  withdrawn: string[];
+  refused: RefusedObjective[];
   error?: string;
-  item?: ContentItem;
-  review?: ItemReview;
 }
 
 export interface ReleaseResult {
@@ -31,198 +34,364 @@ export interface ReleaseResult {
 export interface CheckSessionResult {
   ok: boolean;
   status: 200 | 404 | 409;
-  item?: ContentItem;
+  item?: Awaited<ReturnType<ContentStore['getItem']>> extends infer T ? Exclude<T, null> : never;
+  publicRecord?: PublicQuestionRecord;
   error?: string;
 }
 
-export interface ReviewQueueEntry {
-  item: ContentItem;
-  reviews: readonly ItemReview[];
+const idPattern = /^[A-Za-z0-9_-]{1,128}$/;
+
+function validId(value: string): boolean {
+  return typeof value === 'string' && idPattern.test(value);
 }
 
-export interface ReviewReleaseOptions {
-  now?: () => Date;
-  createId?: () => string;
+function isAdmin(actor: ReviewActor): boolean {
+  return actor.role === 'admin';
 }
 
-function timestamp(options: ReviewReleaseOptions): string {
+function nowIso(options: ReviewReleaseOptions): string {
   const value = (options.now ?? (() => new Date()))();
   if (!Number.isFinite(value.getTime())) throw new Error('Invalid clock value.');
   return value.toISOString();
 }
 
-function identifier(options: ReviewReleaseOptions): string {
+function newId(options: ReviewReleaseOptions): string {
   const value = (options.createId ?? (() => crypto.randomUUID()))();
-  if (!value.trim()) throw new Error('Generated identifier must not be empty.');
+  if (!validId(value)) throw new Error('Generated identifier is invalid.');
   return value;
 }
 
-function validId(value: string): boolean {
-  return typeof value === 'string' && value.trim().length > 0 && value.length <= 160;
+function refused(
+  objectiveId: string,
+  reasons: string[],
+): RefusedObjective {
+  return { objectiveId, reasons };
 }
 
-function isReviewer(actor: ContentActor): boolean {
-  return actor.role === 'reviewer';
-}
-
-function isReleaseActor(actor: ContentActor): boolean {
-  return actor.role === 'admin';
-}
-
-function uniqueSorted(items: readonly ContentItem[]): ContentItem[] {
-  return [...items].sort((left, right) => left.id.localeCompare(right.id));
-}
-
-/** Moves a draft item into the review queue. Only a reviewer may submit an item. */
-export async function submitItemForReview(
-  store: ContentStore,
-  itemId: string,
-  actor: ContentActor,
-): Promise<ReviewResult> {
-  if (!validId(itemId) || !validId(actor.id)) {
-    return { ok: false, status: 400, error: 'A valid item and actor are required.' };
-  }
-  if (!isReviewer(actor)) {
-    return { ok: false, status: 403, error: 'Reviewer access required.' };
-  }
-  const item = await store.getItem(itemId);
-  if (!item) return { ok: false, status: 404, error: 'Content item not found.' };
-  if (item.source !== 'bank') {
-    return { ok: false, status: 409, error: 'Only bank items can enter the review queue.' };
-  }
-  if (item.status !== 'draft') {
-    return { ok: false, status: 409, error: 'Only draft items can be submitted for review.' };
-  }
-  const updated: ContentItem = { ...item, status: 'in_review' };
-  await store.putItem(updated);
-  return { ok: true, status: 200, item: updated };
-}
-
-/** Saves one immutable reviewer decision for an item. A second sign-off is refused. */
-export async function decideItemReview(
-  store: ContentStore,
-  itemId: string,
-  decision: ReviewDecision,
-  notes: string,
-  actor: ContentActor,
-  options: ReviewReleaseOptions = {},
-): Promise<ReviewResult> {
-  if (!validId(itemId) || !validId(actor.id)) {
-    return { ok: false, status: 400, error: 'A valid item and actor are required.' };
-  }
-  if (!isReviewer(actor)) {
-    return { ok: false, status: 403, error: 'Reviewer access required.' };
-  }
-  if (!['approve', 'reject', 'needs_changes'].includes(decision)) {
-    return { ok: false, status: 400, error: 'Unsupported review decision.' };
-  }
-  if (typeof notes !== 'string' || notes.length > 1000) {
-    return { ok: false, status: 400, error: 'Review notes must be 1000 characters or fewer.' };
-  }
-  const item = await store.getItem(itemId);
-  if (!item) return { ok: false, status: 404, error: 'Content item not found.' };
-  if (item.status !== 'in_review') {
-    return { ok: false, status: 409, error: 'The item is not awaiting review.' };
-  }
-  if ((await store.listReviews(itemId)).length > 0) {
-    return { ok: false, status: 409, error: 'A reviewer decision already exists for this item.' };
-  }
-  const review: ItemReview = {
-    itemId,
-    reviewerId: actor.id,
-    decision,
-    notes: notes.trim(),
-    at: timestamp(options),
+function audit(
+  options: ReviewReleaseOptions,
+  batchId: string,
+  action: ContentReleaseAudit['action'],
+  objectiveId: string,
+  actorId: string,
+  at: string,
+  itemCount: number,
+  approvedCount: number,
+  note: string | null,
+): ContentReleaseAudit {
+  return {
+    id: newId(options),
+    batchId,
+    action,
+    objectiveId,
+    actorId,
+    at,
+    itemCount,
+    approvedCount,
+    note,
   };
-  if (!(await store.putReviewIfAbsent(review))) {
-    return { ok: false, status: 409, error: 'A reviewer decision already exists for this item.' };
-  }
-  const updated: ContentItem = {
-    ...item,
-    status: decision === 'approve' ? 'approved' : 'draft',
-  };
-  await store.putItem(updated);
-  return { ok: true, status: 200, item: updated, review };
 }
 
-/** Lists pending items with their review history, without exposing learner data. */
-export async function getReviewQueue(store: ContentStore, objectiveId?: string): Promise<ReviewQueueEntry[]> {
-  const items = uniqueSorted(await store.listItems(objectiveId));
-  const pending = items.filter((item) => item.status === 'in_review');
-  return Promise.all(pending.map(async (item) => ({
-    item,
-    reviews: await store.listReviews(item.id),
-  })));
+function reviewEvent(
+  options: ReviewReleaseOptions,
+  batchId: string,
+  objectiveId: string,
+  actorId: string,
+  at: string,
+  itemCount: number,
+): ReviewEvent {
+  return {
+    id: newId(options),
+    objectiveId,
+    itemId: null,
+    actorId,
+    action: 'withdraw',
+    at,
+    details: { batchId, itemCount },
+  };
 }
 
 /**
- * Releases every non-retired bank item for an objective as one immutable release
- * record. Every required item must have exactly one approval.
+ * Prototype-compatible atomic release of one or more objectives. Every gate is
+ * checked before the store receives any release, audit or status update.
  */
+export async function releaseObjectives(
+  store: ContentStore,
+  objectiveIds: readonly string[],
+  actor: ReviewActor,
+  options: ReviewReleaseOptions = {},
+): Promise<BatchReleaseResult> {
+  const ids = [...new Set(objectiveIds)];
+  if (!ids.length || ids.length > 50 || !ids.every(validId) || !validId(actor.id)) {
+    return {
+      ok: false,
+      status: 400,
+      batchId: null,
+      released: [],
+      withdrawn: [],
+      refused: [],
+      error: 'A valid list of 1 to 50 objectives is required.',
+    };
+  }
+  if (!isAdmin(actor)) {
+    return {
+      ok: false,
+      status: 403,
+      batchId: null,
+      released: [],
+      withdrawn: [],
+      refused: [],
+      error: 'Administrator access required.',
+    };
+  }
+
+  const gates = await Promise.all(ids.map((id) => evaluateObjectiveReleaseGate(store, id)));
+  const blocked = gates.filter((gate) => !gate.canRelease);
+  if (blocked.length) {
+    return {
+      ok: false,
+      status: 409,
+      batchId: null,
+      released: [],
+      withdrawn: [],
+      refused: blocked.map((gate) => refused(gate.objectiveId, gate.reasons)),
+    };
+  }
+
+  const batchId = newId(options);
+  const at = nowIso(options);
+  const releases: ContentRelease[] = [];
+  const audits: ContentReleaseAudit[] = [];
+  const updatedItems = [];
+  for (const gate of gates) {
+    const queue = await getReviewQueue(store, gate.objectiveId);
+    if (!queue || !queue.gate.canRelease) {
+      return {
+        ok: false,
+        status: 409,
+        batchId: null,
+        released: [],
+        withdrawn: [],
+        refused: [refused(gate.objectiveId, ['Objective changed while release was being prepared.'])],
+      };
+    }
+    const questions = queue.questions.filter((question) => question.status !== 'retired');
+    const itemIds = questions.map((question) => question.id);
+    const itemContentHashes = Object.fromEntries(
+      questions.map((question) => [question.id, question.contentHash]),
+    );
+    const release: ContentRelease = {
+      id: newId(options),
+      objectiveId: gate.objectiveId,
+      itemIds,
+      itemContentHashes,
+      releasedBy: actor.id,
+      at,
+      batchId,
+      active: true,
+    };
+    releases.push(release);
+    audits.push(audit(
+      options,
+      batchId,
+      'release',
+      gate.objectiveId,
+      actor.id,
+      at,
+      itemIds.length,
+      gate.approvedCount,
+      null,
+    ));
+    const items = await store.listItems(gate.objectiveId);
+    updatedItems.push(...items
+      .filter((item) => item.source === 'bank' && item.status !== 'retired')
+      .map((item) => ({ ...item, status: 'released' as const })));
+  }
+
+  await store.commitReleaseBatch(releases, audits, updatedItems);
+  return {
+    ok: true,
+    status: 200,
+    batchId,
+    released: gates.map((gate) => gate.objectiveId),
+    withdrawn: [],
+    refused: [],
+  };
+}
+
 export async function releaseObjective(
   store: ContentStore,
   objectiveId: string,
-  actor: ContentActor,
+  actor: ReviewActor,
   options: ReviewReleaseOptions = {},
 ): Promise<ReleaseResult> {
-  if (!validId(objectiveId) || !validId(actor.id)) {
-    return { ok: false, status: 400, error: 'A valid objective and actor are required.' };
+  const result = await releaseObjectives(store, [objectiveId], actor, options);
+  if (!result.ok) {
+    return { ok: false, status: result.status, error: result.error ?? result.refused[0]?.reasons.join(' ') };
   }
-  if (!isReleaseActor(actor)) {
-    return { ok: false, status: 403, error: 'Administrator access required.' };
-  }
-  const items = uniqueSorted(await store.listItems(objectiveId));
-  const required = items.filter((item) => item.source === 'bank' && item.status !== 'retired');
-  if (required.length === 0) {
-    return { ok: false, status: 409, error: 'The objective has no releasable bank items.' };
-  }
-  for (const item of required) {
-    if (item.status !== 'approved' && item.status !== 'released') {
-      return {
-        ok: false,
-        status: 409,
-        error: 'Every non-retired bank item must be approved before the objective can be released.',
-      };
-    }
-    const reviews = await store.listReviews(item.id);
-    if (reviews.length !== 1 || reviews[0].decision !== 'approve') {
-      return {
-        ok: false,
-        status: 409,
-        error: 'Every required item must have exactly one approval before release.',
-      };
-    }
-  }
-  const itemIds = required.map((item) => item.id);
-  const release: ContentRelease = {
-    id: identifier(options),
-    objectiveId,
-    itemIds,
-    releasedBy: actor.id,
-    at: timestamp(options),
-  };
-  await store.putRelease(release);
-  for (const item of required) {
-    if (item.status !== 'released') await store.putItem({ ...item, status: 'released' });
-  }
-  return { ok: true, status: 200, release };
+  const releases = await store.listReleases(objectiveId);
+  const release = [...releases].sort((left, right) => right.at.localeCompare(left.at))[0];
+  return release
+    ? { ok: true, status: 200, release }
+    : { ok: false, status: 409, error: 'Release record was not persisted.' };
 }
 
-/** Check sessions fail closed unless the requested bank item is in a release. */
+/** Withdraw one or more currently released objectives with an audit per objective. */
+export async function withdrawObjectives(
+  store: ContentStore,
+  objectiveIds: readonly string[],
+  actor: ReviewActor,
+  note: string,
+  options: ReviewReleaseOptions = {},
+): Promise<BatchReleaseResult> {
+  const ids = [...new Set(objectiveIds)];
+  if (!ids.length || ids.length > 50 || !ids.every(validId) || !validId(actor.id)) {
+    return {
+      ok: false,
+      status: 400,
+      batchId: null,
+      released: [],
+      withdrawn: [],
+      refused: [],
+      error: 'A valid list of 1 to 50 objectives is required.',
+    };
+  }
+  const reason = note.trim();
+  if (!reason || reason.length > 1000) {
+    return {
+      ok: false,
+      status: 400,
+      batchId: null,
+      released: [],
+      withdrawn: [],
+      refused: [],
+      error: 'A reason of 1 to 1000 characters is required.',
+    };
+  }
+  if (!isAdmin(actor)) {
+    return {
+      ok: false,
+      status: 403,
+      batchId: null,
+      released: [],
+      withdrawn: [],
+      refused: [],
+      error: 'Administrator access required.',
+    };
+  }
+
+  const refusedObjectives: RefusedObjective[] = [];
+  const releases: ContentRelease[] = [];
+  const gates = [];
+  for (const objectiveId of ids) {
+    const gate = await evaluateObjectiveReleaseGate(store, objectiveId);
+    const history = await store.listReleases(objectiveId);
+    const active = [...history]
+      .filter((release) => release.active)
+      .sort((left, right) => right.at.localeCompare(left.at))[0];
+    if (!gate.objectiveExists) {
+      refusedObjectives.push(refused(objectiveId, ['Objective was not found.']));
+    } else if (!gate.released || !active) {
+      refusedObjectives.push(refused(objectiveId, ['Objective is not released.']));
+    } else {
+      releases.push(active);
+      gates.push(gate);
+    }
+  }
+  if (refusedObjectives.length) {
+    return {
+      ok: false,
+      status: 409,
+      batchId: null,
+      released: [],
+      withdrawn: [],
+      refused: refusedObjectives,
+    };
+  }
+
+  const batchId = newId(options);
+  const at = nowIso(options);
+  const audits = gates.map((gate, index) => audit(
+    options,
+    batchId,
+    'withdraw',
+    gate.objectiveId,
+    actor.id,
+    at,
+    releases[index].itemIds.length,
+    gate.approvedCount,
+    reason,
+  ));
+  const releaseIds = releases.map((release) => release.id);
+  const updatedItems = [];
+  const events = gates.map((gate, index) =>
+    reviewEvent(options, batchId, gate.objectiveId, actor.id, at, releases[index].itemIds.length),
+  );
+  for (const objectiveId of ids) {
+    const items = await store.listItems(objectiveId);
+    updatedItems.push(...items
+      .filter((item) => item.source === 'bank' && item.status === 'released')
+      .map((item) => ({ ...item, status: 'approved' as const })));
+  }
+  await store.commitWithdrawalBatch(releaseIds, audits, updatedItems, events);
+  return {
+    ok: true,
+    status: 200,
+    batchId,
+    released: [],
+    withdrawn: ids,
+    refused: [],
+  };
+}
+
+export async function withdrawObjective(
+  store: ContentStore,
+  objectiveId: string,
+  actor: ReviewActor,
+  note: string,
+  options: ReviewReleaseOptions = {},
+): Promise<BatchReleaseResult> {
+  return withdrawObjectives(store, [objectiveId], actor, note, options);
+}
+
+/** Check-session delivery fails closed unless the current bank snapshot was released. */
 export async function getCheckSessionItem(
   store: ContentStore,
   itemId: string,
-): Promise<CheckSessionResult> {
-  if (!validId(itemId)) return { ok: false, status: 404, error: 'Content item not found.' };
+) : Promise<CheckSessionResult> {
+  if (!validId(itemId)) {
+    return { ok: false, status: 404, error: 'Content item not found.' };
+  }
   const item = await store.getItem(itemId);
   if (!item) return { ok: false, status: 404, error: 'Content item not found.' };
   if (item.source !== 'bank' || item.status !== 'released') {
     return { ok: false, status: 409, error: 'Only released bank items can be served in check sessions.' };
   }
-  const releases = await store.listReleases(item.objectiveId);
-  const activeRelease = releases.find((release) => release.itemIds.includes(item.id));
-  if (!activeRelease) {
-    return { ok: false, status: 409, error: 'The item has no release record.' };
+  const [publicRecord, confidentialRecord, validationRecord, reviews, releases] = await Promise.all([
+    store.getPublicById(itemId, true),
+    store.getConfidentialById(itemId),
+    store.getValidationById(itemId),
+    store.listReviews(itemId),
+    store.listReleases(item.objectiveId),
+  ]);
+  if (!publicRecord || !isQuestionEligibleForStudentDelivery(publicRecord)) {
+    return { ok: false, status: 409, error: 'The public bank record is not eligible for student delivery.' };
   }
-  return { ok: true, status: 200, item };
+  if (!validationRecord?.isValid || !confidentialRecord) {
+    return { ok: false, status: 409, error: 'The question bank record is incomplete or invalid.' };
+  }
+  const queue = await getReviewQueue(store, item.objectiveId);
+  const question = queue?.questions.find((entry) => entry.id === itemId);
+  if (!question || question.signoff?.decision !== 'approve') {
+    return { ok: false, status: 409, error: 'The item has no current approval.' };
+  }
+  const active = [...releases]
+    .filter((release) => release.active)
+    .sort((left, right) => right.at.localeCompare(left.at))[0];
+  if (!active || !active.itemIds.includes(itemId)
+    || active.itemContentHashes[itemId] !== question.contentHash
+    || !queue?.gate.released) {
+    return { ok: false, status: 409, error: 'The item has no matching active objective release.' };
+  }
+  return { ok: true, status: 200, item, publicRecord };
 }
