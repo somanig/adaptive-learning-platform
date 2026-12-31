@@ -73,7 +73,7 @@ Implemented `api/adapters/sqlClient.ts` and `api/adapters/turso/` with `TursoSha
 - Tests: port the existing tutor tests and add tests for the new interfaces. Cover: flag off refuses; personal data is stripped; answer leak is blocked; every call is logged once; missing provider is refused. All must pass.
 - CI: add `test:tutor` in root `package.json` and chain it into `test:unit`. If `package.json` conflicts, rebase on main and keep all scripts.
 - README: add `api/tutor/README.md` that says what the module owns, the `TutorProvider`, `TutorStore` and `FlagReader` interfaces, the off-by-default rule, and how to run its tests.
-- Size: about 2000 to 3000 lines of code, tests and docs across many small files. Rules: `docs/CODING_RULES.md`, one job per file, 500 aim, 1200 limit, tests in their own files today, no padding.
+- Size: about 2000 to 3000 lines of code, tests and docs across many small files. Rules: `docs/CODING_RULES.md`, one job per file, 500 aim, 1200 limit, tests in their own files today. Do not pad.
 - Done when: `api/tutor/` holds the ported tutor logic behind the off flag, its tests pass locally and in CI, no Gemini or Firebase import remains, the README and a report table with line counts are there, and the CI gate is green on the pull request.
 - Checks: the new tests pass locally and in CI, the existing checks still pass, and the CI gate is green. Do not deploy.
 
