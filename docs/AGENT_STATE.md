@@ -1,5 +1,7 @@
 # Agent state
 
+Architecture: `docs/ARCHITECTURE.md` (system of record for the platform design).
+
 Updated: 2026-12-31 11:55 SGT (Freebuff)
 
 ## One repository, one project
