@@ -115,57 +115,63 @@ function profileFromRow(row: Record<string, unknown>): MedhoraProfile {
 }
 
 async function handleProfile(uid: string, request: Request, env: Env): Promise<Response> {
-  const db = getDb(env);
-  if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
-  try {
-    if (request.method === 'GET') {
+  if (request.method === 'GET') {
+    const db = getDb(env);
+    if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+    try {
       const result = await db.execute({
         sql: 'SELECT persona, full_name, age, primary_level, maths_pathway, practise_as_student FROM medhora_profiles WHERE uid = ?',
         args: [uid],
       });
       return jsonResponse({ profile: result.rows.length ? profileFromRow(result.rows[0] as Record<string, unknown>) : null });
+    } finally {
+      db.close();
     }
-    if (request.method !== 'PUT') return jsonResponse({ error: 'Method not allowed.' }, 405);
-    let body: Record<string, unknown>;
-    try {
-      body = await request.json() as Record<string, unknown>;
-    } catch {
-      return jsonResponse({ error: 'Invalid JSON body.' }, 400);
-    }
-    const persona = body.persona;
-    const fullName = typeof body.fullName === 'string' ? body.fullName.trim() : '';
-    const age = body.age;
-    const primaryLevel = body.primaryLevel;
-    const mathsPathway = body.mathsPathway;
-    const practiseAsStudent = body.practiseAsStudent;
-    if (!['student', 'parent', 'teacher'].includes(String(persona))) {
-      return jsonResponse({ error: 'Choose student, parent or teacher.' }, 400);
-    }
-    if (!fullName || fullName.length > 100) return jsonResponse({ error: 'Enter a name of 1 to 100 characters.' }, 400);
-    if (!Number.isInteger(age) || Number(age) < 5 || Number(age) > 120) {
-      return jsonResponse({ error: 'Age must be a whole number from 5 to 120.' }, 400);
-    }
-    if (!Number.isInteger(primaryLevel) || Number(primaryLevel) < 1 || Number(primaryLevel) > 6) {
-      return jsonResponse({ error: 'Choose a Primary level from 1 to 6.' }, 400);
-    }
-    const level = Number(primaryLevel);
-    if (level >= 5 && mathsPathway !== 'standard' && mathsPathway !== 'foundation') {
-      return jsonResponse({ error: 'Choose Standard or Foundation for Primary 5 and 6.' }, 400);
-    }
-    if (level < 5 && mathsPathway !== null) {
-      return jsonResponse({ error: 'A pathway is only used for Primary 5 and 6.' }, 400);
-    }
-    if (typeof practiseAsStudent !== 'boolean') {
-      return jsonResponse({ error: 'Choose whether to practise as a student.' }, 400);
-    }
-    const profile: MedhoraProfile = {
-      persona: persona as MedhoraProfile['persona'],
-      fullName,
-      age: Number(age),
-      primaryLevel: level,
-      mathsPathway: level >= 5 ? mathsPathway as 'standard' | 'foundation' : null,
-      practiseAsStudent: persona === 'student' || practiseAsStudent,
-    };
+  }
+  if (request.method !== 'PUT') return jsonResponse({ error: 'Method not allowed.' }, 405);
+  let body: Record<string, unknown>;
+  try {
+    body = await request.json() as Record<string, unknown>;
+  } catch {
+    return jsonResponse({ error: 'Invalid JSON body.' }, 400);
+  }
+  const persona = body.persona;
+  const fullName = typeof body.fullName === 'string' ? body.fullName.trim() : '';
+  const age = body.age;
+  const primaryLevel = body.primaryLevel;
+  const mathsPathway = body.mathsPathway;
+  const practiseAsStudent = body.practiseAsStudent;
+  if (!['student', 'parent', 'teacher'].includes(String(persona))) {
+    return jsonResponse({ error: 'Choose student, parent or teacher.' }, 400);
+  }
+  if (!fullName || fullName.length > 100) return jsonResponse({ error: 'Enter a name of 1 to 100 characters.' }, 400);
+  if (!Number.isInteger(age) || Number(age) < 5 || Number(age) > 120) {
+    return jsonResponse({ error: 'Age must be a whole number from 5 to 120.' }, 400);
+  }
+  if (!Number.isInteger(primaryLevel) || Number(primaryLevel) < 1 || Number(primaryLevel) > 6) {
+    return jsonResponse({ error: 'Choose a Primary level from 1 to 6.' }, 400);
+  }
+  const level = Number(primaryLevel);
+  if (level >= 5 && mathsPathway !== 'standard' && mathsPathway !== 'foundation') {
+    return jsonResponse({ error: 'Choose Standard or Foundation for Primary 5 and 6.' }, 400);
+  }
+  if (level < 5 && mathsPathway !== null) {
+    return jsonResponse({ error: 'A pathway is only used for Primary 5 and 6.' }, 400);
+  }
+  if (typeof practiseAsStudent !== 'boolean') {
+    return jsonResponse({ error: 'Choose whether to practise as a student.' }, 400);
+  }
+  const profile: MedhoraProfile = {
+    persona: persona as MedhoraProfile['persona'],
+    fullName,
+    age: Number(age),
+    primaryLevel: level,
+    mathsPathway: level >= 5 ? mathsPathway as 'standard' | 'foundation' : null,
+    practiseAsStudent: persona === 'student' || practiseAsStudent,
+  };
+  const db = getDb(env);
+  if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+  try {
     await db.execute({
       sql: `INSERT INTO medhora_profiles
             (uid, persona, full_name, age, primary_level, maths_pathway, practise_as_student, created_at, updated_at)
