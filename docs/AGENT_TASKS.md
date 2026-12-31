@@ -37,14 +37,14 @@ What the agent did, files changed, check results, anything still open.
 - Agent: chatgpt
 - Lane: 6, Medhora
 - Branch: gpt/medhora-auth from main
-- Status: open
+- Status: blocked
 - Objective: a student can sign in to the Medhora app with Google through Firebase Authentication. The practice endpoints require a signed-in user and stop using the temporary development practice ID.
 - Scope: work inside `medhora/` only. Use the same Firebase project as the pilot. Read the Firebase web config from environment or build config; never commit secrets. Front end: a sign-in screen and sign-out, and the practice page uses the signed-in user's ID instead of the development ID. Worker: verify the Firebase ID token on `GET /api/practice/next` and `POST /api/practice/answer`, and return 401 when it is missing or invalid. You may copy the token-check approach already used in `cloudflare/worker.ts` for the pilot and adapt it. Do not change Firebase console settings, parent sign-up or admin screens. Do not touch files outside `medhora/`.
 - Done when: tests cover a missing token, a bad token and a good token (a stubbed verifier is fine), the temporary development ID is gone from the practice flow, existing tests pass, and the README lists the environment values needed.
 - Checks: `npm run verify` inside `medhora/`, plus the repository required check CI gate green on the pull request.
 
 #### Agent report
-Not started.
+Implemented Google sign-in and sign-out in the Medhora practice UI, loading the public Firebase web config from the Worker. The Worker verifies Firebase ID tokens on both practice endpoints and records attempts under the verified token UID; removed the temporary development ID and X-User-Id identity path. Added stub-verifier tests for missing, invalid and valid tokens plus a spoofed development ID test. Updated README and environment setup documentation. PR #170: https://github.com/somanig/adaptive-learning-platform/pull/170. Files changed: 13 files, all under medhora/. Checks: local clone/npm install could not run because this runtime cannot resolve github.com; therefore medhora/npm run verify was not run. Cloud CI run #1605 selected the full risky tier and was still in progress at the last check; the existing root workflow does not invoke medhora/npm run verify. Blocked pending a network-enabled run of cd medhora && npm install && npm run verify and the required CI gate. No Firebase Console changes, merge or deployment.
 
 ### TASK-002 - Geometry question templates for the Medhora app
 - Agent: chatgpt
