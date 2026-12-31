@@ -6,6 +6,7 @@ This file is the one place where tasks for other agents are set. Freebuff owns i
 
 - Freebuff writes the tasks, checks finished work against them, fixes or merges it, and then writes the next task.
 - Other agents (ChatGPT now, Gemini and others later) take their next task from here. They do not create, change, reprioritise or reopen tasks, and they do not propose what should be done next.
+- There are two workers now: gpt1 (ChatGPT) and CL1 (Claude). A task whose Agent line names `chatgpt` is for gpt1 and follows `docs/gpt1/PROTOCOL.md`. A task whose Agent line names `claude` is for CL1 and follows `docs/cl1/PROTOCOL.md`. Each writes its report in its own folder: `docs/gpt1/REPORT.md` or `docs/cl1/REPORT.md`.
 - Other agents only edit the task assigned to them: the Status line and the Agent report section inside that task block. Nothing else in this file.
 - Agents may work on several tasks in parallel, each on its own branch `agent/<name>/task-NNN`. Freebuff never opens two tasks that change the same file at the same time.
 - Every task names the section of `docs/ARCHITECTURE.md` it carries out.
@@ -38,7 +39,7 @@ What the agent did, files changed, check results, anything still open.
 - Agent: freebuff
 - Lane: 0, Repo and process
 - Branch: `agent/freebuff/task-011-rules` from main
-- Status: open
+- Status: done
 - Objective: the repo has one architecture document that every task points to, and the merge rules match Gopal's v2 decision.
 - Scope:
   - **Gopal, on GitHub:** turn off **Allow auto-merge**, so a merge is always a deliberate act by a named person or agent. Keep the "Protect main" ruleset: pull request required, `CI gate` required, no force pushes, no deleting `main`. Leave required approvals at 0, so anyone Gopal names can merge.
@@ -51,7 +52,7 @@ What the agent did, files changed, check results, anything still open.
 - Checks: CI gate green.
 
 #### Agent report
-(empty)
+Done by Freebuff in PR #202 on branch `agent/freebuff/task-011-rules` (head 6650f42). Added `docs/ARCHITECTURE.md` with the v1.1 design and the line that only Gopal may change it, added `.github/pull_request_template.md`, changed the board rules for parallel tasks and for who may merge, added safety rules S11 to S15 to the board and to `docs/gpt1/PROTOCOL.md` and `docs/HANDOVER.md` section 18, made Turso the system of record in `README.md`, `docs/AGENT_STATE.md` and `docs/HANDOVER.md`, and marked `docs/PRODUCT_IMPROVEMENT_ROADMAP.md` as superseded. CI gate passed. Merged as 40bfadb. Still for Gopal on GitHub: turn off Allow auto-merge. Auto-merge was still on when this was written.
 
 ### TASK-012 - Protect what stays public
 - Agent: freebuff (with Gopal for the dashboard steps)
