@@ -23,6 +23,12 @@ import type {
 export type ContentSource = 'bank' | 'generated';
 export type ContentItemStatus = 'draft' | 'in_review' | 'approved' | 'released' | 'retired';
 export type ReviewDecision = 'approve' | 'reject' | 'needs_changes';
+export type ContentActorRole = 'student' | 'guardian' | 'reviewer' | 'admin';
+
+export interface ContentActor {
+  id: string;
+  role: ContentActorRole;
+}
 
 export interface ContentItem {
   id: string;

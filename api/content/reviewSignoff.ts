@@ -1,5 +1,6 @@
 import type {
   ContentActor,
+  ContentActorRole,
   ContentItem,
   ContentStore,
   ItemReview,
@@ -8,8 +9,6 @@ import type {
 } from './ports';
 import { evaluateQuestionReviewSource } from './reviewChecks';
 import { getReviewQueue } from './reviewQueue';
-
-export type ContentActorRole = 'student' | 'guardian' | 'reviewer' | 'admin';
 
 export interface ReviewActor extends ContentActor {
   role: ContentActorRole;
@@ -284,3 +283,5 @@ export async function signOffPassingItems(
     skipped: queue.questions.length - passing.length,
   };
 }
+
+export type { ContentActorRole } from './ports';
