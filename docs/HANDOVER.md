@@ -2,7 +2,7 @@
 
 Architecture: [`docs/ARCHITECTURE.md`](ARCHITECTURE.md). Coding rules: [`docs/CODING_RULES.md`](CODING_RULES.md). One-page agent brief: [`docs/AGENT_CONTEXT.md`](AGENT_CONTEXT.md).
 
-This guide helps a new coder or agent start work on the Adaptive Learning Platform without asking questions. It records the real state of `main` (at `a64410e`) as checked on 31 December 2026.
+This guide helps a new coder or agent start work on the Adaptive Learning Platform without asking questions. It records the real state of `main` (at `e353d7c`) as reconciled on 31 December 2026. The task-by-task status table and the end-to-end integration trace are in [`docs/CANONICAL_INTEGRATION_RECONCILIATION_2026-12-31.md`](CANONICAL_INTEGRATION_RECONCILIATION_2026-12-31.md).
 
 ## 1. What the platform is
 
@@ -14,7 +14,7 @@ Live state today:
 
 - **MEDHORA (`medhora/`) is the live product app today.** Its Worker serves the web app and API at `https://medhora.gksomani.workers.dev` (Worker `medhora`) and reads the shared Turso database.
 - **The old P6 pilot (`cloudflare/`) is an older live Worker** at `https://adaptive-p6-pilot.gksomani.workers.dev` (Worker `adaptive-p6-pilot`). It is a governed legacy release and is being retired once its logic is moved (TASK-043).
-- **The single unified API Worker (`api/worker/`) is planned and not built yet.** TASK-023 creates it. No route is served by it today.
+- **The single unified API Worker (`api/worker/`) is on `main` as a partial skeleton (TASK-023).** It has route tables, in-memory tests and a fail-closed production entry. It is not deployed, so no route is served live today. TASK-024 (MEDHORA read routes) is in open PR #264.
 - **Turso is the target and current database** for both live apps. Cloudflare D1 is history only.
 
 The repository is public. Use synthetic data only. Real names, emails, ages, answers and learner progress stay in Turso only and never go into git, docs, tests, logs or chat. Do not onboard real children until the open items in section 11 are closed by the owner.
@@ -25,7 +25,7 @@ Stack:
 
 - TypeScript for Workers, scripts, module code and tests.
 - React and Vite for the browser apps.
-- Cloudflare Workers for the live backend (MEDHORA today; the new API Worker is planned).
+- Cloudflare Workers for the live backend (MEDHORA today; the new API Worker is partly built and not deployed).
 - Turso (libSQL) as the database.
 - Firebase Authentication for sign-in only.
 - Bun 1.5.0 and Node.js 24 for local tools and CI.
@@ -33,9 +33,9 @@ Stack:
 Folders:
 
 - `medhora/` — the live MEDHORA app: React UI in `medhora/src/`, Worker in `medhora/worker/`, curriculum data in `medhora/data/`, SQL in `medhora/migrations/`, scripts in `medhora/scripts/`, tests in `medhora/tests/`, generator in `medhora/shared/questionGenerator.ts`.
-- `api/` — new backend modules as plain TypeScript with store interfaces and in-memory test stores. Built for the planned single API Worker. Not wired to any live route yet.
+- `api/` — backend modules as plain TypeScript with store interfaces and in-memory test stores, plus the partial API Worker skeleton in `api/worker/`. On `main` they run with in-memory test stores only. Production wiring is fail-closed and no module serves a live route yet.
 - `cloudflare/` — legacy P6 pilot Worker, release logic, web UI, migrations and Turso data code.
-- `src/` and `server/` — prototype front end and local Node server, kept until the learning engine and tutor are ported (TASK-013, TASK-020). Not live.
+- `src/` and `server/` — prototype front end and local Node server. Not live. The learning engine was ported in TASK-013 (merged); the tutor port (TASK-020) is in open PR #234 and the folders retire in TASK-043.
 - `content/` — draft question batches and reports.
 - `scripts/` — build, validation, repository safety, docs link check, inspection, migration and deployment helpers.
 - `tests/` — automated tests. Data is synthetic only.
@@ -44,7 +44,7 @@ Folders:
 
 ## 3. Run it locally and checks (all run once)
 
-These commands were run in a fresh clone of `main` at `abd63f7`, then the module commands and typecheck were re-run on `a64410e` on 31 December 2026, with Node.js v24.22.1 and Bun 1.3.14. Results are recorded next to each command.
+These commands were run in a fresh clone of `main` at `abd63f7`, then the module commands and typecheck were re-run on `a64410e` on 31 December 2026, with Node.js v24.22.1 and Bun 1.3.14. Results are recorded next to each command. The reconciliation on `e353d7c` did not re-run them; it ran only `node scripts/verifyDocsLinks.mjs --all-docs` and `node scripts/checkRepoSafety.mjs`, and both passed.
 
 | Command | Purpose | Result in this refresh |
 |---|---|---|
@@ -94,21 +94,27 @@ Finished modules on `main`:
 | `api/content/` | Curriculum data, question bank repository, static fallback, validator, review queue and release flow | `ports.ts`, `memory.ts`, `repository.ts`, `questionBankRepository.ts`, `staticFallback.ts`, `reviewQueue.ts`, `reviewRelease.ts`, `reviewSignoff.ts`, `reviewChecks.ts`, `lib/` | `migrations/0001_content.sql` |
 | `api/generator/` | Generator templates with computed answers, checks, store logging, report entry, global and per-objective kill switches | `ports.ts`, `service.ts`, `templates/`, `validation.ts`, `flags.ts`, `sharedFlags.ts`, `contentAdapter.ts`, `draftValidation.ts` | none; uses the content tables through a store |
 | `api/curriculum/` | Curriculum tables (`subjects`, `levels`, `strands`, `objectives`, `legacy_topic_map`), idempotent loader for the 288 objectives and the 23 pilot topic map | `ports.ts`, `memory.ts`, `sqlStore.ts`, `loader.ts`, `load.ts`, `pilotTopicMap.ts`, `source.ts`, `rows.ts`, `errors.ts` | `migrations/0001_curriculum.sql` |
-| `api/adapters/` | Real Turso adapters over the module ports for `shared`, `identity` and `practice`, plus the small `SqlClient` interface | `sqlClient.ts`, `turso/shared.ts`, `turso/identity.ts`, `turso/practice.ts`, `turso/rows.ts` | none of its own; uses the module migrations |
+| `api/adapters/` | Real Turso adapters over the module ports for `shared`, `identity` and `practice`, plus the small `SqlClient` interface. Adapters for content, guardian, admin and learning are in open PR #267, not on `main`. | `sqlClient.ts`, `turso/shared.ts`, `turso/identity.ts`, `turso/practice.ts`, `turso/rows.ts` | none of its own; uses the module migrations |
 | `api/migrations/merge/` | Add-only merge of `practice_attempts` into `attempts` and the `parent` role into `guardian`, with a dry-run-by-default backfill script | `0001_merge.sql`, `attempts.ts`, `roles.ts`, `backfill.ts`, `checks.ts`, `cli.ts` | `0001_merge.sql` (runtime backfill script, not run) |
+| `api/learning/` | Adaptive learning engine: evidence, mastery model, state transitions, recommendation, calibrated selection, diagnostic, progress and summary; `AttemptsReader` and `MasteryStore` ports | `ports.ts`, `memory.ts`, `engine.ts`, `masteryModel.ts`, `evidence.ts`, `questionSelection.ts`, `recommendation.ts`, `stateTransitions.ts`, `progress.ts`, `summary.ts`, `diagnostic.ts` | `migrations/0001_learning.sql` |
+| `api/admin/` | Staff console logic: users, roles, review queue and decisions, release gate and releases, dashboard counts, safe audit views; `AdminStore` port | `ports.ts`, `memory.ts`, `users.ts`, `reviewQueue.ts`, `reviewDecision.ts`, `releaseGate.ts`, `releases.ts`, `dashboard.ts`, `auditView.ts` | none; uses shared and pilot tables |
+| `api/worker/` | Unified API Worker skeleton: router, pipeline, auth, rate limit and audit over module functions, health and initial module routes; in-memory tests | `app.ts`, `router.ts`, `deps.ts`, `auth.ts`, `rateLimit.ts`, `audit.ts`, `routes/`, `tests/` | none; uses module migrations |
+| `api/backup/` | Backup guard and migration runner: refuses a migration or deploy without a fresh Turso restore point and records it | `guard.ts`, `runner.ts`, `discovery.ts`, `ports.ts`, `memory.ts` | `migrations/0001_backup.sql` |
 
 Merged modules do not mean live routes. The live app is still `medhora/`.
 
 Not on `main` yet (open tasks or pull requests):
 
-- `api/learning/` (adaptive engine, TASK-013), `api/admin/` (TASK-019), `api/tutor/` (TASK-020), `api/worker/` (TASK-023) and the Turso adapters for content, guardian, admin and learning (TASK-022). Do not describe them as available.
-- Also open: TASK-024 and TASK-031 (move MEDHORA routes to the new Worker), TASK-041 (backup guard) and TASK-043 (retire old folders).
+- `api/tutor/` (TASK-020) is in open PR #234, with `CI gate` green on its head commit. Do not describe it as available.
+- The Turso adapters for content, guardian, admin and learning (TASK-022) are in open PR #267, with `CI gate` green.
+- TASK-024 (MEDHORA read routes on the API Worker, open PR #264), TASK-030 (learning-engine wiring, open PR #268) and TASK-049 (rollback runbook and argument test, open PR #269) are in open pull requests, not on `main`.
+- Open with no pull request yet: TASK-029, TASK-031 to TASK-040, TASK-043, TASK-046, TASK-047, TASK-048 and TASK-050.
 
-Known overlap: `api/identity` and `api/guardian` both define a `guardian_links` table. One table must be chosen before the Turso adapters land (TASK-022).
+Known overlap: `api/identity` and `api/guardian` both define a `guardian_links` table. The open TASK-022 PR chooses the `api/guardian` table and leaves the identity reader unchanged. Merging that choice is for the owner.
 
 ## 5. Planned single API Worker
 
-`docs/ARCHITECTURE.md` section 4.1 plans one Cloudflare Worker at `api/worker/` with thin routes per module (`auth`, `content`, `practice`, `learning`, `guardian`, `admin`, `tutor`, `shared`). TASK-023 creates the skeleton and `/api/health`; TASK-024 and TASK-031 move MEDHORA read and write routes onto it. None of this is on `main` yet. The old MEDHORA Worker and legacy pilot Worker stay in place until those routes are moved and approved.
+`docs/ARCHITECTURE.md` section 4.1 plans one Cloudflare Worker at `api/worker/` with thin routes per module (`auth`, `content`, `practice`, `learning`, `guardian`, `admin`, `tutor`, `shared`). TASK-023 merged the skeleton and `/api/health` on `main` as `f0769a0`, with in-memory tests. `GET /api/me`, practice session and attempt writes, and guardian children and consent routes are wired to module functions. Production wiring is fail-closed: `createDepsFromEnv` returns `null`, so `GET /api/health` answers 200 and every other route answers a safe 503. The Worker is not deployed and serves no live route. TASK-024 (read routes, open PR #264) and TASK-031 (write routes, no pull request yet) are not on `main`. The old MEDHORA Worker and legacy pilot Worker stay in place until those routes are moved and approved.
 
 ## 6. Turso, add-only migrations and the migration rule
 
@@ -118,7 +124,7 @@ Known overlap: `api/identity` and `api/guardian` both define a `guardian_links` 
 - Live MEDHORA migrations are SQL files in `medhora/migrations/` (`0001` to `0006`). The `medhora-deploy.yml` workflow runs `node scripts/apply-migrations.mjs` and `node scripts/import-curriculum.mjs` on `main` after owner approval. That runner tracks applied files in `_migrations`.
 - Legacy pilot migrations are SQL files in `cloudflare/migrations/`, tracked in `schema_migrations` by `scripts/tursoMigrations.ts`. Do not run them by hand.
 - A backup or restore drill exists in `medhora/scripts/` (`npm run backup:database`, `backup:drill`, `restore:database`) and in the manual workflow `Database Backup and Restore Drill`. It must never upload or print rows. See [`docs/BACKUP_AND_RESTORE.md`](BACKUP_AND_RESTORE.md).
-- A backup before every migration and a deploy guard are planned in TASK-041 and are not on `main` yet. Treat the current lack of an automatic restore-point guard as an open risk.
+- The backup guard before every migration and the deploy guard are on `main` (TASK-041, merged as `69fa6c6`): `scripts/backupGuard.ts`, `scripts/migrationRunner.ts` and `api/backup/`. Both deploy workflows run the guard before migrations or deploy. The rollback runbook and its argument test are in open PR #269 (TASK-049); the live drill result is still not recorded.
 
 ## 7. Sign-in and roles
 
@@ -212,10 +218,10 @@ Open risks and owner decisions (as of 31 December 2026):
 
 1. **Real children are blocked.** The repo is public and answer content sits in its git history. The owner must decide again before any real child joins (architecture section 10.6).
 2. **Only production exists.** No staging environment, Workers Free plan. Upgrade triggers are in architecture section 11.
-3. **New modules are not live.** `api/` modules and their migrations are on `main` unrun. Wiring them into the new API Worker, Turso adapters and a guarded migration path are open tasks.
-4. **No automatic restore point before migrations yet.** TASK-041 adds the backup guard and `schema_migrations` record. Until then, an owner-approved backup is a manual step.
+3. **New modules are not live.** `api/` modules and their migrations are on `main` unrun. The API Worker skeleton fails closed in production. The read and write route moves, the remaining Turso adapters and the learning-engine wiring are open tasks or open pull requests.
+4. **Restore guard is on `main`; live proof is pending.** TASK-041 merged the backup guard into both deploy workflows. The rollback runbook and restore argument test are in open PR #269. A recorded live restore drill and a named rollback operator still need owner approval.
 5. **Legacy pilot retirement.** `cloudflare/`, `src/` and `server/` still exist and the old pilot Worker is still deployed. TASK-043 retires them after routes move.
-6. **Schema overlap.** Two `guardian_links` definitions exist (`api/identity`, `api/guardian`). TASK-022 must choose one.
+6. **Schema overlap.** Two `guardian_links` definitions exist (`api/identity`, `api/guardian`). Open PR #267 chooses the `api/guardian` table; the owner must confirm before merge.
 7. **Content release.** Most topics still have no reviewed and released check bank. Human review is needed.
 8. **Monitoring and alerts.** Health endpoint and counters exist; alert thresholds and an external receiver still need an owner decision.
 
@@ -251,7 +257,18 @@ Routes are in `medhora/worker/index.ts`. All routes except `/api/health`, `/api/
 | `GET /api/admin/students/<uid>` | Admin only. One student's profile and summary. |
 | `PATCH /api/admin/students/<uid>/profile` | Admin only. Changes level and pathway. |
 
-Unknown routes return `404`; CORS preflight returns `204`. Guardian routes live in `medhora/worker/guardian.ts`.
+Guardian routes live in `medhora/worker/guardian.ts`. They need a Firebase ID token; guardian routes also need an enabled `guardian` role.
+
+| Method and path | What it does |
+|---|---|
+| `GET /api/me/consent-status` | Signed-in student's link code, link state and active consent scopes. |
+| `POST /api/guardian/link` | Guardian links a child by short code. |
+| `GET /api/guardian/children` | Guardian lists linked children and consent state. |
+| `POST /api/guardian/consent` | Guardian grants or withdraws consent. |
+| `POST /api/guardian/export` | Guardian exports one linked child's records. |
+| `POST /api/guardian/delete` | Guardian deletes one linked child's records and keeps one audit line with no child data. |
+
+Unknown routes return `404`; CORS preflight returns `204`. The browser paths `/practice` and `/admin` serve the MEDHORA page.
 
 ## 14. More documentation
 
