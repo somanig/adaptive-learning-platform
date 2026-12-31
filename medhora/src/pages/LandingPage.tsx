@@ -23,7 +23,7 @@ function Sparkle({ size = 22 }: { size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 14.8 9.2 21.5 12l-6.7 2.8L12 21.5l-2.8-6.7L2.5 12l6.7-2.8L12 2.5Z" fill="currentColor"/></svg>;
 }
 
-function StudentHome({ user }: { user: User }) {
+export function StudentHome({ user }: { user: User }) {
   const [signingOut, setSigningOut] = useState(false);
   const displayName = user.displayName?.trim().split(/\s+/)[0] || 'learner';
   async function handleSignOut() {
