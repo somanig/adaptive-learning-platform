@@ -1,3 +1,7 @@
+## 2026-12-31 - Freebuff - TASK-011 merge rules and architecture doc
+
+- Added docs/ARCHITECTURE.md (MEDHORA Architecture Design v1.1) with Gopal-only change line. Added .github/pull_request_template.md. Updated AGENT_TASKS.md with TASK-011 and TASK-012 blocks, parallel tasks, architecture section per task, Freebuff merges by default, and safety rules S11-S15. Updated PROTOCOL.md and HANDOVER.md section 18. Made Turso the system of record in README.md, AGENT_STATE.md, HANDOVER.md. Marked PRODUCT_IMPROVEMENT_ROADMAP.md as superseded. Branch agent/freebuff/task-011-rules.
+
 ## 2026-12-31 - Freebuff - Handover refreshed for the new member
 
 - Refreshed `docs/HANDOVER.md` so a new developer can start today. Fixed the wrong D1 system-of-record statements (the live database is Turso). Added the two live apps (old P6 pilot and Medhora), how to run and check Medhora, the Medhora Worker API routes, Turso and Medhora migrations, the `medhora-deploy.yml` workflow, the Gopal / gpt1 / Buffy work loop, the done list for TASK-002 to TASK-008, the open TASK-009 and known gaps, and account and secret names (no values). Branch `docs/handover-current-state`.
@@ -56,7 +60,7 @@
 ## 2026-12-31 - ChatGPT - TASK-006 MEDHORA public cover rebuild
 
 - What: rebuilt the signed-out MEDHORA landing page to match the NovaStudy visual direction while replacing all reference copy and statistics with true MEDHORA Primary Mathematics pilot facts. Added the porcelain/lavender aurora and dot-grid backdrop, glass sticky nav, gradient hero, labelled illustrative P6 Standard algebra practice preview, bento features, three-step section, curriculum and pathway facts, accessible FAQ, CTA banner and responsive multi-column footer. Removed remote font dependencies; preserved authentication logic, routes, student home and existing API calls.
-- Files: `medhora/README.md`, `medhora/index.html`, `medhora/src/components/Header.tsx`, `medhora/src/components/Footer.tsx`, `medhora/src/pages/LandingPage.tsx`, `medhora/src/styles/global.css`, `medhora/tests/landing.test.tsx`.
+- Files: `medhora/README.md`, `medhora/index.html`, `src/components/Header.tsx`, `src/components/Footer.tsx`, `src/pages/LandingPage.tsx`, `src/styles/global.css`, `tests/landing.test.tsx`.
 - Branch / PR: `gpt/medhora-cover-v2`, [PR #186](https://github.com/somanig/adaptive-learning-platform/pull/186), exact verified head `038b5088f9021adeff71357b5d394b736b53387a`.
 - Checks: Cloud CI [#1683](https://github.com/somanig/adaptive-learning-platform/actions/runs/52904790359) passed Medhora `npm run verify` (lint, typecheck, 4 test files / 19 tests, production build) and the required `CI gate`.
 - Scope: all code and README changes are under `medhora/`; no API, authentication, database, deployment or dependency changes. The illustrative dashboard preview is labelled and contains no learner data.
@@ -131,11 +135,11 @@ Add the newest entry at the top. One entry per pull request or session. Read the
 - Checks: local `verify:fast`, CI gate passed.
 - Open: worked solutions in the content are one line each. A fuller walkthrough needs better content.
 
-## 2026-12-31 08:12 SGT - Freebuff - PR #157
+## 2026-12-31 08:12 SGT - Freebuff - PR #155
 
 - What: an admin account can also learn as a student. The role `admin` can call the student endpoints and sees the student section in the UI.
 - Files: `cloudflare/worker.ts`, `cloudflare/web/main.tsx`.
-- Checks: local `verify:fast`, CI gate passed.
+- Checks: local typecheck, CI gate passed.
 - Also: live database role of somanipoojasg@gmail.com set to admin.
 
 ## 2026-12-31 07:56 SGT - Freebuff - PR #155
