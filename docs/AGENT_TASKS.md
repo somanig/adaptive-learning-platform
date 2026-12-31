@@ -175,7 +175,7 @@ Freebuff verified: PR #192 CI gate green on head 89e6263 (Medhora verify: lint, 
 - Agent: chatgpt
 - Lane: 6, Medhora
 - Branch: gpt/medhora-app-shell from main
-- Status: open
+- Status: done
 - Objective: rebuild the signed-in Medhora app to follow the owner's student app reference in `docs/design/reference/medhora-student-app.md` at least 95 percent the same in layout, colours, fonts, components and interactions. Replace every example value in the reference with the signed-in person's real saved data or an honest empty or coming soon state. The subject and the practice way must follow the learner's saved level, pathway and chosen topic everywhere.
 - Scope: `medhora/` front end only. Keep the existing sign-in and sign-out, the TASK-007 onboarding form and practice engine, and the API calls. Build the app shell: dark navy sidebar with the logo, the eight nav items (Home, Levels & topics, Practice, Videos, Chill corner, Stories, Pet shop, Study circle), the 100% Free pill and the Support Medhora button, sliding drawer under 1024px; sticky top bar with greeting, level and pathway link, points pill, streak pill, bell and avatar menu. Build the views in the reference: Home (violet hero with SVG bar model, Mastery & progress card with strand pills and teal bars, AI Tutor card, Recent work list, three doorway tiles), Levels & topics (P1 to P6 pills, Standard/Foundation toggle for P5 and P6, topic cards, practice mode chooser modal), Practice card, Videos with real Numberock YouTube embeds in a modal, Chill corner, Stories, Pet shop, Study circle. Modals and drawer: mode chooser, video, story reader, tutor drawer, donate modal with the honest disabled text, toast.
 - Subject and practice way: the reference shows one fixed lesson, one fixed topic list and one fixed question set. In the real app, every subject label, hero lesson, strand, topic card, mastery bar and practice question must come from the learner's saved level and pathway and the curriculum rows for it. Mathematics is the only subject today. Primary 6 Algebra must show Algebra, not Fractions. When the learner changes level, pathway or topic, the hero, mastery, topic list and practice all change to match. The three practice ways in the mode chooser (Quick quiz, Word problems, Step-by-step guided) must each give questions that fit the chosen topic and level. Where a way or topic has no real question template yet, show an honest message instead of a question from another topic.
@@ -185,3 +185,5 @@ Freebuff verified: PR #192 CI gate green on head 89e6263 (Medhora verify: lint, 
 
 #### Agent report
 Not started yet.
+
+Freebuff verified: PR #194 CI gate green on head a378344 (Medhora verify: lint, typecheck, 7 test files, 48 tests, build). Freebuff fixed the shell test to await the sidebar and corrected the curriculum fixture import. Merged as 10da4ca and deployed live (run 52919458221). Live: /, /practice and /admin return 200. Done.

@@ -1,3 +1,8 @@
+## 2026-12-31 - Freebuff - TASK-008 review, PR #194 merged and deployed
+
+- Freebuff verified: PR #194 CI gate green on head a378344 (Medhora verify: lint, typecheck, 7 test files, 48 tests, build). Freebuff fixed the shell test to await the sidebar and corrected the curriculum fixture import.
+- Merged as 10da4ca and deployed live (run 52919458221). Live: /, /practice and /admin return 200. Done.
+
 ## 2026-12-31 - Freebuff - TASK-005 review, PR #192 merged and deployed, TASK-008 opened
 
 - TASK-005 by ChatGPT, PR #192: `GET /api/me/summary`, signed-in student home real data, `/admin` workspace with role-checked `/api/admin/*` routes and student level/pathway update.
@@ -97,7 +102,7 @@ Add the newest entry at the top. One entry per pull request or session. Read the
 - What: corrected adaptive question cursor filtering so both purpose discovery and difficulty selection consider only questions with an ordinal strictly greater than the current cursor. This prevents a learner from being sent backwards to an earlier unattempted question.
 - Files: `cloudflare/worker.ts`.
 - Checks: the prior CI run passed typecheck, application verification, all TypeScript tests, frontend/server build and Cloudflare Worker build; browser smoke tests and Firestore emulator checks were still running when this follow-up was made. A fresh full Cloud CI run is required for this commit.
-- Open: await exact-head Cloud CI and Freebuff review; no merge or deployment.
+- Open: await exact-head full Cloud CI and Freebuff review; no merge or deployment.
 
 # Work log
 
