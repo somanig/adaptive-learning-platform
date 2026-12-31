@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { onAuthStateChanged, type Auth, type User } from 'firebase/auth';
 import { getFirebaseAuth } from '../src/lib/firebase';
 import PracticePage from '../src/pages/PracticePage';
-import p6 from '../data/curriculum-p6.json';
+import p6 from '../src/data/curriculum-p6.json';
 
 vi.mock('firebase/auth', () => ({ onAuthStateChanged: vi.fn() }));
 vi.mock('../src/lib/firebase', () => ({
@@ -111,7 +111,7 @@ describe('MEDHORA onboarding and topic picker', () => {
       }));
     vi.stubGlobal('fetch', fetchMock);
     render(<PracticePage />);
-    const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
+    const navigation = await screen.findByRole('complementary', { name: 'Main navigation' });
     for (const name of ['Home', 'Levels & topics', 'Practice', 'Videos', 'Chill corner', 'Stories', 'Pet shop', 'Study circle']) {
       expect(within(navigation).getByRole('button', { name })).toBeInTheDocument();
     }
