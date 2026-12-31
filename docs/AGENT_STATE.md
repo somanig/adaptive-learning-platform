@@ -1,19 +1,28 @@
 # Agent state
 
-Updated: 2026-12-31 10:42 SGT (Freebuff)
+Updated: 2026-12-31 11:55 SGT (Freebuff)
+
+## One repository, one project
+
+- There is ONE project and ONE repository: `somanig/adaptive-learning-platform`.
+- Medhora is a part of this repository, in the `medhora/` folder. It has its own web address and worker, but the same code base, the same database and the same goal.
+- Do not create new repositories, projects or folders for Medhora. Names and branding are undecided and come later.
 
 ## Live
 
-- URL: https://adaptive-p6-pilot.gksomani.workers.dev
-- Build: 606b80013cba7ab997c9e6d494d567abf6c10935
-- Database: Turso `adaptive-p6-pilot` (Singapore)
+- Pilot URL: https://adaptive-p6-pilot.gksomani.workers.dev
+- Pilot build: 606b80013cba7ab997c9e6d494d567abf6c10935
+- Database: Turso `adaptive-p6-pilot` (Singapore), shared by the pilot and Medhora
 - Released topics: none yet
 
 ## Medhora
 
-- Code lives in `medhora/`.
-- On main: foundation, curriculum, practice engine, geometry templates, Firebase sign-in (0e4b749).
-- Not deployed yet. Freebuff is setting up its database and host.
+- Code lives in `medhora/` inside the same repository.
+- On main: foundation, curriculum, practice engine, geometry templates, Firebase sign-in.
+- Live at https://medhora.gksomani.workers.dev (deploy workflow `medhora-deploy.yml`, merged 3ecffba).
+- Uses the same Turso database as the pilot. Its tables are in `medhora/migrations/` and the 288 curriculum objectives are loaded into the `curriculum` table.
+- Google sign-in works: the Medhora address is in the Firebase authorized domains.
+- Changes that touch only `medhora/` or docs run only the Medhora check in Cloud CI.
 
 ## Merge batch in progress
 
@@ -28,20 +37,5 @@ Updated: 2026-12-31 10:42 SGT (Freebuff)
 
 ## Function lanes
 
-| Lane | Area | Owner | Status | Branch |
-|---|---|---|---|---|
-| 1 | Database and backend | open | idle | |
-| 2 | Content | open | idle | |
-| 3 | Learning screens | open | idle | |
-| 4 | Review and admin screens | open | idle | |
-| 5 | Quality and delivery | open | idle | |
-| 6 | Medhora | ChatGPT | assigned | `gpt/medhora-cover` |
-
-## Task control
-
-- Tasks for other agents are set by Freebuff in `docs/AGENT_TASKS.md`. Agents do not create or change tasks.
-
-## Open decisions and blockers
-
-- Release gate needs all 160 questions in a topic signed off before release.
-- Public git history holds real answer data. Decide before real learner data is used.
+| Lane | Function | Lead agent | Status | Branch |
+| --- | --- | --- | --- | --- |
