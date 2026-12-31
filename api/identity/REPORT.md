@@ -72,7 +72,7 @@ Existing branch files also read while fixing and extending the implementation:
 | `api/identity/tests/identityStore.contract.test.ts` | added | IdentityStore method and scoped-read contract | 53 | itself |
 | `api/identity/tests/roleGuard.boundaries.test.ts` | added | Full three-role decision table and legacy-role refusal | 39 | itself |
 | `api/identity/tests/requestGuard.errors.test.ts` | added | Safe 401/403 responses and redaction checks | 53 | itself |
-| `api/identity/REPORT.md` | changed | This source audit, line-count and verification report | 102 | Report review |
+| `api/identity/REPORT.md` | changed | This source audit, line-count and verification report | 104 | Report review |
 | `package.json` | changed | Adds test:identity and chains it into test:unit | 71 | CI identity suite and unit command |
 | `.github/workflows/cloud-ci.yml` | changed | One explicit test:identity step in risky tier | 347 | Latest Cloud CI run |
 
@@ -82,9 +82,11 @@ Existing branch files also read while fixing and extending the implementation:
 - Fixed the 4b2db3d CI regression: the prior CI log showed two failures caused by the request guard using the real clock against fake `expiresAt: 500` claims. Request guards now accept an injectable `nowSeconds`; the tests use a controlled time and explicitly assert a valid-session cross-student read returns 403.
 - Added coverage for multiple guardian links per child, exact guardian-owner lookup, pending/revoked links, consent scope and withdrawal, unknown roles, disabled profiles, spoofed identity headers, invalid/expired tokens and safe errors.
 - Firestore/Gemini imports under `api/identity/`: none by source inspection. Firebase token verification uses the already-installed `jose` package; no new package was added.
-- `npm install`: attempted after trying to clone the branch into the local runtime; clone failed because this environment could not resolve `github.com`, so npm install could not start.
-- `npm run test:identity`: not run locally for the same checkout/network limitation. The failing prior CI run is documented above; a new CI run is required on the current PR head.
-- Typecheck: not run locally for the same reason. CI typecheck is the authoritative available check.
+- `npm install`: not run locally. The attempted GitHub checkout failed because this environment could not resolve `github.com`, so npm install could not start. CI's locked dependency installation completed successfully.
+- `npm run test:identity`: not run locally for the same checkout/network limitation. CI ran `bun run test:identity` on commit `da9d357793e37d900e3ee6034a026d991675b4e8` and passed 82 tests across 17 suites, with 0 failures.
+- Typecheck: not run locally for the same reason. The CI Typecheck step passed on that commit.
+- Existing TypeScript node:test suites: 154 passed, 0 failed. Firestore rules emulator suite: 11 passed, 0 failed.
+- Cloud CI run `52988426311` on `da9d357793e37d900e3ee6034a026d991675b4e8`: Classify change tier passed; Medhora checks passed; Typecheck, verification, production build, Cloudflare bundle validation and desktop/mobile smoke tests passed; CI gate passed.
 - Migration: not executed.
 - Merge/deploy: not performed.
 
