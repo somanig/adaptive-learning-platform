@@ -1,148 +1,106 @@
-# Adaptive Learning Platform
+# Adaptive Learning Platform (MEDHORA)
 
-**Turso is the system of record for the live platform and all forward production work.** The Worker verifies Firebase Authentication identity tokens; Turso is authoritative for application roles, enrolment, question content, review decisions, releases and learner progress. Firebase/Firestore is not a parallel production data store. Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+MEDHORA is an adaptive learning platform for Singapore Primary Mathematics, Primary 1 to Primary 6 (P1 to P6). Students practise maths questions at their own level. The system checks answers and gives feedback. A topic is visible to students only after content review and release.
 
-This repository contains an adaptive learning platform for Singapore Primary Mathematics, Primary 1 to Primary 6 (P1 to P6). Students practise maths questions at their own level. The system gives questions and feedback.
+- **Live app today:** MEDHORA in `medhora/` at `https://medhora.gksomani.workers.dev` (Worker `medhora`).
+- **Legacy live Worker:** the old P6 pilot in `cloudflare/` at `https://adaptive-p6-pilot.gksomani.workers.dev`. It is being retired.
+- **Planned, not live:** one unified API Worker in `api/worker/` with modules under `api/`. The modules exist on `main` as plain TypeScript with tests; the Worker and routes are open tasks and serve nothing today.
+- **Database:** Turso (libSQL), one shared database. Firebase Authentication is for sign-in only.
 
-A topic is visible to students only after content review and release. A topic is released only when the release gate passes. No topic is released by the seed.
+Architecture: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Handover guide for a new coder: [`docs/HANDOVER.md`](docs/HANDOVER.md). One-page agent brief: [`docs/AGENT_CONTEXT.md`](docs/AGENT_CONTEXT.md).
 
-This repository has two live web apps:
-
-- The old P6 pilot at https://adaptive-p6-pilot.gksomani.workers.dev (Worker `adaptive-p6-pilot`). It is a small, governed release.
-- Medhora at https://medhora.gksomani.workers.dev (Worker `medhora`). Medhora is the product the team works on now.
-
-Use synthetic data only. Do not onboard real children or enter real learner data until the open items in section 12 of `docs/HANDOVER.md` are closed.
+The repository is public. Use synthetic data only. Real names, emails, ages, answers and learner progress stay in Turso only and never go into git, docs, tests, logs or chat. Do not onboard real children until the open items in `docs/HANDOVER.md` section 11 are closed.
 
 ## Stack
 
-- TypeScript for the server, Worker, scripts and tests.
+- TypeScript for Workers, modules, scripts and tests.
 - React and Vite for the browser app.
-- Node.js and Express for the local development server.
 - Cloudflare Workers for the live backend.
-- Turso (libSQL) for the live database. Turso is the system of record.
-- Firebase Authentication for sign-in only. Firebase is not the live application database.
+- Turso (libSQL) for the database.
+- Firebase Authentication for sign-in only.
 - Bun 1.5.0 and Node.js 24 for local tools and CI.
 
 ## Folders
 
-- `cloudflare/worker.ts` — the live Worker. It serves the API and checks sign-in tokens.
-- `cloudflare/reviewRelease.ts` — the release gate and release/withdraw logic.
-- `cloudflare/web/` — the Cloudflare pilot browser UI, including the reviewer and admin panel.
-- `cloudflare/migrations/` — ordered SQL migration files for the P6 pilot schema in Turso.
-- `src/` — the main React front end.
-- `server/` — the local Node API, routes, services and middleware.
+- `medhora/` — the live MEDHORA app: React UI, Worker, curriculum data, migrations, scripts and tests.
+- `api/` — finished plain TypeScript modules on `main`: `shared`, `practice`, `identity`, `guardian`, `content`, `generator`, `curriculum`, the Turso adapters for `shared`, `identity` and `practice` (`api/adapters/turso/`), and the add-only data merge (`api/migrations/merge/`). Modules have a store interface, in-memory test store, add-only SQL migration (unrun) and tests. Built for the planned single API Worker.
+- `cloudflare/` — legacy P6 pilot Worker, release logic, web UI and migrations.
+- `src/` and `server/` — prototype front end and local Node server. Not live. Kept until the learning engine and tutor are ported.
 - `content/` — draft question batches and reports.
-- `scripts/` — build, validation, inspection, migration and deployment scripts.
-- `tests/` — automated tests. Test data is synthetic only.
-- `docs/` — runbooks, decisions, readiness records and this guide.
-- `medhora/` — the Medhora app, the product the team works on now. It has a React app built with Vite, a Cloudflare Worker in `medhora/worker/`, curriculum data in `medhora/data/`, SQL migrations in `medhora/migrations/`, scripts in `medhora/scripts/`, tests in `medhora/tests/`, and the question generator in `medhora/shared/questionGenerator.ts`. See section 16 of `docs/HANDOVER.md`.
-- `.github/workflows/` — CI, read-only inspection, controlled live maintenance and production deploy workflows.
+- `scripts/` — build, validation, repository safety, docs link check, inspection, migration and deploy helpers.
+- `tests/` — automated tests with synthetic data.
+- `docs/` — runbooks, decisions, task board and handover guide.
+- `.github/workflows/` — Cloud CI, read-only inspection, controlled maintenance and manual deploy workflows.
 
-## Run it locally
+Not on `main` yet: `api/worker`, `api/learning`, `api/admin`, `api/tutor` and the Turso adapters for content, guardian, admin and learning (TASK-022). They are open tasks or open pull requests.
 
-Use Bun 1.5.0. Older Bun versions fail on the lockfile. Check with `bun --version`.
+## Checks and results
 
-If you need Bun 1.5.0:
+These commands were run in a clone of `main` at `abd63f7` and re-checked on `a64410e` on 31 December 2026 (Node.js v24.22.1, Bun 1.3.14):
 
-```bash
-curl -fsSL https://bun.com/install | BUN_INSTALL="$HOME/.bun" bash -s "bun-v1.5.0"
-"$HOME/.bun/bin/bun" --version
-```
+| Command | Purpose | Result |
+|---|---|---|
+| `npx tsc --noEmit` | TypeScript check for the root and `api/` | Passed |
+| `bun run verify:fast` | Lint, typecheck and unit tests (CI small and normal tiers) | Passed |
+| `npm run test:shared` | Shared module tests | 24 passed |
+| `npm run test:practice` | Practice module tests | 73 passed |
+| `npm run test:identity` | Identity module tests | 82 passed |
+| `npm run test:guardian` | Guardian module tests | 26 passed |
+| `npm run test:content` | Content module tests | 98 passed |
+| `npm run test:generator` | Generator module tests | 36 passed |
+| `npm run test:adapters` | Turso adapter tests for shared, identity and practice | 15 passed |
+| `npm run test:curriculum` | Curriculum loader and mapper tests | 18 passed |
+| `npm run test:merge` | Add-only data merge tests | 20 passed |
+| `npm run test:unit` | Application verification and all root and module tests | Passed |
+| `node scripts/checkRepoSafety.mjs` | Repository safety check on changed files | Passed |
+| `node scripts/verifyDocsLinks.mjs --all-docs` | Relative Markdown link check | Passed: 93 files |
+| `cd medhora && npm install --no-audit --no-fund` | Install MEDHORA dependencies | Passed |
+| `cd medhora && npm run verify` | MEDHORA lint, typecheck, tests and build | Passed: 11 test files, 66 tests |
 
-Install locked dependencies:
+CI installs root dependencies with `bun install --frozen-lockfile` (Bun 1.5.0). The frozen install was not run during this docs refresh because the local Bun was 1.3.14; CI checks the lockfile on every code change. If a plain root install hits peer conflicts, use `npm install --legacy-peer-deps`.
 
-```bash
-bun install --frozen-lockfile
-```
+Cloud CI uses risk-based tiers (docs, small, normal, risky) picked from changed paths. The required check on `main` is **`CI gate`**. See [`docs/DEVELOPMENT_PROCESS.md`](docs/DEVELOPMENT_PROCESS.md).
 
-Common commands:
+## Sign-in and roles
 
-| Command | Purpose |
-|---|---|
-| `bun run dev` | Start the local Node development server on port 3000 |
-| `bun run lint` | TypeScript typecheck |
-| `bun run typecheck` | TypeScript typecheck (same compiler check as lint) |
-| `bun run verify:fast` | Fast local check: lint, typecheck and unit tests only |
-| `bun run test` | Application verification suite |
-| `bun run build` | Build the browser app and Node server |
-| `bun run cf:build` | Build the Cloudflare Worker bundle |
-| `bun run question-bank:validate-drafts` | Validate P5/P6 draft batches |
-| `bunx tsx --test tests/*.test.ts` | Run all TypeScript test files |
+The Worker verifies the Firebase ID token on every protected request, then reads the `users` row from Turso and checks that the account is enabled and has the right role. Roles are `student`, `guardian`, `reviewer` and `admin`. The older `parent` role name is renamed to `guardian` by the add-only merge in `api/migrations/merge/` (TASK-026, merged as `a64410e`); the backfill was not run. The MEDHORA onboarding profile in `medhora_profiles` has a separate persona field: `student`, `parent` or `teacher`. Roles come from the server-side row only; an unknown role is refused, never treated as admin.
 
-For local Node development you also need the ignored `.env` file and Firebase Admin access. See `docs/firebase-local-setup.md`. For Cloudflare work you need the Cloudflare values listed in the next section. Never commit `.env`, `wrangler.local.jsonc` or any secret value.
+## Database and migrations
 
-## Environment variables and repository secrets
+- One shared Turso database holds MEDHORA and pilot tables. Turso is the database today. Cloudflare D1 is history only.
+- Migrations are **add-only**: add tables and columns, never drop or rename an old table or column in the same release (rule D1 in [`docs/CODING_RULES.md`](docs/CODING_RULES.md)).
+- **Coding tasks never run migrations or scripts against live Turso.** Module migrations under `api/*/migrations/` and the MEDHORA migrations in `medhora/migrations/` are applied only through the approved deploy path, after a backup.
+- The MEDHORA deploy workflow applies `medhora/migrations/` and imports curriculum data on `main`. A backup guard before every migration is an open task, not on `main` yet. See [`docs/BACKUP_AND_RESTORE.md`](docs/BACKUP_AND_RESTORE.md) and [`docs/DATABASE.md`](docs/DATABASE.md).
 
-Names only. Never put values in the repository, chat, logs or documentation.
+## Deploy and rollback
 
-GitHub Actions secrets:
+Production deploy is manual only. There is no push trigger. Do not run `wrangler deploy` from a workspace or laptop.
 
-- `CLOUDFLARE_API_TOKEN` — Cloudflare API token for D1 and Worker inspection and deploy.
-- `FIREBASE_WEB_CONFIG` — public Firebase web configuration JSON for the separate live identity project.
+1. Merge a pull request to `main` only after `CI gate` is green on the exact head commit.
+2. The repository owner dispatches `.github/workflows/medhora-deploy.yml` on `main` with an `approval_reference`.
+3. The GitHub Environment `production` holds the run for **owner approval**. Only the repository owner approves production. Agents never dispatch, approve or deploy.
+4. The workflow checks that Cloud CI passed on the exact commit, runs migrations and curriculum import, builds, sets Worker secrets, deploys Worker `medhora`, and smoke tests the live site.
 
-GitHub Actions repository variables:
+Rollback: Worker code rollback uses earlier Cloudflare Worker versions with owner approval (dry run first; see [`docs/OPERATIONS_RUNBOOK.md`](docs/OPERATIONS_RUNBOOK.md)), or redeploy an earlier reviewed `main` commit. A Worker rollback changes code only. A database restore needs a verified backup and owner approval (see [`docs/BACKUP_AND_RESTORE.md`](docs/BACKUP_AND_RESTORE.md)). Never restore over live Turso without both.
 
-- `CF_ACCOUNT_ID` — Cloudflare account ID.
-- `CF_D1_DATABASE_ID` — live D1 database ID.
-- `CF_FREE_PLAN_CONFIRMED` — must be `yes` only when the account is on the Workers Free plan.
-- `FIREBASE_PROJECT_ID` — live Firebase identity project ID.
+## Task board and agent flow
 
-Values used by Cloudflare scripts and the deploy workflow (supplied at run time, not committed):
+- Task instructions live in [`docs/AGENT_TASKS.md`](docs/AGENT_TASKS.md); unassigned tasks are in `docs/tasks/`. Room order is in [`docs/tasks/ASSIGNMENTS.md`](docs/tasks/ASSIGNMENTS.md).
+- Read `docs/AGENT_CONTEXT.md` first, then the task block, then only the files the task names.
+- Work on the branch named in the task, cut from current `main`. One pull request per task. Do not push to `main`.
+- Do not merge and do not deploy. Wait for `CI gate` to be green on the exact PR head. Set the task block to Status `review` with a short agent report.
+- Follow [`docs/CODING_RULES.md`](docs/CODING_RULES.md) and [`docs/AGENT_WORKFLOW.md`](docs/AGENT_WORKFLOW.md). Do not touch `medhora/`, `cloudflare/`, `src/`, `server/` or other modules unless the task says so.
 
-- `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CF_ACCOUNT_ID`, `CF_D1_DATABASE_ID`, `CF_FREE_PLAN_CONFIRMED`, `FIREBASE_PROJECT_ID`, `FIREBASE_WEB_CONFIG`.
-- `DEPLOYMENT_BUILD_ID` — set by the deploy workflow to the checked-out commit SHA.
-- `CLOUDFLARE_WORKER_URL` — optional base URL for the smoke test script.
+## Secrets
 
-Local Node development variables (in the ignored `.env` file, names only):
-
-- `FIREBASE_PROJECT_ID`, `FIREBASE_DATABASE_ID`, `FIREBASE_USE_EMULATOR`, `BOOTSTRAP_ADMIN_EMAIL`, `GOOGLE_APPLICATION_CREDENTIALS`.
-
-Front end build variables use the `VITE_` prefix. CI supplies placeholder public values for local builds. Do not put server secrets in `VITE_` variables.
-
-## Sign-in and authorisation
-
-Firebase Authentication handles sign-in only. The browser gets a Firebase ID token. The Worker verifies that token on every protected request. The Worker then reads the user row from Turso and checks that the account is enabled and has the right role.
-
-Roles in the Turso `users` table are `student`, `guardian`, `reviewer` and `admin`. The Medhora onboarding profile adds a separate `medhora_profiles` table with persona `student`, `parent` or `teacher`.
-
-- The first administrator is claimed once from the private `bootstrap_admin` table. Never commit that email.
-- Other verified users request access. An administrator approves or denies the request and picks a role.
-- A disabled user row blocks access on the next request.
-- Each guardian endpoint checks the guardian-child link in Turso. A different family gets `404`.
-- Reviewer and admin routes check the role in Turso on the server. A reviewer cannot release or withdraw a topic.
-- Turso is authoritative for roles, enrolment, content, review, release, attempts and progress.
-
-## Deployment
-
-Production deploy is manual only. There is no push trigger.
-
-1. Merge the pull request to `main` after `CI gate` passes on the exact head commit.
-2. Wait for Cloud CI on the merged `main` commit to pass. Pushes to `main` always run the full checks.
-3. Dispatch `.github/workflows/cloudflare-deploy.yml` on `main` with an `approval_reference` input. Example: `owner-approved-go-live-2026-12-30`.
-4. The GitHub Environment `production` holds the run for owner approval. Only the repository owner can approve it.
-5. After approval, the workflow checks that Cloud CI passed on the exact checked-out commit.
-6. The workflow builds with `DEPLOYMENT_BUILD_ID` set to the checked-out commit SHA, deploys the Worker with tag `commit-<sha>`, records the Worker version, and uploads a deployment record artifact.
-7. The smoke test runs read-only requests.
-
-Do not run `wrangler deploy` from a workspace. Do not dispatch the workflow in a retry loop. Dispatch once and wait.
-
-Medhora has its own deploy workflow: `.github/workflows/medhora-deploy.yml` (name `Medhora Production Deploy`). It applies Medhora migrations, imports curriculum data, builds the React app, sets Worker secrets and deploys Worker `medhora`.
-
-## Checks
-
-Cloud CI uses risk-based tiers: docs only, small code, normal code and risky. The tier is picked from the changed paths. Read [Development process and checks](docs/DEVELOPMENT_PROCESS.md) for the tier rules, the risky path list, the local `bun run verify:fast` command and the measured run times.
-
-The required status check on `main` is `CI gate`. It passes only when the required job for the selected tier passes.
+Secrets live outside the repository: GitHub Actions secrets and variables, Cloudflare Worker secrets, and ignored local `.env` files. Names only: `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` for Turso, `CLOUDFLARE_API_TOKEN` for Cloudflare, and `FIREBASE_PROJECT_ID` and `FIREBASE_WEB_CONFIG` for Firebase. Never commit `.env`, `wrangler.local.jsonc`, a database dump or a secret value. Front-end build variables use the `VITE_` prefix and hold no server secrets.
 
 ## More documentation
 
-- `docs/HANDOVER.md` — full handover guide, including live environment facts, database, deploy, backup and restore, review and release, and the Medhora run and API reference.
-- `docs/OPERATIONS_RUNBOOK.md` — day-to-day operations.
-- `docs/BACKUP_AND_RESTORE.md` — backup and restore drill for the live database.
-- `docs/DEVELOPMENT_PROCESS.md` — CI tiers and checks.
-- `docs/CONTENT_REVIEW_AND_RELEASE.md` — content review and release.
-- `docs/GUARDIAN_CONSENT_EXPORT_DELETION.md` — guardian, consent, export and deletion.
-- `docs/PHASE1_PHASE2_COMPLETION_2026-12-30.md` — phase completion record.
-- Legal and safeguarding: `docs/TERMS_OF_USE.md`, `docs/PRIVACY_NOTICE.md` and `docs/INCIDENT_AND_SAFEGUARDING_RUNBOOK.md`.
-- Architecture: `docs/ARCHITECTURE.md`.
-
+- [`docs/HANDOVER.md`](docs/HANDOVER.md) — full handover guide: live state, modules, Worker routes, migrations, deploy and rollback, task flow, checks, secrets and open items.
+- [`docs/OPERATIONS_RUNBOOK.md`](docs/OPERATIONS_RUNBOOK.md) — health, Worker rollback and topic withdraw.
+- [`docs/BACKUP_AND_RESTORE.md`](docs/BACKUP_AND_RESTORE.md) — backup and restore drill.
+- [`docs/DEVELOPMENT_PROCESS.md`](docs/DEVELOPMENT_PROCESS.md) — CI tiers and checks.
+- [`docs/CONTENT_REVIEW_AND_RELEASE.md`](docs/CONTENT_REVIEW_AND_RELEASE.md) — content review and release.
+- [`docs/GUARDIAN_CONSENT_EXPORT_DELETION.md`](docs/GUARDIAN_CONSENT_EXPORT_DELETION.md) — guardian, consent, export and deletion.
+- Legal and safeguarding: [`docs/TERMS_OF_USE.md`](docs/TERMS_OF_USE.md), [`docs/PRIVACY_NOTICE.md`](docs/PRIVACY_NOTICE.md), [`docs/INCIDENT_AND_SAFEGUARDING_RUNBOOK.md`](docs/INCIDENT_AND_SAFEGUARDING_RUNBOOK.md).

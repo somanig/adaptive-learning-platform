@@ -34,6 +34,19 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
+### TASK-044 - Refresh handover docs for the team
+- Agent: freebuff
+- Lane: 35, Docs
+- Branch: `agent/freebuff/task-044-handover-docs` from main
+- Status: review
+- Objective: `docs/HANDOVER.md` and the README tell the truth: modules, the new Worker, Turso, deploy and rollback steps, and the task flow. Remove stale D1 notes. Carries out Phase 7 and 8.
+- Scope: docs only. Do not change code.
+- Tests: link check and docs CI pass; every command in the guide was run once and its result recorded.
+- Done when: a new coder can follow it without asking.
+
+#### Agent report
+Done on branch `agent/freebuff/task-044-handover-docs` from current `main` (`a64410e`). Docs only: rewrote `docs/HANDOVER.md` and refreshed the root `README.md`, then moved this block. Both tell the real state of `main`: MEDHORA (`medhora/`) is the live app, the old P6 pilot (`cloudflare/`) is a legacy live Worker, the single API Worker (`api/worker/`) is planned and not built. Listed the finished modules on `main` (shared, practice, identity, guardian, content, generator, curriculum, the Turso adapters for shared, identity and practice, and the add-only data merge) and the modules not on `main` yet, Turso and the add-only migration rule (coding tasks never run migrations), the MEDHORA and pilot deploy workflows with owner approval on the `production` environment, Worker and database rollback, the task board and agent flow, CI tiers and the `CI gate`, what not to touch, and secret names only. Removed stale D1 statements and the account email. Every command in the guide was run once in the clone and its result recorded; deploy, frozen install and dev servers were marked as not run. Link check, repository safety check, typecheck, `verify:fast`, `test:unit`, all module tests and MEDHORA `verify` passed. No code changed, no merge and no deploy.
+
 ### TASK-021 - Turso adapters for shared, identity and practice
 - Agent: freebuff
 - Lane: 14, Data adapters
