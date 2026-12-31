@@ -34,7 +34,7 @@ describe('MemoryIdentityStore', () => {
     ]);
   });
 
-  it('supports replacing seeded profile and guardian-link records without mutating prior copies', async () => {
+  it('supports separate guardian links for a child without mutating prior copies', async () => {
     const store = new MemoryIdentityStore();
     store.putProfile({ id: 'guardian-a', role: 'guardian' });
     store.putGuardianLink({ guardianId: 'guardian-a', childId: 'student-a', linkedAt: 'now', status: 'active' });
@@ -42,7 +42,7 @@ describe('MemoryIdentityStore', () => {
     store.putGuardianLink({ guardianId: 'guardian-b', childId: 'student-a', linkedAt: 'later', status: 'revoked' });
     assert.equal((await store.getProfileById('guardian-a'))?.role, 'guardian');
     assert.equal(firstRead?.guardianId, 'guardian-a');
-    assert.equal((await store.getGuardianLinkByChildId('student-a'))?.guardianId, 'guardian-b');
+    assert.equal((await store.getGuardianLinkByChildId('student-a', 'guardian-b'))?.guardianId, 'guardian-b');
   });
 
   it('does not fabricate missing profiles or links', async () => {
