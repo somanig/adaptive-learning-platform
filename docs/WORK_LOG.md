@@ -1,3 +1,10 @@
+## 2026-12-31 - ChatGPT - TASK-004 landing heading test follow-up
+
+- What: inspected Cloud CI run #1626. Lint and typecheck passed; 15 of 16 Medhora tests passed. The remaining landing-page test expected spaces between the three H1 lines, but explicit line breaks render no intervening spaces. Updated the assertion to match the actual rendered heading using a regular expression. No tests were removed or weakened.
+- Branch / PR: `gpt/medhora-cover`, [PR #174](https://github.com/somanig/adaptive-learning-platform/pull/174), fix commit `0efc4f691d7683c57041f0f4d5608fb7210cd4fc`.
+- Checks: Cloud CI run [#1626](https://github.com/somanig/adaptive-learning-platform/actions/runs/52892892112) failed only on that heading assertion; normal-change checks passed. No new run for the fix commit was visible at the latest check, so `npm run verify` and the required CI gate are not yet verified.
+- Open: the branch is three commits behind main. The authenticated home still cannot show the real progress/activity sections required by the design because no student-summary endpoint exists and this task prohibits Worker/API changes. PR #174 remains open; no merge or deployment.
+
 ## 2026-12-31 - ChatGPT - TASK-004 CI failure fix
 
 - What: inspected the first Medhora verification run added by the merged CI workflow. It exposed two stale landing-page tests expecting the previous public tagline and free-access wording. Updated `medhora/tests/landing.test.tsx` to assert the current approved copy; no checks were removed or weakened.
