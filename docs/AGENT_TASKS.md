@@ -49,6 +49,21 @@ What the agent did, files changed, check results, anything still open.
 #### Agent report
 Implemented `api/adapters/sqlClient.ts` and `api/adapters/turso/` with `TursoSharedStore`, `TursoIdentityStore` and `TursoPracticeStore` over the existing add-only migrations. The ports did not change. Tests use a fake SQL client that records SQL and params and cover insert, read by id, scoped reads, disabled profile, duplicate attempt counted once, and audit lines with no answer or learner text. Added `test:adapters`, chained it into `test:unit`, added a CI step, plus README and REPORT. Schema gaps noted for later add-only migrations: `profiles` has no `enabled` column, `attempts` has no `outcome` column, and identity `guardian_links` has no `status` column. Migration not run, nothing deployed.
 
+### TASK-023 - One API Worker with module routes and a router
+- Agent: freebuff
+- Lane: 15, API worker
+- Branch: `agent/freebuff/task-023-api-worker-skeleton` from main
+- Status: review
+- Needs first: TASK-015 to TASK-019 on main.
+- Objective: a new Worker entry at `api/worker/` mounts one route table per module, uses only module public functions, and answers `/api/health`. Carries out Phase 2.
+- Scope: create `api/worker/` and one wrangler config for it, plus a CI build check. Do not edit `medhora/`, `cloudflare/` or existing deploy workflows. Do not switch anything live.
+- What to build: read `medhora/worker/index.ts` and `cloudflare/worker.ts` for route shapes. Small files: router, error mapping, auth middleware over `api/identity/`, rate limit and audit through `api/shared/`. Routes are thin: parse, guard, call the module, return JSON with no-store. A module not wired yet returns 501.
+- Tests: route tests with in-memory stores; missing token 401, wrong role 403, unknown route 404, health 200, module error maps to a safe reply.
+- CI: `test:worker`, plus a build check for the new Worker. Do not deploy.
+
+#### Agent report
+Done on branch `agent/freebuff/task-023-api-worker-skeleton`. Added `api/worker/` with one entry (`index.ts`), one router, one route table per module, and `wrangler.jsonc`. The request pipeline runs auth through `api/identity`, rate limit and audit through `api/shared`, safe error mapping, and returns JSON with `no-store`. Health answers 200, unknown routes 404, wrong method 405, missing token 401, wrong role 403, rate limit 429, and module errors give a safe reply with no internals. Content, learning and admin tables return 501 until they are wired. 37 worker tests pass with in-memory stores, `bun run lint` passes, the worker strict typecheck passes, `bun run build:worker` (wrangler dry run) passes, and the existing module suites still pass. CI gained `test:worker` (chained into `test:unit`) and `build:worker` in the risky tier, and `classifyCiChange.mjs` sends `api/worker/` changes to the risky tier. `medhora/`, `cloudflare/` and deploy workflows are untouched. No deployment, no merge. Full file table and checks: `api/worker/REPORT.md`.
+
 ### TASK-020 - Port the AI tutor behind an off flag into api/tutor
 - Agent: chatgpt
 - Lane: 13, Tutor
