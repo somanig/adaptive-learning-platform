@@ -8,7 +8,7 @@ import { getFirebaseAuth, signOutMedhora } from '../lib/firebase';
 const faqs = [
   { q: 'How do I access the MEDHORA pilot?', a: 'Choose Create account or Sign in. The current practice experience uses Google sign-in through Firebase. Once signed in, you can start a Mathematics practice session.' },
   { q: 'Which levels and pathways are included?', a: 'The curriculum covers Primary 1 to Primary 6. Primary 1 to 4 share a common pathway. Primary 5 and 6 include Standard and Foundation pathways.' },
-  { q: 'What happens after I answer a question?', a: 'MEDHORA marks your answer and shows the correct answer with step-by-step working, so you can follow the method and understand the result.' },
+  { q: 'What kind of questions will I see?', a: 'Practice includes numeric and multiple-choice questions. MEDHORA marks your answer and shows the correct answer with step-by-step working.' },
   { q: 'Who is the current pilot for?', a: 'The available pilot is for students practising Singapore MOE Primary Mathematics. Parent and teacher workspaces are not part of this pilot yet.' },
   { q: 'How is learning data handled?', a: 'Sign-in is handled by Firebase. Practice requests go through the MEDHORA Worker and saved learning activity stays in the shared application database. Do not share your sign-in details.' },
 ];
@@ -226,7 +226,7 @@ export default function LandingPage() {
         <section className="nova-section faq-section" id="faq">
           <div className="container faq-container">
             <div className="nova-section-heading centered-heading"><p className="eyebrow">GOOD TO KNOW</p><h2>Questions, <span>answered.</span></h2><p>Useful details before you begin the free pilot.</p></div>
-            <div className="faq-list">{faqs.map((faq, index) => <article className={`faq-item ${openFaq === index ? 'is-open' : ''}`} key={faq.q}><button type="button" className="faq-question" aria-expanded={openFaq === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpenFaq(openFaq === index ? null : index)}>{faq.q}<span aria-hidden="true">+</span></button><div className="faq-answer-wrap" id={`faq-answer-${index}`}><p className="faq-answer">{faq.a}</p></div></article>)}</div>
+            <div className="faq-list">{faqs.map((faq, index) => <article id={index === 4 ? "data-and-privacy" : undefined} className={`faq-item ${openFaq === index ? 'is-open' : ''}`} key={faq.q}><button type="button" className="faq-question" aria-expanded={openFaq === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpenFaq(openFaq === index ? null : index)}>{faq.q}<span aria-hidden="true">+</span></button><div className="faq-answer-wrap" id={`faq-answer-${index}`}><p className="faq-answer">{faq.a}</p></div></article>)}</div>
           </div>
         </section>
 
