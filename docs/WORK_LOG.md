@@ -1,3 +1,11 @@
+## 2026-12-31 - ChatGPT - TASK-007 onboarding and topic-accurate practice assessment
+
+- What: inspected the assigned gpt/medhora-onboarding branch and current Medhora profile, Worker, practice picker, migration and generator implementations. Confirmed onboarding persistence/UI are absent; the picker lists objective rows and filters only by level; the generator has broad templates that do not guarantee topic fit. Confirmed the existing Medhora deploy workflow applies numbered migrations.
+- Files changed: task status and Agent report in docs/AGENT_TASKS.md only; no application files changed.
+- Branch: gpt/medhora-onboarding. No pull request created.
+- Checks: not run; no code changes were made.
+- Status: blocked. This session had no working Medhora checkout/dependency execution environment to implement and verify the required coordinated schema, Worker, onboarding UI, picker, generator and tests. The assigned branch remains unchanged.
+
 ## 2026-12-31 - Freebuff - Student app reference added, TASK-008 queued
 
 - Owner shared the signed-in Medhora app mock (sidebar format) and said: "We have to use at least 95% of this format." Recorded the format in `docs/design/reference/medhora-student-app.md`, with truth rules: real data only, honest coming soon states for features not built yet.
