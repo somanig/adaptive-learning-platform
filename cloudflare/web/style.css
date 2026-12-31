@@ -56,5 +56,13 @@ table{border-collapse:collapse;width:100%;min-width:560px}
 caption{text-align:left;font-weight:600;color:var(--muted);padding-bottom:8px}
 th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 th{font-weight:700;color:#4c3b83;background:#faf9ff}
+.tab-list{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.tab-list [role=tab]{background:#fff;color:#4c369e;border:1px solid #d9d1ed}
+.tab-list [role=tab]:hover:not(:disabled){background:#f5f2ff}
+.tab-list [role=tab][aria-selected=true]{background:#5740b5;color:#fff;border-color:#5740b5}
+.notice{padding:12px 14px;border:1px solid #f0d9a8;border-radius:12px;background:#fff8e8;color:#6b4a00}
+.status-pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:#faf9ff;color:#4c3b83}
+.status-approved{background:#e8f7f1;border-color:#ccebdd;color:#245f4b}
+.status-waiting,.status-changed,.status-rejected{background:#fff8e8;border-color:#f0d9a8;color:#6b4a00}
 @media(max-width:600px){main{padding:14px}header{align-items:flex-start}.pilot-label{font-size:10px}.row>button{flex:1 1 auto}.student-question .row button{width:100%}section,article{border-radius:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
