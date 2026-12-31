@@ -34,16 +34,41 @@ type Question = {
   choices?: string[];
 };
 
-const rows = curriculum as CurriculumRow[];
+type Persona = 'student' | 'parent' | 'teacher';
+type Profile = {
+  persona: Persona;
+  fullName: string;
+  age: number;
+  primaryLevel: number;
+  mathsPathway: 'standard' | 'foundation' | null;
+  practiseAsStudent: boolean;
+};
+type ProfileForm = {
+  persona: Persona;
+  fullName: string;
+  age: string;
+  primaryLevel: number;
+  mathsPathway: 'standard' | 'foundation';
+  practiseAsStudent: boolean;
+};
 
+const rows = curriculum as CurriculumRow[];
 function curriculumRowId(row: CurriculumRow): string {
   return `${row.subject}-${row.level}-${row.pathway}-${row.objective_code}`;
 }
+const blankForm: ProfileForm = {
+  persona: 'student', fullName: '', age: '', primaryLevel: 1,
+  mathsPathway: 'standard', practiseAsStudent: true,
+};
 
 export default function PracticePage() {
   const [auth, setAuth] = useState<Auth | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  const [profileReady, setProfileReady] = useState(false);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [editingProfile, setEditingProfile] = useState(false);
+  const [profileForm, setProfileForm] = useState<ProfileForm>(blankForm);
   const [level, setLevel] = useState<number>(1);
   const [curriculumId, setCurriculumId] = useState<string>('');
   const [question, setQuestion] = useState<Question | null>(null);
@@ -54,7 +79,18 @@ export default function PracticePage() {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
 
-  const topics = useMemo(() => rows.filter((row) => row.level === level), [level]);
+  const topicRows = useMemo(() => {
+    if (!profile) return [];
+    const eligible = rows.filter((row) =>
+      row.level === profile.primaryLevel &&
+      (profile.primaryLevel < 5 || row.pathway === profile.mathsPathway)
+    );
+    const unique = new Map<string, CurriculumRow>();
+    for (const row of eligible) {
+      if (!unique.has(row.topic)) unique.set(row.topic, row);
+    }
+    return [...unique.values()].sort((a, b) => a.topic.localeCompare(b.topic));
+  }, [profile]);
 
   useEffect(() => {
     let active = true;
@@ -66,11 +102,17 @@ export default function PracticePage() {
         setUser(nextUser);
         setAuthReady(true);
         setError('');
+        if (!nextUser) {
+          setProfile(null);
+          setProfileReady(true);
+          setEditingProfile(false);
+        }
       });
     }).catch((cause: unknown) => {
       if (!active) return;
       setError(cause instanceof Error ? cause.message : 'Google sign-in is unavailable.');
       setAuthReady(true);
+      setProfileReady(true);
     });
     return () => {
       active = false;
@@ -79,10 +121,56 @@ export default function PracticePage() {
   }, []);
 
   useEffect(() => {
-    if (topics.length > 0 && !topics.some((row) => row.objective_code === curriculumId)) {
-      setCurriculumId(topics[0]!.objective_code);
+    if (!user) return;
+    let active = true;
+    setProfileReady(false);
+    (async () => {
+      try {
+        const token = await user.getIdToken();
+        const response = await fetch(`${API_BASE}/api/me/profile`, {
+          headers: { Authorization: `Bearer ${token}` },
+          cache: 'no-store',
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error ?? 'Could not load your profile.');
+        if (!active) return;
+        const saved = data.profile as Profile | null;
+        setProfile(saved);
+        if (saved) {
+          setProfileForm({
+            persona: saved.persona,
+            fullName: saved.fullName,
+            age: String(saved.age),
+            primaryLevel: saved.primaryLevel,
+            mathsPathway: saved.mathsPathway ?? 'standard',
+            practiseAsStudent: saved.practiseAsStudent,
+          });
+        } else {
+          setProfileForm({ ...blankForm, fullName: user.displayName ?? '' });
+        }
+      } catch (cause) {
+        if (active) setError(cause instanceof Error ? cause.message : 'Could not load your profile.');
+      } finally {
+        if (active) setProfileReady(true);
+      }
+    })();
+    return () => { active = false; };
+  }, [user]);
+
+  useEffect(() => {
+    if (!profile) return;
+    setLevel(profile.primaryLevel);
+    setCurriculumId('');
+    setQuestion(null);
+    setResult(null);
+    setAnswer('');
+  }, [profile]);
+
+  useEffect(() => {
+    if (topicRows.length > 0 && !topicRows.some((row) => curriculumRowId(row) === curriculumId)) {
+      setCurriculumId(curriculumRowId(topicRows[0]!));
     }
-  }, [topics, curriculumId]);
+  }, [topicRows, curriculumId]);
 
   async function handleSignIn() {
     if (!auth) return;
@@ -112,9 +200,42 @@ export default function PracticePage() {
     }
   }
 
+  async function saveProfile(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!user) return;
+    setLoading(true);
+    setError('');
+    try {
+      const token = await user.getIdToken();
+      const response = await fetch(`${API_BASE}/api/me/profile`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({
+          persona: profileForm.persona,
+          fullName: profileForm.fullName.trim(),
+          age: Number(profileForm.age),
+          primaryLevel: profileForm.primaryLevel,
+          mathsPathway: profileForm.primaryLevel >= 5 ? profileForm.mathsPathway : null,
+          practiseAsStudent: profileForm.persona === 'student' || profileForm.practiseAsStudent,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error ?? 'Could not save your profile.');
+      setProfile(data.profile as Profile);
+      setEditingProfile(false);
+      setQuestion(null);
+      setResult(null);
+      setAnswer('');
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Could not save your profile.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
   async function loadNext() {
     if (!user) return;
-    const row = rows.find((item) => item.objective_code === curriculumId && item.level === level);
+    const row = topicRows.find((item) => curriculumRowId(item) === curriculumId);
     if (!row) {
       setError('Choose a topic first.');
       return;
@@ -143,7 +264,7 @@ export default function PracticePage() {
 
   async function checkAnswer() {
     if (!question || !attemptId || !user) return;
-    const row = rows.find((item) => item.objective_code === curriculumId && item.level === level);
+    const row = topicRows.find((item) => curriculumRowId(item) === curriculumId);
     if (!row) return;
     setLoading(true);
     setError('');
@@ -165,8 +286,8 @@ export default function PracticePage() {
     }
   }
 
-  if (!authReady) {
-    return <main className="practice-page"><p role="status">Loading secure sign-in…</p></main>;
+  if (!authReady || (user && !profileReady)) {
+    return <main className="practice-page"><p role="status">Loading your secure MEDHORA profile…</p></main>;
   }
 
   if (!user) {
@@ -185,31 +306,105 @@ export default function PracticePage() {
     );
   }
 
+  if (!profile || editingProfile) {
+    return (
+      <main className="practice-page">
+        <section className="practice-auth-card profile-card">
+          <p className="eyebrow">A few details first</p>
+          <h1>{profile ? 'Edit your profile' : 'Welcome to MEDHORA'}</h1>
+          <p>Tell us how you will use MEDHORA. You can update these details later.</p>
+          <form className="profile-form" onSubmit={saveProfile}>
+            <label> I am a
+              <select value={profileForm.persona} onChange={(event) => {
+                const persona = event.target.value as Persona;
+                setProfileForm((current) => ({ ...current, persona, practiseAsStudent: persona === 'student' }));
+              }}>
+                <option value="student">Student</option>
+                <option value="parent">Parent</option>
+                <option value="teacher">Teacher</option>
+              </select>
+            </label>
+            <label>Full name
+              <input required maxLength={100} value={profileForm.fullName} onChange={(event) => setProfileForm((current) => ({ ...current, fullName: event.target.value }))} />
+            </label>
+            <label>Age
+              <input required type="number" min={5} max={120} step={1} value={profileForm.age} onChange={(event) => setProfileForm((current) => ({ ...current, age: event.target.value }))} />
+            </label>
+            <label>Primary level
+              <select value={profileForm.primaryLevel} onChange={(event) => setProfileForm((current) => ({ ...current, primaryLevel: Number(event.target.value) }))}>
+                {[1, 2, 3, 4, 5, 6].map((item) => <option key={item} value={item}>Primary {item}</option>)}
+              </select>
+            </label>
+            {profileForm.primaryLevel >= 5 && (
+              <label>Maths pathway
+                <select value={profileForm.mathsPathway} onChange={(event) => setProfileForm((current) => ({ ...current, mathsPathway: event.target.value as 'standard' | 'foundation' }))}>
+                  <option value="standard">Standard</option>
+                  <option value="foundation">Foundation</option>
+                </select>
+              </label>
+            )}
+            {profileForm.persona !== 'student' && (
+              <label className="profile-practise-choice">
+                <input type="checkbox" checked={profileForm.practiseAsStudent} onChange={(event) => setProfileForm((current) => ({ ...current, practiseAsStudent: event.target.checked }))} />
+                I also want to practise maths as a student
+              </label>
+            )}
+            {error && <p className="practice-error" role="alert">{error}</p>}
+            <button type="submit" disabled={loading}>{loading ? 'Saving…' : 'Save and continue'}</button>
+            {profile && <button type="button" className="profile-cancel" onClick={() => setEditingProfile(false)}>Cancel</button>}
+          </form>
+        </section>
+      </main>
+    );
+  }
+
+  if (profile.persona !== 'student' && !profile.practiseAsStudent) {
+    return (
+      <main className="practice-page">
+        <div className="practice-account">
+          <span>Signed in as {profile.fullName}</span>
+          <button className="practice-signout" onClick={() => setEditingProfile(true)}>Edit profile</button>
+          <button className="practice-signout" onClick={handleSignOut} disabled={loading}>Sign out</button>
+        </div>
+        <section className="practice-auth-card">
+          <p className="eyebrow">{profile.persona === 'parent' ? 'Parent space' : 'Teacher space'}</p>
+          <h1>Your {profile.persona} view is coming soon</h1>
+          <p>We are preparing this part of MEDHORA. You can update your profile or choose to practise maths as a student.</p>
+          <button onClick={() => {
+            setProfileForm((current) => ({ ...current, practiseAsStudent: true }));
+            setEditingProfile(true);
+          }}>Practise as a student</button>
+        </section>
+      </main>
+    );
+  }
+
   return (
     <main className="practice-page">
       <div className="practice-account">
-        <span>Signed in as {user.displayName || user.email || 'Google account'}</span>
+        <span>Signed in as {profile.fullName} · Primary {profile.primaryLevel}{profile.mathsPathway ? ` · ${profile.mathsPathway === 'standard' ? 'Standard' : 'Foundation'}` : ''}</span>
+        <button className="practice-signout" onClick={() => setEditingProfile(true)}>Edit profile</button>
         <button className="practice-signout" onClick={handleSignOut} disabled={loading}>Sign out</button>
       </div>
-      <h1>Practice</h1>
+      <h1>Maths practice</h1>
+      <p>Choose a topic from your saved level and pathway.</p>
       <div className="practice-controls">
         <label>
-          Level
-          <select value={level} onChange={(event) => setLevel(Number(event.target.value))}>
-            {[1, 2, 3, 4, 5, 6].map((item) => <option key={item} value={item}>Primary {item}</option>)}
-          </select>
-        </label>
-        <label>
           Topic
-          <select value={curriculumId} onChange={(event) => setCurriculumId(event.target.value)}>
-            {topics.map((topic) => (
-              <option key={topic.objective_code} value={topic.objective_code}>
-                {topic.topic} ({topic.content_strand})
+          <select value={curriculumId} onChange={(event) => {
+            setCurriculumId(event.target.value);
+            setQuestion(null);
+            setResult(null);
+            setAnswer('');
+          }}>
+            {topicRows.map((topic) => (
+              <option key={curriculumRowId(topic)} value={curriculumRowId(topic)}>
+                {topic.topic}
               </option>
             ))}
           </select>
         </label>
-        <button onClick={loadNext} disabled={loading}>Start / Next question</button>
+        <button onClick={loadNext} disabled={loading || !curriculumId}>Start / Next question</button>
       </div>
       {error && <p className="practice-error" role="alert">{error}</p>}
       {question && (
