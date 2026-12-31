@@ -10,7 +10,9 @@ One page for every coding agent. Read this first, then only the files your task 
 - Never commit keys or `.env`. The Turso URL and token, Firebase and Gemini keys live outside the repo.
 - Coding rules: `docs/CODING_RULES.md`. One job per file. Aim 500 lines per file, 1200 maximum. Tests in their own files. Add-only SQL migrations. No new package without a reason in the report.
 - No line target. Build the one job the task names, test it, then stop.
+- Build fresh from your task block and `docs/ARCHITECTURE.md`. If the block says "what to port", read only the files it names, for behaviour, then write clean new code. Do not read the old app broadly.
 - Write each file whole. Run the tests once at the end. Do not merge `main` into your branch; the integrator resolves conflicts.
+- Open the pull request and report when your local tests pass. Do not wait for CI. The integrator runs CI and merges.
 
 ## Module pattern
 Every new module under `api/<name>/` follows the same shape. Copy it from a finished module instead of inventing one:
@@ -20,7 +22,7 @@ Every new module under `api/<name>/` follows the same shape. Copy it from a fini
 - `tests/`: node:test files run with `tsx --test api/<name>/tests/*.test.ts`.
 - `migrations/0001_<name>.sql`: add-only, never run by the task.
 - `README.md`: what the module owns, its ports, its rules, how to run its tests.
-- `REPORT.md`: source files read, file table with line counts and what covers each file, total lines, each check with its result, open items.
+- `REPORT.md`: source files read, file table with line counts and what covers each file, total lines, each check with its result, open items. Keep it short.
 - No Firestore, Firebase, Gemini or network calls inside `api/`. No import from `src/`, `server/` or `cloudflare/`.
 
 ## Finished modules on main
@@ -31,7 +33,7 @@ Every new module under `api/<name>/` follows the same shape. Copy it from a fini
 - `npx tsc --noEmit` for types.
 - `npm run test:<module>` for the module tests, then `npm run test:unit`.
 - `tests/questionBankMigration.test.ts` imports `eslint`, which is not in `package.json`. If tsc complains, run `npm install --no-save --legacy-peer-deps eslint@10.17.0` and do not edit `package.json` for that.
-- Wait for `CI gate` to show green on the head commit before you report. Fix what it reports.
+- You do not need to wait for `CI gate`. Open the pull request and report. The integrator checks CI and fixes or merges.
 
 ## Do not touch
 `medhora/`, `cloudflare/`, `src/`, `server/` and other modules' folders, unless your task says to.
