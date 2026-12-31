@@ -70,7 +70,8 @@ export default function PracticePage() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [editingProfile, setEditingProfile] = useState(false);
   const [profileForm, setProfileForm] = useState<ProfileForm>(blankForm);
-  const [curriculumId, setCurriculumId] = useState<string>('');\n  const [activeCurriculumId, setActiveCurriculumId] = useState<string>('');
+  const [curriculumId, setCurriculumId] = useState<string>('');
+  const [activeCurriculumId, setActiveCurriculumId] = useState<string>('');
   const [question, setQuestion] = useState<Question | null>(null);
   const [attemptId, setAttemptId] = useState<string>('');
   const [curriculumTitle, setCurriculumTitle] = useState<string>('');
@@ -164,14 +165,15 @@ export default function PracticePage() {
   useEffect(() => {
     if (!profile) return;
     setCurriculumId('');
+    setActiveCurriculumId('');
     setQuestion(null);
     setResult(null);
     setAnswer('');
   }, [profile]);
 
   useEffect(() => {
-    if (topicRows.length > 0 && !topicRows.some((row) => curriculumRowId(row) === curriculumId)) {
-      setCurriculumId(curriculumRowId(topicRows[0]!));
+    if (topicRows.length > 0 && !topicRows.some((row) => row.topic === curriculumId)) {
+      setCurriculumId(topicRows[0]!.topic);
     }
   }, [topicRows, curriculumId]);
 
@@ -255,6 +257,7 @@ export default function PracticePage() {
     try {
       const token = await user.getIdToken();
       const id = curriculumRowId(row);
+      setActiveCurriculumId(id);
       const response = await fetch(`${API_BASE}/api/practice/next?curriculumId=${encodeURIComponent(id)}&after=${Date.now()}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -277,7 +280,6 @@ export default function PracticePage() {
     setError('');
     try {
       const token = await user.getIdToken();
-      const id = curriculumRowId(row);
       const response = await fetch(`${API_BASE}/api/practice/answer`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
@@ -412,6 +414,7 @@ export default function PracticePage() {
           Topic
           <select value={curriculumId} onChange={(event) => {
             setCurriculumId(event.target.value);
+            setActiveCurriculumId('');
             setQuestion(null);
             setResult(null);
             setAnswer('');
