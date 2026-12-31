@@ -231,7 +231,7 @@ Runbook: `docs/CONTENT_REVIEW_AND_RELEASE.md`.
 ## 12. What is still open
 
 - Content release: all 23 topics are still at 0 released. Human review and release are needed.
-- Adaptive question selection: the P6 pilot now uses recent scored responses to move the next internal difficulty by one level only after at least three scored attempts (at least 80% correct moves up; at most 40% correct moves down). Skips are excluded and internal difficulty is not shown to students. This is a first calibration slice, not the full SLP-driven objective, prerequisite, purpose, transfer or retention recommendation loop.
+- Adaptive question selection: the P6 pilot now uses recent scored responses within the same pedagogical purpose to move the next internal difficulty by one level only after at least three scored attempts (at least 80% correct moves up; at most 40% correct moves down). Skips are excluded and internal difficulty is not shown to students. This is a first calibration slice, not the full SLP-driven objective, prerequisite, purpose, transfer or retention recommendation loop.
 - Learning profile and parent summary.
 - Monitoring and alerting: the cheap health endpoint and counters are described in [Operations runbook](OPERATIONS_RUNBOOK.md). Alert thresholds and an external alert receiver still need an owner decision.
 - Accessibility: automated checks cover the main learner screens in the risky browser test tier. Manual assistive-technology review is still needed.
