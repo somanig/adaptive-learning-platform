@@ -76,3 +76,5 @@ It must also state:
 - Z2. Write each file whole in one step.
 - Z3. Run the module tests and the type check once the code is written, then fix what fails. Do not run them again after every file.
 - Z4. Do not merge `main` into your branch. If the pull request conflicts with `main`, say so in the report. The integrator resolves it.
+- Z5. Build the module fresh from the task block and `docs/ARCHITECTURE.md`. Read old code only for behaviour and only in the files the task names. Do not copy it file for file, and do not write a slim rewrite from memory.
+- Z6. Open the pull request as soon as your local tests pass. Do not wait for CI. The integrator runs CI and merges.
