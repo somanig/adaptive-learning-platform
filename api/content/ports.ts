@@ -161,6 +161,7 @@ export interface ContentStore {
     releaseIds: readonly string[],
     audits: readonly ContentReleaseAudit[],
     updatedItems: readonly ContentItem[],
+    events: readonly ReviewEvent[],
   ): Promise<void>;
   getGeneratedItem(id: string): Promise<GeneratedItem | null>;
   listGeneratedItems(objectiveId?: string): Promise<GeneratedItem[]>;

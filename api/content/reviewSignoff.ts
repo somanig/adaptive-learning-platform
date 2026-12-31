@@ -162,6 +162,9 @@ export async function decideItemReview(
     validationRecord,
     reviews,
   });
+  if (evaluation.signoff) {
+    return { ok: false, status: 409, error: 'A reviewer decision already exists for this content pass.' };
+  }
   if (options.expectedContentHash && options.expectedContentHash !== evaluation.contentHash) {
     return { ok: false, status: 409, error: 'Question content changed. Reload and review the current text.' };
   }

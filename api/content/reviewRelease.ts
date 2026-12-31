@@ -1,4 +1,5 @@
 import type {
+  ContentItem,
   ContentRelease,
   ContentReleaseAudit,
   ContentStore,
@@ -34,7 +35,7 @@ export interface ReleaseResult {
 export interface CheckSessionResult {
   ok: boolean;
   status: 200 | 404 | 409;
-  item?: Awaited<ReturnType<ContentStore['getItem']>> extends infer T ? Exclude<T, null> : never;
+  item?: ContentItem;
   publicRecord?: PublicQuestionRecord;
   error?: string;
 }
@@ -162,7 +163,7 @@ export async function releaseObjectives(
   const at = nowIso(options);
   const releases: ContentRelease[] = [];
   const audits: ContentReleaseAudit[] = [];
-  const updatedItems = [];
+  const updatedItems: ContentItem[] = [];
   for (const gate of gates) {
     const queue = await getReviewQueue(store, gate.objectiveId);
     if (!queue || !queue.gate.canRelease) {
@@ -282,7 +283,7 @@ export async function withdrawObjectives(
 
   const refusedObjectives: RefusedObjective[] = [];
   const releases: ContentRelease[] = [];
-  const gates = [];
+  const gates: Awaited<ReturnType<typeof evaluateObjectiveReleaseGate>>[] = [];
   for (const objectiveId of ids) {
     const gate = await evaluateObjectiveReleaseGate(store, objectiveId);
     const history = await store.listReleases(objectiveId);
@@ -323,7 +324,7 @@ export async function withdrawObjectives(
     reason,
   ));
   const releaseIds = releases.map((release) => release.id);
-  const updatedItems = [];
+  const updatedItems: ContentItem[] = [];
   const events = gates.map((gate, index) =>
     reviewEvent(options, batchId, gate.objectiveId, actor.id, at, releases[index].itemIds.length),
   );
@@ -367,11 +368,10 @@ export async function getCheckSessionItem(
   if (item.source !== 'bank' || item.status !== 'released') {
     return { ok: false, status: 409, error: 'Only released bank items can be served in check sessions.' };
   }
-  const [publicRecord, confidentialRecord, validationRecord, reviews, releases] = await Promise.all([
+  const [publicRecord, confidentialRecord, validationRecord, releases] = await Promise.all([
     store.getPublicById(itemId, true),
     store.getConfidentialById(itemId),
     store.getValidationById(itemId),
-    store.listReviews(itemId),
     store.listReleases(item.objectiveId),
   ]);
   if (!publicRecord || !isQuestionEligibleForStudentDelivery(publicRecord)) {
