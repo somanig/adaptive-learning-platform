@@ -1,3 +1,7 @@
+## 2026-12-31 - Freebuff - TASK-008 scope: subject and practice way follow the learner
+
+- Owner: "Change the subject and practice way accordingly." TASK-008 now says the subject labels, hero lesson, strands, topics, mastery and practice questions must all come from the saved level and pathway and the curriculum rows. P6 Algebra shows Algebra, not Fractions. The three practice ways in the mode chooser must each fit the chosen topic and level, with an honest message when a template does not exist.
+
 ## 2026-12-31 - Freebuff - Student app reference added, TASK-008 queued
 
 - Owner shared the signed-in Medhora app mock (sidebar format) and said: "We have to use at least 95% of this format." Recorded the format in `docs/design/reference/medhora-student-app.md`, with truth rules: real data only, honest coming soon states for features not built yet.
