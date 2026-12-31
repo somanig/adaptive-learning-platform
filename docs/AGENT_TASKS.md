@@ -7,10 +7,11 @@ This file is the one place where tasks for other agents are set. Freebuff owns i
 - Freebuff writes the tasks, checks finished work against them, fixes or merges it, and then writes the next task.
 - Other agents (ChatGPT now, Gemini and others later) take their next task from here. They do not create, change, reprioritise or reopen tasks, and they do not propose what should be done next.
 - Other agents only edit the task assigned to them: the Status line and the Agent report section inside that task block. Nothing else in this file.
-- One agent works on one task at a time, in the lane named in the task, and follows docs/AGENT_WORKFLOW.md for branches, checks, work log and state.
+- Agents may work on several tasks in parallel, each on its own branch `agent/<name>/task-NNN`. Freebuff never opens two tasks that change the same file at the same time.
+- Every task names the section of `docs/ARCHITECTURE.md` it carries out.
 - When an agent finishes, it sets Status to review, fills in the Agent report, and stops. It waits for Freebuff.
 - If an agent cannot finish, it sets Status to blocked, says why in the report, and stops.
-- Freebuff verifies the work against the task, makes any needed fixes, merges to main, sets Status to done, and writes the next task.
+- Freebuff verifies the work against the task, makes any needed fixes, merges to main, sets Status to done, and writes the next task. Freebuff merges by default. Anyone Gopal names may merge, following safety rules S11 to S15.
 
 ## Task block format
 
@@ -32,6 +33,44 @@ What the agent did, files changed, check results, anything still open.
 ```
 
 ## Active tasks
+
+### TASK-011 - Merge rules and the architecture doc
+- Agent: freebuff
+- Lane: 0, Repo and process
+- Branch: `agent/freebuff/task-011-rules` from main
+- Status: open
+- Objective: the repo has one architecture document that every task points to, and the merge rules match Gopal's v2 decision.
+- Scope:
+  - **Gopal, on GitHub:** turn off **Allow auto-merge**, so a merge is always a deliberate act by a named person or agent. Keep the "Protect main" ruleset: pull request required, `CI gate` required, no force pushes, no deleting `main`. Leave required approvals at 0, so anyone Gopal names can merge.
+  - Add `docs/ARCHITECTURE.md` (MEDHORA Architecture Design v1.1, exactly as written). Add a line at the top saying only Gopal may change it.
+  - Add `.github/pull_request_template.md` with the fields TASK-ID, PR, branch, `docs/gpt1/REPORT.md` filled (yes/no), checks run, and "Merged on Gopal's instruction:".
+  - In `docs/AGENT_TASKS.md`: parallel tasks allowed, every task names its architecture section, and Freebuff merges by default while anyone Gopal names may merge.
+  - In `docs/gpt1/PROTOCOL.md` and `docs/HANDOVER.md` section 18: who decides on a pull request with no task, one GitHub account per agent, and safety rules S11 to S15.
+  - In `README.md`, `docs/AGENT_STATE.md` and `docs/HANDOVER.md`: Turso is the system of record, and point to `docs/ARCHITECTURE.md`. Mark `docs/PRODUCT_IMPROVEMENT_ROADMAP.md` as superseded.
+- Done when: `docs/ARCHITECTURE.md` and the pull request template are on main, the board and protocol say who may merge, and no doc still calls D1 the live database.
+- Checks: CI gate green.
+
+#### Agent report
+(empty)
+
+### TASK-012 - Protect what stays public
+- Agent: freebuff (with Gopal for the dashboard steps)
+- Lane: 0, Repo and process
+- Branch: `agent/freebuff/task-012-public-safety` from main
+- Status: queued, do not start until TASK-010 and TASK-011 are done
+- Objective: the repo stays public, but nothing new that is sensitive can be added, and the current files have no PDFs or answer files. Carries out architecture section 10 and safety rules S4, S8 to S10.
+- Scope:
+  1. **Gopal:** switch on secret scanning and push protection (Settings, Code security).
+  2. **Gopal:** change the Cloudflare API token, the Turso auth token and any other key ever committed. Freebuff updates the GitHub secrets and Worker secrets through the governed deploy, then confirms both live apps pass their smoke tests.
+  3. Remove `public/assets/aistudio/*.pdf` from the current files. Gopal keeps his own copy outside GitHub.
+  4. List every current file that holds answers (for example in `content/`, seeds and fixtures), and put the list in the task report. **Gopal approves the list before anything moves.** Then move those answers into private Turso tables loaded by a script, and keep only question stems in Git.
+  5. Add a CI check that fails a pull request adding answer files, PDFs, `.env` files or text that looks like a secret.
+  6. Do not rewrite Git history. Do not change the repo's visibility.
+- Done when: secret scanning and push protection are on, the keys have been changed, the current files have no PDFs or listed answer files, the new CI check blocks a test pull request containing a fake secret, and both live apps pass their smoke tests.
+- Checks: CI gate green; the MEDHORA and pilot smoke tests pass.
+
+#### Agent report
+(empty)
 
 ### TASK-010 - Trim PR #198 to three practice modes and complete its report
 - Agent: chatgpt (gpt1)
@@ -215,3 +254,11 @@ Freebuff verified: PR #192 CI gate green on head 89e6263 (Medhora verify: lint, 
 Not started yet.
 
 Freebuff verified: PR #194 CI gate green on head a378344 (Medhora verify: lint, typecheck, 7 test files, 48 tests, build). Freebuff fixed the shell test to await the sidebar and corrected the curriculum fixture import. Merged as 10da4ca and deployed live (run 52919458221). Live: /, /practice and /admin return 200. Done.
+
+## Safety rules
+
+- S11. Anyone Gopal or a collaborator names may merge, whether a person or an agent. The required `CI gate` check stays on. Nobody may switch it off or bypass it to merge.
+- S12. Whoever merges notes in the pull request which instruction from Gopal they acted on.
+- S13. Freebuff checks every merge it did not make.
+- S14. Changes to the deploy workflows, migrations, sign-in and safety checks are risky changes. Freebuff merges those, unless Gopal says otherwise for that specific pull request.
+- S15. Each agent opens pull requests and commits under one GitHub account, named in its task.
