@@ -28,8 +28,8 @@ STATUS: done
 
 ## Open questions and risks
 
-- The PR description still needs to be aligned with the three-mode scope.
-- GitHub currently reports the PR as not mergeable. Buffy should inspect the mergeability warning.
+- The PR description has been updated to match the three-mode scope.
+- GitHub currently reports the PR as mergeable.
 - Local `npm run verify` remains to be run by Buffy.
 
 ## Next step
