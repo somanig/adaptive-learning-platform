@@ -1,3 +1,8 @@
+## 2026-12-31 - Freebuff - Student app reference added, TASK-008 queued
+
+- Owner shared the signed-in Medhora app mock (sidebar format) and said: "We have to use at least 95% of this format." Recorded the format in `docs/design/reference/medhora-student-app.md`, with truth rules: real data only, honest coming soon states for features not built yet.
+- Board: TASK-008 added and queued behind TASK-005, because it needs `/api/me/summary` for real home data. TASK-007 stays open for ChatGPT.
+
 ## 2026-12-31 - Freebuff - TASK-006 review, PR #186 merged and deployed, TASK-007 opened
 
 - TASK-006 cover rebuild by ChatGPT, PR #186. Checked: CI gate green on head d7306c8 (Medhora verify passed, 4 test files, 19 tests). All changes under `medhora/` plus board and work log. Honest content only, no fake numbers or dead forms.
