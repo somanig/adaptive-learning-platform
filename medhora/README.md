@@ -211,10 +211,10 @@ listed above. Do not place private credentials in any `VITE_*` variable.
 
 ## Public cover and student home
 
-The public MEDHORA cover uses a light, airy lavender-and-white visual style with a responsive navigation bar, subject overview, learning approach, adaptive-learning explanation, FAQ and clear sign-in entry point. It presents Primary and Secondary education and multiple subjects as the platform's wider direction without claiming that future learning areas are already available.
+The public MEDHORA cover uses a light, airy lavender-and-white visual style with responsive navigation, a subject overview, parent/guardian and educator pathways, the learning approach, adaptive-learning explanation, FAQ and clear sign-in entry point. It presents Primary and Secondary education and multiple subjects as the platform's wider direction without claiming that future learning areas are already available. Parent and educator workspaces are explicitly labelled as in development.
 
 Mathematics practice is the first available learning experience. Science, English and Secondary pathways are described as planned expansion areas. The page does not use invented testimonials, ratings or learner statistics.
 
-When an authenticated student opens the home page, it shows the signed-in account identity and a truthful empty learning state. Progress and activity figures are not fabricated; they will appear when supported by real learner data. The student can start the existing Mathematics practice flow from the home page.
+When an authenticated student opens the home page, it shows the signed-in account identity and a dashboard structure inspired by the requested reference. Learning snapshot, topic progress, recent activity and weekly history use explicit unavailable/empty states because the current Worker does not expose a student summary endpoint. No example names, scores, streaks, percentages or AI tutor are fabricated. The student can start the existing Mathematics practice flow from the home page.
 
 The cover and home are implemented in `src/pages/LandingPage.tsx`, with shared branding and navigation in `src/components/` and responsive styles in `src/styles/global.css`.
