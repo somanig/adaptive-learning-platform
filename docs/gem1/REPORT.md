@@ -1,7 +1,7 @@
 # GEM1 report
 
 TASK: TASK-013
-PR: pending
+PR: #215
 BRANCH: agent/gem1/task-013-learning-engine
 STATUS: blocked
 
@@ -16,9 +16,9 @@ STATUS: blocked
 
 | File | Change | Purpose | Lines now | Tests covering it |
 |---|---|---|---:|---|
-| `docs/gem1/REPORT.md` | changed | Record the blocked TASK-013 attempt and exact verification status | 28 | None; task report |
+| `docs/gem1/REPORT.md` | changed | Record the blocked TASK-013 attempt and exact verification status | 60 | None; task report |
 
-**Total changed lines in report:** 28. No engine, test, package, or workflow files were changed.
+**Total changed lines in report:** 60. No engine, test, package, or workflow files were changed.
 
 **Prototype dependency files identified from direct imports (not yet fully traversed):**
 - `src/data/curriculum.ts`
@@ -45,7 +45,7 @@ The transitive imports of those files have not yet been inspected, so this is no
 
 ## Pull request checks
 
-Not applicable yet. No pull request has been opened because there is no implementation to review and no CI result to report.
+PR #215 is open. No GitHub Actions workflow run was returned for the PR head commit at the time of this report; CI status is therefore not established.
 
 ## Open questions and risks
 
