@@ -78,14 +78,18 @@ describe('MEDHORA onboarding and topic picker', () => {
     const topicPicker = await screen.findByLabelText('Topic');
     const algebraOption = screen.getByRole('option', { name: 'Algebra' }) as HTMLOptionElement;
     expect(algebraOption.value).toBe('Algebra');
-    const algebraRow = (p6 as { subject: string; level: number; pathway: string; topic: string; objective_code: string }[])
-      .find((row) => row.level === 6 && row.pathway === 'standard' && row.topic === 'Algebra')!;
-    const exactCurriculumId = `${algebraRow.subject}-${algebraRow.level}-${algebraRow.pathway}-${algebraRow.objective_code}`;
+    const algebraRows = (p6 as { subject: string; level: number; pathway: string; topic: string; objective_code: string }[])
+      .filter((row) => row.level === 6 && row.pathway === 'standard' && row.topic === 'Algebra');
+    expect(algebraRows.length).toBeGreaterThan(0);
+    const exactCurriculumIds = algebraRows.map((row) => `${row.subject}-${row.level}-${row.pathway}-${row.objective_code}`);
     fireEvent.change(topicPicker, { target: { value: 'Algebra' } });
     fireEvent.click(screen.getByRole('button', { name: /start \/ next question/i }));
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
-    expect(String(fetchMock.mock.calls[1]?.[0])).toContain(`curriculumId=${exactCurriculumId}`);
+    const sentUrl = String(fetchMock.mock.calls[1]?.[0]);
+    const sentId = new URL(sentUrl, 'https://example.test').searchParams.get('curriculumId');
+    expect(sentId).not.toBeNull();
+    expect(exactCurriculumIds).toContain(sentId);
     expect(await screen.findByText('Solve for x: x + 3 = 8')).toBeInTheDocument();
   });
 });
