@@ -1,5 +1,13 @@
 ## 2026-12-31 - ChatGPT - TASK-004 reopened assignment recheck
 
+- What: re-read the current main task board, workflow, state, handover and design brief; inspected the assigned branch implementation and current main Worker; checked the exact PR head, review discussion and CI jobs. No permitted front-end-only change can provide the real learner history required by the task.
+- Branch / PR: `gpt/medhora-cover`, [PR #174](https://github.com/somanig/adaptive-learning-platform/pull/174), exact checked head `ddc408065fb7b69bf3c7f3640ecbcdd7f7b0f3b7`.
+- Checks: Cloud CI [#1647](https://github.com/somanig/adaptive-learning-platform/actions/runs/52896587627) passed Medhora dependency installation, lint, typecheck, tests and production build; repository Normal change checks and required `CI gate` passed.
+- Blocker: the main Worker has no authenticated user-scoped read endpoint for saved attempts, topic progress, streak or recent activity. TASK-004 prohibits Worker/API changes, and the browser must not query Turso directly. No learner metrics were fabricated; no API or database changes were made.
+- Coordination: PR #174 remains open/unmerged; branch is 41 commits ahead and 5 behind `main`, and GitHub reports it not mergeable. No rebase, merge or deployment. Turso remains the single canonical database behind Cloudflare; Firebase is identity only; Lovable's separate Supabase project remains unconnected.
+
+## 2026-12-31 - ChatGPT - TASK-004 reopened assignment recheck
+
 - What: re-read the current main task board, workflow, handover, state and design brief. Rechecked the existing cover/home implementation and current main Worker. The assigned front-end implementation is already present; no additional safe front-end-only change can supply the real learner data required by the task.
 - Branch / PR: `gpt/medhora-cover`, [PR #174](https://github.com/somanig/adaptive-learning-platform/pull/174), exact checked head `f2b3e014152309bd33e0ed3cf92c7934b8ccbc54`.
 - Checks: Cloud CI [#1646](https://github.com/somanig/adaptive-learning-platform/actions/runs/52896421677) passed Medhora dependency installation, lint, typecheck, tests and production build; repository Normal change checks and required `CI gate` passed.
