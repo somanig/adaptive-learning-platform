@@ -55,7 +55,7 @@ test('P6 pilot chooses the nearest unattempted difficulty from scored learner ev
 
     function addTopic(topicId: string, uid: string, difficulty: number, outcome: string, count: number) {
       sqlite.prepare('INSERT INTO topics(id,objective_id,digest,objective_json,question_count,release_digest,published_by) VALUES(?,?,?,?,?,?,?)')
-        .run(topicId, 'objective-' + topicId, 'v1', '{}', count + 2, 'v1', 'admin');
+        .run(topicId, 'objective-' + topicId, 'v1', '{}', count + 4, 'v1', 'admin');
       for (let index = 0; index < count; index++) {
         const questionId = topicId + '-history-' + index;
         const ordinal = index;
@@ -66,9 +66,9 @@ test('P6 pilot chooses the nearest unattempted difficulty from scored learner ev
           .run(topicId + '-attempt-' + index, uid, questionId, topicId, outcome, outcome === 'correct' ? 1 : 0,
             topicId + '-hash-' + index, new Date(Date.UTC(2026, 0, 1, 0, index)).toISOString());
       }
-      for (const [suffix, nextDifficulty] of [['low', 1], ['same', difficulty], ['high', Math.min(10, difficulty + 1)]]) {
+      for (const [suffix, nextDifficulty] of [['floor', 1], ['low', Math.max(1, difficulty - 1)], ['same', difficulty], ['high', Math.min(10, difficulty + 1)]]) {
         const questionId = topicId + '-' + suffix;
-        const ordinal = count + (suffix === 'low' ? 0 : suffix === 'same' ? 1 : 2);
+        const ordinal = count + (suffix === 'floor' ? 0 : suffix === 'low' ? 1 : suffix === 'same' ? 2 : 3);
         sqlite.prepare(`INSERT INTO questions(id,topic_id,digest,ordinal,purpose,difficulty,public_json,private_json,review_json,valid,example)
           VALUES(?,?, 'v1',?,'guided_practice',?,?, '{}','{}',1,0)`)
           .run(questionId, topicId, ordinal, nextDifficulty, JSON.stringify({ questionId, stem: 'Candidate ' + suffix }));
@@ -89,9 +89,9 @@ test('P6 pilot chooses the nearest unattempted difficulty from scored learner ev
     }
 
     assert.equal((await next('topic-up', 's1', 3)).question?.questionId, 'topic-up-high');
-    assert.equal((await next('topic-down', 's2', 3)).question?.questionId, 'topic-down-same');
+    assert.equal((await next('topic-down', 's2', 3)).question?.questionId, 'topic-down-low');
     // Skips are not incorrect evidence: with no scored responses the target remains at level 1.
-    assert.equal((await next('topic-skip', 's3', 2)).question?.questionId, 'topic-skip-low');
+    assert.equal((await next('topic-skip', 's3', 2)).question?.questionId, 'topic-skip-floor');
   } finally {
     sqlite.close();
   }
