@@ -7,19 +7,24 @@ describe('LandingPage', () => {
     expect(screen.getAllByText('MEDHORA').length).toBeGreaterThan(0);
   });
 
-  it('renders the tagline', () => {
+  it('renders the approved multi-subject learning message', () => {
     render(<LandingPage />);
-    expect(screen.getByText(/Learn Smarter\. Grow Further\./)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Every subject. Every learner. Every step forward.',
+    );
+    expect(screen.getByText(/Primary through Secondary/)).toBeInTheDocument();
   });
 
-  it('states that Medhora is free', () => {
+  it('states that MEDHORA is always free for learners', () => {
     render(<LandingPage />);
-    expect(screen.getAllByText(/free for everyone/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Always free for learners/i)).toBeInTheDocument();
+    expect(screen.getByText(/Always free\. Built to help every learner grow\./i)).toBeInTheDocument();
   });
 
   it('links learners to the practice sign-in screen', () => {
     render(<LandingPage />);
-    expect(screen.getAllByRole('link', { name: /sign in/i }).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole('link', { name: /sign in/i })[0]).toHaveAttribute('href', '/practice');
+    const signInLinks = screen.getAllByRole('link', { name: /sign in/i });
+    expect(signInLinks.length).toBeGreaterThan(0);
+    expect(signInLinks[0]).toHaveAttribute('href', '/practice');
   });
 });
