@@ -239,7 +239,7 @@ export default function PracticePage() {
   }
 
   async function loadNext() {
-    if (!user) return;
+    if (!user || !profile) return;
     const matchingRows = rows.filter((item) =>
       item.level === profile?.primaryLevel &&
       (profile.primaryLevel < 5 || item.pathway === profile.mathsPathway) &&
