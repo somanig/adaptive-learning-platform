@@ -53,12 +53,12 @@ describe('MEDHORA administrator workspace', () => {
   it('renders database-backed platform counts and a selected student record', async () => {
     render(<AdminPage />);
     expect(await screen.findByRole('heading', { name: 'Administrator dashboard' })).toBeInTheDocument();
-    expect(screen.getByText('25')).toBeInTheDocument();
-    expect(screen.getByText('288')).toBeInTheDocument();
+    expect(await screen.findByText('25')).toBeInTheDocument();
+    expect(await screen.findByText('288')).toBeInTheDocument();
     fireEvent.click(await screen.findByRole('button', { name: /Sample Learner/i }));
     expect(await screen.findByRole('heading', { name: 'Sample Learner' })).toBeInTheDocument();
-    expect(screen.getAllByText('Fractions').length).toBeGreaterThan(0);
-    expect(screen.getByText('75%')).toBeInTheDocument();
+    expect((await screen.findAllByText('Fractions')).length).toBeGreaterThan(0);
+    expect(await screen.findByText('75%')).toBeInTheDocument();
     expect(medhoraRequest).toHaveBeenCalledWith(admin, '/api/admin/students/learner-1');
   });
 
