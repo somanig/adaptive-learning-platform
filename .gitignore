@@ -24,3 +24,8 @@ backup-*/
 *.sqlite
 *.sqlite3
 *.db
+*.db-wal
+*.db-shm
+*.db.backup-*
+# The MEDHORA app keeps its SQLite file, sidecars and restore points here.
+app/data/

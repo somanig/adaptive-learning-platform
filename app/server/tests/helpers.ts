@@ -25,11 +25,26 @@ export interface CallResult {
   cookie: string | null;
 }
 
+export interface StartOptions {
+  /** `:memory:` (the default) or a temp file path. Never the app's live database. */
+  dbPath?: string;
+  clock?: () => Date;
+}
+
 /** One in-memory database, one seeded app, one real HTTP listener per test file. */
 export async function startServer(clock?: () => Date): Promise<TestServer> {
-  const db = openDatabase(':memory:');
-  applyMigrations(db, { dbPath: ':memory:', backup: () => 'memory:test' });
-  const handles = createApp({ db, clock });
+  return startServerWith({ clock });
+}
+
+/** Same harness, but the caller chooses the database (a temp file, for a whole-journey run). */
+export async function startServerWith(options: StartOptions = {}): Promise<TestServer> {
+  const dbPath = options.dbPath ?? ':memory:';
+  const db = openDatabase(dbPath);
+  applyMigrations(db, {
+    dbPath,
+    backup: () => (dbPath === ':memory:' ? 'memory:test' : `${dbPath}.test-backup`),
+  });
+  const handles = createApp({ db, clock: options.clock });
   seedDemoData(handles.ctx);
   const server = http.createServer(handles.app);
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -107,19 +122,52 @@ export function questionAnswer(server: TestServer, questionId: string): string {
   return row ? String(row.answer) : '';
 }
 
-/** Links the demo guardian to the demo student and grants practice consent. */
-export async function linkAndConsent(baseUrl: string, code = 'FROG-2468'): Promise<string> {
-  const guardian = await signIn(baseUrl, ...DEMO.guardian);
+/** Links the demo guardian to a child by share code and returns the cookie and child id. */
+export async function linkGuardian(
+  baseUrl: string,
+  code = 'FROG-2468',
+): Promise<{ cookie: string; studentId: string }> {
+  const cookie = await signIn(baseUrl, ...DEMO.guardian);
   const linked = await call(baseUrl, '/api/guardian/link', {
-    cookie: guardian,
+    cookie,
     method: 'POST',
     body: { code },
   });
-  const studentId = String(linked.body.studentId ?? '');
-  await call(baseUrl, '/api/guardian/consent', {
-    cookie: guardian,
+  return { cookie, studentId: String(linked.body.studentId ?? '') };
+}
+
+/** Grants or withdraws one consent scope for a linked child. */
+export async function setConsentAsGuardian(
+  baseUrl: string,
+  cookie: string,
+  studentId: string,
+  scope: 'practice' | 'tutor' | 'all',
+  action: 'grant' | 'withdraw' = 'grant',
+): Promise<CallResult> {
+  return call(baseUrl, '/api/guardian/consent', {
+    cookie,
     method: 'POST',
-    body: { studentId, scope: 'practice', action: 'grant' },
+    body: { studentId, scope, action },
   });
-  return guardian;
+}
+
+/** Links the demo guardian to the demo student and grants practice consent. */
+export async function linkAndConsent(baseUrl: string, code = 'FROG-2468'): Promise<string> {
+  const { cookie, studentId } = await linkGuardian(baseUrl, code);
+  await setConsentAsGuardian(baseUrl, cookie, studentId, 'practice', 'grant');
+  return cookie;
+}
+
+/** The opaque user id behind a seeded username, for audit and ownership checks. */
+export function userIdOf(server: TestServer, username: string): string {
+  const row = server.ctx.db.get('SELECT id FROM users WHERE username = ?', [username]);
+  return row ? String(row.id) : '';
+}
+
+/** Counts rows in one table, optionally narrowed by a column value. */
+export function countRows(server: TestServer, table: string, column?: string, value?: string): number {
+  const row = column
+    ? server.ctx.db.get(`SELECT COUNT(*) AS total FROM ${table} WHERE ${column} = ?`, [value ?? ''])
+    : server.ctx.db.get(`SELECT COUNT(*) AS total FROM ${table}`);
+  return row ? Number(row.total) : 0;
 }

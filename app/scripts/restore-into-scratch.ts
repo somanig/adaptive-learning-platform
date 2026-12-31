@@ -40,5 +40,14 @@ if (!apply) {
 }
 
 fs.copyFileSync(source, scratch);
+for (const suffix of ['-wal', '-shm']) {
+  const sidecar = `${source}${suffix}`;
+  const target = `${scratch}${suffix}`;
+  if (fs.existsSync(sidecar) && fs.statSync(sidecar).size > 0) {
+    fs.copyFileSync(sidecar, target);
+  } else if (fs.existsSync(target)) {
+    fs.rmSync(target);
+  }
+}
 console.log(`scratch restore complete: ${scratch} (${fs.statSync(scratch).size} bytes)`);
 console.log('The working database was not touched.');
