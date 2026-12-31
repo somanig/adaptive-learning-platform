@@ -141,10 +141,10 @@
 | `api/content/tests/reviewRelease.test.ts` | 121 | Full flow, non-reviewer refusal, duplicate sign-off, incomplete release, release actor/time, draft/retired/unreleased refusal, released item delivery |
 | `api/content/migrations/0002_content_review_release.sql` | 5 | Add-only unique index; not executed |
 | `api/content/README.md` | 42 | Module/store description plus review, release and check-delivery policy |
-| `api/content/REPORT.md` | 160 | Original TASK-014 report plus this TASK-027 addendum |
-| **Total** | **780** | |
+| `api/content/REPORT.md` | 169 | Original TASK-014 report plus this TASK-027 addendum |
+| **Total** | **789** | |
 
-The line counts above are the observed counts at the time this addendum was written; the report count is approximate because it includes this table itself.
+The line counts are the observed file lengths at this commit.
 
 ## Checks
 
