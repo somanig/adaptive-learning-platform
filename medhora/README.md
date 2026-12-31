@@ -2,7 +2,7 @@
 
 An adaptive learning platform designed to grow across subjects and school stages, from Primary through Secondary. The first available learning experience is Singapore Primary Mathematics practice.
 
-**Medhora is completely free.** There are no subscriptions, paywalls, trials or paid tiers — for students, parents or teachers.
+**The current MEDHORA Primary Mathematics pilot is free to use.** Broader subjects, school stages and parent/teacher experiences are not part of the available pilot.
 
 Tagline: *Every subject. Every learner. Every step forward.*
 
