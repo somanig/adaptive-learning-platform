@@ -59,15 +59,15 @@ Done by Freebuff in PR #202 on branch `agent/freebuff/task-011-rules` (head 6650
 - Lane: 0, Repo and process
 - Branch: `agent/freebuff/task-012-public-safety` from main
 - Status: queued, do not start until TASK-010 and TASK-011 are done
+- Note: Gopal dropped the part about moving answer files to the database on 2026-12-31. Questions and answers stay public.
 - Objective: the repo stays public, but nothing new that is sensitive can be added, and the current files have no PDFs or answer files. Carries out architecture section 10 and safety rules S4, S8 to S10.
 - Scope:
   1. **Gopal:** switch on secret scanning and push protection (Settings, Code security).
   2. **Gopal:** change the Cloudflare API token, the Turso auth token and any other key ever committed. Freebuff updates the GitHub secrets and Worker secrets through the governed deploy, then confirms both live apps pass their smoke tests.
   3. Remove `public/assets/aistudio/*.pdf` from the current files. Gopal keeps his own copy outside GitHub.
-  4. List every current file that holds answers (for example in `content/`, seeds and fixtures), and put the list in the task report. **Gopal approves the list before anything moves.** Then move those answers into private Turso tables loaded by a script, and keep only question stems in Git.
-  5. Add a CI check that fails a pull request adding answer files, PDFs, `.env` files or text that looks like a secret.
-  6. Do not rewrite Git history. Do not change the repo's visibility.
-- Done when: secret scanning and push protection are on, the keys have been changed, the current files have no PDFs or listed answer files, the new CI check blocks a test pull request containing a fake secret, and both live apps pass their smoke tests.
+  4. Add a CI check that fails a pull request adding answer files, PDFs, `.env` files or text that looks like a secret.
+  5. Do not rewrite Git history. Do not change the repo's visibility.
+- Done when: secret scanning and push protection are on, the current files have no PDFs, the new CI check blocks a test pull request containing a fake secret, and both live apps pass their smoke tests.
 - Checks: CI gate green; the MEDHORA and pilot smoke tests pass.
 
 #### Agent report
