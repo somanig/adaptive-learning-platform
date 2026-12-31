@@ -50,7 +50,7 @@ test('P6 pilot chooses the nearest unattempted difficulty from scored learner ev
       USER_API_LIMITER: allowRateLimit,
       USER_WRITE_LIMITER: allowRateLimit,
     };
-    const users = ['s1', 's2', 's3'];
+    const users = ['s1', 's2', 's3', 's4'];
     for (const uid of users) sqlite.prepare("INSERT INTO users(uid,role) VALUES(?,'student')").run(uid);
 
     function addTopic(topicId: string, uid: string, difficulty: number, outcome: string, count: number) {
@@ -78,6 +78,8 @@ test('P6 pilot chooses the nearest unattempted difficulty from scored learner ev
     addTopic('topic-up', 's1', 4, 'correct', 4);
     addTopic('topic-down', 's2', 5, 'incorrect', 4);
     addTopic('topic-skip', 's3', 8, 'skipped', 3);
+    addTopic('topic-purpose', 's4', 4, 'correct', 4);
+    sqlite.prepare(\"UPDATE questions SET purpose='independent_check' WHERE topic_id='topic-purpose' AND ordinal>=4\").run();
 
     async function next(topic: string, uid: string, after: number) {
       const response = await worker.fetch(new Request(
@@ -92,6 +94,8 @@ test('P6 pilot chooses the nearest unattempted difficulty from scored learner ev
     assert.equal((await next('topic-down', 's2', 3)).question?.questionId, 'topic-down-low');
     // Skips are not incorrect evidence: with no scored responses the target remains at level 1.
     assert.equal((await next('topic-skip', 's3', 2)).question?.questionId, 'topic-skip-floor');
+    // Guided-practice evidence must not raise the initial independent-check target.
+    assert.equal((await next('topic-purpose', 's4', 3)).question?.questionId, 'topic-purpose-floor');
   } finally {
     sqlite.close();
   }
