@@ -65,3 +65,9 @@ test('CI tiers: no changed files falls back to risky', () => {
   assert.equal(result.tier, 'risky');
   assert.equal(result.changedFiles, 0);
 });
+
+test('CI tiers: medhora files and docs use the medhora tier', () => {
+  const result = classifyChangedFiles(['medhora/src/App.tsx', 'medhora/worker/index.ts', 'docs/DATABASE.md']);
+  assert.equal(result.tier, 'medhora');
+  assert.equal(result.changedFiles, 3);
+});

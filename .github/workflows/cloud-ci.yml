@@ -44,6 +44,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
         run: node scripts/classifyCiChange.mjs
 
   docs:
@@ -106,7 +107,7 @@ jobs:
     needs: classify
     if: ${{ needs.classify.outputs.tier == 'normal' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -306,6 +307,10 @@ jobs:
             risky)
               REQUIRED_RESULT="${VALIDATE_RESULT}"
               REQUIRED_JOB="validate"
+              ;;
+            medhora)
+              REQUIRED_RESULT="${MEDHORA_RESULT}"
+              REQUIRED_JOB="medhora"
               ;;
             *)
               echo "Unknown or missing change tier: '${TIER}'" >&2
