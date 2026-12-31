@@ -122,8 +122,8 @@ export async function getStudentSummary(db: Db, uid: string) {
       FROM practice_attempts WHERE uid = ?`, args: [uid] }),
     db.execute({ sql: `SELECT DISTINCT date(created_at) AS day FROM practice_attempts\n      WHERE uid = ? AND date(created_at) >= date('now','-6 days') ORDER BY day`, args: [uid] }),
   ]);
-  const count = counts.rows[0] ?? {};
-  const active = activity.rows[0] ?? {};
+  const count = (counts.rows[0] ?? {}) as Record<string, unknown>;
+  const active = (activity.rows[0] ?? {}) as Record<string, unknown>;
   return {
     attempts: numberValue(count.attempts),
     correct: numberValue(count.correct),
@@ -193,16 +193,19 @@ async function requireAdmin(db: Db, uid: string): Promise<boolean> {
 
 export async function getAdminSummary(db: Db) {
   const [students, attempts, activity, coverage] = await Promise.all([
-    db.execute({ sql: "SELECT COUNT(*) AS total FROM users WHERE role = 'student' AND enabled = 1" }),
+    db.execute({ sql: "SELECT COUNT(*) AS total FROM users WHERE role = 'student' AND enabled = 1", args: [] }),
     db.execute({ sql: `SELECT COUNT(*) AS total,
       SUM(CASE WHEN outcome = 'correct' THEN 1 ELSE 0 END) AS correct,
       SUM(CASE WHEN outcome = 'incorrect' THEN 1 ELSE 0 END) AS incorrect
-      FROM practice_attempts` }),
-    db.execute({ sql: "SELECT COUNT(DISTINCT date(created_at)) AS total FROM practice_attempts WHERE date(created_at) >= date('now','-6 days')" }),
+      FROM practice_attempts`, args: [] }),
+    db.execute({ sql: "SELECT COUNT(DISTINCT date(created_at)) AS total FROM practice_attempts WHERE date(created_at) >= date('now','-6 days')", args: [] }),
     db.execute({ sql: `SELECT COUNT(DISTINCT p.curriculum_id) AS practised,
-      (SELECT COUNT(*) FROM curriculum) AS total FROM practice_attempts p INNER JOIN curriculum c ON c.id = p.curriculum_id` }),
+      (SELECT COUNT(*) FROM curriculum) AS total FROM practice_attempts p INNER JOIN curriculum c ON c.id = p.curriculum_id`, args: [] }),
   ]);
-  const s = students.rows[0] ?? {}, a = attempts.rows[0] ?? {}, d = activity.rows[0] ?? {}, c = coverage.rows[0] ?? {};
+  const s = (students.rows[0] ?? {}) as Record<string, unknown>;
+  const a = (attempts.rows[0] ?? {}) as Record<string, unknown>;
+  const d = (activity.rows[0] ?? {}) as Record<string, unknown>;
+  const c = (coverage.rows[0] ?? {}) as Record<string, unknown>;
   return { students: numberValue(s.total), attempts: numberValue(a.total), correct: numberValue(a.correct), incorrect: numberValue(a.incorrect), activeDaysLast7: numberValue(d.total), objectivesPractised: numberValue(c.practised), curriculumObjectives: numberValue(c.total) };
 }
 
