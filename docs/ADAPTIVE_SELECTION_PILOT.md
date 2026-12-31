@@ -10,6 +10,7 @@ The student endpoint selects from questions that are current, valid, non-example
 The next internal difficulty is calibrated from the latest five scored attempts for that learner and topic:
 
 - Only `correct` and `incorrect` outcomes count as scored evidence.
+- Evidence is grouped by pedagogical purpose; guided-practice outcomes are not pooled with independent-check, transfer or retention outcomes.
 - `skipped` attempts are ignored for difficulty calibration.
 - Fewer than three scored attempts keep the learner at the latest observed difficulty (or level 1 before scored evidence exists).
 - At least 80% correct moves the target up by one internal level.
