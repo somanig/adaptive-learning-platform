@@ -58,10 +58,10 @@ What the agent did, files changed, check results, anything still open.
 (empty)
 
 ### TASK-018 - Port guardian links, consent, export and delete into api/guardian with a store interface
-- Agent: to be named by Gopal
+- Agent: freebuff
 - Lane: 11, Guardian
-- Branch: `agent/<name>/task-018-guardian-module` from main
-- Status: open
+- Branch: `agent/freebuff/task-018-guardian-module` from main
+- Status: review
 - Objective: parent-child links, consent records, data export and data deletion now live in a new folder `api/guardian/` as plain TypeScript with its tests passing. It has one store interface and no Firestore or Gemini imports. Carries out `docs/ARCHITECTURE.md` section 4.1 (the guardian row), section 5.3 and Phase 5.
 - Scope: create the new folder `api/guardian/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not touch `medhora/`, `api/identity/`, `api/learning/`, `api/content/`, `api/practice/`, `api/shared/`, `src/`, `server/`, `cloudflare/` or the existing tests.
 - What to port: read the real guardian code added by TASK-012 and the pilot's guardian code: `medhora/worker/guardian.ts`, the guardian routes in `medhora/worker/index.ts`, the guardian tables in `medhora/migrations/0006_guardian.sql`, `cloudflare/database.ts` and `cloudflare/worker.ts` (guardian link, consent and deletion), and the guardian assertions in `medhora/tests/guardian-worker.test.ts`. Copy that logic into `api/guardian/` as small files: link a guardian to a child by a short code, list linked children, grant or withdraw consent for a scope, check whether consent is active, build the export for a child, and delete a child's records while keeping one audit line with no child data. Copy the real tests that cover them. Do not write a slim new version from memory.
@@ -78,7 +78,15 @@ What the agent did, files changed, check results, anything still open.
 - Checks: the new tests pass locally and in CI, and the CI gate is green on the pull request. Do not deploy.
 
 #### Agent report
-(empty)
+Done on PR #231. Ported the guardian logic from `medhora/worker/guardian.ts`, the guardian routes in `medhora/worker/index.ts`, `medhora/migrations/0006_guardian.sql`, `cloudflare/worker.ts`, `cloudflare/database.ts` and `medhora/tests/guardian-worker.test.ts` into `api/guardian/` as small plain TypeScript files.
+
+- `GuardianStore` in ports.ts, in-memory store and audit sink in memory.ts, and an `AuditSink` interface so the module does not import `api/shared/`.
+- Add-only `api/guardian/migrations/0001_guardian.sql` with `guardian_links`, `consents` and `data_requests`. Not run anywhere.
+- Overlap: `api/identity` also defines `guardian_links` for role checks. Merging both into one table needs a decision.
+- Checks: 26 guardian tests pass, existing tests pass, CI gate green.
+- Freebuff resolved a board conflict and added `api/guardian/REPORT.md` before merge.
+
+Full file table and checks: `api/guardian/REPORT.md`.
 
 ### TASK-017 - Port sign-in checks and roles into api/identity with a store interface
 - Agent: chatgpt
