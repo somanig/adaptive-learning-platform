@@ -304,8 +304,8 @@ body { background:#FAF9FF; }
 .nova-landing .button-secondary:hover { transform:translateY(-1px); border-color:#C4B5FD; background:#F7F4FF; }
 .nova-header .menu-toggle { display:none; }
 .nova-header .mobile-nav-actions { display:none; }
-.nova-hero { position:relative; padding:94px 0 70px; overflow:visible; }
-.nova-hero-inner { width:min(1120px,100% - 48px); position:relative; z-index:2; padding:0 0 0; text-align:center; }
+.nova-hero { position:relative; padding:10rem 0 70px; overflow:visible; }
+.nova-hero-inner { width:min(1024px,100% - 48px); position:relative; z-index:2; padding:0 0 0; text-align:center; }
 .nova-hero .announcement-pill { display:inline-flex; align-items:center; gap:10px; padding:8px 15px; border:1px solid #E2E0F0; border-radius:999px; color:#4C1D95; background:rgba(255,255,255,.78); box-shadow:0 5px 18px rgba(42,25,78,.045); font-size:10px; font-weight:800; letter-spacing:.08em; }
 .nova-hero .announcement-pill i { width:4px; height:4px; border-radius:50%; background:#A78BFA; }
 .nova-hero .announcement-dot { width:8px; height:8px; border-radius:50%; background:#7C3AED; box-shadow:0 0 0 4px #EDE9FE; animation:dot-pulse 2s ease-in-out infinite; }
@@ -377,6 +377,7 @@ body { background:#FAF9FF; }
 .bento-card:hover { transform:translateY(-3px); border-color:#C4B5FD; box-shadow:0 17px 38px rgba(76,29,149,.1); }
 .bento-card::before { content:""; position:absolute; inset:0; opacity:0; pointer-events:none; background:radial-gradient(300px circle at 50% 0%,rgba(221,214,254,.45),transparent 68%); transition:opacity .25s; }
 .bento-card:hover::before { opacity:1; }
+.bento-card:last-child { grid-column:3 / span 2; }
 .bento-card > * { position:relative; z-index:1; }
 .bento-wide { grid-column:span 4; min-height:315px; display:flex; flex-direction:column; justify-content:space-between; background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(247,243,255,.94)); }
 .bento-small { grid-column:span 2; min-height:315px; }
@@ -422,7 +423,7 @@ body { background:#FAF9FF; }
 .level-row strong { color:#4C1D95; font-size:10px; }.level-row div { display:flex; flex-wrap:wrap; gap:6px; }.level-row div strong { padding:5px 8px; border-radius:8px; background:#F0EAFE; }
 .levels-visual > small { padding:3px 3px 0; color:#8A8495; font-size:9px; }
 .faq-section { background:rgba(255,255,255,.68); }
-.faq-container { width:min(820px,100% - 48px); }
+.faq-container { width:min(48rem,100% - 48px); }
 .faq-container .nova-section-heading { margin-bottom:28px; }
 .faq-list { border-top:1px solid #E2E0F0; }
 .faq-item { margin:0; border-bottom:1px solid #E2E0F0; transition:background .2s,border-color .2s; }
@@ -459,7 +460,7 @@ body { background:#FAF9FF; }
   .nova-header .header-nav { grid-column:2; grid-row:1; justify-self:end; }
   .nova-header .header-actions { display:none; }
   .preview-content { grid-template-columns:minmax(0,1.3fr) minmax(190px,.7fr); }
-  .bento-wide { grid-column:span 6; }.bento-small { grid-column:span 3; }
+  .bento-wide { grid-column:span 6; }.bento-small { grid-column:span 3; }.bento-card:last-child { grid-column:2 / span 3; }
   .numbers-panel { grid-template-columns:repeat(3,1fr); }.numbers-intro { grid-column:1/-1; }
 }
 @media(max-width:700px) {
