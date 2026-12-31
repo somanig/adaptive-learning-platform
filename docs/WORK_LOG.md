@@ -1,3 +1,10 @@
+## 2026-12-31 - ChatGPT - TASK-004 CI failure fix
+
+- What: inspected the first Medhora verification run added by the merged CI workflow. It exposed two stale landing-page tests expecting the previous public tagline and free-access wording. Updated `medhora/tests/landing.test.tsx` to assert the current approved copy; no checks were removed or weakened.
+- Branch / PR: `gpt/medhora-cover`, [PR #174](https://github.com/somanig/adaptive-learning-platform/pull/174), fix commit `e25088f9aff8e348d113b9fcda05aa29a19d53f2`.
+- Checks: prior run [#1623](https://github.com/somanig/adaptive-learning-platform/actions/runs/52891942924) passed lint/typecheck and failed the Medhora test step on exactly two obsolete copy assertions (14/16 tests passed). A new run for the fix commit was not visible at the latest check; local `npm run verify` was not run.
+- Open: await exact-head Medhora verification and required CI gate; branch is two commits behind main and GitHub currently reports PR #174 as not mergeable. Student progress dashboard data remains blocked by the task's front-end-only/no-Worker-change scope because no student-summary endpoint exists. No merge or deployment.
+
 ## 2026-12-31 - ChatGPT - TASK-004 recheck after CI workflow merge
 
 - What: rechecked TASK-004 against the current task instructions, design brief, PR and CI state. Kept the task blocked because the student home cannot show real topic/progress/activity data without a summary endpoint, while this task explicitly prohibits Worker/API changes. Updated the task report with the current CI facts.
