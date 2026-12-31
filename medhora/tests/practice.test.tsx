@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { onAuthStateChanged, type Auth, type User } from 'firebase/auth';
 import { getFirebaseAuth } from '../src/lib/firebase';
 import PracticePage from '../src/pages/PracticePage';
@@ -111,10 +111,11 @@ describe('MEDHORA onboarding and topic picker', () => {
       }));
     vi.stubGlobal('fetch', fetchMock);
     render(<PracticePage />);
+    const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
     for (const name of ['Home', 'Levels & topics', 'Practice', 'Videos', 'Chill corner', 'Stories', 'Pet shop', 'Study circle']) {
-      expect(await screen.findByRole('button', { name: new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) })).toBeInTheDocument();
+      expect(within(navigation).getByRole('button', { name })).toBeInTheDocument();
     }
-    fireEvent.click(screen.getByRole('button', { name: 'Stories' }));
+    fireEvent.click(within(navigation).getByRole('button', { name: 'Stories' }));
     expect(screen.getByRole('heading', { name: 'Stories' })).toBeInTheDocument();
     expect(screen.getByText(/not connected yet/i)).toBeInTheDocument();
   });
