@@ -1,6 +1,6 @@
 import type { TokenVerifier, VerifiedToken } from './ports';
 
-const JWT_SHAPE = /^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$/;
+const JWT_SHAPE = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
 
 export class TokenVerifierUnavailableError extends Error {
   constructor(message = 'Token verification is temporarily unavailable.') {
@@ -15,7 +15,7 @@ export type SessionResult =
 
 export function extractBearerToken(header: string | null | undefined): string | null {
   if (typeof header !== 'string') return null;
-  const match = /^Bearer\\s+(\\S+)$/i.exec(header.trim());
+  const match = /^Bearer\s+(\S+)$/i.exec(header.trim());
   if (!match || !JWT_SHAPE.test(match[1] ?? '')) return null;
   return match[1] ?? null;
 }

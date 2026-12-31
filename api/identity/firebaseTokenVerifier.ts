@@ -86,7 +86,7 @@ export class FirebaseTokenVerifier implements TokenVerifier {
     const response = await this.fetcher('https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com');
     if (!response.ok) throw new Error('Firebase signing keys unavailable.');
     const keys = parseSigningKeys(await response.json());
-    const maxAge = Number(response.headers.get('Cache-Control')?.match(/max-age=(\\d+)/)?.[1] ?? 300);
+    const maxAge = Number(response.headers.get('Cache-Control')?.match(/max-age=(\d+)/)?.[1] ?? 300);
     const seconds = Number.isFinite(maxAge) ? Math.max(30, Math.min(maxAge, 86_400)) : 300;
     this.certificates = { keys, expiresAt: this.clock() + seconds * 1000 };
     this.lastRefresh = this.clock();
