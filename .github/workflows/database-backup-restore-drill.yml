@@ -1,0 +1,49 @@
+name: Database Backup and Restore Drill
+
+# Manual only. Runs a backup and restore drill against the live database.
+# The dump is never uploaded and never printed. Only the summary is printed.
+# The repository is public: never upload artifacts, never print rows or tokens.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: database-backup-restore-drill
+  cancel-in-progress: false
+
+jobs:
+  drill:
+    name: Backup and restore drill
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      TURSO_DATABASE_URL: ${{ vars.TURSO_DATABASE_URL || 'libsql://adaptive-p6-pilot-gksomani.aws-ap-southeast-1.turso.io' }}
+      TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install Medhora dependencies
+        working-directory: medhora
+        run: npm install --no-audit --no-fund
+
+      - name: Run backup and restore drill
+        working-directory: medhora
+        run: |
+          set -o pipefail
+          npm run backup:drill -- --out "$RUNNER_TEMP/medhora-backup-drill" 2>&1 | tee drill-summary.txt
+          cat drill-summary.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Delete temporary dump and restore copy
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/medhora-backup-drill" medhora/drill-summary.txt
+          rm -rf medhora/medhora-drill-* /tmp/medhora-drill-*
+          echo "Temporary backup and restore files deleted."
