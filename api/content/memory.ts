@@ -42,6 +42,13 @@ export class MemoryContentStore extends InMemoryQuestionBankStore implements Con
     this.reviews.set(review.itemId, [...existing, clone(review)]);
   }
 
+  public async putReviewIfAbsent(review: ItemReview): Promise<boolean> {
+    const existing = this.reviews.get(review.itemId) ?? [];
+    if (existing.length > 0) return false;
+    this.reviews.set(review.itemId, [clone(review)]);
+    return true;
+  }
+
   public async listReleases(objectiveId?: string): Promise<ContentRelease[]> {
     return [...this.releases.values()]
       .filter((release) => !objectiveId || release.objectiveId === objectiveId)

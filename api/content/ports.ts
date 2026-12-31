@@ -108,6 +108,7 @@ export interface ContentStore {
   putItem(item: ContentItem): Promise<void>;
   listReviews(itemId: string): Promise<ItemReview[]>;
   putReview(review: ItemReview): Promise<void>;
+  putReviewIfAbsent(review: ItemReview): Promise<boolean>;
   listReleases(objectiveId?: string): Promise<ContentRelease[]>;
   putRelease(release: ContentRelease): Promise<void>;
   getGeneratedItem(id: string): Promise<GeneratedItem | null>;
