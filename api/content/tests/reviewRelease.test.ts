@@ -102,6 +102,7 @@ test('check session refuses draft, retired and unreleased items, and serves rele
   for (const id of ['draft-item', 'retired-item', 'approved-unreleased-item']) {
     assert.equal((await getCheckSessionItem(store, id)).ok, false);
   }
+  await store.putReview({ itemId: 'approved-unreleased-item', reviewerId: reviewer.id, decision: 'approve', notes: '', at: '2026-12-31T12:00:00.000Z' });
   await submitItemForReview(store, 'draft-item', reviewer);
   await decideItemReview(store, 'draft-item', 'approve', '', reviewer, clock);
   const released = await releaseObjective(store, 'objective-synthetic-1', admin, clock);
