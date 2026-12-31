@@ -188,7 +188,7 @@ async function requireAdmin(db: Db, uid: string): Promise<boolean> {
   return (await getEnabledRole(db, uid)) === 'admin';
 }
 
-async function adminSummary(db: Db) {
+export async function getAdminSummary(db: Db) {
   const [students, attempts, activity, coverage] = await Promise.all([
     db.execute({ sql: "SELECT COUNT(*) AS total FROM users WHERE role = 'student' AND enabled = 1" }),
     db.execute({ sql: `SELECT COUNT(*) AS total,
@@ -275,7 +275,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         }
         if (url.pathname.startsWith('/api/admin/')) {
           if (!(await requireAdmin(db, uid))) return jsonResponse({ error: 'Administrator access required.' }, 403);
-          if (url.pathname === '/api/admin/summary' && request.method === 'GET') return jsonResponse(await adminSummary(db));
+          if (url.pathname === '/api/admin/summary' && request.method === 'GET') return jsonResponse(await getAdminSummary(db));
           if (url.pathname === '/api/admin/students' && request.method === 'GET') return jsonResponse({ students: await listStudents(db, url.searchParams.get('search') ?? '') });
           const detail = url.pathname.match(/^\/api\/admin\/students\/([^/]+)$/);
           if (detail && request.method === 'GET') {
