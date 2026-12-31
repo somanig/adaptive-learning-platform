@@ -41,14 +41,45 @@ export interface ItemReview {
   decision: ReviewDecision;
   notes: string;
   at: string;
+  reviewPass: number;
+  contentHash: string;
+}
+
+export type ReviewEventAction = 'submit' | 'signoff' | 'batch_signoff' | 'withdraw';
+
+export interface ReviewEvent {
+  id: string;
+  objectiveId: string;
+  itemId: string | null;
+  actorId: string;
+  action: ReviewEventAction;
+  at: string;
+  details: Readonly<Record<string, string | number | boolean | null>>;
+}
+
+export type ReleaseAuditAction = 'release' | 'withdraw';
+
+export interface ContentReleaseAudit {
+  id: string;
+  batchId: string;
+  action: ReleaseAuditAction;
+  objectiveId: string;
+  actorId: string;
+  at: string;
+  itemCount: number;
+  approvedCount: number;
+  note: string | null;
 }
 
 export interface ContentRelease {
   id: string;
   objectiveId: string | null;
   itemIds: readonly string[];
+  itemContentHashes: Readonly<Record<string, string>>;
   releasedBy: string;
   at: string;
+  batchId: string;
+  active: boolean;
 }
 
 export interface GeneratedItem {
@@ -109,8 +140,24 @@ export interface ContentStore {
   listReviews(itemId: string): Promise<ItemReview[]>;
   putReview(review: ItemReview): Promise<void>;
   putReviewIfAbsent(review: ItemReview): Promise<boolean>;
+  upsertReviewForPass(review: ItemReview): Promise<ItemReview>;
+  commitReviewBatch(reviews: readonly ItemReview[], events: readonly ReviewEvent[]): Promise<void>;
+  listReviewEvents(objectiveId?: string): Promise<ReviewEvent[]>;
+  appendReviewEvent(event: ReviewEvent): Promise<void>;
   listReleases(objectiveId?: string): Promise<ContentRelease[]>;
   putRelease(release: ContentRelease): Promise<void>;
+  listReleaseAudits(objectiveId?: string): Promise<ContentReleaseAudit[]>;
+  appendReleaseAudit(audit: ContentReleaseAudit): Promise<void>;
+  commitReleaseBatch(
+    releases: readonly ContentRelease[],
+    audits: readonly ContentReleaseAudit[],
+    updatedItems: readonly ContentItem[],
+  ): Promise<void>;
+  commitWithdrawalBatch(
+    releaseIds: readonly string[],
+    audits: readonly ContentReleaseAudit[],
+    updatedItems: readonly ContentItem[],
+  ): Promise<void>;
   getGeneratedItem(id: string): Promise<GeneratedItem | null>;
   listGeneratedItems(objectiveId?: string): Promise<GeneratedItem[]>;
   putGeneratedItem(item: GeneratedItem): Promise<void>;

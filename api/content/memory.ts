@@ -4,6 +4,8 @@ import type {
   ContentStore,
   GeneratedItem,
   ItemReview,
+  ReviewEvent,
+  ContentReleaseAudit,
 } from './ports';
 import { InMemoryQuestionBankStore } from './memoryQuestionBank';
 
@@ -16,6 +18,8 @@ export class MemoryContentStore extends InMemoryQuestionBankStore implements Con
   private readonly reviews = new Map<string, ItemReview[]>();
   private readonly releases = new Map<string, ContentRelease>();
   private readonly generated = new Map<string, GeneratedItem>();
+  private readonly reviewEvents: ReviewEvent[] = [];
+  private readonly releaseAudits: ContentReleaseAudit[] = [];
 
   public async getItem(id: string): Promise<ContentItem | null> {
     const item = this.items.get(id);
@@ -44,9 +48,37 @@ export class MemoryContentStore extends InMemoryQuestionBankStore implements Con
 
   public async putReviewIfAbsent(review: ItemReview): Promise<boolean> {
     const existing = this.reviews.get(review.itemId) ?? [];
-    if (existing.length > 0) return false;
-    this.reviews.set(review.itemId, [clone(review)]);
+    if (existing.some((entry) => entry.reviewPass === review.reviewPass)) return false;
+    this.reviews.set(review.itemId, [...existing, clone(review)]);
     return true;
+  }
+
+  public async upsertReviewForPass(review: ItemReview): Promise<ItemReview> {
+    const existing = this.reviews.get(review.itemId) ?? [];
+    const next = existing.filter((entry) => entry.reviewPass !== review.reviewPass);
+    next.push(clone(review));
+    next.sort((left, right) => left.reviewPass - right.reviewPass);
+    this.reviews.set(review.itemId, next);
+    return clone(review);
+  }
+
+  public async commitReviewBatch(
+    reviews: readonly ItemReview[],
+    events: readonly ReviewEvent[],
+  ): Promise<void> {
+    for (const review of reviews) await this.upsertReviewForPass(review);
+    for (const event of events) this.reviewEvents.push(clone(event));
+  }
+
+  public async listReviewEvents(objectiveId?: string): Promise<ReviewEvent[]> {
+    return this.reviewEvents
+      .filter((event) => !objectiveId || event.objectiveId === objectiveId)
+      .sort((left, right) => left.at.localeCompare(right.at))
+      .map(clone);
+  }
+
+  public async appendReviewEvent(event: ReviewEvent): Promise<void> {
+    this.reviewEvents.push(clone(event));
   }
 
   public async listReleases(objectiveId?: string): Promise<ContentRelease[]> {
@@ -58,6 +90,40 @@ export class MemoryContentStore extends InMemoryQuestionBankStore implements Con
 
   public async putRelease(release: ContentRelease): Promise<void> {
     this.releases.set(release.id, clone(release));
+  }
+
+  public async listReleaseAudits(objectiveId?: string): Promise<ContentReleaseAudit[]> {
+    return this.releaseAudits
+      .filter((audit) => !objectiveId || audit.objectiveId === objectiveId)
+      .sort((left, right) => left.at.localeCompare(right.at))
+      .map(clone);
+  }
+
+  public async appendReleaseAudit(audit: ContentReleaseAudit): Promise<void> {
+    this.releaseAudits.push(clone(audit));
+  }
+
+  public async commitReleaseBatch(
+    releases: readonly ContentRelease[],
+    audits: readonly ContentReleaseAudit[],
+    updatedItems: readonly ContentItem[],
+  ): Promise<void> {
+    for (const item of updatedItems) this.items.set(item.id, clone(item));
+    for (const release of releases) this.releases.set(release.id, clone(release));
+    for (const audit of audits) this.releaseAudits.push(clone(audit));
+  }
+
+  public async commitWithdrawalBatch(
+    releaseIds: readonly string[],
+    audits: readonly ContentReleaseAudit[],
+    updatedItems: readonly ContentItem[],
+  ): Promise<void> {
+    for (const releaseId of releaseIds) {
+      const release = this.releases.get(releaseId);
+      if (release) this.releases.set(releaseId, { ...clone(release), active: false });
+    }
+    for (const item of updatedItems) this.items.set(item.id, clone(item));
+    for (const audit of audits) this.releaseAudits.push(clone(audit));
   }
 
   public async getGeneratedItem(id: string): Promise<GeneratedItem | null> {
