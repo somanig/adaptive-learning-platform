@@ -60,7 +60,7 @@ What the agent did, files changed, check results, anything still open.
 ### TASK-018 - Port guardian links, consent, export and delete into api/guardian with a store interface
 - Agent: freebuff
 - Lane: 11, Guardian
-- Branch: `agent/<name>/task-018-guardian-module` from main
+- Branch: `agent/freebuff/task-018-guardian-module` from main
 - Status: review
 - Objective: parent-child links, consent records, data export and data deletion now live in a new folder `api/guardian/` as plain TypeScript with its tests passing. It has one store interface and no Firestore or Gemini imports. Carries out `docs/ARCHITECTURE.md` section 4.1 (the guardian row), section 5.3 and Phase 5.
 - Scope: create the new folder `api/guardian/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not touch `medhora/`, `api/identity/`, `api/learning/`, `api/content/`, `api/practice/`, `api/shared/`, `src/`, `server/`, `cloudflare/` or the existing tests.
@@ -78,38 +78,15 @@ What the agent did, files changed, check results, anything still open.
 - Checks: the new tests pass locally and in CI, and the CI gate is green on the pull request. Do not deploy.
 
 #### Agent report
+Done on PR #231. Ported the guardian logic from `medhora/worker/guardian.ts`, the guardian routes in `medhora/worker/index.ts`, `medhora/migrations/0006_guardian.sql`, `cloudflare/worker.ts`, `cloudflare/database.ts` and `medhora/tests/guardian-worker.test.ts` into `api/guardian/` as small plain TypeScript files.
 
-Worked on branch `agent/freebuff/task-018-guardian-module` from main. Ported the real guardian logic from `medhora/worker/guardian.ts`, `medhora/worker/index.ts`, `medhora/migrations/0006_guardian.sql`, `cloudflare/worker.ts` (guardian link, consent, export and deletion), `cloudflare/database.ts` and `medhora/tests/guardian-worker.test.ts` into `api/guardian/` as small plain TypeScript files with no Firestore, Gemini, database-client or `api/shared/` imports. No new packages. Migration `api/guardian/migrations/0001_guardian.sql` was not run anywhere.
+- `GuardianStore` in ports.ts, in-memory store and audit sink in memory.ts, and an `AuditSink` interface so the module does not import `api/shared/`.
+- Add-only `api/guardian/migrations/0001_guardian.sql` with `guardian_links`, `consents` and `data_requests`. Not run anywhere.
+- Overlap: `api/identity` also defines `guardian_links` for role checks. Merging both into one table needs a decision.
+- Checks: 26 guardian tests pass, existing tests pass, CI gate green.
+- Freebuff resolved a board conflict and added `api/guardian/REPORT.md` before merge.
 
-Overlap note: section 5.3 lists `guardian_links`, so `api/guardian/migrations/0001_guardian.sql` defines `guardian_links` (guardian_user_id, learner_id, status, plus link_code, timestamps) while `api/identity` also defines `guardian_links` for role checks. Merging both into one table needs a later decision. `profiles` stays in `api/identity` and is not duplicated here.
-
-| File | Change | Purpose | Lines now | Tests covering it |
-|---|---|---|---|---|
-| api/guardian/ports.ts | added | `GuardianStore`, `AuditSink` and record types | 126 | memory.test.ts and the operation tests |
-| api/guardian/roles.ts | added | Guardian role guard | 13 | guardianJourney.test.ts |
-| api/guardian/errors.ts | added | Safe structured errors | 28 | guardianJourney.test.ts, consent.test.ts |
-| api/guardian/validation.ts | added | Input checks and clock helper | 33 | linking.test.ts, deletion.test.ts |
-| api/guardian/memory.ts | added | In-memory `GuardianStore` and `AuditSink` for tests | 267 | memory.test.ts and all operation tests |
-| api/guardian/linking.ts | added | Link code, link by code, list children, consent status | 132 | linking.test.ts, guardianJourney.test.ts |
-| api/guardian/consent.ts | added | Grant or withdraw consent, active check, practice guard | 130 | consent.test.ts, guardianJourney.test.ts |
-| api/guardian/export.ts | added | Build linked child export | 66 | export.test.ts, guardianJourney.test.ts |
-| api/guardian/deletion.ts | added | Delete child records, keep child-free audit line | 74 | deletion.test.ts, guardianJourney.test.ts |
-| api/guardian/index.ts | added | Public exports | 9 | covered by the suite imports |
-| api/guardian/migrations/0001_guardian.sql | added | Add-only `guardian_links`, `consents`, `data_requests` | 53 | not run; schema review only |
-| api/guardian/README.md | added | Module ownership, store interface, rules, test command | 57 | none (doc) |
-| api/guardian/tests/helpers.ts | added | Synthetic sample ids, clocks and profile | 36 | used by tests |
-| api/guardian/tests/types.ts | added | Test type aliases | 9 | used by tests |
-| api/guardian/tests/guardianJourney.test.ts | added | Ported full link-consent-export-withdraw-delete journey and role refusals | 152 | itself |
-| api/guardian/tests/consent.test.ts | added | Consent scopes, withdrawal, wrong guardian, audit privacy | 140 | itself |
-| api/guardian/tests/linking.test.ts | added | Code reuse, case handling, self-link, guardian scoping | 50 | itself |
-| api/guardian/tests/export.test.ts | added | Scoped export and wrong guardian refusal | 94 | itself |
-| api/guardian/tests/deletion.test.ts | added | Deletion counts, child-free audit, wrong guardian refusal | 86 | itself |
-| api/guardian/tests/memory.test.ts | added | Store scoping, copies, withdrawal, requests, audit sink | 126 | itself |
-| package.json | changed | Added `test:guardian` and chained it into `test:unit`, kept `test:identity` from main | 71 | CI runs `test:unit` and `test:guardian` |
-
-Checks: `bun run lint` passed; `bun run test:guardian` passed (26/26); `bun run test:shared` passed (24/24); `bun run test:practice` passed (73/73); no Firestore, Gemini, database-client or `api/shared/` import in `api/guardian/`; `node scripts/checkRepoSafety.mjs` passed on the branch diff. CI was not run locally; the `CI gate` result is on the pull request. No rule exceptions. No new packages.
-
-Open: the Turso adapter for `GuardianStore` and HTTP route wiring are later integration work. Merging the two `guardian_links` definitions with `api/identity` needs a decision.
+Full file table and checks: `api/guardian/REPORT.md`.
 
 ### TASK-017 - Port sign-in checks and roles into api/identity with a store interface
 - Agent: chatgpt
@@ -140,7 +117,7 @@ Done by gpt1 on PR #227, merged by Freebuff as e1bf4b56. 32 files, 82 identity t
 - Branch: `agent/gpt6/task-016-practice-module` from main
 - Status: done
 - Objective: practice sessions and attempts now live in a new folder `api/practice/` as plain TypeScript with its tests passing. It has one store interface and no Firestore or Gemini imports. Carries out `docs/ARCHITECTURE.md` section 4.1 (the practice row), section 5.4 and Phase 3, step 2.
-- Scope: create the new folder `api/practice/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not touch `medhora/`, `api/identity/`, `api/learning/`, `api/content/`, `api/practice/` (done), `api/shared/`, `src/`, `server/`, `cloudflare/` or the existing tests.
+- Scope: create the new folder `api/practice/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not touch `medhora/`, `api/learning/`, `api/content/`, `api/practice/` (done), `api/shared/`, `src/`, `server/`, `cloudflare/` or the existing tests.
 - What to port: read the practice scoring and attempt-recording code in the repo: `medhora/worker/index.ts` (the practice answer and next handlers), `medhora/shared/questionGenerator.ts` (answer checking only), `medhora/worker/pointsStreak.ts`, and the prototype's attempt and session code in `server/` and `cloudflare/` (for example `cloudflare/database.ts` and `cloudflare/worker.ts`). Port the real logic into `api/practice/` as small files: a session starter (kind `practice`, `check` or `diagnostic`), an attempt recorder, scoring (10 points for correct, 4 for wrong, each attempt once), and session summaries. Copy the real tests that cover them. Do not write a slim new version from memory.
 - Store interface: define `PracticeStore` in `api/practice/ports.ts` with read and write methods for sessions and attempts. Add an in-memory version in `api/practice/memory.ts` for tests. Also define a small `AnswerChecker` interface so the module does not import a question generator directly.
 - Schema: add one add-only SQL file `api/practice/migrations/0001_practice.sql` with the tables from section 5.4: `sessions`, `attempts` and `misconception_events`, with the columns listed there. Do not add a `mastery` table: mastery is written only by the learning engine. Do not run the migration anywhere.
@@ -216,7 +193,7 @@ Each task was merged to main after Freebuff checked it against its scope. Full r
 ## Safety rules
 
 - S11. Anyone Gopal or a collaborator names may merge, whether a person or an agent. The required `CI gate` check stays on. Nobody may switch it off or bypass it to merge.
-- S12. Whoever merges notes in the pull request which instruction from Gopal acted on.
+- S12. Whoever merges notes in the pull request which instruction from Gopal they acted on.
 - S13. Freebuff checks every merge it did not make.
 - S14. Changes to the deploy workflows, migrations, sign-in and safety checks are risky changes. Freebuff merges those, unless Gopal says otherwise for that specific pull request.
 - S15. Each agent opens pull requests and commits under one GitHub account, named in its task.
