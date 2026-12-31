@@ -35,7 +35,7 @@ function Pilot() {
   const [verificationLink,setVerificationLink] = useState('');
   const [pending,setPending] = useState<Pending[]>([]), [roles,setRoles] = useState<Record<string,'student'|'guardian'|'reviewer'>>({});
   const [topics,setTopics] = useState<Topic[]>([]), [topicId,setTopicId] = useState('');
-  const [question,setQuestion] = useState<Question|null>(null), [cursor,setCursor] = useState(-1);
+  const [question,setQuestion] = useState<Question|null>(null), [cursor,setCursor] = useState(-1), [topicComplete,setTopicComplete] = useState(false);
   const [answer,setAnswer] = useState(''), [hint,setHint] = useState(0), [feedback,setFeedback] = useState('');
   const [walkthrough,setWalkthrough] = useState<{answer:string;solution:string;steps:string[]}|null>(null);
   const [review,setReview] = useState<ReviewPage|null>(null), [ordinal,setOrdinal] = useState(0);
@@ -92,14 +92,14 @@ function Pilot() {
   const topic = topics.find((t) => t.id === topicId);
   async function next(after:number) {
     const result = await call<{question:Question|null;cursor?:number}>(user,'next?topic='+encodeURIComponent(topicId)+'&after='+after);
-    setQuestion(result.question); setCursor(result.cursor ?? after); setAnswer(''); setHint(0); setFeedback(''); setWalkthrough(null); attempt.current = crypto.randomUUID();
+    setQuestion(result.question); setCursor(result.cursor ?? after); setTopicComplete(!result.question); setAnswer(''); setHint(0); setFeedback(''); setWalkthrough(null); attempt.current = crypto.randomUUID();
     if (!result.question) setFeedback('You have reached the end of this topic.');
   }
   async function loadReview(n:number) {
     const r = await call<ReviewPage>(user,'review/'+encodeURIComponent(topicId)+'?ordinal='+n); setReview(r); setOrdinal(n); setNote('');
   }
   async function selectTopic(id:string) {
-    setTopicId(id); setQuestion(null); setReview(null); setCursor(-1); setOrdinal(0); setFeedback(''); setAnswer(''); setWalkthrough(null);
+    setTopicId(id); setQuestion(null); setTopicComplete(false); setReview(null); setCursor(-1); setOrdinal(0); setFeedback(''); setAnswer(''); setWalkthrough(null);
   }
   async function submit(skipped:boolean) {
     if (!question) return;
@@ -153,7 +153,8 @@ function Pilot() {
     await call(user,'guardian/children/'+encodeURIComponent(child.id)+'/deletion-requests',{});
     await loadChildren(user); setGuardianMessage('Deletion completed for '+child.displayName+'.');
   }
-  return <main><header><h1>P6 Mathematics</h1>{user && <button disabled={busy} onClick={() => void run(async () => { if(auth) await signOut(auth); setError(''); })}>Sign out</button>}</header>
+  const availableHints = question ? Object.entries(question.hintsSafe) : [];
+  return <main><header><div className="brand-lockup"><span className="brand-mark" aria-hidden="true">M</span><div><h1>MEDHORA</h1><p>Learn Smarter. Grow Further.</p></div></div><span className="pilot-label">P6 MATHEMATICS PILOT</span>{user && <button disabled={busy} onClick={() => void run(async () => { if(auth) await signOut(auth); setError(''); })}>Sign out</button>}</header>
     {error && <p className="error" role="alert">{error}</p>}
     {!user && <section><h2>{register ? 'Create an account' : 'Sign in'}</h2>
       <p>Use your Google account to continue. New users can request access after signing in.</p>
@@ -223,17 +224,17 @@ function Pilot() {
       {!topics.length && <p>No released topics are available.</p>}
       {topic && (identity.role === 'student' || identity.role === 'admin') && <><p>{topic.summary}</p>{topic.example && <details><summary>Worked example</summary><p>{topic.example.problem}</p>
         {topic.example.steps.map((s,i) => <p key={i}>{s.title} · {s.explanation}</p>)}<p>{topic.example.finalAnswer}</p></details>}
-        {!question && <button disabled={busy} onClick={() => void run(() => next(-1))}>Start questions</button>}</>}
+        {!question && !topicComplete && <button className="primary-action" disabled={busy} onClick={() => void run(() => next(-1))}>Start learning</button>}{topicComplete && <p className="completion-message" role="status">You have reached the end of the available questions in this topic. Great work completing this practice.</p>}</>}
       {topic && identity.role !== 'student' && <button disabled={busy} onClick={() => void run(() => loadReview(0))}>Open review</button>}
     </section>
-    {(identity.role === 'student' || identity.role === 'admin') && question && <article><h2>Question</h2><p>{question.stem}</p>
+    {(identity.role === 'student' || identity.role === 'admin') && question && <article className="student-question"><div className="question-kicker"><span>QUESTION {cursor+1}</span><span>{topic?.title}</span></div><h2>Take your time and think it through.</h2><p className="question-stem">{question.stem}</p>
       {question.optionsPublic.length ? question.optionsPublic.map((o) => <label key={o.id}><input type="radio" name="answer" value={o.id} checked={answer===o.id} onChange={() => setAnswer(o.id)}/> {o.label}</label>)
         : <label>Your answer <input value={answer} maxLength={160} disabled={Boolean(feedback && !feedback.startsWith('invalid_format'))} onChange={(e) => setAnswer(e.target.value)}/></label>}
-      <details><summary>Hints</summary>{Object.entries(question.hintsSafe).slice(0,hint).map(([k,v]) => <p key={k}>{v}</p>)}
-        <button disabled={hint>=4} onClick={() => setHint((n) => n+1)}>Show next hint</button></details>
+      <details className="hint-panel"><summary>Need a little help?</summary>{availableHints.slice(0,hint).map(([k,v]) => <p key={k} className="hint-step">{v}</p>)}
+        {availableHints.length ? <button type="button" disabled={hint>=availableHints.length} onClick={() => setHint((n) => Math.min(n+1,availableHints.length))}>{hint>=availableHints.length ? 'All hints shown' : 'Show next hint'}</button> : <p className="muted">No hints are available for this question.</p>}</details>
       <div className="row"><button disabled={busy || !answer.trim() || Boolean(feedback && !feedback.startsWith('invalid_format'))} onClick={() => void run(() => submit(false))}>Check answer</button>
       <button disabled={busy || Boolean(feedback && !feedback.startsWith('invalid_format'))} onClick={() => void run(() => submit(true))}>Skip</button>
-      <button disabled={busy} onClick={() => void run(() => next(cursor))}>Next question</button></div>
+      <button disabled={busy || !feedback} onClick={() => void run(() => next(cursor))}>Next question</button></div>
       {feedback && <p role="status">{feedback}</p>}
       {walkthrough && <div><h3>Let us work through it</h3>
         {walkthrough.solution && <p>{walkthrough.solution}</p>}
