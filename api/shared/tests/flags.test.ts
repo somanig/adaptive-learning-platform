@@ -34,7 +34,16 @@ test('effective flags combine defaults with stored records', async () => {
   const store = new MemorySharedStore();
   await setFlag(store, 'tutor.hints', true, 'pilot');
   const flags = await effectiveFlags(store);
-  assert.deepEqual(flags, { 'tutor.enabled': false, 'tutor.hints': true, 'tutor.explanations': false });
+  assert.deepEqual(flags, {
+    'tutor.enabled': false,
+    'tutor.hints': true,
+    'tutor.explanations': false,
+    'worker.routes': false,
+    'student.screens': false,
+    'reviewer.screens': false,
+    'admin.screens': false,
+    'generator.enabled': false,
+  });
 });
 
 test('changing a returned record does not change the store', async () => {
