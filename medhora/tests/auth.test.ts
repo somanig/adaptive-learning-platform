@@ -73,6 +73,56 @@ describe('Medhora Worker Firebase authentication', () => {
     }));
   });
 
+  it('returns no profile for a signed-in account that has not completed onboarding', async () => {
+    const response = await worker.fetch(new Request('https://medhora.test/api/me/profile', {
+      headers: { Authorization: 'Bearer valid-token' },
+    }), env);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ profile: null });
+    expect(execute).toHaveBeenCalledWith(expect.objectContaining({
+      sql: expect.stringContaining('FROM medhora_profiles WHERE uid = ?'),
+      args: ['firebase-user-123'],
+    }));
+  });
+
+  it('saves a valid student onboarding profile for the verified UID', async () => {
+    const response = await worker.fetch(new Request('https://medhora.test/api/me/profile', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer valid-token' },
+      body: JSON.stringify({
+        persona: 'student', fullName: 'Sample Learner', age: 11,
+        primaryLevel: 6, mathsPathway: 'standard', practiseAsStudent: true,
+      }),
+    }), env);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({
+      profile: {
+        persona: 'student', fullName: 'Sample Learner', age: 11,
+        primaryLevel: 6, mathsPathway: 'standard', practiseAsStudent: true,
+      },
+    });
+    expect(execute).toHaveBeenCalledWith(expect.objectContaining({
+      sql: expect.stringContaining('INSERT INTO medhora_profiles'),
+      args: ['firebase-user-123', 'student', 'Sample Learner', 11, 6, 'standard', 1],
+    }));
+  });
+
+  it.each([
+    [{ persona: 'admin', fullName: 'A', age: 30, primaryLevel: 4, mathsPathway: null, practiseAsStudent: false }, 'role'],
+    [{ persona: 'student', fullName: 'A', age: 4, primaryLevel: 4, mathsPathway: null, practiseAsStudent: true }, 'age'],
+    [{ persona: 'student', fullName: 'A', age: 11, primaryLevel: 7, mathsPathway: null, practiseAsStudent: true }, 'level'],
+    [{ persona: 'student', fullName: 'A', age: 11, primaryLevel: 6, mathsPathway: null, practiseAsStudent: true }, 'pathway'],
+    [{ persona: 'student', fullName: 'A', age: 11, primaryLevel: 3, mathsPathway: 'standard', practiseAsStudent: true }, 'pathway'],
+  ])('rejects an invalid onboarding profile (%s)', async (profile) => {
+    const response = await worker.fetch(new Request('https://medhora.test/api/me/profile', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer valid-token' },
+      body: JSON.stringify(profile),
+    }), env);
+    expect(response.status).toBe(400);
+    expect(getDb).not.toHaveBeenCalled();
+  });
+
   it('does not accept a caller-supplied development user ID', async () => {
     const response = await worker.fetch(answerRequest({
       'X-User-Id': 'pretend-user',
