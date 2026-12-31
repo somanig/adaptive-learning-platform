@@ -31,8 +31,8 @@ test('content store filters items by objective', async () => {
 
 test('content store persists review, release and generated-item records', async () => {
   const store = new MemoryContentStore();
-  await store.putReview({ itemId: item.id, reviewerId: 'reviewer-test', decision: 'approve', notes: '', at: '2026-01-01T00:00:00Z' });
-  await store.putRelease({ id: 'release-1', objectiveId: item.objectiveId, itemIds: [item.id], releasedBy: 'reviewer-test', at: '2026-01-02T00:00:00Z' });
+  await store.putReview({ itemId: item.id, reviewerId: 'reviewer-test', decision: 'approve', notes: 'Synthetic approval.', at: '2026-01-01T00:00:00Z', reviewPass: 1, contentHash: 'synthetic-content-hash' });
+  await store.putRelease({ id: 'release-1', objectiveId: item.objectiveId, itemIds: [item.id], itemContentHashes: { [item.id]: 'synthetic-content-hash' }, releasedBy: 'reviewer-test', at: '2026-01-02T00:00:00Z', batchId: 'batch-1', active: true });
   await store.putGeneratedItem({ id: 'generated-1', objectiveId: item.objectiveId, generatorVersion: 'v1', seedParams: { seed: 7 }, flagged: false, servedCount: 0 });
   assert.equal((await store.listReviews(item.id)).length, 1);
   assert.equal((await store.listReleases(item.objectiveId)).length, 1);
