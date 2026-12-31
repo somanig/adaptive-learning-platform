@@ -395,3 +395,8 @@ export async function getCheckSessionItem(
   }
   return { ok: true, status: 200, item, publicRecord };
 }
+
+
+export { getReviewQueue, evaluateObjectiveReleaseGate, listObjectiveReleaseGates } from './reviewQueue';
+export { submitItemForReview, decideItemReview, signOffPassingItems } from './reviewSignoff';
+export type { ReviewActor, ReviewReleaseOptions, ReviewResult, BatchSignoffResult } from './reviewSignoff';
