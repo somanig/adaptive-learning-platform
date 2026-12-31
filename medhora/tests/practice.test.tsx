@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { onAuthStateChanged, type Auth, type User } from 'firebase/auth';
 import { getFirebaseAuth } from '../src/lib/firebase';
 import PracticePage from '../src/pages/PracticePage';
+import p6 from '../data/curriculum-p6.json';
 
 vi.mock('firebase/auth', () => ({ onAuthStateChanged: vi.fn() }));
 vi.mock('../src/lib/firebase', () => ({
@@ -76,9 +77,11 @@ describe('MEDHORA onboarding and topic picker', () => {
 
     const topicPicker = await screen.findByLabelText('Topic');
     const algebraOption = screen.getByRole('option', { name: 'Algebra' }) as HTMLOptionElement;
-    const exactCurriculumId = algebraOption.value;
-    expect(exactCurriculumId).toMatch(/^mathematics-6-standard-/);
-    fireEvent.change(topicPicker, { target: { value: exactCurriculumId } });
+    expect(algebraOption.value).toBe('Algebra');
+    const algebraRow = (p6 as { subject: string; level: number; pathway: string; topic: string; objective_code: string }[])
+      .find((row) => row.level === 6 && row.pathway === 'standard' && row.topic === 'Algebra')!;
+    const exactCurriculumId = `${algebraRow.subject}-${algebraRow.level}-${algebraRow.pathway}-${algebraRow.objective_code}`;
+    fireEvent.change(topicPicker, { target: { value: 'Algebra' } });
     fireEvent.click(screen.getByRole('button', { name: /start \/ next question/i }));
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
