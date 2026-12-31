@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { MemoryContentStore } from '../memory';
-import { evaluateObjectiveReleaseGate, getReviewQueue, listObjectiveReleaseGates } from '../reviewQueue';
+import { evaluateObjectiveReleaseGate, listObjectiveReleaseGates } from '../reviewQueue';
 import {
   releaseObjective,
   releaseObjectives,
