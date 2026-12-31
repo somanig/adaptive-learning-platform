@@ -2,7 +2,7 @@
 
 **Branch:** `agent/gpt6/task-016-practice-module`  
 **Pull request:** [#225](https://github.com/somanig/adaptive-learning-platform/pull/225) → `main`  
-**Latest implementation commit at report update:** `8cd6c4f4505ca8e0bfb1ff3e16a84b7ae780cd5b`  
+**Rebased onto latest `main`:** `a9a4c6c03eda9b0a7eeae522cb51ddccac2d4d7d`  
 **Status:** expanded port committed; local test and latest-head CI verification remain blocked by this execution environment. No merge, migration or deployment was performed.
 
 ## Source files read
@@ -48,21 +48,21 @@ All module files remain below 500 lines. The following line counts were checked 
 | File | Lines | Purpose |
 |---|---:|---|
 | `api/practice/README.md` | 22 | Module ownership, interfaces, boundaries and test command |
-| `api/practice/answerChecker.ts` | 61 | MEDHORA comparison and full evaluator adapter |
-| `api/practice/attempts.ts` | 103 | Validation, learner-scoped attempt writes, idempotency and misconception events |
+| `api/practice/answerChecker.ts` | 64 | MEDHORA comparison and full evaluator adapter |
+| `api/practice/attempts.ts` | 105 | Validation, learner-scoped attempt writes, idempotency and misconception events |
 | `api/practice/evaluatorTypes.ts` | 13 | Local evaluator contract; no import from prototype source |
 | `api/practice/index.ts` | 10 | Public module exports |
 | `api/practice/mathEvaluator.ts` | 272 | Port of deterministic mathematical evaluation |
 | `api/practice/memory.ts` | 43 | In-memory PracticeStore with defensive copies |
 | `api/practice/migrations/0001_practice.sql` | 37 | Add-only sessions, attempts and misconception_events schema |
 | `api/practice/pointsStreak.ts` | 74 | Port of points and Singapore-time streak rules |
-| `api/practice/ports.ts` | 36 | PracticeStore, AnswerChecker, session, attempt and event types |
+| `api/practice/ports.ts` | 38 | PracticeStore, AnswerChecker, session, attempt and event types |
 | `api/practice/sessions.ts` | 69 | Session start/finish and injectable clock |
 | `api/practice/summary.ts` | 127 | Learner summary and objective accuracy |
 | `api/practice/tests/answerChecker.test.ts` | 78 | Numeric, fraction, ratio, choice and skip evaluator cases |
 | `api/practice/tests/attempts.replay.test.ts` | 91 | Conflicting, cross-learner and generated/bank replay cases |
 | `api/practice/tests/attempts.test.ts` | 81 | Attempt writes, idempotency, skip, hints/time and misconception events |
-| `api/practice/tests/attempts.validation.test.ts` | 101 | Input validation and replay error cases |
+| `api/practice/tests/attempts.validation.test.ts` | 116 | Input validation and replay error cases |
 | `api/practice/tests/mathEvaluator.test.ts` | 85 | Rational parsing, equivalence, tolerance, ratio and format cases |
 | `api/practice/tests/memory.test.ts` | 89 | Store isolation, defensive copies and atomic idempotency |
 | `api/practice/tests/pointsStreak.test.ts` | 68 | Ported points and Singapore streak regression cases |
@@ -73,7 +73,7 @@ All module files remain below 500 lines. The following line counts were checked 
 | `api/practice/REPORT.md` | approximately 100 | This report |
 | `package.json` | 69 | `test:practice` script chained into `test:unit` |
 
-The module and root package changes total approximately 2,000 lines, without padding. No dependency was added. No file under `medhora/`, `src/`, `server/`, `cloudflare/`, or the existing root `tests/` directory was modified.
+The module and root package changes total approximately 2,039 lines, without padding. No dependency was added. No file under `medhora/`, `src/`, `server/`, `cloudflare/`, or the existing root `tests/` directory was modified.
 
 ## Checks and current verification
 
@@ -82,7 +82,7 @@ The module and root package changes total approximately 2,000 lines, without pad
 - Per-file size review: **passed** — every module file is below 500 lines.
 - Requested local command `npx tsx --test api/practice/tests/*.test.ts`: **not run**. I attempted a fresh shallow clone of the exact branch, but this execution environment cannot resolve `github.com` (DNS failure). There is no local repository checkout available to execute the command against.
 - `npm install` and `bun run verify:fast`: **not run** for the same network/checkout limitation.
-- Latest-head GitHub Actions Cloud CI: **not yet recorded**. The Actions lookup for the latest PR head returned no run. The earlier run `52980609263` succeeded, including its CI gate, but it tested an earlier SHA and is not evidence for this latest code.
+- Latest-head GitHub Actions Cloud CI: **not yet recorded**. The Actions lookup for the latest PR head returned no run. The earlier run `52980609263` succeeded, including its CI gate, but it tested an earlier SHA and is not evidence for this latest code. A subsequent run on the rebased intermediate head was cancelled during the PR re-open retrigger; this latest commit still needs its own completed green run.
 - SQL migration: **not run**, as required.
 - Merge/deploy: **not performed**.
 
