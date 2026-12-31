@@ -231,9 +231,12 @@ export async function releaseObjective(
     return { ok: false, status: result.status, error: result.error ?? result.refused[0]?.reasons.join(' ') };
   }
   const releases = await store.listReleases(objectiveId);
-  const release = [...releases].sort((left, right) =>
-    right.at.localeCompare(left.at) || right.id.localeCompare(left.id),
-  )[0];
+  const release = [...releases].sort((left, right) => {
+    if (left.writeSequence !== undefined && right.writeSequence !== undefined) {
+      return right.writeSequence - left.writeSequence;
+    }
+    return right.at.localeCompare(left.at);
+  })[0];
   return release
     ? { ok: true, status: 200, release }
     : { ok: false, status: 409, error: 'Release record was not persisted.' };
@@ -291,7 +294,12 @@ export async function withdrawObjectives(
     const history = await store.listReleases(objectiveId);
     const active = [...history]
       .filter((release) => release.active)
-      .sort((left, right) => right.at.localeCompare(left.at))[0];
+      .sort((left, right) => {
+        if (left.writeSequence !== undefined && right.writeSequence !== undefined) {
+          return right.writeSequence - left.writeSequence;
+        }
+        return right.at.localeCompare(left.at);
+      })[0];
     if (!gate.objectiveExists) {
       refusedObjectives.push(refused(objectiveId, ['Objective was not found.']));
     } else if (!gate.released || !active) {
@@ -392,7 +400,12 @@ export async function getCheckSessionItem(
   }
   const active = [...releases]
     .filter((release) => release.active)
-    .sort((left, right) => right.at.localeCompare(left.at))[0];
+    .sort((left, right) => {
+      if (left.writeSequence !== undefined && right.writeSequence !== undefined) {
+        return right.writeSequence - left.writeSequence;
+      }
+      return right.at.localeCompare(left.at);
+    })[0];
   if (!active || !active.itemIds.includes(itemId)
     || active.itemContentHashes[itemId] !== question.contentHash
     || !queue?.gate.released) {
