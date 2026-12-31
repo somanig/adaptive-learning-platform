@@ -9,7 +9,7 @@ describe('LandingPage', () => {
 
   it('renders the tagline', () => {
     render(<LandingPage />);
-    expect(screen.getByText(/Learn Smarter\. Grow Further\./)).toBeInTheDocument();
+    expect(screen.getByText(/Learn Smarter\\. Grow Further\\./)).toBeInTheDocument();
   });
 
   it('states that Medhora is free', () => {
@@ -17,9 +17,9 @@ describe('LandingPage', () => {
     expect(screen.getAllByText(/free for everyone/i).length).toBeGreaterThan(0);
   });
 
-  it('offers sign up and sign in calls to action', () => {
+  it('links learners to the practice sign-in screen', () => {
     render(<LandingPage />);
-    expect(screen.getByRole('button', { name: /sign up free/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /sign in/i })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /sign in/i }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('link', { name: /sign in/i })[0]).toHaveAttribute('href', '/practice');
   });
 });
