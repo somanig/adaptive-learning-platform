@@ -239,7 +239,8 @@ export async function signOffPassingItems(
     return { ok: false, status: 404, error: 'Objective not found.', approved: 0, skipped: 0 };
   }
   const passing = queue.questions.filter((question) =>
-    question.checks.every((entry) => entry.passed)
+    question.status !== 'retired'
+    && question.checks.every((entry) => entry.passed)
     && !(question.signoff?.decision === 'approve' && question.signoff.contentHash === question.contentHash),
   );
   const batchId = newId(options);

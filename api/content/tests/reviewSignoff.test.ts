@@ -190,6 +190,7 @@ test('batch sign-off approves passing items, skips failed items and records meta
   const store = new MemoryContentStore();
   await seedBankItem(store, 'batch-good', 'batch-objective');
   await seedBankItem(store, 'batch-bad', 'batch-objective');
+  await seedBankItem(store, 'batch-retired', 'batch-objective', 'retired');
   const bad = await store.getPublicById('batch-bad', true);
   assert.ok(bad);
   const confidential = await store.getConfidentialById('batch-bad');
@@ -221,9 +222,10 @@ test('batch sign-off approves passing items, skips failed items and records meta
   );
   assert.equal(result.ok, true);
   assert.equal(result.approved, 1);
-  assert.equal(result.skipped, 1);
+  assert.equal(result.skipped, 2);
   assert.equal((await store.getItem('batch-good'))?.status, 'approved');
   assert.equal((await store.getItem('batch-bad'))?.status, 'draft');
+  assert.equal((await store.getItem('batch-retired'))?.status, 'retired');
   const events = await store.listReviewEvents('batch-objective');
   assert.equal(events.filter((entry) => entry.action === 'batch_signoff').length, 1);
   assert.equal(JSON.stringify(events).includes('Synthetic batch approval.'), false);
