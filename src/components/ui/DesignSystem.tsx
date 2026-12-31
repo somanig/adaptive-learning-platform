@@ -155,8 +155,8 @@ export type SurfaceTone =
   | 'lilac';
 
 const SURFACE_STYLES: Record<SurfaceTone, string> = {
-  white: 'bg-white border border-[#EAE4D8] shadow-card',
-  warm: 'bg-[#FFFCF6] border border-[#E7E0D2]',
+  white: 'bg-white border border-[#E8E2F2] shadow-card',
+  warm: 'bg-[#FBFAFF] border border-[#E8E2F2]',
   sky: 'bg-[#E8F6FE] border border-[#BFE3FB]',
   turquoise: 'bg-[#E4FAF5] border border-[#B2EAE0]',
   sunny: 'bg-[#FFF7DE] border border-[#F5DB8B]',
@@ -211,7 +211,7 @@ export type ButtonVariant =
 const BUTTON_STYLES: Record<ButtonVariant, string> = {
   // Deep accessible sky-blue button with white ink (~5.4:1 contrast)
   primary:
-    'bg-[#0E74B3] text-white hover:bg-[#0B5E92] active:bg-[#094D77] shadow-sm',
+    'bg-[#7056D8] text-white hover:bg-[#5D45C2] active:bg-[#4D38A8] shadow-sm',
   // Bright Sky Blue fill with dark charcoal ink (~7.2:1 contrast)
   sky:
     'bg-[#55B9F5] text-[#0E2438] hover:bg-[#3EAFF3] active:bg-[#2DA2EB] shadow-sm',
@@ -228,9 +228,9 @@ const BUTTON_STYLES: Record<ButtonVariant, string> = {
   lavender:
     'bg-[#A995F5] text-[#1D1247] hover:bg-[#9780F0] active:bg-[#846CE8] shadow-sm',
   secondary:
-    'bg-white text-[#182230] border border-[#D8D1C2] hover:bg-[#F7F3EA] hover:border-[#C7BFAE]',
+    'bg-white text-[#2B2342] border border-[#DED7EF] hover:bg-[#F6F3FF] hover:border-[#BFAEFF]',
   ghost:
-    'bg-transparent text-[#334155] hover:bg-[#F2ECE0] hover:text-[#182230]',
+    'bg-transparent text-[#51476B] hover:bg-[#F1EDFF] hover:text-[#2B2342]',
   danger:
     'bg-[#B91C1C] text-white hover:bg-[#991B1B] shadow-sm',
 };
@@ -285,12 +285,12 @@ export function WorkspaceHeader({
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="max-w-2xl">
         {kicker && (
-          <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5582]">
+          <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5840B8]">
             {kickerIcon}
             <span>{kicker}</span>
           </p>
         )}
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#182230] sm:text-3xl">
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#211A35] sm:text-3xl">
           {title}
         </h1>
         {description && (
