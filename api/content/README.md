@@ -21,8 +21,6 @@ The content module owns curriculum metadata, question-bank policy, static fallba
 Run `npm run test:content` for the content-module tests. The root `test:unit` command includes this script so pull-request CI runs the same suite.
 ## Review queue and objective release flow (TASK-027)
 
-The review pipeline is implemented behind the existing `ContentStore` boundary. It does not import the pilot Worker, Firebase, Firestore, or network clients.
-
 - `reviewChecks.ts` ports the prototype checks for stored validity, published state, clear quarantine, no additional human-review flag, and deterministic evaluator self-check. It hashes the reviewer-visible bank snapshot with SHA-256.
 - `reviewQueue.ts` lists bank items for one objective, attaches current and historical sign-offs, calculates approved/rejected/missing counts, evaluates release blockers, and lists objective release gates.
 - `reviewSignoff.ts` accepts reviewer or administrator actors, moves draft items into review, saves one effective decision per item/content pass, and ports the prototype batch sign-off of all passing items. Notes are required and limited to 500 characters.
@@ -35,6 +33,3 @@ The review pipeline is implemented behind the existing `ContentStore` boundary. 
 Review events contain only action, actor ID, objective/item IDs, timestamps, decision metadata, content hash and review pass. They do not copy free-form reviewer comments, question text, answers, learner identifiers or learner activity. Release audit rows contain action, objective, actor, time, item count and approved count; free-form withdrawal reasons are validated but are not copied into audit details.
 
 The store exposes objective-scoped review-event and release-audit listing queries for reviewer/admin reporting. The migration `0003_content_review_release_audit.sql` adds the review-pass sign-off, metadata-only event, release snapshot and release audit tables. It is add-only and was not executed.
-## Tests
-
-The prototype assertions are ported into separate suites for review checks, queue/gates, sign-offs and batch sign-off, release/withdrawal, store invariants and released-only check-session delivery. Tests use synthetic bank records only. Run `npm run test:content`; the root `test:unit` script includes it.
