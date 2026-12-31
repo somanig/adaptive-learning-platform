@@ -123,6 +123,30 @@ describe('Medhora Worker Firebase authentication', () => {
     expect(getDb).not.toHaveBeenCalled();
   });
 
+  it('blocks practice until the signed-in account has an onboarding profile', async () => {
+    const response = await worker.fetch(new Request('https://medhora.test/api/practice/next?curriculumId=mathematics-6-standard-algebra-01', {
+      headers: { Authorization: 'Bearer valid-token' },
+    }), env);
+    expect(response.status).toBe(409);
+    expect(await response.json()).toMatchObject({ error: expect.stringContaining('Complete your MEDHORA profile') });
+    expect(execute).toHaveBeenCalledTimes(1);
+  });
+
+  it('rejects a curriculum row outside the saved pathway', async () => {
+    execute
+      .mockResolvedValueOnce({ rows: [{ persona: 'student', primary_level: 6, maths_pathway: 'standard', practise_as_student: 1 }] })
+      .mockResolvedValueOnce({ rows: [{
+        id: 'mathematics-6-foundation-test', subject: 'mathematics', level: 6,
+        pathway: 'foundation', content_strand: 'Number and Algebra', sub_strand: 'Whole Numbers',
+        topic: 'Numbers up to 10 million', objective_code: 'test-01', objective_text: 'Read large numbers', notes: null,
+      }] });
+    const response = await worker.fetch(new Request('https://medhora.test/api/practice/next?curriculumId=mathematics-6-foundation-test', {
+      headers: { Authorization: 'Bearer valid-token' },
+    }), env);
+    expect(response.status).toBe(403);
+    expect(await response.json()).toMatchObject({ error: expect.stringContaining('saved level and pathway') });
+  });
+
   it('does not accept a caller-supplied development user ID', async () => {
     const response = await worker.fetch(answerRequest({
       'X-User-Id': 'pretend-user',
