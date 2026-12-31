@@ -80,6 +80,16 @@ Fixed both failures on commits 61fd757 and fac2e18. Required CI gate passed. Ver
 - Branch: to be named when opened
 - Status: queued
 - Objective: the Medhora cover and home screen look like the reference in `docs/design/MEDHORA_LOOK.md`.
-- Scope: `medhora/` front end only. Follow that design file. Show real data only; no example numbers, no fake AI tutor.
+- Scope: `medhora/` front end only. Follow that design file. Show real data only; no example numbers, no fake AI tutor. The home shows the signed-in student's own real data. For now the owner will use the account `somanipoojasg@gmail.com` to show the data, so it must work for any signed-in student without hard-coded names or numbers.
 - Done when: the cover and home match the layout in that file, all checks pass, and the README or a short note in the design file shows what was built.
+- Checks: `npm run verify` inside `medhora/`, plus CI gate green.
+
+### TASK-005 - Admin dashboard for Medhora
+- Agent: chatgpt
+- Lane: 6, Medhora
+- Branch: to be named when opened
+- Status: queued
+- Objective: an admin can open an admin dashboard in the Medhora app and see how the platform is doing, and manage students.
+- Scope: `medhora/` only. Add an `admin` role check on the worker and hide the dashboard from non-admins. The dashboard shows real counts from the database: students, attempts, questions answered right or wrong, active days, and coverage of the 288 curriculum objectives. It has a students list with a search box, each student's level and pathway, and one student page showing that student's recent attempts, accuracy by topic and last active time. An admin can open any student's page, including the owner's demo account `somanipooasg@gmail.com`. Keep it read-only except for one action: changing a student's level or pathway. Clean Medhora style. No fake rows.
+- Done when: admin-only routes return 403 for a normal student, the pages render from real data, tests cover the role check and the counting queries, and all checks pass.
 - Checks: `npm run verify` inside `medhora/`, plus CI gate green.
