@@ -113,7 +113,12 @@ function activeRelease(
       && release.active
       && release.itemIds.length > 0,
     )
-    .sort((left, right) => right.at.localeCompare(left.at))[0] ?? null;
+    .sort((left, right) => {
+      if (left.writeSequence !== undefined && right.writeSequence !== undefined) {
+        return right.writeSequence - left.writeSequence;
+      }
+      return right.at.localeCompare(left.at);
+    })[0] ?? null;
 }
 
 function releaseMatches(
