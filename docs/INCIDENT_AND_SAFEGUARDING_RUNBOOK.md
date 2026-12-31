@@ -34,14 +34,14 @@ This runbook is not legal advice. It does not replace the emergency services, th
 
 ## 3. Roles
 
-| Role | Who | Carries |
-| --- | --- | --- |
-| Pilot lead | Pooja Somani | Day-to-day safeguarding decisions, talks to parents, keeps the incident record |
-| Second adult | Pushpa | Steps in if the concern is about the pilot lead, checks serious decisions, is a second point of contact |
-| Technical owner | Gopal Somani | Repo, Cloudflare, Turso and Firebase access, deploy and rollback, key rotation |
-| Any team member | anyone helping | Acts on this runbook, reports straight away, writes down what they saw |
+| Role | Carries |
+| --- | --- |
+| Pilot lead | Day-to-day safeguarding decisions, talks to parents, keeps the incident record |
+| Second adult | Steps in if the concern is about the pilot lead, checks serious decisions, is a second point of contact |
+| Technical owner | Repo, hosting, database and sign-in access, deploy and rollback, key rotation |
+| Any team member | Acts on this runbook, reports straight away, writes down what they saw |
 
-Names, phone numbers and emails for the two adults are kept in the private contacts list, not in this public repository.
+The names and contact details for these roles are not written here. To reach the team, use the contact us form on the help page. Team contact details are kept in the private contacts list.
 
 If the concern is about one of these people, go to the next person in the list, or straight to the Police or the helpline.
 
