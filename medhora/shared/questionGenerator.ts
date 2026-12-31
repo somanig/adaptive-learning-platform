@@ -556,7 +556,14 @@ function triangleGeometry(row: CurriculumRow): Question | null {
       difficulty: 'medium', misconceptionTag: 'triangle_angle_sum',
     });
   }
-  return choiceQuestion('Which statement describes an equilateral triangle?', 'All three sides are equal and all three angles are 60°.', ['Only two sides are equal.', 'It has one right angle.', 'All three angles are 90°.'], 'triangle_properties');
+  const property = randInt(0, 2);
+  if (property === 0) {
+    return choiceQuestion('Which statement describes an equilateral triangle?', 'All three sides are equal and all three angles are 60°.', ['Only two sides are equal.', 'It has one right angle.', 'All three angles are 90°.'], 'equilateral_triangle_properties');
+  }
+  if (property === 1) {
+    return choiceQuestion('Which statement describes an isosceles triangle?', 'It has at least two equal sides and the angles opposite those sides are equal.', ['All three sides must be different.', 'It has exactly one right angle.', 'Its angles add up to 360°.'], 'isosceles_triangle_properties');
+  }
+  return choiceQuestion('Which statement describes a right-angled triangle?', 'It has one angle of 90°.', ['It has three right angles.', 'All three sides must be equal.', 'Its angles add up to 90°.'], 'right_triangle_properties');
 }
 
 function specialQuadrilateral(row: CurriculumRow): Question | null {
