@@ -55,11 +55,12 @@ What the agent did, files changed, check results, anything still open.
 Done by Freebuff in PR #202 on branch `agent/freebuff/task-011-rules` (head 6650f42). Added `docs/ARCHITECTURE.md` with the v1.1 design and the line that only Gopal may change it, added `.github/pull_request_template.md`, changed the board rules for parallel tasks and for who may merge, added safety rules S11 to S15 to the board and to `docs/gpt1/PROTOCOL.md` and `docs/HANDOVER.md` section 18, made Turso the system of record in `README.md`, `docs/AGENT_STATE.md` and `docs/HANDOVER.md`, and marked `docs/PRODUCT_IMPROVEMENT_ROADMAP.md` as superseded. CI gate passed. Merged as 40bfadb. Gopal decided on 2026-12-31 to keep the GitHub settings as they are: Allow auto-merge stays on, and secret scanning and push protection stay off.
 
 ### TASK-012 - Protect what stays public
-- Agent: freebuff
+- Agent: claude (CL1)
 - Lane: 0, Repo and process
-- Branch: `agent/freebuff/task-012-public-safety` from main
-- Status: queued, do not start until TASK-010 and TASK-011 are done
+- Branch: `agent/cl1/task-012-public-safety` from main
+- Status: open
 - Note: Gopal dropped two parts on 2026-12-31. Answer files stay in the repo, and the GitHub settings stay as they are: secret scanning and push protection stay off. No key was ever committed, so the tokens stay the same.
+- Runs in parallel with TASK-010: TASK-010 changes only `medhora/`, and this task changes the PDFs, the CI check and root files. Do not change any file under `medhora/`.
 - Objective: the repo stays public, but nothing new that is sensitive can be added, and the current files have no PDFs or answer files. Carries out architecture section 10 and safety rules S4, S8 to S10.
 - Scope:
   1. Remove `public/assets/aistudio/*.pdf` from the current files. Gopal keeps his own copy outside GitHub.
@@ -190,7 +191,7 @@ Verified by Freebuff: PR #186 CI gate green on head d7306c8 (Medhora verify: 4 t
 - Checks: `npm run verify` inside `medhora/`, plus CI gate green.
 
 #### Agent report
-Implemented the onboarding and topic-aware practice work on `gpt/medhora-onboarding`.
+Implemented TASK-007 on `gpt/medhora-onboarding` and submitted PR [#190](https://github.com/somanig/adaptive-learning-platform/pull/190).
 
 - Added `medhora/migrations/0005_medhora_profiles.sql` for the signed-in user's MEDHORA persona, name, age, Primary level, pathway and student-practice choice. It uses the existing shared Turso database; Firebase remains identity-only.
 - Added authenticated `GET /api/me/profile` and `PUT /api/me/profile` Worker endpoints. Profile reads and writes are scoped to the verified Firebase UID. Invalid persona, name, age, level, pathway and practice-choice values are rejected before database writes.
@@ -235,7 +236,7 @@ Files changed: `medhora/worker/index.ts`, `medhora/src/lib/api.ts`, `medhora/src
 
 Verification: source and query paths reviewed. Local `npm run verify` was not available because the runtime could not resolve `github.com` for a checkout. No Cloud CI run was present for the latest PR head when checked. Freebuff review and exact-head CI verification are pending. No merge, live database access, migration or deployment performed.
 
-Freebuff verified: PR #192 CI gate green on head 89e6263 (Medhora verify: lint, typecheck, 7 test files, 47 tests, build). Freebuff fixed the UI test in `medhora/tests/admin-page.test.tsx`: removed an unused import and awaited the loaded counts (combined objectives text `18 / 288`). Merged as b5a26d2 and deployed live (run 52913957353). Live check: home 200, /api/me/summary 401 without sign-in, /api/admin/summary 401 without sign-in. Done.
+Freebuff verified: PR #192 CI gate green on head 89e6263 (Medhora verify: lint, typecheck, 7 test files, 47 tests, build). Freebuff fixed the UI test in `medhora/tests/admin-page.test.tsx`: removed an unused import and awaited the loaded counts (combined objectives text `18 / 288`). Merged as b5a26d2 and deployed live (run 52913958221). Live check: home 200, /api/me/summary 401 without sign-in, /api/admin/summary 401 without sign-in. Done.
 
 ### TASK-008 - Student app shell and home in the owner's reference format
 - Agent: chatgpt
