@@ -224,10 +224,10 @@ function Pilot() {
       {!topics.length && <p>No released topics are available.</p>}
       {topic && (identity.role === 'student' || identity.role === 'admin') && <><p>{topic.summary}</p>{topic.example && <details><summary>Worked example</summary><p>{topic.example.problem}</p>
         {topic.example.steps.map((s,i) => <p key={i}>{s.title} · {s.explanation}</p>)}<p>{topic.example.finalAnswer}</p></details>}
-        {!question && !topicComplete && <button className="primary-action" disabled={busy} onClick={() => void run(() => next(-1))}>Start learning</button>}{topicComplete && <p className="completion-message" role="status">You have reached the end of the available questions in this topic. Great work completing this practice.</p>}</>}
+        {!question && !topicComplete && <button className="primary-action" disabled={busy} onClick={() => void run(() => next(-1))}>Start questions</button>}{topicComplete && <p className="completion-message" role="status">You have reached the end of the available questions in this topic. Great work completing this practice.</p>}</>}
       {topic && identity.role !== 'student' && <button disabled={busy} onClick={() => void run(() => loadReview(0))}>Open review</button>}
     </section>
-    {(identity.role === 'student' || identity.role === 'admin') && question && <article className="student-question"><div className="question-kicker"><span>QUESTION {cursor+1}</span><span>{topic?.title}</span></div><h2>Take your time and think it through.</h2><p className="question-stem">{question.stem}</p>
+    {(identity.role === 'student' || identity.role === 'admin') && question && <article className="student-question"><div className="question-kicker"><span>QUESTION {cursor+1}</span><span>{topic?.title}</span></div><h2>Question</h2><p className="muted">Take your time and think it through.</p><p className="question-stem">{question.stem}</p>
       {question.optionsPublic.length ? question.optionsPublic.map((o) => <label key={o.id}><input type="radio" name="answer" value={o.id} checked={answer===o.id} onChange={() => setAnswer(o.id)}/> {o.label}</label>)
         : <label>Your answer <input value={answer} maxLength={160} disabled={Boolean(feedback && !feedback.startsWith('invalid_format'))} onChange={(e) => setAnswer(e.target.value)}/></label>}
       <details className="hint-panel"><summary>Need a little help?</summary>{availableHints.slice(0,hint).map(([k,v]) => <p key={k} className="hint-step">{v}</p>)}
