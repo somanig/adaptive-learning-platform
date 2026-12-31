@@ -41,18 +41,17 @@ type Question = {
   choices?: string[];
 };
 
-type StepTiming = 'wrong' | 'always' | 'end';
+type StepTiming = 'wrong' | 'always';
 type PracticeMode = {
-  id: 'quick' | 'quiz' | 'steps' | 'challenge' | 'timed';
+  id: 'quick' | 'quiz' | 'steps';
   name: string;
   description: string;
   questionCount: number;
   stepsWhen: StepTiming;
-  timeLimitSeconds: number | null;
 };
 
 // Each option uses the same /api/practice/next and /api/practice/answer
-// endpoints. The differences are only what the page shows or times.
+// endpoints. The differences are only in the learning format.
 const practiceModes: PracticeMode[] = [
   {
     id: 'quick',
@@ -60,7 +59,6 @@ const practiceModes: PracticeMode[] = [
     description: 'A short mixed set of 3 questions.',
     questionCount: 3,
     stepsWhen: 'wrong',
-    timeLimitSeconds: null,
   },
   {
     id: 'quiz',
@@ -68,7 +66,6 @@ const practiceModes: PracticeMode[] = [
     description: '10 questions. Your score shows at the end.',
     questionCount: 10,
     stepsWhen: 'wrong',
-    timeLimitSeconds: null,
   },
   {
     id: 'steps',
@@ -76,33 +73,8 @@ const practiceModes: PracticeMode[] = [
     description: '3 questions. See the working in steps after each answer.',
     questionCount: 3,
     stepsWhen: 'always',
-    timeLimitSeconds: null,
-  },
-  {
-    id: 'challenge',
-    name: 'Challenge',
-    description: '3 questions. The working stays hidden until the end.',
-    questionCount: 3,
-    stepsWhen: 'end',
-    timeLimitSeconds: null,
-  },
-  {
-    id: 'timed',
-    name: 'Timed drill',
-    description: '3 questions with a 60-second time limit.',
-    questionCount: 3,
-    stepsWhen: 'wrong',
-    timeLimitSeconds: 60,
   },
 ];
-
-type ReviewItem = {
-  text: string;
-  outcome: string;
-  correctAnswer: string;
-  yourAnswer: string;
-  steps: string[];
-};
 
 type Persona = 'student' | 'parent' | 'teacher';
 type Profile = {
@@ -125,11 +97,6 @@ type ProfileForm = {
 const rows = curriculum as CurriculumRow[];
 function curriculumRowId(row: CurriculumRow): string {
   return `${row.subject}-${row.level}-${row.pathway}-${row.objective_code}`;
-}
-function formatTime(seconds: number): string {
-  const minutes = Math.floor(seconds / 60);
-  const rest = seconds % 60;
-  return `${minutes}:${String(rest).padStart(2, '0')}`;
 }
 function nextStepAdvice(mode: PracticeMode, correct: number, wrong: number): string {
   if (correct + wrong === 0) return 'No answers were checked this time. Practise again when you are ready.';
@@ -165,8 +132,6 @@ export default function PracticePage() {
   const [sessionCorrect, setSessionCorrect] = useState<number>(0);
   const [sessionWrong, setSessionWrong] = useState<number>(0);
   const [sessionDone, setSessionDone] = useState<boolean>(false);
-  const [review, setReview] = useState<ReviewItem[]>([]);
-  const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
   const [summary, setSummary] = useState<StudentSummary | null>(null);
@@ -284,8 +249,6 @@ export default function PracticePage() {
     setSessionCorrect(0);
     setSessionWrong(0);
     setSessionDone(false);
-    setReview([]);
-    setTimeLeft(null);
     setError('');
   }
 
@@ -337,27 +300,6 @@ export default function PracticePage() {
       setLoading(false);
     }
   }, [user, profile]);
-
-  // The timer for Timed drill runs only while a session is open.
-  useEffect(() => {
-    if (!mode || mode.timeLimitSeconds === null || sessionDone) {
-      setTimeLeft(null);
-      return;
-    }
-    setTimeLeft(mode.timeLimitSeconds);
-    const timer = window.setInterval(() => {
-      setTimeLeft((current) => (current === null ? null : Math.max(0, current - 1)));
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [mode, sessionDone]);
-
-  // End the session when the time limit reaches zero.
-  useEffect(() => {
-    if (mode && mode.timeLimitSeconds !== null && timeLeft === 0 && !sessionDone) {
-      setResult(null);
-      setSessionDone(true);
-    }
-  }, [timeLeft, mode, sessionDone]);
 
   // Load the next question by itself after the answer is checked.
   useEffect(() => {
@@ -459,13 +401,6 @@ export default function PracticePage() {
       const outcome = String(data.outcome);
       const checked = { outcome, correctAnswer: String(data.correctAnswer), steps: (data.steps ?? []) as string[] };
       setResult(checked);
-      setReview((items) => [...items, {
-        text: question.text,
-        outcome,
-        correctAnswer: checked.correctAnswer,
-        yourAnswer: answer,
-        steps: checked.steps,
-      }]);
       if (outcome === 'correct') setSessionCorrect((count) => count + 1);
       else setSessionWrong((count) => count + 1);
     } catch (cause) {
@@ -636,10 +571,6 @@ export default function PracticePage() {
             <div className="mh-practice-progress">
               <span style={{ width: `${(Math.max(questionNumber - 1, 0) / mode.questionCount) * 100}%` }} />
             </div>
-            {mode.timeLimitSeconds !== null && timeLeft !== null && (
-              <p className="practice-timer" role="timer">Time left: {formatTime(timeLeft)}</p>
-            )}
-
             {question ? (
               <>
                 <p className="mh-question-title">{curriculumTitle}</p>
@@ -688,9 +619,6 @@ export default function PracticePage() {
                         {result.steps.map((step, index) => <li key={index}>{step}</li>)}
                       </ol>
                     )}
-                    {mode.stepsWhen === 'end' && (
-                      <p className="practice-next-note">The working for this question shows at the end.</p>
-                    )}
                     <p className="practice-next-note">The next question loads by itself.</p>
                   </div>
                 )}
@@ -722,22 +650,6 @@ export default function PracticePage() {
               <p>Your score: {sessionCorrect} of {sessionCorrect + sessionWrong}</p>
             )}
             <p>{nextStepAdvice(mode, sessionCorrect, sessionWrong)}</p>
-            {mode.stepsWhen === 'end' && review.length > 0 && (
-              <div className="practice-review">
-                <h3>Working for each question</h3>
-                {review.map((item, index) => (
-                  <div className="practice-review-item" key={index}>
-                    <strong>{index + 1}. {item.text}</strong>
-                    <p>{item.outcome === 'correct' ? 'Your answer was correct.' : `Correct answer: ${item.correctAnswer}`}</p>
-                    {item.steps.length > 0 && (
-                      <ol>
-                        {item.steps.map((step, stepIndex) => <li key={stepIndex}>{step}</li>)}
-                      </ol>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
             <div className="practice-summary-actions">
               <button className="mh-button-primary" onClick={() => { void startSession(mode); }} disabled={loading}>Practise again</button>
               <button className="mh-outline-button" onClick={clearSession}>Choose another option</button>
