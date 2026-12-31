@@ -14,7 +14,7 @@ export function updateObjectiveLearningState(existing:ObjectiveMastery|undefined
  if(p.learnerId!==a.learnerId||p.objectiveId!==a.objectiveId)throw new Error('Attempt and mastery keys do not match.');
  if(!Number.isFinite(Date.parse(a.occurredAt)))throw new Error('Attempt timestamp is invalid.');
  const skipped=a.outcome==='skipped'||a.outcome==='invalid_format',correct=a.outcome==='correct';
- const independent=a.sessionKind==='independent'&&a.hintsUsed===0&&a.maxHintLevel===0;
+ const independent=(a.sessionKind==='independent'||a.sessionKind==='transfer'||a.sessionKind==='retention')&&a.itemSource==='reviewed_bank'&&a.hintsUsed===0&&a.maxHintLevel===0;
  const guided=a.sessionKind==='guided'||(a.sessionKind==='independent'&&!independent);
  const group=a.sessionId+':'+a.variantFamilyId,groups=p.evidenceGroupIds.includes(group)?p.evidenceGroupIds:[...p.evidenceGroupIds,group];
  const m:ObjectiveMastery={...p,attempts:p.attempts+(skipped?0:1),distinctEvidenceGroups:groups.length,evidenceGroupIds:groups,
