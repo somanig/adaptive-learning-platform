@@ -34,6 +34,21 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
+### TASK-021 - Turso adapters for shared, identity and practice
+- Agent: freebuff
+- Lane: 14, Data adapters
+- Branch: `agent/freebuff/task-021-turso-core-adapters` from main
+- Status: review
+- Needs first: TASK-015, TASK-016, TASK-017 on main.
+- Objective: the store interfaces of `api/shared/`, `api/identity/` and `api/practice/` have real Turso adapters, tested against a fake SQL client. Carries out sections 5.3, 5.4 and 5.5.
+- Scope: create `api/adapters/turso/` for these three modules only, plus `api/adapters/sqlClient.ts` (one small SQL interface), test wiring, README and REPORT.md. Do not change the ports unless a method is truly missing. Do not run migrations or touch live Turso.
+- What to port: read `cloudflare/database.ts` and its query helpers. Implement `SharedStore`, `IdentityStore` and `PracticeStore` over the add-only migrations already in those modules. Every query uses parameters. Store reads stay scoped to the caller. No Firestore imports.
+- Tests: a fake SQL client that records SQL and params; cover insert, read by id, scoped read, disabled profile, duplicate attempt once, and that no answer or learner text goes into audit lines.
+- CI: add `test:adapters`, chain into `test:unit`. Report: source files read, file table with line counts, checks. Do not deploy.
+
+#### Agent report
+Implemented `api/adapters/sqlClient.ts` and `api/adapters/turso/` with `TursoSharedStore`, `TursoIdentityStore` and `TursoPracticeStore` over the existing add-only migrations. The ports did not change. Tests use a fake SQL client that records SQL and params and cover insert, read by id, scoped reads, disabled profile, duplicate attempt counted once, and audit lines with no answer or learner text. Added `test:adapters`, chained it into `test:unit`, added a CI step, plus README and REPORT. Schema gaps noted for later add-only migrations: `profiles` has no `enabled` column, `attempts` has no `outcome` column, and identity `guardian_links` has no `status` column. Migration not run, nothing deployed.
+
 ### TASK-020 - Port the AI tutor behind an off flag into api/tutor
 - Agent: chatgpt
 - Lane: 13, Tutor

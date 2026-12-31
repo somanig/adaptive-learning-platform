@@ -13,7 +13,7 @@
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "test": "tsx tests/runVerification.ts",
-    "test:unit": "tsx tests/runVerification.ts && tsx --test --test-skip-pattern=\"^3[.] built client bundle|^generated P6 question-bank records are absent from production browser assets\" tests/*.test.ts && npm run test:shared && npm run test:practice && npm run test:identity && npm run test:guardian && npm run test:content && npm run test:generator",
+    "test:unit": "tsx tests/runVerification.ts && tsx --test --test-skip-pattern=\"^3[.] built client bundle|^generated P6 question-bank records are absent from production browser assets\" tests/*.test.ts && npm run test:shared && npm run test:practice && npm run test:identity && npm run test:guardian && npm run test:content && npm run test:generator && npm run test:adapters",
     "test:shared": "tsx --test api/shared/tests/*.test.ts",
     "verify:fast": "bun run lint && bun run typecheck && bun run test:unit",
     "question-bank:migrate": "tsx scripts/migrate-question-bank.ts",
@@ -39,7 +39,8 @@
     "test:identity": "tsx --test api/identity/tests/*.test.ts",
     "test:guardian": "tsx --test api/guardian/tests/*.test.ts",
     "test:content": "tsx --test api/content/tests/*.test.ts",
-    "test:generator": "tsx --test api/generator/tests/*.test.ts"
+    "test:generator": "tsx --test api/generator/tests/*.test.ts",
+    "test:adapters": "tsx --test api/adapters/turso/tests/*.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
