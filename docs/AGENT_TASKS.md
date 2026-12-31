@@ -33,18 +33,31 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
+### TASK-004 - Medhora cover and home look
+- Agent: chatgpt
+- Lane: 6, Medhora
+- Branch: gpt/medhora-cover from main
+- Status: open
+- Objective: the Medhora cover and home screen look like the reference in `docs/design/MEDHORA_LOOK.md`.
+- Scope: `medhora/` front end only. Follow that design file. Show real data only; no example numbers, no fake AI tutor. The home shows the signed-in student's own real data. For now the owner will use the account `somanipoojasg@gmail.com` to show the data, so it must work for any signed-in student without hard-coded names or numbers. Do not change the worker API in this task.
+- Done when: the cover and home match the layout in that file, all checks pass, and the README or a short note in the design file shows what was built.
+- Checks: `npm run verify` inside `medhora/`, plus CI gate green.
+
+#### Agent report
+Not started.
+
 ### TASK-003 - Student sign-in for the Medhora app
 - Agent: chatgpt
 - Lane: 6, Medhora
 - Branch: gpt/medhora-auth from main
-- Status: blocked
+- Status: done
 - Objective: a student can sign in to the Medhora app with Google through Firebase Authentication. The practice endpoints require a signed-in user and stop using the temporary development practice ID.
 - Scope: work inside `medhora/` only. Use the same Firebase project as the pilot. Read the Firebase web config from environment or build config; never commit secrets. Front end: a sign-in screen and sign-out, and the practice page uses the signed-in user's ID instead of the development ID. Worker: verify the Firebase ID token on `GET /api/practice/next` and `POST /api/practice/answer`, and return 401 when it is missing or invalid. You may copy the token-check approach already used in `cloudflare/worker.ts` for the pilot and adapt it. Do not change Firebase console settings, parent sign-up or admin screens. Do not touch files outside `medhora/`.
 - Done when: tests cover a missing token, a bad token and a good token (a stubbed verifier is fine), the temporary development ID is gone from the practice flow, existing tests pass, and the README lists the environment values needed.
 - Checks: `npm run verify` inside `medhora/`, plus the repository required check CI gate green on the pull request.
 
 #### Agent report
-Implemented Google sign-in and sign-out in the Medhora practice UI, loading the public Firebase web config from the Worker. The Worker verifies Firebase ID tokens on both practice endpoints and records attempts under the verified token UID; removed the temporary development ID and X-User-Id identity path. Added stub-verifier tests for missing, invalid and valid tokens plus a spoofed development ID test. Updated README and environment setup documentation. PR #170: https://github.com/somanig/adaptive-learning-platform/pull/170. Files changed: 13 files, all under medhora/. Checks: repository Cloud CI run #1607 passed on exact PR head da43ef7e9d5ee7df0a3fc6a28e235642d44efe44; the full risky-tier job and required CI gate both passed. The Medhora-specific command cd medhora && npm install && npm run verify was not run because this runtime cannot resolve GitHub/npm to obtain the checkout and dependencies, and the root workflow does not invoke that package command. Status remains blocked pending that package-level verification. No Firebase Console changes, merge or deployment.
+Google sign-in through Firebase, token check on both practice endpoints, tests for missing, bad and good tokens, docs updated. Freebuff ran `npm install` and `npm run verify` in `medhora/`: one typecheck error in `worker/index.ts` (bearer token could be undefined), fixed by Freebuff in commit 4951707. After the fix: lint, typecheck, 16 tests and build passed. CI gate passed. Merged as 0e4b749.
 
 ### TASK-002 - Geometry question templates for the Medhora app
 - Agent: chatgpt
@@ -74,22 +87,12 @@ Fixed both failures on commits 61fd757 and fac2e18. Required CI gate passed. Ver
 
 ## Next in queue, do not start until Freebuff marks it open
 
-### TASK-004 - Medhora cover and home look
-- Agent: chatgpt
-- Lane: 6, Medhora
-- Branch: to be named when opened
-- Status: queued
-- Objective: the Medhora cover and home screen look like the reference in `docs/design/MEDHORA_LOOK.md`.
-- Scope: `medhora/` front end only. Follow that design file. Show real data only; no example numbers, no fake AI tutor. The home shows the signed-in student's own real data. For now the owner will use the account `somanipoojasg@gmail.com` to show the data, so it must work for any signed-in student without hard-coded names or numbers.
-- Done when: the cover and home match the layout in that file, all checks pass, and the README or a short note in the design file shows what was built.
-- Checks: `npm run verify` inside `medhora/`, plus CI gate green.
-
 ### TASK-005 - Admin dashboard for Medhora
 - Agent: chatgpt
 - Lane: 6, Medhora
 - Branch: to be named when opened
 - Status: queued
 - Objective: an admin can open an admin dashboard in the Medhora app and see how the platform is doing, and manage students.
-- Scope: `medhora/` only. Add an `admin` role check on the worker and hide the dashboard from non-admins. The dashboard shows real counts from the database: students, attempts, questions answered right or wrong, active days, and coverage of the 288 curriculum objectives. It has a students list with a search box, each student's level and pathway, and one student page showing that student's recent attempts, accuracy by topic and last active time. An admin can open any student's page, including the owner's demo account `somanipooasg@gmail.com`. Keep it read-only except for one action: changing a student's level or pathway. Clean Medhora style. No fake rows.
+- Scope: `medhora/` only. Add an `admin` role check on the worker and hide the dashboard from non-admins. The dashboard shows real counts from the database: students, attempts, questions answered right or wrong, active days, and coverage of the 288 curriculum objectives. It has a students list with a search box, each student's level and pathway, and one student page showing that student's recent attempts, accuracy by topic and last active time. An admin can open any student's page, including the owner's demo account `somanipoojasg@gmail.com`. Keep it read-only except for one action: changing a student's level or pathway. Clean Medhora style. No fake rows.
 - Done when: admin-only routes return 403 for a normal student, the pages render from real data, tests cover the role check and the counting queries, and all checks pass.
 - Checks: `npm run verify` inside `medhora/`, plus CI gate green.
