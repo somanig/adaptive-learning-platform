@@ -577,7 +577,14 @@ function specialQuadrilateral(row: CurriculumRow): Question | null {
       difficulty: 'medium', misconceptionTag: 'quadrilateral_angles',
     });
   }
-  return choiceQuestion('Which statement is true about a rhombus?', 'All four sides are equal and opposite sides are parallel.', ['It has exactly one pair of parallel sides.', 'All four angles must be right angles.', 'It has only three sides.'], 'rhombus_properties');
+  const property = randInt(0, 2);
+  if (property === 0) {
+    return choiceQuestion('Which statement is true about a rhombus?', 'All four sides are equal and opposite sides are parallel.', ['It has exactly one pair of parallel sides.', 'All four angles must be right angles.', 'It has only three sides.'], 'rhombus_properties');
+  }
+  if (property === 1) {
+    return choiceQuestion('Which statement is true about a parallelogram?', 'Both pairs of opposite sides are parallel and equal in length.', ['Only one pair of sides is parallel.', 'All four angles are always right angles.', 'All four sides must have different lengths.'], 'parallelogram_properties');
+  }
+  return choiceQuestion('Which statement describes a trapezium in the usual school definition?', 'It has one pair of parallel opposite sides.', ['It has no parallel sides.', 'All four sides are equal.', 'It has three sides.'], 'trapezium_properties');
 }
 
 function circleGeometry(row: CurriculumRow): Question | null {
