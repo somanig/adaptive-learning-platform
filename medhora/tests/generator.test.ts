@@ -24,28 +24,35 @@ type Row = {
 const rows = curriculum as Row[];
 
 describe('question generator', () => {
-  it('produces a valid, checkable question for every covered curriculum row', () => {
+  it('produces ten valid, checkable questions for every curriculum row', () => {
     const uncovered: string[] = [];
-    let covered = 0;
+    let generated = 0;
     for (const row of rows) {
-      const q = generateQuestion(row as unknown as CurriculumRow);
-      if (q === null) {
-        uncovered.push(`P${row.level} ${row.pathway} ${row.objective_code} - ${row.topic}`);
-        continue;
+      for (let sample = 0; sample < 10; sample += 1) {
+        const q = generateQuestion(row as unknown as CurriculumRow);
+        if (q === null) {
+          uncovered.push(`P${row.level} ${row.pathway} ${row.objective_code} - ${row.topic}`);
+          continue;
+        }
+        generated += 1;
+        expect(q.text.trim().length).toBeGreaterThan(0);
+        expect(['easy', 'medium', 'hard']).toContain(q.difficulty);
+        expect(q.steps.length).toBeGreaterThanOrEqual(2);
+        expect(q.steps.length).toBeLessThanOrEqual(4);
+        expect(checkAnswer(q, q.answer)).toBe(true);
+        if (q.format === 'multiple_choice') {
+          expect(q.choices).toBeDefined();
+          expect(q.choices).toContain(q.answer);
+          expect(q.choices?.length).toBeGreaterThanOrEqual(2);
+        }
       }
-      covered += 1;
-      expect(q.text.trim().length).toBeGreaterThan(0);
-      expect(['easy', 'medium', 'hard']).toContain(q.difficulty);
-      expect(q.steps.length).toBeGreaterThanOrEqual(2);
-      expect(q.steps.length).toBeLessThanOrEqual(4);
-      expect(checkAnswer(q, q.answer)).toBe(true);
     }
-    console.log(`Covered rows: ${covered}`);
-    console.log(`Uncovered rows: ${uncovered.length}`);
-    if (uncovered.length > 0) {
-      console.log('Uncovered:');
-      for (const u of uncovered) console.log('  - ' + u);
-    }
+    console.log(`Curriculum rows: ${rows.length}`);
+    console.log(`Valid generated questions: ${generated}`);
+    console.log(`Uncovered generations: ${uncovered.length}`);
+    expect(rows.length).toBe(288);
+    expect(uncovered).toEqual([]);
+    expect(generated).toBe(rows.length * 10);
   });
 
   it('checker marks a right answer correct and a wrong answer incorrect', () => {

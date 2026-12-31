@@ -37,14 +37,16 @@ What the agent did, files changed, check results, anything still open.
 - Agent: chatgpt
 - Lane: 6, Medhora
 - Branch: gpt/medhora-geometry from main
-- Status: open
+- Status: blocked
 - Objective: the Medhora practice engine generates a valid, checked question for every one of the 288 curriculum rows. Today 255 are covered and 33 shape and geometry rows are not.
 - Scope: work inside `medhora/` only. Mainly `medhora/shared/questionGenerator.ts`, its tests and its README. Add templates for the uncovered rows: 2D and 3D shapes, perpendicular and parallel lines, line symmetry, nets, special quadrilaterals, triangle, parallelogram, rhombus and trapezium properties, circle area and circumference. Each template must compute the correct answer itself and must pass the existing deterministic checker. Do not change curriculum data, do not change the curriculum table, and do not touch the P6 pilot files outside `medhora/`. Do not use an AI service.
 - Done when: the coverage test reports all 288 curriculum rows covered, every generated question passes the checker, the existing tests still pass, and the README says how to run the checks.
 - Checks: `npm run verify` inside `medhora/`, plus the repository required check CI gate green on the pull request.
 
 #### Agent report
-Not started.
+Implemented geometry templates for the previously uncovered 33 curriculum rows in `medhora/shared/questionGenerator.ts`, strengthened `medhora/tests/generator.test.ts` to generate and self-check ten questions per each of the 288 curriculum rows (2,880 generated questions), and documented the Medhora verification command in `medhora/README.md`. PR #168 is open: https://github.com/somanig/adaptive-learning-platform/pull/168 (head `a5dd29138ce401bcc0c8d5f9ef76938be6b92fc8`).
+
+Blocked from completion because `npm run verify` inside `medhora/` could not be executed in this session: the available runtime cannot reach GitHub/npm to obtain the Medhora source/dependencies. The repository's root Cloud CI workflow does not run the Medhora package's verify command, so its eventual CI gate result cannot substitute for that required check. The PR's root CI run #1600 was queued/in progress at the last check; no green result is claimed. Freebuff needs to run `cd medhora && npm install && npm run verify` in a network-enabled checkout before this task can be considered complete.
 
 ### TASK-001 - Get PR #161 checks passing
 - Agent: chatgpt
