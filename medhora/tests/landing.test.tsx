@@ -37,7 +37,7 @@ describe('LandingPage', () => {
   });
 
   it('renders the signed-in student dashboard without inventing learner metrics', () => {
-    const user = { displayName: 'Sample Learner', email: 'learner@example.test' } as User;
+    const user = { displayName: 'Sample Learner', email: 'learner@example.test' } as unknown as User;
     render(<StudentHome user={user} />);
     expect(screen.getByRole('heading', { name: /Welcome back, Sample/i })).toBeInTheDocument();
     expect(screen.getByText(/Your personal summary is not connected yet/i)).toBeInTheDocument();
