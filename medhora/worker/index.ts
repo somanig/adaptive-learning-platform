@@ -93,7 +93,7 @@ function firebaseWebConfig(env: Env): Record<string, string> | null {
   }
 }
 
-async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
+async function handleNext(env: Env, url: URL): Promise<Response> {
   const curriculumId = url.searchParams.get('curriculumId');
   if (!curriculumId) return jsonResponse({ error: 'curriculumId is required.' }, 400);
   const db = getDb(env);
@@ -195,7 +195,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
         const uid = await authenticatedUid(request, env, verify);
         if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
-        if (url.pathname === '/api/practice/next') return handleNext(uid, env, url);
+        if (url.pathname === '/api/practice/next') return handleNext(env, url);
         return handleAnswer(uid, request, env);
       }
       return jsonResponse({ error: 'Not found.' }, 404);
