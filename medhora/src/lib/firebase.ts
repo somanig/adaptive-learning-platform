@@ -24,7 +24,10 @@ export function getFirebaseAuth(): Promise<Auth> {
     }
     const app = getApps().length ? getApp() : initializeApp(config);
     return getAuth(app);
-  })();
+  })().catch((error: unknown) => {
+    authPromise = undefined;
+    throw error;
+  });
   return authPromise;
 }
 
