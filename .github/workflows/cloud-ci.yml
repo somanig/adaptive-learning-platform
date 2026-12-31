@@ -60,13 +60,21 @@ jobs:
           fetch-depth: 0
 
       - name: Make base commit available
+        if: ${{ github.event_name == 'pull_request' }}
         run: git fetch --no-tags origin "${{ github.event.pull_request.base.sha }}"
 
       - name: Check Markdown links in changed files
         env:
+          EVENT_NAME: ${{ github.event_name }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: node scripts/verifyDocsLinks.mjs "$BASE_SHA" "$HEAD_SHA"
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if [ "${EVENT_NAME}" = "pull_request" ]; then
+            node scripts/verifyDocsLinks.mjs "$BASE_SHA" "$HEAD_SHA"
+          else
+            node scripts/verifyDocsLinks.mjs "$BEFORE_SHA" "$(git rev-parse HEAD)"
+          fi
 
   fast:
     name: Small change checks
