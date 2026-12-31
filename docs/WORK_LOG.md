@@ -1,3 +1,7 @@
+## 2026-12-31 - Freebuff - Handover refreshed for the new member
+
+- Refreshed `docs/HANDOVER.md` so a new developer can start today. Fixed the wrong D1 system-of-record statements (the live database is Turso). Added the two live apps (old P6 pilot and Medhora), how to run and check Medhora, the Medhora Worker API routes, Turso and Medhora migrations, the `medhora-deploy.yml` workflow, the Gopal / gpt1 / Buffy work loop, the done list for TASK-002 to TASK-008, the open TASK-009 and known gaps, and account and secret names (no values). Branch `docs/handover-current-state`.
+
 ## 2026-12-31 - Freebuff - TASK-008 review, PR #194 merged and deployed
 
 - Freebuff verified: PR #194 CI gate green on head a378344 (Medhora verify: lint, typecheck, 7 test files, 48 tests, build). Freebuff fixed the shell test to await the sidebar and corrected the curriculum fixture import.
