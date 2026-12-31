@@ -1,6 +1,6 @@
 # TASK-013 report: adaptive learning engine port
 
-**Branch:** `agent/freebuff/task-013-learning-engine` from `main` (`cfe4f99`).
+**Branch:** `agent/freebuff/task-013-learning-engine` from `main` (`abd63f7`).
 
 ## Source files read
 
@@ -42,9 +42,9 @@
 | `api/learning/tests/*.test.ts` (11 files) | 823 | Ported prototype and interface tests | Self |
 | `api/learning/README.md` | 36 | Ownership, ports and rules | Documentation |
 | `api/learning/REPORT.md` | ~65 | This report | Documentation |
-| `package.json` | changed | Added `test:learning`, chained after `test:content` | npm scripts |
+| `package.json` | changed | Added `test:learning`; chained after `test:content` and `test:generator` | npm scripts |
 
-Total: approximately 2,973 lines across code, tests and docs. No new package dependency. No file over 500 lines. No copied data files.
+Total: approximately 2,969 lines across code, tests and docs. No new package dependency. No file over 500 lines. No copied data files.
 
 ## Checks
 
