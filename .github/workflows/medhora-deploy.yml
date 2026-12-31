@@ -103,9 +103,12 @@ jobs:
 
       - name: Smoke test the live site
         run: |
-          curl -fsS https://medhora.gksomani.workers.dev/api/health
-          echo
-          curl -fsS https://medhora.gksomani.workers.dev/api/config | head -c 200
-          echo
-          curl -fsS https://medhora.gksomani.workers.dev/ | grep -q MEDHORA
-          echo "Medhora home page served."
+          curl -fsS -o health.json https://medhora.gksomani.workers.dev/api/health
+          grep -q '"ok":true' health.json
+          curl -fsS -o config.json https://medhora.gksomani.workers.dev/api/config
+          grep -q '"configured":true' config.json
+          curl -fsS -o home.html https://medhora.gksomani.workers.dev/
+          grep -q MEDHORA home.html
+          curl -fsS -o practice.html https://medhora.gksomani.workers.dev/practice
+          grep -q MEDHORA practice.html
+          echo "Medhora live: health, config, home and practice route all served."
