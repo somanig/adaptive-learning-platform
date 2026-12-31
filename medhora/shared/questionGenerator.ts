@@ -675,6 +675,31 @@ function geometryQuestion(row: CurriculumRow): Question | null {
 
 // Router
 
+function dataRepresentation(row: CurriculumRow): Question | null {
+  const topic = row.topic.toLowerCase();
+  const types = [
+    ...(topic.includes('picture graph') ? ['picture graph'] : []),
+    ...(topic.includes('bar graph') ? ['bar graph'] : []),
+    ...(topic.includes('pie chart') ? ['pie chart'] : []),
+    ...(topic.includes('line graph') ? ['line graph'] : []),
+    ...(topic.includes('table') ? ['data table'] : []),
+  ];
+  if (!types.length) return null;
+  const kind = types[randInt(0, types.length - 1)]!;
+  const a = randInt(3, 12);
+  const b = randInt(3, 12);
+  const d = randInt(3, 12);
+  const total = a + b + d;
+  return makeQuestion({
+    text: `A ${kind} shows the number of books read by three groups: Group A ${a}, Group B ${b}, and Group C ${d}. How many books were read altogether?`,
+    format: 'numeric',
+    answer: String(total),
+    steps: [`Read the three values from the ${kind}: ${a}, ${b} and ${d}.`, `Add them: ${a} + ${b} + ${d} = ${total} books.`],
+    difficulty: row.level >= 5 ? 'medium' : 'easy',
+    misconceptionTag: 'read_data_representation',
+  });
+}
+
 export function generateQuestion(row: CurriculumRow): Question | null {
   void row;
   const topic = row.topic.toLowerCase();
