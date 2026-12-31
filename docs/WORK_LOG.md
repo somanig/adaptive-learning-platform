@@ -1,6 +1,6 @@
 # Work log
 
-## 2026-12-31 08:xx SGT - ChatGPT - PR pending
+## 2026-12-31 - ChatGPT - PR #161
 
 - What: improved the MEDHORA P6 student practice flow and applied the MEDHORA visual identity to the pilot UI. Fixed the hard-coded hint limit so the UI follows the actual hint count; prevent advancing to another question before an answer or skip is recorded; show a clear end-of-topic state so students cannot accidentally restart the same question sequence from the beginning.
 - Files: `cloudflare/web/main.tsx`, `cloudflare/web/style.css`, `cloudflare/web/index.html`, `docs/AGENT_STATE.md`.
