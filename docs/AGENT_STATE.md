@@ -1,11 +1,11 @@
 # Agent state
 
-Updated: 2026-12-31 08:50 SGT (ChatGPT)
+Updated: 2026-12-31 10:02 SGT (Freebuff)
 
 ## Live
 
 - URL: https://adaptive-p6-pilot.gksomani.workers.dev
-- Build: bfbcbf01fa13a00ca24833969198f6057dc189b0
+- Build: 606b80013cba7ab997c9e6d494d567abf6c10935
 - Database: Turso `adaptive-p6-pilot` (Singapore)
 - Released topics: none yet
 
@@ -24,11 +24,16 @@ Updated: 2026-12-31 08:50 SGT (ChatGPT)
 
 | Lane | Area | Owner | Status | Branch |
 |---|---|---|---|---|
-| 1 | Database and backend | ChatGPT | active | `gpt/medhora-adaptive-selection` |
+| 1 | Database and backend | open | idle | |
 | 2 | Content | open | idle | |
-| 3 | Learning screens | ChatGPT | active | gpt/medhora-student-journey |
+| 3 | Learning screens | open | idle | |
 | 4 | Review and admin screens | open | idle | |
-| 5 | Quality and delivery | ChatGPT | active | `gpt/medhora-adaptive-selection` |
+| 5 | Quality and delivery | open | idle | |
+| 6 | Medhora | ChatGPT | assigned | `gpt/medhora-geometry` |
+
+## Task control
+
+- Tasks for other agents are set by Freebuff in `docs/AGENT_TASKS.md`. Agents do not create or change tasks.
 
 ## Open decisions and blockers
 
