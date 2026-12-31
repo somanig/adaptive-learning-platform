@@ -23,7 +23,7 @@ The repository is public. Use synthetic data only. Real names, emails, ages, ans
 ## Folders
 
 - `medhora/` — the live MEDHORA app: React UI, Worker, curriculum data, migrations, scripts and tests.
-- `api/` — finished plain TypeScript modules on `main`: `shared`, `practice`, `identity`, `guardian`, `content`, `generator`. Each has a store interface, in-memory test store, add-only SQL migration (unrun) and tests. Built for the planned single API Worker.
+- `api/` — finished plain TypeScript modules on `main`: `shared`, `practice`, `identity`, `guardian`, `content`, `generator`, `curriculum`, the Turso adapters for `shared`, `identity` and `practice` (`api/adapters/turso/`), and the add-only data merge (`api/migrations/merge/`). Modules have a store interface, in-memory test store, add-only SQL migration (unrun) and tests. Built for the planned single API Worker.
 - `cloudflare/` — legacy P6 pilot Worker, release logic, web UI and migrations.
 - `src/` and `server/` — prototype front end and local Node server. Not live. Kept until the learning engine and tutor are ported.
 - `content/` — draft question batches and reports.
@@ -32,11 +32,11 @@ The repository is public. Use synthetic data only. Real names, emails, ages, ans
 - `docs/` — runbooks, decisions, task board and handover guide.
 - `.github/workflows/` — Cloud CI, read-only inspection, controlled maintenance and manual deploy workflows.
 
-Not on `main` yet: `api/worker`, `api/learning`, `api/admin`, `api/tutor`, `api/curriculum`, Turso adapters and the data merge script. They are open tasks or open pull requests.
+Not on `main` yet: `api/worker`, `api/learning`, `api/admin`, `api/tutor` and the Turso adapters for content, guardian, admin and learning (TASK-022). They are open tasks or open pull requests.
 
 ## Checks and results
 
-These commands were run in a clone of `main` at `abd63f7` on 31 December 2026 (Node.js v24.22.1, Bun 1.3.14):
+These commands were run in a clone of `main` at `abd63f7` and re-checked on `a64410e` on 31 December 2026 (Node.js v24.22.1, Bun 1.3.14):
 
 | Command | Purpose | Result |
 |---|---|---|
@@ -48,9 +48,12 @@ These commands were run in a clone of `main` at `abd63f7` on 31 December 2026 (N
 | `npm run test:guardian` | Guardian module tests | 26 passed |
 | `npm run test:content` | Content module tests | 98 passed |
 | `npm run test:generator` | Generator module tests | 36 passed |
+| `npm run test:adapters` | Turso adapter tests for shared, identity and practice | 15 passed |
+| `npm run test:curriculum` | Curriculum loader and mapper tests | 18 passed |
+| `npm run test:merge` | Add-only data merge tests | 20 passed |
 | `npm run test:unit` | Application verification and all root and module tests | Passed |
 | `node scripts/checkRepoSafety.mjs` | Repository safety check on changed files | Passed |
-| `node scripts/verifyDocsLinks.mjs --all-docs` | Relative Markdown link check | Passed: 87 files |
+| `node scripts/verifyDocsLinks.mjs --all-docs` | Relative Markdown link check | Passed: 93 files |
 | `cd medhora && npm install --no-audit --no-fund` | Install MEDHORA dependencies | Passed |
 | `cd medhora && npm run verify` | MEDHORA lint, typecheck, tests and build | Passed: 11 test files, 66 tests |
 
@@ -60,7 +63,7 @@ Cloud CI uses risk-based tiers (docs, small, normal, risky) picked from changed 
 
 ## Sign-in and roles
 
-The Worker verifies the Firebase ID token on every protected request, then reads the `users` row from Turso and checks that the account is enabled and has the right role. Roles are `student`, `guardian`, `reviewer` and `admin`. The older `parent` role name is being merged into `guardian` by an open task, not on `main` yet. The MEDHORA onboarding profile in `medhora_profiles` has a separate persona field: `student`, `parent` or `teacher`. Roles come from the server-side row only; an unknown role is refused, never treated as admin.
+The Worker verifies the Firebase ID token on every protected request, then reads the `users` row from Turso and checks that the account is enabled and has the right role. Roles are `student`, `guardian`, `reviewer` and `admin`. The older `parent` role name is renamed to `guardian` by the add-only merge in `api/migrations/merge/` (TASK-026, merged as `a64410e`); the backfill was not run. The MEDHORA onboarding profile in `medhora_profiles` has a separate persona field: `student`, `parent` or `teacher`. Roles come from the server-side row only; an unknown role is refused, never treated as admin.
 
 ## Database and migrations
 
