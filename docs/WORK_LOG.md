@@ -1,10 +1,6 @@
-## 2026-12-31 - ChatGPT - TASK-007 onboarding and topic-accurate practice assessment
+## 2026-12-31 - Freebuff - TASK-008 scope: subject and practice way follow the learner
 
-- What: inspected the assigned gpt/medhora-onboarding branch and current Medhora profile, Worker, practice picker, migration and generator implementations. Confirmed onboarding persistence/UI are absent; the picker lists objective rows and filters only by level; the generator has broad templates that do not guarantee topic fit. Confirmed the existing Medhora deploy workflow applies numbered migrations.
-- Files changed: task status and Agent report in docs/AGENT_TASKS.md only; no application files changed.
-- Branch: gpt/medhora-onboarding. No pull request created.
-- Checks: not run; no code changes were made.
-- Status: blocked. This session had no working Medhora checkout/dependency execution environment to implement and verify the required coordinated schema, Worker, onboarding UI, picker, generator and tests. The assigned branch remains unchanged.
+- Owner: "Change the subject and practice way accordingly." TASK-008 now says the subject labels, hero lesson, strands, topics, mastery and practice questions must all come from the saved level and pathway and the curriculum rows. P6 Algebra shows Algebra, not Fractions. The three practice ways in the mode chooser must each fit the chosen topic and level, with an honest message when a template does not exist.
 
 ## 2026-12-31 - Freebuff - Student app reference added, TASK-008 queued
 
