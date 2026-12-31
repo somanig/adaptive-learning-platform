@@ -142,5 +142,5 @@ The required status check on `main` is `CI gate`. It passes only when the requir
 - `docs/CONTENT_REVIEW_AND_RELEASE.md` — content review and release.
 - `docs/GUARDIAN_CONSENT_EXPORT_DELETION.md` — guardian, consent, export and deletion.
 - `docs/PHASE1_PHASE2_COMPLETION_2026-12-30.md` — phase completion record.
+- Legal and safeguarding: `docs/TERMS_OF_USE.md`, `docs/PRIVACY_NOTICE.md` and `docs/INCIDENT_AND_SAFEGUARDING_RUNBOOK.md`.
 - Architecture: `docs/ARCHITECTURE.md`.
-
