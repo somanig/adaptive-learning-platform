@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { MemoryContentStore } from '../../content/memory';
+import { MemorySharedStore } from '../../shared/memory';
 import { ContentGeneratorStore } from '../contentAdapter';
 import { MemoryGeneratorFlagStore } from '../flags';
+import { SharedGeneratorFlagStore } from '../sharedFlags';
 import { GeneratorService } from '../service';
 import { numberAlgebraTemplate } from '../templates/numberAlgebra';
 import { measurementGeometryTemplate } from '../templates/measurementGeometry';
@@ -125,4 +127,16 @@ test('flags default to enabled until an admin changes a scope', async () => {
   const service = new GeneratorService(new ContentGeneratorStore(new MemoryContentStore()), flags, templates);
   const result = await service.generate('Number and Algebra', 'sample-objective', 26);
   assert.equal(result.reviewStatus, 'in_review');
+});
+
+test('shared generator flags persist global and objective switches and enforce admin-only writes', async () => {
+  const shared = new MemorySharedStore();
+  const flags = new SharedGeneratorFlagStore(shared);
+  assert.equal(await flags.getGlobalEnabled(), null);
+  assert.equal(await flags.getObjectiveEnabled('objective-1'), null);
+  await flags.setGlobalEnabled('admin', false);
+  await flags.setObjectiveEnabled('admin', 'objective-1', true);
+  assert.equal(await flags.getGlobalEnabled(), false);
+  assert.equal(await flags.getObjectiveEnabled('objective-1'), true);
+  await assert.rejects(flags.setObjectiveEnabled('student', 'objective-1', false), /Only an admin/);
 });
