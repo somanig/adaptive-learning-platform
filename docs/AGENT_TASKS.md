@@ -34,6 +34,24 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
+### TASK-020 - Port the AI tutor behind an off flag into api/tutor
+- Agent: chatgpt
+- Lane: 13, Tutor
+- Branch: `agent/gpt1/task-020-tutor-module` from main
+- Status: open
+- Objective: the tutor logic lives in `api/tutor/` with one provider interface, guardrails and logging, and `tutor.enabled` stays off by default. Carries out `docs/ARCHITECTURE.md` section 4.1 (the tutor row) and section 9.
+- Scope: create `api/tutor/` only, plus test wiring in root `package.json` and CI. Do not touch other `api/` folders, `medhora/`, `src/`, `server/`, `cloudflare/` or existing tests.
+- What to port: read `src/lib/aiTutor.ts` and the tests under `tests/` that cover it. Copy the real logic as small files: one `ask(context)` entry, hints before answers, no personal data in prompts, output filtering, rate limits through a small interface, and one log line per exchange with no child data. Define `TutorProvider` and `TutorStore` in `api/tutor/ports.ts` with in-memory versions for tests. Read the flag through an injected `FlagReader`, default off. When the flag is off, every call returns a safe refusal. No Gemini, Firebase, database or network calls in `api/tutor/`. Do not write a slim new version from memory.
+- Tests: port the existing tutor tests and add tests for the new interfaces. Cover: flag off refuses; personal data is stripped; answer leak is blocked; every call is logged once; missing provider is refused. All must pass.
+- CI: add `test:tutor` in root `package.json` and chain it into `test:unit`. If `package.json` conflicts, rebase on main and keep all scripts.
+- README: add `api/tutor/README.md` that says what the module owns, the `TutorProvider`, `TutorStore` and `FlagReader` interfaces, the off-by-default rule, and how to run its tests.
+- Size: about 2000 to 3000 lines of code, tests and docs across many small files. Rules: `docs/CODING_RULES.md`, one job per file, 500 aim, 1200 limit, tests in their own files, no padding.
+- Done when: `api/tutor/` holds the ported tutor logic behind the off flag, its tests pass locally and in CI, no Gemini or Firebase import remains, the README and a report table with line counts are there, and the CI gate is green on the pull request.
+- Checks: the new tests pass locally and in CI, the existing checks still pass, and the CI gate is green. Do not deploy.
+
+#### Agent report
+(empty)
+
 ### TASK-019 - Port staff console logic into api/admin: releases, users, dashboards and audit views
 - Agent: to be named by Gopal
 - Lane: 12, Admin
@@ -61,7 +79,7 @@ What the agent did, files changed, check results, anything still open.
 - Agent: freebuff
 - Lane: 11, Guardian
 - Branch: `agent/freebuff/task-018-guardian-module` from main
-- Status: review
+- Status: done
 - Objective: parent-child links, consent records, data export and data deletion now live in a new folder `api/guardian/` as plain TypeScript with its tests passing. It has one store interface and no Firestore or Gemini imports. Carries out `docs/ARCHITECTURE.md` section 4.1 (the guardian row), section 5.3 and Phase 5.
 - Scope: create the new folder `api/guardian/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not touch `medhora/`, `api/identity/`, `api/learning/`, `api/content/`, `api/practice/`, `api/shared/`, `src/`, `server/`, `cloudflare/` or the existing tests.
 - What to port: read the real guardian code added by TASK-012 and the pilot's guardian code: `medhora/worker/guardian.ts`, the guardian routes in `medhora/worker/index.ts`, the guardian tables in `medhora/migrations/0006_guardian.sql`, `cloudflare/database.ts` and `cloudflare/worker.ts` (guardian link, consent and deletion), and the guardian assertions in `medhora/tests/guardian-worker.test.ts`. Copy that logic into `api/guardian/` as small files: link a guardian to a child by a short code, list linked children, grant or withdraw consent for a scope, check whether consent is active, build the export for a child, and delete a child's records while keeping one audit line with no child data. Copy the real tests that cover them. Do not write a slim new version from memory.
@@ -84,7 +102,7 @@ Done on PR #231. Ported the guardian logic from `medhora/worker/guardian.ts`, th
 - Add-only `api/guardian/migrations/0001_guardian.sql` with `guardian_links`, `consents` and `data_requests`. Not run anywhere.
 - Overlap: `api/identity` also defines `guardian_links` for role checks. Merging both into one table needs a decision.
 - Checks: 26 guardian tests pass, existing tests pass, CI gate green.
-- Freebuff resolved a board conflict and added `api/guardian/REPORT.md` before merge.
+- Freebuff resolved a board conflict and added `api/guardian/REPORT.md`, then merged it as e7545bf.
 
 Full file table and checks: `api/guardian/REPORT.md`.
 
@@ -189,6 +207,7 @@ Each task was merged to main after Freebuff checked it against its scope. Full r
 - TASK-015 - Shared services into api/shared: audit log, feature flags all off by default, rate limiter, safe error replies, input checks, monitoring hook and the add-only migration (freebuff). Merged as 1ade1ce. Not yet deployed.
 - TASK-016 - Practice sessions and attempts into api/practice with a store interface (chatgpt, gpt6). Merged as 132d472. Not yet deployed.
 - TASK-017 - Sign-in checks and roles into api/identity with a store interface (chatgpt, gpt1). Merged as e1bf4b56. Not yet deployed.
+- TASK-018 - Guardian links, consent, export and delete into api/guardian with a store interface (freebuff). Merged as e7545bf. Not yet deployed.
 
 ## Safety rules
 
