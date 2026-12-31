@@ -74,6 +74,9 @@ jobs:
         working-directory: medhora
         run: npm install --no-audit --no-fund
 
+      - name: Check Turso restore point
+        run: npx tsx scripts/backupGuard.ts
+
       - name: Apply Medhora migrations to the shared database
         working-directory: medhora
         run: node scripts/apply-migrations.mjs
