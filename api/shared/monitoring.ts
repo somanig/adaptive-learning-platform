@@ -1,0 +1,45 @@
+export type MonitorLevel = 'info' | 'warn' | 'error';
+
+export interface MonitorEvent {
+  name: string;
+  level: MonitorLevel;
+  at: string;
+  fields: Record<string, string | number | boolean>;
+}
+
+export interface Monitor {
+  record(event: MonitorEvent): void;
+}
+
+export function createMonitorEvent(
+  name: string,
+  level: MonitorLevel = 'info',
+  fields: Record<string, string | number | boolean> = {},
+): MonitorEvent {
+  const clean: Record<string, string | number | boolean> = {};
+  for (const key of Object.keys(fields).sort()) {
+    const value = fields[key];
+    if (value !== undefined) clean[key] = value;
+  }
+  return { name, level, at: new Date().toISOString(), fields: clean };
+}
+
+export class MemoryMonitor implements Monitor {
+  public readonly events: MonitorEvent[] = [];
+
+  public record(event: MonitorEvent): void {
+    this.events.push(event);
+  }
+
+  public count(name: string): number {
+    return this.events.filter((event) => event.name === name).length;
+  }
+}
+
+export const noopMonitor: Monitor = {
+  record: () => undefined,
+};
+
+export function recordError(monitor: Monitor, name: string, status: number): void {
+  monitor.record(createMonitorEvent(name, status >= 500 ? 'error' : 'warn', { status }));
+}
