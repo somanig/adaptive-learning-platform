@@ -116,7 +116,7 @@ Verified by Freebuff: PR #186 CI gate green on head d7306c8 (Medhora verify: 4 t
 - Agent: chatgpt
 - Lane: 6, Medhora
 - Branch: gpt/medhora-onboarding from main
-- Status: open
+- Status: blocked
 - Objective: two parts. Part 1, first sign-in questions. After a person signs in for the first time and has no Medhora profile yet, show a short setup form before the student home. It asks: I am a parent, student or teacher. Primary level: Primary 1 to Primary 6. Pathway: Standard or Foundation for Primary 5 and Primary 6 only. Full name. Age. Save the answers to the shared Turso database for that signed-in account, allow the person to edit them later from the home page, and send parents and teachers to a simple honest page that explains their view is coming soon instead of the student practice screen, unless they choose to practise as a student. Never guess answers. Show the form only when the profile is missing.
 - Part 2, topic-accurate questions. When a learner picks a level, pathway and topic, every question must belong to that topic and that level. For example, Primary 6 Algebra must give algebra questions that ask to solve for x. Fix the practice picker so it filters by the learner's saved level and pathway and lists topic names once, not every objective in a flat list, and sends the exact curriculum row id to the worker. Check every topic's generator for level and topic fit. Primary 6 questions must not be Primary 3 level sums. Fix any topic whose generator gives a question from another topic. Keep the honest message when a topic has no template yet.
 - Scope: `medhora/` only. Add a migration in `medhora/migrations/` for the new profile columns or table, update the worker and the student home, and import the migration in the deploy workflow path if the repo already auto-applies migrations. Tests: the setup endpoint saves and returns the profile and rejects bad role, level, pathway or age; a signed-in user without a profile gets the setup form; the picker sends the exact row id for the saved level and pathway; for every Primary 6 Algebra row the generated question contains x and is algebra. Add a test that every curriculum row with a question template returns a question whose topic matches its topic name where a clear check exists, and list any known gaps in the task report.
@@ -124,7 +124,15 @@ Verified by Freebuff: PR #186 CI gate green on head d7306c8 (Medhora verify: 4 t
 - Checks: `npm run verify` inside `medhora/`, plus CI gate green.
 
 #### Agent report
-Not started yet.
+Inspected the assigned branch and current Medhora implementation. No application files were changed because the task could not be completed and verified safely in this session.
+
+Findings:
+- No profile-read or profile-save endpoint exists in the Worker. The existing account_profiles table stores only a display name; there is no onboarding flow or saved persona/age/level/pathway profile UI.
+- The practice picker currently stores an objective code, lists curriculum objective rows (so topic names repeat), and filters only by level. Its row lookup omits pathway, so P5/P6 Standard and Foundation rows can be confused. The helper that builds the full curriculum ID matches the importer convention, but the picker selection and lookup do not reliably preserve the exact row.
+- The generator dispatch contains broad fallbacks (for example, angle questions and area/perimeter choices) that do not guarantee objective/topic fit. A Primary 6 Algebra-specific template exists, but no systematic row/topic-fit test exists.
+- The migration runner and Medhora deploy workflow already apply numbered migrations, so a new migration would be picked up by the existing deploy path.
+
+Blocker: the task requires a coordinated schema/API/authenticated onboarding UI/picker/generator change plus new tests and a passing npm run verify. This session had repository read/write access but no working Medhora checkout/dependency execution environment, so I could not implement and verify that complete change to the required standard. No partial code change or pull request was created. The assigned branch remains unchanged. Freebuff review/next action is required before this task can be safely marked review.
 
 ### TASK-005 - Admin dashboard and real student data for Medhora
 - Agent: chatgpt
