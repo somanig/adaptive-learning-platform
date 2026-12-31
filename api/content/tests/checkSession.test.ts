@@ -130,7 +130,17 @@ test('check session refuses a released item when the public record is inactive o
 
 test('check session refuses an item with a missing or stale release record', async () => {
   const store = new MemoryContentStore();
-  await seedBankItem(store, 'serve-no-release', 'serve-no-release-objective', 'released');
+  await seedBankItem(store, 'serve-no-release', 'serve-no-release-objective');
+  await submitItemForReview(store, 'serve-no-release', reviewer, fixedOptions('no-release-submit'));
+  await decideItemReview(
+    store,
+    'serve-no-release',
+    'approve',
+    'Synthetic approval.',
+    reviewer,
+    fixedOptions('no-release-approve'),
+  );
+  await store.putItem({ ...(await store.getItem('serve-no-release'))!, status: 'released' });
   const result = await getCheckSessionItem(store, 'serve-no-release');
   assert.equal(result.ok, false);
   assert.ok(result.error?.includes('matching active objective release'));
