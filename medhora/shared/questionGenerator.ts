@@ -303,21 +303,6 @@ function algebraSolve(row: CurriculumRow): Question | null {
   });
 }
 
-function algebraMultiply(row: CurriculumRow): Question | null {
-  void row;
-  const coeff = randInt(2, 6);
-  const x = randInt(1, 10);
-  const rhs = coeff * x;
-  return makeQuestion({
-    text: `Solve for x: ${coeff}x = ${rhs}`,
-    format: 'numeric',
-    answer: String(x),
-    steps: [`Divide both sides by ${coeff}: x = ${rhs} ÷ ${coeff}.`, `x = ${x}.`],
-    difficulty: 'medium',
-    misconceptionTag: 'algebra_divide',
-  });
-}
-
 function lengthAdd(row: CurriculumRow): Question | null {
   void row;
   const a = randInt(1, 50);
@@ -750,9 +735,9 @@ export function generateQuestion(row: CurriculumRow): Question | null {
   // Measurement and Geometry
   if (strand === 'Measurement and Geometry') {
     if (topic.includes('length') && !topic.includes('perimeter')) return lengthAdd(row);
-    if (topic.includes('area and perimeter') || topic.includes('area of triangle')) {
-      if (Math.random() < 0.5) return perimeterRect(row);
-      if (topic.includes('triangle')) return areaTriangle(row);
+    if (topic.includes('area of triangle')) return areaTriangle(row);
+    if (topic.includes('area and perimeter')) {
+      if (row.objective_text.toLowerCase().includes('perimeter') && Math.random() < 0.5) return perimeterRect(row);
       return areaRect(row);
     }
     if (topic.includes('volume')) return volumeCuboid(row);
@@ -780,9 +765,8 @@ export function generateQuestion(row: CurriculumRow): Question | null {
   // Statistics
   if (strand === 'Statistics') {
     if (topic.includes('average')) return average(row);
-    if (topic.includes('bar graphs') || topic.includes('picture graphs') || topic.includes('pie charts') || topic.includes('tables')) {
-      return average(row);
-    }
+    const representation = dataRepresentation(row);
+    if (representation) return representation;
   }
 
   return null;
