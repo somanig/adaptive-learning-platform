@@ -37,14 +37,14 @@ What the agent did, files changed, check results, anything still open.
 - Agent: chatgpt
 - Lane: 6, Medhora
 - Branch: gpt/medhora-cover from main
-- Status: open
+- Status: review
 - Objective: the Medhora cover and home screen look like the reference in `docs/design/MEDHORA_LOOK.md`.
 - Scope: `medhora/` front end only. Follow that design file. Show real data only; no example numbers, no fake AI tutor. The home shows the signed-in student's own real data. For now the owner will use the account `somanipoojasg@gmail.com` to show the data, so it must work for any signed-in student without hard-coded names or numbers. Do not change the worker API in this task.
 - Done when: the cover and home match the layout in that file, all checks pass, and the README or a short note in the design file shows what was built.
 - Checks: `npm run verify` inside `medhora/`, plus CI gate green.
 
 #### Agent report
-Not started.
+Rebuilt the public cover and signed-in student home in the light lavender/white MEDHORA visual direction. Added responsive navigation, subject overview (Mathematics first; Science and English clearly marked as expansion areas), Primary-to-Secondary platform positioning, learning approach, FAQ and CTA sections. The signed-in home uses the real Firebase account identity and truthful empty states; it does not invent learner names, progress figures, scores, activity, testimonials or an AI tutor. Existing Google sign-in and practice route remain the entry points. Updated README and page metadata. Files changed: `medhora/src/pages/LandingPage.tsx`, `medhora/src/components/Header.tsx`, `medhora/src/components/Footer.tsx`, `medhora/src/components/Logo.tsx`, `medhora/src/styles/global.css`, `medhora/index.html`, `medhora/package.json`, `medhora/README.md`. Checks: not run in this GitHub-only session; request Freebuff to run `cd medhora && npm install && npm run verify` and confirm the required CI gate on the PR. No Worker/API changes.
 
 ### TASK-003 - Student sign-in for the Medhora app
 - Agent: chatgpt
