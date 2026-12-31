@@ -34,6 +34,26 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
+### TASK-013 - Port the adaptive learning engine into api/learning with its tests
+- Agent: gemini (GEM1)
+- Lane: 7, Learning engine
+- Branch: `agent/gem1/task-013-learning-engine` from main
+- Status: open
+- Objective: the prototype's adaptive learning engine now lives in `api/learning/` as plain TypeScript with its tests passing, free of Firestore and Gemini. Carries out `docs/ARCHITECTURE.md` section 6, steps 1 to 3, and the port part of Phase 6.
+- Scope: create the new folder `api/learning/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not reuse the branch or the pull request #213 from gpt1. Do not copy files from it.
+- What to port: read these prototype files in the repo and port them, keeping the behaviour the same. `src/lib/adaptiveEngine.ts` (the whole state model, mastery, evidence, difficulty, diagnostic selection, recommendations and fallbacks), `server/services/p6CalibratedSelection.ts`, and every module they import that is not UI or database code. Replace Firestore and Gemini access with two interfaces, `AttemptsReader` and `MasteryStore`, with in-memory versions for tests. Copy the real logic and the real tests. Do not write a new slim engine from memory. A file that is 10 to 30 lines and only re-exports other files is a stub and does not count.
+- What to test: port the prototype tests into `api/learning/tests/`, keeping the real assertions: `tests/adaptiveQuestionSelection.test.ts`, `tests/cloudflareAdaptiveSelection.test.ts`, `tests/p6CalibratedSelection.test.ts`, and the engine parts of `tests/phase2AdaptiveDelivery.test.ts` and `tests/phase5StudentAccessAndAdaptiveSelection.test.ts`. All of them must pass.
+- CI: make the new tests run in CI. Add a script such as `test:learning` and chain it into the existing unit test command that CI runs. You may edit the root `package.json` scripts and the CI workflow for this, and nothing else outside `api/learning/`.
+- README: add `api/learning/README.md` that says what the module owns, its two interfaces, the mastery rules (generated practice moves a learner towards mastery, only reviewed-bank checks confirm mastery, no streak penalties, no rankings, no ability labels) and how to run its tests.
+- Do not change `medhora/`, `cloudflare/`, `src/`, `server/` or the existing tests. Do not connect the engine to practice yet. Do not deploy.
+- Size: this is a large task. Expect at least about 2000 lines of code, tests and docs across many small files, and aim to stay under 3000.
+- Coding rules: follow `docs/CODING_RULES.md`. One job per file. Aim for 500 lines or fewer per file, 1200 is the limit. Keep tests in their own files. Do not pad or repeat code to reach the size.
+- Done when: `api/learning/` holds the ported engine with the two interfaces, the ported tests pass in the CI run on the pull request, no Firestore or Gemini import remains in `api/learning/`, the README is there, the existing checks still pass, and the CI gate is green.
+- Checks: the new tests pass locally and in CI, and the CI gate is green on the pull request. Do not deploy.
+
+#### Agent report
+(empty)
+
 ### TASK-012 - Guardian link, consent, export and delete for MEDHORA, plus repo safety
 - Agent: claude (CL1)
 - Lane: 6, Medhora (and Lane 0, repo and process, for the small first part)
@@ -46,21 +66,6 @@ What the agent did, files changed, check results, anything still open.
 - Done when: a full synthetic parent and child journey works end to end: the child signs in and is blocked and sees the code; the guardian signs in, enters the code, links the child and gives consent; the child practises; the guardian exports the data; the guardian withdraws consent and the child is blocked again; the guardian deletes the data and the child's records are gone. Consent withdrawal and deletion keep an audit line without child data. Tests cover the worker routes for a missing token, a wrong role, a good guardian, and the blocked child, plus the parent screens. The PDFs are gone from the current files. The new CI check fails on a test pull request with a fake secret and passes on a clean pull request. `npm run verify` passes inside `medhora/` and the CI gate is green.
 - Checks: `npm run verify` inside `medhora/`, plus the CI gate green on the pull request. Do not deploy.
 - Note: Gopal dropped these on 2026-12-31: moving answer files to a database, and any GitHub settings change. Questions and answers stay public. Secret scanning and push protection stay off, so the CI check is the guard.
-
-#### Agent report
-(empty)
-
-### TASK-013 - Port the adaptive learning engine into api/learning with its tests
-- Agent: chatgpt (gpt1)
-- Lane: 7, Learning engine
-- Branch: `agent/gpt1/task-013-learning-engine` from main
-- Status: open
-- Objective: the prototype's adaptive learning engine now lives in `api/learning/` as plain TypeScript with its tests passing, free of Firestore and Gemini. Carries out `docs/ARCHITECTURE.md` section 6, steps 1 to 3, and the port part of Phase 6.
-- Scope: create the new folder `api/learning/` only. Copy `src/lib/adaptiveEngine.ts`, `server/services/p6CalibratedSelection.ts` and any other module they need into `api/learning/`. Replace Firestore and Gemini access with two interfaces, `AttemptsReader` and `MasteryStore`, with in-memory versions for tests. Keep the behaviour the same. Port the prototype tests for these modules into `api/learning/tests/` and get them passing: the selection tests in `tests/adaptiveQuestionSelection.test.ts`, `tests/cloudflareAdaptiveSelection.test.ts`, `tests/p6CalibratedSelection.test.ts`, and the parts of `tests/phase2AdaptiveDelivery.test.ts` and `tests/phase5StudentAccessAndAdaptiveSelection.test.ts` that cover the engine. Add a short `api/learning/README.md` that says what the module owns, its two interfaces, the mastery rules (generated practice moves a learner towards mastery, only reviewed-bank checks confirm mastery, no streak penalties, no rankings, no ability labels) and how to run its tests. Make the new tests run in CI, for example by adding them to the existing unit test command or a script in this folder. Do not change `medhora/`, `cloudflare/`, `src/`, `server/` or the existing tests. Do not connect the engine to practice yet.
-- Size: this is a large task. Expect at least about 2000 lines of code, tests and docs, and aim to stay under 3000.
-- Coding rules: follow `docs/CODING_RULES.md`. Split the work into many small files. Aim for 500 lines or fewer per file, 1200 is the limit. Keep tests in their own files. Do not pad or repeat code to reach the size.
-- Done when: `api/learning/` holds the engine with the two interfaces, the ported tests pass, no Firestore or Gemini import remains in `api/learning/`, the README is there, the new tests run in CI, and the existing checks still pass.
-- Checks: the new tests pass, and the CI gate is green on the pull request. Do not deploy.
 
 #### Agent report
 (empty)
