@@ -34,34 +34,11 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
-### TASK-019 - Port staff console logic into api/admin: releases, users, dashboards and audit views
-- Agent: to be named by Gopal
-- Lane: 12, Admin
-- Branch: `agent/<name>/task-019-admin-module` from main
-- Status: open
-- Objective: staff console logic now lives in a new folder `api/admin/` as plain TypeScript with its tests passing. It covers release actions, user management, dashboards and audit log views, has one store interface, and has no Firestore or Gemini imports. Carries out `docs/ARCHITECTURE.md` section 4.1 (the admin row), section 5.5 and Phase 7.
-- Scope: create the new folder `api/admin/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not touch `medhora/`, `api/identity/`, `api/guardian/`, `api/learning/`, `api/content/`, `api/practice/`, `api/shared/`, `src/`, `server/`, `cloudflare/` or the existing tests.
-- What to port: read the real staff and admin code in the repo: the admin routes in `medhora/worker/index.ts`, the admin screens and data calls in `medhora/src/`, the release and review queue code in `server/lib/questionBankRepository.ts` and the pilot console, the user and role management in `cloudflare/database.ts` and `cloudflare/worker.ts`, and the admin and release tests in `medhora/tests/` and `tests/`. Copy that logic into `api/admin/` as small files: list users and change an enabled flag or role, list the review queue and record a review decision, create and list releases, build the admin dashboard counts, and read the audit log. Use the other modules only through small interfaces so `api/admin/` does not import their tables directly. Copy the real tests that cover them. Do not write a slim new version from memory.
-- Store interface: define `AdminStore` in `api/admin/ports.ts` with read and write methods for users, review decisions, releases and audit lines. Add an in-memory version in `api/admin/memory.ts` for tests. Keep audit reads behind a small interface.
-- Roles and rules: every action requires the `admin` role. Only release actions and review decisions change content state. An unknown role or a student or guardian caller is refused. A release record names who released it and when. Audit views never show answers, names, emails, ages or learner data.
-- Schema: add one add-only SQL file `api/admin/migrations/0001_admin.sql` only if a table this module owns is truly missing from sections 5.2 and 5.5. Do not duplicate tables owned by `api/content/`, `api/identity/` or `api/shared/`; note any overlap in the report. Do not run the migration anywhere.
-- Privacy: never put real names, emails, ages or learner data in tests or in git. Use made-up sample ids only.
-- Tests: port the existing admin and release tests and add tests for the new interfaces. Cover: an admin lists users and toggles one enabled flag; a non-admin is refused on every admin action; a review decision and a release are saved with actor and time; dashboard counts match the seeded rows; an audit view returns no learner data. All of them must pass.
-- CI: make the new tests run in CI. Add a script `test:admin` in the root `package.json` and chain it into the existing unit test command that CI runs. You may edit the root `package.json` scripts and the CI workflow for this, and nothing else outside `api/admin/`. If `package.json` has a merge conflict, rebase on main and keep all new scripts.
-- README: add `api/admin/README.md` that says what the module owns, the `AdminStore` interface, the admin-only rule, and how to run its tests.
-- Size: this is a large task. Expect at least about 2000 lines of code, tests and docs across many small files, and aim to stay under 3000.
-- Coding rules: follow `docs/CODING_RULES.md`. One job per file. Aim for 500 lines or fewer per file, 1200 is the limit. Keep tests in their own files today. Do not pad or repeat code to reach the size.
-- Done when: `api/admin/` holds the ported staff console logic with the `AdminStore` interface, the ported tests pass in the CI run on the pull request, no Firestore or Gemini import remains in `api/admin/`, the README is there, the existing checks still pass, and the CI gate is green.
-- Checks: the new tests pass locally and in CI, and the CI gate is green on the pull request. Do not deploy.
-
-#### Agent report
-(empty)
-
 ### TASK-018 - Port guardian links, consent, export and delete into api/guardian with a store interface
-- Agent: to be named by Gopal
+- Agent: freebuff
 - Lane: 11, Guardian
 - Branch: `agent/<name>/task-018-guardian-module` from main
-- Status: open
+- Status: review
 - Objective: parent-child links, consent records, data export and data deletion now live in a new folder `api/guardian/` as plain TypeScript with its tests passing. It has one store interface and no Firestore or Gemini imports. Carries out `docs/ARCHITECTURE.md` section 4.1 (the guardian row), section 5.3 and Phase 5.
 - Scope: create the new folder `api/guardian/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not touch `medhora/`, `api/identity/`, `api/learning/`, `api/content/`, `api/practice/`, `api/shared/`, `src/`, `server/`, `cloudflare/` or the existing tests.
 - What to port: read the real guardian code added by TASK-012 and the pilot's guardian code: `medhora/worker/guardian.ts`, the guardian routes in `medhora/worker/index.ts`, the guardian tables in `medhora/migrations/0006_guardian.sql`, `cloudflare/database.ts` and `cloudflare/worker.ts` (guardian link, consent and deletion), and the guardian assertions in `medhora/tests/guardian-worker.test.ts`. Copy that logic into `api/guardian/` as small files: link a guardian to a child by a short code, list linked children, grant or withdraw consent for a scope, check whether consent is active, build the export for a child, and delete a child's records while keeping one audit line with no child data. Copy the real tests that cover them. Do not write a slim new version from memory.
@@ -78,7 +55,38 @@ What the agent did, files changed, check results, anything still open.
 - Checks: the new tests pass locally and in CI, and the CI gate is green on the pull request. Do not deploy.
 
 #### Agent report
-(empty)
+
+Worked on branch `agent/freebuff/task-018-guardian-module` from main. Ported the real guardian logic from `medhora/worker/guardian.ts`, `medhora/worker/index.ts`, `medhora/migrations/0006_guardian.sql`, `cloudflare/worker.ts` (guardian link, consent, export and deletion), `cloudflare/database.ts` and `medhora/tests/guardian-worker.test.ts` into `api/guardian/` as small plain TypeScript files with no Firestore, Gemini, database-client or `api/shared/` imports. No new packages. Migration `api/guardian/migrations/0001_guardian.sql` was not run anywhere.
+
+Overlap note: section 5.3 lists `guardian_links`, so `api/guardian/migrations/0001_guardian.sql` defines `guardian_links` (guardian_user_id, learner_id, status, plus link_code, timestamps) while `api/identity` also defines `guardian_links` for role checks. Merging both into one table needs a later decision. `profiles` stays in `api/identity` and is not duplicated here.
+
+| File | Change | Purpose | Lines now | Tests covering it |
+|---|---|---|---|---|
+| api/guardian/ports.ts | added | `GuardianStore`, `AuditSink` and record types | 126 | memory.test.ts and the operation tests |
+| api/guardian/roles.ts | added | Guardian role guard | 13 | guardianJourney.test.ts |
+| api/guardian/errors.ts | added | Safe structured errors | 28 | guardianJourney.test.ts, consent.test.ts |
+| api/guardian/validation.ts | added | Input checks and clock helper | 33 | linking.test.ts, deletion.test.ts |
+| api/guardian/memory.ts | added | In-memory `GuardianStore` and `AuditSink` for tests | 267 | memory.test.ts and all operation tests |
+| api/guardian/linking.ts | added | Link code, link by code, list children, consent status | 132 | linking.test.ts, guardianJourney.test.ts |
+| api/guardian/consent.ts | added | Grant or withdraw consent, active check, practice guard | 130 | consent.test.ts, guardianJourney.test.ts |
+| api/guardian/export.ts | added | Build linked child export | 66 | export.test.ts, guardianJourney.test.ts |
+| api/guardian/deletion.ts | added | Delete child records, keep child-free audit line | 74 | deletion.test.ts, guardianJourney.test.ts |
+| api/guardian/index.ts | added | Public exports | 9 | covered by the suite imports |
+| api/guardian/migrations/0001_guardian.sql | added | Add-only `guardian_links`, `consents`, `data_requests` | 53 | not run; schema review only |
+| api/guardian/README.md | added | Module ownership, store interface, rules, test command | 57 | none (doc) |
+| api/guardian/tests/helpers.ts | added | Synthetic sample ids, clocks and profile | 36 | used by tests |
+| api/guardian/tests/types.ts | added | Test type aliases | 9 | used by tests |
+| api/guardian/tests/guardianJourney.test.ts | added | Ported full link-consent-export-withdraw-delete journey and role refusals | 152 | itself |
+| api/guardian/tests/consent.test.ts | added | Consent scopes, withdrawal, wrong guardian, audit privacy | 140 | itself |
+| api/guardian/tests/linking.test.ts | added | Code reuse, case handling, self-link, guardian scoping | 50 | itself |
+| api/guardian/tests/export.test.ts | added | Scoped export and wrong guardian refusal | 94 | itself |
+| api/guardian/tests/deletion.test.ts | added | Deletion counts, child-free audit, wrong guardian refusal | 86 | itself |
+| api/guardian/tests/memory.test.ts | added | Store scoping, copies, withdrawal, requests, audit sink | 126 | itself |
+| package.json | changed | Added `test:guardian` and chained it into `test:unit` | 70 | CI runs `test:unit` |
+
+Checks: `bun run lint` passed; `bun run test:guardian` passed (26/26); `bun run test:shared` passed (24/24); `bun run test:practice` passed (73/73); no Firestore, Gemini, database-client or `api/shared/` import in `api/guardian/`; `node scripts/checkRepoSafety.mjs` passed on the branch diff. CI was not run locally; the `CI gate` result is on the pull request. No rule exceptions. No new packages.
+
+Open: the Turso adapter for `GuardianStore` and HTTP route wiring are later integration work. Merging the two `guardian_links` definitions with `api/identity` needs a decision.
 
 ### TASK-017 - Port sign-in checks and roles into api/identity with a store interface
 - Agent: to be named by Gopal
