@@ -91,7 +91,7 @@ Fixed both failures on commits 61fd757 and fac2e18. Required CI gate passed. Ver
 - Agent: chatgpt
 - Lane: 6, Medhora
 - Branch: gpt/medhora-cover-v2 from main
-- Status: open
+- Status: review
 - Objective: rebuild the public Medhora cover page (the signed-out page at `/`) so it looks and feels like the reference file `docs/design/reference/nova-study-cover.md` in layout, colours, fonts, motion and polish, at least 90 percent the same. Use the Medhora brand and name, not NovaStudy. The reference is visual direction only. Its copy, statistics, testimonials and features are not true for Medhora and must be replaced with real Medhora content.
 - Copy rules: write simple English. Real facts only: MOE Primary Mathematics, Primary 1 to Primary 6, Standard and Foundation pathways, 288 learning objectives, adaptive practice with instant marking and step-by-step answers, free pilot. Do not write fake numbers, fake ratings, fake quotes, fake universities, fake features such as AI note summaries, study groups, GPA prediction, offline mode or an app store, or a newsletter form that does nothing. No Apple sign-in button unless it works. Keep one clear action: Create account / Sign in with the real Firebase Google and email sign-in that already works. Do not change the auth logic.
 - Scope: `medhora/` only. Keep the existing routes, the signed-in student home and the API calls working. Replace the signed-out landing view in `medhora/src/pages/LandingPage.tsx` and add styles or small local components as needed inside `medhora/src`. Keep it lightweight: no Tailwind CDN script, no external font dependency that blocks render, no new runtime dependency unless already in `package.json`. Use the existing design tokens and fonts, or extend them in the app CSS. The reference look to keep: pale porcelain background, soft lavender aurora blobs and dot grid, frosted glass sticky navbar, centred bold headline with violet gradient second line, one primary dark violet button and one white button, 3D dashboard preview with tabs, bento feature cards with hover glow, 3 steps, FAQ accordion, soft lavender call-to-action banner, clean multi column footer. Sections that do not apply to Medhora can be left out or swapped for a true Medhora section such as the Primary 1 to 6 levels and pathways. Remove the reference's fake dashboard numbers and replace the preview with a real-looking Medhora practice example clearly labelled as an example. Mobile view must work well at 390px wide.
@@ -99,8 +99,17 @@ Fixed both failures on commits 61fd757 and fac2e18. Required CI gate passed. Ver
 - Checks: `npm run verify` inside `medhora/`, plus CI gate green.
 
 #### Agent report
-Not started yet.
+Rebuilt the signed-out MEDHORA landing page on the assigned branch to follow the NovaStudy visual direction while using only current MEDHORA facts. The new cover uses a pale porcelain/lavender aurora background, masked dot grid, sticky frosted-glass navigation, centred two-line violet-gradient headline, clear account CTA and secondary section CTA, 3D practice preview, responsive bento cards, three learning steps, curriculum facts band, Primary 1–6 / P5–P6 pathway section, accessible FAQ accordion, closing pilot banner and multi-column footer.
 
+The practice preview uses a Primary 6 Standard algebra example with step-by-step working. It is explicitly labelled as illustrative, not a learner record or progress report. The page states only the free Singapore MOE Primary Mathematics pilot, Primary 1 to 6, Standard/Foundation pathways for Primary 5–6, 288 learning objectives, adaptive practice, instant marking and worked answers. It contains no fake metrics, ratings, testimonials, universities, future-subject claims, dead newsletter form or non-working sign-in option.
+
+Account creation and sign-in CTAs point to the existing `/practice` Firebase Google sign-in flow. Authentication logic, routes, signed-in student home and existing API calls were not changed. Remote Google Fonts imports/preconnects were removed; the page uses a local system font stack. Responsive CSS covers 390px mobile layouts, reduced-motion preferences, working mobile navigation and accessible FAQ expansion. README and page metadata were updated.
+
+Files changed, all within `medhora/`: `README.md`, `index.html`, `src/components/Header.tsx`, `src/components/Footer.tsx`, `src/pages/LandingPage.tsx`, `src/styles/global.css`, `tests/landing.test.tsx`.
+
+Verification on exact PR head `038b5088f9021adeff71357b5d394b736b53387a`: Cloud CI run [#1683](https://github.com/somanig/adaptive-learning-platform/actions/runs/52904790359) passed `npm run verify` — 4 test files, 19 tests, lint, typecheck and production build — and the required `CI gate` passed.
+
+PR [#186](https://github.com/somanig/adaptive-learning-platform/pull/186) remains open and mergeable. The implementation code passed CI [#1683](https://github.com/somanig/adaptive-learning-platform/actions/runs/52904790359) on exact code commit `038b5088f9021adeff71357b5d394b736b53387a`; the subsequent task-board and work-log updates also passed Medhora verification and the required CI gate on PR head `c7f0ef21f99d4d3174f8fc363d45bd0cf78ba445` in CI [#1684](https://github.com/somanig/adaptive-learning-platform/actions/runs/52904957928). No rebase, merge or deployment was performed. No Worker/API, authentication, database or deployment changes were made.
 ### TASK-007 - Sign-up questions and topic-accurate practice for Medhora
 - Agent: chatgpt
 - Lane: 6, Medhora

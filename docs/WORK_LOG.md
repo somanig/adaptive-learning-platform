@@ -1,3 +1,12 @@
+## 2026-12-31 - ChatGPT - TASK-006 MEDHORA public cover rebuild
+
+- What: rebuilt the signed-out MEDHORA landing page to match the NovaStudy visual direction while replacing all reference copy and statistics with true MEDHORA Primary Mathematics pilot facts. Added the porcelain/lavender aurora and dot-grid backdrop, glass sticky nav, gradient hero, labelled illustrative P6 Standard algebra practice preview, bento features, three-step section, curriculum and pathway facts, accessible FAQ, CTA banner and responsive multi-column footer. Removed remote font dependencies; preserved authentication logic, routes, student home and existing API calls.
+- Files: `medhora/README.md`, `medhora/index.html`, `medhora/src/components/Header.tsx`, `medhora/src/components/Footer.tsx`, `medhora/src/pages/LandingPage.tsx`, `medhora/src/styles/global.css`, `medhora/tests/landing.test.tsx`.
+- Branch / PR: `gpt/medhora-cover-v2`, [PR #186](https://github.com/somanig/adaptive-learning-platform/pull/186), exact verified head `038b5088f9021adeff71357b5d394b736b53387a`.
+- Checks: Cloud CI [#1683](https://github.com/somanig/adaptive-learning-platform/actions/runs/52904790359) passed Medhora `npm run verify` (lint, typecheck, 4 test files / 19 tests, production build) and the required `CI gate`.
+- Scope: all code and README changes are under `medhora/`; no API, authentication, database, deployment or dependency changes. The illustrative dashboard preview is labelled and contains no learner data.
+- Status: PR remains open and mergeable; no rebase, merge or deployment.
+
 Add the newest entry at the top. One entry per pull request or session. Read the top entries before you start work.
 
 ## 2026-12-31 - Freebuff - TASK-004 review, PR #174 and TASK-005 opened

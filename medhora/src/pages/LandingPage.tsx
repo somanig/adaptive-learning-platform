@@ -5,18 +5,12 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { getFirebaseAuth, signOutMedhora } from '../lib/firebase';
 
-const subjects = [
-  { name: 'Mathematics', description: 'Build understanding, practise problem-solving and grow step by step.', icon: '∑', tone: 'lilac', status: 'First learning area' },
-  { name: 'Science', description: 'Explore ideas, ask questions and make sense of the world.', icon: '✳', tone: 'mint', status: 'Expanding to this subject' },
-  { name: 'English', description: 'Strengthen reading, writing and communication skills.', icon: 'Aa', tone: 'peach', status: 'Expanding to this subject' },
-];
-
 const faqs = [
-  { q: 'What is MEDHORA?', a: 'MEDHORA is an adaptive learning platform designed to support students across school subjects and learning stages, from Primary through Secondary education.' },
-  { q: 'Which subjects can I study?', a: 'Mathematics is the first learning area being built. Science, English and additional subjects are part of the wider MEDHORA vision and will be introduced as they become ready.' },
-  { q: 'Does MEDHORA support Secondary school?', a: 'Yes. The platform is designed to grow from Primary into Secondary education. The currently available practice experience is the initial Primary Mathematics pilot.' },
-  { q: 'Is MEDHORA free?', a: 'Yes. MEDHORA is intended to remain free for students, parents and teachers. There are no subscriptions or paywalls.' },
-  { q: 'How does adaptive learning work?', a: 'MEDHORA uses evidence from learning activity to guide practice. It aims to help students build understanding at a suitable pace without assigning permanent ability labels.' },
+  { q: 'How do I access the MEDHORA pilot?', a: 'Choose Create account or Sign in. The current practice experience uses Google sign-in through Firebase. Once signed in, you can start a Mathematics practice session.' },
+  { q: 'Which levels and pathways are included?', a: 'The curriculum covers Primary 1 to Primary 6. Primary 1 to 4 share a common pathway. Primary 5 and 6 include Standard and Foundation pathways.' },
+  { q: 'What kind of questions will I see?', a: 'Practice includes numeric and multiple-choice questions. MEDHORA marks your answer and shows the correct answer with step-by-step working.' },
+  { q: 'Who is the current pilot for?', a: 'The available pilot is for students practising Singapore MOE Primary Mathematics. Parent and teacher workspaces are not part of this pilot yet.' },
+  { q: 'How is learning data handled?', a: 'Sign-in is handled by Firebase. Practice requests go through the MEDHORA Worker and saved learning activity stays in the shared application database. Do not share your sign-in details.' },
 ];
 
 function Sparkle({ size = 22 }: { size?: number }) {
@@ -104,26 +98,164 @@ export default function LandingPage() {
   if (authChecked && user) return <StudentHome user={user}/>;
 
   return (
-    <div className="landing-page">
+    <div className="landing-page nova-landing">
+      <div className="aurora-blob aurora-one" aria-hidden="true"/>
+      <div className="aurora-blob aurora-two" aria-hidden="true"/>
+      <div className="aurora-blob aurora-three" aria-hidden="true"/>
       <Header menuOpen={menuOpen} onMenuToggle={() => setMenuOpen((open) => !open)} onNavigate={() => setMenuOpen(false)}/>
       <main>
-        <section className="landing-hero">
-          <div className="hero-glow hero-glow-one"/><div className="hero-glow hero-glow-two"/>
-          <div className="container hero-inner">
-            <a className="announcement-pill" href="#subjects"><span className="announcement-dot"/> A learning journey from Primary to Secondary <span aria-hidden="true">→</span></a>
-            <h1>Every subject.<br/><span>Every learner.</span><br/>Every step forward.</h1>
-            <p className="hero-description">A more thoughtful way to learn, built around each student. Discover, understand and grow across subjects from Primary through Secondary.</p>
-            <div className="hero-actions"><a href="/practice" className="button-primary">Start learning <span aria-hidden="true">→</span></a><a href="#how-it-works" className="button-secondary">Discover MEDHORA</a></div>
-            <div className="hero-trust"><span><Sparkle size={15}/> Always free for learners</span><i/><span>Designed to grow with every student</span></div>
-            <div className="hero-art" aria-label="Illustration of a learning journey"><div className="art-card art-card-main"><div className="art-card-top"><span className="art-mini-logo"><Sparkle size={17}/></span><span>YOUR LEARNING JOURNEY</span></div><div className="art-big-symbol">∑</div><div className="art-line art-line-long"/><div className="art-line art-line-short"/><div className="art-subject-pills"><span>Maths</span><span>Science</span><span>English</span></div></div><div className="art-float art-float-one">✦</div><div className="art-float art-float-two">Aa</div><div className="art-float art-float-three">＋</div><div className="art-orbit"/></div>
+        <section className="nova-hero">
+          <div className="container nova-hero-inner">
+            <span className="announcement-pill"><span className="announcement-dot"/> FREE PILOT <i/> SINGAPORE MOE PRIMARY MATHEMATICS <span aria-hidden="true">→</span></span>
+            <h1>Build understanding.<br/><span>One step at a time.</span></h1>
+            <p className="hero-description">Personalised Primary Mathematics practice, instant marking and step-by-step answers — designed to help every learner understand the next step.</p>
+            <div className="hero-actions">
+              <a href="/practice" className="button-primary">Create account / Sign in <span aria-hidden="true">↗</span></a>
+              <a href="#how-it-works" className="button-secondary">See how it works</a>
+            </div>
+            <div className="proof-row" aria-label="MEDHORA pilot facts">
+              <span><Sparkle size={15}/> Primary 1 to 6</span><i/>
+              <span>Standard &amp; Foundation</span><i/>
+              <span>288 learning objectives</span><i/>
+              <span>Free pilot</span>
+            </div>
+
+            <div className="preview-shell">
+              <div className="preview-card" role="figure" aria-label="Illustrative MEDHORA practice screen">
+                <div className="preview-topbar">
+                  <div className="preview-window-dots"><i/><i/><i/></div>
+                  <div className="preview-brand"><span className="preview-brand-mark"><Sparkle size={14}/></span><strong>MEDHORA</strong><small>· PRACTICE EXAMPLE</small></div>
+                  <div className="preview-tabs" aria-label="Preview sections"><span className="is-active">Practice</span><span>Progress</span><span>Levels</span></div>
+                </div>
+                <div className="preview-content">
+                  <div className="preview-question">
+                    <div className="preview-label-row"><span className="preview-kicker">ILLUSTRATIVE QUESTION</span><span className="preview-tag">Primary 6 · Standard · Algebra</span></div>
+                    <h2>Solve for <em>x</em></h2>
+                    <div className="preview-equation">3x + 5 = 20</div>
+                    <div className="preview-answer-row"><div className="preview-answer">Your answer <strong>x = ?</strong></div><span className="preview-status">Example answer</span></div>
+                    <div className="preview-feedback"><span className="preview-checkmark">✓</span><div><strong>Worked answer example</strong><small>Follow each step to see how the answer is found.</small></div></div>
+                    <ol className="preview-steps"><li><span>01</span><code>3x + 5 = 20</code><small>Start with the equation.</small></li><li><span>02</span><code>3x = 20 − 5</code><small>Subtract 5 from both sides.</small></li><li><span>03</span><code>3x = 15</code><small>Simplify the right side.</small></li><li className="step-final"><span>04</span><code>x = 5</code><small>Divide both sides by 3.</small></li></ol>
+                  </div>
+                  <aside className="preview-aside">
+                    <div className="preview-aside-card">
+                      <span className="preview-kicker">LEARNING FOCUS</span>
+                      <div className="preview-focus-icon">∑</div>
+                      <h3>Algebra</h3>
+                      <p>One topic at a time, with feedback that explains the method.</p>
+                      <span className="preview-mini-pill">Primary Mathematics</span>
+                    </div>
+                    <div className="preview-aside-card preview-path-card">
+                      <span className="preview-kicker">A CLEAR NEXT STEP</span>
+                      <div className="preview-path"><span>Question</span><i>↓</i><span>Feedback</span><i>↓</i><span>Next practice</span></div>
+                    </div>
+                    <div className="preview-aside-card preview-progress-card">
+                      <span className="preview-kicker">PROGRESS CARD EXAMPLE</span>
+                      <h3>Learning over time</h3>
+                      <div className="preview-progress-visual">
+                        <div>
+                          <svg viewBox="0 0 210 58" role="img" aria-label="Illustrative progress chart with no learner data">
+                            <defs><linearGradient id="preview-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#A78BFA" stopOpacity=".38"/><stop offset="100%" stopColor="#A78BFA" stopOpacity="0"/></linearGradient></defs>
+                            <path d="M2 48 C25 44 29 30 52 34 S84 42 105 25 S140 34 161 16 S190 20 208 6 L208 58 L2 58Z" fill="url(#preview-area)"/>
+                            <path d="M2 48 C25 44 29 30 52 34 S84 42 105 25 S140 34 161 16 S190 20 208 6" fill="none" stroke="#7C3AED" strokeWidth="2.5" strokeLinecap="round"/>
+                          </svg>
+                          <div className="preview-bars"><i/><i/><i/></div>
+                        </div>
+                        <div className="preview-ring" aria-hidden="true"><span>EX</span></div>
+                      </div>
+                      <small className="preview-illustration-note">Illustrative layout only — no learner metrics.</small>
+                    </div>
+                  </aside>
+                </div>
+                <div className="preview-footnote"><span>Example screen only</span><span>Not a learner record or progress report</span></div>
+              </div>
+            </div>
           </div>
         </section>
-        <section className="subject-section" id="subjects"><div className="container"><div className="section-heading centered"><p className="eyebrow">LEARNING THAT GROWS WITH YOU</p><h2>One learning space. Many possibilities.</h2><p>Start with the foundations and keep growing into new subjects and school stages.</p></div><div className="subject-grid public-subject-grid">{subjects.map((subject) => <article className="subject-card" key={subject.name}><div className={`subject-icon ${subject.tone}`}>{subject.icon}</div><span className="subject-status">{subject.status}</span><h3>{subject.name}</h3><p>{subject.description}</p></article>)}</div><p className="availability-note">Mathematics practice is the first learning experience. Science, English and Secondary pathways are part of the wider platform vision and will be introduced as they are ready.</p></div></section>
-        <section className="audience-section" aria-labelledby="audience-title"><div className="container"><div className="section-heading centered"><p className="eyebrow">A LEARNING COMMUNITY</p><h2 id="audience-title">Supporting the people around every learner.</h2><p>MEDHORA is being built with students, families and educators in mind.</p></div><div className="audience-grid"><article className="audience-card family"><span className="audience-icon">♡</span><p className="eyebrow">FOR PARENTS &amp; GUARDIANS</p><h3>See learning beyond the marks.</h3><p>We are developing clear topic-level insights, learning updates and practical next steps to help families support understanding.</p><span className="audience-status">Family workspace in development</span></article><article className="audience-card educator"><span className="audience-icon">✳</span><p className="eyebrow">FOR TEACHERS &amp; EDUCATORS</p><h3>Make classroom insight more useful.</h3><p>We are planning class-wide topic insights, misconception patterns and differentiated practice that support teaching decisions.</p><span className="audience-status">Educator workspace in development</span></article></div></div></section>
-        <section className="how-section" id="how-it-works"><div className="container"><div className="section-heading centered"><p className="eyebrow">A CLEARER WAY TO LEARN</p><h2>Small steps. Strong foundations.</h2><p>Learning should feel understandable, encouraging and purposeful.</p></div><div className="steps-grid"><article className="step-card"><span className="step-number">01</span><div className="step-icon lilac">◈</div><h3>Choose where to begin</h3><p>Start with the learning level and topic that match your current journey.</p></article><article className="step-card"><span className="step-number">02</span><div className="step-icon mint">✳</div><h3>Understand through practice</h3><p>Work through questions, learn from feedback and build understanding.</p></article><article className="step-card"><span className="step-number">03</span><div className="step-icon peach">↗</div><h3>Grow with every step</h3><p>Use learning evidence to guide what to practise next, without fixed labels.</p></article></div></div></section>
-        <section className="adaptive-section" id="features"><div className="container adaptive-panel"><div className="adaptive-copy"><p className="eyebrow">MADE FOR REAL LEARNING</p><h2>Not every learner follows the same path.</h2><p>MEDHORA is designed to respond to how a student works through learning — supporting steady progress, useful feedback and the right next challenge.</p><a href="/practice" className="button-light">Explore a practice session <span aria-hidden="true">→</span></a></div><div className="adaptive-visual" aria-hidden="true"><div className="path-node node-a">Discover</div><div className="path-node node-b">Understand</div><div className="path-node node-c">Practise</div><div className="path-node node-d">Grow</div><div className="path-line"/></div></div></section>
-        <section className="faq-section" id="faq"><div className="container faq-layout"><div><p className="eyebrow">GOOD TO KNOW</p><h2>A few things you might be wondering.</h2><p>Clear answers about the MEDHORA learning experience.</p></div><div className="faq-list">{faqs.map((faq, index) => <article className={`faq-item ${openFaq === index ? 'is-open' : ''}`} key={faq.q}><button type="button" className="faq-question" aria-expanded={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? null : index)}>{faq.q}<span>{openFaq === index ? '−' : '+'}</span></button>{openFaq === index && <p className="faq-answer">{faq.a}</p>}</article>)}</div></div></section>
-        <section className="closing-section"><div className="container closing-panel"><span className="closing-sparkle"><Sparkle size={28}/></span><p className="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p><h2>Learning is for everyone.<br/><span>It always will be.</span></h2><p>Take the next step in your learning journey with MEDHORA.</p><a href="/practice" className="button-primary">Begin your learning journey <span aria-hidden="true">→</span></a><small>Always free. Built to help every learner grow.</small></div></section>
+
+        <section className="nova-section features-section" id="features">
+          <div className="container">
+            <div className="nova-section-heading">
+              <p className="eyebrow">MADE FOR UNDERSTANDING</p>
+              <h2>Everything starts with<br/><span>the right next step.</span></h2>
+              <p>Clear practice, useful feedback and a curriculum built around Singapore Primary Mathematics.</p>
+            </div>
+            <div className="bento-grid">
+              <article className="bento-card bento-wide">
+                <div className="bento-copy"><span className="bento-icon">✦</span><p className="eyebrow">ADAPTIVE PRACTICE</p><h3>Practice that responds to learning.</h3><p>Answers and attempts provide evidence that helps guide the next practice step. No permanent ability labels — just opportunities to understand more.</p></div>
+                <div className="adaptive-flow" aria-label="Practice flow"><div><span>01</span><strong>Try a question</strong><small>Work it through</small></div><b>→</b><div><span>02</span><strong>See feedback</strong><small>Understand the method</small></div><b>→</b><div><span>03</span><strong>Keep learning</strong><small>Choose the next step</small></div></div>
+              </article>
+              <article className="bento-card bento-small">
+                <span className="bento-icon mint-icon">✓</span><p className="eyebrow">INSTANT MARKING</p><h3>Know how you did.</h3><p>Answers are checked and feedback appears right after you respond.</p>
+                <div className="mini-marking"><span>Answer checked</span><strong>✓</strong></div>
+              </article>
+              <article className="bento-card bento-small">
+                <span className="bento-icon peach-icon">≡</span><p className="eyebrow">WORKED STEPS</p><h3>See how it works.</h3><p>Step-by-step answers make the method easier to follow.</p>
+                <div className="mini-steps"><i/><i/><i/></div>
+              </article>
+              <article className="bento-card bento-small">
+                <span className="bento-icon blue-icon">◈</span><p className="eyebrow">CURRICULUM COVERAGE</p><h3>Topic by topic.</h3><p>Practice is mapped to 288 Singapore MOE Primary Mathematics learning objectives.</p>
+                <div className="mini-objectives"><strong>288</strong><span>learning objectives</span></div>
+              </article>
+              <article className="bento-card bento-small">
+                <span className="bento-icon violet-icon">1–6</span><p className="eyebrow">PRIMARY LEVELS</p><h3>From Primary 1 to 6.</h3><p>Move through the six primary levels with curriculum-aligned practice.</p>
+                <div className="level-pills"><span>P1</span><span>P2</span><span>P3</span><span>P4</span><span>P5</span><span>P6</span></div>
+              </article>
+              <article className="bento-card bento-small">
+                <span className="bento-icon mint-icon">↗</span><p className="eyebrow">P5 &amp; P6 PATHWAYS</p><h3>Standard or Foundation.</h3><p>Primary 5 and 6 include both pathways, reflecting the syllabus structure.</p>
+                <div className="pathway-pills"><span>Standard</span><span>Foundation</span></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="nova-section how-section" id="how-it-works">
+          <div className="container">
+            <div className="nova-section-heading centered-heading">
+              <p className="eyebrow">HOW IT WORKS</p>
+              <h2>Three steps.<br/><span>One clearer learning journey.</span></h2>
+              <p>Start simply. Focus on one topic. Learn from every answer.</p>
+            </div>
+            <div className="three-steps">
+              <article className="three-step-card"><span className="step-number">01</span><div className="three-step-icon">↗</div><h3>Choose your level</h3><p>Sign in and select a Primary level and the right pathway for Primary 5 or 6.</p></article>
+              <article className="three-step-card"><span className="step-number">02</span><div className="three-step-icon">∑</div><h3>Practise one topic</h3><p>Work through curriculum-aligned questions and submit your answer.</p></article>
+              <article className="three-step-card"><span className="step-number">03</span><div className="three-step-icon">✓</div><h3>Learn from feedback</h3><p>See instant marking and worked steps, then choose what to practise next.</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section className="numbers-section" id="results">
+          <div className="container numbers-panel">
+            <div className="numbers-intro"><p className="eyebrow">THE CURRICULUM AT A GLANCE</p><h2>A clear foundation<br/>for every step.</h2></div>
+            <div className="number-stat"><strong>288</strong><span>learning objectives<br/>in the curriculum map</span></div>
+            <div className="number-stat"><strong>6</strong><span>Primary levels<br/>from P1 to P6</span></div>
+            <div className="number-stat"><strong>2</strong><span>pathways for<br/>Primary 5 and 6</span></div>
+          </div>
+        </section>
+
+        <section className="levels-section" id="levels">
+          <div className="container levels-panel">
+            <div><p className="eyebrow">PRIMARY 1 TO PRIMARY 6</p><h2>One curriculum.<br/><span>Pathways where the syllabus calls for them.</span></h2><p>Primary 1 to 4 share a common pathway. Primary 5 and 6 include Standard and Foundation learning objectives.</p></div>
+            <div className="levels-visual"><div className="level-row"><span>Primary 1–4</span><strong>Common pathway</strong></div><div className="level-row"><span>Primary 5–6</span><div><strong>Standard</strong><strong>Foundation</strong></div></div><small>Aligned to the Singapore MOE Primary Mathematics syllabus.</small></div>
+          </div>
+        </section>
+
+        <section className="nova-section faq-section" id="faq">
+          <div className="container faq-container">
+            <div className="nova-section-heading centered-heading"><p className="eyebrow">GOOD TO KNOW</p><h2>Questions, <span>answered.</span></h2><p>Useful details before you begin the free pilot.</p></div>
+            <div className="faq-list">{faqs.map((faq, index) => <article id={index === 4 ? "data-and-privacy" : undefined} className={`faq-item ${openFaq === index ? 'is-open' : ''}`} key={faq.q}><button type="button" className="faq-question" aria-expanded={openFaq === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpenFaq(openFaq === index ? null : index)}>{faq.q}<span aria-hidden="true">+</span></button><div className="faq-answer-wrap" id={`faq-answer-${index}`} aria-hidden={openFaq !== index}><p className="faq-answer">{faq.a}</p></div></article>)}</div>
+          </div>
+        </section>
+
+        <section className="closing-section nova-closing">
+          <div className="container closing-panel">
+            <span className="closing-sparkle"><Sparkle size={25}/></span>
+            <p className="eyebrow">FREE PILOT · SINGAPORE MOE PRIMARY MATHEMATICS</p>
+            <h2>Ready to take<br/><span>your next step?</span></h2>
+            <p>Start with a topic, learn from the feedback and build understanding one question at a time.</p>
+            <a href="/practice" className="button-primary">Create account / Sign in <span aria-hidden="true">↗</span></a>
+            <small>Sign in securely with Google through Firebase.</small>
+          </div>
+        </section>
       </main>
       <Footer/>
     </div>

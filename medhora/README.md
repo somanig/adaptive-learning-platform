@@ -2,7 +2,7 @@
 
 An adaptive learning platform designed to grow across subjects and school stages, from Primary through Secondary. The first available learning experience is Singapore Primary Mathematics practice.
 
-**Medhora is completely free.** There are no subscriptions, paywalls, trials or paid tiers — for students, parents or teachers.
+**The current MEDHORA Primary Mathematics pilot is free to use.** Broader subjects, school stages and parent/teacher experiences are not part of the available pilot.
 
 Tagline: *Every subject. Every learner. Every step forward.*
 
@@ -211,12 +211,30 @@ listed above. Do not place private credentials in any `VITE_*` variable.
 
 ## Public cover and student home
 
-The public MEDHORA cover uses a light, airy lavender-and-white visual style with responsive navigation, a subject overview, parent/guardian and educator pathways, the learning approach, adaptive-learning explanation, FAQ and clear sign-in entry point. It presents Primary and Secondary education and multiple subjects as the platform's wider direction without claiming that future learning areas are already available. Parent and educator workspaces are explicitly labelled as in development.
+The signed-out public cover follows the NovaStudy visual direction in
+`docs/design/reference/nova-study-cover.md`, adapted to MEDHORA's real product:
+porcelain and lavender aurora background, dot texture, sticky glass navigation,
+centred gradient headline, an illustrative practice preview, bento feature cards,
+three learning steps, factual curriculum numbers, a levels/pathways panel, FAQ,
+closing pilot banner and multi-column footer. It is responsive down to 390px and
+uses the existing React/CSS stack without a remote font dependency.
 
-Mathematics practice is the first available learning experience. Science, English and Secondary pathways are described as planned expansion areas. The page does not use invented testimonials, ratings or learner statistics.
+The cover describes only the available Singapore MOE Primary Mathematics pilot.
+Its factual proof points are Primary 1 to 6, Standard and Foundation pathways for
+Primary 5 and 6, 288 curriculum learning objectives, instant marking and
+step-by-step answers. The algebra question in the dashboard preview is clearly
+labelled as an example and not a learner record. There are no invented user
+counts, testimonials, ratings, universities, app-store claims, newsletter forms,
+or future-subject/workspace claims.
 
-When an authenticated student opens the home page, it shows that student's signed-in identity and a responsive dashboard following the reference hierarchy: account header, level/subject entry points, four learning snapshot cards, next practice step, topic overview, recent activity, practice guidance, weekly activity, worked-example entry point, learning principle and free-learning statement. Snapshot, topic, activity and weekly sections clearly say when personal data is not connected; no learner name, score, streak, percentage, completed day or activity is fabricated. Level selection and Mathematics practice continue through the existing practice route.
+The primary **Create account / Sign in** actions link to the existing
+`/practice` flow, which uses the existing Firebase Google sign-in. This cover
+change does not alter authentication logic. The navigation, FAQ accordion,
+all section links and account links are functional. The signed-in student home
+and practice route are preserved.
 
-Important data limitation: the current Medhora Worker exposes authenticated practice question and answer endpoints, but no read endpoint for a student's saved attempts or learning summary. TASK-004 is front-end-only and explicitly prohibits Worker/API changes. Therefore the dashboard cannot yet populate real progress for any signed-in student. The UI keeps those sections honest until a separately assigned backend task provides a user-scoped summary endpoint. It does not query Turso from the browser or introduce another database.
-
-The public cover includes parent/guardian and educator pathways, both clearly labelled as in development. The cover and home are implemented in `src/pages/LandingPage.tsx`, with responsive styles in `src/styles/global.css`.
+The authenticated student home still shows its existing honest unavailable
+states where no personal learning summary is connected. No learner progress is
+fabricated. The cover preview is explicitly illustrative. The public cover and
+student home live in `src/pages/LandingPage.tsx`; the responsive cover styles
+are in `src/styles/global.css`.
