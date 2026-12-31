@@ -101,7 +101,7 @@ export async function getEnabledRole(db: Db, uid: string): Promise<string | null
 }
 
 export async function getStudentSummary(db: Db, uid: string) {
-  const [counts, recent, topics, activity] = await Promise.all([
+  const [counts, recent, topics, activity, activityDates] = await Promise.all([
     db.execute({ sql: `SELECT COUNT(*) AS attempts,
       SUM(CASE WHEN outcome = 'correct' THEN 1 ELSE 0 END) AS correct,
       SUM(CASE WHEN outcome = 'incorrect' THEN 1 ELSE 0 END) AS incorrect,
