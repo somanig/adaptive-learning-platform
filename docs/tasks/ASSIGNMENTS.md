@@ -12,8 +12,8 @@ Roles: Freebuff, pilot lead, second coder. gpt1 is out of the project. No task g
 
 ### Freebuff
 1. TASK-013 learning engine port: done, merged.
-2. TASK-019 admin module: running. Branch `agent/freebuff/task-019-admin-module`.
-3. TASK-041 backup before every migration and deploy guard.
+2. TASK-019 admin module: done, merged.
+3. TASK-041 backup before every migration and deploy guard: running.
 4. TASK-042 flag rollout plan and kill switches.
 These four need no other task.
 
