@@ -60,6 +60,11 @@ describe('MEDHORA onboarding and topic picker', () => {
         },
       }))
       .mockResolvedValueOnce(response({
+        attempts: 0, correct: 0, incorrect: 0, topicsPractised: 0,
+        activityDaysLast7: 0, activityDatesLast7: [], lastActive: null,
+        recentAttempts: [], accuracyByTopic: [],
+      }))
+      .mockResolvedValueOnce(response({
         attemptId: 'attempt-1',
         curriculumTitle: 'Algebra',
         question: {
@@ -86,20 +91,25 @@ describe('MEDHORA onboarding and topic picker', () => {
     fireEvent.change(topicPicker, { target: { value: 'Algebra' } });
     fireEvent.click(screen.getByRole('button', { name: /start quick quiz/i }));
 
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
-    const sentUrl = String(fetchMock.mock.calls[1]?.[0]);
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
+    const sentUrl = String(fetchMock.mock.calls[2]?.[0]);
     const sentId = new URL(sentUrl, 'https://example.test').searchParams.get('curriculumId');
     expect(sentId).not.toBeNull();
     expect(exactCurriculumIds).toContain(sentId);
     expect(await screen.findByText('Solve for x: x + 3 = 8')).toBeInTheDocument();
   });
   it('renders the eight student workspaces and honest coming-soon views', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response({
-      profile: {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(response({ profile: {
         persona: 'student', fullName: 'Sample Learner', age: 11,
         primaryLevel: 6, mathsPathway: 'standard', practiseAsStudent: true,
-      },
-    })));
+      } }))
+      .mockResolvedValueOnce(response({
+        attempts: 0, correct: 0, incorrect: 0, topicsPractised: 0,
+        activityDaysLast7: 0, activityDatesLast7: [], lastActive: null,
+        recentAttempts: [], accuracyByTopic: [],
+      }));
+    vi.stubGlobal('fetch', fetchMock);
     render(<PracticePage />);
     for (const name of ['Home', 'Levels & topics', 'Practice', 'Videos', 'Chill corner', 'Stories', 'Pet shop', 'Study circle']) {
       expect(await screen.findByRole('button', { name: new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) })).toBeInTheDocument();
