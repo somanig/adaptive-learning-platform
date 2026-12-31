@@ -277,8 +277,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 html { scroll-behavior:smooth; scroll-padding-top:88px; }
 body { background:#FAF9FF; }
 .nova-landing { position:relative; isolation:isolate; overflow:clip; color:#0F172A; background:linear-gradient(180deg,#fff 0%,#FAF9FF 42%,#F4F1FF 100%); }
-.nova-landing::before { content:""; position:fixed; inset:0; z-index:-2; pointer-events:none; background-image:radial-gradient(circle,rgba(109,40,217,.11) 1px,transparent 1.2px); background-size:28px 28px; -webkit-mask-image:radial-gradient(ellipse at 50% 25%,#000 0%,transparent 72%); mask-image:radial-gradient(ellipse at 50% 25%,#000 0%,transparent 72%); }
-.nova-landing::after { content:""; position:fixed; inset:0; z-index:-3; pointer-events:none; background:radial-gradient(ellipse at 8% 4%,rgba(237,233,254,.8),transparent 35%),radial-gradient(ellipse at 96% 12%,rgba(221,214,254,.6),transparent 33%),radial-gradient(ellipse at 50% 100%,rgba(226,232,240,.45),transparent 38%); }
+ .nova-landing::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background-image:radial-gradient(circle,rgba(109,40,217,.11) 1px,transparent 1.2px); background-size:28px 28px; -webkit-mask-image:radial-gradient(ellipse at 50% 25%,#000 0%,transparent 72%); mask-image:radial-gradient(ellipse at 50% 25%,#000 0%,transparent 72%); }
+ .nova-landing::after { content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background:radial-gradient(ellipse at 8% 4%,rgba(237,233,254,.8),transparent 35%),radial-gradient(ellipse at 96% 12%,rgba(221,214,254,.6),transparent 33%),radial-gradient(ellipse at 50% 100%,rgba(226,232,240,.45),transparent 38%); }
 .aurora-blob { position:absolute; z-index:0; width:520px; height:520px; border-radius:50%; filter:blur(130px); opacity:.45; pointer-events:none; }
 .aurora-one { top:70px; left:-310px; background:#EDE9FE; animation:aurora-drift 16s ease-in-out infinite alternate; }
 .aurora-two { top:360px; right:-300px; background:#DDD6FE; animation:aurora-drift 20s ease-in-out infinite alternate-reverse; }
@@ -528,3 +528,8 @@ body { background:#FAF9FF; }
 @media(prefers-reduced-motion:reduce) {
   .nova-landing *, .nova-landing *::before, .nova-landing *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+
+.nova-landing > .nova-footer { position:relative; z-index:1; }
+.nova-landing > .aurora-blob { z-index:0; }
+
+.preview-status { padding:9px 12px; border:1px solid #D8F0E4; border-radius:10px; color:#27734F; background:#F2FBF6; font-size:9px; font-weight:800; white-space:nowrap; }
