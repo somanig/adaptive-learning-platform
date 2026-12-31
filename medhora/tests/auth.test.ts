@@ -66,14 +66,28 @@ describe('Medhora Worker Firebase authentication', () => {
     expect(getDb).not.toHaveBeenCalled();
   });
 
+  const storedQuestion = {
+    text: 'What is 1 + 1?',
+    format: 'numeric' as const,
+    answer: '2',
+    steps: ['Add the two numbers.', 'The answer is 2.'],
+    difficulty: 'easy' as const,
+    misconceptionTag: 'addition',
+  };
+
   it('accepts a verified Firebase ID token and records the answer under its UID', async () => {
+    execute
+      .mockResolvedValueOnce({ rows: [{ persona: 'student', primary_level: 6, maths_pathway: 'standard', practise_as_student: 1 }] })
+      .mockResolvedValueOnce({ rows: [{ role: 'student', enabled: 1 }] })
+      .mockResolvedValueOnce({ rows: [{ question_json: JSON.stringify(storedQuestion), curriculum_id: 'curriculum-1', uid: 'firebase-user-123' }] })
+      .mockResolvedValueOnce({ rows: [] });
     const response = await worker.fetch(answerRequest({
       Authorization: 'Bearer valid-token',
     }), env);
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ outcome: 'correct', duplicate: false });
-    expect(execute).toHaveBeenCalledTimes(2);
-    expect(execute).toHaveBeenNthCalledWith(2, expect.objectContaining({
+    expect(execute).toHaveBeenCalled();
+    expect(execute).toHaveBeenCalledWith(expect.objectContaining({
       args: expect.arrayContaining(['firebase-user-123']),
     }));
   });

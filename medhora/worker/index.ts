@@ -239,8 +239,14 @@ async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
     }
     const question = generateQuestion(curriculumRow);
     if (!question) return jsonResponse({ error: 'No question template for this topic yet.' }, 404);
+    const attemptId = crypto.randomUUID();
+    await db.execute({
+      sql: `INSERT INTO practice_questions (attempt_id, uid, curriculum_id, question_json)
+            VALUES (?, ?, ?, ?)`,
+      args: [attemptId, uid, curriculumId, JSON.stringify(question)],
+    });
     return jsonResponse({
-      attemptId: crypto.randomUUID(),
+      attemptId,
       curriculumTitle: curriculumRow.topic,
       curriculumId: curriculumRow.id,
       question,
@@ -260,16 +266,59 @@ async function handleAnswer(uid: string, request: Request, env: Env): Promise<Re
   const attemptId = body.attemptId;
   const curriculumId = body.curriculumId;
   const answer = body.answer;
-  const question = body.question as Question | undefined;
   if (typeof attemptId !== 'string' || !attemptId) return jsonResponse({ error: 'attemptId is required.' }, 400);
   if (typeof curriculumId !== 'string' || !curriculumId) return jsonResponse({ error: 'curriculumId is required.' }, 400);
   if (typeof answer !== 'string') return jsonResponse({ error: 'answer is required.' }, 400);
-  if (!question || typeof question.text !== 'string' || typeof question.answer !== 'string') {
-    return jsonResponse({ error: 'question is required.' }, 400);
-  }
   const db = getDb(env);
   if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
   try {
+    const profileResult = await db.execute({
+      sql: 'SELECT persona, primary_level, maths_pathway, practise_as_student FROM medhora_profiles WHERE uid = ?',
+      args: [uid],
+    });
+    if (!profileResult.rows.length) {
+      return jsonResponse({ error: 'Complete your MEDHORA profile before practising.' }, 409);
+    }
+    const profile = profileResult.rows[0]!;
+    if (String(profile.persona) !== 'student' && Number(profile.practise_as_student) !== 1) {
+      return jsonResponse({ error: 'Choose student practice in your profile to continue.' }, 403);
+    }
+    if (String(profile.persona) === 'student' && !(await hasActiveConsent(db, uid))) {
+      return jsonResponse({ error: 'Guardian consent is required before practising.', code: 'CONSENT_REQUIRED' }, 403);
+    }
+    const userResult = await db.execute({
+      sql: 'SELECT role, enabled FROM users WHERE uid = ?',
+      args: [uid],
+    });
+    const userRow = userResult.rows[0];
+    if (!userRow || Number(userRow.enabled) !== 1) {
+      return jsonResponse({ error: 'Account is not enabled.' }, 403);
+    }
+
+    const storedResult = await db.execute({
+      sql: 'SELECT question_json, curriculum_id, uid FROM practice_questions WHERE attempt_id = ?',
+      args: [attemptId],
+    });
+    if (!storedResult.rows.length) {
+      return jsonResponse({ error: 'Question not found for this attempt.' }, 404);
+    }
+    const storedRow = storedResult.rows[0]!;
+    if (String(storedRow.uid) !== uid) {
+      return jsonResponse({ error: 'This attempt does not belong to you.' }, 403);
+    }
+    if (String(storedRow.curriculum_id) !== curriculumId) {
+      return jsonResponse({ error: 'Curriculum does not match this attempt.' }, 400);
+    }
+    let question: Question;
+    try {
+      question = JSON.parse(String(storedRow.question_json)) as Question;
+    } catch {
+      return jsonResponse({ error: 'Stored question is unreadable.' }, 500);
+    }
+    if (!question || typeof question.text !== 'string' || typeof question.answer !== 'string') {
+      return jsonResponse({ error: 'Stored question is invalid.' }, 500);
+    }
+
     const existing = await db.execute({
       sql: 'SELECT outcome, answer_text FROM practice_attempts WHERE id = ?',
       args: [attemptId],
