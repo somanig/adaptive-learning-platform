@@ -21,7 +21,7 @@ The next internal difficulty is calibrated from the latest five scored attempts 
 - The API response contains only the existing public question projection and cursor. Internal difficulty is not sent to the browser.
 - The server refuses to advance past the current question until that learner has submitted an answer or skip for it.
 
-The small step size and minimum evidence count are intentional safeguards against treating one or two answers as a stable learner trait. A skip is not treated as a wrong answer.
+The small step size and minimum evidence count are intentional safeguards against treating one or two answers as a stable learner trait. A skip is not treated as a wrong answer. These percentage thresholds are a provisional question-selection heuristic only, not a mastery criterion or SLP state transition. They have not yet been validated with educator or pilot evidence and must be calibrated before any broader release.
 
 ## Boundaries and next work
 
