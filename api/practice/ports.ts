@@ -1,4 +1,5 @@
 import type { EvaluatorSpec } from './evaluatorTypes';
+import type { MathEvaluationOutcome } from './mathEvaluator';
 
 export type SessionKind = 'practice' | 'check' | 'diagnostic';
 
@@ -21,6 +22,7 @@ export type CheckableQuestion = {
 };
 export interface AnswerChecker {
   check(question: CheckableQuestion, response: string): boolean;
+  evaluate?(question: CheckableQuestion, response: string, skipped?: boolean): MathEvaluationOutcome;
 }
 export interface PracticeStore {
   createSession(session: PracticeSession): Promise<void>;
