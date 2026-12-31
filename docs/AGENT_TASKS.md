@@ -60,7 +60,6 @@ Done by Freebuff in PR #202 on branch `agent/freebuff/task-011-rules` (head 6650
 - Branch: `agent/cl1/task-012-public-safety` from main
 - Status: open
 - Note: Gopal dropped two parts on 2026-12-31. Answer files stay in the repo, and the GitHub settings stay as they are: secret scanning and push protection stay off. No key was ever committed, so the tokens stay the same.
-- Runs in parallel with TASK-010: TASK-010 changes only `medhora/`, and this task changes the PDFs, the CI check and root files. Do not change any file under `medhora/`.
 - Objective: the repo stays public, but nothing new that is sensitive can be added, and the current files have no PDFs or answer files. Carries out architecture section 10 and safety rules S4, S8 to S10.
 - Scope:
   1. Remove `public/assets/aistudio/*.pdf` from the current files. Gopal keeps his own copy outside GitHub.
@@ -76,14 +75,14 @@ Done by Freebuff in PR #202 on branch `agent/freebuff/task-011-rules` (head 6650
 - Agent: chatgpt (gpt1)
 - Lane: 6, Medhora
 - Branch: `feat/medhora-practice-option-cards` (existing branch, existing PR #198)
-- Status: open
+- Status: done
 - Objective: the MEDHORA practice option cards offer three modes only: **Quick practice** (3 mixed questions), **Quiz** (10 questions with a score) and **Step by step** (working shown after every answer). Questions load by themselves after each answer, as they already do.
 - Scope: `medhora/` only. Remove the **Challenge** and **Timed drill** modes, the countdown timer code, their styles and their tests. Remove the `stepsWhen: 'end'` path if nothing else uses it. Keep the auto-loaded next question, the feedback, the end-of-session summary, **Practise again** and **Choose another option**. Don't change the Worker, the endpoints, sign-in, the landing page or the admin page. Fill in `docs/gpt1/REPORT.md` in this branch for TASK-010, with PR #198.
 - Done when: only the three modes show, no countdown or timer code is left, the tests cover the three modes, auto-next and the summary, the report is filled in, and the checks pass.
 - Checks: `npm run verify` inside `medhora/`, plus the CI gate green on the newest commit of PR #198.
 
 #### Agent report
-(empty)
+Done by gpt1 on the existing branch `feat/medhora-practice-option-cards` in PR #198 (head dccb155). The practice chooser now offers three modes only: Quick practice (3 questions), Quiz (10 questions with a score) and Step by step (working after every answer). Challenge and Timed drill, the countdown timer code and the end-only working path are removed. Freebuff ran `npm run verify` in `medhora/`: lint, typecheck, 52 tests in 7 files and the production build all passed. CI gate green. Merged as 2fadc68.
 
 ### TASK-009 - Points and daily streak from real practice
 - Agent: chatgpt
