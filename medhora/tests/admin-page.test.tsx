@@ -54,7 +54,7 @@ describe('MEDHORA administrator workspace', () => {
     render(<AdminPage />);
     expect(await screen.findByRole('heading', { name: 'Administrator dashboard' })).toBeInTheDocument();
     expect(await screen.findByText('25')).toBeInTheDocument();
-    expect(await screen.findByText('288')).toBeInTheDocument();
+    expect(await screen.findByText('18 / 288')).toBeInTheDocument();
     fireEvent.click(await screen.findByRole('button', { name: /Sample Learner/i }));
     expect(await screen.findByRole('heading', { name: 'Sample Learner' })).toBeInTheDocument();
     expect((await screen.findAllByText('Fractions')).length).toBeGreaterThan(0);
