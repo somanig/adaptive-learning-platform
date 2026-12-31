@@ -708,46 +708,41 @@ export function generateQuestion(row: CurriculumRow): Question | null {
 
   // Number and Algebra
   if (strand === 'Number and Algebra') {
-    if (topic.includes('addition and subtraction') && !topic.includes('fraction') && !topic.includes('decimal') && !topic.includes('money')) {
-      // whole numbers
-      if (row.level <= 4 || row.pathway) return wholeAddSub(row);
+    if (topic === 'algebra') return algebraSolve(row);
+    if (topic === 'money') return money(row);
+
+    if (topic.includes('four operations')) {
+      if (sub.includes('decimal')) {
+        return Math.random() < 0.5 ? decimalsAddSub(row) : decimalsTimes10(row);
+      }
+      if (sub.includes('fraction')) {
+        return row.level >= 5 ? mixedNumbers(row) : fractionsAddLike(row);
+      }
+      return Math.random() < 0.5 ? wholeAddSub(row) : wholeMulDiv(row);
     }
-    if (topic.includes('multiplication and division') && !topic.includes('decimal') && !topic.includes('fraction')) {
+
+    if (topic.includes('addition and subtraction')) {
+      if (sub.includes('decimal')) return decimalsAddSub(row);
+      if (sub.includes('fraction')) return fractionsAddLike(row);
+      return wholeAddSub(row);
+    }
+    if (topic.includes('multiplication and division')) {
+      if (sub.includes('decimal')) return decimalsTimes10(row);
+      if (sub.includes('fraction')) return fractionOfSet(row);
       return wholeMulDiv(row);
     }
-    if (topic === 'money') return money(row);
     if (topic.includes('fraction of a whole')) return fractionsAddLike(row);
     if (topic.includes('fraction of a set')) return fractionOfSet(row);
     if (topic.includes('mixed numbers')) return mixedNumbers(row);
     if (topic.includes('equivalent fractions')) return fractionsAddLike(row);
-    if (topic.includes('addition and subtraction') && topic.includes('fraction')) return fractionsAddLike(row);
     if (topic.includes('decimals up to')) return decimalsFractionConvert(row);
-    if (sub.includes('decimal') && topic.includes('addition and subtraction')) return decimalsAddSub(row);
-    if (sub.includes('decimal') && topic.includes('multiplication and division')) return decimalsTimes10(row);
-    if (topic.includes('four operations') && topic.includes('decimal')) {
-      if (Math.random() < 0.5) return decimalsAddSub(row);
-      return decimalsTimes10(row);
-    }
-    if (topic.includes('four operations') && topic.includes('fraction')) {
-      if (row.level >= 5) return mixedNumbers(row);
-      return fractionsAddLike(row);
-    }
     if (topic.includes('percentage')) return percentageOf(row);
     if (topic.includes('rate')) return rateSpeed(row);
     if (topic.includes('ratio')) return ratioDivide(row);
-    if (topic === 'algebra') {
-      if (Math.random() < 0.5) return algebraSolve(row);
-      return algebraMultiply(row);
-    }
     if (topic.includes('numbers up to') && !topic.includes('fraction')) {
-      if (Math.random() < 0.5) return wholeAddSub(row);
-      return wholeMulDiv(row);
+      return Math.random() < 0.5 ? wholeAddSub(row) : wholeMulDiv(row);
     }
     if (topic.includes('factors and multiples')) return factorsMultiples(row);
-    if (topic.includes('four operations') && !topic.includes('fraction') && !topic.includes('decimal')) {
-      if (Math.random() < 0.5) return wholeAddSub(row);
-      return wholeMulDiv(row);
-    }
     if (topic.includes('fraction and division')) return fractionOfSet(row);
     if (topic.includes('concepts of fractions')) return fractionsAddLike(row);
   }
