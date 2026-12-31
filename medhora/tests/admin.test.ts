@@ -137,7 +137,7 @@ describe('MEDHORA learning summaries and administrator access', () => {
     execute
       .mockResolvedValueOnce({ rows: [{ role: 'admin', enabled: 1 }] })
       .mockResolvedValueOnce({ rows: [{ uid: 'learner-1' }] })
-      .mockResolvedValueOnce({ rows: [], rowsAffected: 1 });
+      .mockResolvedValueOnce({ rows: [] });
     const response = await worker.fetch(request('/api/admin/students/learner-1/profile', 'PATCH', {
       level: 5, pathway: 'foundation',
     }, 'admin-token'), env);
