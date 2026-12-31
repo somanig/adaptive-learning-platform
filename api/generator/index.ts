@@ -3,6 +3,7 @@ export * from './ports';
 export * from './random';
 export * from './validation';
 export * from './flags';
+export * from './sharedFlags';
 export * from './contentAdapter';
 export * from './service';
 export { numberAlgebraTemplate } from './templates/numberAlgebra';
