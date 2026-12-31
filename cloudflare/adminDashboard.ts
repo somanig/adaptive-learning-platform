@@ -1,5 +1,5 @@
 import type { Database as D1Database } from './database';
-import { listTopicReleaseGates } from './reviewRelease';
+import { getReviewQueue, listTopicReleaseGates } from './reviewRelease';
 
 export const ADMIN_ROLES = ['student', 'guardian', 'reviewer', 'admin'] as const;
 export type AdminRole = typeof ADMIN_ROLES[number];
@@ -50,6 +50,43 @@ export interface AdminOverview {
   };
   releaseGates: AdminReleaseGate[];
   audit: AdminAuditEntry[];
+}
+
+export type AdminQuestionStatus = 'waiting' | 'approved' | 'changed' | 'rejected';
+
+export interface AdminQuestionItem {
+  id: string;
+  ordinal: number;
+  text: string;
+  status: AdminQuestionStatus;
+  contentHash: string;
+  reviewPass: number;
+  checksPassed: boolean;
+  changedAfterApproval: boolean;
+  signoff: {
+    decision: string;
+    comment: string;
+    reviewerUid: string;
+    createdAt: string;
+    reviewPass: number;
+  } | null;
+}
+
+export interface AdminQuestionTopic {
+  id: string;
+  title: string;
+  pathway: string;
+  released: boolean;
+  canRelease: boolean;
+  reasons: string[];
+  pendingChange: boolean;
+  questions: AdminQuestionItem[];
+}
+
+export interface AdminQuestions {
+  topics: AdminQuestionTopic[];
+  waitingCount: number;
+  totalCount: number;
 }
 
 export interface AdminUserUpdate {
@@ -228,6 +265,71 @@ export async function listAdminUsers(db: D1Database): Promise<AdminUserRow[]> {
     email: row.email,
     enrollmentStatus: row.enrollment_status,
   }));
+}
+
+/**
+ * List questions for the Approve questions tab. It reuses the review queue,
+ * content hash and gate checks used by the review and release panel.
+ */
+export async function getAdminQuestions(db: D1Database): Promise<AdminQuestions> {
+  const [topics, signedRows] = await Promise.all([
+    listTopicReleaseGates(db),
+    db.prepare(`SELECT DISTINCT question_id FROM question_signoffs`).all<{ question_id: string }>(),
+  ]);
+  const everSigned = new Set(signedRows.results.map((row) => row.question_id));
+  const result: AdminQuestionTopic[] = [];
+  let waitingCount = 0;
+  let totalCount = 0;
+  for (const topic of topics) {
+    const queue = await getReviewQueue(db, topic.id);
+    if (!queue) continue;
+    let pendingChange = false;
+    const questions: AdminQuestionItem[] = queue.questions.map((question) => {
+      const signoff = question.signoff;
+      const currentHash = Boolean(signoff && signoff.content_hash === question.contentHash);
+      let status: AdminQuestionStatus;
+      if (signoff && currentHash && signoff.decision === 'approved') status = 'approved';
+      else if (signoff && currentHash && signoff.decision === 'rejected') status = 'rejected';
+      else if (signoff || everSigned.has(question.id)) status = 'changed';
+      else status = 'waiting';
+      // A prior sign-off exists but the current review pass has no matching sign-off.
+      const changedAfterApproval = status === 'changed'
+        && (Boolean(signoff) && !currentHash || !signoff);
+      if (changedAfterApproval) pendingChange = true;
+      if (status !== 'approved') waitingCount += 1;
+      totalCount += 1;
+      return {
+        id: question.id,
+        ordinal: question.ordinal,
+        text: question.text,
+        status,
+        contentHash: question.contentHash,
+        reviewPass: question.reviewPass,
+        checksPassed: question.checks.every((check) => check.passed),
+        changedAfterApproval,
+        signoff: signoff
+          ? {
+              decision: signoff.decision,
+              comment: signoff.comment,
+              reviewerUid: signoff.reviewer_uid,
+              createdAt: signoff.created_at,
+              reviewPass: signoff.review_pass,
+            }
+          : null,
+      };
+    });
+    result.push({
+      id: topic.id,
+      title: topic.title,
+      pathway: topic.pathway,
+      released: topic.released,
+      canRelease: queue.gate.canRelease,
+      reasons: queue.gate.reasons,
+      pendingChange,
+      questions,
+    });
+  }
+  return { topics: result, waitingCount, totalCount };
 }
 
 /**
