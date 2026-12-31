@@ -906,9 +906,9 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen flex flex-col bg-[#FFFCF6] text-[#182230]">
+      <div className="min-h-screen flex flex-col bg-[#FBFAFF] text-[#211A35]">
         {/* Clean 3-Zone Top Bar: Brand — 4 Workspace Links — 1 Auth Action */}
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md shadow-[0_1px_0_0_#EAE4D8]">
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md shadow-[0_1px_0_0_#E8E2F2]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-8">
             <button
               type="button"
@@ -919,8 +919,13 @@ export default function App() {
               className="inline-flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer rounded-xl py-1 pr-2 hover:opacity-90 transition-opacity"
             >
               <BrandLogo size="md" />
-              <span className="text-[15px] sm:text-base font-bold font-display tracking-tight text-[#182230]">
-                MAKING WORKING APPS
+              <span className="flex flex-col text-left leading-tight">
+                <span className="text-[15px] sm:text-base font-bold font-display tracking-[0.08em] text-[#38266F]">
+                  MEDHORA
+                </span>
+                <span className="hidden sm:block text-[10px] font-medium tracking-[0.04em] text-[#756B91]">
+                  Learn Smarter. Grow Further.
+                </span>
               </span>
             </button>
 
@@ -997,7 +1002,7 @@ export default function App() {
             className="h-[3px] w-full"
             style={{
               background:
-                'linear-gradient(90deg, #55B9F5 0%, #40CDB5 25%, #FFD45C 50%, #FF887D 75%, #A995F5 100%)',
+                'linear-gradient(90deg, #7056D8 0%, #927CE8 45%, #C9BDF8 100%)',
             }}
             aria-hidden="true"
           />
@@ -1005,7 +1010,7 @@ export default function App() {
           {mobileMenuOpen && (
             <nav
               aria-label="Mobile workspace selector"
-              className="md:hidden no-scrollbar flex items-center gap-2 overflow-x-auto bg-[#FFFCF6] border-b border-[#EAE4D8] px-4 py-2.5"
+              className="md:hidden no-scrollbar flex items-center gap-2 overflow-x-auto bg-[#FBFAFF] border-b border-[#E8E2F2] px-4 py-2.5"
             >
               {PERSONA_NAV.map((item) => {
                 const Icon = item.icon;
@@ -1129,7 +1134,7 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#4B5B70]">
             <div className="inline-flex items-center gap-2.5">
               <BrandLogo size="sm" />
-              <span className="font-semibold text-[#182230]">MAKING WORKING APPS</span>
+              <span className="font-semibold text-[#182230]">MEDHORA</span>
               <span aria-hidden="true" className="text-[#94A3B8]">·</span>
               <span>Singapore Primary Mathematics (P1–P6 Core, Standard &amp; Foundation)</span>
             </div>
