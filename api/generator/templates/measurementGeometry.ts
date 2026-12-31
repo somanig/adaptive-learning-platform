@@ -8,8 +8,8 @@ export const measurementGeometryTemplate: GeneratorTemplate = {
   approved: true,
   generate(seed, objectiveId) {
     assertValidSeed(seed);
-    const length = seededInteger(seed + 31, 5, 30);
-    const width = seededInteger(seed + 47, 3, 20);
+    const length = seededInteger(seed + 31, 2, 12);
+    const width = seededInteger(seed + 47, 2, 12);
     const parameters = { length, width };
     return {
       id: `gen-${objectiveId}-measurement-geometry-${seed}`,
@@ -17,7 +17,7 @@ export const measurementGeometryTemplate: GeneratorTemplate = {
       templateId: this.id,
       templateVersion: this.version,
       strand: this.strand,
-      prompt: `A rectangle is ${length} cm long and ${width} cm wide. What is its perimeter in cm?`,
+      prompt: `A rectangle has length ${length} cm and width ${width} cm. What is its perimeter in cm?`,
       answer: this.computeAnswer(parameters),
       seed,
       parameters,
