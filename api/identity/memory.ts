@@ -1,5 +1,9 @@
 import type { GuardianLink, IdentityProfile, IdentityStore } from './ports';
 
+function copyLink(link: GuardianLink): GuardianLink {
+  return { ...link, consents: link.consents?.map((consent) => ({ ...consent })) };
+}
+
 export class MemoryIdentityStore implements IdentityStore {
   private readonly profiles = new Map<string, IdentityProfile>();
   private readonly linksByChild = new Map<string, GuardianLink>();
@@ -7,7 +11,7 @@ export class MemoryIdentityStore implements IdentityStore {
 
   constructor(seed: { profiles?: readonly IdentityProfile[]; links?: readonly GuardianLink[] } = {}) {
     for (const profile of seed.profiles ?? []) this.profiles.set(profile.id, { ...profile });
-    for (const link of seed.links ?? []) this.linksByChild.set(link.childId, { ...link });
+    for (const link of seed.links ?? []) this.linksByChild.set(link.childId, copyLink(link));
   }
 
   async getProfileById(id: string): Promise<IdentityProfile | null> {
@@ -19,7 +23,7 @@ export class MemoryIdentityStore implements IdentityStore {
   async getGuardianLinkByChildId(childId: string): Promise<GuardianLink | null> {
     this.reads.push({ kind: 'guardian-link', id: childId });
     const link = this.linksByChild.get(childId);
-    return link ? { ...link } : null;
+    return link ? copyLink(link) : null;
   }
 
   putProfile(profile: IdentityProfile): void {
@@ -27,6 +31,6 @@ export class MemoryIdentityStore implements IdentityStore {
   }
 
   putGuardianLink(link: GuardianLink): void {
-    this.linksByChild.set(link.childId, { ...link });
+    this.linksByChild.set(link.childId, copyLink(link));
   }
 }

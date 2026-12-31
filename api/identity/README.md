@@ -1,34 +1,48 @@
 # Identity module
 
-This module owns server-side session verification, profile lookup, role guards and
-caller-scoped profile access for the unified API. Its only supported roles are
-`student`, `guardian` and `admin`; unknown roles fail closed. It does not store
-passwords or Firebase credentials.
+The identity module owns server-side authentication and authorization decisions used by the modular API. It is plain TypeScript and has no Firestore, Firebase Admin SDK or Gemini dependency. The production adapter verifies Firebase ID tokens and supplies normalized claims through the TokenVerifier port.
+
+## Module responsibilities
+
+- Extract and validate a Bearer JWT from the Authorization header.
+- Verify Firebase ID-token signature and required claims through an injected verifier.
+- Distinguish invalid credentials (401) from an unavailable verifier (503).
+- Resolve the caller's enabled role from server-side profile state.
+- Enforce only student, guardian and admin. Unknown values, including legacy parent and reviewer, are refused.
+- Limit students to their own profile.
+- Limit guardians to student profiles with an active link owned by that guardian.
+- Check guardian consent ownership, active status, withdrawal and purpose scope.
+- Check admin access from the stored role only; browser-supplied role or UID headers are ignored.
+- Return generic no-store request errors without exposing verifier or other-user details.
 
 ## Ports
 
-- `IdentityStore.getProfileById(id)` reads one profile by its stable id.
-- `IdentityStore.getGuardianLinkByChildId(childId)` reads the guardian link
-  associated with a child id. Callers must still compare the returned guardian id
-  with the authenticated caller and require an active link.
-- `TokenVerifier.verify(token)` validates a bearer token outside this module and
-  returns normalized subject, issue/expiry/auth times and email-verification state.
-  A production adapter must validate the signature, issuer, audience, revocation,
-  and Firebase claims before returning these claims.
+### IdentityStore
 
-## Access rules
+IdentityStore.getProfileById(id) reads a profile by stable id. An adapter backed by the unified users table should map firebase_uid to this id and return enabled: false for disabled accounts. Unknown or disabled accounts fail closed.
 
-Students may read only their own profile. Guardians may read only student profiles
-with an active link whose guardian id matches the authenticated caller. Admin
-authorization is role-only. Browser-supplied roles and user ids are never trusted.
-All errors returned by request guards use generic messages and no-store responses.
+IdentityStore.getGuardianLinkByChildId(childId) reads only the guardian link associated with a child id. The adapter may join the existing consents table and include matching guardian-owned consent rows on the returned link. Callers must still compare guardianId to the authenticated caller and require an active link.
+
+### TokenVerifier
+
+TokenVerifier.verify(token) validates the token outside the request guard and returns the verified subject, issue time, expiry, authentication time and email-verification state. FirebaseTokenVerifier is the included JOSE adapter: it validates RS256, Firebase signing-key id, issuer, audience, required claims, verified email and time bounds. Signing-key fetch failures become a safe verifier-unavailable result.
+
+## Role and guardian rules
+
+| Caller | Permitted access |
+|---|---|
+| Student | Own profile only |
+| Guardian | Student profiles linked to that guardian by an active link |
+| Admin | Profile access by stored admin role; no guardian link required |
+
+Consent is a separate decision from link ownership. A practice grant is active only when it belongs to the same guardian as the active link, has not been withdrawn, and has practice or all scope. Analytics-only consent does not authorize practice.
 
 ## Tests
 
-Run the isolated suite with:
+Run the module tests with:
 
 ```sh
 npm run test:identity
 ```
 
-The module uses plain TypeScript and has no Firestore, Firebase SDK or Gemini imports.
+The root test:unit command chains this suite after the existing shared and practice module suites. The CI workflow also runs test:identity explicitly in its risky-change tier.

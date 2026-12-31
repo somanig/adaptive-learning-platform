@@ -1,4 +1,5 @@
 import type { IdentityStore, TokenVerifier } from './ports';
+import { getGuardianChildLink } from './guardianAccess';
 import { lookupOwnProfile, lookupProfileForCaller } from './profileLookup';
 import { requireRole } from './roleGuard';
 import { readSession } from './sessionRead';
@@ -11,8 +12,19 @@ export type GuardResult =
 function jsonError(status: number, code: string, message: string): Response {
   return Response.json({ error: { code, message } }, {
     status,
-    headers: { 'Cache-Control': 'no-store', 'Content-Type': 'application/json' },
+    headers: {
+      'Cache-Control': 'no-store',
+      'Content-Type': 'application/json',
+      'X-Content-Type-Options': 'nosniff',
+    },
   });
+}
+
+function sessionFailure(status: number, code: string): GuardResult {
+  const message = status === 503
+    ? 'Sign-in verification is temporarily unavailable.'
+    : 'A valid sign-in is required.';
+  return { ok: false, response: jsonError(status, code.toUpperCase(), message) };
 }
 
 export async function guardRequest(
@@ -20,9 +32,10 @@ export async function guardRequest(
   verifier: TokenVerifier,
   store: IdentityStore,
   allowedRoles: readonly ('student' | 'guardian' | 'admin')[],
+  nowSeconds = Math.floor(Date.now() / 1000),
 ): Promise<GuardResult> {
-  const session = await readSession(request.headers.get('Authorization'), verifier);
-  if (!session.ok) return { ok: false, response: jsonError(401, session.code.toUpperCase(), 'A valid sign-in is required.') };
+  const session = await readSession(request.headers.get('Authorization'), verifier, nowSeconds);
+  if (!session.ok) return sessionFailure(session.status, session.code);
   const profile = await lookupOwnProfile(store, session.session.userId);
   if (!profile.ok) return { ok: false, response: jsonError(403, 'PROFILE_UNAVAILABLE', 'This account is not enabled.') };
   const role = requireRole(profile.profile.role, allowedRoles);
@@ -35,9 +48,10 @@ export async function guardProfileRequest(
   targetId: string,
   verifier: TokenVerifier,
   store: IdentityStore,
+  nowSeconds = Math.floor(Date.now() / 1000),
 ): Promise<GuardResult> {
-  const session = await readSession(request.headers.get('Authorization'), verifier);
-  if (!session.ok) return { ok: false, response: jsonError(401, 'UNAUTHENTICATED', 'A valid sign-in is required.') };
+  const session = await readSession(request.headers.get('Authorization'), verifier, nowSeconds);
+  if (!session.ok) return sessionFailure(session.status, session.code);
   const caller = await lookupOwnProfile(store, session.session.userId);
   if (!caller.ok || (caller.profile.role !== 'student' && caller.profile.role !== 'guardian' && caller.profile.role !== 'admin')) {
     return { ok: false, response: jsonError(403, 'FORBIDDEN', 'You do not have permission to access this profile.') };
@@ -48,4 +62,29 @@ export async function guardProfileRequest(
     return { ok: false, response: jsonError(status, 'FORBIDDEN', 'You do not have permission to access this profile.') };
   }
   return { ok: true, identity: { userId: session.session.userId, role: caller.profile.role } };
+}
+
+export async function guardGuardianChildRequest(
+  request: Request,
+  childId: string,
+  verifier: TokenVerifier,
+  store: IdentityStore,
+  nowSeconds = Math.floor(Date.now() / 1000),
+): Promise<GuardResult> {
+  const guarded = await guardRequest(request, verifier, store, ['guardian'], nowSeconds);
+  if (!guarded.ok) return guarded;
+  const access = await getGuardianChildLink(store, guarded.identity.userId, childId);
+  if (!access.ok) {
+    return { ok: false, response: jsonError(403, 'FORBIDDEN', 'You do not have permission to access this child.') };
+  }
+  return guarded;
+}
+
+export async function guardAdminRequest(
+  request: Request,
+  verifier: TokenVerifier,
+  store: IdentityStore,
+  nowSeconds = Math.floor(Date.now() / 1000),
+): Promise<GuardResult> {
+  return guardRequest(request, verifier, store, ['admin'], nowSeconds);
 }

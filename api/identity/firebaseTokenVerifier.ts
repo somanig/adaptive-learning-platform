@@ -1,5 +1,6 @@
 import { decodeProtectedHeader, importX509, jwtVerify } from 'jose';
 import type { TokenVerifier, VerifiedToken } from './ports';
+import { TokenVerifierUnavailableError } from './sessionRead';
 
 type CertificateSet = { keys: Record<string, string>; expiresAt: number };
 type Fetcher = typeof fetch;
@@ -20,15 +21,23 @@ export class FirebaseTokenVerifier implements TokenVerifier {
 
   async verify(token: string): Promise<VerifiedToken> {
     const header = decodeProtectedHeader(token);
-    if (header.alg !== 'RS256' || typeof header.kid !== 'string') throw new Error('Invalid token header.');
+    if (header.alg !== 'RS256' || typeof header.kid !== 'string' || !header.kid) {
+      throw new Error('Invalid token header.');
+    }
     const now = this.clock();
     if (!this.certificates || this.certificates.expiresAt <= now ||
         (!this.certificates.keys[header.kid] && now - this.lastRefresh > 60_000)) {
       this.refreshPromise ??= this.refresh().finally(() => { this.refreshPromise = undefined; });
-      await this.refreshPromise;
+      try {
+        await this.refreshPromise;
+      } catch {
+        throw new TokenVerifierUnavailableError();
+      }
     }
     const certificate = this.certificates?.keys[header.kid];
-    if (!certificate) throw new Error('Unknown signing key.');
+    if (typeof certificate !== 'string' || !certificate.includes('BEGIN CERTIFICATE')) {
+      throw new Error('Unknown signing key.');
+    }
     let key = this.imported.get(header.kid);
     if (!key) {
       key = await importX509(certificate, 'RS256');
@@ -64,7 +73,7 @@ export class FirebaseTokenVerifier implements TokenVerifier {
     if (!response.ok) throw new Error('Firebase signing keys unavailable.');
     const keys: unknown = await response.json();
     if (!keys || typeof keys !== 'object' || Array.isArray(keys)) throw new Error('Invalid signing key response.');
-    const maxAge = Number(response.headers.get('Cache-Control')?.match(/max-age=(\d+)/)?.[1] ?? 300);
+    const maxAge = Number(response.headers.get('Cache-Control')?.match(/max-age=(\\d+)/)?.[1] ?? 300);
     const seconds = Number.isFinite(maxAge) ? Math.max(30, Math.min(maxAge, 86_400)) : 300;
     this.certificates = { keys: keys as Record<string, string>, expiresAt: this.clock() + seconds * 1000 };
     this.lastRefresh = this.clock();

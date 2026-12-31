@@ -2,5 +2,8 @@ export * from './ports';
 export * from './memory';
 export * from './profileLookup';
 export * from './roleGuard';
+export * from './roleResolution';
 export * from './sessionRead';
+export * from './guardianAccess';
 export * from './requestGuard';
+export * from './firebaseTokenVerifier';

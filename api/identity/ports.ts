@@ -1,4 +1,5 @@
 export type IdentityRole = 'student' | 'guardian' | 'admin';
+export type GuardianConsentScope = 'practice' | 'analytics' | 'all';
 
 export interface IdentityProfile {
   id: string;
@@ -7,15 +8,27 @@ export interface IdentityProfile {
   createdAt?: string;
 }
 
+export interface GuardianConsent {
+  guardianId: string;
+  scope: GuardianConsentScope;
+  grantedAt: string;
+  withdrawnAt: string | null;
+}
+
 export interface GuardianLink {
   guardianId: string;
   childId: string;
   linkedAt: string;
-  active: boolean;
+  status?: 'pending' | 'active' | 'revoked';
+  /** Legacy adapter compatibility; new adapters should supply status. */
+  active?: boolean;
+  /** Joined consent records, scoped to this guardian and child. */
+  consents?: readonly GuardianConsent[];
 }
 
 export interface IdentityStore {
   getProfileById(id: string): Promise<IdentityProfile | null>;
+  /** Must return only the link for childId; callers verify guardian ownership. */
   getGuardianLinkByChildId(childId: string): Promise<GuardianLink | null>;
 }
 
