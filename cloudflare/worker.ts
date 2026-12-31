@@ -4,7 +4,7 @@ import type { EvaluatorSpec } from '../src/types/domain';
 import { evaluateTopicReleaseGate, getReviewQueue, listTopicReleaseGates, releaseTopics, saveQuestionSignoff, signOffPassingQuestions, withdrawTopics } from './reviewRelease';
 import { databaseFromEnv, type Database } from './database';
 import { chooseAdaptiveDifficulty } from './adaptiveSelection';
-import { getAdminOverview, listAdminUsers, updateAdminUser } from './adminDashboard';
+import { getAdminOverview, getAdminQuestions, listAdminUsers, updateAdminUser } from './adminDashboard';
 export interface RateLimitBinding { limit(options: { key: string; delta?: number }): Promise<{ success: boolean }> }
 export interface Env {
   DATABASE?: Database;
@@ -208,6 +208,10 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
       if (path === '/api/admin/users' && method === 'GET') {
         admin(user);
         return json({ users: await listAdminUsers(db) });
+      }
+      if (path === '/api/admin/questions' && method === 'GET') {
+        admin(user);
+        return json(await getAdminQuestions(db));
       }
       const adminUser = path.match(/^\/api\/admin\/users\/([A-Za-z0-9_-]+)$/);
       if (adminUser && method === 'POST') {
