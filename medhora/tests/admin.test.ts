@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getDb } from '../worker/db';
-import { createWorker, getAdminSummary, getEnabledRole, getStudentSummary } from '../worker/index';
+import { createWorker, getAdminSummary, getEnabledRole } from '../worker/index';
 
 vi.mock('../worker/db', () => ({ getDb: vi.fn() }));
 
