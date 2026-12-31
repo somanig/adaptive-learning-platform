@@ -89,15 +89,15 @@ jobs:
       - name: Set Worker secrets
         working-directory: medhora
         run: |
-          printf '%s' "$TURSO_DATABASE_URL" | npx wrangler secret put TURSO_DATABASE_URL --config wrangler.deploy.toml
-          printf '%s' "$TURSO_AUTH_TOKEN" | npx wrangler secret put TURSO_AUTH_TOKEN --config wrangler.deploy.toml
-          printf '%s' "$FIREBASE_PROJECT_ID" | npx wrangler secret put FIREBASE_PROJECT_ID --config wrangler.deploy.toml
-          printf '%s' "$FIREBASE_WEB_CONFIG" | npx wrangler secret put FIREBASE_WEB_CONFIG --config wrangler.deploy.toml
+          printf '%s' "$TURSO_DATABASE_URL" | npx --yes wrangler@4 secret put TURSO_DATABASE_URL --config wrangler.deploy.toml
+          printf '%s' "$TURSO_AUTH_TOKEN" | npx --yes wrangler@4 secret put TURSO_AUTH_TOKEN --config wrangler.deploy.toml
+          printf '%s' "$FIREBASE_PROJECT_ID" | npx --yes wrangler@4 secret put FIREBASE_PROJECT_ID --config wrangler.deploy.toml
+          printf '%s' "$FIREBASE_WEB_CONFIG" | npx --yes wrangler@4 secret put FIREBASE_WEB_CONFIG --config wrangler.deploy.toml
 
       - name: Deploy Medhora Worker with static app
         working-directory: medhora
         run: >-
-          npx wrangler deploy --config wrangler.deploy.toml
+          npx --yes wrangler@4 deploy --config wrangler.deploy.toml
           --tag "commit-${COMMIT_SHA}"
           --message "Medhora deploy of ${COMMIT_SHA} (approval: ${APPROVAL_REFERENCE}, run ${GITHUB_RUN_ID})"
 
