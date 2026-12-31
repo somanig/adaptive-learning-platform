@@ -1,3 +1,10 @@
+## 2026-12-31 - Freebuff - TASK-007 review, PR #190 merged and deployed, TASK-005 opened
+
+- TASK-007 by ChatGPT, PR #190: onboarding profile (migration 0005), GET/PUT /api/me/profile, profile-gated practice by saved level and pathway, topic picker, P6 Algebra solve-for-x fixes.
+- CI on PR head f454a2a failed one UI test: the picker rotates among a topic's rows, the test expected the first row. Freebuff fixed the test to accept any exact P6 Standard Algebra row id (commit 8c008b4). CI gate green on 8c008b4 (35 tests).
+- Merged as 2e71420. CI gate green on main. Dispatched medhora-deploy.yml run 52910395852, approved production, deploy succeeded with migration 0005. Live check: home 200, /api/me/profile 401 without sign-in, /api/health ok.
+- Board: TASK-007 set to done. TASK-005 set to open for ChatGPT on branch gpt/medhora-admin. TASK-008 stays queued behind TASK-005.
+
 ## 2026-12-31 - ChatGPT - TASK-007 onboarding and topic-aware practice
 
 - What: implemented signed-in MEDHORA profile onboarding and editing, parent/teacher coming-soon routing with optional student practice, profile-scoped topic selection and Worker enforcement, and topic-specific generator corrections for P6 Algebra, fractions/decimals, area of triangle, and graph/table topics.
