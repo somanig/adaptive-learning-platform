@@ -1,3 +1,10 @@
+## 2026-12-31 - ChatGPT - TASK-004 recheck after CI workflow merge
+
+- What: rechecked TASK-004 against the current task instructions, design brief, PR and CI state. Kept the task blocked because the student home cannot show real topic/progress/activity data without a summary endpoint, while this task explicitly prohibits Worker/API changes. Updated the task report with the current CI facts.
+- Branch / PR: `gpt/medhora-cover`, [PR #174](https://github.com/somanig/adaptive-learning-platform/pull/174), head `31a216722fb62b8c69ad31bd96a77d1146a41f52`.
+- Checks: Cloud CI run [#1619](https://github.com/somanig/adaptive-learning-platform/actions/runs/52890309209) passed Normal change checks and the required CI gate. It ran before PR #175 merged, so it did not execute the newly added Medhora package verification. The local `cd medhora && npm install && npm run verify` command could not be run because the runtime could not resolve github.com to clone the repository.
+- Open: PR #175 is now merged and adds Medhora verification to Cloud CI; it still needs to run against PR #174. PR #174 is two commits behind current main. The real-data home requirement remains incompatible with the no-Worker-change scope until an existing endpoint or revised scope is provided. No merge or deployment.
+
 ## 2026-12-31 - ChatGPT - TASK-004 verification review
 
 - What: reviewed the existing MEDHORA cover/home implementation against `docs/design/MEDHORA_LOOK.md` and the task's real-data/no-Worker-change constraints. The public cover is rebuilt; the authenticated home uses Firebase identity and a truthful empty state rather than invented learner metrics.
