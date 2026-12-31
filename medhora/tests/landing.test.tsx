@@ -9,7 +9,7 @@ describe('LandingPage', () => {
 
   it('renders the tagline', () => {
     render(<LandingPage />);
-    expect(screen.getByText(/Learn Smarter\\. Grow Further\\./)).toBeInTheDocument();
+    expect(screen.getByText(/Learn Smarter\. Grow Further\./)).toBeInTheDocument();
   });
 
   it('states that Medhora is free', () => {
