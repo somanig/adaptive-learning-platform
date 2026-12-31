@@ -1,3 +1,17 @@
+## 2026-12-31 - ChatGPT - PR #162 CI follow-up
+
+- What: isolated the synthetic browser accessibility journey from the preceding learner journey. The test server now provisions a synthetic student row for each synthetic test identity, preventing the first test's completed question from being consumed by the next test.
+- Files: `tests/browser/phase6.spec.mjs`, `scripts/serve-cloudflare-pilot-test.ts`, `docs/AGENT_STATE.md`.
+- Checks: previous exact-head Cloud CI passed typecheck, application verification, all TypeScript suites and builds; 16 of 17 browser tests passed. The accessibility journey failed because the shared synthetic learner had already consumed the only seeded question. A fresh full risky CI run is required for this fix.
+- Open: await exact-head full Cloud CI and Freebuff review; no merge or deployment.
+
+## 2026-12-31 - ChatGPT - PR #162 follow-up
+
+- What: corrected adaptive question cursor filtering so both purpose discovery and difficulty selection consider only questions with an ordinal strictly greater than the current cursor. This prevents a learner from being sent backwards to an earlier unattempted question.
+- Files: `cloudflare/worker.ts`.
+- Checks: the prior CI run passed typecheck, application verification, all TypeScript tests, frontend/server build and Cloudflare Worker build; browser smoke tests and Firestore emulator checks were still running when this follow-up was made. A fresh full Cloud CI run is required for this commit.
+- Open: await exact-head Cloud CI and Freebuff review; no merge or deployment.
+
 # Work log
 
 Add the newest entry at the top. One entry per pull request or session. Read the top entries before you start work.

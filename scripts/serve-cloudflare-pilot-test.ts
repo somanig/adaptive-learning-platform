@@ -73,6 +73,7 @@ async function syntheticVerify(token: string) {
   if (parts.length !== 3) throw new Error('Invalid synthetic token.');
   const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')) as { sub?: string; email_verified?: boolean };
   if (!payload.sub || payload.email_verified !== true) throw new Error('Invalid synthetic account.');
+  sqlite.prepare("INSERT OR IGNORE INTO users(uid,role,enabled) VALUES(?,'student',1)").run(payload.sub);
   return payload.sub;
 }
 

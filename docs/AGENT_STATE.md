@@ -1,6 +1,6 @@
 # Agent state
 
-Updated: 2026-12-31 08:35 SGT (Freebuff)
+Updated: 2026-12-31 08:50 SGT (ChatGPT)
 
 ## Live
 
@@ -24,11 +24,11 @@ Updated: 2026-12-31 08:35 SGT (Freebuff)
 
 | Lane | Area | Owner | Status | Branch |
 |---|---|---|---|---|
-| 1 | Database and backend | open | idle | |
+| 1 | Database and backend | ChatGPT | active | `gpt/medhora-adaptive-selection` |
 | 2 | Content | open | idle | |
 | 3 | Learning screens | open | idle | |
 | 4 | Review and admin screens | open | idle | |
-| 5 | Quality and delivery | open | idle | |
+| 5 | Quality and delivery | ChatGPT | active | `gpt/medhora-adaptive-selection` |
 
 ## Open decisions and blockers
 
