@@ -5,12 +5,12 @@ import { applyActionCode, ActionCodeOperation, checkActionCode, createUserWithEm
 import './style.css';
 import { verificationCodeFromLink } from './verificationLink';
 import { ReviewReleasePanel } from './ReviewReleasePanel';
+import { AdminDashboard } from './AdminDashboard';
 
 type Identity = {uid:string; role:'student'|'guardian'|'reviewer'|'admin'};
 type GuardianChild = {id:string; displayName:string; learnerUid:string|null; createdAt:string;
   consentStatus:string; consentTextVersion:string|null; consentGrantedAt:string|null};
 type Enrollment = {status:string; canBootstrap?:boolean};
-type Pending = {uid:string; email:string; created_at:string};
 type Topic = {id:string; title:string; pathway:string; digest:string; total:number; released:boolean; summary?:string;
   example?:{problem:string; steps:Array<{title:string; explanation:string}>; finalAnswer:string}};
 type Question = {questionId:string; stem:string; optionsPublic:Array<{id:string;label:string}>; hintsSafe:Record<string,string>; format:string};
@@ -33,7 +33,6 @@ function Pilot() {
   const [email,setEmail] = useState(''), [password,setPassword] = useState(''), [error,setError] = useState('');
   const [register,setRegister] = useState(false), [enrollment,setEnrollment] = useState<Enrollment|null>(null);
   const [verificationLink,setVerificationLink] = useState('');
-  const [pending,setPending] = useState<Pending[]>([]), [roles,setRoles] = useState<Record<string,'student'|'guardian'|'reviewer'>>({});
   const [topics,setTopics] = useState<Topic[]>([]), [topicId,setTopicId] = useState('');
   const [question,setQuestion] = useState<Question|null>(null), [cursor,setCursor] = useState(-1), [topicComplete,setTopicComplete] = useState(false);
   const [answer,setAnswer] = useState(''), [hint,setHint] = useState(0), [feedback,setFeedback] = useState('');
@@ -66,14 +65,10 @@ function Pilot() {
     const me=await call<Identity>(u,'me'); setIdentity(me);
     if (me.role==='guardian') { await loadChildren(u); return; }
     const list=await call<{topics:Topic[]}>(u,'topics'); setTopics(list.topics); setTopicId(list.topics[0]?.id ?? '');
-    if (me.role==='admin') await loadPending(u);
   }
   async function loadChildren(u:User) {
     const result=await call<{children:GuardianChild[];consentTextVersion:string}>(u,'guardian/children');
     setChildren(result.children); setConsentVersion(result.consentTextVersion);
-  }
-  async function loadPending(u:User) {
-    const list=await call<{requests:Pending[]}>(u,'enrollments'); setPending(list.requests);
   }
   async function verifyFromLink() {
     if (!auth || !user) return;
@@ -85,7 +80,7 @@ function Pilot() {
     await applyActionCode(auth,code);
     setVerificationLink(''); await reload(user); await user.getIdToken(true); window.location.reload();
   }
-  useEffect(() => auth ? onAuthStateChanged(auth,(u) => { setUser(u); setIdentity(null); setEnrollment(null); setPending([]); setTopics([]); setQuestion(null); setReview(null);
+  useEffect(() => auth ? onAuthStateChanged(auth,(u) => { setUser(u); setIdentity(null); setEnrollment(null); setTopics([]); setQuestion(null); setReview(null);
     setChildren([]); setGuardianMessage('');
     if (u?.emailVerified) void openAccount(u).catch((e:Error) => setError(e.message));
   }) : undefined, [auth]);
@@ -191,14 +186,10 @@ function Pilot() {
       {(enrollment.canBootstrap || enrollment.status==='not_requested') && <button disabled={busy} onClick={() => void run(async () => {
         const result=await call<Enrollment>(user,'enrollment',{}); setEnrollment(result); if (result.status==='enrolled') await openAccount(user);
       })}>{enrollment.canBootstrap ? 'Activate administrator account' : 'Request access'}</button>}</section>}
-    {user && identity?.role==='admin' && <section><h2>Account approvals</h2>
-      {!pending.length && <p>No pending requests.</p>}
-      {pending.map((p) => <div key={p.uid}><p>{p.email}</p><label>Role <select value={roles[p.uid] ?? 'student'} onChange={(e) => setRoles({...roles,[p.uid]:e.target.value as 'student'|'guardian'|'reviewer'})}>
-        <option value="student">Student</option><option value="guardian">Guardian</option><option value="reviewer">Reviewer</option></select></label>
-        <div className="row">{['approve','deny'].map((decision) => <button key={decision} disabled={busy} onClick={() => void run(async () => {
-          await call(user,'enrollments/'+p.uid,{decision,role:roles[p.uid] ?? 'student'}); await loadPending(user);
-        })}>{decision==='approve' ? 'Approve' : 'Deny'}</button>)}</div></div>)}
-      <button disabled={busy} onClick={() => void run(() => loadPending(user))}>Refresh requests</button></section>}
+    {user && identity?.role==='admin' && <AdminDashboard user={user} currentUid={identity.uid} onOpenReview={(id) => {
+      void selectTopic(id);
+      document.getElementById('review-release-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }} />}
     {user && identity?.role === 'guardian' && <section><h2>Guardian and child data</h2>
       <p className="muted">Consent text version: {consentVersion || 'current version'}. Each child profile is visible only to its linked guardian account.</p>
       {guardianMessage && <p role="status">{guardianMessage}</p>}
@@ -220,7 +211,8 @@ function Pilot() {
         </div></article>)}
     </section>}
     {user && identity && identity.role !== 'guardian' && <><p className="muted">Signed in as {identity.role === 'admin' ? 'admin (also student)' : identity.role}</p><section><label>Topic <select value={topicId} disabled={busy} onChange={(e) => void selectTopic(e.target.value)}>
-      {topics.map((t) => <option key={t.id} value={t.id}>{t.title} · {t.pathway}{identity.role==='student' ? '' : ` · ${t.released ? 'Released' : 'Not released'} · ${t.total} questions`}</option>)}</select></label>
+      {topics.map((t) => <option key={t.id} value={t.id}>{t.title} · {t.pathway}{identity.role==='student' ? '' : ` · ${t.released ? 'Released' : 'Not released'} · ${t.total} questions`}</option>)}
+      </select></label>
       {!topics.length && <p>No released topics are available.</p>}
       {topic && (identity.role === 'student' || identity.role === 'admin') && <><p>{topic.summary}</p>{topic.example && <details><summary>Worked example</summary><p>{topic.example.problem}</p>
         {topic.example.steps.map((s,i) => <p key={i}>{s.title} · {s.explanation}</p>)}<p>{topic.example.finalAnswer}</p></details>}
@@ -262,7 +254,7 @@ function Pilot() {
         await call(user,'withdraw/'+topicId,{note}); await loadReview(ordinal); setFeedback('Topic withdrawn.');
       })}>Withdraw topic</button>}</div>}
       {feedback && <p role="status">{feedback}</p>}</article>}
-    {user && (identity.role === 'reviewer' || identity.role === 'admin') && topicId && <ReviewReleasePanel user={user} topicId={topicId} role={identity.role} />}
+    {user && (identity.role === 'reviewer' || identity.role === 'admin') && topicId && <div id="review-release-panel"><ReviewReleasePanel user={user} topicId={topicId} role={identity.role} /></div>}
     </>}
   </main>;
 }
