@@ -8,14 +8,14 @@ TASK-028 - Generator templates with computed answers and kill switches
 `agent/gpt1/task-028-generator-templates` (from `main`)
 
 # STATUS
-Implemented and pushed. Draft PR #240 is open. Local execution was unavailable because this session could not resolve github.com for a repository clone. GitHub Actions CI was triggered and was still running at the time of this report; this is not yet verified as passing. Awaiting CI and Freebuff review. No merge or deployment.
+Implemented and pushed. Draft PR #240 is open. Local execution was unavailable because this session could not resolve github.com for a repository clone. GitHub Actions Cloud CI run #1930 was queued at the time of this report; this is not yet verified as passing. Awaiting CI and Freebuff review. No merge or deployment.
 
 # What I did
 - Added deterministic, seed-based P6 example templates for all three MOE strands: Number and Algebra, Measurement and Geometry, and Statistics. The templates port the existing whole multiplication/division, rectangle perimeter, and average patterns from `medhora/shared/questionGenerator.ts`.
 - Each template computes its own answer from its parameter record. The validation layer recomputes the answer and rejects mismatches, unsafe prompt terms, invalid prompt lengths, invalid seeds and answers outside the allowed numeric range.
 - Added duplicate-stem detection through the existing `ContentStore` interface.
 - Added a `ContentGeneratorStore` adapter that writes generated content into the review queue as `in_review` and records generated-item metadata in the existing generated-item store.
-- Added global and per-objective kill switches. Missing settings default to enabled; stored false settings stop generation. `SharedGeneratorFlagStore` persists flags through `SharedStore`. Both flag-writing methods require the exact `admin` role.
+- Added global and per-objective kill switches. Missing settings default to enabled; stored false settings stop generation. `SharedGeneratorFlagStore` persists flags through `SharedStore`, and `MemoryGeneratorFlagStore` supports tests. Both flag-writing methods require the exact `admin` role.
 - Added reporting that marks a generated item as flagged for review.
 - Student-facing results omit the answer and set `masteryEligible: false`, so generated practice cannot confirm mastery.
 - Added `test:generator` and chained it into `test:unit`.
@@ -30,6 +30,7 @@ Implemented and pushed. Draft PR #240 is open. Local execution was unavailable b
 | `api/generator/ports.ts` | added | Generator and flag store interfaces | 15 | `api/generator/tests/generator.test.ts` |
 | `api/generator/random.ts` | added | Deterministic seed-based integer helper | 20 | `api/generator/tests/generator.test.ts` |
 | `api/generator/service.ts` | added | Generation, flag checks, duplicate rejection and reporting | 61 | `api/generator/tests/generator.test.ts` |
+| `api/generator/sharedFlags.ts` | added | Persistent admin-only flags through SharedStore | 50 | `api/generator/tests/generator.test.ts` |
 | `api/generator/sharedFlags.ts` | added | Persistent admin-only flags through SharedStore | 50 | `api/generator/tests/generator.test.ts` |
 | `api/generator/templates/measurementGeometry.ts` | added | P6 rectangle perimeter template | 35 | `api/generator/tests/generator.test.ts` |
 | `api/generator/templates/numberAlgebra.ts` | added | P6 whole multiplication/division template | 43 | `api/generator/tests/generator.test.ts` |
