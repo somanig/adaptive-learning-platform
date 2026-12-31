@@ -12,7 +12,7 @@ describe('LandingPage', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       /Every subject\.Every learner\.Every step forward\./,
     );
-    expect(screen.getByText(/Primary through Secondary/)).toBeInTheDocument();
+    expect(screen.getByText(/A more thoughtful way to learn, built around each student.*Primary through Secondary/)).toBeInTheDocument();
   });
 
   it('introduces family and educator pathways without claiming they are live', () => {
