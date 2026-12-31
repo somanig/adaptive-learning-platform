@@ -48,11 +48,12 @@ export function applyAttempt(
       ? 'A later reviewed-bank check indicates that a revisit is due.'
       : 'The reviewed-bank check indicates that more practice may help.';
   } else if (attempt.sessionKind === 'practice' && attempt.correct) {
-    state = previous.state === 'not_assessed' ? 'developing' : previous.state;
-    reason = 'Practice adds evidence but cannot confirm mastery.';
-  } else if (attempt.sessionKind === 'practice' && generatedPracticeCount >= 3 && previous.state === 'developing') {
-    state = 'approaching';
-    reason = 'Several generated practice attempts build evidence towards mastery.';
+    state = generatedPracticeCount >= 3 && previous.state !== 'mastered'
+      ? 'approaching'
+      : previous.state === 'not_assessed' ? 'developing' : previous.state;
+    reason = generatedPracticeCount >= 3
+      ? 'Several generated practice attempts build evidence towards mastery.'
+      : 'Practice adds evidence but cannot confirm mastery.';
   }
 
   const mastery: ObjectiveMastery = {
