@@ -29,7 +29,7 @@ The existing `api/shared/` module is present on main. This identity module does 
 
 ## Files and line counts
 
-Counts below are the current committed line counts. The report's own count is included. Only `api/identity/` and the root `package.json` are changed.
+Counts below are the current committed line counts. The report's own count is included. Only `api/identity/`, root `package.json` and the permitted CI workflow are changed.
 
 | File | Lines |
 |---|---:|
@@ -49,9 +49,10 @@ Counts below are the current committed line counts. The report's own count is in
 | api/identity/tests/requestGuard.test.ts | 45 |
 | api/identity/tests/memory.test.ts | 27 |
 | api/identity/tests/requestRoleEnforcement.test.ts | 29 |
-| api/identity/REPORT.md | 85 |
+| api/identity/REPORT.md | 86 |
 | package.json | 71 |
-| **Total** | **751** |
+| .github/workflows/cloud-ci.yml | 347 |
+| **Total** | **1098** |
 
 ## Behaviour and tests
 
@@ -70,9 +71,9 @@ Counts below are the current committed line counts. The report's own count is in
 - Isolated role, profile-scope, session, request-guard and memory-store tests: authored; not yet executed locally.
 - No Firestore or Gemini imports under `api/identity/`: verified by source inspection.
 - `npm install`: not run; this workspace provides GitHub repository operations, not a local checkout/runtime.
-- `npm run test:identity`: not run locally for the same reason.
+- `npm run test:identity`: not run locally for the same reason. The risky CI tier now invokes this script explicitly; the normal tier reaches it through `test:unit`.
 - Existing unit suite and typecheck: not run locally.
-- Pull-request CI: workflow run on the current head is pending; no green result is claimed.
+- Pull-request CI: a fresh run is triggered for the latest commit; pending at report update, so no green result is claimed.
 - Migration: file added only; not executed.
 - Merge/deployment: not performed.
 
