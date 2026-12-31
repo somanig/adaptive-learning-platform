@@ -94,6 +94,98 @@ function firebaseWebConfig(env: Env): Record<string, string> | null {
   }
 }
 
+type MedhoraProfile = {
+  persona: 'student' | 'parent' | 'teacher';
+  fullName: string;
+  age: number;
+  primaryLevel: number;
+  mathsPathway: 'standard' | 'foundation' | null;
+  practiseAsStudent: boolean;
+};
+
+function profileFromRow(row: Record<string, unknown>): MedhoraProfile {
+  return {
+    persona: String(row.persona) as MedhoraProfile['persona'],
+    fullName: String(row.full_name),
+    age: Number(row.age),
+    primaryLevel: Number(row.primary_level),
+    mathsPathway: row.maths_pathway === null ? null : String(row.maths_pathway) as 'standard' | 'foundation',
+    practiseAsStudent: Number(row.practise_as_student) === 1,
+  };
+}
+
+async function handleProfile(uid: string, request: Request, env: Env): Promise<Response> {
+  const db = getDb(env);
+  if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+  try {
+    if (request.method === 'GET') {
+      const result = await db.execute({
+        sql: 'SELECT persona, full_name, age, primary_level, maths_pathway, practise_as_student FROM medhora_profiles WHERE uid = ?',
+        args: [uid],
+      });
+      return jsonResponse({ profile: result.rows.length ? profileFromRow(result.rows[0] as Record<string, unknown>) : null });
+    }
+    if (request.method !== 'PUT') return jsonResponse({ error: 'Method not allowed.' }, 405);
+    let body: Record<string, unknown>;
+    try {
+      body = await request.json() as Record<string, unknown>;
+    } catch {
+      return jsonResponse({ error: 'Invalid JSON body.' }, 400);
+    }
+    const persona = body.persona;
+    const fullName = typeof body.fullName === 'string' ? body.fullName.trim() : '';
+    const age = body.age;
+    const primaryLevel = body.primaryLevel;
+    const mathsPathway = body.mathsPathway;
+    const practiseAsStudent = body.practiseAsStudent;
+    if (!['student', 'parent', 'teacher'].includes(String(persona))) {
+      return jsonResponse({ error: 'Choose student, parent or teacher.' }, 400);
+    }
+    if (!fullName || fullName.length > 100) return jsonResponse({ error: 'Enter a name of 1 to 100 characters.' }, 400);
+    if (!Number.isInteger(age) || Number(age) < 5 || Number(age) > 120) {
+      return jsonResponse({ error: 'Age must be a whole number from 5 to 120.' }, 400);
+    }
+    if (!Number.isInteger(primaryLevel) || Number(primaryLevel) < 1 || Number(primaryLevel) > 6) {
+      return jsonResponse({ error: 'Choose a Primary level from 1 to 6.' }, 400);
+    }
+    const level = Number(primaryLevel);
+    if (level >= 5 && mathsPathway !== 'standard' && mathsPathway !== 'foundation') {
+      return jsonResponse({ error: 'Choose Standard or Foundation for Primary 5 and 6.' }, 400);
+    }
+    if (level < 5 && mathsPathway !== null) {
+      return jsonResponse({ error: 'A pathway is only used for Primary 5 and 6.' }, 400);
+    }
+    if (typeof practiseAsStudent !== 'boolean') {
+      return jsonResponse({ error: 'Choose whether to practise as a student.' }, 400);
+    }
+    const profile: MedhoraProfile = {
+      persona: persona as MedhoraProfile['persona'],
+      fullName,
+      age: Number(age),
+      primaryLevel: level,
+      mathsPathway: level >= 5 ? mathsPathway as 'standard' | 'foundation' : null,
+      practiseAsStudent: persona === 'student' || practiseAsStudent,
+    };
+    await db.execute({
+      sql: `INSERT INTO medhora_profiles
+            (uid, persona, full_name, age, primary_level, maths_pathway, practise_as_student, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
+            ON CONFLICT(uid) DO UPDATE SET
+              persona = excluded.persona,
+              full_name = excluded.full_name,
+              age = excluded.age,
+              primary_level = excluded.primary_level,
+              maths_pathway = excluded.maths_pathway,
+              practise_as_student = excluded.practise_as_student,
+              updated_at = datetime('now')`,
+      args: [uid, profile.persona, profile.fullName, profile.age, profile.primaryLevel, profile.mathsPathway, profile.practiseAsStudent ? 1 : 0],
+    });
+    return jsonResponse({ profile });
+  } finally {
+    db.close();
+  }
+}
+
 async function handleNext(env: Env, url: URL): Promise<Response> {
   const curriculumId = url.searchParams.get('curriculumId');
   if (!curriculumId) return jsonResponse({ error: 'curriculumId is required.' }, 400);
@@ -189,6 +281,14 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         return jsonResponse(firebase ? { configured: true, firebase } : { configured: false });
       }
       if (url.pathname === '/api/subjects') return jsonResponse({ subjects: [] });
+
+      const isProfile = url.pathname === '/api/me/profile' && (request.method === 'GET' || request.method === 'PUT');
+      if (isProfile) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        return handleProfile(uid, request, env);
+      }
 
       const isPractice = (url.pathname === '/api/practice/next' && request.method === 'GET') ||
         (url.pathname === '/api/practice/answer' && request.method === 'POST');
