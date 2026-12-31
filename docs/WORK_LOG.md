@@ -1,3 +1,11 @@
+## 2026-12-31 - ChatGPT - TASK-004 reopened-task recheck
+
+- What: re-read the current main task instructions and design brief, rechecked the student-home API boundary, compared the assigned branch with main, and verified the latest PR head's CI. No front-end code change could satisfy the real-data criterion without crossing the task's explicit no-Worker/API-change boundary.
+- Branch / PR: `gpt/medhora-cover`, [PR #174](https://github.com/somanig/adaptive-learning-platform/pull/174), exact head `da56239e2326f0592f32866e54589b3ff8efb3bd`.
+- Checks: Cloud CI [#1644](https://github.com/somanig/adaptive-learning-platform/actions/runs/52895896526) passed Medhora dependency install, lint, typecheck, tests and build; repository Normal change checks and required `CI gate` passed.
+- Blocker: current main Worker has no authenticated user-scoped read endpoint for saved attempts/progress/activity. The browser cannot query Turso directly, and this task prohibits Worker/API changes. Honest unavailable states remain instead of fabricated metrics.
+- Coordination: branch is 37 commits ahead and 4 behind main; PR remains open/unmerged. No rebase, merge or deployment. Turso remains the single database behind Cloudflare; Firebase is identity only; Lovable's separate Supabase project was not connected.
+
 ## 2026-12-31 - ChatGPT - TASK-004 reference-alignment follow-up
 
 - What: refined the signed-in student home to follow more of the approved reference hierarchy: account header, truthful streak/notification states, level/subject entry points, two-by-two learning snapshot, curriculum-strand tiles, recent activity, real practice prompt links, neutral weekly activity, worked-example entry point and learning-principle panel. Public parent/guardian and educator pathways remain marked as in development. Added a focused student-home test and clarified the data boundary in README.
