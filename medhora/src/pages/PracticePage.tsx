@@ -175,6 +175,7 @@ export default function PracticePage() {
       return;
     }
     let active = true;
+    setSummary(null);
     setSummaryLoading(true);
     setSummaryError('');
     medhoraRequest<StudentSummary>(user, '/api/me/summary')
