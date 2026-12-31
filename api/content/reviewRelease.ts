@@ -231,7 +231,9 @@ export async function releaseObjective(
     return { ok: false, status: result.status, error: result.error ?? result.refused[0]?.reasons.join(' ') };
   }
   const releases = await store.listReleases(objectiveId);
-  const release = [...releases].sort((left, right) => right.at.localeCompare(left.at))[0];
+  const release = [...releases].sort((left, right) =>
+    right.at.localeCompare(left.at) || right.id.localeCompare(left.id),
+  )[0];
   return release
     ? { ok: true, status: 200, release }
     : { ok: false, status: 409, error: 'Release record was not persisted.' };
