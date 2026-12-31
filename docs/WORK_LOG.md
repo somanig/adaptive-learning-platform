@@ -1,3 +1,11 @@
+## 2026-12-31 - ChatGPT - TASK-004 student home and public pathways
+
+- What: expanded the signed-in student home with a reference-inspired layout: learning snapshot, next small win, mathematics journey, recent activity, guidance, weekly learning and always-free sections. Where the backend cannot provide student summaries, the UI explicitly says the data is not connected/available; no sample scores, streaks, topic progress or activity were invented. Added parent/guardian and educator pathways to the public cover, with both workspaces clearly marked as in development. Updated README and added a public-pathway regression test.
+- Branch / PR: `gpt/medhora-cover`, [PR #174](https://github.com/somanig/adaptive-learning-platform/pull/174), exact head `9d00410ffd91cd4af4c3de4014fed537ee2006f2`.
+- Files: `medhora/src/pages/LandingPage.tsx`, `medhora/src/styles/global.css`, `medhora/tests/landing.test.tsx`, `medhora/README.md`.
+- Checks: Medhora `npm run verify` passed in Cloud CI run [#1636](https://github.com/somanig/adaptive-learning-platform/actions/runs/52895033254): lint, typecheck, all 17 tests and production build passed. Repository Normal change checks and required `CI gate` also passed on the exact head. A previous run found an ambiguous text assertion; the test was corrected to target the hero description. No tests removed or weakened.
+- Open / blocked: the current Medhora Worker exposes no student-summary/history endpoint, while TASK-004 prohibits API changes. Genuine learner progress, streaks and activity therefore cannot be shown yet. The branch is four commits behind `main`; PR #174 remains open/unmerged. No rebase, merge or deployment. Lovable's connected project is a separate Supabase-backed app and was inspected read-only only; Cloudflare inspection covered the existing P6 pilot Worker only. No separate database was created or changed.
+
 ## 2026-12-31 - ChatGPT - TASK-004 landing heading test follow-up
 
 - What: inspected Cloud CI run #1626. Lint and typecheck passed; 15 of 16 Medhora tests passed. The remaining landing-page test expected spaces between the three H1 lines, but explicit line breaks render no intervening spaces. Updated the assertion to match the actual rendered heading using a regular expression. No tests were removed or weakened.
