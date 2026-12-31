@@ -217,20 +217,20 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         const topic = validId(url.searchParams.get('topic'));
         const after = Number(url.searchParams.get('after') ?? -1);
         if (!Number.isSafeInteger(after) || after < -1) return fail(400, 'Invalid cursor.');
-        // Calibrate the next internal difficulty from recent scored evidence. Skips
-        // are deliberately excluded: a pause or skip is not evidence of inability.
-        const history = await db.prepare(`SELECT a.outcome,q.difficulty FROM attempts a
-          JOIN questions q ON q.id=a.question_id
-          WHERE a.uid=? AND a.topic_id=? AND a.outcome IN ('correct','incorrect')
-          ORDER BY a.created_at DESC,a.id DESC LIMIT 5`)
-          .bind(user.uid,topic).all<{outcome:string;difficulty:number}>();
-        const targetDifficulty = chooseAdaptiveDifficulty(history.results);
+        // Keep evidence separate by pedagogical purpose. Skips are deliberately
+        // excluded: a pause or skip is not evidence of inability.
         const nextPurpose = await db.prepare(`SELECT q.purpose FROM questions q JOIN topics t ON t.id=q.topic_id
           WHERE q.topic_id=? AND q.ordinal<>? AND q.digest=t.digest AND t.release_digest=t.digest
           AND t.published_by IS NOT NULL AND q.valid=1 AND q.example=0
           AND NOT EXISTS(SELECT 1 FROM attempts a WHERE a.uid=? AND a.question_id=q.id)
           ORDER BY q.ordinal LIMIT 1`).bind(topic,after,user.uid).first<{purpose:string}>();
         if (!nextPurpose) return json({ question: null });
+        const history = await db.prepare(`SELECT a.outcome,q.difficulty FROM attempts a
+          JOIN questions q ON q.id=a.question_id
+          WHERE a.uid=? AND a.topic_id=? AND q.purpose=? AND a.outcome IN ('correct','incorrect')
+          ORDER BY a.created_at DESC,a.id DESC LIMIT 5`)
+          .bind(user.uid,topic,nextPurpose.purpose).all<{outcome:string;difficulty:number}>();
+        const targetDifficulty = chooseAdaptiveDifficulty(history.results);
         const row = await db.prepare(`SELECT q.public_json,q.ordinal FROM questions q JOIN topics t ON t.id=q.topic_id
           WHERE q.topic_id=? AND q.purpose=? AND q.ordinal<>? AND q.digest=t.digest AND t.release_digest=t.digest
           AND t.published_by IS NOT NULL AND q.valid=1 AND q.example=0
