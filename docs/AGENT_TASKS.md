@@ -34,6 +34,20 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
+### TASK-049 - Restore drill and rollback steps
+- Agent: freebuff
+- Lane: 40, Operations
+- Branch: `agent/freebuff/task-049-restore-drill` from main
+- Status: review
+- Needs first: TASK-041 on main.
+- Objective: one script takes a backup and one restores it into a scratch database, and the steps are written in a short runbook. Carries out Phase 1.
+- Scope: scripts and a doc. Never run a restore on live Turso from this task.
+- Tests: dry run only; the drill was run once on a scratch copy and the result recorded.
+- Done when: the runbook matches the scripts and Gopal has the drill result.
+
+#### Agent report
+Done on branch `agent/freebuff/task-049-restore-drill` from current `main`. The restore drill from PR #236 and the backup guard from TASK-041 were already on `main`, so this task added only what was missing: section 8 rollback runbook in `docs/BACKUP_AND_RESTORE.md` (when to roll back the Worker, when to restore the database, exact commands, owner approval and how to check it worked), and one small test file `scripts/tests/restoreRollbackArgs.test.ts` using made-up values, chained into `test:backup`. Ran the backup, restore and drill scripts once on a synthetic scratch copy (no live Turso): backup 2 tables and 3 rows, restore compare PASS, drill PASS with temp files deleted. A made-up live-looking restore target was refused without `--allow-live`. Live rollback, live backup and live restore commands are marked not run in the runbook. Checks: `npx tsc --noEmit` passed, `npm run test:backup` passed. No restore on live Turso, no deploy, no merge.
+
 ### TASK-045 - Child-safety and privacy review before real children
 - Agent: freebuff
 - Lane: 36, Safety review
@@ -88,7 +102,7 @@ Done on branch `agent/freebuff/task-023-api-worker-skeleton`. Added `api/worker/
 - Tests: port the existing tutor tests and add tests for the new interfaces. Cover: flag off refuses; personal data is stripped; answer leak is blocked; every call is logged once; missing provider is refused. All must pass.
 - CI: add `test:tutor` in root `package.json` and chain it into `test:unit`. If `package.json` conflicts, rebase on main and keep all scripts.
 - README: add `api/tutor/README.md` that says what the module owns, the `TutorProvider`, `TutorStore` and `FlagReader` interfaces, the off-by-default rule, and how to run its tests.
-- Size: about 2000 to 3000 lines of code, tests and docs across many small files. Rules: `docs/CODING_RULES.md`, one job per file, 500 aim, 1200 limit, tests in their own files, no padding.
+- Size: about 2000 to 3000 lines of code, tests and docs across many small files. Rules: `docs/CODING_RULES.md`, one job per file, 500 aim, 1200 limit, tests in their own files today, no padding.
 - Done when: `api/tutor/` holds the ported tutor logic behind the off flag, its tests pass locally and in CI, no Gemini or Firebase import remains, the README and a report table with line counts are there, and the CI gate is green on the pull request.
 - Checks: the new tests pass locally and in CI, the existing checks still pass, and the CI gate is green. Do not deploy.
 
