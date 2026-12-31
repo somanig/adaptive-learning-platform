@@ -1,5 +1,7 @@
 # Developer handover
 
+Architecture: `docs/ARCHITECTURE.md`.
+
 This guide helps the next developer start work on the Adaptive Learning Platform. Read it before you change code, data or workflows.
 
 ## 1. What the product is
@@ -41,8 +43,8 @@ Folders:
 - `scripts/` — build, validation, inspection, migration and deployment scripts.
 - `tests/` — automated tests. Test data is synthetic only.
 - `docs/` — runbooks, decisions, readiness records and this guide.
-- `.github/workflows/` — CI, read-only inspection, controlled live maintenance and production deploy workflows.
 - `medhora/` — the Medhora app, the product the team works on now. It has a React app built with Vite, a Cloudflare Worker in `medhora/worker/`, curriculum data in `medhora/data/`, SQL migrations in `medhora/migrations/`, scripts in `medhora/scripts/`, tests in `medhora/tests/`, and the question generator in `medhora/shared/questionGenerator.ts`. See section 16.
+- `.github/workflows/` — CI, read-only inspection, controlled live maintenance and production deploy workflows.
 
 ## 3. Run it locally
 
@@ -74,9 +76,6 @@ Common commands:
 | `bun run cf:build` | Build the Cloudflare Worker bundle |
 | `bun run question-bank:validate-drafts` | Validate P5/P6 draft batches |
 | `bunx tsx --test tests/*.test.ts` | Run all TypeScript test files |
-| `bun run cf:config` | Create the ignored `wrangler.local.jsonc` from environment values |
-| `bun run cf:inspect` | Read-only live D1 and Worker inspection |
-| `bun run cf:build` then `bunx wrangler deploy --dry-run --outdir .cloudflare/worker-build` | Check the Worker bundle without deploying |
 
 For local Node development you also need the ignored `.env` file and Firebase Admin access. See `docs/firebase-local-setup.md`. For Cloudflare work you need the Cloudflare values listed in the next section. Never commit `.env`, `wrangler.local.jsonc` or any secret value.
 
@@ -102,11 +101,11 @@ Values used by Cloudflare scripts and the deploy workflow (supplied at run time,
 - `DEPLOYMENT_BUILD_ID` — set by the deploy workflow to the checked-out commit SHA.
 - `CLOUDFLARE_WORKER_URL` — optional base URL for the smoke test script.
 
-Local Node development variables (in the ignored `.env`, names only):
+Local Node development variables (in the ignored `.env` file, names only):
 
-- `FIREBASE_PROJECT_ID`, `FIREBASE_DATABASE_ID`, `FIREBASE_USE_ADC`, `BOOTSTRAP_ADMIN_EMAIL`, `GOOGLE_APPLICATION_CREDENTIALS`.
+- `FIREBASE_PROJECT_ID`, `FIREBASE_DATABASE_ID`, `FIREBASE_USE_EMULATOR`, `BOOTSTRAP_ADMIN_EMAIL`, `GOOGLE_APPLICATION_CREDENTIALS`.
 
-Front end build variables use the `VITE_` prefix. CI supplies public placeholder values for local builds. Do not put server secrets in `VITE_` variables.
+Front end build variables use the `VITE_` prefix. CI supplies placeholder public values for local builds. Do not put server secrets in `VITE_` variables.
 
 ## 5. Sign-in and authorisation
 
@@ -116,7 +115,7 @@ Roles in the Turso `users` table are `student`, `guardian`, `reviewer` and `admi
 
 - The first administrator is claimed once from the private `bootstrap_admin` table. Never commit that email.
 - Other verified users request access. An administrator approves or denies the request and picks a role.
-- A disabled user row blocks access on the next request. This is the fast way to revoke access.
+- A disabled user row blocks access on the next request.
 - Each guardian endpoint checks the guardian-child link in Turso. A different family gets `404`.
 - Reviewer and admin routes check the role in Turso on the server. A reviewer cannot release or withdraw a topic.
 - Turso is authoritative for roles, enrolment, content, review, release, attempts and progress.
@@ -365,6 +364,18 @@ Read `docs/gpt1/PROTOCOL.md` for the full rules. In short:
 - Buffy then writes the next task on the board and tells Gopal the word to send to gpt1.
 
 The task board is `docs/AGENT_TASKS.md` (only Buffy sets tasks). The report file is `docs/gpt1/REPORT.md`. The work log is `docs/WORK_LOG.md` (newest entry at the top).
+
+A pull request with no task: Freebuff decides whether to adopt it as a task, ask for changes, or close it, and says why in a pull request comment.
+
+Each agent opens pull requests and commits under one GitHub account, named in the task.
+
+## Safety rules
+
+- S11. Anyone Gopal or a collaborator names may merge, whether a person or an agent. The required `CI gate` check stays on. Nobody may switch it off or bypass it to merge.
+- S12. Whoever merges notes in the pull request which instruction from Gopal they acted on.
+- S13. Freebuff checks every merge it did not make.
+- S14. Changes to the deploy workflows, migrations, sign-in and safety checks are risky changes. Freebuff merges those, unless Gopal says otherwise for that specific pull request.
+- S15. Each agent opens pull requests and commits under one GitHub account, named in its task.
 
 ## 19. Medhora: what is done, what is next and known gaps
 
