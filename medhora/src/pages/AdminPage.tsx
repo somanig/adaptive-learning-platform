@@ -1,0 +1,121 @@
+import { useEffect, useState } from 'react';
+import { onAuthStateChanged, type User } from 'firebase/auth';
+import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
+import { medhoraRequest, type AdminOverview, type AdminStudent, type StudentSummary } from '../lib/api';
+
+type StudentDetail = StudentSummary & { student: AdminStudent };
+
+export default function AdminPage() {
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [overview, setOverview] = useState<AdminOverview | null>(null);
+  const [students, setStudents] = useState<AdminStudent[]>([]);
+  const [selected, setSelected] = useState<StudentDetail | null>(null);
+  const [search, setSearch] = useState('');
+  const [level, setLevel] = useState('1');
+  const [pathway, setPathway] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    let unsubscribe = () => {};
+    getFirebaseAuth().then((auth) => {
+      if (!active) return;
+      unsubscribe = onAuthStateChanged(auth, (next) => { setUser(next); setAuthReady(true); });
+    }).catch((cause: unknown) => { if (active) { setError(cause instanceof Error ? cause.message : 'Sign-in is unavailable.'); setAuthReady(true); } });
+    return () => { active = false; unsubscribe(); };
+  }, []);
+
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    setLoading(true);
+    Promise.all([
+      medhoraRequest<AdminOverview>(user, '/api/admin/summary'),
+      medhoraRequest<{ students: AdminStudent[] }>(user, '/api/admin/students?search=' + encodeURIComponent(search)),
+    ]).then(([stats, result]) => {
+      if (active) { setOverview(stats); setStudents(result.students); setError(''); }
+    }).catch((cause: unknown) => { if (active) setError(cause instanceof Error ? cause.message : 'Could not load the administrator dashboard.'); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [user, search]);
+
+  async function openStudent(uid: string) {
+    if (!user) return;
+    setLoading(true); setError('');
+    try {
+      const detail = await medhoraRequest<StudentDetail>(user, '/api/admin/students/' + encodeURIComponent(uid));
+      setSelected(detail);
+      setLevel(String(detail.student.level ?? 1));
+      setPathway(detail.student.pathway ?? '');
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not load student.'); }
+    finally { setLoading(false); }
+  }
+
+  async function saveProfile(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!user || !selected) return;
+    setLoading(true); setError('');
+    const selectedLevel = Number(level);
+    const selectedPathway = selectedLevel <= 4 ? null : pathway;
+    try {
+      await medhoraRequest(user, '/api/admin/students/' + encodeURIComponent(selected.student.uid) + '/profile', {
+        method: 'PATCH', body: JSON.stringify({ level: selectedLevel, pathway: selectedPathway }),
+      });
+      await openStudent(selected.student.uid);
+      const refreshed = await medhoraRequest<{ students: AdminStudent[] }>(user, '/api/admin/students?search=' + encodeURIComponent(search));
+      setStudents(refreshed.students);
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not save student profile.'); }
+    finally { setLoading(false); }
+  }
+
+  async function signIn() {
+    try { const auth = await getFirebaseAuth(); await signInWithGoogle(auth); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : 'Google sign-in failed.'); }
+  }
+
+  async function signOut() {
+    if (!user) return;
+    try { const auth = await getFirebaseAuth(); await signOutMedhora(auth); setSelected(null); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : 'Sign-out failed.'); }
+  }
+
+  if (!authReady) return <main className="admin-shell"><p role="status">Checking secure access…</p></main>;
+  if (!user) return <main className="admin-shell"><section className="admin-panel admin-auth"><h1>MEDHORA administration</h1><p>Sign in with an enabled administrator account to continue.</p><button className="button-primary" onClick={signIn}>Continue with Google</button>{error && <p role="alert">{error}</p>}</section></main>;
+
+  return <main className="admin-shell">
+    <header className="admin-header"><a href="/" className="admin-brand">MEDHORA <span>ADMIN</span></a><div>{user.email}<button className="admin-text-button" onClick={signOut}>Sign out</button></div></header>
+    <div className="admin-heading"><div><p className="eyebrow">PLATFORM OVERVIEW</p><h1>Administrator dashboard</h1><p>Live counts from the shared learning database. This workspace is read-only except for student level and pathway.</p></div></div>
+    {error && <p className="admin-error" role="alert">{error}</p>}
+    {overview && <section className="admin-stats">
+      <article><span>Students</span><strong>{overview.students}</strong></article>
+      <article><span>Practice attempts</span><strong>{overview.attempts}</strong></article>
+      <article><span>Correct answers</span><strong>{overview.correct}</strong></article>
+      <article><span>Incorrect answers</span><strong>{overview.incorrect}</strong></article>
+      <article><span>Active days (7d)</span><strong>{overview.activeDaysLast7}</strong></article>
+      <article><span>Objectives practised</span><strong>{overview.objectivesPractised} / {overview.curriculumObjectives}</strong></article>
+    </section>}
+    <div className="admin-layout">
+      <section className="admin-panel admin-student-list">
+        <div className="admin-panel-heading"><div><p className="eyebrow">LEARNER ACCOUNTS</p><h2>Students</h2></div><span>{students.length}</span></div>
+        <label className="admin-search">Search students<input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Name or account ID"/></label>
+        {loading && <p className="admin-muted">Loading…</p>}
+        <div className="admin-student-rows">{students.map((student) => <button type="button" key={student.uid} className={selected?.student.uid === student.uid ? 'is-selected' : ''} onClick={() => openStudent(student.uid)}>
+          <span className="admin-student-avatar">{student.displayName.slice(0, 1).toUpperCase()}</span><span className="admin-student-main"><strong>{student.displayName}</strong><small>Primary {student.level ?? 'not set'}{student.pathway ? ' · ' + student.pathway : ''}</small></span><span className="admin-student-count">{student.attempts} attempts</span>
+        </button>)}
+        {!students.length && !loading && <p className="admin-muted">No enabled student accounts match this search.</p>}</div>
+      </section>
+      <section className="admin-panel admin-student-detail">
+        {!selected ? <div className="admin-empty"><span>✦</span><h2>Select a student</h2><p>Choose a learner to view their saved activity, topic accuracy and profile.</p></div> : <>
+          <div className="admin-panel-heading"><div><p className="eyebrow">STUDENT RECORD</p><h2>{selected.student.displayName}</h2><small>{selected.student.uid}</small></div><button className="admin-text-button" onClick={() => setSelected(null)}>Close</button></div>
+          <form className="admin-profile-form" onSubmit={saveProfile}><strong>Learning profile</strong><label>Primary level<select value={level} onChange={(event) => setLevel(event.target.value)}>{[1,2,3,4,5,6].map((item) => <option key={item} value={item}>Primary {item}</option>)}</select></label>{Number(level) >= 5 && <label>Mathematics pathway<select value={pathway} onChange={(event) => setPathway(event.target.value)} required><option value="">Choose pathway</option><option value="standard">Standard</option><option value="foundation">Foundation</option></select></label>}<button className="button-primary" type="submit" disabled={loading}>Save level / pathway</button></form>
+          <div className="admin-detail-stats"><article><span>Attempts</span><strong>{selected.attempts}</strong></article><article><span>Correct</span><strong>{selected.correct}</strong></article><article><span>Incorrect</span><strong>{selected.incorrect}</strong></article><article><span>Last active</span><strong>{selected.lastActive ? new Date(selected.lastActive.replace(' ', 'T') + 'Z').toLocaleDateString() : '—'}</strong></article></div>
+          <h3>Recent attempts</h3>{selected.recentAttempts.length ? <div className="admin-table-wrap"><table><thead><tr><th>Topic</th><th>Outcome</th><th>Time</th></tr></thead><tbody>{selected.recentAttempts.map((attempt) => <tr key={attempt.curriculumId + attempt.createdAt}><td>{attempt.topic}</td><td>{attempt.outcome}</td><td>{new Date(attempt.createdAt.replace(' ', 'T') + 'Z').toLocaleString()}</td></tr>)}</tbody></table></div> : <p className="admin-muted">No saved practice attempts.</p>}
+          <h3>Accuracy by topic</h3>{selected.accuracyByTopic.length ? <div className="admin-topic-list">{selected.accuracyByTopic.map((topic) => <div key={topic.topic}><span>{topic.topic}</span><strong>{topic.accuracy === null ? '—' : topic.accuracy + '%'}</strong><small>{topic.correct} correct · {topic.incorrect} incorrect</small></div>)}</div> : <p className="admin-muted">No scored topic activity yet.</p>}
+        </>}
+      </section>
+    </div>
+    <p className="admin-footnote">All figures are read from the canonical Turso database through the authenticated Cloudflare Worker. No learner data is loaded directly from the browser database.</p>
+  </main>;
+}
