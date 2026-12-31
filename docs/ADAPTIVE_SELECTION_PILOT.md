@@ -16,7 +16,7 @@ The next internal difficulty is calibrated from the latest five scored attempts 
 - At most 40% correct moves the target down by one internal level.
 - Intermediate evidence keeps the current level.
 - The target is clamped to the internal range 1–10.
-- The endpoint chooses the eligible, unattempted question closest to the target difficulty. Ties are resolved by question ordinal.
+- The endpoint first preserves the existing ordinal order of pedagogical purposes by finding the next purpose with an unattempted eligible question. It then chooses the unattempted question closest to the target difficulty within that purpose. Ties are resolved by question ordinal.
 - The API response contains only the existing public question projection and cursor. Internal difficulty is not sent to the browser.
 
 The small step size and minimum evidence count are intentional safeguards against treating one or two answers as a stable learner trait. A skip is not treated as a wrong answer.
