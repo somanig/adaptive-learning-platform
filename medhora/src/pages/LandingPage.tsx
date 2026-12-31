@@ -94,7 +94,7 @@ export default function LandingPage() {
             </p>
             <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
               <a
-                href="#get-started"
+                href="/practice"
                 style={{
                   padding: '14px 26px',
                   borderRadius: 'var(--radius-sm)',
@@ -109,7 +109,7 @@ export default function LandingPage() {
                 Sign up free
               </a>
               <a
-                href="#get-started"
+                href="/practice"
                 style={{
                   padding: '14px 26px',
                   borderRadius: 'var(--radius-sm)',
@@ -220,7 +220,7 @@ export default function LandingPage() {
             >
               <h2 style={{ fontSize: 32, fontWeight: 700, margin: '0 0 12px' }}>Start learning today</h2>
               <p style={{ color: 'var(--color-text-muted)', margin: '0 0 28px', maxWidth: 520, marginLeft: 'auto', marginRight: 'auto' }}>
-                Medhora is free for every learner. Sign-in is being connected in the next release;
+                Medhora is free for every learner. Sign in securely with Google to begin practising;
                 no account is required to explore this page.
               </p>
               <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -264,7 +264,7 @@ export default function LandingPage() {
                 </button>
               </div>
               <p style={{ color: 'var(--color-text-muted)', fontSize: 12, margin: '16px 0 0' }}>
-                Authentication will be wired in the next phase. Medhora remains free for everyone.
+                Google sign-in protects your practice progress.
               </p>
             </div>
           </div>
