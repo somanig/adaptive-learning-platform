@@ -34,6 +34,29 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
+### TASK-019 - Port staff console logic into api/admin: releases, users, dashboards and audit views
+- Agent: to be named by Gopal
+- Lane: 12, Admin
+- Branch: `agent/<name>/task-019-admin-module` from main
+- Status: open
+- Objective: staff console logic now lives in a new folder `api/admin/` as plain TypeScript with its tests passing. It covers release actions, user management, dashboards and audit log views, has one store interface, and has no Firestore or Gemini imports. Carries out `docs/ARCHITECTURE.md` section 4.1 (the admin row), section 5.5 and Phase 7.
+- Scope: create the new folder `api/admin/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not touch `medhora/`, `api/identity/`, `api/guardian/`, `api/learning/`, `api/content/`, `api/practice/`, `api/shared/`, `src/`, `server/`, `cloudflare/` or the existing tests.
+- What to port: read the real staff and admin code in the repo: the admin routes in `medhora/worker/index.ts`, the admin screens and data calls in `medhora/src/`, the release and review queue code in `server/lib/questionBankRepository.ts` and the pilot console, the user and role management in `cloudflare/database.ts` and `cloudflare/worker.ts`, and the admin and release tests in `medhora/tests/` and `tests/`. Copy that logic into `api/admin/` as small files: list users and change an enabled flag or role, list the review queue and record a review decision, create and list releases, build the admin dashboard counts, and read the audit log. Use the other modules only through small interfaces so `api/admin/` does not import their tables directly. Copy the real tests that cover them. Do not write a slim new version from memory.
+- Store interface: define `AdminStore` in `api/admin/ports.ts` with read and write methods for users, review decisions, releases and audit lines. Add an in-memory version in `api/admin/memory.ts` for tests. Keep audit reads behind a small interface.
+- Roles and rules: every action requires the `admin` role. Only release actions and review decisions change content state. An unknown role or a student or guardian caller is refused. A release record names who released it and when. Audit views never show answers, names, emails, ages or learner data.
+- Schema: add one add-only SQL file `api/admin/migrations/0001_admin.sql` only if a table this module owns is truly missing from sections 5.2 and 5.5. Do not duplicate tables owned by `api/content/`, `api/identity/` or `api/shared/`; note any overlap in the report. Do not run the migration anywhere.
+- Privacy: never put real names, emails, ages or learner data in tests or in git. Use made-up sample ids only.
+- Tests: port the existing admin and release tests and add tests for the new interfaces. Cover: an admin lists users and toggles one enabled flag; a non-admin is refused on every admin action; a review decision and a release are saved with actor and time; dashboard counts match the seeded rows; an audit view returns no learner data. All of them must pass.
+- CI: make the new tests run in CI. Add a script `test:admin` in the root `package.json` and chain it into the existing unit test command that CI runs. You may edit the root `package.json` scripts and the CI workflow for this, and nothing else outside `api/admin/`. If `package.json` has a merge conflict, rebase on main and keep all new scripts.
+- README: add `api/admin/README.md` that says what the module owns, the `AdminStore` interface, the admin-only rule, and how to run its tests.
+- Size: this is a large task. Expect at least about 2000 lines of code, tests and docs across many small files, and aim to stay under 3000.
+- Coding rules: follow `docs/CODING_RULES.md`. One job per file. Aim for 500 lines or fewer per file, 1200 is the limit. Keep tests in their own files today. Do not pad or repeat code to reach the size.
+- Done when: `api/admin/` holds the ported staff console logic with the `AdminStore` interface, the ported tests pass in the CI run on the pull request, no Firestore or Gemini import remains in `api/admin/`, the README is there, the existing checks still pass, and the CI gate is green.
+- Checks: the new tests pass locally and in CI, and the CI gate is green on the pull request. Do not deploy.
+
+#### Agent report
+(empty)
+
 ### TASK-018 - Port guardian links, consent, export and delete into api/guardian with a store interface
 - Agent: freebuff
 - Lane: 11, Guardian
@@ -82,17 +105,17 @@ Overlap note: section 5.3 lists `guardian_links`, so `api/guardian/migrations/00
 | api/guardian/tests/export.test.ts | added | Scoped export and wrong guardian refusal | 94 | itself |
 | api/guardian/tests/deletion.test.ts | added | Deletion counts, child-free audit, wrong guardian refusal | 86 | itself |
 | api/guardian/tests/memory.test.ts | added | Store scoping, copies, withdrawal, requests, audit sink | 126 | itself |
-| package.json | changed | Added `test:guardian` and chained it into `test:unit` | 70 | CI runs `test:unit` |
+| package.json | changed | Added `test:guardian` and chained it into `test:unit`, kept `test:identity` from main | 71 | CI runs `test:unit` and `test:guardian` |
 
 Checks: `bun run lint` passed; `bun run test:guardian` passed (26/26); `bun run test:shared` passed (24/24); `bun run test:practice` passed (73/73); no Firestore, Gemini, database-client or `api/shared/` import in `api/guardian/`; `node scripts/checkRepoSafety.mjs` passed on the branch diff. CI was not run locally; the `CI gate` result is on the pull request. No rule exceptions. No new packages.
 
 Open: the Turso adapter for `GuardianStore` and HTTP route wiring are later integration work. Merging the two `guardian_links` definitions with `api/identity` needs a decision.
 
 ### TASK-017 - Port sign-in checks and roles into api/identity with a store interface
-- Agent: to be named by Gopal
+- Agent: chatgpt
 - Lane: 10, Identity
-- Branch: `agent/<name>/task-017-identity-module` from main
-- Status: open
+- Branch: `agent/gpt6/task-017-identity-module` from main
+- Status: done
 - Objective: sign-in checks and the three roles (student, guardian, admin) now live in a new folder `api/identity/` as plain TypeScript with its tests passing. It has one store interface and no Firestore or Gemini imports. Carries out `docs/ARCHITECTURE.md` section 4.1 (the identity row), section 5.3 and Phase 2.
 - Scope: create the new folder `api/identity/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not touch `medhora/`, `api/learning/`, `api/content/`, `api/practice/`, `api/shared/`, `src/`, `server/`, `cloudflare/` or the existing tests.
 - What to port: read the real sign-in and role checks in the repo: the session check in `medhora/worker/` and `cloudflare/`, the Firebase token check, the admin check in `medhora/worker/`, the guardian link check added by TASK-012, and the role checks in `server/`. Copy that logic into `api/identity/` as small files: profile lookup, role guard, session read, and a request guard that returns a safe error for a missing or wrong role. Copy the real tests that cover them. Do not write a slim new version from memory.
@@ -109,15 +132,15 @@ Open: the Turso adapter for `GuardianStore` and HTTP route wiring are later inte
 - Checks: the new tests pass locally and in CI, and the CI gate is green on the pull request. Do not deploy.
 
 #### Agent report
-(empty)
+Done by gpt1 on PR #227, merged by Freebuff as e1bf4b56. 32 files, 82 identity tests pass, existing tests pass, CI gate green. Freebuff sent it back once for two failing request guard tests and a slim first version; the second push fixed the tests and ported the guardian and Firebase verification logic.
 
 ### TASK-016 - Port practice sessions and attempts into api/practice with a store interface
-- Agent: to be named by Gopal
+- Agent: chatgpt
 - Lane: 9, Practice
-- Branch: `agent/<name>/task-016-practice-module` from main
-- Status: open
+- Branch: `agent/gpt6/task-016-practice-module` from main
+- Status: done
 - Objective: practice sessions and attempts now live in a new folder `api/practice/` as plain TypeScript with its tests passing. It has one store interface and no Firestore or Gemini imports. Carries out `docs/ARCHITECTURE.md` section 4.1 (the practice row), section 5.4 and Phase 3, step 2.
-- Scope: create the new folder `api/practice/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not touch `medhora/`, `api/learning/`, `api/content/`, `api/shared/`, `src/`, `server/`, `cloudflare/` or the existing tests.
+- Scope: create the new folder `api/practice/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not touch `medhora/`, `api/identity/`, `api/learning/`, `api/content/`, `api/practice/` (done), `api/shared/`, `src/`, `server/`, `cloudflare/` or the existing tests.
 - What to port: read the practice scoring and attempt-recording code in the repo: `medhora/worker/index.ts` (the practice answer and next handlers), `medhora/shared/questionGenerator.ts` (answer checking only), `medhora/worker/pointsStreak.ts`, and the prototype's attempt and session code in `server/` and `cloudflare/` (for example `cloudflare/database.ts` and `cloudflare/worker.ts`). Port the real logic into `api/practice/` as small files: a session starter (kind `practice`, `check` or `diagnostic`), an attempt recorder, scoring (10 points for correct, 4 for wrong, each attempt once), and session summaries. Copy the real tests that cover them. Do not write a slim new version from memory.
 - Store interface: define `PracticeStore` in `api/practice/ports.ts` with read and write methods for sessions and attempts. Add an in-memory version in `api/practice/memory.ts` for tests. Also define a small `AnswerChecker` interface so the module does not import a question generator directly.
 - Schema: add one add-only SQL file `api/practice/migrations/0001_practice.sql` with the tables from section 5.4: `sessions`, `attempts` and `misconception_events`, with the columns listed there. Do not add a `mastery` table: mastery is written only by the learning engine. Do not run the migration anywhere.
@@ -131,7 +154,7 @@ Open: the Turso adapter for `GuardianStore` and HTTP route wiring are later inte
 - Checks: the new tests pass locally and in CI, and the CI gate is green on the pull request. Do not deploy.
 
 #### Agent report
-(empty)
+Done by gpt1 on PR #225, merged by Freebuff as 132d472. 25 files, 73 tests pass, CI gate green.
 
 ### TASK-015 - Port shared platform services into api/shared: audit log, feature flags, limits and checks
 - Agent: freebuff
@@ -145,7 +168,7 @@ Open: the Turso adapter for `GuardianStore` and HTTP route wiring are later inte
 Assigned to Freebuff on Gopal's instruction on 2026-12-31. Merged as 1ade1ce on 2026-12-31, PR #224. CI gate green, 24 tests pass.
 
 ### TASK-014 - Port the curriculum and question bank into api/content with a store interface
-- Agent: freebuff (in progress)
+- Agent: freebuff
 - Lane: 7, Content
 - Branch: `agent/gpt6/task-014-content-module` from main
 - Status: in progress
@@ -157,18 +180,18 @@ Assigned to Freebuff on Gopal's instruction on 2026-12-31. Merged as 1ade1ce on 
 - Size about 2000 to 3000 lines. Rules: `docs/CODING_RULES.md`, 500 aim, 1200 limit. Do not deploy.
 
 #### Agent report
-gpt6 started this on PR #221 and stopped blocked: curriculum data, types, policy, store, migration and small tests are done. Missing: full static fallback, full question bank repository, validator functions and the original repository and fallback tests. Freebuff took the task back on 2026-12-31 and continues on the same branch and draft PR.
+gpt6 started this on PR #221 and stopped blocked: curriculum data, types, policy, store, migration and small tests are done. Missing: full static fallback, full question bank repository, validator functions and the original repository and fallback tests. Freebuff took the task back on 2026-12-31 and continues on the same branch and draft PR #221.
 
 ### TASK-013 - Port the adaptive learning engine into api/learning with its tests
-- Agent: freebuff (in progress)
+- Agent: freebuff
 - Lane: 7, Learning engine
 - Branch: `agent/freebuff/task-013-learning-engine` from main
-- Status: in progress
+- Status: queued
 - Objective: the prototype's adaptive learning engine now lives in `api/learning/` as plain TypeScript with its tests passing, free of Firestore and Gemini. Carries out `docs/ARCHITECTURE.md` section 6, steps 1 to 3, and the port part of Phase 6.
 - Scope: create `api/learning/` only, plus test wiring. Replace database and AI access with `AttemptsReader` and `MasteryStore`, with in-memory versions for tests. Port the prototype tests into `api/learning/tests/`. Do not touch `medhora/`, `api/content/`, `api/shared/`, `api/practice/`, `cloudflare/`, `src/`, `server/` or the existing tests.
 
 #### Agent report
-gpt1 and GEM1 both tried and could not run tests in their sessions. Freebuff took the task over and works on it directly.
+gpt1 and GEM1 both tried and could not run tests in their sessions. Freebuff takes this task after TASK-014 ends.
 
 ## Done tasks
 
@@ -186,12 +209,14 @@ Each task was merged to main after Freebuff checked it against its scope. Full r
 - TASK-010 - Trim PR #198 to three practice modes and complete its report (chatgpt). Merged as 2fadc68, deployed.
 - TASK-011 - Merge rules and the architecture doc (freebuff). Merged as 40bfadb.
 - TASK-012 - Guardian link, consent, export and delete for MEDHORA, plus PDF removal and repo safety CI check. Merged as 4961af4. Freebuff fixed one bug before merge: only the practice or all consent scope lets a child practise. Deployed on 2026-12-31.
-- TASK-015 - Shared services into api/shared: audit log, feature flags all off by default, rate limiter, safe error replies, input checks, monitoring hook and the add-only migration (freebuff). Merged as 1ade1ce, deployed with TASK-012 and TASK-009.
+- TASK-015 - Shared services into api/shared: audit log, feature flags all off by default, rate limiter, safe error replies, input checks, monitoring hook and the add-only migration (freebuff). Merged as 1ade1ce. Not yet deployed.
+- TASK-016 - Practice sessions and attempts into api/practice with a store interface (chatgpt, gpt6). Merged as 132d472. Not yet deployed.
+- TASK-017 - Sign-in checks and roles into api/identity with a store interface (chatgpt, gpt1). Merged as e1bf4b56. Not yet deployed.
 
 ## Safety rules
 
 - S11. Anyone Gopal or a collaborator names may merge, whether a person or an agent. The required `CI gate` check stays on. Nobody may switch it off or bypass it to merge.
-- S12. Whoever merges notes in the pull request which instruction from Gopal they acted on.
+- S12. Whoever merges notes in the pull request which instruction from Gopal acted on.
 - S13. Freebuff checks every merge it did not make.
 - S14. Changes to the deploy workflows, migrations, sign-in and safety checks are risky changes. Freebuff merges those, unless Gopal says otherwise for that specific pull request.
 - S15. Each agent opens pull requests and commits under one GitHub account, named in its task.
