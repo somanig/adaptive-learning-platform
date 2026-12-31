@@ -116,12 +116,12 @@ describe('MEDHORA onboarding and topic picker', () => {
     expect(screen.queryByRole('heading', { name: 'Maths practice' })).not.toBeInTheDocument();
   });
 
-  it('shows five practice option cards below the topic dropdown and no start or next button', async () => {
+  it('shows three practice option cards below the topic dropdown and no start or next button', async () => {
     vi.stubGlobal('fetch', createFetchMock());
     const topicPicker = await openPractice();
     expect(topicPicker).toBeInTheDocument();
 
-    const optionNames = ['Quick practice', 'Quiz', 'Step by step', 'Challenge', 'Timed drill'];
+    const optionNames = ['Quick practice', 'Quiz', 'Step by step'];
     for (const name of optionNames) {
       const card = screen.getByRole('button', { name: new RegExp(`^${name}`, 'i') });
       expect(card).toBeInTheDocument();
@@ -129,8 +129,6 @@ describe('MEDHORA onboarding and topic picker', () => {
     expect(screen.getByText(/short mixed set/i)).toBeInTheDocument();
     expect(screen.getByText(/your score shows at the end/i)).toBeInTheDocument();
     expect(screen.getByText(/see the working in steps/i)).toBeInTheDocument();
-    expect(screen.getByText(/working stays hidden until the end/i)).toBeInTheDocument();
-    expect(screen.getByText(/60-second time limit/i)).toBeInTheDocument();
 
     expect(screen.queryByRole('button', { name: /start/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /next question/i })).not.toBeInTheDocument();
@@ -251,49 +249,6 @@ describe('MEDHORA onboarding and topic picker', () => {
     await flush();
     expect(screen.getByText('That is correct!')).toBeInTheDocument();
     expect(screen.getByText('Add 2 and 3.')).toBeInTheDocument();
-  });
-
-  it('keeps the working hidden in Challenge until the end summary', async () => {
-    vi.useFakeTimers();
-    vi.stubGlobal('fetch', createFetchMock());
-    render(<PracticePage />);
-    await flush();
-    fireEvent.click(screen.getByRole('button', { name: 'Practice' }));
-    await flush();
-    fireEvent.click(screen.getByRole('button', { name: /^Challenge/i }));
-    await flush();
-
-    for (let index = 0; index < 3; index += 1) {
-      fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: '0' } });
-      fireEvent.click(screen.getByRole('button', { name: 'Check my answer' }));
-      await flush();
-      expect(screen.queryByText('Add 2 and 3.')).not.toBeInTheDocument();
-      await advance(1500);
-    }
-
-    expect(screen.getByRole('heading', { name: 'Session complete' })).toBeInTheDocument();
-    expect(screen.getByText('Right: 0 · Wrong: 3')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Working for each question' })).toBeInTheDocument();
-    expect(screen.getAllByText('Add 2 and 3.').length).toBeGreaterThan(0);
-  });
-
-  it('shows a time limit for Timed drill and ends the session when time runs out', async () => {
-    vi.useFakeTimers();
-    vi.stubGlobal('fetch', createFetchMock());
-    render(<PracticePage />);
-    await flush();
-    fireEvent.click(screen.getByRole('button', { name: 'Practice' }));
-    await flush();
-    fireEvent.click(screen.getByRole('button', { name: /^Timed drill/i }));
-    await flush();
-
-    expect(screen.getByRole('timer')).toHaveTextContent('Time left: 1:00');
-    await advance(1000);
-    expect(screen.getByRole('timer')).toHaveTextContent('Time left: 0:59');
-    await advance(59000);
-    expect(screen.getByRole('heading', { name: 'Session complete' })).toBeInTheDocument();
-    expect(screen.getByText('Right: 0 · Wrong: 0')).toBeInTheDocument();
-    expect(screen.getByText(/no answers were checked this time/i)).toBeInTheDocument();
   });
 
   it('renders the eight student workspaces and honest coming-soon views', async () => {
