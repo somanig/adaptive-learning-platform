@@ -1,3 +1,4 @@
+import type { ReviewActor } from './reviewSignoff';
 import type {
   ContentItem,
   ContentRelease,
@@ -310,4 +311,95 @@ export async function getObjectiveReviewEvents(
   objectiveId: string,
 ) {
   return store.listReviewEvents(objectiveId);
+}
+
+
+export interface ReviewerQueryResult<T> {
+  ok: boolean;
+  status: 200 | 400 | 403 | 404;
+  value?: T;
+  error?: string;
+}
+
+function reviewerCanRead(actor: ReviewActor): boolean {
+  return actor.role === 'reviewer' || actor.role === 'admin';
+}
+
+function validReviewerActor(actor: ReviewActor): boolean {
+  return /^[A-Za-z0-9_-]{1,128}$/.test(actor.id);
+}
+
+export async function getReviewQueueForActor(
+  store: ContentStore,
+  objectiveId: string,
+  actor: ReviewActor,
+): Promise<ReviewerQueryResult<ObjectiveReviewQueue>> {
+  if (!objectiveId.trim() || !validReviewerActor(actor)) {
+    return { ok: false, status: 400, error: 'A valid objective and actor are required.' };
+  }
+  if (!reviewerCanRead(actor)) {
+    return { ok: false, status: 403, error: 'Reviewer access required.' };
+  }
+  const queue = await getReviewQueue(store, objectiveId);
+  return queue
+    ? { ok: true, status: 200, value: queue }
+    : { ok: false, status: 404, error: 'Objective not found.' };
+}
+
+export async function getObjectiveReleaseGateForActor(
+  store: ContentStore,
+  objectiveId: string,
+  actor: ReviewActor,
+): Promise<ReviewerQueryResult<ObjectiveReleaseGate>> {
+  if (!objectiveId.trim() || !validReviewerActor(actor)) {
+    return { ok: false, status: 400, error: 'A valid objective and actor are required.' };
+  }
+  if (!reviewerCanRead(actor)) {
+    return { ok: false, status: 403, error: 'Reviewer access required.' };
+  }
+  const gate = await evaluateObjectiveReleaseGate(store, objectiveId);
+  return gate.objectiveExists
+    ? { ok: true, status: 200, value: gate }
+    : { ok: false, status: 404, error: 'Objective not found.' };
+}
+
+export async function listObjectiveReleaseGatesForActor(
+  store: ContentStore,
+  actor: ReviewActor,
+): Promise<ReviewerQueryResult<ObjectiveReleaseSummary[]>> {
+  if (!validReviewerActor(actor)) {
+    return { ok: false, status: 400, error: 'A valid actor is required.' };
+  }
+  if (!reviewerCanRead(actor)) {
+    return { ok: false, status: 403, error: 'Reviewer access required.' };
+  }
+  return { ok: true, status: 200, value: await listObjectiveReleaseGates(store) };
+}
+
+export async function getObjectiveReleaseAuditForActor(
+  store: ContentStore,
+  objectiveId: string,
+  actor: ReviewActor,
+): Promise<ReviewerQueryResult<Awaited<ReturnType<ContentStore['listReleaseAudits']>>>> {
+  if (!objectiveId.trim() || !validReviewerActor(actor)) {
+    return { ok: false, status: 400, error: 'A valid objective and actor are required.' };
+  }
+  if (!reviewerCanRead(actor)) {
+    return { ok: false, status: 403, error: 'Reviewer access required.' };
+  }
+  return { ok: true, status: 200, value: await store.listReleaseAudits(objectiveId) };
+}
+
+export async function getObjectiveReviewEventsForActor(
+  store: ContentStore,
+  objectiveId: string,
+  actor: ReviewActor,
+): Promise<ReviewerQueryResult<Awaited<ReturnType<ContentStore['listReviewEvents']>>>> {
+  if (!objectiveId.trim() || !validReviewerActor(actor)) {
+    return { ok: false, status: 400, error: 'A valid objective and actor are required.' };
+  }
+  if (!reviewerCanRead(actor)) {
+    return { ok: false, status: 403, error: 'Reviewer access required.' };
+  }
+  return { ok: true, status: 200, value: await store.listReviewEvents(objectiveId) };
 }
