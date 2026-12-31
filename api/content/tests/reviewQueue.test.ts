@@ -20,6 +20,7 @@ test('review queue lists objective questions, answer, dimensions, checks and cur
   assert.ok(queue);
   assert.equal(queue.objective.id, 'queue-objective');
   assert.equal(queue.objective.title, 'Synthetic objective queue-objective');
+  assert.equal(queue.objective.pathway, (await store.getPublicById('queue-item-a', true))?.pathway);
   assert.equal(queue.questions.length, 1);
   const question = queue.questions[0];
   assert.equal(question.id, 'queue-item-a');
@@ -180,6 +181,7 @@ test('objective release-gates listing returns stable objective summaries', async
   const summaries = await listObjectiveReleaseGates(store);
   assert.deepEqual(summaries.map((summary) => summary.id), ['objective-a', 'objective-b']);
   assert.ok(summaries.every((summary) => summary.questionCount === 1));
+  assert.ok(summaries.every((summary) => summary.pathway.length > 0));
   assert.ok(summaries.every((summary) => summary.gate.canRelease === false));
 });
 
