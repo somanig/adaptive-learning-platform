@@ -621,7 +621,7 @@ function circleGeometry(row: CurriculumRow): Question | null {
     });
   }
   if (objective.includes('semicircle') || objective.includes('quarter circle')) {
-    const isSemi = objective.includes('semicircle');
+    const isSemi = Math.random() < 0.5;
     const fraction = isSemi ? 0.5 : 0.25;
     if (Math.random() < 0.5) {
       const arc = 2 * pi * radius * fraction;
