@@ -51,7 +51,7 @@ Counts below are the current committed line counts. The report's own count is in
 | api/identity/tests/requestRoleEnforcement.test.ts | 29 |
 | api/identity/REPORT.md | 85 |
 | package.json | 71 |
-| **Total** | **688** |
+| **Total** | **751** |
 
 ## Behaviour and tests
 
