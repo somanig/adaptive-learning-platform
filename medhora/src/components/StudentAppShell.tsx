@@ -46,6 +46,8 @@ type Props = {
   loading: boolean;
   error: string;
   summary: StudentSummary | null;
+  summaryError: string;
+  summaryLoading: boolean;
   onLoadNext: () => void;
   onCheckAnswer: () => void;
   onEditProfile: () => void;
@@ -74,7 +76,7 @@ export default function StudentAppShell(props: Props) {
   const {
     user, profile, topicRows, curriculumId, onTopicChange, question, curriculumTitle,
     answer, onAnswerChange, result, loading, error, summary, onLoadNext, onCheckAnswer,
-    onEditProfile, onSignOut,
+    onEditProfile, onSignOut, summaryError, summaryLoading,
   } = props;
   const [view, setView] = useState('Home');
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -199,7 +201,7 @@ export default function StudentAppShell(props: Props) {
                 <div className="mh-strand-tabs">
                   {['All strands', ...groupedTopics.map(([name]) => name)].map((name) => <button key={name} className={strand === name ? 'selected' : ''} onClick={() => setStrand(name)}>{name}</button>)}
                 </div>
-                {summary?.accuracyByTopic.length ? <div className="mh-progress-list">
+                {summaryLoading ? <p className="mh-muted">Loading saved learning evidence…</p> : summaryError ? <p className="mh-error" role="alert">{summaryError}</p> : summary?.accuracyByTopic.length ? <div className="mh-progress-list">
                   {summary.accuracyByTopic.filter((item) => strand === 'All strands' || groupedTopics.some(([name, items]) => name === strand && items.some((topic) => topic.topic === item.topic))).map((item) => <div className="mh-progress-row" key={item.topic}>
                     <div><span>{item.topic}</span><strong>{item.accuracy === null ? 'Not enough data' : `${item.accuracy}%`}</strong></div>
                     <div className="mh-progress-track"><span style={{ width: `${item.accuracy ?? 0}%` }} /></div>
@@ -218,7 +220,7 @@ export default function StudentAppShell(props: Props) {
 
             <section className="mh-card mh-recent-card">
               <div className="mh-card-heading"><div><p className="mh-eyebrow">YOUR ACTIVITY</p><h2>Recent work</h2></div><button className="mh-text-link" onClick={() => navigate('Levels & topics')}>Browse levels & topics →</button></div>
-              {summary?.recentAttempts.length ? <div className="mh-recent-list">{summary.recentAttempts.map((item) => <div className="mh-recent-row" key={item.attemptId}>
+              {summaryLoading ? <p className="mh-muted">Loading recent activity…</p> : summaryError ? <p className="mh-error" role="alert">{summaryError}</p> : summary?.recentAttempts.length ? <div className="mh-recent-list">{summary.recentAttempts.map((item) => <div className="mh-recent-row" key={item.attemptId}>
                 <span className="mh-recent-icon">✎</span><div><strong>{item.topic}</strong><small>{prettyDate(item.createdAt)} · {item.outcome === 'correct' ? 'Correct' : 'Try again'}</small></div><b className={item.outcome === 'correct' ? 'is-correct' : 'is-review'}>{item.outcome === 'correct' ? 'Correct' : 'Review'}</b>
               </div>)}</div> : <div className="mh-empty-inline"><span>◷</span><div><strong>No saved practice yet</strong><p>Your recent questions will appear here after your first practice session.</p></div><button className="mh-button-primary" onClick={() => navigate('Practice')}>Start practising</button></div>}
             </section>
