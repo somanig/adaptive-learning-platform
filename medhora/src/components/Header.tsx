@@ -43,7 +43,7 @@ export default function Header() {
             Practice
           </a>
           <a
-            href="#signin"
+            href="/practice"
             style={{
               padding: '10px 18px',
               borderRadius: 'var(--radius-sm)',
