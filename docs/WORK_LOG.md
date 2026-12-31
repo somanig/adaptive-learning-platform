@@ -1,3 +1,11 @@
+## 2026-12-31 - ChatGPT - TASK-004 / MEDHORA cover and home
+
+- What: rebuilt the MEDHORA public cover and authenticated student home in a light lavender/white style, with responsive navigation, multi-subject and Primary-to-Secondary positioning, learning approach, FAQ and clear sign-in actions. Mathematics is clearly described as the first available learning experience; Science, English and Secondary pathways are future expansion areas. The signed-in home uses the real Firebase account identity and honest empty states rather than invented progress, scores, activity, testimonials or AI tutor claims.
+- Branch / PR: `gpt/medhora-cover` (PR to be opened).
+- Files: `medhora/src/pages/LandingPage.tsx`, `medhora/src/components/Header.tsx`, `medhora/src/components/Footer.tsx`, `medhora/src/components/Logo.tsx`, `medhora/src/styles/global.css`, `medhora/index.html`, `medhora/package.json`, `medhora/README.md`.
+- Checks: not run in this GitHub-only session. Freebuff should run `cd medhora && npm install && npm run verify` and confirm the required CI gate on the PR.
+- Open: visual and functional review, Medhora package verification and CI gate. No Worker/API changes, merge or deployment.
+
 ## 2026-12-31 - ChatGPT - TASK-003 verification follow-up
 
 - What: rechecked the existing Firebase sign-in implementation and its open pull request. No code changes were needed in this follow-up.
