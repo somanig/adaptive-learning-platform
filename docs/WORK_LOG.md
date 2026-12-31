@@ -127,7 +127,7 @@ Add the newest entry at the top. One entry per pull request or session. Read the
 - Checks: local `verify:fast`, CI gate passed.
 - Open: worked solutions in the content are one line each. A fuller walkthrough needs better content.
 
-## 2026-12-31 08:12 SGT - Freebuff - PR #155? no PR #157
+## 2026-12-31 08:12 SGT - Freebuff - PR #157
 
 - What: an admin account can also learn as a student. The role `admin` can call the student endpoints and sees the student section in the UI.
 - Files: `cloudflare/worker.ts`, `cloudflare/web/main.tsx`.
