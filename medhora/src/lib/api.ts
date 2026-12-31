@@ -10,7 +10,7 @@ export type StudentSummary = {
   activityDaysLast7: number;
   activityDatesLast7: string[];
   lastActive: string | null;
-  recentAttempts: { curriculumId: string; topic: string; outcome: string; createdAt: string }[];
+  recentAttempts: { attemptId: string; curriculumId: string; topic: string; outcome: string; createdAt: string }[];
   accuracyByTopic: { topic: string; correct: number; incorrect: number; accuracy: number | null }[];
 };
 
