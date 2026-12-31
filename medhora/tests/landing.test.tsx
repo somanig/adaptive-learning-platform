@@ -1,42 +1,70 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import type { User } from 'firebase/auth';
+import { vi } from 'vitest';
 import LandingPage, { StudentHome } from '../src/pages/LandingPage';
 
+vi.mock('../src/lib/firebase', () => ({
+  getFirebaseAuth: vi.fn(() => new Promise(() => {})),
+  signOutMedhora: vi.fn(),
+}));
+
 describe('LandingPage', () => {
-  it('renders the MEDHORA wordmark', () => {
+  it('renders the MEDHORA wordmark and the new Primary Mathematics hero', () => {
     render(<LandingPage />);
     expect(screen.getAllByText('MEDHORA').length).toBeGreaterThan(0);
-  });
-
-  it('renders the approved multi-subject learning message', () => {
-    render(<LandingPage />);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      /Every subject\.Every learner\.Every step forward\./,
+      'Build understanding.One step at a time.',
     );
-    expect(screen.getByText(/A more thoughtful way to learn, built around each student.*Primary through Secondary/)).toBeInTheDocument();
+    expect(screen.getByText(/Singapore MOE Primary Mathematics/i)).toBeInTheDocument();
+    expect(screen.getByText(/FREE PILOT/i)).toBeInTheDocument();
   });
 
-  it('introduces family and educator pathways without claiming they are live', () => {
+  it('shows only true curriculum facts in the proof row and numbers band', () => {
     render(<LandingPage />);
-    expect(screen.getByRole('heading', { name: /supporting the people around every learner/i })).toBeInTheDocument();
-    expect(screen.getByText(/Family workspace in development/i)).toBeInTheDocument();
-    expect(screen.getByText(/Educator workspace in development/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/288/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Primary 1 to 6/i)).toBeInTheDocument();
+    expect(screen.getByText(/Standard & Foundation/i)).toBeInTheDocument();
+    expect(screen.getByText(/Primary 5 and 6/i)).toBeInTheDocument();
   });
 
-  it('states that MEDHORA is always free for learners', () => {
+  it('shows an algebra practice example clearly labelled as illustrative', () => {
     render(<LandingPage />);
-    expect(screen.getByText(/Always free for learners/i)).toBeInTheDocument();
-    expect(screen.getByText(/Always free\. Built to help every learner grow\./i)).toBeInTheDocument();
+    expect(screen.getByText(/ILLUSTRATIVE QUESTION/i)).toBeInTheDocument();
+    expect(screen.getByText('3x + 5 = 20')).toBeInTheDocument();
+    expect(screen.getByText('x = 5')).toBeInTheDocument();
+    expect(screen.getByText(/Example screen only/i)).toBeInTheDocument();
+    expect(screen.getByText(/Not a learner record or progress report/i)).toBeInTheDocument();
   });
 
-  it('links learners to the practice sign-in screen', () => {
+  it('routes account creation and sign-in to the existing Google sign-in flow', () => {
     render(<LandingPage />);
+    const createLinks = screen.getAllByRole('link', { name: /create account/i });
     const signInLinks = screen.getAllByRole('link', { name: /sign in/i });
+    expect(createLinks.length).toBeGreaterThan(0);
     expect(signInLinks.length).toBeGreaterThan(0);
+    expect(createLinks[0]).toHaveAttribute('href', '/practice');
     expect(signInLinks[0]).toHaveAttribute('href', '/practice');
   });
 
-  it('renders the signed-in student dashboard without inventing learner metrics', () => {
+  it('opens and closes the FAQ accordion accessibly', () => {
+    render(<LandingPage />);
+    const accessQuestion = screen.getByRole('button', { name: /how do i access the medhora pilot/i });
+    const levelQuestion = screen.getByRole('button', { name: /which levels and pathways are included/i });
+    expect(accessQuestion).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.click(levelQuestion);
+    expect(levelQuestion).toHaveAttribute('aria-expanded', 'true');
+    expect(accessQuestion).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(levelQuestion);
+    expect(levelQuestion).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('does not claim that future subjects, levels or workspaces are already available', () => {
+    render(<LandingPage />);
+    expect(screen.queryByText(/Science|English|Secondary school|parent workspace|teacher workspace/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/50,000|50K|4\.9\/5|MIT|Stanford|NUS|Oxford|GPA predictor|AI note summary/i)).not.toBeInTheDocument();
+  });
+
+  it('renders the signed-in student home without inventing learner metrics', () => {
     const user = { displayName: 'Sample Learner', email: 'learner@example.test' } as unknown as User;
     render(<StudentHome user={user} />);
     expect(screen.getByRole('heading', { name: /Welcome back, Sample/i })).toBeInTheDocument();
@@ -45,5 +73,4 @@ describe('LandingPage', () => {
     expect(screen.getByText(/Activity days are not connected yet/i)).toBeInTheDocument();
     expect(screen.queryByText(/\b(?:90|95|100)%\b/)).not.toBeInTheDocument();
   });
-
 });
