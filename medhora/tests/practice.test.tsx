@@ -74,6 +74,7 @@ describe('MEDHORA onboarding and topic picker', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     render(<PracticePage />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Practice' }));
 
     const topicPicker = await screen.findByLabelText('Topic');
     const algebraOption = screen.getByRole('option', { name: 'Algebra' }) as HTMLOptionElement;
@@ -83,7 +84,7 @@ describe('MEDHORA onboarding and topic picker', () => {
     expect(algebraRows.length).toBeGreaterThan(0);
     const exactCurriculumIds = algebraRows.map((row) => `${row.subject}-${row.level}-${row.pathway}-${row.objective_code}`);
     fireEvent.change(topicPicker, { target: { value: 'Algebra' } });
-    fireEvent.click(screen.getByRole('button', { name: /start \/ next question/i }));
+    fireEvent.click(screen.getByRole('button', { name: /start quick quiz/i }));
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
     const sentUrl = String(fetchMock.mock.calls[1]?.[0]);
@@ -92,4 +93,20 @@ describe('MEDHORA onboarding and topic picker', () => {
     expect(exactCurriculumIds).toContain(sentId);
     expect(await screen.findByText('Solve for x: x + 3 = 8')).toBeInTheDocument();
   });
+  it('renders the eight student workspaces and honest coming-soon views', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response({
+      profile: {
+        persona: 'student', fullName: 'Sample Learner', age: 11,
+        primaryLevel: 6, mathsPathway: 'standard', practiseAsStudent: true,
+      },
+    })));
+    render(<PracticePage />);
+    for (const name of ['Home', 'Levels & topics', 'Practice', 'Videos', 'Chill corner', 'Stories', 'Pet shop', 'Study circle']) {
+      expect(await screen.findByRole('button', { name: new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) })).toBeInTheDocument();
+    }
+    fireEvent.click(screen.getByRole('button', { name: 'Stories' }));
+    expect(screen.getByRole('heading', { name: 'Stories' })).toBeInTheDocument();
+    expect(screen.getByText(/not connected yet/i)).toBeInTheDocument();
+  });
+
 });
