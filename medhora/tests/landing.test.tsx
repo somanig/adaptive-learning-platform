@@ -1,6 +1,20 @@
 import { render, screen } from '@testing-library/react';
+import { beforeEach, vi } from 'vitest';
 import type { User } from 'firebase/auth';
 import LandingPage, { StudentHome } from '../src/pages/LandingPage';
+import { medhoraRequest } from '../src/lib/api';
+
+vi.mock('../src/lib/api', () => ({ medhoraRequest: vi.fn() }));
+
+const emptySummary = {
+  attempts: 0, correct: 0, incorrect: 0, topicsPractised: 0,
+  activityDaysLast7: 0, activityDatesLast7: [], lastActive: null,
+  recentAttempts: [], accuracyByTopic: [],
+};
+
+beforeEach(() => {
+  vi.mocked(medhoraRequest).mockResolvedValue(emptySummary as never);
+});
 
 describe('LandingPage', () => {
   it('renders the MEDHORA wordmark', () => {
@@ -36,14 +50,31 @@ describe('LandingPage', () => {
     expect(signInLinks[0]).toHaveAttribute('href', '/practice');
   });
 
-  it('renders the signed-in student dashboard without inventing learner metrics', () => {
+  it('renders the signed-in student dashboard with an honest empty learning history', async () => {
     const user = { displayName: 'Sample Learner', email: 'learner@example.test' } as unknown as User;
     render(<StudentHome user={user} />);
     expect(screen.getByRole('heading', { name: /Welcome back, Sample/i })).toBeInTheDocument();
-    expect(screen.getByText(/Your personal summary is not connected yet/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/Not available/i).length).toBeGreaterThanOrEqual(4);
-    expect(screen.getByText(/Activity days are not connected yet/i)).toBeInTheDocument();
+    expect(await screen.findByText(/From your saved practice activity/i)).toBeInTheDocument();
+    expect(screen.getByText('No saved practice yet')).toBeInTheDocument();
+    expect(screen.getByText(/No practice activity has been recorded in the last seven days/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Not available/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/\b(?:90|95|100)%\b/)).not.toBeInTheDocument();
+    expect(medhoraRequest).toHaveBeenCalledWith(user, '/api/me/summary');
+  });
+
+  it('renders real summary values and recent attempts from the API', async () => {
+    vi.mocked(medhoraRequest).mockResolvedValue({
+      attempts: 3, correct: 2, incorrect: 1, topicsPractised: 1,
+      activityDaysLast7: 2, activityDatesLast7: ['2026-12-30'], lastActive: '2026-12-30 10:00:00',
+      recentAttempts: [{ attemptId: 'attempt-1', curriculumId: 'objective-1', topic: 'Fractions', outcome: 'correct', createdAt: '2026-12-30 10:00:00' }],
+      accuracyByTopic: [{ topic: 'Fractions', correct: 2, incorrect: 1, accuracy: 67 }],
+    } as never);
+    const user = { displayName: 'Sample Learner', email: 'learner@example.test' } as unknown as User;
+    render(<StudentHome user={user} />);
+    expect(await screen.findByText('Fractions')).toBeInTheDocument();
+    expect(screen.getByText('67% accuracy')).toBeInTheDocument();
+    expect(screen.getByText('3')).toBeInTheDocument();
+    expect(screen.getByText('2 active days')).toBeInTheDocument();
   });
 
 });
