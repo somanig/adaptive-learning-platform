@@ -12,3 +12,14 @@ coverage/
 *.tsbuildinfo
 .env*
 !.env.example
+
+# Database backups, dumps and restore copies. Never commit these.
+backups/
+backup-*/
+*.dump.json
+*.dump.sql
+*.manifest.json
+*.backup.json
+*.sqlite
+*.sqlite3
+*.db

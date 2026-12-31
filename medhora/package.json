@@ -16,7 +16,10 @@
     "worker:dev": "wrangler dev",
     "worker:deploy": "wrangler deploy",
     "db:migrate": "node scripts/apply-migrations.mjs",
-    "import:curriculum": "node scripts/import-curriculum.mjs"
+    "import:curriculum": "node scripts/import-curriculum.mjs",
+    "backup:database": "node scripts/backup-database.mjs",
+    "restore:database": "node scripts/restore-database.mjs",
+    "backup:drill": "node scripts/backup-restore-drill.mjs"
   },
   "dependencies": {
     "@libsql/client": "^0.14.0",
