@@ -47,7 +47,7 @@
     "test:merge": "tsx --test api/migrations/merge/tests/*.test.ts",
     "test:learning": "tsx --test api/learning/tests/*.test.ts",
     "test:admin": "tsx --test api/admin/tests/*.test.ts",
-    "test:backup": "tsx --test api/backup/tests/*.test.ts"
+    "test:backup": "tsx --test api/backup/tests/*.test.ts scripts/tests/*.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
