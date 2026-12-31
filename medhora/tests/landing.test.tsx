@@ -35,4 +35,15 @@ describe('LandingPage', () => {
     expect(signInLinks.length).toBeGreaterThan(0);
     expect(signInLinks[0]).toHaveAttribute('href', '/practice');
   });
+
+  it('renders the signed-in student dashboard without inventing learner metrics', () => {
+    const user = { displayName: 'Sample Learner', email: 'learner@example.test' } as User;
+    render(<StudentHome user={user} />);
+    expect(screen.getByRole('heading', { name: /Welcome back, Sample/i })).toBeInTheDocument();
+    expect(screen.getByText(/Your personal summary is not connected yet/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Not available/i).length).toBeGreaterThanOrEqual(4);
+    expect(screen.getByText(/Activity days are not connected yet/i)).toBeInTheDocument();
+    expect(screen.queryByText(/\b(?:90|95|100)%\b/)).not.toBeInTheDocument();
+  });
+
 });
