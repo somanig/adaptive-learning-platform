@@ -209,9 +209,9 @@ This is what you chose. It is faster than reviewed-only, but it exposes children
 The owner has decided to keep the repo public. So:
 
 1. **Everything already in the Git history stays public**, including answer content and the specification PDFs. Treat it as permanently exposed: anyone may have copied it already.
-2. **From now on, answers are kept out of the repo.** New answers, worked solutions and item keys go into the private store (private Turso tables loaded by a script). Only question stems and code are committed.
+2. **Answers stay public (owner decision, 31 Dec 2026).** Questions and answers may be downloaded. Real learner data stays in Turso only.
 3. **The `public/assets/aistudio/` PDFs** are removed from the current tree, so they are no longer served by the app or shown on GitHub's main page. The history copies remain.
-4. **Secret scanning and push protection** are switched on in the repo settings (free for public repos). Change any secret that was ever committed.
+4. **Repo settings stay as they are (owner decision, 31 Dec 2026).** Allow auto-merge stays on. Secret scanning and push protection stay off. No key or token was ever committed, so no key is changed. The CI check in item 5 guards the repo.
 5. A CI check fails the build if answer-like files, PDFs or secrets are added.
 6. **Real children stay blocked.** `docs/HANDOVER.md` §12 makes the public answer history a blocker for real learner data. Before any real child joins, the owner must decide again: either make the repo private and clean the history, or record a written decision that the exposed answers are acceptable and that the live check bank uses only new, private items.
 
@@ -247,10 +247,10 @@ Required safeguards while there is only production:
 Each phase has a "done when" check. Do them in order; the owner approves each merge.
 
 **Phase 0: Lock down (week 1)**
-- The repo stays public (v1.1). Move PDFs out of the current tree, keep new answers in the private store, switch on secret scanning and push protection, change secrets (§10).
+- The repo stays public (v1.1). Move the PDFs out of the current tree and add the CI check (§10). Questions, answers and the repo settings stay as they are.
 - Add this document as `docs/ARCHITECTURE.md`, and one task list as `docs/TASKS.md`.
 - Close or merge the open PRs #146, #159, #195 and the two branches without PRs. Delete stale branches.
-- *Done when:* the current tree has no answer files or PDFs, secret scanning is on, and only one architecture doc and one task list exist.
+- *Done when:* the current tree has no PDFs, and only one architecture doc and one task list exist.
 
 **Phase 1: Safe deploys (week 1–2)**
 - Every deploy runs one script that takes a Turso backup first and records it.
@@ -324,4 +324,3 @@ Each phase has a "done when" check. Do them in order; the owner approves each me
 1. Private store for new answers: private Turso tables (assumed in v1.1). Confirm.
 2. Who are the reviewers for generator templates and the question bank, and how much reviewing time is available each week?
 3. When are real children expected? That date sets when the §11 upgrade happens.
-4. What happens to open PRs #146 (setup guide), #159 (brand refresh) and #195 (admin dashboard): merge, rework onto the new structure, or close?
