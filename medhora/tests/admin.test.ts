@@ -43,6 +43,7 @@ describe('Medhora learner summary and administrator access', () => {
 
   it('returns the authenticated student summary and scopes every query to that UID', async () => {
     execute
+      .mockResolvedValueOnce({ rows: [{ role: 'student', enabled: 1 }] })
       .mockResolvedValueOnce({ rows: [{ attempts: 3, correct: 2, incorrect: 1, topics: 2 }] })
       .mockResolvedValueOnce({ rows: [{ curriculumId: 'math-1', topic: 'Fractions', outcome: 'correct', createdAt: '2026-12-31 10:00:00' }] })
       .mockResolvedValueOnce({ rows: [{ topic: 'Fractions', correct: 2, incorrect: 1 }] })
