@@ -1,1 +1,145 @@
-<°s‹D
+## 2026-12-31 - Freebuff - Handover refreshed for the new member
+
+- Refreshed `docs/HANDOVER.md` so a new developer can start today. Fixed the wrong D1 system-of-record statements (the live database is Turso). Added the two live apps (old P6 pilot and Medhora), how to run and check Medhora, the Medhora Worker API routes, Turso and Medhora migrations, the `medhora-deploy.yml` workflow, the Gopal / gpt1 / Buffy work loop, the done list for TASK-002 to TASK-008, the open TASK-009 and known gaps, and account and secret names (no values). Branch `docs/handover-current-state`.
+
+## 2026-12-31 - Freebuff - TASK-008 review, PR #194 merged and deployed
+
+- Freebuff verified: PR #194 CI gate green on head a378344 (Medhora verify: lint, typecheck, 7 test files, 48 tests, build). Freebuff fixed the shell test to await the sidebar and corrected the curriculum fixture import.
+- Merged as 10da4ca and deployed live (run 52919458221). Live: /, /practice and /admin return 200. Done.
+
+## 2026-12-31 - Freebuff - TASK-005 review, PR #192 merged and deployed, TASK-008 opened
+
+- TASK-005 by ChatGPT, PR #192: `GET /api/me/summary`, signed-in student home real data, `/admin` workspace with role-checked `/api/admin/*` routes and student level/pathway update.
+- CI on PR head failed once on lint (unused `waitFor` import in `medhora/tests/admin-page.test.tsx`), then on the UI test asserting counts before summary loaded and matching `288` instead of the combined `18 / 288` text. Freebuff fixed the test (commits 3d7d5c2, 6d82b90, 89e6263) and confirmed all 47 tests pass locally. CI gate green on 89e6263.
+- Merged as b5a26d2. CI gate green on main. Dispatched medhora-deploy.yml run 52913957353, approved production, deploy succeeded. Live check: home 200, /api/me/summary 401 without sign-in, /api/admin/summary 401 without sign-in.
+- Board: TASK-005 set to done. TASK-008 set to open for ChatGPT on branch gpt/medhora-app-shell.
+
+## 2026-12-31 - ChatGPT - TASK-005 / PR #192
+
+- What: added the UID-scoped `GET /api/me/summary` Worker endpoint; connected the signed-in student home to real attempts, correct/incorrect counts, distinct topics, topic accuracy, recent attempts and seven-day activity; added the server-authorised `/admin` workspace with aggregate counts, student search/detail and the sole permitted level/pathway update. Admin student records use the existing `medhora_profiles` table created by TASK-007. No new database or migration.
+- Files: `medhora/worker/index.ts`, `medhora/src/lib/api.ts`, `medhora/src/pages/AdminPage.tsx`, `medhora/src/pages/LandingPage.tsx`, `medhora/src/App.tsx`, `medhora/src/styles/global.css`, `medhora/tests/admin.test.ts`, `medhora/tests/admin-page.test.tsx`, `medhora/tests/landing.test.tsx`, `medhora/README.md`.
+- Branch / PR: `gpt/medhora-admin`, [PR #192](https://github.com/somanig/adaptive-learning-platform/pull/192), latest code head `ddc709e204835f4ebdb53f161145a57aede51762` before this documentation update.
+- Checks: source and query paths reviewed. Local `npm run verify` not run because the runtime could not resolve `github.com` for a checkout. No Cloud CI run was present for the latest code head at the time of checking; Freebuff exact-head verification remains pending.
+- Open: Freebuff review and required CI gate. No merge, live database access, migration or deployment.
+
+## 2026-12-31 - Freebuff - TASK-007 review, PR #190 merged and deployed, TASK-005 opened
+
+- TASK-007 by ChatGPT, PR #190: onboarding profile (migration 0005), GET/PUT /api/me/profile, profile-gated practice by saved level and pathway, topic picker, P6 Algebra solve-for-x fixes.
+- CI on PR head f454a2a failed one UI test: the picker rotates among a topic's rows, the test expected the first row. Freebuff fixed the test to accept any exact P6 Standard Algebra row id (commit 8c008b4). CI gate green on 8c008b4 (35 tests).
+- Merged as 2e71420. CI gate green on main. Dispatched medhora-deploy.yml run 52910395852, approved production, deploy succeeded with migration 0005. Live check: home 200, /api/me/profile 401 without sign-in, /api/health ok.
+- Board: TASK-007 set to done. TASK-005 set to open for ChatGPT on branch gpt/medhora-admin. TASK-008 stays queued behind TASK-005.
+
+## 2026-12-31 - ChatGPT - TASK-007 onboarding and topic-aware practice
+
+- What: implemented signed-in MEDHORA profile onboarding and editing, parent/teacher coming-soon routing with optional student practice, profile-scoped topic selection and Worker enforcement, and topic-specific generator corrections for P6 Algebra, fractions/decimals, area of triangle, and graph/table topics.
+- Files: `medhora/migrations/0005_medhora_profiles.sql`, `medhora/worker/index.ts`, `medhora/src/pages/PracticePage.tsx`, `medhora/src/styles/global.css`, `medhora/shared/questionGenerator.ts`, `medhora/tests/auth.test.ts`, `medhora/tests/generator.test.ts`, `medhora/tests/practice.test.tsx`.
+- Branch / PR: `gpt/medhora-onboarding`, [PR #190](https://github.com/somanig/adaptive-learning-platform/pull/190), exact verified head `43d4361d5fb6abc0364aa4941158cdda3927979e`.
+- Checks: `npm run verify` passed â€” ESLint, typecheck, 5 test files / 35 tests, production build. Cloud CI [#52909448692](https://github.com/somanig/adaptive-learning-platform/actions/runs/52909448692) passed Medhora checks and required `CI gate` on the exact head.
+- Known gaps: parent/teacher dashboards remain coming soon; some measurement, angle and fraction four-operations templates are topic-level rather than objective-specific and need further curriculum refinement/human review.
+- Status: review. No merge, live migration or deployment.
+
+## 2026-12-31 - Freebuff - TASK-008 scope: subject and practice way follow the learner
+
+- Owner: "Change the subject and practice way accordingly." TASK-008 now says the subject labels, hero lesson, strands, topics, mastery and practice questions must all come from the saved level and pathway and the curriculum rows. P6 Algebra shows Algebra, not Fractions. The three practice ways in the mode chooser must each fit the chosen topic and level, with an honest message when a template does not exist.
+
+## 2026-12-31 - Freebuff - Student app reference added, TASK-008 queued
+
+- Owner shared the signed-in Medhora app mock (sidebar format) and said: "We have to use at least 95% of this format." Recorded the format in `docs/design/reference/medhora-student-app.md`, with truth rules: real data only, honest coming soon states for features not built yet.
+- Board: TASK-008 added and queued behind TASK-005, because it needs `/api/me/summary` for real home data. TASK-007 stays open for ChatGPT.
+
+## 2026-12-31 - Freebuff - TASK-006 review, PR #186 merged and deployed, TASK-007 opened
+
+- TASK-006 cover rebuild by ChatGPT, PR #186. Checked: CI gate green on head d7306c8 (Medhora verify passed, 4 test files, 19 tests). All changes under `medhora/` plus board and work log. Honest content only, no fake numbers or dead forms.
+- Merged as c05bbb1. Cloud CI gate green on main. Dispatched medhora-deploy.yml run 52906066313, approved production environment, deploy succeeded. Live check: medhora.gksomani.workers.dev returns 200, new title, /api/health ok. Cover screenshot checked at mobile width.
+- Board: TASK-006 set to done. TASK-007 set to open for ChatGPT. TASK-005 stays queued until TASK-007 is merged.
+
+## 2026-12-31 - ChatGPT - TASK-006 MEDHORA public cover rebuild
+
+- What: rebuilt the signed-out MEDHORA landing page to match the NovaStudy visual direction while replacing all reference copy and statistics with true MEDHORA Primary Mathematics pilot facts. Added the porcelain/lavender aurora and dot-grid backdrop, glass sticky nav, gradient hero, labelled illustrative P6 Standard algebra practice preview, bento features, three-step section, curriculum and pathway facts, accessible FAQ, CTA banner and responsive multi-column footer. Removed remote font dependencies; preserved authentication logic, routes, student home and existing API calls.
+- Files: `medhora/README.md`, `medhora/index.html`, `medhora/src/components/Header.tsx`, `medhora/src/components/Footer.tsx`, `medhora/src/pages/LandingPage.tsx`, `medhora/src/styles/global.css`, `medhora/tests/landing.test.tsx`.
+- Branch / PR: `gpt/medhora-cover-v2`, [PR #186](https://github.com/somanig/adaptive-learning-platform/pull/186), exact verified head `038b5088f9021adeff71357b5d394b736b53387a`.
+- Checks: Cloud CI [#1683](https://github.com/somanig/adaptive-learning-platform/actions/runs/52904790359) passed Medhora `npm run verify` (lint, typecheck, 4 test files / 19 tests, production build) and the required `CI gate`.
+- Scope: all code and README changes are under `medhora/`; no API, authentication, database, deployment or dependency changes. The illustrative dashboard preview is labelled and contains no learner data.
+- Status: PR remains open and mergeable; no rebase, merge or deployment.
+
+Add the newest entry at the top. One entry per pull request or session. Read the top entries before you start work.
+
+## 2026-12-31 - Freebuff - TASK-004 review, PR #174 and TASK-005 opened
+
+- What: checked ChatGPT's PR #174 for TASK-004 (Medhora cover and student home). Ran `npm install` and `npm run verify` in `medhora/` on the PR head: lint, typecheck, 18 tests and production build passed. Merged as 386acf2 and deployed live.
+- Blocker cleared: TASK-005 is now open for ChatGPT on branch `gpt/medhora-admin`. It adds a worker endpoint `GET /api/me/summary` with the signed-in student's real saved data, so the student home shows real progress instead of placeholder text.
+- Also: Cloud CI runs Medhora checks on every change, and Medhora-only changes use a fast tier.
+- Note: PR #181 replaced this work log with placeholder text by mistake. Restored here.
+
+## 2026-12-31 - ChatGPT - TASK-003 verification follow-up
+
+- What: rechecked the existing Firebase sign-in implementation and its open pull request. No code changes were needed in this follow-up.
+- Branch / PR: `gpt/medhora-auth`, [PR #170](https://github.com/somanig/adaptive-learning-platform/pull/170), exact head `da43ef7e9d5ee7df0a3fc6a28e235642d44efe44`.
+- Checks: Cloud CI run [#1607](https://github.com/somanig/adaptive-learning-platform/actions/runs/52886818226) completed successfully on that exact head. The full risky-tier job and required `CI gate` passed. The Medhora-specific `cd medhora && npm install && npm run verify` remains unrun; the root workflow does not invoke it and this session cannot resolve GitHub/npm to obtain dependencies.
+- Open: TASK-003 remains blocked pending Medhora package verification. No merge or deployment.
+
+## 2026-12-31 - ChatGPT - TASK-003 / PR #170
+
+- What: added Google sign-in and sign-out to Medhora; exposed the Firebase web app's public config through the Worker; verified Firebase ID tokens on both practice endpoints and used the verified UID for practice attempts; removed the temporary development ID and X-User-Id authentication path; added token-auth tests and documented configuration.
+- Branch / PR: `gpt/medhora-auth`, [PR #170](https://github.com/somanig/adaptive-learning-platform/pull/170), head `da96b3e3f50e957296106f0edb862c65b9ab09dc` before the task-board report commit.
+- Files: 13 files, all under `medhora/` (Worker auth, Firebase client setup, practice and landing screens, tests, package dependencies, styles, README and environment examples).
+- Checks: `npm run verify` in `medhora/` was not run. A network-enabled clone attempt failed because this runtime could not resolve `github.com`. Cloud CI run #1605 selected the full risky tier and was in progress at the last check; the existing root workflow does not run the Medhora package verification command.
+- Open: blocked pending `cd medhora && npm install && npm run verify` in a network-enabled checkout and a green required CI gate. No Firebase Console changes, merge or deployment.
+
+## 2026-12-31 - ChatGPT - TASK-002 / PR #168
+
+- What: added deterministic geometry templates for the 33 previously uncovered Medhora curriculum rows; strengthened the generator coverage test to check ten generated questions per each of the 288 curriculum rows, including answer self-checks and multiple-choice choice membership; documented the local verification command.
+- Branch / PR: `gpt/medhora-geometry`, [PR #168](https://github.com/somanig/adaptive-learning-platform/pull/168), head `a5dd29138ce401bcc0c8d5f9ef76938be6b92fc8`.
+- Files: `medhora/shared/questionGenerator.ts`, `medhora/tests/generator.test.ts`, `medhora/README.md`.
+- Checks: not completed. `npm run verify` in `medhora/` could not be run because this session's runtime could not access GitHub/npm to obtain source and dependencies. Root Cloud CI does not invoke the Medhora package's verify command. Root CI run #1600 had not completed at the last check.
+- Blocker: a network-enabled checkout is needed to run `cd medhora && npm install && npm run verify`. No merge or deployment performed.
+
+## 2026-12-31 - ChatGPT - PR #162 CI follow-up
+
+- What: isolated the synthetic browser accessibility journey from the preceding learner journey. The test server now provisions a synthetic student row for each synthetic test identity, preventing the first test's completed question from being consumed by the next test.
+- Files: `tests/browser/phase6.spec.mjs`, `scripts/serve-cloudflare-pilot-test.ts`, `docs/AGENT_STATE.md`.
+- Checks: previous exact-head Cloud CI passed typecheck, application verification, all TypeScript suites and builds; 16 of 17 browser tests passed. The accessibility journey failed because the shared synthetic learner had already consumed the only seeded question. A fresh full risky CI run is required for this fix.
+- Open: await exact-head full Cloud CI and Freebuff review; no merge or deployment.
+
+## 2026-12-31 - ChatGPT - PR #162 follow-up
+
+- What: corrected adaptive question cursor filtering so both purpose discovery and difficulty selection consider only questions with an ordinal strictly greater than the current cursor. This prevents a learner from being sent backwards to an earlier unattempted question.
+- Files: `cloudflare/worker.ts`.
+- Checks: the prior CI run passed typecheck, application verification, all TypeScript tests, frontend/server build and Cloudflare Worker build; browser smoke tests and Firestore emulator checks were still running when this follow-up was made. A fresh full Cloud CI run is required for this commit.
+- Open: await exact-head full Cloud CI and Freebuff review; no merge or deployment.
+
+# Work log
+
+## 2026-12-31 - ChatGPT - PR #161
+
+- What: improved the MEDHORA P6 student practice flow and applied the MEDHORA visual identity to the pilot UI. Fixed the hard-coded hint limit so the UI follows the actual hint count; prevent advancing to another question before an answer or skip is recorded; show a clear end-of-topic state so students cannot accidentally restart the same question sequence from the beginning.
+- Files: `cloudflare/web/main.tsx`, `cloudflare/web/style.css`, `cloudflare/web/index.html`, `docs/AGENT_STATE.md`, `docs/WORK_LOG.md`.
+- Checks: source changes inspected; automated checks not run locally because this GitHub-only session has no checked-out repository/runtime. Cloud CI must run the risky tier on the exact PR head.
+- Open: full student journey, persisted progress/adaptive selection, all curriculum pathways, AI generation/validation/marking/tutor, personalised video, parent/admin acceptance and child-safety release gates remain incomplete. No production deployment or live data changes.
+
+## 2026-12-31 - Freebuff - Medhora app import
+
+- What: imported the Medhora app into `medhora/`: React + TypeScript + Vite web app, Cloudflare Worker, Turso migrations, 288 curriculum objectives (P1-P6), practice engine, tests and README. Supabase is not used.
+- Folder: `medhora/`
+- Checks: `npm run verify` passed (lint, typecheck, 12 tests, production build). Covered rows: 255; 33 geometry rows uncovered.
+- Open: Firebase sign-in, geometry question templates for the 33 uncovered rows, deployment, AI later.
+
+## 2026-12-31 08:26 SGT - Freebuff - PR #158
+
+- What: after a wrong answer or skip, the student screen shows a walkthrough with the worked solution, the correct answer, and the hint steps.
+- Files: `cloudflare/worker.ts`, `cloudflare/web/main.tsx`.
+- Checks: local `verify:fast`, CI gate passed.
+- Open: worked solutions in the content are one line each. A fuller walkthrough needs better content.
+
+## 2026-12-31 08:12 SGT - Freebuff - PR #157
+
+- What: an admin account can also learn as a student. The role `admin` can call the student endpoints and sees the student section in the UI.
+- Files: `cloudflare/worker.ts`, `cloudflare/web/main.tsx`.
+- Checks: local `verify:fast`, CI gate passed.
+- Also: live database role of somanipoojasg@gmail.com set to admin.
+
+## 2026-12-31 07:56 SGT - Freebuff - PR #155
+
+- What: added the missing `POST /api/signoff-batch/{topicId}` route so "Sign off all passing questions" works.
+- Files: `cloudflare/reviewRelease.ts`, `cloudflare/worker.ts`.
+- Checks: local typecheck, CI gate passed.
