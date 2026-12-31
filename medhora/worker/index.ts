@@ -200,7 +200,7 @@ export async function getAdminSummary(db: Db) {
       FROM practice_attempts` }),
     db.execute({ sql: "SELECT COUNT(DISTINCT date(created_at)) AS total FROM practice_attempts WHERE date(created_at) >= date('now','-6 days')" }),
     db.execute({ sql: `SELECT COUNT(DISTINCT p.curriculum_id) AS practised,
-      (SELECT COUNT(*) FROM curriculum) AS total FROM practice_attempts p` }),
+      (SELECT COUNT(*) FROM curriculum) AS total FROM practice_attempts p INNER JOIN curriculum c ON c.id = p.curriculum_id` }),
   ]);
   const s = students.rows[0] ?? {}, a = attempts.rows[0] ?? {}, d = activity.rows[0] ?? {}, c = coverage.rows[0] ?? {};
   return { students: numberValue(s.total), attempts: numberValue(a.total), correct: numberValue(a.correct), incorrect: numberValue(a.incorrect), activeDaysLast7: numberValue(d.total), objectivesPractised: numberValue(c.practised), curriculumObjectives: numberValue(c.total) };
