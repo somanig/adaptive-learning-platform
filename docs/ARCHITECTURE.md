@@ -323,4 +323,4 @@ Each phase has a "done when" check. Do them in order; the owner approves each me
 
 1. Private store for new answers: private Turso tables (assumed in v1.1). Confirm.
 2. Who are the reviewers for generator templates and the question bank, and how much reviewing time is available each week?
-3. When are real children expected? That date sets when the §11
+3. When are real children expected? That date sets when the §11 upgrade happens.
