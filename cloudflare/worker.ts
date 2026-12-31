@@ -221,7 +221,8 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         // are deliberately excluded: a pause or skip is not evidence of inability.
         const history = await db.prepare(`SELECT a.outcome,q.difficulty FROM attempts a
           JOIN questions q ON q.id=a.question_id
-          WHERE a.uid=? AND a.topic_id=? ORDER BY a.created_at DESC,a.id DESC LIMIT 10`)
+          WHERE a.uid=? AND a.topic_id=? AND a.outcome IN ('correct','incorrect')
+          ORDER BY a.created_at DESC,a.id DESC LIMIT 5`)
           .bind(user.uid,topic).all<{outcome:string;difficulty:number}>();
         const targetDifficulty = chooseAdaptiveDifficulty(history.results);
         const nextPurpose = await db.prepare(`SELECT q.purpose FROM questions q JOIN topics t ON t.id=q.topic_id
