@@ -33,6 +33,19 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
+### TASK-009 - Points and daily streak from real practice
+- Agent: chatgpt
+- Lane: 6, Medhora
+- Branch: gpt/task-009-points-streak from main
+- Status: open
+- Objective: the signed-in student home shows the learner's real points and daily streak, counted from their own saved practice answers. No example numbers.
+- Scope: work inside `medhora/` only. Points: 10 for each correct answer and 4 for each wrong answer, counted once per answered question. Streak: the number of days in a row, in Singapore time, with at least one answered question, ending today or yesterday. If the student has no answers yet, show 0 points and 0 day streak with one short honest line. Do the counting in the worker under `medhora/worker/` and show it on the home in `medhora/src/components/StudentAppShell.tsx`. Keep the data in the shared Turso database. If the saved answer rows already hold the date and a correct flag, compute from them and add no table. Add a small migration only if it is really needed. Do not change the practice question flow, the landing page, sign-in or the admin screen. Also fix one flaky test: in `medhora/tests/generator.test.ts`, the test "routes decimal multiplication and division objectives to decimal questions" sometimes fails with text like "What is 1 x 100?". Make every question for a decimal objective use decimals, and do not change a correct answer.
+- Done when: points and streak come from saved answers and are covered by tests, the decimal test passes 20 runs in a row, no example numbers remain on the home, and the checks pass.
+- Checks: `npm run verify` inside `medhora/`, plus the CI gate green on the pull request.
+
+#### Agent report
+(empty)
+
 ### TASK-004 - Medhora cover and home look
 - Agent: chatgpt
 - Lane: 6, Medhora
@@ -110,6 +123,7 @@ Files changed, all within `medhora/`: `README.md`, `index.html`, `src/components
 Verification on exact PR head `038b5088f9021adeff71357b5d394b736b53387a`: Cloud CI run [#1683](https://github.com/somanig/adaptive-learning-platform/actions/runs/52904790359) passed `npm run verify` — 4 test files, 19 tests, lint, typecheck and production build — and the required `CI gate` passed.
 
 PR [#186](https://github.com/somanig/adaptive-learning-platform/pull/186) remains open and mergeable. The implementation code passed CI [#1683](https://github.com/somanig/adaptive-learning-platform/actions/runs/52904790359) on exact code commit `038b5088f9021adeff71357b5d394b736b53387a`; the subsequent task-board and work-log updates also passed Medhora verification and the required CI gate on PR head `c7f0ef21f99d4d3174f8fc363d45bd0cf78ba445` in CI [#1684](https://github.com/somanig/adaptive-learning-platform/actions/runs/52904957928). No rebase, merge or deployment was performed. No Worker/API, authentication, database or deployment changes were made.
+
 Verified by Freebuff: PR #186 CI gate green on head d7306c8 (Medhora verify: 4 test files, 19 tests, lint, typecheck, build). No test files were weakened. All changes are under `medhora/` plus board and work log. Merged as c05bbb1 and deployed live. Checked the live cover at mobile width: matches the NovaStudy layout, true Medhora facts only, no fake numbers or dead forms. Done.
 
 ### TASK-007 - Sign-up questions and topic-accurate practice for Medhora
