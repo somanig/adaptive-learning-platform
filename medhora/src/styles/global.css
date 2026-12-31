@@ -547,3 +547,15 @@ body { background:#FAF9FF; }
 .preview-ring span { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; color:#6D28D9; background:#fff; font-size:8px; font-weight:900; }
 .preview-illustration-note { display:block; margin-top:8px; color:#9A91A6; font-size:8px; }
 @media(max-width:700px) { .preview-progress-card { grid-column:1/-1; } }
+
+/* MEDHORA first-sign-in profile setup */
+.profile-card { text-align: left; }
+.profile-card > h1, .profile-card > p { text-align: center; }
+.profile-form { display: grid; gap: 14px; margin-top: 24px; }
+.profile-form > label:not(.profile-practise-choice) { display: grid; gap: 6px; color: #51465f; font-size: 13px; font-weight: 700; }
+.profile-form input:not([type="checkbox"]), .profile-form select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #ded7e8; border-radius: 10px; background: #fff; color: #2b2040; font: inherit; }
+.profile-form button { min-height: 44px; border: 0; border-radius: 999px; padding: 12px 18px; background: #7138d2; color: #fff; font-weight: 700; cursor: pointer; }
+.profile-form .profile-practise-choice { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border: 1px solid #e7e0ed; border-radius: 12px; color: #51465f; font-size: 13px; text-align: left; }
+.profile-practise-choice input { margin-top: 3px; accent-color: #7138d2; }
+.profile-form .profile-cancel { background: #f4effb; color: #56358a; }
+@media (max-width: 700px) { .profile-card { padding: 25px 20px; } }
