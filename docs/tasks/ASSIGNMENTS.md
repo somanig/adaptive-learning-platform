@@ -19,7 +19,7 @@ These four need no other task.
 
 ### pilot lead
 1. TASK-021 Turso adapters for shared, identity and practice: done, merged.
-2. TASK-023 new API Worker skeleton with module routes: running. Branch `agent/freebuff/task-023-api-worker-skeleton`.
+2. TASK-023 new API Worker skeleton with module routes: done, merged.
 3. TASK-024 move MEDHORA read routes onto the new Worker. Needs TASK-023 and TASK-019.
 4. TASK-040 rate limits on every public route. Needs TASK-023.
 5. TASK-047 monitoring dashboards and alerts. Needs TASK-023.
