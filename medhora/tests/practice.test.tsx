@@ -26,7 +26,9 @@ describe('MEDHORA onboarding and topic picker', () => {
     vi.clearAllMocks();
     vi.mocked(getFirebaseAuth).mockResolvedValue({} as Auth);
     vi.mocked(onAuthStateChanged).mockImplementation((_auth, callback) => {
-      callback(user);
+      if (typeof callback === 'function') {
+        (callback as (nextUser: User | null) => void)(user);
+      }
       return vi.fn();
     });
   });
