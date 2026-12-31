@@ -1,3 +1,11 @@
+## 2026-12-31 - ChatGPT - TASK-002 / PR #168
+
+- What: added deterministic geometry templates for the 33 previously uncovered Medhora curriculum rows; strengthened the generator coverage test to check ten generated questions per each of the 288 curriculum rows, including answer self-checks and multiple-choice choice membership; documented the local verification command.
+- Branch / PR: `gpt/medhora-geometry`, [PR #168](https://github.com/somanig/adaptive-learning-platform/pull/168), head `a5dd29138ce401bcc0c8d5f9ef76938be6b92fc8`.
+- Files: `medhora/shared/questionGenerator.ts`, `medhora/tests/generator.test.ts`, `medhora/README.md`.
+- Checks: not completed. `npm run verify` in `medhora/` could not be run because this session's runtime could not access GitHub/npm to obtain source and dependencies. Root Cloud CI does not invoke the Medhora package's verify command. Root CI run #1600 had not completed at the last check.
+- Blocker: a network-enabled checkout is needed to run `cd medhora && npm install && npm run verify`. No merge or deployment performed.
+
 ## 2026-12-31 - ChatGPT - PR #162 CI follow-up
 
 - What: isolated the synthetic browser accessibility journey from the preceding learner journey. The test server now provisions a synthetic student row for each synthetic test identity, preventing the first test's completed question from being consumed by the next test.
