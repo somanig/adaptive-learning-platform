@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
-import LandingPage from '../src/pages/LandingPage';
+import type { User } from 'firebase/auth';
+import LandingPage, { StudentHome } from '../src/pages/LandingPage';
 
 describe('LandingPage', () => {
   it('renders the MEDHORA wordmark', () => {
