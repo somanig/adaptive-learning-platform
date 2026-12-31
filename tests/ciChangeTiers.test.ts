@@ -34,6 +34,8 @@ test('CI tiers: risky paths always use the risky tier, even for one file', () =>
   for (const file of [
     'cloudflare/migrations/0007_example.sql',
     'cloudflare/worker.ts',
+    'api/worker/app.ts',
+    'api/worker/wrangler.jsonc',
     'cloudflare/reviewRelease.ts',
     'tests/browser/phase6.spec.mjs',
     'src/lib/firebase.ts',

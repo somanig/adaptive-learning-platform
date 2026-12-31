@@ -39,7 +39,7 @@ const RISK_FILTERS = [
   },
   {
     reason: 'worker API surface or Cloudflare bundle',
-    test: (file) => /^cloudflare\//.test(file),
+    test: (file) => /^(cloudflare|api\/worker)\//.test(file),
   },
   {
     reason: 'browser accessibility or signed-in e2e test',

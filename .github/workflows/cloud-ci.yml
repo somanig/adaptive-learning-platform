@@ -228,6 +228,12 @@ jobs:
       - name: Run adapter tests
         run: bun run test:adapters
 
+      - name: Run API worker tests
+        run: bun run test:worker
+
+      - name: Build API Worker and validate bundle
+        run: bun run build:worker
+
       - name: Build Cloudflare pilot and validate Worker bundle
         run: |
           bun run cf:build

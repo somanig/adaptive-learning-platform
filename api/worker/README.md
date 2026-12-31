@@ -1,0 +1,88 @@
+# API Worker
+
+The unified API Cloudflare Worker. It is plain TypeScript, has one entry, one
+router, one route table per module, and one Wrangler config
+(`api/worker/wrangler.jsonc`). Routes are thin: parse the request, run the
+guards, call the module's public functions, and return JSON with `no-store`.
+No business logic lives in this folder.
+
+## Files
+
+| File | Job |
+|---|---|
+| `index.ts` | Worker entry with a default `fetch` export |
+| `app.ts` | Request pipeline: match, auth, rate limit, call route, audit, error map |
+| `router.ts` | Route types and path/method matching |
+| `errors.ts` | Safe error replies with no internals |
+| `http.ts` | JSON reply helper with `no-store` and `nosniff` |
+| `auth.ts` | Auth middleware over `api/identity` |
+| `rateLimit.ts` | Rate limit check over `api/shared` |
+| `audit.ts` | Request audit line and guardian audit sink over `api/shared` |
+| `requestBody.ts` | JSON object body parser |
+| `deps.ts` | `WorkerDeps` interface, rate limit rules, production store wiring |
+| `routes/` | One route table per module |
+
+## Request pipeline
+
+For every request the Worker does these steps in order:
+
+1. Match the path and method. An unknown path gives 404. A known path with
+   another method gives 405 with an `Allow` header.
+2. Run the auth guard when the route names allowed roles. `api/identity`
+   checks the Bearer token, reads the enabled profile and enforces the role.
+   A missing or bad token gives 401. A wrong role gives 403.
+3. Check the route's rate limit bucket through `api/shared`. An exhausted
+   bucket, or a bucket with no rule, gives 429 with `Retry-After`.
+4. Call the route handler, which calls the module's public functions.
+5. Return JSON with `Cache-Control: no-store`.
+6. Write one audit line per request through `api/shared` with the actor id,
+   action `api.request` and the route id. No query, body, answer, name or email
+   goes in the line. If the audit write fails, the reply is a safe 500.
+7. Map errors to a safe reply. `AppError` keeps its code and message,
+   `GuardianError` keeps its safe status and code, and any other error becomes
+   a generic 500 reply with no stack trace or database text.
+
+## Route tables
+
+| Module | Routes | State |
+|---|---|---|
+| health | `GET /api/health` | wired, 200 `{ ok: true }` |
+| identity | `GET /api/me` | wired, any signed-in role |
+| practice | `POST /api/practice/sessions`, `POST /api/practice/attempts` | wired, student only |
+| guardian | `GET /api/guardian/children`, `POST /api/guardian/consent` | wired, guardian only |
+| content | `/api/content/*` | not wired, 501 |
+| learning | `/api/learning/*` | not wired, 501 |
+| admin | `/api/admin/*` | not wired, 501 |
+
+`routes/pending.ts` builds the 501 tables. To wire a module later, replace the
+`pendingRoutes(...)` call in its route file with thin handlers for the same
+paths and methods. The router, guards, rate limit and audit stay unchanged.
+
+The learner id on practice routes always comes from the verified token. A
+`learnerId` field in the body is ignored.
+
+## Production wiring
+
+`deps.ts` exposes `createDepsFromEnv`. It returns `null` today because the
+Turso stores arrive with TASK-021 and TASK-022. While it returns `null`, the
+production entry fails closed: `GET /api/health` answers 200 and every other
+route gets a safe 503. When the store adapters land, build the identity,
+practice, guardian and shared stores there with `FirebaseTokenVerifier` and
+`createRateLimiter`, and the full route set turns on.
+
+Secrets are set with `wrangler secret put` (for example `FIREBASE_PROJECT_ID`).
+No key or value is committed.
+
+## Tests and build
+
+```sh
+npm run test:worker
+npm run build:worker
+```
+
+`test:worker` runs the route tests with in-memory stores and a fake token
+verifier. `build:worker` runs `wrangler deploy --dry-run` against
+`api/worker/wrangler.jsonc` to check the bundle. Neither command deploys.
+
+Test fixtures use made-up sample ids only. No real names, emails, ages or
+learner data are used.
