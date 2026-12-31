@@ -2,72 +2,83 @@
 
 ## Scope and source audit
 
-The identity module was built from the existing authentication and authorization paths, not from a generic role model. The port preserves server-side token verification, enabled-account lookup, fail-closed role checks, caller-scoped profile reads and active guardian-link ownership. TASK-017 narrows the final supported role set to student, guardian and admin; the legacy reviewer/parent aliases are deliberately not accepted.
+The identity module ports the existing server-side authentication and authorization decisions into plain TypeScript behind `IdentityStore` and `TokenVerifier`. The final role set is deliberately narrowed to `student`, `guardian` and `admin` as TASK-017 specifies; legacy `reviewer` and `parent` values are not accepted.
 
 Files read:
 - `docs/AGENT_TASKS.md` (TASK-017)
 - `docs/CODING_RULES.md`
 - `docs/ARCHITECTURE.md` (§4.1, §5.3, §8 and Phase 2)
-- `medhora/worker/index.ts` (Firebase token verification, bearer session extraction, enabled role lookup, admin role check and authenticated UID)
-- `medhora/worker/guardian.ts` (guardian identity and active-link checks)
+- `medhora/worker/index.ts` (Firebase token verification, bearer session extraction, enabled role lookup and admin check)
+- `medhora/worker/guardian.ts` (guardian identity, active guardian-link and consent-link ownership checks)
 - `medhora/worker/env.ts`
 - `medhora/tests/auth.test.ts`
 - `medhora/tests/guardian-worker.test.ts`
 - `medhora/migrations/0001_users_and_profiles.sql`
 - `medhora/migrations/0006_guardian.sql`
-- `cloudflare/worker.ts` (Firebase token verification, session authentication, role checks and guardian-child lookup)
+- `cloudflare/worker.ts` (Firebase token verification, bearer authentication, role checks and guardian-child lookup)
 - `cloudflare/database.ts`
 - `cloudflare/migrations/0004_guardian_children.sql`
 - `cloudflare/migrations/0005_guardian_consent.sql`
 - `cloudflare/migrations/0006_guardian_deletion.sql`
-- `server/middleware/auth.ts` (bearer parsing, token failure handling, role guards)
-- `server/lib/firebaseAdmin.ts` (verified token and authoritative role resolution)
+- `server/middleware/auth.ts` (bearer parsing, token failure handling and role guards)
+- `server/lib/firebaseAdmin.ts` (verified token and authoritative server-side role resolution)
 - `package.json`
 - `.github/workflows/cloud-ci.yml`
 
+The existing `api/shared/` module is present on main. This identity module does not copy or wrap it and does not currently depend on its helpers; it emits only generic no-store request errors.
+
 ## Files and line counts
 
-Line counts are recorded for the committed branch contents. No files outside `api/identity/` and the root `package.json` are changed.
+Counts below are the current committed line counts. The report's own count is included. Only `api/identity/` and the root `package.json` are changed.
 
 | File | Lines |
 |---|---:|
 | api/identity/ports.ts | 35 |
-| api/identity/memory.ts | 37 |
-| api/identity/profileLookup.ts | 57 |
-| api/identity/roleGuard.ts | 21 |
-| api/identity/sessionRead.ts | 39 |
-| api/identity/firebaseTokenVerifier.ts | 69 |
-| api/identity/requestGuard.ts | 53 |
-| api/identity/index.ts | 6 |
-| api/identity/migrations/0001_identity.sql | 17 |
-| api/identity/README.md | 30 |
-| api/identity/tests/roleGuard.test.ts | 22 |
-| api/identity/tests/profileLookup.test.ts | 48 |
-| api/identity/tests/sessionRead.test.ts | 39 |
-| api/identity/tests/requestGuard.test.ts | 39 |
+| api/identity/memory.ts | 33 |
+| api/identity/profileLookup.ts | 59 |
+| api/identity/roleGuard.ts | 26 |
+| api/identity/sessionRead.ts | 37 |
+| api/identity/firebaseTokenVerifier.ts | 74 |
+| api/identity/requestGuard.ts | 52 |
+| api/identity/index.ts | 7 |
+| api/identity/migrations/0001_identity.sql | 18 |
+| api/identity/README.md | 35 |
+| api/identity/tests/roleGuard.test.ts | 21 |
+| api/identity/tests/profileLookup.test.ts | 53 |
+| api/identity/tests/sessionRead.test.ts | 44 |
+| api/identity/tests/requestGuard.test.ts | 45 |
 | api/identity/tests/memory.test.ts | 27 |
-| api/identity/tests/requestRoleEnforcement.test.ts | 25 |
-| api/identity/REPORT.md | 64 |
-| **Total** | **571** |
+| api/identity/tests/requestRoleEnforcement.test.ts | 29 |
+| api/identity/REPORT.md | 85 |
+| package.json | 71 |
+| **Total** | **688** |
+
+## Behaviour and tests
+
+- Only student, guardian and admin roles are recognized; missing and unknown roles fail closed.
+- Students can read only their own profile.
+- Guardians can read only student profiles with an active guardian link whose guardian id matches the caller.
+- Admin profile access is role-only.
+- Session reads reject missing/malformed tokens, verifier failures, expired tokens, unverified email, future issue/auth times and invalid subjects.
+- The Firebase verifier checks RS256, signing key id, issuer, audience, required claims, verified email and token time/subject constraints.
+- Request guards ignore browser-supplied identity/role headers and return generic safe errors.
+- The memory store returns defensive copies and records exact read keys for scope tests.
 
 ## Checks
 
 - Source audit: completed.
-- Role set and unknown-role refusal: implemented and covered by tests.
-- Student self-only access: implemented and covered by tests.
-- Guardian active-link and caller-id match: implemented and covered by tests.
-- Admin role-only guard: implemented and covered by tests.
-- Missing, malformed, invalid and expired token refusal: implemented and covered by tests.
-- Store read scoping: covered by in-memory store tests.
-- Firestore/Gemini imports in `api/identity/`: none by source inspection.
-- `npm install`: not run in this environment.
-- `npm run test:identity`: not run locally; repository checkout/runtime package installation is not available through the connected GitHub file interface.
-- Existing full unit suite: not run locally.
-- CI on the pull request: pending at report creation; verify before considering the task complete.
-- Migration: added only; not executed.
+- Isolated role, profile-scope, session, request-guard and memory-store tests: authored; not yet executed locally.
+- No Firestore or Gemini imports under `api/identity/`: verified by source inspection.
+- `npm install`: not run; this workspace provides GitHub repository operations, not a local checkout/runtime.
+- `npm run test:identity`: not run locally for the same reason.
+- Existing unit suite and typecheck: not run locally.
+- Pull-request CI: workflow run on the current head is pending; no green result is claimed.
+- Migration: file added only; not executed.
+- Merge/deployment: not performed.
 
 ## Open items
 
-- CI must run on the final PR head and be green. Any type/test issue found there must be fixed before the task is ready.
-- A deployment integration must provide a `TokenVerifier` backed by the Firebase Admin SDK or the included Firebase JWT verifier. The module itself depends only on the port.
-- The existing prototype tests are Vitest/SQLite Worker integration tests. Their auth and guardian authorization assertions have been ported into isolated `node:test` suites; the full route/database journey remains owned by the legacy worker and was not copied into this module because it exercises consent, export and deletion outside TASK-017's identity boundary.
+- Wait for CI on the final PR head. Fix any typecheck or test failures and rerun CI before treating this task as complete.
+- Production must inject a `TokenVerifier` that verifies Firebase signatures and claims; the included `FirebaseTokenVerifier` is the Firebase/Jose adapter.
+- The legacy Vitest/SQLite auth and guardian integration tests also cover onboarding, consent, export and deletion. Their identity-specific assertions have been translated into isolated `node:test` cases; those non-identity route workflows remain in the legacy worker and were not moved into this module.
+- This focused port is 688 lines including the root script wiring, below the task's approximate 2,000–3,000-line estimate. No code or repeated test blocks were added solely to inflate the count.
