@@ -69,3 +69,10 @@ It must also state:
 - each check run and its result, and any check not run and why
 - every exception to these rules, with the rule number and reason
 - every new package, with its reason (D3)
+
+## 10. Scope and speed
+
+- Z1. A task has no line target. Build the one job the task names, with the files it needs and the tests that cover it, then stop. Padding to reach a number of lines is a rule break.
+- Z2. Write each file whole in one step.
+- Z3. Run the module tests and the type check once the code is written, then fix what fails. Do not run them again after every file.
+- Z4. Do not merge `main` into your branch. If the pull request conflicts with `main`, say so in the report. The integrator resolves it.

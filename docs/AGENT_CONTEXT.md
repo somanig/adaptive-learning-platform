@@ -9,6 +9,8 @@ One page for every coding agent. Read this first, then only the files your task 
 - Never put real names, emails, ages or learner data in code, tests, docs or commits. Use made-up sample ids only. Use roles, not names.
 - Never commit keys or `.env`. The Turso URL and token, Firebase and Gemini keys live outside the repo.
 - Coding rules: `docs/CODING_RULES.md`. One job per file. Aim 500 lines per file, 1200 maximum. Tests in their own files. Add-only SQL migrations. No new package without a reason in the report.
+- No line target. Build the one job the task names, test it, then stop.
+- Write each file whole. Run the tests once at the end. Do not merge `main` into your branch; the integrator resolves conflicts.
 
 ## Module pattern
 Every new module under `api/<name>/` follows the same shape. Copy it from a finished module instead of inventing one:
