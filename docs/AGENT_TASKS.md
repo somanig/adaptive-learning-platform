@@ -116,7 +116,7 @@ Verified by Freebuff: PR #186 CI gate green on head d7306c8 (Medhora verify: 4 t
 - Agent: chatgpt
 - Lane: 6, Medhora
 - Branch: gpt/medhora-onboarding from main
-- Status: open
+- Status: review
 - Objective: two parts. Part 1, first sign-in questions. After a person signs in for the first time and has no Medhora profile yet, show a short setup form before the student home. It asks: I am a parent, student or teacher. Primary level: Primary 1 to Primary 6. Pathway: Standard or Foundation for Primary 5 and Primary 6 only. Full name. Age. Save the answers to the shared Turso database for that signed-in account, allow the person to edit them later from the home page, and send parents and teachers to a simple honest page that explains their view is coming soon instead of the student practice screen, unless they choose to practise as a student. Never guess answers. Show the form only when the profile is missing.
 - Part 2, topic-accurate questions. When a learner picks a level, pathway and topic, every question must belong to that topic and that level. For example, Primary 6 Algebra must give algebra questions that ask to solve for x. Fix the practice picker so it filters by the learner's saved level and pathway and lists topic names once, not every objective in a flat list, and sends the exact curriculum row id to the worker. Check every topic's generator for level and topic fit. Primary 6 questions must not be Primary 3 level sums. Fix any topic whose generator gives a question from another topic. Keep the honest message when a topic has no template yet.
 - Scope: `medhora/` only. Add a migration in `medhora/migrations/` for the new profile columns or table, update the worker and the student home, and import the migration in the deploy workflow path if the repo already auto-applies migrations. Tests: the setup endpoint saves and returns the profile and rejects bad role, level, pathway or age; a signed-in user without a profile gets the setup form; the picker sends the exact row id for the saved level and pathway; for every Primary 6 Algebra row the generated question contains x and is algebra. Add a test that every curriculum row with a question template returns a question whose topic matches its topic name where a clear check exists, and list any known gaps in the task report.
@@ -124,8 +124,24 @@ Verified by Freebuff: PR #186 CI gate green on head d7306c8 (Medhora verify: 4 t
 - Checks: `npm run verify` inside `medhora/`, plus CI gate green.
 
 #### Agent report
-Not started yet.
+Implemented the onboarding and topic-aware practice work on `gpt/medhora-onboarding`.
 
+- Added `medhora/migrations/0005_medhora_profiles.sql` for the signed-in user's MEDHORA persona, name, age, Primary level, pathway and student-practice choice. It uses the existing shared Turso database; Firebase remains identity-only.
+- Added authenticated `GET /api/me/profile` and `PUT /api/me/profile` Worker endpoints. Profile reads and writes are scoped to the verified Firebase UID. Invalid persona, name, age, level, pathway and practice-choice values are rejected before database writes.
+- Added first-sign-in profile setup and profile editing to `PracticePage.tsx`. Parent and teacher accounts see an honest coming-soon page unless they opt into student practice.
+- The topic picker now filters by the saved Primary level and (for P5/P6) pathway, displays each topic once, and rotates among that topic's eligible curriculum rows. The Worker receives the exact curriculum row ID and rejects rows outside the saved profile.
+- Corrected P6 Standard Algebra to generate solve-for-x questions; fixed fraction/decimal dispatch ordering, area-of-triangle routing and graph/table topics so they no longer fall back to unrelated average questions.
+- Added Worker profile validation and profile-gated practice tests, generator topic-fit tests, and signed-in onboarding/topic-picker UI tests.
+- Files changed: `medhora/migrations/0005_medhora_profiles.sql`, `medhora/worker/index.ts`, `medhora/src/pages/PracticePage.tsx`, `medhora/src/styles/global.css`, `medhora/shared/questionGenerator.ts`, `medhora/tests/auth.test.ts`, `medhora/tests/generator.test.ts`, `medhora/tests/practice.test.tsx`.
+
+Verification:
+- `npm run verify` passed on exact PR head `43d4361d5fb6abc0364aa4941158cdda3927979e`: ESLint, TypeScript typecheck, 5 test files / 35 tests, and production build.
+- Cloud CI run [#52909448692](https://github.com/somanig/adaptive-learning-platform/actions/runs/52909448692): Medhora checks passed and required `CI gate` passed on that exact head.
+- PR [#190](https://github.com/somanig/adaptive-learning-platform/pull/190) is open for Freebuff review. No merge, live migration or deployment was performed.
+
+Known gaps:
+- Parent and teacher dashboards are not implemented; those personas receive the explicit coming-soon view.
+- Some templates are still broad within their topic rather than fully differentiated for every objective (notably measurement, angles and fraction four-operations objectives). The generator coverage test confirms all 288 curriculum rows currently return checkable questions, but those objective-level templates still need further curriculum refinement and human content review before release.
 ### TASK-005 - Admin dashboard and real student data for Medhora
 - Agent: chatgpt
 - Lane: 6, Medhora
