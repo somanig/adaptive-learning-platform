@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { onAuthStateChanged, type Auth, type User } from 'firebase/auth';
 import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
 import p1 from '../../data/curriculum-p1.json';
@@ -69,7 +69,6 @@ export default function PracticePage() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [editingProfile, setEditingProfile] = useState(false);
   const [profileForm, setProfileForm] = useState<ProfileForm>(blankForm);
-  const [level, setLevel] = useState<number>(1);
   const [curriculumId, setCurriculumId] = useState<string>('');
   const [question, setQuestion] = useState<Question | null>(null);
   const [attemptId, setAttemptId] = useState<string>('');
@@ -159,7 +158,6 @@ export default function PracticePage() {
 
   useEffect(() => {
     if (!profile) return;
-    setLevel(profile.primaryLevel);
     setCurriculumId('');
     setQuestion(null);
     setResult(null);
@@ -200,7 +198,7 @@ export default function PracticePage() {
     }
   }
 
-  async function saveProfile(event: React.FormEvent<HTMLFormElement>) {
+  async function saveProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!user) return;
     setLoading(true);
