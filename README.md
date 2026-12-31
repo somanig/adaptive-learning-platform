@@ -8,7 +8,7 @@ A child-centred adaptive learning platform, initially focused on Singapore Prima
 
 ## Live platform architecture
 
-**Cloudflare Workers / D1 is the canonical backend for the live P6 platform and all forward P6 production work.** The Worker verifies Firebase Authentication identity tokens; D1 is authoritative for application roles, enrolment, question content, review decisions, releases and learner progress. Firebase/Firestore is not a parallel production data store.
+**Turso is the system of record for the live platform and all forward production work.** The Worker verifies Firebase Authentication identity tokens; Turso is authoritative for application roles, enrolment, question content, review decisions, releases and learner progress. Firebase/Firestore is not a parallel production data store. Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 - Restricted P6 service: [adaptive-p6-pilot](https://adaptive-p6-pilot.gksomani.workers.dev)
 - Architecture decision: [ADR 0002 — Cloudflare Workers / D1](docs/ADR-0002-cloudflare-workers-d1-canonical-live-backend.md)
