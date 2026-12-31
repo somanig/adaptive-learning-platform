@@ -13,7 +13,7 @@
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "test": "tsx tests/runVerification.ts",
-    "test:unit": "tsx tests/runVerification.ts && tsx --test --test-skip-pattern=\"^3[.] built client bundle|^generated P6 question-bank records are absent from production browser assets\" tests/*.test.ts && npm run test:shared && npm run test:practice",
+    "test:unit": "tsx tests/runVerification.ts && tsx --test --test-skip-pattern=\"^3[.] built client bundle|^generated P6 question-bank records are absent from production browser assets\" tests/*.test.ts && npm run test:shared && npm run test:practice && npm run test:identity",
     "test:shared": "tsx --test api/shared/tests/*.test.ts",
     "verify:fast": "bun run lint && bun run typecheck && bun run test:unit",
     "question-bank:migrate": "tsx scripts/migrate-question-bank.ts",
@@ -35,7 +35,8 @@
     "cf:config": "tsx scripts/prepare-cloudflare-config.ts",
     "cf:inspect": "tsx scripts/inspect-cloudflare-readonly.ts",
     "cf:deploy": "tsx scripts/check-cloudflare-deploy.ts && npm run cf:build && wrangler deploy --config wrangler.local.jsonc",
-    "test:practice": "tsx --test api/practice/tests/*.test.ts"
+    "test:practice": "tsx --test api/practice/tests/*.test.ts",
+    "test:identity": "tsx --test api/identity/tests/*.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
