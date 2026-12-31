@@ -1,3 +1,10 @@
+## 2026-12-31 - ChatGPT - PR #162 follow-up
+
+- What: corrected adaptive question cursor filtering so both purpose discovery and difficulty selection consider only questions with an ordinal strictly greater than the current cursor. This prevents a learner from being sent backwards to an earlier unattempted question.
+- Files: `cloudflare/worker.ts`.
+- Checks: the prior CI run passed typecheck, application verification, all TypeScript tests, frontend/server build and Cloudflare Worker build; browser smoke tests and Firestore emulator checks were still running when this follow-up was made. A fresh full Cloud CI run is required for this commit.
+- Open: await exact-head Cloud CI and Freebuff review; no merge or deployment.
+
 # Work log
 
 Add the newest entry at the top. One entry per pull request or session. Read the top entries before you start work.
