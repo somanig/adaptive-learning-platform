@@ -34,6 +34,29 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
+### TASK-017 - Port sign-in checks and roles into api/identity with a store interface
+- Agent: to be named by Gopal
+- Lane: 10, Identity
+- Branch: `agent/<name>/task-017-identity-module` from main
+- Status: open
+- Objective: sign-in checks and the three roles (student, guardian, admin) now live in a new folder `api/identity/` as plain TypeScript with its tests passing. It has one store interface and no Firestore or Gemini imports. Carries out `docs/ARCHITECTURE.md` section 4.1 (the identity row), section 5.3 and Phase 2.
+- Scope: create the new folder `api/identity/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not touch `medhora/`, `api/learning/`, `api/content/`, `api/practice/`, `api/shared/`, `src/`, `server/`, `cloudflare/` or the existing tests.
+- What to port: read the real sign-in and role checks in the repo: the session check in `medhora/worker/` and `cloudflare/`, the Firebase token check, the admin check in `medhora/worker/`, the guardian link check added by TASK-012, and the role checks in `server/`. Copy that logic into `api/identity/` as small files: profile lookup, role guard, session read, and a request guard that returns a safe error for a missing or wrong role. Copy the real tests that cover them. Do not write a slim new version from memory.
+- Store interface: define `IdentityStore` in `api/identity/ports.ts` with read methods for a profile by id and a guardian link by child id. Add an in-memory version in `api/identity/memory.ts` for tests. Also define a small `TokenVerifier` interface so the module does not import Firebase directly. Do not copy or wrap `api/shared/`: use its error and check helpers only if they are already on main, and say so in the report.
+- Roles: only `student`, `guardian` and `admin` exist. An unknown role is refused, never treated as admin. A child may not read another child's profile. A guardian may read only children linked to them. Admin is checked by role only.
+- Schema: add one add-only SQL file `api/identity/migrations/0001_identity.sql` with a `profiles` table (id, role, created_at) and a `guardian_links` table (guardian_id, child_id, linked_at), matching the names in section 5.3 where they are listed. Do not store passwords. Do not run the migration anywhere.
+- Privacy: never put real names, emails, ages or learner data in tests or in git. Use made-up sample ids only.
+- Tests: port the existing tests and add tests for the new interfaces. Cover: an unknown or missing role is refused; a student cannot read another student's profile; a guardian reads only their linked children; an admin passes the role guard; a bad or expired token is refused; store reads are scoped to the caller. All of them must pass.
+- CI: make the new tests run in CI. Add a script `test:identity` in the root `package.json` and chain it into the existing unit test command that CI runs. You may edit the root `package.json` scripts and the CI workflow for this, and nothing else outside `api/identity/`. If `package.json` has a merge conflict, rebase on main and keep all new scripts.
+- README: add `api/identity/README.md` that says what the module owns, the `IdentityStore` and `TokenVerifier` interfaces, and how to run its tests.
+- Size: this is a large task. Expect at least about 2000 lines of code, tests and docs across many small files, and aim to stay under 3000.
+- Coding rules: follow `docs/CODING_RULES.md`. One job per file. Aim for 500 lines or fewer per file, 1200 is the limit. Keep tests in their own files today. Do not pad or repeat code to reach the size.
+- Done when: `api/identity/` holds the ported sign-in and role logic with the `IdentityStore` interface, the ported tests pass in the CI run on the pull request, no Firestore or Gemini import remains in `api/identity/`, the migration file and the README are there, the existing checks still pass, and the CI gate is green.
+- Checks: the new tests pass locally and in CI, and the CI gate is green on the pull request. Do not deploy.
+
+#### Agent report
+(empty)
+
 ### TASK-016 - Port practice sessions and attempts into api/practice with a store interface
 - Agent: to be named by Gopal
 - Lane: 9, Practice
@@ -57,15 +80,15 @@ What the agent did, files changed, check results, anything still open.
 (empty)
 
 ### TASK-015 - Port shared platform services into api/shared: audit log, feature flags, limits and checks
-- Agent: freebuff (in progress)
+- Agent: freebuff
 - Lane: 8, Shared platform
 - Branch: `agent/freebuff/task-015-shared-services` from main
-- Status: in progress
+- Status: done
 - Objective: rate limiting, the audit log, feature flags, structured errors and input checks now live in `api/shared/` as plain TypeScript with its tests passing. The AI tutor flags are off by default. Carries out `docs/ARCHITECTURE.md` section 4.1 (the shared row), section 5.5, and Phase 1, and part of Phase 2.
 - Scope: create `api/shared/` only, plus the smallest test wiring in the root `package.json` or CI workflow. Do not touch `medhora/`, `api/learning/`, `api/content/`, `api/practice/`, `src/`, `server/`, `cloudflare/` or the existing tests. Port the existing rate limit, audit log, flag, monitoring and input check code from `cloudflare/` and `server/` with its real tests. Add `SharedStore` in `api/shared/ports.ts` with an in-memory version, and one add-only `api/shared/migrations/0001_shared.sql` with the audit log and feature flag tables from section 5.5 (check the exact names there). Audit lines never hold answers, names, emails, ages or learner data. Add `test:shared` and chain it into the unit test command, plus `api/shared/README.md`. Size about 2000 to 3000 lines; rules 500 aim, 1200 limit. Do not deploy.
 
 #### Agent report
-Assigned to Freebuff on Gopal's instruction on 2026-12-31.
+Assigned to Freebuff on Gopal's instruction on 2026-12-31. Merged as 1ade1ce on 2026-12-31, PR #224. CI gate green, 24 tests pass.
 
 ### TASK-014 - Port the curriculum and question bank into api/content with a store interface
 - Agent: freebuff (in progress)
@@ -105,10 +128,11 @@ Each task was merged to main after Freebuff checked it against its scope. Full r
 - TASK-006 - Medhora cover page rebuild to match the NovaStudy reference (chatgpt).
 - TASK-007 - Sign-up questions and topic-accurate practice for Medhora (chatgpt).
 - TASK-008 - Student app shell and home in the owner's reference format (chatgpt). Merged as 10da4ca, deployed.
-- TASK-009 - Points and daily streak from real practice, plus fix for the flaky decimal test. Merged as 1c087b0. Not deployed yet.
+- TASK-009 - Points and daily streak from real practice, plus fix for the flaky decimal test. Merged as 1c087b0. Deployed with TASK-012 on 2026-12-31.
 - TASK-010 - Trim PR #198 to three practice modes and complete its report (chatgpt). Merged as 2fadc68, deployed.
 - TASK-011 - Merge rules and the architecture doc (freebuff). Merged as 40bfadb.
-- TASK-012 - Guardian link, consent, export and delete for MEDHORA, plus PDF removal and repo safety CI check. Merged as 4961af4. Freebuff fixed one bug before merge: only the practice or all consent scope lets a child practise. Not deployed yet.
+- TASK-012 - Guardian link, consent, export and delete for MEDHORA, plus PDF removal and repo safety CI check. Merged as 4961af4. Freebuff fixed one bug before merge: only the practice or all consent scope lets a child practise. Deployed on 2026-12-31.
+- TASK-015 - Shared services into api/shared: audit log, feature flags all off by default, rate limiter, safe error replies, input checks, monitoring hook and the add-only migration (freebuff). Merged as 1ade1ce, deployed with TASK-012 and TASK-009.
 
 ## Safety rules
 
