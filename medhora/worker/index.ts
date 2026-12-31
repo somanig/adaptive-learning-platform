@@ -105,8 +105,8 @@ export async function getStudentSummary(db: Db, uid: string) {
     db.execute({ sql: `SELECT COUNT(*) AS attempts,
       SUM(CASE WHEN outcome = 'correct' THEN 1 ELSE 0 END) AS correct,
       SUM(CASE WHEN outcome = 'incorrect' THEN 1 ELSE 0 END) AS incorrect,
-      COUNT(DISTINCT curriculum_id) AS topics
-      FROM practice_attempts WHERE uid = ?`, args: [uid] }),
+      COUNT(DISTINCT COALESCE(c.topic, p.curriculum_id)) AS topics
+      FROM practice_attempts p LEFT JOIN curriculum c ON c.id = p.curriculum_id WHERE p.uid = ?`, args: [uid] }),
     db.execute({ sql: `SELECT p.id AS attemptId, p.curriculum_id AS curriculumId, COALESCE(c.topic, p.curriculum_id) AS topic,
       p.outcome AS outcome, p.created_at AS createdAt
       FROM practice_attempts p LEFT JOIN curriculum c ON c.id = p.curriculum_id
@@ -116,7 +116,7 @@ export async function getStudentSummary(db: Db, uid: string) {
       SUM(CASE WHEN p.outcome = 'incorrect' THEN 1 ELSE 0 END) AS incorrect
       FROM practice_attempts p LEFT JOIN curriculum c ON c.id = p.curriculum_id
       WHERE p.uid = ? AND p.outcome IN ('correct','incorrect')
-      GROUP BY p.curriculum_id, c.topic ORDER BY topic`, args: [uid] }),
+      GROUP BY COALESCE(c.topic, p.curriculum_id) ORDER BY topic`, args: [uid] }),
     db.execute({ sql: `SELECT COUNT(DISTINCT CASE WHEN date(created_at) >= date('now','-6 days') THEN date(created_at) END) AS activityDays,
       MAX(created_at) AS lastActive
       FROM practice_attempts WHERE uid = ?`, args: [uid] }),
