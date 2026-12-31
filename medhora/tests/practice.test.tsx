@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { onAuthStateChanged, type Auth, type User } from 'firebase/auth';
 import { getFirebaseAuth } from '../src/lib/firebase';
 import PracticePage from '../src/pages/PracticePage';
-import p6 from '../src/data/curriculum-p6.json';
+import p6 from '../data/curriculum-p6.json';
 
 vi.mock('firebase/auth', () => ({ onAuthStateChanged: vi.fn() }));
 vi.mock('../src/lib/firebase', () => ({
