@@ -34,6 +34,20 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
+### TASK-025 - Curriculum tables and load the 288 objectives
+- Agent: freebuff
+- Lane: 17, Data
+- Branch: `agent/freebuff/task-025-curriculum-load` from main
+- Status: review
+- Objective: one add-only migration creates `subjects`, `levels`, `strands`, `objectives` and `legacy_topic_map`, and a checked script loads the 288 objectives and maps the 23 pilot topics. Carries out section 5.1 and Phase 3.
+- Scope: create `api/curriculum/` with schema, loader, mapper, tests and README. Do not run the loader on live Turso. Do not edit `api/content/` data files; read from them.
+- What to port: read the MEDHORA curriculum data and the pilot topic list. The loader is idempotent: run twice, same row count. The map covers all 23 topics with no duplicates. No level or subject is hard-coded to maths in table names.
+- Tests: in-memory and fake SQL tests; 288 objectives loaded, rerun is a no-op, every pilot topic mapped once, unknown topic fails.
+- CI: `test:curriculum`. Do not deploy.
+
+#### Agent report
+Done by Freebuff on branch `agent/freebuff/task-025-curriculum-load`. Created `api/curriculum/` with the add-only `0001_curriculum.sql` migration, a `CurriculumStore` port with in-memory and SQL adapters, the idempotent loader for the 288 MEDHORA objectives, the 23-topic pilot mapper, tests, README and REPORT.md. Added `test:curriculum` and chained it into `test:unit`. The migration and loader were not run on live Turso. Full file table, mapping choices and check results: `api/curriculum/REPORT.md`.
+
 ### TASK-020 - Port the AI tutor behind an off flag into api/tutor
 - Agent: chatgpt
 - Lane: 13, Tutor
