@@ -1,3 +1,10 @@
+## 2026-12-31 - ChatGPT - TASK-003 verification follow-up
+
+- What: rechecked the existing Firebase sign-in implementation and its open pull request. No code changes were needed in this follow-up.
+- Branch / PR: `gpt/medhora-auth`, [PR #170](https://github.com/somanig/adaptive-learning-platform/pull/170), exact head `da43ef7e9d5ee7df0a3fc6a28e235642d44efe44`.
+- Checks: Cloud CI run [#1607](https://github.com/somanig/adaptive-learning-platform/actions/runs/52886818226) completed successfully on that exact head. The full risky-tier job and required `CI gate` passed. The Medhora-specific `cd medhora && npm install && npm run verify` remains unrun; the root workflow does not invoke it and this session cannot resolve GitHub/npm to obtain dependencies.
+- Open: TASK-003 remains blocked pending Medhora package verification. No merge or deployment.
+
 ## 2026-12-31 - ChatGPT - TASK-003 / PR #170
 
 - What: added Google sign-in and sign-out to Medhora; exposed the Firebase web app's public config through the Worker; verified Firebase ID tokens on both practice endpoints and used the verified UID for practice attempts; removed the temporary development ID and X-User-Id authentication path; added token-auth tests and documented configuration.
