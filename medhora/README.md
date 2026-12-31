@@ -163,6 +163,32 @@ Notes on the import:
 - Adaptive practice and progress tracking
 - AI assistance features
 
+
+## Student learning summary and administrator workspace
+
+The signed-in student home calls `GET /api/me/summary` with the Firebase ID token.
+The Worker scopes every attempt query to the verified Firebase UID and returns saved
+attempt totals, correct/incorrect counts, distinct curriculum objectives practised,
+activity days and dates in the last seven days, up to ten recent attempts, topic
+accuracy, and last activity. An account must be an enabled `student` in the shared
+`users` table. An empty learner history returns zero counts and empty lists; the
+browser never connects directly to Turso.
+
+The administrator workspace is available at `/admin`. The Worker checks the
+verified account against the shared `users` table and requires an enabled
+`admin` role for every `/api/admin/*` route. It provides live aggregate counts,
+a searchable list of enabled students, and a student detail view with saved
+attempts, topic accuracy and last activity. The only write operation is
+`PATCH /api/admin/students/:uid/profile`, which validates and updates a student's
+Primary level and, for Primary 5–6, Standard or Foundation pathway. The dashboard
+is read-only otherwise. All queries use the existing shared Turso database and
+existing `practice_attempts`, `users`, `account_profiles`, `student_profiles`
+and `curriculum` tables; no parallel database or migration is introduced.
+
+Student and administrator APIs send `Authorization: Bearer <Firebase ID token>`.
+For administrator access, an existing enabled admin account must already be
+provisioned in the canonical `users` table. No role is granted by signing in.
+
 ## Question generator coverage checks
 
 The deterministic question generator is tested against all 288 imported curriculum
