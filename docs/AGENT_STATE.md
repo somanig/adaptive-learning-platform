@@ -14,6 +14,7 @@ Updated: 2026-12-31 08:35 SGT (Freebuff)
 - Branch: none
 - Changed lines so far: 0 of 5000
 - Early-merge exceptions: none
+- Medhora: code lives in `medhora/`, branch `feat/medhora-app`, 0 of 5000 lines toward the merge batch.
 
 ## Handover
 
@@ -29,6 +30,7 @@ Updated: 2026-12-31 08:35 SGT (Freebuff)
 | 3 | Learning screens | open | idle | |
 | 4 | Review and admin screens | open | idle | |
 | 5 | Quality and delivery | open | idle | |
+| 6 | Medhora | open | idle | feat/medhora-app |
 
 ## Open decisions and blockers
 
