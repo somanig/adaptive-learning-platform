@@ -129,18 +129,11 @@ export function getStrandTheme(strand: MathStrand | MoeStrand | string): StrandV
 export function BrandLogo({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
   const dim = size === 'sm' ? 'h-7 w-7' : size === 'lg' ? 'h-11 w-11' : 'h-8 w-8';
   return (
-    <svg
-      viewBox="0 0 36 36"
-      className={`${dim} shrink-0`}
-      aria-hidden="true"
-      fill="none"
-    >
-      <rect x="2" y="2" width="15" height="15" rx="4.5" fill="#55B9F5" />
-      <rect x="19" y="2" width="15" height="15" rx="7.5" fill="#FFD45C" />
-      <rect x="2" y="19" width="15" height="15" rx="7.5" fill="#40CDB5" />
-      <rect x="19" y="19" width="15" height="15" rx="4.5" fill="#FF887D" />
-      <circle cx="9.5" cy="9.5" r="2.75" fill="#FFFCF6" />
-      <path d="M23.5 29L29.5 23M23.5 23L29.5 29" stroke="#FFFCF6" strokeWidth="2.4" strokeLinecap="round" />
+    <svg viewBox="0 0 36 36" className={`${dim} shrink-0`} aria-hidden="true" fill="none">
+      <rect x="1.5" y="1.5" width="33" height="33" rx="11" fill="#7056D8" />
+      <path d="M18 6.5L21.2 14.8L29.5 18L21.2 21.2L18 29.5L14.8 21.2L6.5 18L14.8 14.8L18 6.5Z" fill="#FFFFFF" />
+      <circle cx="25.8" cy="9.5" r="2.1" fill="#D8CEFF" />
+      <circle cx="10.2" cy="26.2" r="1.4" fill="#BFAEFF" />
     </svg>
   );
 }
