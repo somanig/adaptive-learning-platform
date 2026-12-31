@@ -44,15 +44,15 @@ What the agent did, files changed, check results, anything still open.
 - Checks: `npm run verify` inside `medhora/`, plus CI gate green.
 
 #### Agent report
-Expanded the signed-in student home into a reference-inspired dashboard structure with truthful unavailable states for learning summary, topic insights, recent activity and weekly history. Added public parent/guardian and educator pathways, clearly labelled as in development. Updated README and added a regression test for the new pathways. No Worker/API, database, authentication or deployment changes.
+Completed a further reference-alignment pass on the signed-in student home. Added a compact account header, honest streak/notification states, level and subject entry points, a two-by-two learning snapshot, curriculum-strand tiles, recent-activity empty state, practical practice prompt links, a neutral weekly activity strip, worked-example entry point and learning-principle panel. Public parent/guardian and educator pathways remain clearly labelled as in development.
 
 Files changed: `medhora/src/pages/LandingPage.tsx`, `medhora/src/styles/global.css`, `medhora/tests/landing.test.tsx`, `medhora/README.md`.
 
-Checks: Medhora `npm run verify` passed on exact head `9d00410ffd91cd4af4c3de4014fed537ee2006f2` in Cloud CI run [#1636](https://github.com/somanig/adaptive-learning-platform/actions/runs/52895033254): lint, typecheck, 17 tests and production build passed. Repository Normal change checks and required `CI gate` also passed on that exact head. An earlier run exposed an ambiguous text assertion; the test now targets the specific public hero description. No tests were removed or weakened.
+Verification on exact branch head `26bc96111806cf6b9bfb30cf075eb11ab105a925`: Cloud CI run [#1643](https://github.com/somanig/adaptive-learning-platform/actions/runs/52895680655) passed. Medhora `npm run verify` passed: lint, typecheck, all 18 tests (including the new signed-in dashboard truth-state test), and production build. Repository Normal change checks and required `CI gate` also passed. No tests were removed or weakened.
 
-Blocked: the current Medhora Worker has no student-summary/history endpoint. The task forbids Worker/API changes, so genuine streak, attempt, topic-progress and activity data cannot be displayed; the home deliberately does not invent them. The branch is four commits behind `main`; PR #174 remains open and unmerged. No rebase, merge or deployment was performed.
+Blocked on the task's real-data acceptance criterion: the current Medhora Worker has only authenticated practice question and answer endpoints; it has no user-scoped read endpoint for a student's saved attempts, topic progress, streak or recent activity. The task scope explicitly prohibits Worker/API changes, and the browser must not connect directly to the database. Therefore the front end cannot show the signed-in student's actual saved learning data until a separately assigned backend task adds a secure summary endpoint. The UI deliberately displays unavailable states rather than fabricated data.
 
-Tool coordination: inspected the connected Lovable project read-only as a visual reference; it is a separate app with Supabase and was not edited or connected. Cloudflare inspection covered the existing P6 pilot Worker only; no Cloudflare resources or database were changed. No second database was introduced.
+The branch is four commits behind `main`; PR #174 remains open and unmerged. No rebase, merge or deployment was performed. The existing single database remains Turso behind the Cloudflare Worker; Firebase is identity only. The separate Lovable Supabase project was inspected only as a visual reference and was not modified or connected.
 
 ### TASK-003 - Student sign-in for the Medhora app
 - Agent: chatgpt
