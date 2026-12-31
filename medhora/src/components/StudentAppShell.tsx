@@ -231,7 +231,7 @@ export default function StudentAppShell(props: Props) {
           {view === 'Levels & topics' && <>
             <div className="mh-page-heading"><p className="mh-eyebrow">YOUR CURRICULUM</p><h1>Levels & topics</h1><p>Choose a topic from your saved Singapore Mathematics curriculum.</p></div>
             <section className="mh-card mh-level-picker">
-              <div className="mh-level-pills">{[1,2,3,4,5,6].map((level) => <button key={level} className={profile.primaryLevel === level ? 'selected' : ''} onClick={() => announce('To change your saved level, use Change level & topic in your account menu.')}>P{level}</button>)}</div>
+              <div className="mh-level-pills">{[1,2,3,4,5,6].map((level) => <button key={level} className={profile.primaryLevel === level ? 'selected' : ''} onClick={onEditProfile}>P{level}</button>)}</div>
               {profile.primaryLevel >= 5 && <div className="mh-pathway-toggle"><span>Pathway</span><strong>{pathwayLabel}</strong><button onClick={onEditProfile}>Change</button></div>}
               <p className="mh-muted">Showing Singapore MOE Primary {profile.primaryLevel} Mathematics topics{profile.primaryLevel >= 5 ? ` · ${pathwayLabel}` : ''}.</p>
             </section>
