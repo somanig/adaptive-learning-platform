@@ -2,6 +2,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getDb } from '../worker/db';
 import { createWorker } from '../worker/index';
 
+vi.mock('../worker/guardian', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../worker/guardian')>();
+  return { ...actual, hasActiveConsent: vi.fn().mockResolvedValue(true) };
+});
+
 vi.mock('../worker/db', () => ({ getDb: vi.fn() }));
 
 const execute = vi.fn();

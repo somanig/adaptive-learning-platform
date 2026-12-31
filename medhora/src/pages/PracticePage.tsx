@@ -2,7 +2,10 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react
 import { onAuthStateChanged, type Auth, type User } from 'firebase/auth';
 import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
 import StudentAppShell from '../components/StudentAppShell';
+import { GuardianDashboard } from '../components/GuardianDashboard';
+import { StudentConsentGate } from '../components/StudentConsentGate';
 import { medhoraRequest, type StudentSummary } from '../lib/api';
+import { fetchConsentStatus, type ConsentStatus } from '../lib/guardianApi';
 import '../styles/practice-options.css';
 import p1 from '../../data/curriculum-p1.json';
 import p2 from '../../data/curriculum-p2.json';
@@ -219,6 +222,29 @@ export default function PracticePage() {
     })();
     return () => { active = false; };
   }, [user]);
+
+  const [consentStatus, setConsentStatus] = useState<ConsentStatus | null>(null);
+  const [consentChecking, setConsentChecking] = useState(false);
+
+  const refreshConsentStatus = useCallback(() => {
+    if (!user || !profile || profile.persona !== 'student') {
+      setConsentStatus(null);
+      return;
+    }
+    setConsentChecking(true);
+    fetchConsentStatus(user)
+      .then((data) => {
+        if (typeof data?.active === 'boolean') setConsentStatus(data);
+      })
+      .catch(() => {
+        // Keep previous state if network check fails.
+      })
+      .finally(() => setConsentChecking(false));
+  }, [user, profile]);
+
+  useEffect(() => {
+    refreshConsentStatus();
+  }, [refreshConsentStatus]);
 
   useEffect(() => {
     if (!user || !profile || (profile.persona !== 'student' && !profile.practiseAsStudent)) {
@@ -495,6 +521,9 @@ export default function PracticePage() {
   }
 
   if (profile.persona !== 'student' && !profile.practiseAsStudent) {
+    if (profile.persona === 'parent') {
+      return <GuardianDashboard user={user} onSignOut={handleSignOut} />;
+    }
     return (
       <main className="practice-page">
         <div className="practice-account">
@@ -503,7 +532,7 @@ export default function PracticePage() {
           <button className="practice-signout" onClick={handleSignOut} disabled={loading}>Sign out</button>
         </div>
         <section className="practice-auth-card">
-          <p className="eyebrow">{profile.persona === 'parent' ? 'Parent space' : 'Teacher space'}</p>
+          <p className="eyebrow">Teacher space</p>
           <h1>Your {profile.persona} view is coming soon</h1>
           <p>We are preparing this part of MEDHORA. You can update your profile or choose to practise maths as a student.</p>
           <button onClick={() => {
@@ -512,6 +541,17 @@ export default function PracticePage() {
           }}>Practise as a student</button>
         </section>
       </main>
+    );
+  }
+
+  if (profile.persona === 'student' && consentStatus && !consentStatus.active) {
+    return (
+      <StudentConsentGate
+        linkCode={consentStatus.linkCode}
+        checking={consentChecking}
+        onRefresh={refreshConsentStatus}
+        onSignOut={handleSignOut}
+      />
     );
   }
 

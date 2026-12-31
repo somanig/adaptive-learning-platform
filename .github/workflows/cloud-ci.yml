@@ -47,6 +47,12 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
         run: node scripts/classifyCiChange.mjs
 
+      - name: Check repo safety
+        env:
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+        run: node scripts/checkRepoSafety.mjs
+
   docs:
     name: Docs checks
     needs: classify
