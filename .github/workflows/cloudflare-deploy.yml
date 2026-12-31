@@ -90,6 +90,9 @@ jobs:
       - name: Set Turso auth token as Worker secret
         run: printf '%s' "$TURSO_AUTH_TOKEN" | bunx wrangler secret put TURSO_AUTH_TOKEN --config wrangler.local.jsonc
 
+      - name: Check Turso restore point
+        run: bunx tsx scripts/backupGuard.ts
+
       - name: Build Cloudflare application
         run: bun run cf:build
 
@@ -112,7 +115,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cloudflare-deployment-record-${{ github.run_id }}
+          name: deployment-record-${{ github.run_id }}
           path: |
             cloudflare-deployment-record.json
             cloudflare-deployment-summary.md
