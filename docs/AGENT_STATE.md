@@ -1,6 +1,6 @@
 # Agent state
 
-Updated: 2026-12-31 10:02 SGT (Freebuff)
+Updated: 2026-12-31 10:15 SGT (Freebuff)
 
 ## Live
 
@@ -8,6 +8,12 @@ Updated: 2026-12-31 10:02 SGT (Freebuff)
 - Build: 606b80013cba7ab997c9e6d494d567abf6c10935
 - Database: Turso `adaptive-p6-pilot` (Singapore)
 - Released topics: none yet
+
+## Medhora
+
+- Code lives in `medhora/`, merged to main as 41be3ac.
+- Not deployed yet. Freebuff is setting up its database and host.
+- Curriculum: 288 objectives. Question generator: all 288 covered.
 
 ## Merge batch in progress
 
@@ -29,7 +35,7 @@ Updated: 2026-12-31 10:02 SGT (Freebuff)
 | 3 | Learning screens | open | idle | |
 | 4 | Review and admin screens | open | idle | |
 | 5 | Quality and delivery | open | idle | |
-| 6 | Medhora | ChatGPT | assigned | `gpt/medhora-geometry` |
+| 6 | Medhora | ChatGPT | assigned | `gpt/medhora-auth` |
 
 ## Task control
 

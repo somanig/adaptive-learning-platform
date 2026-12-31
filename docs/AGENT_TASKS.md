@@ -33,20 +33,31 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
+### TASK-003 - Student sign-in for the Medhora app
+- Agent: chatgpt
+- Lane: 6, Medhora
+- Branch: gpt/medhora-auth from main
+- Status: open
+- Objective: a student can sign in to the Medhora app with Google through Firebase Authentication. The practice endpoints require a signed-in user and stop using the temporary development practice ID.
+- Scope: work inside `medhora/` only. Use the same Firebase project as the pilot. Read the Firebase web config from environment or build config; never commit secrets. Front end: a sign-in screen and sign-out, and the practice page uses the signed-in user's ID instead of the development ID. Worker: verify the Firebase ID token on `GET /api/practice/next` and `POST /api/practice/answer`, and return 401 when it is missing or invalid. You may copy the token-check approach already used in `cloudflare/worker.ts` for the pilot and adapt it. Do not change Firebase console settings, parent sign-up or admin screens. Do not touch files outside `medhora/`.
+- Done when: tests cover a missing token, a bad token and a good token (a stubbed verifier is fine), the temporary development ID is gone from the practice flow, existing tests pass, and the README lists the environment values needed.
+- Checks: `npm run verify` inside `medhora/`, plus the repository required check CI gate green on the pull request.
+
+#### Agent report
+Not started.
+
 ### TASK-002 - Geometry question templates for the Medhora app
 - Agent: chatgpt
 - Lane: 6, Medhora
 - Branch: gpt/medhora-geometry from main
-- Status: blocked
+- Status: done
 - Objective: the Medhora practice engine generates a valid, checked question for every one of the 288 curriculum rows. Today 255 are covered and 33 shape and geometry rows are not.
 - Scope: work inside `medhora/` only. Mainly `medhora/shared/questionGenerator.ts`, its tests and its README. Add templates for the uncovered rows: 2D and 3D shapes, perpendicular and parallel lines, line symmetry, nets, special quadrilaterals, triangle, parallelogram, rhombus and trapezium properties, circle area and circumference. Each template must compute the correct answer itself and must pass the existing deterministic checker. Do not change curriculum data, do not change the curriculum table, and do not touch the P6 pilot files outside `medhora/`. Do not use an AI service.
 - Done when: the coverage test reports all 288 curriculum rows covered, every generated question passes the checker, the existing tests still pass, and the README says how to run the checks.
 - Checks: `npm run verify` inside `medhora/`, plus the repository required check CI gate green on the pull request.
 
 #### Agent report
-Implemented geometry templates for the previously uncovered 33 curriculum rows in `medhora/shared/questionGenerator.ts`, strengthened `medhora/tests/generator.test.ts` to generate and self-check ten questions per each of the 288 curriculum rows (2,880 generated questions), and documented the Medhora verification command in `medhora/README.md`. PR #168 is open: https://github.com/somanig/adaptive-learning-platform/pull/168 (head `a5dd29138ce401bcc0c8d5f9ef76938be6b92fc8`).
-
-Blocked from completion because `npm run verify` inside `medhora/` could not be executed in this session: the available runtime cannot reach GitHub/npm to obtain the Medhora source/dependencies. The repository's root Cloud CI workflow does not run the Medhora package's verify command, so its eventual CI gate result cannot substitute for that required check. The PR's root CI run #1600 was queued/in progress at the last check; no green result is claimed. Freebuff needs to run `cd medhora && npm install && npm run verify` in a network-enabled checkout before this task can be considered complete.
+Added geometry templates for all 33 uncovered rows. Coverage test now generates and checks 10 questions per row (2,880 total). Freebuff ran `npm install` and `npm run verify` locally: lint, typecheck, 12 tests and build passed. CI gate passed. Merged as 41be3ac.
 
 ### TASK-001 - Get PR #161 checks passing
 - Agent: chatgpt
