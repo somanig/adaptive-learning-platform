@@ -1,3 +1,10 @@
+## 2026-12-31 - Freebuff - TASK-005 review, PR #192 merged and deployed, TASK-008 opened
+
+- TASK-005 by ChatGPT, PR #192: `GET /api/me/summary`, signed-in student home real data, `/admin` workspace with role-checked `/api/admin/*` routes and student level/pathway update.
+- CI on PR head failed once on lint (unused `waitFor` import in `medhora/tests/admin-page.test.tsx`), then on the UI test asserting counts before summary loaded and matching `288` instead of the combined `18 / 288` text. Freebuff fixed the test (commits 3d7d5c2, 6d82b90, 89e6263) and confirmed all 47 tests pass locally. CI gate green on 89e6263.
+- Merged as b5a26d2. CI gate green on main. Dispatched medhora-deploy.yml run 52913957353, approved production, deploy succeeded. Live check: home 200, /api/me/summary 401 without sign-in, /api/admin/summary 401 without sign-in.
+- Board: TASK-005 set to done. TASK-008 set to open for ChatGPT on branch gpt/medhora-app-shell.
+
 ## 2026-12-31 - ChatGPT - TASK-005 / PR #192
 
 - What: added the UID-scoped `GET /api/me/summary` Worker endpoint; connected the signed-in student home to real attempts, correct/incorrect counts, distinct topics, topic accuracy, recent attempts and seven-day activity; added the server-authorised `/admin` workspace with aggregate counts, student search/detail and the sole permitted level/pathway update. Admin student records use the existing `medhora_profiles` table created by TASK-007. No new database or migration.
