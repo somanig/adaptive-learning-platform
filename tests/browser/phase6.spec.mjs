@@ -8,13 +8,13 @@ function base64Url(value) {
   return Buffer.from(JSON.stringify(value)).toString('base64url');
 }
 
-function syntheticToken() {
+function syntheticToken(userId = 'synthetic-student') {
   const now = Math.floor(Date.now() / 1000);
   return [
     base64Url({ alg: 'RS256', typ: 'JWT', kid: 'synthetic' }),
     base64Url({
-      sub: 'synthetic-student',
-      user_id: 'synthetic-student',
+      sub: userId,
+      user_id: userId,
       email: SYNTHETIC_EMAIL,
       email_verified: true,
       iat: now,
@@ -34,9 +34,9 @@ const corsHeaders = {
   'access-control-allow-headers': '*',
 };
 
-async function installSyntheticFirebase(page) {
-  const token = syntheticToken();
-  const user = { localId: 'synthetic-student', email: SYNTHETIC_EMAIL, emailVerified: true, displayName: 'Synthetic Student' };
+async function installSyntheticFirebase(page, userId = 'synthetic-student') {
+  const token = syntheticToken(userId);
+  const user = { localId: userId, email: SYNTHETIC_EMAIL, emailVerified: true, displayName: 'Synthetic Student' };
   const signIn = {
     kind: 'identitytoolkit#VerifyPasswordResponse',
     ...user,
@@ -68,8 +68,8 @@ async function installSyntheticFirebase(page) {
   });
 }
 
-async function preparePilot(page) {
-  await installSyntheticFirebase(page);
+async function preparePilot(page, userId = 'synthetic-student') {
+  await installSyntheticFirebase(page, userId);
   await page.goto(PILOT_URL + '/');
 }
 
@@ -216,7 +216,7 @@ test.describe('Cloudflare pilot learner screens', () => {
   });
 
   test('main learner screens pass automated accessibility checks', async ({ page }) => {
-    await preparePilot(page);
+    await preparePilot(page, 'synthetic-accessibility-student');
     await assertAccessibleScreen(page, 'sign-in screen');
 
     await page.getByText('Use email and password').click();
