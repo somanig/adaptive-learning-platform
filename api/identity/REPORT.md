@@ -63,7 +63,7 @@ Existing branch files also read while fixing and extending the implementation:
 | `api/identity/tests/requestRoleEnforcement.test.ts` | changed | Spoofed headers and unknown stored roles | 45 | itself |
 | `api/identity/tests/guardianAccess.test.ts` | changed | Guardian role, link ownership, active status and consent scope | 94 | itself |
 | `api/identity/tests/roleResolution.test.ts` | added | Enabled role lookup and role-only admin check | 46 | itself |
-| `api/identity/tests/firebaseTokenVerifier.test.ts` | added | Header rejection, key-service outage and project configuration | 40 | itself |
+| `api/identity/tests/firebaseTokenVerifier.test.ts` | added | Header rejection, key-service outage and project configuration | 47 | itself |
 | `api/identity/tests/profileLookup.boundaries.test.ts` | added | Non-disclosure, disabled profiles, invalid ids and role boundaries | 66 | itself |
 | `api/identity/tests/guardianAccess.contract.test.ts` | added | Guardian ownership and consent contract cases | 69 | itself |
 | `api/identity/tests/sessionRead.security.test.ts` | added | Malformed claims, future times, expiry and outage mapping | 59 | itself |
