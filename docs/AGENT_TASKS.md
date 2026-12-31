@@ -62,6 +62,22 @@ Done on branch `agent/freebuff/task-045-safety-review` from current `main`. Adde
 #### Agent report
 Implemented `api/adapters/sqlClient.ts` and `api/adapters/turso/` with `TursoSharedStore`, `TursoIdentityStore` and `TursoPracticeStore` over the existing add-only migrations. The ports did not change. Tests use a fake SQL client that records SQL and params and cover insert, read by id, scoped reads, disabled profile, duplicate attempt counted once, and audit lines with no answer or learner text. Added `test:adapters`, chained it into `test:unit`, added a CI step, plus README and REPORT. Schema gaps noted for later add-only migrations: `profiles` has no `enabled` column, `attempts` has no `outcome` column, and identity `guardian_links` has no `status` column. Migration not run, nothing deployed.
 
+### TASK-022 - Turso adapters for content, guardian, admin and learning
+- Agent: freebuff
+- Lane: 14, Data adapters
+- Branch: `agent/freebuff/task-022-turso-domain-adapters` from main
+- Status: review
+- Needs first: TASK-013, TASK-014, TASK-018, TASK-019 on main, and TASK-021 for the shared SQL client.
+- Objective: `ContentStore`, `GuardianStore`, `AdminStore`, `AttemptsReader` and `MasteryStore` have real Turso adapters with tests against the fake SQL client. Carries out sections 5.2, 5.3, 5.4 and 5.5.
+- Scope: add files under `api/adapters/turso/` only, plus test wiring, README and REPORT.md. Do not change port method shapes unless one is missing. Do not touch live Turso or run migrations.
+- What to port: read `server/lib/questionBankRepository.ts`, `cloudflare/database.ts` and the guardian and admin tables added by TASK-012. The learning adapter writes `mastery` only through `MasteryStore`. No Firestore or Gemini imports.
+- Rules: the two `guardian_links` definitions from `api/identity` and `api/guardian` must be reconciled with one chosen table, noted in the report.
+- Tests: fake SQL tests per adapter; cover pagination, release lookup, consent join, delete leaves one audit line without child data, mastery write only through the engine store.
+- CI: extend `test:adapters`. Do not deploy.
+
+#### Agent report
+Done on branch `agent/freebuff/task-022-turso-domain-adapters` from main. Added Turso adapters under `api/adapters/turso/` for `ContentStore`, `GuardianStore` with an audit sink, `AdminStore`, `AttemptsReader` and `MasteryStore`, reusing the TASK-021 SQL client and fake SQL test helper. Port method shapes did not change. Chose the `api/guardian` `guardian_links` table and noted it, plus the admin, learner boundary and release schema mappings, for Gopal in `api/adapters/turso/REPORT.md`. Tests in their own files cover pagination, release lookup, consent join, delete with one child-free audit line, and mastery written only through the learning engine store. `npm run test:adapters` passes with 29 tests and `npx tsc --noEmit` passes. `test:adapters` already includes the new test files. No migration run, no live Turso, no merge, no deploy. Details: `api/adapters/turso/README.md` and `api/adapters/turso/REPORT.md`.
+
 ### TASK-023 - One API Worker with module routes and a router
 - Agent: freebuff
 - Lane: 15, API worker
