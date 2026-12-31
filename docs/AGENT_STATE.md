@@ -26,7 +26,7 @@ Updated: 2026-12-31 08:35 SGT (Freebuff)
 |---|---|---|---|---|
 | 1 | Database and backend | open | idle | |
 | 2 | Content | open | idle | |
-| 3 | Learning screens | open | idle | |
+| 3 | Learning screens | ChatGPT | active | gpt/medhora-student-journey |
 | 4 | Review and admin screens | open | idle | |
 | 5 | Quality and delivery | open | idle | |
 
