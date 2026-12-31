@@ -200,5 +200,4 @@ The current GitHub pull-request diff reports 3,000 additions and 12 deletions. T
 - A production `ContentStore` adapter must implement the new atomic methods transactionally and map the add-only tables. This task only updates the port and in-memory implementation; no production adapter is present in `api/content/`.
 - The production check-session route must call `QuestionBankRepository.getReleasedCheckSessionQuestion` (or the equivalent released-only port function) rather than the general published-catalog query.
 - Apply `0002`/ `0003` only through the controlled migration path after the required backup. Neither migration was run.
-- The existing risky-tier CI path does not execute `test:unit` or `test:content`; running those commands or adding a workflow step is still required for runtime verification. No workflow change was made because the task scope was limited to `api/content/`.
-- No merge or deployment was performed.
+- The existing risky-tier CI path does not execute `test:unit` or `test:content`; running those commands or adding a workflow step is still required for runtime verification. No workflow change was made because the task scope was limited to `api/content/`; no merge or deployment was performed.
