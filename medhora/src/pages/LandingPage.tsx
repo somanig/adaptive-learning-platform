@@ -132,7 +132,7 @@ export default function LandingPage() {
                     <div className="preview-label-row"><span className="preview-kicker">ILLUSTRATIVE QUESTION</span><span className="preview-tag">Primary 6 · Standard · Algebra</span></div>
                     <h2>Solve for <em>x</em></h2>
                     <div className="preview-equation">3x + 5 = 20</div>
-                    <div className="preview-answer-row"><div className="preview-answer">Your answer <strong>x = ?</strong></div><span className="preview-check">Check answer</span></div>
+                    <div className="preview-answer-row"><div className="preview-answer">Your answer <strong>x = ?</strong></div><span className="preview-status">Example answer</span></div>
                     <div className="preview-feedback"><span className="preview-checkmark">✓</span><div><strong>Worked answer example</strong><small>Follow each step to see how the answer is found.</small></div></div>
                     <ol className="preview-steps"><li><span>01</span><code>3x + 5 = 20</code><small>Start with the equation.</small></li><li><span>02</span><code>3x = 20 − 5</code><small>Subtract 5 from both sides.</small></li><li><span>03</span><code>3x = 15</code><small>Simplify the right side.</small></li><li className="step-final"><span>04</span><code>x = 5</code><small>Divide both sides by 3.</small></li></ol>
                   </div>
