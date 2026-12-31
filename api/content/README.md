@@ -39,3 +39,26 @@ An objective release requires every non-retired bank item for that objective to 
 Check-session callers must use `getCheckSessionItem`. It fails closed unless the item is a bank item with released status and is named in an objective release record. Draft, in-review, approved-but-unreleased, retired and generated items are refused.
 
 `migrations/0002_content_review_release.sql` adds a unique index enforcing one review row per item. It is add-only and was not executed. A production `ContentStore` adapter must implement `putReviewIfAbsent` transactionally.
+
+
+## Review queue and objective release flow
+
+The review pipeline is implemented behind the existing `ContentStore` boundary. It does not import the pilot Worker, Firebase, Firestore, or network clients.
+
+- `reviewChecks.ts` ports the prototype checks for stored validity, published state, clear quarantine, no additional human-review flag, and deterministic evaluator self-check. It hashes the reviewer-visible bank snapshot with SHA-256.
+- `reviewQueue.ts` lists bank items for one objective, attaches current and historical sign-offs, calculates approved/rejected/missing counts, evaluates release blockers, and lists objective release gates.
+- `reviewSignoff.ts` accepts reviewer or administrator actors, moves draft items into review, saves one effective decision per item/content pass, and ports the prototype batch sign-off of all passing items. Notes are required and limited to 500 characters.
+- A changed content hash starts a new review pass. Old decisions remain as history but cannot approve the changed snapshot. A second individual decision on the same pass is refused; the prototype's batch path can update an existing non-approved sign-off for that pass.
+- `reviewRelease.ts` releases one or more objectives atomically. Every non-retired bank item must pass every review check and have a current approval. Generated items are excluded. Releasing an already released, unchanged objective is allowed and writes another release record and audit row, matching the pilot behaviour.
+- Withdrawal is administrator-only, requires a 1–1000 character reason, and is all-or-none for a batch. It deactivates the release and returns released items to approved state.
+- `getCheckSessionItem` and `QuestionBankRepository.getReleasedCheckSessionQuestion` fail closed unless the item is a released bank item, has a current approval, is student-eligible, and belongs to an active objective release whose content hash still matches. Static fallback and generated items are not used by this check-session lookup.
+
+## Audit and privacy
+
+Review events contain only action, actor ID, objective/item IDs, timestamps, decision metadata, content hash and review pass. They do not copy free-form reviewer comments, question text, answers, learner identifiers or learner activity. Release audit rows contain action, objective, actor, time, item count and approved count; free-form withdrawal reasons are validated but are not copied into audit details.
+
+The store exposes objective-scoped review-event and release-audit listing queries for reviewer/admin reporting. The migration `0003_content_review_release_audit.sql` adds the review-pass sign-off, metadata-only event, release snapshot and release audit tables. It is add-only and was not executed.
+
+## Tests
+
+The prototype assertions are ported into separate suites for review checks, queue/gates, sign-offs and batch sign-off, release/withdrawal, store invariants and released-only check-session delivery. Tests use synthetic bank records only. Run `npm run test:content`; the root `test:unit` script includes it.
