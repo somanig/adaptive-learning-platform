@@ -15,6 +15,13 @@ describe('LandingPage', () => {
     expect(screen.getByText(/Primary through Secondary/)).toBeInTheDocument();
   });
 
+  it('introduces family and educator pathways without claiming they are live', () => {
+    render(<LandingPage />);
+    expect(screen.getByRole('heading', { name: /supporting the people around every learner/i })).toBeInTheDocument();
+    expect(screen.getByText(/Family workspace in development/i)).toBeInTheDocument();
+    expect(screen.getByText(/Educator workspace in development/i)).toBeInTheDocument();
+  });
+
   it('states that MEDHORA is always free for learners', () => {
     render(<LandingPage />);
     expect(screen.getByText(/Always free for learners/i)).toBeInTheDocument();
