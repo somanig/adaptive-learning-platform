@@ -44,16 +44,15 @@ What the agent did, files changed, check results, anything still open.
 - Checks: `npm run verify` inside `medhora/`, plus CI gate green.
 
 #### Agent report
-Rechecked the reopened assignment against the current main-branch Worker, the approved design brief, the existing cover/home implementation and the latest exact-head CI. The public cover and signed-in student dashboard implementation are already present on this assigned branch. The signed-in home uses Firebase identity and shows unavailable states rather than inventing learner scores, streaks, topic progress or activity.
+Rechecked the reopened assignment against the current main-branch Worker, approved design brief, assigned branch and latest exact-head CI. The public cover and signed-in student dashboard implementation are already present on this branch. The signed-in home uses the authenticated Firebase account identity and honest unavailable states rather than inventing learner scores, streaks, topic progress or activity.
 
 Existing implementation files: `medhora/src/pages/LandingPage.tsx`, `medhora/src/styles/global.css`, `medhora/tests/landing.test.tsx`, `medhora/README.md`.
 
-Verification on exact PR head `f2b3e014152309bd33e0ed3cf92c7934b8ccbc54`: Cloud CI run [#1646](https://github.com/somanig/adaptive-learning-platform/actions/runs/52896421677) passed Medhora dependency installation, lint, typecheck, tests and production build; repository Normal change checks and required `CI gate` also passed.
+Verification on exact PR head `ddc408065fb7b69bf3c7f3640ecbcdd7f7b0f3b7`: Cloud CI run [#1647](https://github.com/somanig/adaptive-learning-platform/actions/runs/52896587627) passed the Medhora dependency-install, lint, typecheck, test and production-build job; repository Normal change checks and the required `CI gate` also passed.
 
-The task cannot meet its real-data acceptance criterion within its explicit front-end-only/no-Worker-API-change scope. The current main-branch `medhora/worker/index.ts` authenticates practice question and answer requests and stores attempts, but exposes no authenticated user-scoped read endpoint for the student's saved attempts, topic progress, streak or recent activity. The browser must not query Turso directly. No safe front-end-only change can supply that missing data, so the dashboard correctly remains honest about unavailable data. A backend summary endpoint would require a separately scoped task; I have not created or proposed one.
+The task cannot meet its real-data acceptance criterion within its explicit front-end-only/no-Worker-API-change scope. The current main-branch `medhora/worker/index.ts` authenticates practice requests and writes attempts to the canonical Turso database, but exposes no authenticated user-scoped read endpoint for saved attempts, topic progress, streak or recent activity. The browser must not query Turso directly. No safe front-end-only change can supply this missing data, so the dashboard correctly shows unavailable states. No Worker/API changes or database changes were made.
 
-PR #174 remains open and unmerged. Branch `gpt/medhora-cover` is 39 commits ahead and 4 behind `main`; no rebase, merge or deployment was performed. Single-database architecture remains Turso behind Cloudflare, with Firebase identity only. The separate Lovable Supabase project remains an unconnected visual reference.
-
+PR #174 remains open and unmerged. The assigned branch is 41 commits ahead and 5 behind `main`; GitHub reports the PR as not mergeable. No rebase, merge or deployment was performed. Turso remains the single canonical application database behind Cloudflare; Firebase is identity only; the separate Lovable Supabase project remains unconnected.
 ### TASK-003 - Student sign-in for the Medhora app
 - Agent: chatgpt
 - Lane: 6, Medhora
