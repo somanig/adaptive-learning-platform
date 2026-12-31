@@ -186,6 +186,7 @@ test('withdrawal clears active release, returns items to approved and writes aud
   await seedBankItem(store, 'withdraw-success', 'withdraw-success-objective');
   await approve(store, 'withdraw-success', 'withdraw-success-approve');
   await releaseObjective(store, 'withdraw-success-objective', admin, fixedOptions('withdraw-success-release'));
+  await releaseObjective(store, 'withdraw-success-objective', admin, fixedOptions('withdraw-success-repeat'));
   const withdrawn = await withdrawObjective(
     store,
     'withdraw-success-objective',
@@ -198,11 +199,11 @@ test('withdrawal clears active release, returns items to approved and writes aud
   assert.equal((await store.getItem('withdraw-success'))?.status, 'approved');
   assert.equal((await store.listReleases('withdraw-success-objective')).filter((entry) => entry.active).length, 0);
   const audits = await store.listReleaseAudits('withdraw-success-objective');
-  assert.equal(audits.length, 2);
-  assert.equal(audits[1].action, 'withdraw');
-  assert.equal(audits[1].actorId, admin.id);
-  assert.equal(audits[1].itemCount, 1);
-  assert.equal(audits[1].note, null);
+  assert.equal(audits.length, 3);
+  assert.equal(audits[2].action, 'withdraw');
+  assert.equal(audits[2].actorId, admin.id);
+  assert.equal(audits[2].itemCount, 1);
+  assert.equal(audits[2].note, null);
   const events = await store.listReviewEvents('withdraw-success-objective');
   assert.ok(events.some((entry) => entry.action === 'withdraw'));
 });
