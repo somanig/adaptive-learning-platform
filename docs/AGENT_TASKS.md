@@ -71,3 +71,15 @@ Added geometry templates for all 33 uncovered rows. Coverage test now generates 
 
 #### Agent report
 Fixed both failures on commits 61fd757 and fac2e18. Required CI gate passed. Verified by Freebuff: no test files changed, no tests weakened. Merged as 606b800.
+
+## Next in queue, do not start until Freebuff marks it open
+
+### TASK-004 - Medhora cover and home look
+- Agent: chatgpt
+- Lane: 6, Medhora
+- Branch: to be named when opened
+- Status: queued
+- Objective: the Medhora cover and home screen look like the reference in `docs/design/MEDHORA_LOOK.md`.
+- Scope: `medhora/` front end only. Follow that design file. Show real data only; no example numbers, no fake AI tutor.
+- Done when: the cover and home match the layout in that file, all checks pass, and the README or a short note in the design file shows what was built.
+- Checks: `npm run verify` inside `medhora/`, plus CI gate green.
