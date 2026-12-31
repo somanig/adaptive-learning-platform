@@ -82,6 +82,8 @@ export default function PracticePage() {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
   const [summary, setSummary] = useState<StudentSummary | null>(null);
+  const [summaryError, setSummaryError] = useState<string>('');
+  const [summaryLoading, setSummaryLoading] = useState<boolean>(false);
 
   const topicRows = useMemo(() => {
     if (!profile) return [];
@@ -168,12 +170,17 @@ export default function PracticePage() {
   useEffect(() => {
     if (!user || !profile || (profile.persona !== 'student' && !profile.practiseAsStudent)) {
       setSummary(null);
+      setSummaryError('');
+      setSummaryLoading(false);
       return;
     }
     let active = true;
+    setSummaryLoading(true);
+    setSummaryError('');
     medhoraRequest<StudentSummary>(user, '/api/me/summary')
       .then((data) => { if (active) setSummary(data); })
-      .catch(() => { if (active) setSummary(null); });
+      .catch((cause: unknown) => { if (active) { setSummary(null); setSummaryError(cause instanceof Error ? cause.message : 'Could not load your learning summary.'); } })
+      .finally(() => { if (active) setSummaryLoading(false); });
     return () => { active = false; };
   }, [user, profile]);
 
@@ -436,6 +443,8 @@ export default function PracticePage() {
       loading={loading}
       error={error}
       summary={summary}
+      summaryError={summaryError}
+      summaryLoading={summaryLoading}
       onLoadNext={loadNext}
       onCheckAnswer={checkAnswer}
       onEditProfile={() => setEditingProfile(true)}
