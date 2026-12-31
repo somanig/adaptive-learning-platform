@@ -34,6 +34,21 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
+### TASK-030 - Connect the learning engine to practice and checks
+- Agent: freebuff
+- Lane: 21, Learning wire
+- Branch: `agent/freebuff/task-030-engine-wire` from main
+- Status: review
+- Needs first: TASK-013, TASK-014 and TASK-027 on main, and TASK-016.
+- Objective: every practice attempt goes to the learning engine, which updates mastery and returns the next item, and only reviewed-bank check sessions can confirm mastery. Carries out Phase 6 and section 6 steps 4 and 5.
+- Scope: create `api/learning/service/` wiring only, using the ports of `api/learning/`, `api/practice/` and `api/content/`. Do not change engine rules. Do not touch `medhora/` or other modules.
+- Rules: generated practice moves a learner towards mastery only; checks use released items only; spaced revisit comes from `next_review_at`; no streak penalty, ranking or ability label.
+- Tests: attempt updates mastery once; generated answer never confirms mastery; released check answer can confirm; revisit date set; duplicate attempt does not double count.
+- CI: `test:learning-wire`. Do not deploy.
+
+#### Agent report
+Done on branch `agent/freebuff/task-030-engine-wire` from current `main`. Added `api/learning/service/` wiring only: attempt handling, check handling, next-item selection and revisit date, with README and REPORT.md. No change to engine rules or ports, `api/practice/`, `api/content/` or `medhora/`. Five tests in `api/learning/service/tests/wire.test.ts` use in-memory stores and cover the five listed cases. Added `test:learning-wire` to `package.json` and chained it into `test:unit`. Checks: `npx tsc --noEmit` passed, `npm run test:learning-wire` passed, `node scripts/checkRepoSafety.mjs` passed. No migration, no new dependency, no deploy, no merge. Open: Worker learning routes still 501 (TASK-031), production Turso adapters are TASK-021 and TASK-022.
+
 ### TASK-045 - Child-safety and privacy review before real children
 - Agent: freebuff
 - Lane: 36, Safety review
