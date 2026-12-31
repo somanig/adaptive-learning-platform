@@ -70,7 +70,7 @@ export default function PracticePage() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [editingProfile, setEditingProfile] = useState(false);
   const [profileForm, setProfileForm] = useState<ProfileForm>(blankForm);
-  const [curriculumId, setCurriculumId] = useState<string>('');
+  const [curriculumId, setCurriculumId] = useState<string>('');\n  const [activeCurriculumId, setActiveCurriculumId] = useState<string>('');
   const [question, setQuestion] = useState<Question | null>(null);
   const [attemptId, setAttemptId] = useState<string>('');
   const [curriculumTitle, setCurriculumTitle] = useState<string>('');
@@ -238,11 +238,16 @@ export default function PracticePage() {
 
   async function loadNext() {
     if (!user) return;
-    const row = topicRows.find((item) => curriculumRowId(item) === curriculumId);
-    if (!row) {
+    const matchingRows = rows.filter((item) =>
+      item.level === profile?.primaryLevel &&
+      (profile.primaryLevel < 5 || item.pathway === profile.mathsPathway) &&
+      item.topic === curriculumId
+    );
+    if (!matchingRows.length) {
       setError('Choose a topic first.');
       return;
     }
+    const row = matchingRows[Math.floor(Math.random() * matchingRows.length)]!;
     setLoading(true);
     setError('');
     setResult(null);
@@ -267,8 +272,7 @@ export default function PracticePage() {
 
   async function checkAnswer() {
     if (!question || !attemptId || !user) return;
-    const row = topicRows.find((item) => curriculumRowId(item) === curriculumId);
-    if (!row) return;
+    if (!activeCurriculumId) return;
     setLoading(true);
     setError('');
     try {
@@ -277,7 +281,7 @@ export default function PracticePage() {
       const response = await fetch(`${API_BASE}/api/practice/answer`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ attemptId, curriculumId: id, answer, question }),
+        body: JSON.stringify({ attemptId, curriculumId: activeCurriculumId, answer, question }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? 'Failed to check answer.');
@@ -413,7 +417,7 @@ export default function PracticePage() {
             setAnswer('');
           }}>
             {topicRows.map((topic) => (
-              <option key={curriculumRowId(topic)} value={curriculumRowId(topic)}>
+              <option key={topic.topic} value={topic.topic}>
                 {topic.topic}
               </option>
             ))}
