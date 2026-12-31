@@ -106,7 +106,7 @@ export default function LandingPage() {
       <main>
         <section className="nova-hero">
           <div className="container nova-hero-inner">
-            <span className="announcement-pill"><span className="announcement-dot"/> FREE PILOT <i/> SINGAPORE MOE PRIMARY MATHEMATICS</span>
+            <span className="announcement-pill"><span className="announcement-dot"/> FREE PILOT <i/> SINGAPORE MOE PRIMARY MATHEMATICS <span aria-hidden="true">→</span></span>
             <h1>Build understanding.<br/><span>One step at a time.</span></h1>
             <p className="hero-description">Personalised Primary Mathematics practice, instant marking and step-by-step answers — designed to help every learner understand the next step.</p>
             <div className="hero-actions">
