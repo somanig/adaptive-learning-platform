@@ -471,6 +471,15 @@ function choiceQuestion(text: string, answer: string, distractors: string[], mis
 function geometry2D(row: CurriculumRow): Question | null {
   const code = row.objective_code;
   const shapes = ['rectangle', 'square', 'triangle', 'circle', 'half circle', 'quarter circle'];
+  if (row.level === 2) {
+    const patterns = [
+      ['square, triangle, square, triangle, ...', 'square'],
+      ['circle, rectangle, circle, rectangle, ...', 'circle'],
+      ['large square, small square, large square, small square, ...', 'large square'],
+    ];
+    const pattern = patterns[randInt(0, patterns.length - 1)]!;
+    return choiceQuestion('Complete the repeating pattern: ' + pattern[0] + ' What comes next?', pattern[1], ['triangle', 'rectangle', 'small square'], '2d_shape_patterns');
+  }
   if (code.endsWith('-01')) {
     const shape = shapes[randInt(0, shapes.length - 1)]!;
     const descriptions: Record<string, string> = {
@@ -567,7 +576,7 @@ function triangleGeometry(row: CurriculumRow): Question | null {
 }
 
 function specialQuadrilateral(row: CurriculumRow): Question | null {
-  if (row.objective_text.toLowerCase().includes('unknown angles') || Math.random() < 0.55) {
+  if (row.objective_text.toLowerCase().includes('unknown angles')) {
     const a = randInt(35, 145);
     const b = 180 - a;
     return makeQuestion({
