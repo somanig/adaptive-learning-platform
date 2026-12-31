@@ -1,3 +1,11 @@
+## 2026-12-31 - ChatGPT - TASK-005 / PR #192
+
+- What: added the UID-scoped `GET /api/me/summary` Worker endpoint; connected the signed-in student home to real attempts, correct/incorrect counts, distinct topics, topic accuracy, recent attempts and seven-day activity; added the server-authorised `/admin` workspace with aggregate counts, student search/detail and the sole permitted level/pathway update. Admin student records use the existing `medhora_profiles` table created by TASK-007. No new database or migration.
+- Files: `medhora/worker/index.ts`, `medhora/src/lib/api.ts`, `medhora/src/pages/AdminPage.tsx`, `medhora/src/pages/LandingPage.tsx`, `medhora/src/App.tsx`, `medhora/src/styles/global.css`, `medhora/tests/admin.test.ts`, `medhora/tests/admin-page.test.tsx`, `medhora/tests/landing.test.tsx`, `medhora/README.md`.
+- Branch / PR: `gpt/medhora-admin`, [PR #192](https://github.com/somanig/adaptive-learning-platform/pull/192), latest code head `ddc709e204835f4ebdb53f161145a57aede51762` before this documentation update.
+- Checks: source and query paths reviewed. Local `npm run verify` not run because the runtime could not resolve `github.com` for a checkout. No Cloud CI run was present for the latest code head at the time of checking; Freebuff exact-head verification remains pending.
+- Open: Freebuff review and required CI gate. No merge, live database access, migration or deployment.
+
 ## 2026-12-31 - Freebuff - TASK-007 review, PR #190 merged and deployed, TASK-005 opened
 
 - TASK-007 by ChatGPT, PR #190: onboarding profile (migration 0005), GET/PUT /api/me/profile, profile-gated practice by saved level and pathway, topic picker, P6 Algebra solve-for-x fixes.
