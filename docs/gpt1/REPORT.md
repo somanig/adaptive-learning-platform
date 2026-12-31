@@ -1,31 +1,37 @@
-# gpt1 report
-
-TASK: TASK-XXX
-PR: #XXX
-BRANCH: gpt/task-xxx-name
-STATUS: done | blocked | needs decision
+TASK: TASK-010
+PR: #198
+BRANCH: feat/medhora-practice-option-cards
+STATUS: done
 
 ## What I did
 
-Three to six short lines. Plain words.
+- Reduced the practice chooser to Quick practice, Quiz and Step by step.
+- Removed Challenge and Timed drill from the mode list.
+- Removed countdown state, timer effects and timer display code.
+- Removed the end-only working review path and its unused styles.
+- Updated practice tests to cover the three remaining modes and the existing session flow.
 
 ## Files changed
 
-- path/one
-- path/two
+- medhora/src/pages/PracticePage.tsx
+- medhora/src/styles/practice-options.css
+- medhora/tests/practice.test.tsx
+- docs/gpt1/REPORT.md
 
 ## Checks run
 
-- command: result
+- `npm run verify` in `medhora/`: not run in this GitHub-only session; no local checkout or package runtime is available.
 
 ## Pull request checks
 
-Green or red, and which check failed.
+- Pending at report time. The newest commit did not yet have a GitHub Actions run returned.
 
 ## Open questions and risks
 
-Anything Buffy or Gopal must know. Write "none" when there is nothing.
+- The PR description has been updated to match the three-mode scope.
+- GitHub currently reports the PR as mergeable.
+- Local `npm run verify` remains to be run by Buffy.
 
 ## Next step
 
-One line: what Buffy should do next.
+Buffy should run `npm run verify`, review the newest PR head and resolve the GitHub mergeability warning.

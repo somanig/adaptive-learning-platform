@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import type { User } from 'firebase/auth';
 import type { StudentSummary } from '../lib/api';
 import './StudentAppShell.css';
@@ -22,36 +22,18 @@ type CurriculumRow = {
   objective_code: string;
   objective_text: string;
 };
-type Question = {
-  text: string;
-  format: 'numeric' | 'multiple_choice';
-  answer: string;
-  steps: string[];
-  difficulty: string;
-  misconceptionTag: string;
-  choices?: string[];
-};
-type Result = { outcome: string; correctAnswer: string; steps: string[] };
 type Props = {
   user: User;
   profile: Profile;
   topicRows: CurriculumRow[];
   curriculumId: string;
   onTopicChange: (topic: string) => void;
-  question: Question | null;
-  curriculumTitle: string;
-  answer: string;
-  onAnswerChange: (answer: string) => void;
-  result: Result | null;
-  loading: boolean;
-  error: string;
   summary: StudentSummary | null;
   summaryError: string;
   summaryLoading: boolean;
-  onLoadNext: () => void;
-  onCheckAnswer: () => void;
   onEditProfile: () => void;
   onSignOut: () => void;
+  practiceContent: ReactNode;
 };
 
 const navigation = [
@@ -74,13 +56,11 @@ function prettyDate(value: string) {
 
 export default function StudentAppShell(props: Props) {
   const {
-    user, profile, topicRows, curriculumId, onTopicChange, question, curriculumTitle,
-    answer, onAnswerChange, result, loading, error, summary, onLoadNext, onCheckAnswer,
-    onEditProfile, onSignOut, summaryError, summaryLoading,
+    user, profile, topicRows, curriculumId, onTopicChange, summary,
+    onEditProfile, onSignOut, summaryError, summaryLoading, practiceContent,
   } = props;
   const [view, setView] = useState('Home');
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [modeOpen, setModeOpen] = useState(false);
   const [videoOpen, setVideoOpen] = useState(false);
   const [tutorOpen, setTutorOpen] = useState(false);
   const [donateOpen, setDonateOpen] = useState(false);
@@ -104,7 +84,7 @@ export default function StudentAppShell(props: Props) {
 
   function chooseTopic(topic: string) {
     onTopicChange(topic);
-    setModeOpen(true);
+    navigate('Practice');
   }
 
   return (
@@ -179,7 +159,7 @@ export default function StudentAppShell(props: Props) {
                 <h2>{activeTopic?.topic ?? 'Choose a topic to begin'}</h2>
                 <p>{activeTopic ? `Continue building your understanding of ${activeTopic.topic.toLowerCase()} with practice matched to your saved level.` : 'Your curriculum topics will appear here.'}</p>
                 <div className="mh-hero-actions">
-                  <button className="mh-button-white" onClick={() => { navigate('Practice'); setModeOpen(true); }}>Continue lesson <span>→</span></button>
+                  <button className="mh-button-white" onClick={() => navigate('Practice')}>Continue lesson <span>→</span></button>
                   <button className="mh-button-ghost" onClick={() => navigate('Videos')}>Explore videos</button>
                 </div>
               </div>
@@ -243,31 +223,7 @@ export default function StudentAppShell(props: Props) {
             })}</div></section>)}</div>
           </>}
 
-          {view === 'Practice' && <>
-            <div className="mh-page-heading"><p className="mh-eyebrow">MATHEMATICS · {levelLabel.toUpperCase()}</p><h1>Practice</h1><p>Questions follow your saved level, pathway and selected topic.</p></div>
-            <section className="mh-card mh-practice-card">
-              <div className="mh-practice-top"><span>Practice question · Quick quiz</span><span className="mh-progress-label">{result ? 'Answer checked' : question ? 'In progress' : 'Ready when you are'}</span></div>
-              <label className="mh-field-label" htmlFor="mh-topic-select">Topic</label>
-              <select id="mh-topic-select" className="mh-topic-select" value={curriculumId} onChange={(event) => onTopicChange(event.target.value)}>
-                {topicRows.map((topic) => <option key={topic.topic} value={topic.topic}>{topic.topic}</option>)}
-              </select>
-              <div className="mh-practice-meta">{levelLabel} · {pathwayLabel} · {curriculumId || 'Choose a topic'}</div>
-              <div className="mh-practice-progress"><span style={{ width: result ? '100%' : question ? '55%' : '0%' }} /></div>
-              {question ? <>
-                <p className="mh-question-title">{curriculumTitle}</p><p className="mh-question-text">{question.text}</p>
-                {question.format === 'multiple_choice' ? <div className="mh-answer-choices">{question.choices?.map((choice) => <label key={choice}><input type="radio" name="mh-answer" value={choice} checked={answer === choice} onChange={() => onAnswerChange(choice)} />{choice}</label>)}</div> : <input className="mh-answer-input" aria-label="Your answer" value={answer} onChange={(event) => onAnswerChange(event.target.value)} placeholder="Type your answer" />}
-                {!result && <button className="mh-button-primary" onClick={onCheckAnswer} disabled={loading || !answer.trim()}>{loading ? 'Checking…' : 'Check my answer'}</button>}
-                {result && <div className={result.outcome === 'correct' ? 'mh-feedback is-correct' : 'mh-feedback is-review'}>
-                  <strong>{result.outcome === 'correct' ? 'That is correct!' : 'Let’s work through it.'}</strong>
-                  {result.outcome !== 'correct' && <p>Correct answer: {result.correctAnswer}</p>}
-                  <ol>{result.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
-                  <button className="mh-button-primary" onClick={onLoadNext} disabled={loading}>Next question</button>
-                </div>}
-              </> : <div className="mh-practice-empty"><span>✦</span><h2>Ready for your next question?</h2><p>Start a question from {curriculumId || 'your chosen topic'}. The question is requested for the exact curriculum row and your saved level.</p><button className="mh-button-primary" onClick={onLoadNext} disabled={loading || !curriculumId}>{loading ? 'Loading…' : 'Start quick quiz'}</button></div>}
-              {error && <p className="mh-error" role="alert">{error}</p>}
-              <div className="mh-practice-actions"><button className="mh-outline-button" onClick={() => setTutorOpen(true)}>Ask tutor for a hint</button><button className="mh-text-link" onClick={() => navigate('Levels & topics')}>Change topic</button></div>
-            </section>
-          </>}
+          {view === 'Practice' && practiceContent}
 
           {view === 'Videos' && <>
             <div className="mh-page-heading"><p className="mh-eyebrow">WATCH & LEARN</p><h1>Teaching videos</h1><p>Maths songs and visual explanations from Numberock.</p></div>
@@ -290,16 +246,6 @@ export default function StudentAppShell(props: Props) {
           </section>}
         </main>
       </div>
-
-      {modeOpen && <div className="mh-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setModeOpen(false); }}>
-        <section className="mh-modal" role="dialog" aria-modal="true" aria-labelledby="mh-mode-title">
-          <p className="mh-eyebrow">{levelLabel} · {pathwayLabel}</p><h2 id="mh-mode-title">Choose how to practise</h2><p className="mh-muted">{curriculumId}</p>
-          <button className="mh-mode-option" onClick={() => { setModeOpen(false); navigate('Practice'); onLoadNext(); }}><strong>Quick quiz</strong><span>Short questions with instant marking</span><b>Available →</b></button>
-          <div className="mh-mode-option is-disabled"><strong>Word problems</strong><span>Real-life stories with working</span><b>Coming soon</b></div>
-          <div className="mh-mode-option is-disabled"><strong>Step-by-step guided</strong><span>Solve together with gentle hints</span><b>Coming soon</b></div>
-          <button className="mh-modal-cancel" onClick={() => setModeOpen(false)}>Cancel</button>
-        </section>
-      </div>}
 
       {videoOpen && <div className="mh-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setVideoOpen(false); }}>
         <section className="mh-modal mh-video-modal" role="dialog" aria-modal="true" aria-labelledby="mh-video-title">
