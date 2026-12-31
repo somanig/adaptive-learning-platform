@@ -171,7 +171,7 @@ list containing the correct answer.
 Run the full Medhora checks from this directory:
 
 ```bash
-npm ci
+npm install
 npm run verify
 ```
 
