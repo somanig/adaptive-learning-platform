@@ -3,4 +3,5 @@
 export interface WorkerEnv {
   ENVIRONMENT?: string;
   FIREBASE_PROJECT_ID?: string;
+  FIREBASE_WEB_CONFIG?: string;
 }

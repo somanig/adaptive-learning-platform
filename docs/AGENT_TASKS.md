@@ -34,6 +34,20 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
+### TASK-024 - Move MEDHORA read routes onto the new Worker
+- Agent: freebuff
+- Lane: 16, Routes
+- Branch: `agent/freebuff/task-024-medhora-read-routes` from main
+- Status: review
+- Needs first: TASK-023 on main.
+- Objective: MEDHORA's read endpoints (curriculum, topics, questions, profile, admin counts) are served by the new Worker with the same JSON shape as today. Carries out Phase 2.
+- Scope: edit only `api/worker/` routes and adapters for these reads. Do not change `medhora/` code, browser code or any write route. Keep the old Worker untouched as the fallback.
+- What to port: read the matching handlers in `medhora/worker/index.ts`. Keep response keys, status codes and cache headers the same. Add one test per endpoint comparing JSON shape against a recorded sample with made-up data.
+- Done when: every listed read endpoint has a test, the build is green, and no write route moved yet. Do not deploy.
+
+#### Agent report
+Done on branch `agent/freebuff/task-024-medhora-read-routes` from latest main. Moved every GET read handler that `medhora/worker/index.ts` serves today onto the new Worker with the same path, status code, JSON keys and `no-store` cache header: `GET /api/config`, `GET /api/subjects`, `GET /api/me/profile`, `GET /api/me/summary`, `GET /api/admin/summary`, `GET /api/admin/students` and `GET /api/admin/students/:uid`. Read adapters live in `api/worker/reads/`; the profile maps the guardian learner profile, the summary and admin student detail come from the practice module summary with topic titles from the content module, and admin aggregates sit behind a read-only `AdminReads` port until the admin module lands. One shape test per endpoint compares the reply with a recorded MEDHORA sample using made-up data only. The MEDHORA Worker has no separate curriculum, topics or questions endpoint; those stay bundled data or the practice route, and no write route moved (admin write methods stay 501). 45 worker tests pass, `npx tsc --noEmit` and `bun run build:worker` pass, and the existing suites stay green. `medhora/`, `cloudflare/`, browser code and deploy workflows are untouched. No deploy, no merge. Details and open items: `api/worker/REPORT.md`.
+
 ### TASK-045 - Child-safety and privacy review before real children
 - Agent: freebuff
 - Lane: 36, Safety review

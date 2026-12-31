@@ -1,18 +1,25 @@
+import type { ContentStore } from '../content';
 import type { GuardianStore } from '../guardian';
 import type { IdentityStore, TokenVerifier } from '../identity';
 import type { AnswerChecker, PracticeStore } from '../practice';
 import { RateLimiter, type RateLimitRule, type SharedStore } from '../shared';
 import type { WorkerEnv } from './env';
+import type { AdminReads } from './reads/adminReads';
+import type { PublicWebConfig } from './reads/webConfig';
 
 export interface WorkerDeps {
   identityStore: IdentityStore;
   verifier: TokenVerifier;
   practiceStore: PracticeStore;
+  contentStore: ContentStore;
   answerChecker: AnswerChecker;
   guardianStore: GuardianStore;
   sharedStore: SharedStore;
+  adminReads: AdminReads;
   rateLimiter: RateLimiter;
+  publicConfig?: PublicWebConfig;
   nowSeconds?: () => number;
+  now?: () => Date;
 }
 
 // Rate limit buckets used by the route tables. A route names a bucket and the
@@ -24,6 +31,11 @@ export const RATE_LIMIT_RULES: Readonly<Record<string, RateLimitRule>> = {
 
 export function createRateLimiter(): RateLimiter {
   return new RateLimiter(RATE_LIMIT_RULES);
+}
+
+// Clock used for read summaries. Tests inject a fixed date.
+export function currentTime(deps: WorkerDeps): Date {
+  return deps.now ? deps.now() : new Date();
 }
 
 // The production stores are Turso adapters from TASK-021 and TASK-022. Those

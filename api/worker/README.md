@@ -19,7 +19,8 @@ No business logic lives in this folder.
 | `rateLimit.ts` | Rate limit check over `api/shared` |
 | `audit.ts` | Request audit line and guardian audit sink over `api/shared` |
 | `requestBody.ts` | JSON object body parser |
-| `deps.ts` | `WorkerDeps` interface, rate limit rules, production store wiring |
+| `deps.ts` | `WorkerDeps` interface, rate limit rules, read clock, production store wiring |
+| `reads/` | MEDHORA read adapters over module public functions and the admin read port |
 | `routes/` | One route table per module |
 
 ## Request pipeline
@@ -47,12 +48,13 @@ For every request the Worker does these steps in order:
 | Module | Routes | State |
 |---|---|---|
 | health | `GET /api/health` | wired, 200 `{ ok: true }` |
-| identity | `GET /api/me` | wired, any signed-in role |
-| practice | `POST /api/practice/sessions`, `POST /api/practice/attempts` | wired, student only |
+| public | `GET /api/config`, `GET /api/subjects` | wired, public, MEDHORA read shapes |
+| identity | `GET /api/me`, `GET /api/me/profile` | wired, any signed-in role |
+| practice | `POST /api/practice/sessions`, `POST /api/practice/attempts`, `GET /api/me/summary` | wired; writes student only, summary needs a student profile |
 | guardian | `GET /api/guardian/children`, `POST /api/guardian/consent` | wired, guardian only |
 | content | `/api/content/*` | not wired, 501 |
 | learning | `/api/learning/*` | not wired, 501 |
-| admin | `/api/admin/*` | not wired, 501 |
+| admin | `GET /api/admin/summary`, `GET /api/admin/students`, `GET /api/admin/students/:uid`; write methods `/api/admin/*` | reads wired, admin only; writes 501 |
 
 `routes/pending.ts` builds the 501 tables. To wire a module later, replace the
 `pendingRoutes(...)` call in its route file with thin handlers for the same
@@ -64,11 +66,23 @@ The learner id on practice routes always comes from the verified token. A
 ## Production wiring
 
 `deps.ts` exposes `createDepsFromEnv`. It returns `null` today because the
-Turso stores arrive with TASK-021 and TASK-022. While it returns `null`, the
-production entry fails closed: `GET /api/health` answers 200 and every other
-route gets a safe 503. When the store adapters land, build the identity,
-practice, guardian and shared stores there with `FirebaseTokenVerifier` and
-`createRateLimiter`, and the full route set turns on.
+content and guardian Turso stores arrive with TASK-022 and the admin module
+with TASK-019. While it returns `null`, the production entry fails closed:
+`GET /api/health` answers 200 and every other route gets a safe 503. When the
+stores land, build the identity, practice, content, guardian and shared stores
+and the admin read port there with `FirebaseTokenVerifier`,
+`createRateLimiter` and `readPublicWebConfig`, and the full route set turns on.
+
+## MEDHORA read routes (TASK-024)
+
+The read routes keep the MEDHORA paths, status codes, JSON keys and `no-store`
+cache header. `reads/profile.ts` maps the guardian learner profile to
+`GET /api/me/profile`. `reads/summary.ts` builds `GET /api/me/summary` from the
+practice module summary and maps objective ids to topic titles through the
+content module; the admin student detail spreads the same summary.
+`reads/adminReads.ts` holds the read-only admin port (`AdminReads`): no admin
+module is on main yet, so it is wired when TASK-019 lands. The admin write
+paths stay 501 until TASK-031.
 
 Secrets are set with `wrangler secret put` (for example `FIREBASE_PROJECT_ID`).
 No key or value is committed.
