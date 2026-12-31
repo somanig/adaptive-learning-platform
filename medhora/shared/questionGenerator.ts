@@ -303,21 +303,6 @@ function algebraSolve(row: CurriculumRow): Question | null {
   });
 }
 
-function algebraMultiply(row: CurriculumRow): Question | null {
-  void row;
-  const coeff = randInt(2, 6);
-  const x = randInt(1, 10);
-  const rhs = coeff * x;
-  return makeQuestion({
-    text: `Solve for x: ${coeff}x = ${rhs}`,
-    format: 'numeric',
-    answer: String(x),
-    steps: [`Divide both sides by ${coeff}: x = ${rhs} ÷ ${coeff}.`, `x = ${x}.`],
-    difficulty: 'medium',
-    misconceptionTag: 'algebra_divide',
-  });
-}
-
 function lengthAdd(row: CurriculumRow): Question | null {
   void row;
   const a = randInt(1, 50);
@@ -675,6 +660,31 @@ function geometryQuestion(row: CurriculumRow): Question | null {
 
 // Router
 
+function dataRepresentation(row: CurriculumRow): Question | null {
+  const topic = row.topic.toLowerCase();
+  const types = [
+    ...(topic.includes('picture graph') ? ['picture graph'] : []),
+    ...(topic.includes('bar graph') ? ['bar graph'] : []),
+    ...(topic.includes('pie chart') ? ['pie chart'] : []),
+    ...(topic.includes('line graph') ? ['line graph'] : []),
+    ...(topic.includes('table') ? ['data table'] : []),
+  ];
+  if (!types.length) return null;
+  const kind = types[randInt(0, types.length - 1)]!;
+  const a = randInt(3, 12);
+  const b = randInt(3, 12);
+  const d = randInt(3, 12);
+  const total = a + b + d;
+  return makeQuestion({
+    text: `A ${kind} shows the number of books read by three groups: Group A ${a}, Group B ${b}, and Group C ${d}. How many books were read altogether?`,
+    format: 'numeric',
+    answer: String(total),
+    steps: [`Read the three values from the ${kind}: ${a}, ${b} and ${d}.`, `Add them: ${a} + ${b} + ${d} = ${total} books.`],
+    difficulty: row.level >= 5 ? 'medium' : 'easy',
+    misconceptionTag: 'read_data_representation',
+  });
+}
+
 export function generateQuestion(row: CurriculumRow): Question | null {
   void row;
   const topic = row.topic.toLowerCase();
@@ -683,46 +693,41 @@ export function generateQuestion(row: CurriculumRow): Question | null {
 
   // Number and Algebra
   if (strand === 'Number and Algebra') {
-    if (topic.includes('addition and subtraction') && !topic.includes('fraction') && !topic.includes('decimal') && !topic.includes('money')) {
-      // whole numbers
-      if (row.level <= 4 || row.pathway) return wholeAddSub(row);
+    if (topic === 'algebra') return algebraSolve(row);
+    if (topic === 'money') return money(row);
+
+    if (topic.includes('four operations')) {
+      if (sub.includes('decimal')) {
+        return Math.random() < 0.5 ? decimalsAddSub(row) : decimalsTimes10(row);
+      }
+      if (sub.includes('fraction')) {
+        return row.level >= 5 ? mixedNumbers(row) : fractionsAddLike(row);
+      }
+      return Math.random() < 0.5 ? wholeAddSub(row) : wholeMulDiv(row);
     }
-    if (topic.includes('multiplication and division') && !topic.includes('decimal') && !topic.includes('fraction')) {
+
+    if (topic.includes('addition and subtraction')) {
+      if (sub.includes('decimal')) return decimalsAddSub(row);
+      if (sub.includes('fraction')) return fractionsAddLike(row);
+      return wholeAddSub(row);
+    }
+    if (topic.includes('multiplication and division')) {
+      if (sub.includes('decimal')) return decimalsTimes10(row);
+      if (sub.includes('fraction')) return fractionOfSet(row);
       return wholeMulDiv(row);
     }
-    if (topic === 'money') return money(row);
     if (topic.includes('fraction of a whole')) return fractionsAddLike(row);
     if (topic.includes('fraction of a set')) return fractionOfSet(row);
     if (topic.includes('mixed numbers')) return mixedNumbers(row);
     if (topic.includes('equivalent fractions')) return fractionsAddLike(row);
-    if (topic.includes('addition and subtraction') && topic.includes('fraction')) return fractionsAddLike(row);
     if (topic.includes('decimals up to')) return decimalsFractionConvert(row);
-    if (sub.includes('decimal') && topic.includes('addition and subtraction')) return decimalsAddSub(row);
-    if (sub.includes('decimal') && topic.includes('multiplication and division')) return decimalsTimes10(row);
-    if (topic.includes('four operations') && topic.includes('decimal')) {
-      if (Math.random() < 0.5) return decimalsAddSub(row);
-      return decimalsTimes10(row);
-    }
-    if (topic.includes('four operations') && topic.includes('fraction')) {
-      if (row.level >= 5) return mixedNumbers(row);
-      return fractionsAddLike(row);
-    }
     if (topic.includes('percentage')) return percentageOf(row);
     if (topic.includes('rate')) return rateSpeed(row);
     if (topic.includes('ratio')) return ratioDivide(row);
-    if (topic === 'algebra') {
-      if (Math.random() < 0.5) return algebraSolve(row);
-      return algebraMultiply(row);
-    }
     if (topic.includes('numbers up to') && !topic.includes('fraction')) {
-      if (Math.random() < 0.5) return wholeAddSub(row);
-      return wholeMulDiv(row);
+      return Math.random() < 0.5 ? wholeAddSub(row) : wholeMulDiv(row);
     }
     if (topic.includes('factors and multiples')) return factorsMultiples(row);
-    if (topic.includes('four operations') && !topic.includes('fraction') && !topic.includes('decimal')) {
-      if (Math.random() < 0.5) return wholeAddSub(row);
-      return wholeMulDiv(row);
-    }
     if (topic.includes('fraction and division')) return fractionOfSet(row);
     if (topic.includes('concepts of fractions')) return fractionsAddLike(row);
   }
@@ -730,9 +735,9 @@ export function generateQuestion(row: CurriculumRow): Question | null {
   // Measurement and Geometry
   if (strand === 'Measurement and Geometry') {
     if (topic.includes('length') && !topic.includes('perimeter')) return lengthAdd(row);
-    if (topic.includes('area and perimeter') || topic.includes('area of triangle')) {
-      if (Math.random() < 0.5) return perimeterRect(row);
-      if (topic.includes('triangle')) return areaTriangle(row);
+    if (topic.includes('area of triangle')) return areaTriangle(row);
+    if (topic.includes('area and perimeter')) {
+      if (row.objective_text.toLowerCase().includes('perimeter') && Math.random() < 0.5) return perimeterRect(row);
       return areaRect(row);
     }
     if (topic.includes('volume')) return volumeCuboid(row);
@@ -760,9 +765,8 @@ export function generateQuestion(row: CurriculumRow): Question | null {
   // Statistics
   if (strand === 'Statistics') {
     if (topic.includes('average')) return average(row);
-    if (topic.includes('bar graphs') || topic.includes('picture graphs') || topic.includes('pie charts') || topic.includes('tables')) {
-      return average(row);
-    }
+    const representation = dataRepresentation(row);
+    if (representation) return representation;
   }
 
   return null;

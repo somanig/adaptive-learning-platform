@@ -55,6 +55,74 @@ describe('question generator', () => {
     expect(generated).toBe(rows.length * 10);
   });
 
+  it('generates solve-for-x algebra questions for every Primary 6 Standard Algebra objective', () => {
+    const algebraRows = rows.filter((row) => row.level === 6 && row.pathway === 'standard' && row.topic === 'Algebra');
+    expect(algebraRows.length).toBeGreaterThan(0);
+    for (const row of algebraRows) {
+      for (let sample = 0; sample < 10; sample += 1) {
+        const question = generateQuestion(row as unknown as CurriculumRow);
+        expect(question).not.toBeNull();
+        expect(question?.text).toMatch(/solve for x/i);
+        expect(question?.text).toMatch(/\bx\b/i);
+        expect(checkAnswer(question!, question!.answer)).toBe(true);
+      }
+    }
+  });
+
+  it('uses a chart or table reading question for graph and table curriculum topics', () => {
+    const graphRows = rows.filter((row) =>
+      row.content_strand === 'Statistics' &&
+      !row.topic.toLowerCase().includes('average')
+    );
+    expect(graphRows.length).toBeGreaterThan(0);
+    for (const row of graphRows) {
+      const question = generateQuestion(row as unknown as CurriculumRow);
+      expect(question).not.toBeNull();
+      expect(question?.text).toMatch(/picture graph|bar graph|pie chart|line graph|data table/i);
+      expect(checkAnswer(question!, question!.answer)).toBe(true);
+    }
+  });
+
+  it('does not use a perimeter-only question for an area-of-triangle objective', () => {
+    const triangleRows = rows.filter((row) => row.topic.toLowerCase().includes('area of triangle'));
+    expect(triangleRows.length).toBeGreaterThan(0);
+    for (const row of triangleRows) {
+      const question = generateQuestion(row as unknown as CurriculumRow);
+      expect(question?.text).toMatch(/triangle/i);
+      expect(question?.text).toMatch(/area/i);
+      expect(question?.text).not.toMatch(/perimeter/i);
+    }
+  });
+
+  it('routes addition and subtraction objectives to their fraction or decimal strand', () => {
+    const specialisedRows = rows.filter((row) =>
+      row.topic.toLowerCase().includes('addition and subtraction') &&
+      (row.sub_strand?.toLowerCase().includes('fraction') || row.sub_strand?.toLowerCase().includes('decimal'))
+    );
+    expect(specialisedRows.length).toBeGreaterThan(0);
+    for (const row of specialisedRows) {
+      const question = generateQuestion(row as unknown as CurriculumRow);
+      expect(question).not.toBeNull();
+      if (row.sub_strand?.toLowerCase().includes('fraction')) {
+        expect(question?.text).toMatch(/\d+\/\d+/);
+      } else {
+        expect(question?.text).toMatch(/\d+\.\d+/);
+      }
+    }
+  });
+
+  it('routes decimal multiplication and division objectives to decimal questions', () => {
+    const decimalRows = rows.filter((row) =>
+      row.topic.toLowerCase().includes('multiplication and division') &&
+      row.sub_strand?.toLowerCase().includes('decimal')
+    );
+    expect(decimalRows.length).toBeGreaterThan(0);
+    for (const row of decimalRows) {
+      const question = generateQuestion(row as unknown as CurriculumRow);
+      expect(question?.text).toMatch(/\d+\.\d+/);
+    }
+  });
+
   it('checker marks a right answer correct and a wrong answer incorrect', () => {
     const row = rows.find((r) => r.topic.toLowerCase().includes('addition and subtraction') && !r.topic.toLowerCase().includes('fraction'))!;
     const q = generateQuestion(row as unknown as CurriculumRow)!;
