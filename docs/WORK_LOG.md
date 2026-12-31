@@ -1,3 +1,11 @@
+## 2026-12-31 - ChatGPT - TASK-004 reopened assignment recheck
+
+- What: re-read the current main task board, workflow, handover, state and design brief. Rechecked the existing cover/home implementation and current main Worker. The assigned front-end implementation is already present; no additional safe front-end-only change can supply the real learner data required by the task.
+- Branch / PR: `gpt/medhora-cover`, [PR #174](https://github.com/somanig/adaptive-learning-platform/pull/174), exact checked head `f2b3e014152309bd33e0ed3cf92c7934b8ccbc54`.
+- Checks: Cloud CI [#1646](https://github.com/somanig/adaptive-learning-platform/actions/runs/52896421677) passed Medhora dependency installation, lint, typecheck, tests and production build; repository Normal change checks and required `CI gate` passed.
+- Blocker: the current main Worker has no authenticated user-scoped read endpoint for saved attempts, topic progress, streak or recent activity. The task explicitly forbids Worker/API changes, and the browser must not read Turso directly. No learner metrics were fabricated.
+- Coordination: branch is 39 commits ahead and 4 behind main; PR #174 remains open/unmerged. No rebase, merge or deployment. Turso remains the single database behind Cloudflare; Firebase is identity only; Lovable's separate Supabase project remains unconnected.
+
 ## 2026-12-31 - ChatGPT - TASK-004 reopened-task recheck
 
 - What: re-read the current main task instructions and design brief, rechecked the student-home API boundary, compared the assigned branch with main, and verified the latest PR head's CI. No front-end code change could satisfy the real-data criterion without crossing the task's explicit no-Worker/API-change boundary.
