@@ -34,6 +34,8 @@ describe('LandingPage', () => {
     expect(screen.getByText('x = 5')).toBeInTheDocument();
     expect(screen.getByText(/Example screen only/i)).toBeInTheDocument();
     expect(screen.getByText(/Not a learner record or progress report/i)).toBeInTheDocument();
+    expect(screen.getByText(/PROGRESS CARD EXAMPLE/i)).toBeInTheDocument();
+    expect(screen.getByText(/Illustrative layout only — no learner metrics/i)).toBeInTheDocument();
   });
 
   it('routes account creation and sign-in to the existing Google sign-in flow', () => {
