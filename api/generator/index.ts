@@ -9,3 +9,10 @@ export * from './service';
 export { numberAlgebraTemplate } from './templates/numberAlgebra';
 export { measurementGeometryTemplate } from './templates/measurementGeometry';
 export { statisticsTemplate } from './templates/statistics';
+
+export * from './legacy/types';
+export * from './legacy/random';
+export * from './legacy/numberAlgebra';
+export * from './legacy/measurementGeometry';
+export * from './legacy/statistics';
+export * from './legacy/router';
