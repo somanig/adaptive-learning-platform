@@ -34,18 +34,18 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
-### TASK-044 - Refresh handover docs for the team
+### TASK-045 - Child-safety and privacy review before real children
 - Agent: freebuff
-- Lane: 35, Docs
-- Branch: `agent/freebuff/task-044-handover-docs` from main
+- Lane: 36, Safety review
+- Branch: `agent/freebuff/task-045-safety-review` from main
 - Status: review
-- Objective: `docs/HANDOVER.md` and the README tell the truth: modules, the new Worker, Turso, deploy and rollback steps, and the task flow. Remove stale D1 notes. Carries out Phase 7 and 8.
-- Scope: docs only. Do not change code.
-- Tests: link check and docs CI pass; every command in the guide was run once and its result recorded.
-- Done when: a new coder can follow it without asking.
+- Objective: a written checklist covers consent, export, delete, logs, prompts, audit lines and access roles, and sets the readiness gate to GO or NO-GO. Carries out Phase 8.
+- Scope: docs and tests that prove each checklist item. Do not change consent rules.
+- Rules: real names, emails, ages or child data never go in the repo. Attach no private files. Roles are named by title only.
+- Done when: every item has evidence and open risks are listed for Gopal's decision.
 
 #### Agent report
-Done on branch `agent/freebuff/task-044-handover-docs` from current `main` (`a64410e`). Docs only: rewrote `docs/HANDOVER.md` and refreshed the root `README.md`, then moved this block. Both tell the real state of `main`: MEDHORA (`medhora/`) is the live app, the old P6 pilot (`cloudflare/`) is a legacy live Worker, the single API Worker (`api/worker/`) is planned and not built. Listed the finished modules on `main` (shared, practice, identity, guardian, content, generator, curriculum, the Turso adapters for shared, identity and practice, and the add-only data merge) and the modules not on `main` yet, Turso and the add-only migration rule (coding tasks never run migrations), the MEDHORA and pilot deploy workflows with owner approval on the `production` environment, Worker and database rollback, the task board and agent flow, CI tiers and the `CI gate`, what not to touch, and secret names only. Removed stale D1 statements and the account email. Every command in the guide was run once in the clone and its result recorded; deploy, frozen install and dev servers were marked as not run. Link check, repository safety check, typecheck, `verify:fast`, `test:unit`, all module tests and MEDHORA `verify` passed. No code changed, no merge and no deploy.
+Done on branch `agent/freebuff/task-045-safety-review` from current `main`. Added `docs/CHILD_SAFETY_READINESS.md` with one checklist line per item, each naming the real file and the real test on `main`, plus the readiness gate and open risks for Gopal. Gate is **NO-GO** because `api/tutor/` is not on `main` yet, so tutor prompt privacy and logging have no module proof. Added one small test, `tests/tutorPromptPrivacy.test.ts`, for the old prototype tutor pre-screen (synthetic email, ID and phone redaction, and distress stop); it runs under the existing root test glob. No consent rule and no production behaviour changed. No real names, emails, ages or child data added. No merge and no deploy.
 
 ### TASK-021 - Turso adapters for shared, identity and practice
 - Agent: freebuff
@@ -88,7 +88,7 @@ Done on branch `agent/freebuff/task-023-api-worker-skeleton`. Added `api/worker/
 - Tests: port the existing tutor tests and add tests for the new interfaces. Cover: flag off refuses; personal data is stripped; answer leak is blocked; every call is logged once; missing provider is refused. All must pass.
 - CI: add `test:tutor` in root `package.json` and chain it into `test:unit`. If `package.json` conflicts, rebase on main and keep all scripts.
 - README: add `api/tutor/README.md` that says what the module owns, the `TutorProvider`, `TutorStore` and `FlagReader` interfaces, the off-by-default rule, and how to run its tests.
-- Size: about 2000 to 3000 lines of code, tests and docs across many small files. Rules: `docs/CODING_RULES.md`, one job per file, 500 aim, 1200 limit, tests in their own files, no padding.
+- Size: about 2000 to 3000 lines of code, tests and docs across many small files. Rules: `docs/CODING_RULES.md`, one job per file, 500 aim, 1200 limit, tests in their own files today. Do not pad.
 - Done when: `api/tutor/` holds the ported tutor logic behind the off flag, its tests pass locally and in CI, no Gemini or Firebase import remains, the README and a report table with line counts are there, and the CI gate is green on the pull request.
 - Checks: the new tests pass locally and in CI, the existing checks still pass, and the CI gate is green. Do not deploy.
 
