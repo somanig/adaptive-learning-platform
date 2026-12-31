@@ -86,6 +86,8 @@ describe('LandingPage', () => {
     expect(screen.getByRole('heading', { name: /Welcome back, Sample/i })).toBeInTheDocument();
     await waitFor(() => expect(screen.getByText('8')).toBeInTheDocument());
     expect(screen.getByText('6')).toBeInTheDocument();
+    expect(screen.getByText('2')).toBeInTheDocument();
+    expect(screen.getByText('Incorrect answers')).toBeInTheDocument();
     expect(screen.getByText('3')).toBeInTheDocument();
     expect(screen.getAllByText(/2 active days/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText('Fractions').length).toBeGreaterThan(0);
