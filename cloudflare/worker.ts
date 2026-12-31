@@ -232,9 +232,9 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         const body = await bodyOf(request), questionId = validId(typeof body.questionId === 'string' ? body.questionId : null);
         const attemptId = validId(typeof body.attemptId === 'string' ? body.attemptId : null);
         if (typeof body.answer !== 'string' || body.answer.length > 160 || typeof body.skipped !== 'boolean') return fail(400, 'Invalid answer.');
-        const row = await db.prepare(`SELECT q.topic_id,q.digest,q.private_json FROM questions q JOIN topics t ON t.id=q.topic_id
+        const row = await db.prepare(`SELECT q.topic_id,q.digest,q.private_json,q.review_json FROM questions q JOIN topics t ON t.id=q.topic_id
           WHERE q.id=? AND q.valid=1 AND q.example=0 AND q.digest=t.digest AND t.release_digest=t.digest AND t.published_by IS NOT NULL`)
-          .bind(questionId).first<{topic_id:string; digest:string; private_json:string}>();
+          .bind(questionId).first<{topic_id:string; digest:string; private_json:string; review_json:string}>();
         if (!row) return fail(404, 'Question is not released.');
         const privateData = JSON.parse(row.private_json) as { evaluator: EvaluatorSpec; explanation: string };
         const result = evaluateDeterministicAnswer(body.answer, privateData.evaluator, body.skipped);
@@ -251,7 +251,13 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           const existing = await db.prepare('SELECT request_hash FROM attempts WHERE id=? AND uid=?').bind(id,user.uid).first<{request_hash:string}>();
           if (!existing || existing.request_hash !== requestHash) return fail(409, 'Attempt changed or question was withdrawn.');
         }
-        return json({ outcome: result.outcome, score: result.score, feedback: result.feedback });
+        const reviewData = JSON.parse(row.review_json ?? '{}') as { workedSolution?: string; hintLadder?: Record<string, string> };
+        const ladder = reviewData.hintLadder ?? {};
+        const walkthrough = result.outcome === 'incorrect' || result.outcome === 'skipped'
+          ? { answer: result.expectedDisplay, solution: (reviewData.workedSolution ?? privateData.explanation ?? '').trim(),
+              steps: Object.keys(ladder).sort().map((key) => ladder[key]) }
+          : null;
+        return json({ outcome: result.outcome, score: result.score, feedback: result.feedback, walkthrough });
       }
       if (path === '/api/progress' && method === 'GET') {
         const rows = await db.prepare('SELECT topic_id,attempts,correct,updated_at FROM progress WHERE uid=?').bind(user.uid).all();
