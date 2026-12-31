@@ -94,6 +94,35 @@ describe('question generator', () => {
     }
   });
 
+  it('routes addition and subtraction objectives to their fraction or decimal strand', () => {
+    const specialisedRows = rows.filter((row) =>
+      row.topic.toLowerCase().includes('addition and subtraction') &&
+      (row.sub_strand?.toLowerCase().includes('fraction') || row.sub_strand?.toLowerCase().includes('decimal'))
+    );
+    expect(specialisedRows.length).toBeGreaterThan(0);
+    for (const row of specialisedRows) {
+      const question = generateQuestion(row as unknown as CurriculumRow);
+      expect(question).not.toBeNull();
+      if (row.sub_strand?.toLowerCase().includes('fraction')) {
+        expect(question?.text).toMatch(/\d+\/\d+/);
+      } else {
+        expect(question?.text).toMatch(/\d+\.\d+/);
+      }
+    }
+  });
+
+  it('routes decimal multiplication and division objectives to decimal questions', () => {
+    const decimalRows = rows.filter((row) =>
+      row.topic.toLowerCase().includes('multiplication and division') &&
+      row.sub_strand?.toLowerCase().includes('decimal')
+    );
+    expect(decimalRows.length).toBeGreaterThan(0);
+    for (const row of decimalRows) {
+      const question = generateQuestion(row as unknown as CurriculumRow);
+      expect(question?.text).toMatch(/\d+\.\d+/);
+    }
+  });
+
   it('checker marks a right answer correct and a wrong answer incorrect', () => {
     const row = rows.find((r) => r.topic.toLowerCase().includes('addition and subtraction') && !r.topic.toLowerCase().includes('fraction'))!;
     const q = generateQuestion(row as unknown as CurriculumRow)!;
