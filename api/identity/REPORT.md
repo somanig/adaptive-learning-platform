@@ -72,7 +72,7 @@ Existing branch files also read while fixing and extending the implementation:
 | `api/identity/tests/identityStore.contract.test.ts` | added | IdentityStore method and scoped-read contract | 53 | itself |
 | `api/identity/tests/roleGuard.boundaries.test.ts` | added | Full three-role decision table and legacy-role refusal | 39 | itself |
 | `api/identity/tests/requestGuard.errors.test.ts` | added | Safe 401/403 responses and redaction checks | 53 | itself |
-| `api/identity/REPORT.md` | changed | This source audit, line-count and verification report | 104 | Report review |
+| `api/identity/REPORT.md` | added | This source audit, line-count and verification report | 104 | Report review |
 | `package.json` | changed | Adds test:identity and chains it into test:unit | 71 | CI identity suite and unit command |
 | `.github/workflows/cloud-ci.yml` | changed | One explicit test:identity step in risky tier | 347 | Latest Cloud CI run |
 
