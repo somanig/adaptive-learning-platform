@@ -2,7 +2,7 @@
 
 Architecture: [`docs/ARCHITECTURE.md`](ARCHITECTURE.md). Coding rules: [`docs/CODING_RULES.md`](CODING_RULES.md). One-page agent brief: [`docs/AGENT_CONTEXT.md`](AGENT_CONTEXT.md).
 
-This guide helps a new coder or agent start work on the Adaptive Learning Platform without asking questions. It records the real state of `main` as checked on 31 December 2026.
+This guide helps a new coder or agent start work on the Adaptive Learning Platform without asking questions. It records the real state of `main` (at `a64410e`) as checked on 31 December 2026.
 
 ## 1. What the platform is
 
@@ -44,7 +44,7 @@ Folders:
 
 ## 3. Run it locally and checks (all run once)
 
-These commands were run in a fresh clone of `main` at `abd63f7` on 31 December 2026, with Node.js v24.22.1 and Bun 1.3.14. Results are recorded next to each command.
+These commands were run in a fresh clone of `main` at `abd63f7`, then the module commands and typecheck were re-run on `a64410e` on 31 December 2026, with Node.js v24.22.1 and Bun 1.3.14. Results are recorded next to each command.
 
 | Command | Purpose | Result in this refresh |
 |---|---|---|
@@ -59,13 +59,16 @@ These commands were run in a fresh clone of `main` at `abd63f7` on 31 December 2
 | `npm run test:guardian` | `api/guardian` tests | Passed: 26 tests |
 | `npm run test:content` | `api/content` tests | Passed: 98 tests |
 | `npm run test:generator` | `api/generator` tests | Passed: 36 tests |
+| `npm run test:adapters` | Turso adapter tests for shared, identity and practice | Passed: 15 tests |
+| `npm run test:curriculum` | Curriculum loader and pilot topic map tests | Passed: 18 tests |
+| `npm run test:merge` | Add-only data merge tests | Passed: 20 tests |
 | `bun run lint` | Root TypeScript check (`tsc --noEmit`) | Passed |
 | `bun run test` | Application verification suite | Passed: 64 checks |
 | `bun run build` | Build browser app and Node server | Passed |
 | `bunx tsx --test tests/*.test.ts` | All root TypeScript test files | Passed: 160 tests |
 | `bun run question-bank:validate-drafts` | Validate P5/P6 draft batches | Passed |
 | `node scripts/checkRepoSafety.mjs` | Repository safety check on the changed files | Passed on the branch diff |
-| `node scripts/verifyDocsLinks.mjs --all-docs` | Relative link check on all Markdown files | Passed: 87 Markdown files checked, no broken links |
+| `node scripts/verifyDocsLinks.mjs --all-docs` | Relative link check on all Markdown files | Passed: 93 Markdown files checked, no broken links |
 
 Notes:
 
@@ -90,12 +93,16 @@ Finished modules on `main`:
 | `api/guardian/` | Guardian links, consent, active-consent check, child export, deletion with child-free audit line | `ports.ts`, `memory.ts`, `linking.ts`, `consent.ts`, `export.ts`, `deletion.ts`, `roles.ts`, `errors.ts`, `validation.ts` | `migrations/0001_guardian.sql` |
 | `api/content/` | Curriculum data, question bank repository, static fallback, validator, review queue and release flow | `ports.ts`, `memory.ts`, `repository.ts`, `questionBankRepository.ts`, `staticFallback.ts`, `reviewQueue.ts`, `reviewRelease.ts`, `reviewSignoff.ts`, `reviewChecks.ts`, `lib/` | `migrations/0001_content.sql` |
 | `api/generator/` | Generator templates with computed answers, checks, store logging, report entry, global and per-objective kill switches | `ports.ts`, `service.ts`, `templates/`, `validation.ts`, `flags.ts`, `sharedFlags.ts`, `contentAdapter.ts`, `draftValidation.ts` | none; uses the content tables through a store |
+| `api/curriculum/` | Curriculum tables (`subjects`, `levels`, `strands`, `objectives`, `legacy_topic_map`), idempotent loader for the 288 objectives and the 23 pilot topic map | `ports.ts`, `memory.ts`, `sqlStore.ts`, `loader.ts`, `load.ts`, `pilotTopicMap.ts`, `source.ts`, `rows.ts`, `errors.ts` | `migrations/0001_curriculum.sql` |
+| `api/adapters/` | Real Turso adapters over the module ports for `shared`, `identity` and `practice`, plus the small `SqlClient` interface | `sqlClient.ts`, `turso/shared.ts`, `turso/identity.ts`, `turso/practice.ts`, `turso/rows.ts` | none of its own; uses the module migrations |
+| `api/migrations/merge/` | Add-only merge of `practice_attempts` into `attempts` and the `parent` role into `guardian`, with a dry-run-by-default backfill script | `0001_merge.sql`, `attempts.ts`, `roles.ts`, `backfill.ts`, `checks.ts`, `cli.ts` | `0001_merge.sql` (runtime backfill script, not run) |
 
 Merged modules do not mean live routes. The live app is still `medhora/`.
 
 Not on `main` yet (open tasks or pull requests):
 
-- `api/learning/` (adaptive engine, TASK-013), `api/admin/` (TASK-019), `api/tutor/` (TASK-020), `api/curriculum/` loader (TASK-025), `api/migrations/merge/` (TASK-026), `api/adapters/turso/` (TASK-021, TASK-022) and `api/worker/` (TASK-023). Do not describe them as available.
+- `api/learning/` (adaptive engine, TASK-013), `api/admin/` (TASK-019), `api/tutor/` (TASK-020), `api/worker/` (TASK-023) and the Turso adapters for content, guardian, admin and learning (TASK-022). Do not describe them as available.
+- Also open: TASK-024 and TASK-031 (move MEDHORA routes to the new Worker), TASK-041 (backup guard) and TASK-043 (retire old folders).
 
 Known overlap: `api/identity` and `api/guardian` both define a `guardian_links` table. One table must be chosen before the Turso adapters land (TASK-022).
 
@@ -117,7 +124,7 @@ Known overlap: `api/identity` and `api/guardian` both define a `guardian_links` 
 
 Firebase Authentication handles sign-in. The Worker verifies the Firebase ID token on every protected request, then reads the user row from Turso and checks that the account is enabled and has the right role.
 
-Roles in the Turso `users` table are `student`, `guardian`, `reviewer` and `admin`. The MEDHORA onboarding profile in `medhora_profiles` has a separate persona field: `student`, `parent` or `teacher`. The older `parent` role name is being merged into `guardian` (TASK-026, open pull request, not on `main`).
+Roles in the Turso `users` table are `student`, `guardian`, `reviewer` and `admin`. The MEDHORA onboarding profile in `medhora_profiles` has a separate persona field: `student`, `parent` or `teacher`. The older `parent` role name is renamed to `guardian` by the add-only merge in `api/migrations/merge/` (TASK-026, merged as `a64410e`); the backfill script was not run.
 
 - The first administrator is claimed once from the private `bootstrap_admin` table. Never commit that email or any account email.
 - New users request access. An administrator approves or denies and picks a role.
