@@ -238,3 +238,14 @@ states where no personal learning summary is connected. No learner progress is
 fabricated. The cover preview is explicitly illustrative. The public cover and
 student home live in `src/pages/LandingPage.tsx`; the responsive cover styles
 are in `src/styles/global.css`.
+
+
+## Saved learning summary and administrator workspace
+
+The signed-in student home requests `GET /api/me/summary` through the MEDHORA Worker. The endpoint verifies the Firebase ID token and returns only the signed-in account's saved practice attempts: total attempts, correct and incorrect answers, distinct topics practised, activity dates and days in the last seven days, up to ten recent attempts, accuracy by topic, and last activity. Accounts must have a saved student profile or have explicitly opted into student practice. An account with no attempts receives zero counts and empty lists. The browser never connects directly to Turso.
+
+The administrator workspace is available at `/admin`. Every `/api/admin/*` endpoint checks the signed-in UID against the existing `users` table and requires an enabled `admin` role. The workspace shows database-backed platform counts, a searchable list of student profiles, and a student detail view with recent attempts and topic accuracy. The only write action is changing a student's Primary level and, for Primary 5–6, Standard or Foundation pathway.
+
+All learner queries use the existing shared Turso database and the existing `medhora_profiles`, `practice_attempts`, `curriculum` and `users` tables. No new database or migration is introduced. Student summary queries are scoped to the verified Firebase UID. Administrator list and detail queries use saved MEDHORA student profiles; disabled platform accounts are excluded when a corresponding `users` row exists.
+
+The administrator must already have an enabled `admin` role in the canonical `users` table. Signing in does not grant administrator access.
