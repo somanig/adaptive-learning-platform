@@ -1,3 +1,4 @@
+Superseded by docs/ARCHITECTURE.md.
 # Core Product Improvement Roadmap
 
 **Product:** Adaptive Learning Platform  

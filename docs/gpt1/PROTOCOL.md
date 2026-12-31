@@ -31,3 +31,19 @@ This page sets how the ChatGPT worker called gpt1 and Buffy pass work to each ot
 ## If the report is missing
 
 A report that is not in the repository cannot be read by Buffy. If gpt1 cannot commit the file, Gopal can paste the file text into the Buffy chat instead.
+
+## Pull requests with no task
+
+A pull request with no task: Freebuff decides whether to adopt it as a task, ask for changes, or close it, and says why in a pull request comment.
+
+## One GitHub account per agent
+
+Each agent opens pull requests and commits under one GitHub account, named in the task.
+
+## Safety rules
+
+- S11. Anyone Gopal or a collaborator names may merge, whether a person or an agent. The required `CI gate` check stays on. Nobody may switch it off or bypass it to merge.
+- S12. Whoever merges notes in the pull request which instruction from Gopal they acted on.
+- S13. Freebuff checks every merge it did not make.
+- S14. Changes to the deploy workflows, migrations, sign-in and safety checks are risky changes. Freebuff merges those, unless Gopal says otherwise for that specific pull request.
+- S15. Each agent opens pull requests and commits under one GitHub account, named in its task.
