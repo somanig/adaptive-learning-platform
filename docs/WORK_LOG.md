@@ -1,3 +1,12 @@
+## 2026-12-31 - ChatGPT - TASK-007 onboarding and topic-aware practice
+
+- What: implemented signed-in MEDHORA profile onboarding and editing, parent/teacher coming-soon routing with optional student practice, profile-scoped topic selection and Worker enforcement, and topic-specific generator corrections for P6 Algebra, fractions/decimals, area of triangle, and graph/table topics.
+- Files: `medhora/migrations/0005_medhora_profiles.sql`, `medhora/worker/index.ts`, `medhora/src/pages/PracticePage.tsx`, `medhora/src/styles/global.css`, `medhora/shared/questionGenerator.ts`, `medhora/tests/auth.test.ts`, `medhora/tests/generator.test.ts`, `medhora/tests/practice.test.tsx`.
+- Branch / PR: `gpt/medhora-onboarding`, [PR #190](https://github.com/somanig/adaptive-learning-platform/pull/190), exact verified head `43d4361d5fb6abc0364aa4941158cdda3927979e`.
+- Checks: `npm run verify` passed — ESLint, typecheck, 5 test files / 35 tests, production build. Cloud CI [#52909448692](https://github.com/somanig/adaptive-learning-platform/actions/runs/52909448692) passed Medhora checks and required `CI gate` on the exact head.
+- Known gaps: parent/teacher dashboards remain coming soon; some measurement, angle and fraction four-operations templates are topic-level rather than objective-specific and need further curriculum refinement/human review.
+- Status: review. No merge, live migration or deployment.
+
 ## 2026-12-31 - Freebuff - TASK-008 scope: subject and practice way follow the learner
 
 - Owner: "Change the subject and practice way accordingly." TASK-008 now says the subject labels, hero lesson, strands, topics, mastery and practice questions must all come from the saved level and pathway and the curriculum rows. P6 Algebra shows Algebra, not Fractions. The three practice ways in the mode chooser must each fit the chosen topic and level, with an honest message when a template does not exist.
