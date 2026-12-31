@@ -1,10 +1,10 @@
 # MEDHORA
 
-Free AI-assisted maths learning platform for Singapore Primary 1 to 6.
+An adaptive learning platform designed to grow across subjects and school stages, from Primary through Secondary. The first available learning experience is Singapore Primary Mathematics practice.
 
 **Medhora is completely free.** There are no subscriptions, paywalls, trials or paid tiers — for students, parents or teachers.
 
-Tagline: *Learn Smarter. Grow Further.*
+Tagline: *Every subject. Every learner. Every step forward.*
 
 ## Stack
 
@@ -207,3 +207,14 @@ using the Firebase UID for attempt records.
 For local development, set `VITE_API_BASE_URL` to the Worker URL in the ignored
 local `.env` file. For a local Worker, set the four Worker variables/secrets
 listed above. Do not place private credentials in any `VITE_*` variable.
+
+
+## Public cover and student home
+
+The public MEDHORA cover uses a light, airy lavender-and-white visual style with a responsive navigation bar, subject overview, learning approach, adaptive-learning explanation, FAQ and clear sign-in entry point. It presents Primary and Secondary education and multiple subjects as the platform's wider direction without claiming that future learning areas are already available.
+
+Mathematics practice is the first available learning experience. Science, English and Secondary pathways are described as planned expansion areas. The page does not use invented testimonials, ratings or learner statistics.
+
+When an authenticated student opens the home page, it shows the signed-in account identity and a truthful empty learning state. Progress and activity figures are not fabricated; they will appear when supported by real learner data. The student can start the existing Mathematics practice flow from the home page.
+
+The cover and home are implemented in `src/pages/LandingPage.tsx`, with shared branding and navigation in `src/components/` and responsive styles in `src/styles/global.css`.
