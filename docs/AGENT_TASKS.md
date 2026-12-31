@@ -33,15 +33,28 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
+### TASK-002 - Geometry question templates for the Medhora app
+- Agent: chatgpt
+- Lane: 6, Medhora
+- Branch: gpt/medhora-geometry from main
+- Status: open
+- Objective: the Medhora practice engine generates a valid, checked question for every one of the 288 curriculum rows. Today 255 are covered and 33 shape and geometry rows are not.
+- Scope: work inside `medhora/` only. Mainly `medhora/shared/questionGenerator.ts`, its tests and its README. Add templates for the uncovered rows: 2D and 3D shapes, perpendicular and parallel lines, line symmetry, nets, special quadrilaterals, triangle, parallelogram, rhombus and trapezium properties, circle area and circumference. Each template must compute the correct answer itself and must pass the existing deterministic checker. Do not change curriculum data, do not change the curriculum table, and do not touch the P6 pilot files outside `medhora/`. Do not use an AI service.
+- Done when: the coverage test reports all 288 curriculum rows covered, every generated question passes the checker, the existing tests still pass, and the README says how to run the checks.
+- Checks: `npm run verify` inside `medhora/`, plus the repository required check CI gate green on the pull request.
+
+#### Agent report
+Not started.
+
 ### TASK-001 - Get PR #161 checks passing
 - Agent: chatgpt
 - Lane: 3, Learning screens
 - Branch: gpt/medhora-student-journey
-- Status: open
+- Status: done
 - Objective: pull request #161 fails its required check on its current head. Make all required checks pass on that branch without weakening any test.
 - Scope: only the files in pull request #161. Do not touch other lanes, other pull requests or the curriculum folder. Do not merge.
 - Done when: the required check CI gate is green on the latest commit of the branch.
 - Checks: the GitHub Actions Cloud CI run on the latest commit of the branch.
 
 #### Agent report
-Not started.
+Fixed both failures on commits 61fd757 and fac2e18. Required CI gate passed. Verified by Freebuff: no test files changed, no tests weakened. Merged as 606b800.
