@@ -79,7 +79,7 @@ test('P6 pilot chooses the nearest unattempted difficulty from scored learner ev
     addTopic('topic-down', 's2', 5, 'incorrect', 4);
     addTopic('topic-skip', 's3', 8, 'skipped', 3);
     addTopic('topic-purpose', 's4', 4, 'correct', 4);
-    sqlite.prepare(\"UPDATE questions SET purpose='independent_check' WHERE topic_id='topic-purpose' AND ordinal>=4\").run();
+    sqlite.prepare("UPDATE questions SET purpose='independent_check' WHERE topic_id='topic-purpose' AND ordinal>=4").run();
 
     async function next(topic: string, uid: string, after: number) {
       const response = await worker.fetch(new Request(
