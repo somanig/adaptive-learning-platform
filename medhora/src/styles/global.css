@@ -431,9 +431,9 @@ body { background:#FAF9FF; }
 .faq-question { width:100%; min-height:68px; display:flex; align-items:center; justify-content:space-between; gap:18px; padding:16px 18px; border:0; color:#1E103C; background:transparent; text-align:left; font-family:var(--display-font); font-size:14px; font-weight:750; cursor:pointer; }
 .faq-question span { width:27px; height:27px; display:grid; place-items:center; border:1px solid #E2E0F0; border-radius:50%; color:#6D28D9; background:#fff; font-size:18px; font-weight:400; transition:transform .3s; }
 .faq-item.is-open .faq-question span { transform:rotate(45deg); border-color:#C4B5FD; }
-.faq-answer-wrap { display:grid; grid-template-rows:0fr; transition:grid-template-rows .35s ease; }
+.faq-answer-wrap { display:grid; min-height:0; grid-template-rows:0fr; transition:grid-template-rows .35s ease; }
 .faq-item.is-open .faq-answer-wrap { grid-template-rows:1fr; }
-.faq-answer { overflow:hidden; margin:0; padding:0 60px 0 18px; color:#64748B; font-size:12px; line-height:1.75; transition:padding .35s; }
+.faq-answer { min-height:0; overflow:hidden; margin:0; padding:0 60px 0 18px; color:#64748B; font-size:12px; line-height:1.75; transition:padding .35s; }
 .faq-item.is-open .faq-answer { padding:0 60px 20px 18px; }
 .nova-closing { padding:0 0 92px; }
 .nova-closing .closing-panel { position:relative; overflow:hidden; padding:62px 24px; border:1px solid #DCD2F1; border-radius:34px; background:linear-gradient(125deg,#F0EAFE 0%,#fff 52%,#F4F0FF 100%); box-shadow:0 20px 55px rgba(76,29,149,.08); }
