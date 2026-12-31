@@ -1,14 +1,8 @@
--- Remove the previous multi-table curriculum schema (if present).
-DROP TABLE IF EXISTS learning_objectives;
-DROP TABLE IF EXISTS topics;
-DROP TABLE IF EXISTS sub_strands;
-DROP TABLE IF EXISTS content_strands;
-DROP TABLE IF EXISTS curriculum_levels;
-DROP TABLE IF EXISTS mathematics_pathways;
-
 -- Single curriculum table. Each row is one learning objective and carries
 -- its place in the hierarchy as columns. No separate levels/pathways/strands/
 -- sub-strands/topics/objectives tables.
+-- This migration must never drop pilot tables. The shared database already
+-- has a live pilot `topics` table, so no DROP statements here.
 CREATE TABLE IF NOT EXISTS curriculum (
   id TEXT PRIMARY KEY,
   subject TEXT NOT NULL REFERENCES subjects(slug) ON UPDATE CASCADE,
