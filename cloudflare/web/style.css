@@ -30,7 +30,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
 details{margin:14px 0}
 summary{cursor:pointer;font-weight:600;color:#5a469e}
 select{min-width:160px}
-.primary-action{padding:12px 20px;background:linear-gradient(135deg,#8068e7,#6047c5);font-size:16px}
+.primary-action{padding:12px 20px;background:#5740b5;border-color:#5740b5;font-size:16px}
+.primary-action:hover:not(:disabled){background:#49339c;border-color:#49339c}
 .student-question{border-color:#d9cff9;background:linear-gradient(155deg,#fff 65%,#f8f5ff)}
 .question-kicker{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;color:#6a56b3;font-size:11px;font-weight:700;letter-spacing:.08em}
 .question-kicker span:last-child{color:var(--muted);letter-spacing:0;font-size:12px}
