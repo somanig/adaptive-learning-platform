@@ -62,7 +62,7 @@ The master prompt proposes Supabase. The repository's documented live architectu
 
 ## Verification record
 
-- Repository: som anig/adaptive-learning-platform
+- Repository: somanig/adaptive-learning-platform
 - Branch: feat/medhora-brand-refresh
 - Date: 2026-12-31
 - No local build or test execution is claimed in this record.
