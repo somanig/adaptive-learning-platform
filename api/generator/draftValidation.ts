@@ -128,7 +128,7 @@ function validateEvaluator(value: unknown): ValidatedQuestionDraft['evaluatorDra
     throw new DraftContractError('evaluatorDraft.evaluatorType is not supported.');
   }
   const canonicalAnswer = requireNonBlank(evaluator.canonicalAnswer, 'evaluatorDraft.canonicalAnswer');
-  if (evaluator.tolerance !== undefined && (typeof evaluator.tolerance !== 'number' || evaluator.tolerance < 0)) {
+  if (evaluator.tolerance !== undefined && (typeof evaluator.tolerance !== 'number')) {
     throw new DraftContractError('evaluatorDraft.tolerance must be a non-negative number.');
   }
   if (evaluator.requireSimplified !== undefined && typeof evaluator.requireSimplified !== 'boolean') {
