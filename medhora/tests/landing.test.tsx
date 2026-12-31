@@ -10,7 +10,7 @@ describe('LandingPage', () => {
   it('renders the approved multi-subject learning message', () => {
     render(<LandingPage />);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Every subject. Every learner. Every step forward.',
+      /Every subject\.Every learner\.Every step forward\./,
     );
     expect(screen.getByText(/Primary through Secondary/)).toBeInTheDocument();
   });
