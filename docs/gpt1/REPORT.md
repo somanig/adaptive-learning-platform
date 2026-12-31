@@ -1,44 +1,59 @@
 # TASK
-TASK-009 - Points and daily streak from real practice
+TASK-028 - Generator templates with computed answers and kill switches
 
 # PR
-#220 (https://github.com/somanig/adaptive-learning-platform/pull/220)
+#240 (https://github.com/somanig/adaptive-learning-platform/pull/240)
 
 # BRANCH
-`agent/gpt1/task-009-points-streak` (from `main`)
+`agent/gpt1/task-028-generator-templates` (from `main`)
 
 # STATUS
-Implemented, verified locally (`npm run verify` passed: 11 test files, 66 tests; decimal test passed 20/20 runs), and PR #220 opened to `main`.
+Implemented and pushed. Draft PR #240 is open. Local execution was unavailable because this session could not resolve github.com for a repository clone. GitHub Actions CI was triggered and was still running at the time of this report; this is not yet verified as passing. Awaiting CI and Freebuff review. No merge or deployment.
 
 # What I did
-- Added `medhora/worker/pointsStreak.ts` to compute points (10 per correct, 4 per wrong, deduplicated by attempt ID) and daily streak in Singapore time (`Asia/Singapore`, UTC+8) ending today or yesterday.
-- Updated `getStudentSummary` in `medhora/worker/index.ts` and `StudentSummary` in `medhora/src/lib/api.ts` to return `points` and `streakDays` from `practice_attempts` (no migration needed).
-- Updated `medhora/src/components/StudentAppShell.tsx` to display real points and daily streak, and `0 pts` / `0 days streak` with honest empty-state copy when there are no answers yet.
-- Fixed `decimalsTimes10` in `medhora/shared/questionGenerator.ts` so it never generates a whole-number operand (e.g. `1 × 100`).
-- Added unit tests in `medhora/tests/points-streak.test.ts` and UI tests in `medhora/tests/points-streak-ui.test.tsx`.
-- Updated `medhora/tests/admin.test.ts` expected DB query count from 6 to 7 for the added `practice_attempts` query in `getStudentSummary`.
+- Added deterministic, seed-based P6 example templates for all three MOE strands: Number and Algebra, Measurement and Geometry, and Statistics. The templates port the existing whole multiplication/division, rectangle perimeter, and average patterns from `medhora/shared/questionGenerator.ts`.
+- Each template computes its own answer from its parameter record. The validation layer recomputes the answer and rejects mismatches, unsafe prompt terms, invalid prompt lengths, invalid seeds and answers outside the allowed numeric range.
+- Added duplicate-stem detection through the existing `ContentStore` interface.
+- Added a `ContentGeneratorStore` adapter that writes generated content into the review queue as `in_review` and records generated-item metadata in the existing generated-item store.
+- Added global and per-objective kill switches. Missing settings default to enabled; stored false settings stop generation. `SharedGeneratorFlagStore` persists flags through `SharedStore`. Both flag-writing methods require the exact `admin` role.
+- Added reporting that marks a generated item as flagged for review.
+- Student-facing results omit the answer and set `masteryEligible: false`, so generated practice cannot confirm mastery.
+- Added `test:generator` and chained it into `test:unit`.
 
 # Files changed (with line counts)
 | File | Change | Purpose | Lines now | Tests covering it |
-|---|---|---|---|---|
-| `medhora/worker/pointsStreak.ts` | added | Points and Singapore-time streak calculation | 59 | `medhora/tests/points-streak.test.ts` |
-| `medhora/worker/index.ts` | changed | Return `points` and `streakDays` in `getStudentSummary` | 551 | `medhora/tests/admin.test.ts` |
-| `medhora/src/lib/api.ts` | changed | Add `points` and `streakDays` to `StudentSummary` | 48 | `medhora/tests/points-streak-ui.test.tsx` |
-| `medhora/src/components/StudentAppShell.tsx` | changed | Display real points, streak, and empty state | 292 | `medhora/tests/points-streak-ui.test.tsx` |
-| `medhora/shared/questionGenerator.ts` | changed | Ensure `decimalsTimes10` always uses a decimal | 790 | `medhora/tests/generator.test.ts` |
-| `medhora/tests/points-streak.test.ts` | added | Unit tests for points and SGT streak | 76 | self |
-| `medhora/tests/points-streak-ui.test.tsx` | added | UI tests for `StudentAppShell` points/streak | 81 | self |
-| `medhora/tests/admin.test.ts` | changed | Update expected query count (6 -> 7) | 185 | self |
+|---|---|---|---:|---|
+| `api/generator/README.md` | added | Module responsibilities, interfaces, safety and test instructions | 37 | documentation |
+| `api/generator/contentAdapter.ts` | added | Adapter from generator store to existing content store | 42 | `api/generator/tests/generator.test.ts` |
+| `api/generator/flags.ts` | added | In-memory flag store for tests | 35 | `api/generator/tests/generator.test.ts` |
+| `api/generator/index.ts` | added | Public module exports | 12 | imported by consumers |
+| `api/generator/ports.ts` | added | Generator and flag store interfaces | 15 | `api/generator/tests/generator.test.ts` |
+| `api/generator/random.ts` | added | Deterministic seed-based integer helper | 20 | `api/generator/tests/generator.test.ts` |
+| `api/generator/service.ts` | added | Generation, flag checks, duplicate rejection and reporting | 61 | `api/generator/tests/generator.test.ts` |
+| `api/generator/sharedFlags.ts` | added | Persistent admin-only flags through SharedStore | 50 | `api/generator/tests/generator.test.ts` |
+| `api/generator/templates/measurementGeometry.ts` | added | P6 rectangle perimeter template | 35 | `api/generator/tests/generator.test.ts` |
+| `api/generator/templates/numberAlgebra.ts` | added | P6 whole multiplication/division template | 43 | `api/generator/tests/generator.test.ts` |
+| `api/generator/templates/statistics.ts` | added | P6 average template | 44 | `api/generator/tests/generator.test.ts` |
+| `api/generator/tests/generator.test.ts` | added | Template, validation, duplicate, flag, review and privacy tests | 143 | self |
+| `api/generator/types.ts` | added | Candidate, template and student result types | 39 | `api/generator/tests/generator.test.ts` |
+| `api/generator/validation.ts` | added | Computed-answer, prompt safety and range validation | 38 | `api/generator/tests/generator.test.ts` |
+| `package.json` | changed | Add and chain `test:generator` | 74 | CI unit-test command |
 
 # Checks run
-- `npm run verify` inside `medhora/`: **passed** (`eslint .`, `tsc -b --noEmit`, `vitest run` — 11 test files, 66 tests passed, `vite build` succeeded).
-- Decimal generator test (`routes decimal multiplication and division objectives to decimal questions`): **passed 20/20 runs**.
+- Reviewed the original `medhora/shared/questionGenerator.ts` implementations for `wholeMulDiv`, `perimeterRect` and `average`; ported these patterns into deterministic templates.
+- Reviewed existing `ContentStore`, `GeneratedItem`, `SharedStore` and error interfaces on main.
+- Confirmed all added source and test files are below the 500-line target.
+- Local `npm run test:generator`: **not run**. A local clone attempt failed because this session could not resolve github.com; no claim of a local pass is made.
+- GitHub Actions: **pending** at report time. The CI gate must pass before this task is ready for review.
 
-# Pull request checks
-- PR #220 opened to `main`; CI gate is running on GitHub Actions.
+# Exceptions and packages
+- No new packages.
+- No migrations, deploy workflow changes, old Worker changes or UI changes.
+- No coding-rule exceptions claimed.
 
 # Open questions and risks
-- `medhora/worker/index.ts` (551 lines) and `medhora/shared/questionGenerator.ts` (790 lines) were already over 500 lines and grew by 9 and 2 lines respectively (Rule F4).
+- The content adapter performs the duplicate check and subsequent writes through the current ContentStore interface; atomic duplicate protection across concurrent requests depends on the eventual persistent adapter/transaction implementation.
+- The generated-item record intentionally stores seed parameters and metadata only, not the answer or learner data. The content review queue entry contains the generated prompt and remains in `in_review`.
 
 # Next step
-Wait for the CI gate on PR #220 to turn green, then hand off to Buffy for review and merge.
+Wait for the CI gate to pass. Then hand off PR #240 to Buffy/Freebuff for review and merge. Do not merge or deploy from this task branch.
