@@ -4,11 +4,12 @@ This page sets how the Claude worker called CL1 and Buffy pass work to each othe
 
 ## Roles
 
-- Gopal sends the word `go` to CL1 to start the open task.
+- Gopal sends the words `CL1 go` to CL1 to start the open task.
 - CL1 does the task and opens a pull request.
-- CL1 writes its report into `docs/cl1/REPORT.md` inside that same branch, so the report travels with the code.
-- Gopal tells Buffy `CL1 done` when CL1 is done.
-- Buffy reads `docs/cl1/REPORT.md` from the pull request, checks the work, fixes small problems, merges, deploys, and writes the next task.
+- CL1 writes its report into `docs/cl1/REPORT.md` inside that same branch, so the report travels with the code. CL1 also shows the same report text and the pull request link in its own reply.
+- Gopal tells Buffy `CL1 done` when CL1 has finished and he has read the reply.
+- Buffy reads `docs/cl1/REPORT.md` from the pull request, checks the work, fixes small problems, merges, deploys, and writes the next task into `docs/AGENT_TASKS.md`.
+- Buffy then tells Gopal the words to send to CL1 for the next task: `CL1 go`.
 
 ## For CL1, on every task
 
@@ -16,9 +17,9 @@ This page sets how the Claude worker called CL1 and Buffy pass work to each othe
 2. Read `docs/ARCHITECTURE.md` for the section named in the task. Never change that file.
 3. Do the work on a new branch `agent/cl1/task-NNN` from `main` and open one pull request to `main`.
 4. Replace the whole of `docs/cl1/REPORT.md` in that branch with a report for this one task, using the headings in the file.
-5. Put the pull request number in the report.
-6. Stop there. Do not merge. Do not edit another task. Do not write the next task.
-7. If the work is blocked, still replace `docs/cl1/REPORT.md` in a pull request and say what blocked it.
+5. Put the pull request number, the branch, the files changed, the checks run and their results in the report.
+6. Show the same report text and the pull request link in the final reply, then stop. Do not merge. Do not edit another task. Do not write the next task.
+7. If the work is blocked, still replace `docs/cl1/REPORT.md` in a pull request, say what blocked it, and stop.
 
 ## Rules that apply to every CL1 task
 
@@ -36,7 +37,7 @@ This page sets how the Claude worker called CL1 and Buffy pass work to each othe
 3. Check the report against the pull request: the files, the checks, the test results.
 4. If the work is good, merge, deploy when code changed, and mark the task done on the board.
 5. If the work is small and broken, fix it. If it needs a decision from Gopal or lost a key part, send it back to CL1 with a short note.
-6. Write the next task into `docs/AGENT_TASKS.md`, then tell Gopal the one word to send to CL1 (`go`).
+6. Write the next task into `docs/AGENT_TASKS.md`, then tell Gopal the words to send to CL1 (`CL1 go`).
 
 ## If the report is missing
 
