@@ -997,7 +997,7 @@ export default function App() {
             </div>
           </div>
 
-          {/* Subtle multi-colour learning ribbon along header base */}
+          {/* Restrained violet-to-lavender MEDHORA brand ribbon */}
           <div
             className="h-[3px] w-full"
             style={{
@@ -1130,11 +1130,11 @@ export default function App() {
           </div>
         </main>
 
-        <footer className="mt-12 border-t border-[#EAE4D8] bg-white">
+        <footer className="mt-12 border-t border-[#E8E2F2] bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#4B5B70]">
             <div className="inline-flex items-center gap-2.5">
               <BrandLogo size="sm" />
-              <span className="font-semibold text-[#182230]">MEDHORA</span>
+              <span className="font-semibold tracking-[0.08em] text-[#38266F]">MEDHORA</span>
               <span aria-hidden="true" className="text-[#94A3B8]">·</span>
               <span>Singapore Primary Mathematics (P1–P6 Core, Standard &amp; Foundation)</span>
             </div>
