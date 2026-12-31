@@ -478,7 +478,7 @@ function geometry2D(row: CurriculumRow): Question | null {
       ['large square, small square, large square, small square, ...', 'large square'],
     ];
     const pattern = patterns[randInt(0, patterns.length - 1)]!;
-    return choiceQuestion('Complete the repeating pattern: ' + pattern[0] + ' What comes next?', pattern[1], ['triangle', 'rectangle', 'small square'], '2d_shape_patterns');
+    return choiceQuestion('Complete the repeating pattern: ' + pattern[0]! + ' What comes next?', pattern[1]!,  ['triangle', 'rectangle', 'small square'], '2d_shape_patterns');
   }
   if (code.endsWith('-01')) {
     const shape = shapes[randInt(0, shapes.length - 1)]!;
@@ -510,7 +510,7 @@ function geometry2D(row: CurriculumRow): Question | null {
       ['a half circle', 'one circle divided into two equal parts'],
       ['a quarter circle', 'one circle divided into four equal parts'],
     ][randInt(0, 3)]!;
-    return choiceQuestion('Which shape is described by ' + item[1] + '?', item[0], ['triangle', 'circle', 'quarter circle', 'rectangle'].filter((x) => x !== item[0]), 'decompose_2d_shapes');
+    return choiceQuestion('Which shape is described by ' + item[1]! + '?', item[0]!,  ['triangle', 'circle', 'quarter circle', 'rectangle'].filter((x) => x !== item[0]), 'decompose_2d_shapes');
   }
   return choiceQuestion('A figure is ' + randInt(2, 8) + ' squares wide and the same number of squares high, with four right angles. Which shape is it?', 'square', ['triangle', 'circle', 'rectangle'], 'copy_shapes_on_grid');
 }
@@ -523,7 +523,7 @@ function geometry3D(): Question | null {
     ['sphere', '1 continuous curved surface and no flat faces'],
   ];
   const item = items[randInt(0, items.length - 1)]!;
-  return choiceQuestion('Which 3D shape has ' + item[1] + '?', item[0], items.filter((x) => x[0] !== item[0]).map((x) => x[0]), 'identify_3d_shapes');
+  return choiceQuestion('Which 3D shape has ' + item[1]! + '?', item[0]!, items.filter((x) => x[0] !== item[0]).map((x) => x[0]!), 'identify_3d_shapes');
 }
 
 function parallelPerpendicular(): Question | null {
@@ -540,7 +540,7 @@ function rectangleSquare(): Question | null {
 
 function lineSymmetry(): Question | null {
   const item = [['square', '4'], ['non-square rectangle', '2'], ['equilateral triangle', '3'], ['isosceles triangle', '1'], ['regular pentagon', '5']][randInt(0, 4)]!;
-  return choiceQuestion('How many lines of symmetry does a ' + item[0] + ' have?', item[1], ['0', '1', '2', '3', '4', '5'].filter((x) => x !== item[1]), 'line_symmetry');
+  return choiceQuestion('How many lines of symmetry does a ' + item[0]! + ' have?', item[1]!,  ['0', '1', '2', '3', '4', '5'].filter((x) => x !== item[1]), 'line_symmetry');
 }
 
 function nets(): Question | null {
@@ -550,7 +550,7 @@ function nets(): Question | null {
     ['square-based pyramid', '1 square and 4 triangles'],
   ];
   const item = items[randInt(0, items.length - 1)]!;
-  return choiceQuestion('Which set of 2D faces can make a net for a ' + item[0] + '?', item[1], items.filter((x) => x[0] !== item[0]).map((x) => x[1]), '3d_nets', 'medium');
+  return choiceQuestion('Which set of 2D faces can make a net for a ' + item[0]! + '?', item[1]!, items.filter((x) => x[0] !== item[0]).map((x) => x[1]!), '3d_nets', 'medium');
 }
 
 function triangleGeometry(row: CurriculumRow): Question | null {
