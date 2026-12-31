@@ -5,6 +5,7 @@ import type {
   QuestionValidationResult,
 } from './types/questionBank';
 import { evaluateDeterministicAnswer } from './lib/mathEvaluator';
+import { isQuestionEligibleForStudentDelivery } from './lib/questionBankPolicy';
 
 export const REVIEW_DIMENSIONS = ['curriculum', 'mathematics', 'hintSafety'] as const;
 export type ReviewDimension = typeof REVIEW_DIMENSIONS[number];
@@ -113,7 +114,8 @@ export function evaluateQuestionReviewChecks(
     item.source === 'bank'
     && item.version >= 1
     && item.stem.trim()
-    && validationRecord?.isValid === true,
+    && validationRecord?.isValid === true
+    && validationRecord.evaluatorSmokePassed === true,
   );
   checks.push(check(
     'question_valid',
@@ -132,7 +134,11 @@ export function evaluateQuestionReviewChecks(
     'Publication status must be published.',
   ));
 
-  const quarantineClear = publicRecord?.quarantineStatus === 'none';
+  const quarantineClear = Boolean(
+    publicRecord
+    && publicRecord.quarantineStatus === 'none'
+    && isQuestionEligibleForStudentDelivery(publicRecord),
+  );
   checks.push(check(
     'quarantine_clear',
     'Question is not quarantined',

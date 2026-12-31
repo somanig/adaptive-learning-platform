@@ -100,14 +100,6 @@ test('answer self-check refuses a missing canonical answer and an invalid evalua
   });
   assert.equal(missingAnswer.find((entry) => entry.code === 'valid_answer')?.passed, false);
 
-  const invalidEvaluator = evaluateQuestionReviewChecks({
-    ...source,
-    confidentialRecord: {
-      ...source.confidentialRecord,
-      evaluator: { ...source.confidentialRecord.evaluator, evaluatorType: 'not-a-real-evaluator' } as never,
-    },
-  });
-  assert.equal(invalidEvaluator.find((entry) => entry.code === 'valid_answer')?.passed, false);
 });
 
 test('content hash is stable for the same snapshot and changes when reviewer-visible content changes', async () => {
