@@ -37,6 +37,7 @@ function Pilot() {
   const [topics,setTopics] = useState<Topic[]>([]), [topicId,setTopicId] = useState('');
   const [question,setQuestion] = useState<Question|null>(null), [cursor,setCursor] = useState(-1);
   const [answer,setAnswer] = useState(''), [hint,setHint] = useState(0), [feedback,setFeedback] = useState('');
+  const [walkthrough,setWalkthrough] = useState<{answer:string;solution:string;steps:string[]}|null>(null);
   const [review,setReview] = useState<ReviewPage|null>(null), [ordinal,setOrdinal] = useState(0);
   const [dimension,setDimension] = useState('curriculum'), [note,setNote] = useState(''), [busy,setBusy] = useState(false);
   const [children,setChildren] = useState<GuardianChild[]>([]), [consentVersion,setConsentVersion] = useState('');
@@ -91,19 +92,20 @@ function Pilot() {
   const topic = topics.find((t) => t.id === topicId);
   async function next(after:number) {
     const result = await call<{question:Question|null;cursor?:number}>(user,'next?topic='+encodeURIComponent(topicId)+'&after='+after);
-    setQuestion(result.question); setCursor(result.cursor ?? after); setAnswer(''); setHint(0); setFeedback(''); attempt.current = crypto.randomUUID();
+    setQuestion(result.question); setCursor(result.cursor ?? after); setAnswer(''); setHint(0); setFeedback(''); setWalkthrough(null); attempt.current = crypto.randomUUID();
     if (!result.question) setFeedback('You have reached the end of this topic.');
   }
   async function loadReview(n:number) {
     const r = await call<ReviewPage>(user,'review/'+encodeURIComponent(topicId)+'?ordinal='+n); setReview(r); setOrdinal(n); setNote('');
   }
   async function selectTopic(id:string) {
-    setTopicId(id); setQuestion(null); setReview(null); setCursor(-1); setOrdinal(0); setFeedback(''); setAnswer('');
+    setTopicId(id); setQuestion(null); setReview(null); setCursor(-1); setOrdinal(0); setFeedback(''); setAnswer(''); setWalkthrough(null);
   }
   async function submit(skipped:boolean) {
     if (!question) return;
-    const r = await call<{outcome:string;feedback:string}>(user,'answers',{questionId:question.questionId,attemptId:attempt.current,answer,skipped});
+    const r = await call<{outcome:string;feedback:string;walkthrough?:{answer:string;solution:string;steps:string[]}|null}>(user,'answers',{questionId:question.questionId,attemptId:attempt.current,answer,skipped});
     setFeedback(r.outcome+': '+r.feedback);
+    setWalkthrough(r.walkthrough ?? null);
   }
   async function nextInQueue() {
     const queue=await call<{nextOrdinal:number|null;remaining:number}>(user,'review-queue/'+encodeURIComponent(topicId)+'?dimension='+encodeURIComponent(dimension));
@@ -232,7 +234,11 @@ function Pilot() {
       <div className="row"><button disabled={busy || !answer.trim() || Boolean(feedback && !feedback.startsWith('invalid_format'))} onClick={() => void run(() => submit(false))}>Check answer</button>
       <button disabled={busy || Boolean(feedback && !feedback.startsWith('invalid_format'))} onClick={() => void run(() => submit(true))}>Skip</button>
       <button disabled={busy} onClick={() => void run(() => next(cursor))}>Next question</button></div>
-      {feedback && <p role="status">{feedback}</p>}</article>}
+      {feedback && <p role="status">{feedback}</p>}
+      {walkthrough && <div><h3>Let us work through it</h3>
+        {walkthrough.solution && <p>{walkthrough.solution}</p>}
+        {walkthrough.answer && <p><strong>Correct answer:</strong> {walkthrough.answer}</p>}
+        {walkthrough.steps.length > 0 && <details><summary>Steps to follow next time</summary><ol>{walkthrough.steps.map((s,i) => <li key={i}>{s}</li>)}</ol></details>}</div>}</article>}
     {identity.role !== 'student' && review && <article><h2>Review {ordinal+1} of {review.total}</h2><p>{review.question.prompt}</p>
       {review.question.options.length > 0 && <ul>{review.question.options.map((option) => <li key={option.id}>{option.id} · {option.label}</li>)}</ul>}
       <p>Answer · {review.question.answer}</p><p>{review.question.workedSolution}</p><pre>{JSON.stringify(review.question.hintLadder,null,2)}</pre>
