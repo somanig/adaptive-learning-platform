@@ -9,20 +9,12 @@
 .practice-option-card strong { color: #1e103c; font-size: 14px; }
 .practice-option-card span { color: #64748b; font-size: 11px; line-height: 1.5; }
 .practice-session, .practice-summary { margin-top: 18px; }
-.practice-timer { display: inline-flex; margin: 12px 0 0; padding: 5px 11px; border: 1px solid #f4d49b; border-radius: 999px; color: #a16207; background: #fffbeb; font-size: 11px; font-weight: 700; }
 .practice-next-note { margin: 8px 0 0; color: #64748b; font-size: 10px; }
 .practice-loading { margin: 22px 0; color: #64748b; font-size: 12px; }
 .practice-summary h2 { margin: 14px 0 6px; color: #1e103c; font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 600; }
 .practice-summary-counts { margin: 0 0 6px; color: #1e103c; font-size: 15px; font-weight: 700; }
 .practice-summary > p:not(.practice-summary-counts) { margin: 4px 0; color: #475569; font-size: 12px; }
 .practice-summary-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding-top: 15px; border-top: 1px solid #f0f1f4; }
-.practice-review { margin-top: 16px; padding: 14px; border: 1px solid #e7e0ed; border-radius: 13px; background: #faf9ff; }
-.practice-review h3 { margin: 0 0 10px; color: #1e103c; font-size: 13px; }
-.practice-review-item { padding: 10px 0; border-top: 1px solid #ece7f3; font-size: 12px; }
-.practice-review-item:first-of-type { border-top: 0; padding-top: 0; }
-.practice-review-item strong { display: block; color: #1e103c; }
-.practice-review-item p { margin: 4px 0; color: #475569; }
-.practice-review-item ol { margin: 4px 0 0; padding-left: 20px; color: #475569; line-height: 1.7; }
 .mh-answer-input:disabled, .mh-answer-choices input:disabled { opacity: .75; }
 @media (max-width: 700px) {
   .practice-option-grid { grid-template-columns: 1fr; }
