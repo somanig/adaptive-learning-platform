@@ -220,3 +220,25 @@ The current GitHub pull-request diff reports 3,000 additions and 12 deletions. T
 | `api/content/REPORT.md` | changed | Record this follow-up and supersede stale CI status | 228 | Documentation review |
 
 **Checks:** Source-level patch and diff scope inspected through GitHub. Local runtime tests were not run because this task is being performed through the GitHub connection without a terminal. Awaiting the current-head `CI gate`; no test result is claimed until that gate completes. No new dependencies.
+
+## TASK-027 follow-up — preserve release/audit write order
+
+**Status:** Updated on the existing PR branch. CI gate pending for the resulting head.
+
+- Added optional store-assigned `writeSequence` metadata to release and release-audit records.
+- `MemoryContentStore` assigns a monotonically increasing sequence when release batches and withdrawal audit batches are committed. Release and audit listings use this sequence as the primary order, with timestamp as the secondary order; generated ID text no longer decides the order of committed records.
+- Release selection in `releaseObjective`, withdrawal, check-session delivery and objective release-gate evaluation now uses the stored sequence when present, so equal timestamps cannot make an earlier release/audit appear newer.
+- The two test files remain unchanged. The direct append-only audit fixture path retains its legacy timestamp/ID fallback for compatibility with the existing store-listing test; the release/withdrawal transaction path under test uses stored write sequence.
+- No new package or migration was added. No merge or deployment was performed.
+
+| File | Change | Purpose | Lines now | Tests covering it |
+|---|---|---|---:|---|
+| `api/content/ports.ts` | changed | Optional persisted write-sequence metadata for releases and audits | 204 | Release/store suites |
+| `api/content/memory.ts` | changed | Monotonic sequence assignment and sequence-first record listing | 170 | `api/content/tests/reviewStore.test.ts`, `api/content/tests/releaseFlow.test.ts` |
+| `api/content/reviewRelease.ts` | changed | Select latest release by stored write order | 438 | `api/content/tests/releaseFlow.test.ts`, `api/content/tests/checkSession.test.ts` |
+| `api/content/reviewQueue.ts` | changed | Evaluate active release by stored write order | 417 | `api/content/tests/reviewQueue.test.ts`, `api/content/tests/releaseFlow.test.ts` |
+| `api/content/tests/releaseFlow.test.ts` | unchanged | Existing release/withdrawal regression assertions | 243 | Self |
+| `api/content/tests/reviewStore.test.ts` | unchanged | Existing audit listing assertions | 144 | Self |
+| `api/content/REPORT.md` | changed | Record this follow-up | 247 | Documentation review |
+
+**Checks:** GitHub source inspection confirms the implementation changes are limited to `api/content/` and both test files were not edited. Local runtime tests were not run because no terminal is being used. CI gate on the current head is the required runtime verification; no pass is claimed before it completes. No new dependencies.
