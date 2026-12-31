@@ -38,8 +38,8 @@ export function StudentHome({ user }: { user: User }) {
   }, [user]);
   const activeDates = new Set(summary?.activityDatesLast7 ?? []);
   const learningWeek = Array.from({ length: 7 }, (_, index) => {
-    const date = new Date(); date.setDate(date.getDate() - 6 + index);
-    return { key: date.toISOString().slice(0, 10), label: date.toLocaleDateString(undefined, { weekday: 'short' }) };
+    const date = new Date(); date.setUTCHours(0, 0, 0, 0); date.setUTCDate(date.getUTCDate() - 6 + index);
+    return { key: date.toISOString().slice(0, 10), label: date.toLocaleDateString(undefined, { weekday: 'short', timeZone: 'UTC' }) };
   });
   const displayName = user.displayName?.trim().split(/\s+/)[0] || 'learner';
   async function handleSignOut() {
