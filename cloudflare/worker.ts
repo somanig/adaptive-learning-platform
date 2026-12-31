@@ -217,6 +217,12 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         const topic = validId(url.searchParams.get('topic'));
         const after = Number(url.searchParams.get('after') ?? -1);
         if (!Number.isSafeInteger(after) || after < -1) return fail(400, 'Invalid cursor.');
+        if (after >= 0) {
+          const completed = await db.prepare(`SELECT 1 AS completed FROM attempts a JOIN questions q ON q.id=a.question_id
+            WHERE a.uid=? AND q.topic_id=? AND q.ordinal=? LIMIT 1`).bind(user.uid,topic,after)
+            .first<{completed:number}>();
+          if (!completed) return fail(409, 'Answer or skip the current question before moving on.');
+        }
         // Keep evidence separate by pedagogical purpose. Skips are deliberately
         // excluded: a pause or skip is not evidence of inability.
         const nextPurpose = await db.prepare(`SELECT q.purpose FROM questions q JOIN topics t ON t.id=q.topic_id
