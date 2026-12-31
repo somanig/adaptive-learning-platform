@@ -1,3 +1,12 @@
+## 2026-12-31 - ChatGPT - TASK-004 reference-alignment follow-up
+
+- What: refined the signed-in student home to follow more of the approved reference hierarchy: account header, truthful streak/notification states, level/subject entry points, two-by-two learning snapshot, curriculum-strand tiles, recent activity, real practice prompt links, neutral weekly activity, worked-example entry point and learning-principle panel. Public parent/guardian and educator pathways remain marked as in development. Added a focused student-home test and clarified the data boundary in README.
+- Branch / PR: `gpt/medhora-cover`, [PR #174](https://github.com/somanig/adaptive-learning-platform/pull/174), exact head `26bc96111806cf6b9bfb30cf075eb11ab105a925`.
+- Files: `medhora/src/pages/LandingPage.tsx`, `medhora/src/styles/global.css`, `medhora/tests/landing.test.tsx`, `medhora/README.md`.
+- Checks: Cloud CI [#1643](https://github.com/somanig/adaptive-learning-platform/actions/runs/52895680655) passed. Medhora `npm run verify`: lint, typecheck, 18 tests and production build passed. Repository Normal change checks and required `CI gate` passed on the exact head.
+- Blocker: the current Medhora Worker has no authenticated, user-scoped read endpoint for attempts/progress/activity; this front-end-only task prohibits Worker/API changes. Browser-side database access is not permitted. Actual per-student progress cannot be displayed until a separate backend task adds the endpoint. No fake learner data is shown.
+- Coordination: one canonical database remains Turso behind Cloudflare; Firebase is identity only. The separate Lovable Supabase project was not modified or connected. PR #174 remains open/unmerged; branch is four commits behind `main`. No rebase, merge or deployment.
+
 ## 2026-12-31 - ChatGPT - TASK-004 student home and public pathways
 
 - What: expanded the signed-in student home with a reference-inspired layout: learning snapshot, next small win, mathematics journey, recent activity, guidance, weekly learning and always-free sections. Where the backend cannot provide student summaries, the UI explicitly says the data is not connected/available; no sample scores, streaks, topic progress or activity were invented. Added parent/guardian and educator pathways to the public cover, with both workspaces clearly marked as in development. Updated README and added a public-pathway regression test.
