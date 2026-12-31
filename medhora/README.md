@@ -60,8 +60,11 @@ Tagline: *Learn Smarter. Grow Further.*
    npm run worker:dev
    ```
 
-   Set Worker secrets with `wrangler secret put TURSO_DATABASE_URL` and
-   `wrangler secret put TURSO_AUTH_TOKEN`.
+   Set Worker secrets with `wrangler secret put TURSO_DATABASE_URL`,
+   `wrangler secret put TURSO_AUTH_TOKEN`, `wrangler secret put FIREBASE_PROJECT_ID`
+   and `wrangler secret put FIREBASE_WEB_CONFIG`. Use the existing pilot Firebase
+   project. `FIREBASE_WEB_CONFIG` is its JSON web-app config; the Worker returns
+   only the public client fields from `GET /api/config`.
 
 ## Database
 
