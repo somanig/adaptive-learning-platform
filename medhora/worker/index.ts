@@ -117,9 +117,9 @@ export async function getStudentSummary(db: Db, uid: string) {
       FROM practice_attempts p LEFT JOIN curriculum c ON c.id = p.curriculum_id
       WHERE p.uid = ? AND p.outcome IN ('correct','incorrect')
       GROUP BY p.curriculum_id, c.topic ORDER BY topic`, args: [uid] }),
-    db.execute({ sql: `SELECT COUNT(DISTINCT date(created_at)) AS activityDays,
+    db.execute({ sql: `SELECT COUNT(DISTINCT CASE WHEN date(created_at) >= date('now','-6 days') THEN date(created_at) END) AS activityDays,
       MAX(created_at) AS lastActive
-      FROM practice_attempts WHERE uid = ? AND date(created_at) >= date('now','-6 days')`, args: [uid] }),
+      FROM practice_attempts WHERE uid = ?`, args: [uid] }),
   ]);
   const count = counts.rows[0] ?? {};
   const active = activity.rows[0] ?? {};
