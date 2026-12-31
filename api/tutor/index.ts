@@ -1,0 +1,15 @@
+export {ask,createTutorService} from "./ask";
+export type {TutorDependencies,TutorService} from "./ask";
+export {requestSafeHint} from "./requestSafeHint";
+export type {RequestSafeHintParams} from "./requestSafeHint";
+export {checkHintForAnswerLeak,extractStemNumbers} from "./leakGuard";
+export type {LeakCheckResult} from "./leakGuard";
+export {runSafetyGate} from "./safety";
+export {runSafetyPreScreen} from "./safetyPreScreen";
+export {sanitizePromptText,isValidPromptText} from "./privacy";
+export {filterTutorOutput,MAX_OUTPUT_CHARACTERS} from "./outputFilter";
+export {SAFE_FALLBACK_HINTS,fallbackHint,selectHintLadderText} from "./fallbackHints";
+export {InMemoryFlagReader,InMemoryTutorStore} from "./memory";
+export {MockTutorProvider} from "./mockProvider";
+export type {FlagReader,TutorProvider,TutorStore} from "./ports";
+export type {HintLevel,TutorContext,TutorLogEntry,TutorOutcome,TutorResult,TutorProvenance,TutorHintResult} from "./types";

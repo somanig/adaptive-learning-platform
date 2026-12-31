@@ -225,6 +225,9 @@ jobs:
       - name: Run identity module tests
         run: bun run test:identity
 
+      - name: Run tutor module tests
+        run: bun run test:tutor
+
       - name: Build Cloudflare pilot and validate Worker bundle
         run: |
           bun run cf:build

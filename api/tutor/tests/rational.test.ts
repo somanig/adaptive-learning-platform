@@ -1,0 +1,26 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {formatRational,gcd,parseRational,rationalsEqual,simplifyRational} from "../rational";
+
+test("greatest common divisor handles positive values",()=>{assert.equal(gcd(12,8),4);});
+test("greatest common divisor handles negative values",()=>{assert.equal(gcd(-12,8),4);assert.equal(gcd(12,-8),4);});
+test("greatest common divisor handles zero",()=>{assert.equal(gcd(0,8),8);assert.equal(gcd(0,0),1);});
+test("simplifies positive fraction",()=>{assert.deepEqual(simplifyRational({num:6,den:8}),{num:3,den:4});});
+test("simplifies negative denominator",()=>{assert.deepEqual(simplifyRational({num:1,den:-2}),{num:-1,den:2});});
+test("zero denominator returns safe zero rational",()=>{assert.deepEqual(simplifyRational({num:5,den:0}),{num:0,den:1});});
+test("parses whole number",()=>{assert.deepEqual(parseRational("8"),{num:8,den:1});});
+test("parses decimal number",()=>{assert.deepEqual(parseRational("0.5"),{num:1,den:2});});
+test("parses simple fraction",()=>{assert.deepEqual(parseRational("2/4"),{num:1,den:2});});
+test("parses mixed number",()=>{assert.deepEqual(parseRational("1 1/2"),{num:3,den:2});});
+test("parses percentage",()=>{assert.deepEqual(parseRational("50%"),{num:1,den:2});});
+test("parses signed percentage",()=>{assert.deepEqual(parseRational("-25%"),{num:-1,den:4});});
+test("parses currency and unit suffixes",()=>{assert.deepEqual(parseRational("$12"),{num:12,den:1});assert.deepEqual(parseRational("12 cm"),{num:12,den:1});});
+test("parses comma grouped numbers",()=>{assert.deepEqual(parseRational("1,200"),{num:1200,den:1});});
+test("rejects blank and non-numeric values",()=>{assert.equal(parseRational(""),null);assert.equal(parseRational("unknown"),null);});
+test("rejects zero denominator fraction",()=>{assert.equal(parseRational("1/0"),null);});
+test("rejects decimals above six places",()=>{assert.equal(parseRational("0.1234567"),null);});
+test("rejects zero denominator mixed number",()=>{assert.equal(parseRational("1 2/0"),null);});
+test("compares equivalent rational values",()=>{assert.equal(rationalsEqual({num:2,den:4},{num:1,den:2}),true);});
+test("does not compare different rational values as equal",()=>{assert.equal(rationalsEqual({num:1,den:3},{num:1,den:2}),false);});
+test("formats whole rational as integer",()=>{assert.equal(formatRational({num:8,den:4}),"2");});
+test("formats non-whole rational as reduced fraction",()=>{assert.equal(formatRational({num:6,den:8}),"3/4");});

@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {filterTutorOutput,MAX_OUTPUT_CHARACTERS} from "../outputFilter";
+import type {TutorContext} from "../types";
+const context:TutorContext={taskVersionId:"sample-task",prompt:"Share 12 counters among 3 groups.",hintLevel:1,hintLadder:{},canonicalAnswer:"4",rateLimitKey:"opaque"};
+test("maximum output character limit is 1200",()=>{assert.equal(MAX_OUTPUT_CHARACTERS,1200);});
+test("accepts a short safe response",()=>{assert.equal(filterTutorOutput("Draw a model.",context).accepted,true);});
+test("accepts exactly one character",()=>{assert.equal(filterTutorOutput("A",context).text,"A");});
+test("rejects empty text after trimming",()=>{assert.equal(filterTutorOutput(" \n ",context).reason,"empty");});
+test("accepts exactly 1200 characters",()=>{assert.equal(filterTutorOutput("a".repeat(1200),context).accepted,true);});
+test("rejects 1201 characters",()=>{assert.equal(filterTutorOutput("a".repeat(1201),context).reason,"too_long");});
+test("does not silently truncate oversized text",()=>{const result=filterTutorOutput("a".repeat(1201),context);assert.equal(result.text,"");assert.equal(result.accepted,false);});
+test("rejects uppercase script markup",()=>{assert.equal(filterTutorOutput("<SCRIPT>alert(1)</SCRIPT>",context).reason,"unsafe_markup");});
+test("rejects object and embed markup",()=>{assert.equal(filterTutorOutput("<object></object>",context).reason,"unsafe_markup");assert.equal(filterTutorOutput("<embed>",context).reason,"unsafe_markup");});
+test("rejects mixed case javascript scheme",()=>{assert.equal(filterTutorOutput("JavaScript:alert(1)",context).reason,"unsafe_markup");});
+test("does not reject ordinary prose about comparing values",()=>{assert.equal(filterTutorOutput("Compare the left side with the right side.",context).accepted,true);});
+test("accepted result returns trimmed text",()=>{assert.equal(filterTutorOutput("  Draw a model.  ",context).text,"Draw a model.");});
+test("rejected answer leak returns no provider text",()=>{const result=filterTutorOutput("The answer is 4.",context);assert.equal(result.text,"");assert.equal(result.accepted,false);});
