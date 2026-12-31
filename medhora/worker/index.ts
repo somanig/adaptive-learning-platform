@@ -192,12 +192,21 @@ async function handleProfile(uid: string, request: Request, env: Env): Promise<R
   }
 }
 
-async function handleNext(env: Env, url: URL): Promise<Response> {
+async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
   const curriculumId = url.searchParams.get('curriculumId');
   if (!curriculumId) return jsonResponse({ error: 'curriculumId is required.' }, 400);
   const db = getDb(env);
   if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
   try {
+    const profileResult = await db.execute({
+      sql: 'SELECT persona, primary_level, maths_pathway, practise_as_student FROM medhora_profiles WHERE uid = ?',
+      args: [uid],
+    });
+    if (!profileResult.rows.length) return jsonResponse({ error: 'Complete your MEDHORA profile before practising.' }, 409);
+    const profile = profileResult.rows[0]!;
+    if (String(profile.persona) !== 'student' && Number(profile.practise_as_student) !== 1) {
+      return jsonResponse({ error: 'Choose student practice in your profile to continue.' }, 403);
+    }
     const rowResult = await db.execute({
       sql: `SELECT id, subject, level, pathway, content_strand, sub_strand, topic, objective_code, objective_text, notes
             FROM curriculum WHERE id = ?`,
@@ -217,6 +226,10 @@ async function handleNext(env: Env, url: URL): Promise<Response> {
       objective_text: String(r.objective_text),
       notes: r.notes === null ? null : String(r.notes),
     };
+    if (curriculumRow.level !== Number(profile.primary_level) ||
+        (curriculumRow.level >= 5 && curriculumRow.pathway !== String(profile.maths_pathway))) {
+      return jsonResponse({ error: 'That topic is outside your saved level and pathway.' }, 403);
+    }
     const question = generateQuestion(curriculumRow);
     if (!question) return jsonResponse({ error: 'No question template for this topic yet.' }, 404);
     return jsonResponse({
@@ -302,7 +315,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
         const uid = await authenticatedUid(request, env, verify);
         if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
-        if (url.pathname === '/api/practice/next') return handleNext(env, url);
+        if (url.pathname === '/api/practice/next') return handleNext(uid, env, url);
         return handleAnswer(uid, request, env);
       }
       return jsonResponse({ error: 'Not found.' }, 404);
