@@ -33,11 +33,25 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
+### TASK-010 - Trim PR #198 to three practice modes and complete its report
+- Agent: chatgpt (gpt1)
+- Lane: 6, Medhora
+- Branch: `feat/medhora-practice-option-cards` (existing branch, existing PR #198)
+- Status: open
+- Objective: the MEDHORA practice option cards offer three modes only: **Quick practice** (3 mixed questions), **Quiz** (10 questions with a score) and **Step by step** (working shown after every answer). Questions load by themselves after each answer, as they already do.
+- Scope: `medhora/` only. Remove the **Challenge** and **Timed drill** modes, the countdown timer code, their styles and their tests. Remove the `stepsWhen: 'end'` path if nothing else uses it. Keep the auto-loaded next question, the feedback, the end-of-session summary, **Practise again** and **Choose another option**. Don't change the Worker, the endpoints, sign-in, the landing page or the admin page. Fill in `docs/gpt1/REPORT.md` in this branch for TASK-010, with PR #198.
+- Done when: only the three modes show, no countdown or timer code is left, the tests cover the three modes, auto-next and the summary, the report is filled in, and the checks pass.
+- Checks: `npm run verify` inside `medhora/`, plus the CI gate green on the newest commit of PR #198.
+
+#### Agent report
+(empty)
+
 ### TASK-009 - Points and daily streak from real practice
 - Agent: chatgpt
 - Lane: 6, Medhora
 - Branch: gpt/task-009-points-streak from main
-- Status: open
+- Status: queued
+- Note: do not start. Freebuff opens this task after TASK-012 and sets the branch to agent/gpt1/task-009-points-streak from main.
 - Objective: the signed-in student home shows the learner's real points and daily streak, counted from their own saved practice answers. No example numbers.
 - Scope: work inside `medhora/` only. Points: 10 for each correct answer and 4 for each wrong answer, counted once per answered question. Streak: the number of days in a row, in Singapore time, with at least one answered question, ending today or yesterday. If the student has no answers yet, show 0 points and 0 day streak with one short honest line. Do the counting in the worker under `medhora/worker/` and show it on the home in `medhora/src/components/StudentAppShell.tsx`. Keep the data in the shared Turso database. If the saved answer rows already hold the date and a correct flag, compute from them and add no table. Add a small migration only if it is really needed. Do not change the practice question flow, the landing page, sign-in or the admin screen. Also fix one flaky test: in `medhora/tests/generator.test.ts`, the test "routes decimal multiplication and division objectives to decimal questions" sometimes fails with text like "What is 1 x 100?". Make every question for a decimal objective use decimals, and do not change a correct answer.
 - Done when: points and streak come from saved answers and are covered by tests, the decimal test passes 20 runs in a row, no example numbers remain on the home, and the checks pass.
@@ -70,7 +84,7 @@ Cover, signed-in student home and README done by ChatGPT on branch `gpt/medhora-
 - Checks: `npm run verify` inside `medhora/`, plus the repository required check CI gate green on the pull request.
 
 #### Agent report
-Google sign-in through Firebase, token check on both practice endpoints, tests for missing, bad and good tokens, docs updated. Freebuff ran `npm install` and `npm run verify` in `medhora/`: one typecheck error in `worker/index.ts` (bearer token could be undefined), fixed by Freebuff in commit 4951707. After the fix: lint, typecheck, 16 tests and build passed. CI gate passed. Merged as 0e4b749.
+Google sign-in through Firebase, token check on both practice endpoints, tests for missing, bad and good tokens, docs updated. Freebuff ran `npm install` and `npm run verify`  in `medhora/`: one typecheck error in `worker/index.ts` (bearer token could be undefined), fixed by Freebuff in commit 4951707. After the fix: lint, typecheck, 16 tests and build passed. CI gate passed. Merged as 0e4b749.
 
 ### TASK-002 - Geometry question templates for the Medhora app
 - Agent: chatgpt
@@ -80,7 +94,7 @@ Google sign-in through Firebase, token check on both practice endpoints, tests f
 - Objective: the Medhora practice engine generates a valid, checked question for every one of the 288 curriculum rows. Today 255 are covered and 33 shape and geometry rows are not.
 - Scope: work inside `medhora/` only. Mainly `medhora/shared/questionGenerator.ts`, its tests and its README. Add templates for the uncovered rows: 2D and 3D shapes, perpendicular and parallel lines, line symmetry, nets, special quadrilaterals, triangle, parallelogram, rhombus and trapezium properties, circle area and circumference. Each template must compute the correct answer itself and must pass the existing deterministic checker. Do not change curriculum data, do not change the curriculum table, and do not touch the P6 pilot files outside `medhora/`. Do not use an AI service.
 - Done when: the coverage test reports all 288 curriculum rows covered, every generated question passes the checker, the existing tests still pass, and the README says how to run the checks.
-- Checks: `npm run verify` inside `medhora/`, plus the repository required check CI gate green on the pull request.
+- Checks: `npm run verify`  inside `medhora/`, plus the repository required check CI gate green on the pull request.
 
 #### Agent report
 Added geometry templates for all 33 uncovered rows. Coverage test now generates and checks 10 questions per row (2,880 total). Freebuff ran `npm install` and `npm run verify` locally: lint, typecheck, 12 tests and build passed. CI gate passed. Merged as 41be3ac.
@@ -109,7 +123,7 @@ Fixed both failures on commits 61fd757 and fac2e18. Required CI gate passed. Ver
 - Copy rules: write simple English. Real facts only: MOE Primary Mathematics, Primary 1 to Primary 6, Standard and Foundation pathways, 288 learning objectives, adaptive practice with instant marking and step-by-step answers, free pilot. Do not write fake numbers, fake ratings, fake quotes, fake universities, fake features such as AI note summaries, study groups, GPA prediction, offline mode or an app store, or a newsletter form that does nothing. No Apple sign-in button unless it works. Keep one clear action: Create account / Sign in with the real Firebase Google and email sign-in that already works. Do not change the auth logic.
 - Scope: `medhora/` only. Keep the existing routes, the signed-in student home and the API calls working. Replace the signed-out landing view in `medhora/src/pages/LandingPage.tsx` and add styles or small local components as needed inside `medhora/src`. Keep it lightweight: no Tailwind CDN script, no external font dependency that blocks render, no new runtime dependency unless already in `package.json`. Use the existing design tokens and fonts, or extend them in the app CSS. The reference look to keep: pale porcelain background, soft lavender aurora blobs and dot grid, frosted glass sticky navbar, centred bold headline with violet gradient second line, one primary dark violet button and one white button, 3D dashboard preview with tabs, bento feature cards with hover glow, 3 steps, FAQ accordion, soft lavender call-to-action banner, clean multi column footer. Sections that do not apply to Medhora can be left out or swapped for a true Medhora section such as the Primary 1 to 6 levels and pathways. Remove the reference's fake dashboard numbers and replace the preview with a real-looking Medhora practice example clearly labelled as an example. Mobile view must work well at 390px wide.
 - Done when: the signed-out `/` looks like the reference at desktop and mobile width, every link and button works, sign-in opens the real working flow, no fake claims or dead forms remain, `npm run verify` passes and CI gate is green.
-- Checks: `npm run verify` inside `medhora/`, plus CI gate green.
+- Checks: `npm run verify`  inside `medhora/`, plus CI gate green.
 
 #### Agent report
 Rebuilt the signed-out MEDHORA landing page on the assigned branch to follow the NovaStudy visual direction while using only current MEDHORA facts. The new cover uses a pale porcelain/lavender aurora background, masked dot grid, sticky frosted-glass navigation, centred two-line violet-gradient headline, clear account CTA and secondary section CTA, 3D practice preview, responsive bento cards, three learning steps, curriculum facts band, Primary 1–6 / P5–P6 pathway section, accessible FAQ accordion, closing pilot banner and multi-column footer.
