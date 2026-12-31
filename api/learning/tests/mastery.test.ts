@@ -60,8 +60,10 @@ test('recordAttempt ignores a duplicate attempt id', async () => {
   const reader = {
     listAttempts: async (learnerId: string, objectiveId: string) => store.listAttempts(learnerId, objectiveId),
   };
+  const current = applyAttempt(null, attempt({ id: 'prior' })).mastery;
   await store.appendAttempt(first);
+  await store.putMastery(current);
   const result = await recordAttempt(reader, store, first);
   assert.equal(result.reason, 'Duplicate attempt ignored.');
-  assert.equal(result.mastery.state, 'not_assessed');
+  assert.equal(result.mastery.state, 'developing');
 });
