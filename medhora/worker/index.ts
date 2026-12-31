@@ -12,7 +12,7 @@ const CORS_HEADERS = {
 };
 
 type Verify = (token: string, project: string) => Promise<string>;
-type Db = Pick<Client, 'execute'> & { close?: () => void };
+type Db = Pick<Client, 'execute' | 'close'>;
 let certificates: { keys: Record<string, string>; expires: number } | undefined;
 let certificateRequest: Promise<void> | undefined;
 let lastKeyRefresh = 0;
@@ -371,9 +371,9 @@ export async function getAdminSummary(db: Db) {
       FROM practice_attempts`, args: [] }),
     db.execute({ sql: `SELECT COUNT(DISTINCT date(created_at)) AS total FROM practice_attempts
       WHERE date(created_at) >= date('now','-6 days')`, args: [] }),
-    db.execute({ sql: `SELECT COUNT(DISTINCT p.curriculum_id) AS practised,
-      (SELECT COUNT(*) FROM curriculum) AS total
-      FROM practice_attempts p INNER JOIN curriculum c ON c.id = p.curriculum_id`, args: [] }),
+    db.execute({ sql: `SELECT
+      (SELECT COUNT(DISTINCT p.curriculum_id) FROM practice_attempts p INNER JOIN curriculum c ON c.id = p.curriculum_id) AS practised,
+      (SELECT COUNT(*) FROM curriculum) AS total`, args: [] }),
   ]);
   const s = (students.rows[0] ?? {}) as Record<string, unknown>;
   const a = (attempts.rows[0] ?? {}) as Record<string, unknown>;
