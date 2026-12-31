@@ -1,0 +1,10 @@
+export { applyAttempt, recordAttempt } from './mastery';
+export { updateObjectiveLearningState } from './evidence';
+export { chooseAdaptiveDifficulty } from './adaptiveSelection';
+export { selectDiagnosticItems } from './diagnostics';
+export { runRecommendationPipeline } from './recommendation';
+export { selectCalibratedP6Question } from './p6CalibratedSelection';
+export { isQuestionEligibleForStudentDelivery } from './policy';
+export { InMemoryLearningStore, InMemoryLearningCatalog, InMemoryQuestionReader } from './memory';
+export type * from './types';
+export type * from './ports';
