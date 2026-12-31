@@ -52,6 +52,7 @@ export interface ObjectiveReviewQueue {
   objective: {
     id: string;
     title: string;
+    pathway: string;
     released: boolean;
   };
   gate: ObjectiveReleaseGate;
@@ -67,6 +68,7 @@ export interface ObjectiveReviewQueue {
 export interface ObjectiveReleaseSummary {
   id: string;
   title: string;
+  pathway: string;
   questionCount: number;
   released: boolean;
   gate: ObjectiveReleaseGate;
@@ -239,10 +241,11 @@ export async function getReviewQueue(
     };
   });
 
-  const title = questions.find((question) => question.publicRecord)?.publicRecord?.objectiveTitle
-    || objectiveId;
+  const firstPublic = questions.find((question) => question.publicRecord)?.publicRecord;
+  const title = firstPublic?.objectiveTitle || objectiveId;
+  const pathway = firstPublic?.pathway || 'unknown';
   return {
-    objective: { id: objectiveId, title, released: gate.released },
+    objective: { id: objectiveId, title, pathway, released: gate.released },
     gate,
     summary: {
       total: queueQuestions.length,
@@ -283,14 +286,17 @@ export async function evaluateObjectiveReleaseGate(
 export async function listObjectiveReleaseGates(
   store: ContentStore,
 ): Promise<ObjectiveReleaseSummary[]> {
-  const items = (await store.listItems()).filter((item) => item.source === 'bank');
-  const objectiveIds = [...new Set(items.map((item) => item.objectiveId))].sort();
+  const [items, releases] = await Promise.all([store.listItems(), store.listReleases()]);
+  const bankObjectiveIds = items.filter((item) => item.source === 'bank').map((item) => item.objectiveId);
+  const releaseObjectiveIds = releases.flatMap((release) => release.objectiveId ? [release.objectiveId] : []);
+  const objectiveIds = [...new Set([...bankObjectiveIds, ...releaseObjectiveIds])].sort();
   const summaries = await Promise.all(objectiveIds.map(async (objectiveId) => {
     const queue = await getReviewQueue(store, objectiveId);
     const gate = queue?.gate ?? await evaluateObjectiveReleaseGate(store, objectiveId);
     return {
       id: objectiveId,
       title: queue?.objective.title ?? objectiveId,
+      pathway: queue?.objective.pathway ?? 'unknown',
       questionCount: gate.questionCount,
       released: gate.released,
       gate,
