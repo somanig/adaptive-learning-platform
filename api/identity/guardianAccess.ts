@@ -25,7 +25,7 @@ export async function getGuardianChildLink(
   if (!guardian || guardian.enabled === false || !isIdentityRole(guardian.role) || guardian.role !== 'guardian') {
     return { ok: false, reason: 'not_guardian' };
   }
-  const link = await store.getGuardianLinkByChildId(childId);
+  const link = await store.getGuardianLinkByChildId(childId, guardianId);
   if (!link) return { ok: false, reason: 'link_missing' };
   if (link.guardianId !== guardianId) return { ok: false, reason: 'not_owner' };
   if (!isActiveGuardianLink(link)) return { ok: false, reason: 'link_inactive' };

@@ -13,7 +13,7 @@ describe('guardian ownership and consent contract', () => {
       links: [{ guardianId: 'guardian-a', childId: 'student-a', linkedAt: 'now', status: 'active' }],
     });
     assert.deepEqual(await getGuardianChildLink(store, 'guardian-b', 'student-a'), {
-      ok: false, reason: 'not_owner',
+      ok: false, reason: 'link_missing',
     });
   });
 

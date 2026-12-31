@@ -33,7 +33,7 @@ describe('guardian link and consent ownership', () => {
       links: [activeLink],
     });
     assert.equal((await getGuardianChildLink(store, 'guardian-a', 'student-a')).ok, true);
-    assert.deepEqual(await getGuardianChildLink(store, 'guardian-b', 'student-a'), { ok: false, reason: 'not_owner' });
+    assert.deepEqual(await getGuardianChildLink(store, 'guardian-b', 'student-a'), { ok: false, reason: 'link_missing' });
     assert.equal(await verifyActiveGuardianLink(store, 'guardian-a', 'student-a'), true);
     assert.equal(await verifyActiveGuardianLink(store, 'guardian-b', 'student-a'), false);
   });

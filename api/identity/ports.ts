@@ -28,8 +28,8 @@ export interface GuardianLink {
 
 export interface IdentityStore {
   getProfileById(id: string): Promise<IdentityProfile | null>;
-  /** Must return only the link for childId; callers verify guardian ownership. */
-  getGuardianLinkByChildId(childId: string): Promise<GuardianLink | null>;
+  /** Optional guardianId selects the exact owner when a child has multiple guardians. */
+  getGuardianLinkByChildId(childId: string, guardianId?: string): Promise<GuardianLink | null>;
 }
 
 export interface VerifiedToken {

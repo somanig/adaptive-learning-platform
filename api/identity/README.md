@@ -21,7 +21,7 @@ The identity module owns server-side authentication and authorization decisions 
 
 IdentityStore.getProfileById(id) reads a profile by stable id. An adapter backed by the unified users table should map firebase_uid to this id and return enabled: false for disabled accounts. Unknown or disabled accounts fail closed.
 
-IdentityStore.getGuardianLinkByChildId(childId) reads only the guardian link associated with a child id. The adapter may join the existing consents table and include matching guardian-owned consent rows on the returned link. Callers must still compare guardianId to the authenticated caller and require an active link.
+IdentityStore.getGuardianLinkByChildId(childId, guardianId?) reads a link by child id. Supplying guardianId selects the exact owner when a child has more than one guardian. The adapter may join the existing consents table and include matching guardian-owned consent rows on the returned link. Callers still verify the returned owner and active status.
 
 ### TokenVerifier
 
@@ -35,7 +35,7 @@ TokenVerifier.verify(token) validates the token outside the request guard and re
 | Guardian | Student profiles linked to that guardian by an active link |
 | Admin | Profile access by stored admin role; no guardian link required |
 
-Consent is a separate decision from link ownership. A practice grant is active only when it belongs to the same guardian as the active link, has not been withdrawn, and has practice or all scope. Analytics-only consent does not authorize practice.
+Consent is a separate decision from link ownership. A practice grant is active only when it belongs to the same guardian as the active link, has not been withdrawn, and has practice or all scope. Analytics-only consent does not authorize practice. Multiple guardians can hold separate links to one child; each lookup is scoped to the authenticated guardian id.
 
 ## Tests
 

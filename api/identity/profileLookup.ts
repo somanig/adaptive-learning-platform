@@ -38,7 +38,7 @@ export async function lookupProfileForCaller(
   }
 
   if (caller.role === 'guardian') {
-    const link = await store.getGuardianLinkByChildId(targetId);
+    const link = await store.getGuardianLinkByChildId(targetId, callerId);
     const active = link?.status === 'active' || (link?.status === undefined && link?.active === true);
     if (!link || !active || link.guardianId !== callerId) return { ok: false, reason: 'forbidden' };
     const child = await store.getProfileById(targetId);

@@ -5,6 +5,22 @@ import { TokenVerifierUnavailableError } from './sessionRead';
 type CertificateSet = { keys: Record<string, string>; expiresAt: number };
 type Fetcher = typeof fetch;
 
+function parseSigningKeys(value: unknown): Record<string, string> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    throw new Error('Invalid signing key response.');
+  }
+  const keys: Record<string, string> = {};
+  for (const [kid, certificate] of Object.entries(value)) {
+    if (!/^[A-Za-z0-9_-]{1,128}$/.test(kid) ||
+        typeof certificate !== 'string' || !certificate.includes('BEGIN CERTIFICATE')) {
+      throw new Error('Invalid signing key response.');
+    }
+    keys[kid] = certificate;
+  }
+  if (Object.keys(keys).length === 0) throw new Error('Empty signing key response.');
+  return keys;
+}
+
 export class FirebaseTokenVerifier implements TokenVerifier {
   private certificates: CertificateSet | undefined;
   private refreshPromise: Promise<void> | undefined;
@@ -35,9 +51,7 @@ export class FirebaseTokenVerifier implements TokenVerifier {
       }
     }
     const certificate = this.certificates?.keys[header.kid];
-    if (typeof certificate !== 'string' || !certificate.includes('BEGIN CERTIFICATE')) {
-      throw new Error('Unknown signing key.');
-    }
+    if (!certificate) throw new Error('Unknown signing key.');
     let key = this.imported.get(header.kid);
     if (!key) {
       key = await importX509(certificate, 'RS256');
@@ -71,11 +85,10 @@ export class FirebaseTokenVerifier implements TokenVerifier {
   private async refresh(): Promise<void> {
     const response = await this.fetcher('https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com');
     if (!response.ok) throw new Error('Firebase signing keys unavailable.');
-    const keys: unknown = await response.json();
-    if (!keys || typeof keys !== 'object' || Array.isArray(keys)) throw new Error('Invalid signing key response.');
+    const keys = parseSigningKeys(await response.json());
     const maxAge = Number(response.headers.get('Cache-Control')?.match(/max-age=(\\d+)/)?.[1] ?? 300);
     const seconds = Number.isFinite(maxAge) ? Math.max(30, Math.min(maxAge, 86_400)) : 300;
-    this.certificates = { keys: keys as Record<string, string>, expiresAt: this.clock() + seconds * 1000 };
+    this.certificates = { keys, expiresAt: this.clock() + seconds * 1000 };
     this.lastRefresh = this.clock();
     this.imported.clear();
   }
