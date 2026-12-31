@@ -1,10 +1,10 @@
 # MEDHORA
 
-Free AI-assisted maths learning platform for Singapore Primary 1 to 6.
+An adaptive learning platform designed to grow across subjects and school stages, from Primary through Secondary. The first available learning experience is Singapore Primary Mathematics practice.
 
 **Medhora is completely free.** There are no subscriptions, paywalls, trials or paid tiers — for students, parents or teachers.
 
-Tagline: *Learn Smarter. Grow Further.*
+Tagline: *Every subject. Every learner. Every step forward.*
 
 ## Stack
 
@@ -207,3 +207,16 @@ using the Firebase UID for attempt records.
 For local development, set `VITE_API_BASE_URL` to the Worker URL in the ignored
 local `.env` file. For a local Worker, set the four Worker variables/secrets
 listed above. Do not place private credentials in any `VITE_*` variable.
+
+
+## Public cover and student home
+
+The public MEDHORA cover uses a light, airy lavender-and-white visual style with responsive navigation, a subject overview, parent/guardian and educator pathways, the learning approach, adaptive-learning explanation, FAQ and clear sign-in entry point. It presents Primary and Secondary education and multiple subjects as the platform's wider direction without claiming that future learning areas are already available. Parent and educator workspaces are explicitly labelled as in development.
+
+Mathematics practice is the first available learning experience. Science, English and Secondary pathways are described as planned expansion areas. The page does not use invented testimonials, ratings or learner statistics.
+
+When an authenticated student opens the home page, it shows that student's signed-in identity and a responsive dashboard following the reference hierarchy: account header, level/subject entry points, four learning snapshot cards, next practice step, topic overview, recent activity, practice guidance, weekly activity, worked-example entry point, learning principle and free-learning statement. Snapshot, topic, activity and weekly sections clearly say when personal data is not connected; no learner name, score, streak, percentage, completed day or activity is fabricated. Level selection and Mathematics practice continue through the existing practice route.
+
+Important data limitation: the current Medhora Worker exposes authenticated practice question and answer endpoints, but no read endpoint for a student's saved attempts or learning summary. TASK-004 is front-end-only and explicitly prohibits Worker/API changes. Therefore the dashboard cannot yet populate real progress for any signed-in student. The UI keeps those sections honest until a separately assigned backend task provides a user-scoped summary endpoint. It does not query Turso from the browser or introduce another database.
+
+The public cover includes parent/guardian and educator pathways, both clearly labelled as in development. The cover and home are implemented in `src/pages/LandingPage.tsx`, with responsive styles in `src/styles/global.css`.

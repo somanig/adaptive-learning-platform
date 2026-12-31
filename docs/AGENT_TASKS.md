@@ -37,15 +37,22 @@ What the agent did, files changed, check results, anything still open.
 - Agent: chatgpt
 - Lane: 6, Medhora
 - Branch: gpt/medhora-cover from main
-- Status: open
+- Status: blocked
 - Objective: the Medhora cover and home screen look like the reference in `docs/design/MEDHORA_LOOK.md`.
 - Scope: `medhora/` front end only. Follow that design file. Show real data only; no example numbers, no fake AI tutor. The home shows the signed-in student's own real data. For now the owner will use the account `somanipoojasg@gmail.com` to show the data, so it must work for any signed-in student without hard-coded names or numbers. Do not change the worker API in this task.
 - Done when: the cover and home match the layout in that file, all checks pass, and the README or a short note in the design file shows what was built.
 - Checks: `npm run verify` inside `medhora/`, plus CI gate green.
 
 #### Agent report
-Not started.
+Rechecked the reopened assignment against the current main-branch Worker, approved design brief, assigned branch and latest exact-head CI. The public cover and signed-in student dashboard implementation are already present on this branch. The signed-in home uses the authenticated Firebase account identity and honest unavailable states rather than inventing learner scores, streaks, topic progress or activity.
 
+Existing implementation files: `medhora/src/pages/LandingPage.tsx`, `medhora/src/styles/global.css`, `medhora/tests/landing.test.tsx`, `medhora/README.md`.
+
+Verification on exact PR head `ddc408065fb7b69bf3c7f3640ecbcdd7f7b0f3b7`: Cloud CI run [#1647](https://github.com/somanig/adaptive-learning-platform/actions/runs/52896587627) passed the Medhora dependency-install, lint, typecheck, test and production-build job; repository Normal change checks and the required `CI gate` also passed.
+
+The task cannot meet its real-data acceptance criterion within its explicit front-end-only/no-Worker-API-change scope. The current main-branch `medhora/worker/index.ts` authenticates practice requests and writes attempts to the canonical Turso database, but exposes no authenticated user-scoped read endpoint for saved attempts, topic progress, streak or recent activity. The browser must not query Turso directly. No safe front-end-only change can supply this missing data, so the dashboard correctly shows unavailable states. No Worker/API changes or database changes were made.
+
+PR #174 remains open and unmerged. The assigned branch is 41 commits ahead and 5 behind `main`; GitHub reports the PR as not mergeable. No rebase, merge or deployment was performed. Turso remains the single canonical application database behind Cloudflare; Firebase is identity only; the separate Lovable Supabase project remains unconnected.
 ### TASK-003 - Student sign-in for the Medhora app
 - Agent: chatgpt
 - Lane: 6, Medhora
