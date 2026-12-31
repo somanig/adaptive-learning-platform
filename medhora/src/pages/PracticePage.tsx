@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { onAuthStateChanged, type Auth, type User } from 'firebase/auth';
 import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
+import StudentAppShell from '../components/StudentAppShell';
+import { medhoraRequest, type StudentSummary } from '../lib/api';
 import p1 from '../../data/curriculum-p1.json';
 import p2 from '../../data/curriculum-p2.json';
 import p3 from '../../data/curriculum-p3.json';
@@ -79,6 +81,7 @@ export default function PracticePage() {
   const [result, setResult] = useState<{ outcome: string; correctAnswer: string; steps: string[] } | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
+  const [summary, setSummary] = useState<StudentSummary | null>(null);
 
   const topicRows = useMemo(() => {
     if (!profile) return [];
@@ -161,6 +164,18 @@ export default function PracticePage() {
     })();
     return () => { active = false; };
   }, [user]);
+
+  useEffect(() => {
+    if (!user || !profile || (profile.persona !== 'student' && !profile.practiseAsStudent)) {
+      setSummary(null);
+      return;
+    }
+    let active = true;
+    medhoraRequest<StudentSummary>(user, '/api/me/summary')
+      .then((data) => { if (active) setSummary(data); })
+      .catch(() => { if (active) setSummary(null); });
+    return () => { active = false; };
+  }, [user, profile]);
 
   useEffect(() => {
     if (!profile) return;
@@ -401,64 +416,30 @@ export default function PracticePage() {
   }
 
   return (
-    <main className="practice-page">
-      <div className="practice-account">
-        <span>Signed in as {profile.fullName} · Primary {profile.primaryLevel}{profile.mathsPathway ? ` · ${profile.mathsPathway === 'standard' ? 'Standard' : 'Foundation'}` : ''}</span>
-        <button className="practice-signout" onClick={() => setEditingProfile(true)}>Edit profile</button>
-        <button className="practice-signout" onClick={handleSignOut} disabled={loading}>Sign out</button>
-      </div>
-      <h1>Maths practice</h1>
-      <p>Choose a topic from your saved level and pathway.</p>
-      <div className="practice-controls">
-        <label>
-          Topic
-          <select value={curriculumId} onChange={(event) => {
-            setCurriculumId(event.target.value);
-            setActiveCurriculumId('');
-            setQuestion(null);
-            setResult(null);
-            setAnswer('');
-          }}>
-            {topicRows.map((topic) => (
-              <option key={topic.topic} value={topic.topic}>
-                {topic.topic}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button onClick={loadNext} disabled={loading || !curriculumId}>Start / Next question</button>
-      </div>
-      {error && <p className="practice-error" role="alert">{error}</p>}
-      {question && (
-        <section className="practice-question">
-          <p className="practice-title">{curriculumTitle}</p>
-          <p className="practice-difficulty">Difficulty: {question.difficulty}</p>
-          <p className="practice-text">{question.text}</p>
-          {question.format === 'multiple_choice' ? (
-            <div className="practice-choices">
-              {question.choices?.map((choice) => (
-                <label key={choice}>
-                  <input type="radio" name="choice" value={choice} checked={answer === choice} onChange={() => setAnswer(choice)} />
-                  {choice}
-                </label>
-              ))}
-            </div>
-          ) : (
-            <input className="practice-answer" value={answer} onChange={(event) => setAnswer(event.target.value)} placeholder="Your answer" />
-          )}
-          <button onClick={checkAnswer} disabled={loading || !answer.trim()}>Check</button>
-          {result && (
-            <div className="practice-result">
-              <p className={result.outcome === 'correct' ? 'practice-correct' : 'practice-incorrect'}>
-                {result.outcome === 'correct' ? 'Correct!' : 'Not quite.'}
-              </p>
-              {result.outcome !== 'correct' && <p>Correct answer: {result.correctAnswer}</p>}
-              <ol className="practice-steps">{result.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
-              <button onClick={loadNext} disabled={loading}>Next question</button>
-            </div>
-          )}
-        </section>
-      )}
-    </main>
+    <StudentAppShell
+      user={user}
+      profile={profile}
+      topicRows={topicRows}
+      curriculumId={curriculumId}
+      onTopicChange={(topic) => {
+        setCurriculumId(topic);
+        setActiveCurriculumId('');
+        setQuestion(null);
+        setResult(null);
+        setAnswer('');
+      }}
+      question={question}
+      curriculumTitle={curriculumTitle}
+      answer={answer}
+      onAnswerChange={setAnswer}
+      result={result}
+      loading={loading}
+      error={error}
+      summary={summary}
+      onLoadNext={loadNext}
+      onCheckAnswer={checkAnswer}
+      onEditProfile={() => setEditingProfile(true)}
+      onSignOut={handleSignOut}
+    />
   );
 }
