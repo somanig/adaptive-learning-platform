@@ -34,19 +34,20 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
-### TASK-025 - Curriculum tables and load the 288 objectives
+### TASK-021 - Turso adapters for shared, identity and practice
 - Agent: freebuff
-- Lane: 17, Data
-- Branch: `agent/freebuff/task-025-curriculum-load` from main
+- Lane: 14, Data adapters
+- Branch: `agent/freebuff/task-021-turso-core-adapters` from main
 - Status: review
-- Objective: one add-only migration creates `subjects`, `levels`, `strands`, `objectives` and `legacy_topic_map`, and a checked script loads the 288 objectives and maps the 23 pilot topics. Carries out section 5.1 and Phase 3.
-- Scope: create `api/curriculum/` with schema, loader, mapper, tests and README. Do not run the loader on live Turso. Do not edit `api/content/` data files; read from them.
-- What to port: read the MEDHORA curriculum data and the pilot topic list. The loader is idempotent: run twice, same row count. The map covers all 23 topics with no duplicates. No level or subject is hard-coded to maths in table names.
-- Tests: in-memory and fake SQL tests; 288 objectives loaded, rerun is a no-op, every pilot topic mapped once, unknown topic fails.
-- CI: `test:curriculum`. Do not deploy.
+- Needs first: TASK-015, TASK-016, TASK-017 on main.
+- Objective: the store interfaces of `api/shared/`, `api/identity/` and `api/practice/` have real Turso adapters, tested against a fake SQL client. Carries out sections 5.3, 5.4 and 5.5.
+- Scope: create `api/adapters/turso/` for these three modules only, plus `api/adapters/sqlClient.ts` (one small SQL interface), test wiring, README and REPORT.md. Do not change the ports unless a method is truly missing. Do not run migrations or touch live Turso.
+- What to port: read `cloudflare/database.ts` and its query helpers. Implement `SharedStore`, `IdentityStore` and `PracticeStore` over the add-only migrations already in those modules. Every query uses parameters. Store reads stay scoped to the caller. No Firestore imports.
+- Tests: a fake SQL client that records SQL and params; cover insert, read by id, scoped read, disabled profile, duplicate attempt once, and that no answer or learner text goes into audit lines.
+- CI: add `test:adapters`, chain into `test:unit`. Report: source files read, file table with line counts, checks. Do not deploy.
 
 #### Agent report
-Done by Freebuff on branch `agent/freebuff/task-025-curriculum-load`. Created `api/curriculum/` with the add-only `0001_curriculum.sql` migration, a `CurriculumStore` port with in-memory and SQL adapters, the idempotent loader for the 288 MEDHORA objectives, the 23-topic pilot mapper, tests, README and REPORT.md. Added `test:curriculum` and chained it into `test:unit`. The migration and loader were not run on live Turso. Full file table, mapping choices and check results: `api/curriculum/REPORT.md`.
+Implemented `api/adapters/sqlClient.ts` and `api/adapters/turso/` with `TursoSharedStore`, `TursoIdentityStore` and `TursoPracticeStore` over the existing add-only migrations. The ports did not change. Tests use a fake SQL client that records SQL and params and cover insert, read by id, scoped reads, disabled profile, duplicate attempt counted once, and audit lines with no answer or learner text. Added `test:adapters`, chained it into `test:unit`, added a CI step, plus README and REPORT. Schema gaps noted for later add-only migrations: `profiles` has no `enabled` column, `attempts` has no `outcome` column, and identity `guardian_links` has no `status` column. Migration not run, nothing deployed.
 
 ### TASK-020 - Port the AI tutor behind an off flag into api/tutor
 - Agent: chatgpt
