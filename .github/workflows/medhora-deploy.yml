@@ -1,0 +1,111 @@
+name: Medhora Production Deploy
+
+# Manual only. Requires the protected GitHub Environment "production".
+on:
+  workflow_dispatch:
+    inputs:
+      approval_reference:
+        description: 'Reference for the approved release decision'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  checks: read
+
+concurrency:
+  group: medhora-production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy Medhora to Cloudflare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: https://medhora.gksomani.workers.dev
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 8430cd22f0ff8fb5b3c8a6ca6f5d9b55
+      TURSO_DATABASE_URL: ${{ vars.TURSO_DATABASE_URL || 'libsql://adaptive-p6-pilot-gksomani.aws-ap-southeast-1.turso.io' }}
+      TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+      FIREBASE_PROJECT_ID: adaptive-p6-id-6079490c
+      FIREBASE_WEB_CONFIG: ${{ secrets.FIREBASE_WEB_CONFIG }}
+      APPROVAL_REFERENCE: ${{ inputs.approval_reference }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Confirm main ref and record exact commit
+        run: |
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+            echo "Deployments must run from main. Current ref: ${GITHUB_REF}" >&2
+            exit 1
+          fi
+          COMMIT_SHA="$(git rev-parse HEAD)"
+          echo "COMMIT_SHA=${COMMIT_SHA}" >> "$GITHUB_ENV"
+          echo "Deployment commit: ${COMMIT_SHA}"
+          echo "Approval reference: ${APPROVAL_REFERENCE}"
+
+      - name: Confirm Cloud CI passed on the exact commit
+        run: |
+          curl -fsSL \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/commits/${COMMIT_SHA}/check-runs?per_page=100" \
+            -o check-runs.json
+          if ! jq -e '.check_runs[] | select(.name == "CI gate" and .conclusion == "success")' check-runs.json > /dev/null; then
+            echo "Cloud CI has not passed on commit ${COMMIT_SHA}." >&2
+            exit 1
+          fi
+          echo "Cloud CI passed on ${COMMIT_SHA}."
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install Medhora dependencies
+        working-directory: medhora
+        run: npm install --no-audit --no-fund
+
+      - name: Apply Medhora migrations to the shared database
+        working-directory: medhora
+        run: node scripts/apply-migrations.mjs
+
+      - name: Import curriculum into the shared database
+        working-directory: medhora
+        run: node scripts/import-curriculum.mjs
+
+      - name: Build Medhora web app
+        working-directory: medhora
+        run: npm run build
+
+      - name: Set Worker secrets
+        working-directory: medhora
+        run: |
+          printf '%s' "$TURSO_DATABASE_URL" | npx wrangler secret put TURSO_DATABASE_URL --config wrangler.deploy.toml
+          printf '%s' "$TURSO_AUTH_TOKEN" | npx wrangler secret put TURSO_AUTH_TOKEN --config wrangler.deploy.toml
+          printf '%s' "$FIREBASE_PROJECT_ID" | npx wrangler secret put FIREBASE_PROJECT_ID --config wrangler.deploy.toml
+          printf '%s' "$FIREBASE_WEB_CONFIG" | npx wrangler secret put FIREBASE_WEB_CONFIG --config wrangler.deploy.toml
+
+      - name: Deploy Medhora Worker with static app
+        working-directory: medhora
+        run: >-
+          npx wrangler deploy --config wrangler.deploy.toml
+          --tag "commit-${COMMIT_SHA}"
+          --message "Medhora deploy of ${COMMIT_SHA} (approval: ${APPROVAL_REFERENCE}, run ${GITHUB_RUN_ID})"
+
+      - name: Smoke test the live site
+        run: |
+          curl -fsS https://medhora.gksomani.workers.dev/api/health
+          echo
+          curl -fsS https://medhora.gksomani.workers.dev/api/config | head -c 200
+          echo
+          curl -fsS https://medhora.gksomani.workers.dev/ | grep -q MEDHORA
+          echo "Medhora home page served."
