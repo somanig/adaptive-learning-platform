@@ -138,3 +138,16 @@ Not started yet.
 
 #### Agent report
 Not started yet.
+
+### TASK-008 - Student app shell and home in the owner's reference format
+- Agent: chatgpt
+- Lane: 6, Medhora
+- Branch: gpt/medhora-app-shell from main
+- Status: queued, do not start until TASK-005 is merged and Freebuff marks this open
+- Objective: rebuild the signed-in Medhora app to follow the owner's student app reference in `docs/design/reference/medhora-student-app.md` at least 95 percent the same in layout, colours, fonts, components and interactions. Replace every example value in the reference with the signed-in person's real saved data or an honest empty or coming soon state.
+- Scope: `medhora/` front end only. Keep the existing sign-in and sign-out, the TASK-007 onboarding form and practice engine, and the API calls. Build the app shell: dark navy sidebar with the logo, the eight nav items (Home, Levels & topics, Practice, Videos, Chill corner, Stories, Pet shop, Study circle), the 100% Free pill and the Support Medhora button, sliding drawer under 1024px; sticky top bar with greeting, level and pathway link, points pill, streak pill, bell and avatar menu. Build the views in the reference: Home (violet hero with SVG bar model, Mastery & progress card with strand pills and teal bars, AI Tutor card, Recent work list, three doorway tiles), Levels & topics (P1 to P6 pills, Standard/Foundation toggle for P5 and P6, topic cards, practice mode chooser modal), Practice card, Videos with real Numberock YouTube embeds in a modal, Chill corner, Stories, Pet shop, Study circle. Modals and drawer: mode chooser, video, story reader, tutor drawer, donate modal with the honest disabled text, toast. Real data comes from the worker only (`/api/me/summary` and the saved profile). Never show the reference's example name, points, streak, percentages, mastery, recent work, leaderboard names or tutor replies. Where a feature has no saved data or backend yet (points, streak, chill corner, stories, pet shop, study circle, AI tutor), keep its place in the layout and show a simple honest coming soon or empty state. Keep the public cover page and the admin dashboard working.
+- Done when: the signed-in app matches the reference format at desktop and mobile width, every nav item opens its view, a student with attempts sees real data and a new student sees honest empty states, sign-out works, tests cover the shell, the home data states and the topic chooser, `npm run verify` passes and CI gate is green.
+- Checks: `npm run verify` inside `medhora/`, plus CI gate green.
+
+#### Agent report
+Not started yet.
