@@ -148,7 +148,7 @@ Done on branch `agent/freebuff/task-023-api-worker-skeleton`. Added `api/worker/
 - CI: make the new tests run in CI. Add a script `test:guardian` in the root `package.json` and chain it into the existing unit test command that CI runs. You may edit the root `package.json` scripts and the CI workflow for this, and nothing else outside `api/guardian/`. If `package.json` has a merge conflict, rebase on main and keep all new scripts.
 - README: add `api/guardian/README.md` that says what the module owns, the `GuardianStore` interface, the consent and deletion rules, and how to run its tests.
 - Size: this is a large task. Expect at least about 2000 lines of code, tests and docs across many small files, and aim to stay under 3000.
-- Coding rules: follow `docs/CODING_RULES.md`. One job per file, aim for 500 lines or fewer file, 1200 is the limit. Keep tests in their own files today. Do not pad or repeat code to reach the size.
+- Coding rules: follow `docs/CODING_RULES.md`. One job per file. Aim for 500 lines or fewer per file, 1200 is the limit. Keep tests in their own files today. Do not pad or repeat code to reach the size.
 - Done when: `api/guardian/` holds the ported guardian logic with the `GuardianStore` interface, the ported tests pass in the CI run on the pull request, no Firestore or Gemini import remains in `api/guardian/`, the migration file and the README are there, the existing checks still pass, and the CI gate is green.
 - Checks: the new tests pass locally and in CI, and the CI gate is green on the pull request. Do not deploy.
 
