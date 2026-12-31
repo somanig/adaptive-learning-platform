@@ -52,7 +52,7 @@ Counts below are the current committed line counts. The report's own count is in
 | api/identity/REPORT.md | 86 |
 | package.json | 71 |
 | .github/workflows/cloud-ci.yml | 347 |
-| **Total** | **1098** |
+| **Total** | **1099** |
 
 ## Behaviour and tests
 
