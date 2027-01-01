@@ -1,0 +1,63 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { onAuthStateChanged, type Auth, type User } from 'firebase/auth';
+import { getFirebaseAuth } from '../src/lib/firebase';
+import { medhoraRequest } from '../src/lib/api';
+import ReviewerPage from '../src/pages/ReviewerPage';
+
+vi.mock('firebase/auth', () => ({ onAuthStateChanged: vi.fn() }));
+vi.mock('../src/lib/firebase', () => ({
+  getFirebaseAuth: vi.fn(),
+  signInWithGoogle: vi.fn(),
+  signOutMedhora: vi.fn(),
+}));
+vi.mock('../src/lib/api', () => ({ medhoraRequest: vi.fn() }));
+
+const reviewer = { email: 'synthetic-reviewer' } as User;
+const topics = [{
+  id: 'topic-a', title: 'Synthetic Topic', pathway: 'P6 Standard', questionCount: 1, released: false,
+  gate: { topicId: 'topic-a', canRelease: false, reasons: ['Question "q-1" has no sign-off.'], questionCount: 1, approvedCount: 0, released: false },
+}];
+const queue = {
+  topic: { id: 'topic-a', title: 'Synthetic Topic', digest: 'v1', released: false },
+  gate: { topicId: 'topic-a', canRelease: false, reasons: ['Question "q-1" has no sign-off.'], questionCount: 1, approvedCount: 0, released: false },
+  summary: { total: 1, approved: 0, rejected: 0, missing: 1 },
+  questions: [{
+    id: 'q-1', ordinal: 0, purpose: 'guided_practice', text: 'Synthetic prompt?', answer: '42',
+    dimensions: ['curriculum', 'mathematics', 'hintSafety'],
+    checks: [{ code: 'valid_answer', label: 'Answer is valid', passed: true, message: 'Passes.' }],
+    contentHash: 'synthetic-hash', reviewPass: 1, signoff: null,
+  }],
+};
+const reviewPage = {
+  question: { questionId: 'q-1', prompt: 'Synthetic prompt?', answer: '42', workedSolution: 'Synthetic solution.', hintLadder: { L0: 'Hint' }, options: [] },
+  objective: { title: 'Synthetic Topic' },
+  digest: 'v1', total: 1, released: false, decisions: [],
+};
+
+describe('MEDHORA reviewer workspace screen', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(getFirebaseAuth).mockResolvedValue({} as Auth);
+    vi.mocked(onAuthStateChanged).mockImplementation((_auth, callback) => {
+      if (typeof callback === 'function') (callback as (user: User | null) => void)(reviewer);
+      return vi.fn();
+    });
+    vi.mocked(medhoraRequest).mockImplementation(async (_user, path) => {
+      if (path === '/api/me') return { uid: 'reviewer-1', role: 'reviewer' } as never;
+      if (path === '/api/release-gates') return { topics } as never;
+      if (path === '/api/signoff-queue/topic-a') return queue as never;
+      if (path === '/api/review/topic-a?ordinal=0') return reviewPage as never;
+      return {} as never;
+    });
+  });
+
+  it('shows the gate list, per-question pass/fail and reviewer queue', async () => {
+    render(<ReviewerPage />);
+    expect(await screen.findByRole('heading', { name: 'Review and release workspace' })).toBeInTheDocument();
+    expect(await screen.findByText('Content sign-off and release gate')).toBeInTheDocument();
+    expect(await screen.findByText('Reviewer queue and review decisions')).toBeInTheDocument();
+    expect(await screen.findByText(/PASS · Answer is valid/i)).toBeInTheDocument();
+    expect(await screen.findByText('42')).toBeInTheDocument();
+  });
+});
