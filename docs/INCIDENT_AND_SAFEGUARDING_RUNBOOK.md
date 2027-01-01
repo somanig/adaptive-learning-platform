@@ -176,3 +176,46 @@ Record only what is needed. Do not keep a child's private details longer than ne
 - Check the public numbers once a term.
 - Run a short practice once before the service grows past the first class: read this runbook together and walk through one made-up case.
 - After any red or amber incident, hold a short review within 48 hours: what happened, why, and what stops it again. Update this runbook if a step was missing or wrong.
+
+---
+
+## 15. Contacts, first 60 minutes, backup, rollback and readiness
+
+### 15.1 Who to contact for a data incident, in order
+
+1. **Owner (data controller).** The owner makes the notify-or-not decision and approves any message to parents or the authorities.
+2. **Pilot lead.** The pilot lead makes the school-facing call and talks to the school.
+3. **Platform engineer.** The platform engineer contains the incident, preserves logs, and does any restore or rollback.
+
+Roles only. No names, emails or phone numbers are written here. Contact details live in the private contacts list.
+
+### 15.2 Who to contact for a child safety concern, in order
+
+1. **Stop.** Keep the child safe.
+2. **Tell the pilot lead and the school safeguarding contact immediately.**
+3. **Do not investigate yourself.**
+4. **Do not discuss it with other children or parents.**
+5. **Record only facts in writing**, in the child's own words, with the date and time.
+
+### 15.3 First 60 minutes of a data incident
+
+1. **Contain it.** Stop the leak or the bad deploy. Disable the affected account or key.
+2. **Preserve logs.** Save the logs before anything else. Do not delete or change them.
+3. **Note the timeline.** Write down when it started, when it was found, and what was done, with times.
+4. **Do not delete anything.** Keep the data, the logs and the messages as they are.
+5. **Tell the owner.** The owner decides whether and when to notify parents or the authorities.
+
+### 15.4 Backup check and restore
+
+To check whether a Turso database backup exists, and how to restore from one, follow `BACKUP_AND_RESTORE.md`. This runbook does not repeat those steps.
+
+### 15.5 Roll back a bad deploy
+
+1. Re-run the `medhora-deploy` workflow on the last good commit.
+2. Confirm health with `/api/health`.
+3. Tell the pilot lead and the owner what happened and what was rolled back.
+
+### 15.6 Incident record and readiness gate
+
+- Write the record of an incident as a dated entry in this document or in a linked log. Keep it out of the public repository if it contains personal data.
+- The readiness gate in `CHILD_SAFETY_READINESS.md` stays **NO-GO** until the owner gives a written **GO**.
