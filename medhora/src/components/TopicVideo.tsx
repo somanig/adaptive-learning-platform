@@ -154,6 +154,32 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     provider: 'Maths Made Easy',
     url: 'https://www.youtube.com/watch?v=hkpiNB4jwKM',
   },
+  '3|common|Money': {
+    title: 'P3 Money Word Problem',
+    description: 'A Singapore Maths worked example involving a Primary 3 money problem.',
+    provider: 'SAM n Philz Club',
+    url: 'https://www.youtube.com/watch?v=YUy_WqQ1ZeE',
+  },
+  '3|common|Length, Mass and Volume': [
+    {
+      title: 'Kilometres and Metres',
+      description: 'Learn to convert between kilometres and metres using place value.',
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=XNBLEuyLFCs',
+    },
+    {
+      title: 'Kilograms and Grams',
+      description: 'Learn to convert between kilograms and grams using place value.',
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=575aEAg4o5M',
+    },
+    {
+      title: 'Litres and Millilitres',
+      description: 'Learn to convert between litres and millilitres and read measuring cups.',
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=ybjo2xjEM2Q',
+    },
+  ],
   '3|common|Area and Perimeter': {
     title: 'Grade 3 Area and Perimeter',
     description: 'A Primary 3 lesson introducing area and perimeter.',
