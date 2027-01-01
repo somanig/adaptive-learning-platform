@@ -51,6 +51,7 @@ For every request the Worker does these steps in order:
 | public | `GET /api/config`, `GET /api/subjects` | wired, public, MEDHORA read shapes |
 | identity | `GET /api/me`, `GET /api/me/profile` | wired, any signed-in role |
 | practice | `POST /api/practice/sessions`, `POST /api/practice/attempts`, `GET /api/me/summary` | wired; writes student only, summary needs a student profile |
+| daily | `GET /api/me/daily` | wired; student only, reads that child's own mastery and answered attempts |
 | guardian | `GET /api/guardian/children`, `POST /api/guardian/consent` | wired, guardian only |
 | content | `/api/content/*` | not wired, 501 |
 | learning | `/api/learning/*` | not wired, 501 |

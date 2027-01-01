@@ -1,6 +1,7 @@
 import type { ContentStore } from '../content';
 import type { GuardianStore } from '../guardian';
 import type { IdentityStore, TokenVerifier } from '../identity';
+import type { MasteryStore } from '../learning';
 import type { AnswerChecker, PracticeStore } from '../practice';
 import { RateLimiter, type RateLimitRule, type SharedStore } from '../shared';
 import type { WorkerEnv } from './env';
@@ -14,6 +15,8 @@ export interface WorkerDeps {
   contentStore: ContentStore;
   answerChecker: AnswerChecker;
   guardianStore: GuardianStore;
+  // Mastery is read only through the learning module's store interface.
+  learningStore: MasteryStore;
   sharedStore: SharedStore;
   adminReads: AdminReads;
   rateLimiter: RateLimiter;

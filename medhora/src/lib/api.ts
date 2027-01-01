@@ -40,6 +40,24 @@ export type StudentProgress = {
   revisitPrompts: StudentProgressRevisit[];
 };
 
+export type DailyBadge = {
+  id: string;
+  title: string;
+  detail: string;
+  earned: boolean;
+  earnedOn: string | null;
+};
+
+export type DailyTask = {
+  date: string;
+  targetQuestions: number;
+  focuses: { objectiveId: string; title: string; reason: string }[];
+  answeredToday: number;
+  completedToday: boolean;
+  streakDays: number;
+  badges: DailyBadge[];
+};
+
 export type AdminOverview = {
   students: number;
   attempts: number;

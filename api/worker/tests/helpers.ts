@@ -1,6 +1,7 @@
 import { MemoryContentStore } from '../../content';
 import { MemoryGuardianStore } from '../../guardian';
 import { MemoryIdentityStore, type IdentityProfile, type TokenVerifier } from '../../identity';
+import { MemoryMasteryStore } from '../../learning';
 import { defaultAnswerChecker, MemoryPracticeStore } from '../../practice';
 import { MemorySharedStore, RateLimiter, type RateLimitRule } from '../../shared';
 import { createApp, type WorkerApp } from '../app';
@@ -54,6 +55,7 @@ export interface TestApp {
   practice: MemoryPracticeStore;
   content: MemoryContentStore;
   guardian: MemoryGuardianStore;
+  learning: MemoryMasteryStore;
   adminReads: MemoryAdminReads;
   shared: MemorySharedStore;
 }
@@ -63,6 +65,7 @@ export function createTestApp(options: TestAppOptions = {}): TestApp {
   const practice = new MemoryPracticeStore();
   const content = new MemoryContentStore();
   const guardian = new MemoryGuardianStore();
+  const learning = new MemoryMasteryStore();
   const adminReads = new MemoryAdminReads();
   const shared = new MemorySharedStore();
   const rules = options.rules ?? {
@@ -76,13 +79,14 @@ export function createTestApp(options: TestAppOptions = {}): TestApp {
     contentStore: content,
     answerChecker: defaultAnswerChecker,
     guardianStore: guardian,
+    learningStore: learning,
     sharedStore: shared,
     adminReads,
     rateLimiter: new RateLimiter(rules),
     nowSeconds: () => NOW_SECONDS,
     ...options.overrides,
   };
-  return { app: createApp(buildRoutes(), deps), deps, identity, practice, content, guardian, adminReads, shared };
+  return { app: createApp(buildRoutes(), deps), deps, identity, practice, content, guardian, learning, adminReads, shared };
 }
 
 export function requestJson(

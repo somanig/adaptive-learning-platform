@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import type { User } from 'firebase/auth';
-import type { StudentProgress, StudentSummary } from '../lib/api';
+import type { DailyTask, StudentProgress, StudentSummary } from '../lib/api';
+import DailyTaskCard from './DailyTaskCard';
 import MasteryProgress from './MasteryProgress';
 import './StudentAppShell.css';
 
@@ -34,6 +35,8 @@ type Props = {
   summaryLoading: boolean;
   progress?: StudentProgress | null;
   progressLoading?: boolean;
+  daily?: DailyTask | null;
+  dailyLoading?: boolean;
   onEditProfile: () => void;
   onSignOut: () => void;
   practiceContent: ReactNode;
@@ -71,6 +74,7 @@ export default function StudentAppShell(props: Props) {
     user, profile, topicRows, curriculumId, onTopicChange, summary,
     onEditProfile, onSignOut, summaryError, summaryLoading, practiceContent,
     progress = null, progressLoading = false,
+    daily = null, dailyLoading = false,
   } = props;
   const [view, setView] = useState('Home');
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -215,6 +219,8 @@ export default function StudentAppShell(props: Props) {
                 </svg>
               </div>
             </section>
+
+            <DailyTaskCard daily={daily} loading={dailyLoading} onStart={() => navigate('Practice')} />
 
             <div className="mh-home-grid">
               <section className="mh-card mh-mastery-card">

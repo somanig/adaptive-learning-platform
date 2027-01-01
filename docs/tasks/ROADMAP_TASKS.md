@@ -250,9 +250,26 @@ Done when: tests show they change the next activity only for the right reasons.
 Needs: TASK-030, 037.
 
 ### TASK-060 - Daily practice, streak and badges (roadmap 12)
+- Agent: openhands (second coder, per `docs/tasks/ASSIGNMENTS.md` OpenHands)
+- Lane: Phase 2, roadmap 12, student daily practice
+- Branch: `agent/openhands/task-060-daily-practice` from main
+- Status: review
 Build: short daily task built from weak objectives, Singapore-time streak, simple badges. No ability ranking.
 Done when: a student sees a daily task and keeps a streak across two days.
 Needs: TASK-030, 032.
+
+#### Agent report
+Claimed by openhands at the owner's instruction. Branch `agent/openhands/task-060-daily-practice` from `main`. Only this block is updated in this file; the rest of the plan is Freebuff's.
+
+Built the daily task end to end on the unified API plus the MEDHORA student home card. `api/practice/dailyPlan.ts` picks up to three objectives from learning engine evidence (a revisit whose time has come first, then the lowest strength, then the longest untouched, objective id as tie-break) at three questions each, and falls back to the first objectives of the child's level only when there is no evidence yet. `api/practice/dailyStreak.ts` counts a day only when it reached that day's target, in Singapore time, and `api/practice/badges.ts` awards four effort badges (first daily task, three days running, a full week, ten daily tasks). `pointsStreak.computeDailyStreak` now shares one consecutive-day rule through the new `streakEndingOn`, so the points streak and the daily streak cannot drift apart. `GET /api/me/daily` is student only, scoped to the verified token's learner id, and answers the task, the questions done today, the streak and the badges. `medhora/src/components/DailyTaskCard.tsx` shows that on the student home and stays hidden when the route is not reachable.
+
+No new table, no migration and no second database: the streak and badges are read from the child's existing practice attempts and mastery through the learning module's store port. No ranking, score or ability word appears in the reply, the card or the badge text, and each of those is asserted by a test.
+
+**Checks run locally:** `npm run lint` clean; `npm run question-bank:validate-drafts` passed; `npm run build` passed; `npm run build:worker` (wrangler dry run) passed; `npm run test:unit` all 15 groups passed with 0 failures (new: `api/practice/tests/dailyPlan.test.ts` 10, `dailyStreak.test.ts` 9, `badges.test.ts` 8, `api/worker/tests/dailyRoute.test.ts` 9); `cd medhora && npm run verify` passed with eslint 0 errors, typecheck clean, 148 tests in 25 files and a production build.
+
+**CI on the rebased head `a832734`:** `Classify change tier` pass, `Medhora checks` pass, `Typecheck, verification, browser smoke tests and production build` pass, `CI gate` pass; the pull request is clean and mergeable.
+
+**Still open:** the MEDHORA Worker (`medhora/worker/index.ts`) does not serve `/api/me/daily` yet, so the card stays hidden in the live app until the unified API route is deployed or the MEDHORA Worker route is added; mastery also needs the unrun `0011_mastery.sql` in the live database before a real child sees an evidence-based task. No deploy, no migration and no merge was run.
 
 ### TASK-061 - Student next steps page (roadmap 13)
 Build: one page in plain words saying what to do next, no internal labels or codes.

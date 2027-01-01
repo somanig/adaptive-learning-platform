@@ -302,3 +302,9 @@ The page reads `GET /api/me/next-steps` from the MEDHORA Worker in `medhora/work
 
 The reply holds `steps[]` with `kind` (`try-again`, `keep-going` or `new-topic`),
 `topic`, `sentence`, `correct` and `total`. No new table or migration is needed.
+
+## Today's daily task
+
+The signed-in student home requests `GET /api/me/daily` from the unified API and shows a short task for the day: up to three objectives chosen from the child's own learning engine evidence, three questions each, the questions done so far today, the Singapore-time streak of finished days, and simple effort badges. The card is rendered by `src/components/DailyTaskCard.tsx` and sits above the mastery card.
+
+The task is suggestion only and never a gate. If the unified API is not reachable, or the route is not served yet, the card stays hidden and the rest of the home screen works exactly as before. No second database, no new table and no migration is added: the streak and badges are read from the child's existing practice attempts in Singapore time, and mastery is read through the learning module. Nothing on the card compares one child with another, and no ability, rank or score label appears.

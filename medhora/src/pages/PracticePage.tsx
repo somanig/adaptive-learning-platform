@@ -5,7 +5,7 @@ import StudentAppShell from '../components/StudentAppShell';
 import { GuardianDashboard } from '../components/GuardianDashboard';
 import { StudentConsentGate } from '../components/StudentConsentGate';
 import TopicVideo from '../components/TopicVideo';
-import { medhoraRequest, type StudentProgress, type StudentSummary } from '../lib/api';
+import { medhoraRequest, type DailyTask, type StudentProgress, type StudentSummary } from '../lib/api';
 import { fetchConsentStatus, type ConsentStatus } from '../lib/guardianApi';
 import { practiceMethods, presentPracticeQuestion, type PracticeMethod } from '../lib/practiceMethods';
 import '../styles/practice-options.css';
@@ -108,6 +108,8 @@ export default function PracticePage() {
   const [summaryLoading, setSummaryLoading] = useState<boolean>(false);
   const [progress, setProgress] = useState<StudentProgress | null>(null);
   const [progressLoading, setProgressLoading] = useState<boolean>(false);
+  const [daily, setDaily] = useState<DailyTask | null>(null);
+  const [dailyLoading, setDailyLoading] = useState<boolean>(false);
   const [curriculumRows, setCurriculumRows] = useState<CurriculumRow[]>([]);
 
   const topicRows = useMemo(() => {
@@ -236,6 +238,8 @@ export default function PracticePage() {
     if (!user || !profile || profile.persona !== 'student') {
       setProgress(null);
       setProgressLoading(false);
+      setDaily(null);
+      setDailyLoading(false);
       return;
     }
     let active = true;
@@ -250,6 +254,14 @@ export default function PracticePage() {
       })
       .catch(() => { if (active) setProgress(null); })
       .finally(() => { if (active) setProgressLoading(false); });
+    setDailyLoading(true);
+    medhoraRequest<DailyTask>(user, '/api/me/daily')
+      .then((data) => {
+        if (!active) return;
+        setDaily(Array.isArray(data?.focuses) ? data : null);
+      })
+      .catch(() => { if (active) setDaily(null); })
+      .finally(() => { if (active) setDailyLoading(false); });
     return () => { active = false; };
   }, [user, profile]);
 
@@ -755,6 +767,8 @@ export default function PracticePage() {
       summaryLoading={summaryLoading}
       progress={progress}
       progressLoading={progressLoading}
+      daily={daily}
+      dailyLoading={dailyLoading}
       onEditProfile={() => setEditingProfile(true)}
       onSignOut={handleSignOut}
       practiceContent={practiceContent}
