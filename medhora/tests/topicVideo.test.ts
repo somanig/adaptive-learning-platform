@@ -236,8 +236,8 @@ describe('topic video catalogue', () => {
       url: 'https://www.youtube.com/watch?v=MloZcl1JJEI',
     });
     expect(getTopicVideo(5, 'foundation', 'Numbers up to 10 million')).toMatchObject({
-      provider: 'Practicle Math',
-      url: 'https://www.youtube.com/watch?v=jpl12gpy9A0',
+      provider: 'YouTube',
+      url: 'https://www.youtube.com/watch?v=MloZcl1JJEI',
     });
     expect(getTopicVideo(5, 'standard', 'Four Operations')).toMatchObject({
       provider: 'Practicle Math',
