@@ -21,7 +21,7 @@ The identity module owns server-side authentication and authorization decisions 
 
 IdentityStore.getProfileById(id) reads a profile by stable id. An adapter backed by the unified users table should map firebase_uid to this id and return enabled: false for disabled accounts. Unknown or disabled accounts fail closed.
 
-IdentityStore.getGuardianLinkByChildId(childId, guardianId?) reads a link by child id. Supplying guardianId selects the exact owner when a child has more than one guardian. The adapter may join the existing consents table and include matching guardian-owned consent rows on the returned link. Callers still verify the returned owner and active status.
+IdentityStore.getGuardianLinkByChildId(childId, guardianId?) reads a link by child id from the canonical `guardian_links` table owned by `api/guardian`; this module does not define a link table of its own, and a returned link is always an active one. Supplying guardianId selects the exact owner when a child has more than one guardian. The adapter may join the existing consents table and include matching guardian-owned consent rows on the returned link. Callers still verify the returned owner and active status.
 
 ### TokenVerifier
 

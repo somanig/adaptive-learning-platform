@@ -36,6 +36,19 @@ All endpoints require a verified Firebase bearer token and an enabled guardian r
 
 The live MEDHORA app (`medhora/src/components/GuardianDashboard.tsx`) provides a child-specific parent workspace with tabs for progress, strengths, topics needing practice, weekly activity and sign-in history. Progress is based on saved attempts and topic-level answer evidence, not a global ability score. Topic signals state their thresholds and are not permanent labels. The parent can link a child, grant or withdraw practice and analytics consent, export the child's data, or request deletion. Analytics are hidden until active `analytics` or `all` consent is present. The Worker records a minimal workspace sign-in timestamp when an authenticated learner opens or saves their profile; no IP address, device fingerprint, email or token is stored. These timestamps are included in guardian export and removed on child deletion. The legacy Cloudflare pilot page (`cloudflare/web/main.tsx`) retains its guardian controls.
 
+## Checking that a request finished
+
+Every export and delete writes one row first, so a request is never silent.
+
+1. Read the request row by its id. `data_requests` in the live MEDHORA Worker, and `guardian_data_requests` in the new API module, hold `status`, `created_at` and `completed_at`. A finished request has `status = 'done'` and a non-empty `completed_at`. A request still `pending` past a few seconds did not finish, and `status = 'failed'` means the run was abandoned.
+2. A finished delete has `learner_id = NULL` on its request row. That is on purpose: the request line keeps no child identifier. Use the id you were given, not the child id, to find it again.
+3. Find the audit line with action `guardian.data_deleted`. It holds only the actor, the timestamps and the number of rows removed in each store. If the audit line is missing, the delete ran but was not audited, which is a defect to raise.
+4. A finished export leaves `learner_id` in place, because the export is about that child. The download itself is the record of what was returned.
+
+To confirm the child's records are actually gone, check each store for the child id and expect no rows: the practice sessions, practice attempts and misconception events, the mastery rows and the mastery applied-attempts ledger, the identity profile row, the guardian boundary profile, attempts and account rows, the consent rows and the guardian link rows. Audit lines are never deleted, so the audit table is the one place a delete request is still visible.
+
+A repeat request for the same child is refused once the link is gone, and a repeat store delete removes nothing. Neither is an error.
+
 ## Tests
 
 `tests/guardianPrivacy.test.ts` covers guardian role and child-link creation, cross-family read/export/consent/deletion denial, consent version and timestamp recording, withdrawal blocking collection, scoped JSON export, deletion with content-free audit, and guardian enrollment approval. Test data is synthetic only.

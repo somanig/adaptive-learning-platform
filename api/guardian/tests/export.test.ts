@@ -3,7 +3,7 @@ import test from 'node:test';
 import { grantOrWithdrawConsent } from '../consent';
 import { buildChildExport } from '../export';
 import { getConsentStatus, linkChildByCode } from '../linking';
-import { MemoryAuditSink, MemoryGuardianStore } from '../memory';
+import { MemoryAuditSink, MemoryGuardianStore, MemoryLearnerRecords } from '../memory';
 import {
   CHILD_ID,
   CHILD_ID_TWO,
@@ -52,7 +52,7 @@ test('export returns only the linked child records', async () => {
     learnerId: CHILD_ID_TWO, scope: 'all', granted: true,
   }, fixedClock);
 
-  const exported = await buildChildExport(store, guardianActor, CHILD_ID, fixedClock);
+  const exported = await buildChildExport(store, new MemoryLearnerRecords(), guardianActor, CHILD_ID, fixedClock);
   assert.equal(exported.profile?.learnerId, CHILD_ID);
   assert.deepEqual(exported.attempts.map((attempt) => attempt.id), ['attempt-child-one']);
   assert.deepEqual(exported.links.map((link) => link.learnerId), [CHILD_ID]);
@@ -72,20 +72,20 @@ test('export returns only the linked child records', async () => {
 test('a wrong guardian cannot export another family child', async () => {
   const store = await seedTwoChildren();
   await assert.rejects(
-    () => buildChildExport(store, guardianActor, CHILD_ID_TWO, fixedClock),
+    () => buildChildExport(store, new MemoryLearnerRecords(), guardianActor, CHILD_ID_TWO, fixedClock),
     /No active guardian link for this child/,
   );
   // No export request is written on refusal.
   assert.deepEqual(await store.listDataRequests(), []);
   await assert.rejects(
-    () => buildChildExport(store, guardianActor, '', fixedClock),
+    () => buildChildExport(store, new MemoryLearnerRecords(), guardianActor, '', fixedClock),
     /learnerId is required/,
   );
 });
 
 test('export works for an unconsented linked child and marks one request done', async () => {
   const store = await seedTwoChildren();
-  const exported = await buildChildExport(store, guardianActor, CHILD_ID, fixedClock);
+  const exported = await buildChildExport(store, new MemoryLearnerRecords(), guardianActor, CHILD_ID, fixedClock);
   assert.equal(exported.status, 'done');
   assert.equal(exported.consents.length, 0);
   const requests = await store.listDataRequests();

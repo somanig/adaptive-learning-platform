@@ -2,26 +2,10 @@
 -- TASK-022. Never run this migration by hand.
 --
 -- Names are prefixed so they do not reuse pilot or module table names with a
--- different shape: guardian_links (api/identity and api/guardian), consents,
--- data_requests, users, topics and releases already exist elsewhere.
-
-CREATE TABLE IF NOT EXISTS guardian_family_links (
-  id TEXT PRIMARY KEY,
-  guardian_user_id TEXT,
-  learner_id TEXT NOT NULL,
-  link_code TEXT,
-  status TEXT NOT NULL CHECK (status IN ('pending', 'active', 'revoked')),
-  created_at TEXT NOT NULL,
-  updated_at TEXT NOT NULL
-);
-
-CREATE INDEX IF NOT EXISTS idx_guardian_family_links_guardian
-  ON guardian_family_links(guardian_user_id, status);
-CREATE INDEX IF NOT EXISTS idx_guardian_family_links_learner
-  ON guardian_family_links(learner_id, status);
-CREATE UNIQUE INDEX IF NOT EXISTS idx_guardian_family_links_code
-  ON guardian_family_links(link_code)
-  WHERE link_code IS NOT NULL;
+-- different shape: consents, data_requests, users, topics and releases already
+-- exist elsewhere. Guardian links are the exception (TASK-046): the adapter uses
+-- the canonical guardian_links table from api/guardian/migrations/0001_guardian.sql
+-- instead of keeping a prefixed copy, so a child has one authoritative link row.
 
 CREATE TABLE IF NOT EXISTS guardian_consent_records (
   id TEXT PRIMARY KEY,

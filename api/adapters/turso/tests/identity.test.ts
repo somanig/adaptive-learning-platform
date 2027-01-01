@@ -43,11 +43,12 @@ test('returns null for an unknown profile', async () => {
 });
 
 test('scopes a guardian link read to the caller guardian id', async () => {
-  const client = new FakeSqlClient().onQuery(/WHERE child_id = \? AND guardian_id = \?/, () =>
+  const client = new FakeSqlClient().onQuery(/WHERE learner_id = \? AND guardian_user_id = \? AND status = 'active'/, () =>
     queryRows({
       guardian_id: 'guardian-sample',
       child_id: 'student-sample',
       linked_at: '2026-12-31T09:30:00.000Z',
+      status: 'active',
     }));
   const store = new TursoIdentityStore(client);
 
@@ -68,11 +69,12 @@ test('scopes a guardian link read to the caller guardian id', async () => {
 });
 
 test('reads a guardian link by child id alone when no guardian id is given', async () => {
-  const client = new FakeSqlClient().onQuery(/FROM guardian_links WHERE child_id = \? ORDER BY/, () =>
+  const client = new FakeSqlClient().onQuery(/FROM guardian_links\s+WHERE learner_id = \? AND status = 'active'/, () =>
     queryRows({
       guardian_id: 'guardian-sample',
       child_id: 'student-sample',
       linked_at: '2026-12-31T09:30:00.000Z',
+      status: 'active',
     }));
   const store = new TursoIdentityStore(client);
 
@@ -85,8 +87,24 @@ test('reads a guardian link by child id alone when no guardian id is given', asy
 });
 
 test('returns null when no guardian link exists', async () => {
-  const client = new FakeSqlClient().onQuery(/FROM guardian_links WHERE child_id = \?/, () => queryRows());
+  const client = new FakeSqlClient().onQuery(/FROM guardian_links/, () => queryRows());
   const store = new TursoIdentityStore(client);
 
   assert.equal(await store.getGuardianLinkByChildId('student-sample', 'guardian-sample'), null);
+});
+
+test('never treats a pending or revoked link row as active access', async () => {
+  const client = new FakeSqlClient().onQuery(/FROM guardian_links/, () =>
+    queryRows({
+      guardian_id: 'guardian-sample',
+      child_id: 'student-sample',
+      linked_at: '2026-12-31T09:30:00.000Z',
+      status: 'revoked',
+    }));
+  const store = new TursoIdentityStore(client);
+
+  assert.equal(await store.getGuardianLinkByChildId('student-sample', 'guardian-sample'), null);
+  const call = client.calls[0];
+  assert.ok(call);
+  assert.equal(call.sql.includes("status = 'active'"), true);
 });

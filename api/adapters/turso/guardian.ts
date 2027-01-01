@@ -81,14 +81,16 @@ function mapAttempt(row: SqlRow): LearnerAttempt {
 }
 
 // Turso implementation of GuardianStore over the adapter migration
-// 0001_domain_tables.sql. New table names avoid the guardian_links, consents
-// and data_requests names already used by other modules and the pilot.
+// 0001_domain_tables.sql plus the canonical guardian_links table. Prefixed names
+// avoid the consents and data_requests names already used by other modules and
+// the pilot. Guardian links use the single canonical table so one child has one
+// authoritative family link row.
 export class TursoGuardianStore implements GuardianStore {
   public constructor(private readonly sql: SqlClient) {}
 
   public async createPendingLink(link: GuardianLink): Promise<void> {
     await this.sql.execute(
-      `INSERT INTO guardian_family_links (id, guardian_user_id, learner_id, link_code, status, created_at, updated_at)
+      `INSERT INTO guardian_links (id, guardian_user_id, learner_id, link_code, status, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
       [link.id, link.guardianId, link.learnerId, link.linkCode, link.status, link.createdAt, link.updatedAt],
     );
@@ -96,7 +98,7 @@ export class TursoGuardianStore implements GuardianStore {
 
   public async getLink(id: string): Promise<GuardianLink | null> {
     const result = await this.sql.query(
-      `SELECT ${LINK_COLUMNS} FROM guardian_family_links WHERE id = ?`,
+      `SELECT ${LINK_COLUMNS} FROM guardian_links WHERE id = ?`,
       [id],
     );
     const row = result.rows[0];
@@ -105,7 +107,7 @@ export class TursoGuardianStore implements GuardianStore {
 
   public async findPendingLinkByCode(code: string): Promise<GuardianLink | null> {
     const result = await this.sql.query(
-      `SELECT ${LINK_COLUMNS} FROM guardian_family_links
+      `SELECT ${LINK_COLUMNS} FROM guardian_links
        WHERE status = 'pending' AND link_code = ? ORDER BY created_at ASC, id ASC LIMIT 1`,
       [code],
     );
@@ -115,7 +117,7 @@ export class TursoGuardianStore implements GuardianStore {
 
   public async findPendingLinkByLearner(learnerId: string): Promise<GuardianLink | null> {
     const result = await this.sql.query(
-      `SELECT ${LINK_COLUMNS} FROM guardian_family_links
+      `SELECT ${LINK_COLUMNS} FROM guardian_links
        WHERE learner_id = ? AND status = 'pending' AND link_code IS NOT NULL
        ORDER BY created_at DESC, id DESC LIMIT 1`,
       [learnerId],
@@ -126,7 +128,7 @@ export class TursoGuardianStore implements GuardianStore {
 
   public async activateLink(linkId: string, guardianId: string, updatedAt: string): Promise<GuardianLink | null> {
     await this.sql.execute(
-      `UPDATE guardian_family_links
+      `UPDATE guardian_links
        SET guardian_user_id = ?, status = 'active', link_code = NULL, updated_at = ?
        WHERE id = ?`,
       [guardianId, updatedAt, linkId],
@@ -136,7 +138,7 @@ export class TursoGuardianStore implements GuardianStore {
 
   public async getActiveLink(guardianId: string, learnerId: string): Promise<GuardianLink | null> {
     const result = await this.sql.query(
-      `SELECT ${LINK_COLUMNS} FROM guardian_family_links
+      `SELECT ${LINK_COLUMNS} FROM guardian_links
        WHERE guardian_user_id = ? AND learner_id = ? AND status = 'active' LIMIT 1`,
       [guardianId, learnerId],
     );
@@ -146,7 +148,7 @@ export class TursoGuardianStore implements GuardianStore {
 
   public async listActiveLinksByGuardian(guardianId: string): Promise<GuardianLink[]> {
     const result = await this.sql.query(
-      `SELECT ${LINK_COLUMNS} FROM guardian_family_links
+      `SELECT ${LINK_COLUMNS} FROM guardian_links
        WHERE guardian_user_id = ? AND status = 'active' ORDER BY created_at DESC, id DESC`,
       [guardianId],
     );
@@ -155,7 +157,7 @@ export class TursoGuardianStore implements GuardianStore {
 
   public async listActiveLinksByLearner(learnerId: string): Promise<GuardianLink[]> {
     const result = await this.sql.query(
-      `SELECT ${LINK_COLUMNS} FROM guardian_family_links
+      `SELECT ${LINK_COLUMNS} FROM guardian_links
        WHERE learner_id = ? AND status = 'active' ORDER BY created_at ASC, id ASC`,
       [learnerId],
     );
@@ -164,7 +166,7 @@ export class TursoGuardianStore implements GuardianStore {
 
   public async listLinksByLearner(learnerId: string): Promise<GuardianLink[]> {
     const result = await this.sql.query(
-      `SELECT ${LINK_COLUMNS} FROM guardian_family_links WHERE learner_id = ? ORDER BY created_at ASC, id ASC`,
+      `SELECT ${LINK_COLUMNS} FROM guardian_links WHERE learner_id = ? ORDER BY created_at ASC, id ASC`,
       [learnerId],
     );
     return result.rows.map(mapLink);
@@ -172,7 +174,7 @@ export class TursoGuardianStore implements GuardianStore {
 
   public async deleteLinksByLearner(learnerId: string): Promise<number> {
     const result = await this.sql.execute(
-      'DELETE FROM guardian_family_links WHERE learner_id = ?',
+      'DELETE FROM guardian_links WHERE learner_id = ?',
       [learnerId],
     );
     return result.rowsAffected;
@@ -271,7 +273,7 @@ export class TursoGuardianStore implements GuardianStore {
     const result = await this.sql.query(
       `SELECT c.id, c.learner_id, c.guardian_user_id, c.scope, c.version, c.granted_at, c.withdrawn_at
        FROM guardian_consent_records c
-       JOIN guardian_family_links l
+       JOIN guardian_links l
          ON l.guardian_user_id = c.guardian_user_id
         AND l.learner_id = c.learner_id
         AND l.status = 'active'

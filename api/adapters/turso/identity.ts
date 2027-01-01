@@ -2,7 +2,9 @@ import type { GuardianLink, IdentityProfile, IdentityStore } from '../../identit
 import type { SqlClient } from '../sqlClient';
 import { readOptionalBooleanFlag, readOptionalText, readText } from './rows';
 
-// Turso implementation of IdentityStore over api/identity/migrations/0001_identity.sql.
+// Turso implementation of IdentityStore. Profiles come from
+// api/identity/migrations/0001_identity.sql; guardian links come from the single
+// canonical guardian_links table shared with the guardian module.
 export class TursoIdentityStore implements IdentityStore {
   public constructor(private readonly sql: SqlClient) {}
 
@@ -24,18 +26,29 @@ export class TursoIdentityStore implements IdentityStore {
   }
 
   public async getGuardianLinkByChildId(childId: string, guardianId?: string): Promise<GuardianLink | null> {
-    // The identity guardian_links table has no status column; a stored row is an active link.
+    // Reads the canonical guardian_links table (api/guardian/migrations/0001_guardian.sql,
+    // the same shape as the live Turso table). Only an active link grants access, so a
+    // pending or revoked row is never returned.
     const result = guardianId
       ? await this.sql.query(
-        'SELECT guardian_id, child_id, linked_at FROM guardian_links WHERE child_id = ? AND guardian_id = ? LIMIT 1',
+        `SELECT guardian_user_id AS guardian_id, learner_id AS child_id,
+                created_at AS linked_at, status
+         FROM guardian_links
+         WHERE learner_id = ? AND guardian_user_id = ? AND status = 'active' LIMIT 1`,
         [childId, guardianId],
       )
       : await this.sql.query(
-        'SELECT guardian_id, child_id, linked_at FROM guardian_links WHERE child_id = ? ORDER BY linked_at ASC, guardian_id ASC LIMIT 1',
+        `SELECT guardian_user_id AS guardian_id, learner_id AS child_id,
+                created_at AS linked_at, status
+         FROM guardian_links
+         WHERE learner_id = ? AND status = 'active'
+         ORDER BY created_at ASC, guardian_user_id ASC LIMIT 1`,
         [childId],
       );
     const row = result.rows[0];
     if (!row) return null;
+    const status = readText(row, 'status');
+    if (status !== 'active') return null;
     return {
       guardianId: readText(row, 'guardian_id'),
       childId: readText(row, 'child_id'),

@@ -3,7 +3,7 @@ import test from 'node:test';
 import { grantOrWithdrawConsent } from '../consent';
 import { deleteChildData } from '../deletion';
 import { getConsentStatus, linkChildByCode } from '../linking';
-import { MemoryAuditSink, MemoryGuardianStore } from '../memory';
+import { MemoryAuditSink, MemoryGuardianStore, MemoryLearnerRecords } from '../memory';
 import { CHILD_ID, fixedClock, guardianActor, otherGuardianActor, sampleProfile } from './helpers';
 
 async function seededStore(): Promise<{ store: MemoryGuardianStore; audit: MemoryAuditSink }> {
@@ -31,12 +31,18 @@ async function seededStore(): Promise<{ store: MemoryGuardianStore; audit: Memor
 test('deletion removes linked records and keeps one audit line without child data', async () => {
   const { store, audit } = await seededStore();
   assert.deepEqual(await store.listDataRequests(), []);
-  const result = await deleteChildData(store, audit, guardianActor, CHILD_ID, fixedClock);
+  const result = await deleteChildData(store, new MemoryLearnerRecords(), audit, guardianActor, CHILD_ID, fixedClock);
   assert.equal(result.status, 'done');
   assert.deepEqual(result.deleted, {
-    learnerAttemptsDeleted: 1,
     learnerProfileDeleted: 1,
+    learnerAttemptsDeleted: 1,
     learnerAccountDeleted: 1,
+    identityRowDeleted: 0,
+    sessionsDeleted: 0,
+    practiceAttemptsDeleted: 0,
+    misconceptionEventsDeleted: 0,
+    masteryRecordsDeleted: 0,
+    masteryLedgerDeleted: 0,
     consentsDeleted: 1,
     linksDeleted: 1,
   });
@@ -69,7 +75,7 @@ test('deletion removes linked records and keeps one audit line without child dat
 test('a wrong guardian cannot delete another family child', async () => {
   const { store, audit } = await seededStore();
   await assert.rejects(
-    () => deleteChildData(store, audit, otherGuardianActor, CHILD_ID, fixedClock),
+    () => deleteChildData(store, new MemoryLearnerRecords(), audit, otherGuardianActor, CHILD_ID, fixedClock),
     /No active guardian link for this child/,
   );
   assert.ok(await store.getLearnerProfile(CHILD_ID));
@@ -80,7 +86,7 @@ test('a wrong guardian cannot delete another family child', async () => {
 test('deletion refuses a missing learner id', async () => {
   const { store, audit } = await seededStore();
   await assert.rejects(
-    () => deleteChildData(store, audit, guardianActor, '   ', fixedClock),
+    () => deleteChildData(store, new MemoryLearnerRecords(), audit, guardianActor, '   ', fixedClock),
     /learnerId is required/,
   );
 });
