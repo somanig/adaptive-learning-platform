@@ -24,6 +24,18 @@ const topicVideos: Record<string, TopicVideoDetails> = {
     provider: 'Khan Academy',
     url: 'https://www.youtube.com/watch?v=640-86yn2wM',
   },
+  '2|common|Fraction of a Whole': {
+    title: 'Fractions Song For Kids',
+    description: 'A short animated introduction to fractions and parts of a whole.',
+    provider: 'NUMBEROCK',
+    url: 'https://www.youtube.com/watch?v=lTce7f6KGE0',
+  },
+  '2|common|3D Shapes': {
+    title: '3D Shapes Song For Kids',
+    description: 'An animated introduction to spheres, cylinders, pyramids, cubes and cones.',
+    provider: 'NUMBEROCK',
+    url: 'https://www.youtube.com/watch?v=ZnZYK83utu0',
+  },
   '6|standard|Ratio': {
     title: 'Ratios Song',
     description: 'An animated song introducing ratios, comparing quantities and simplifying ratios.',
