@@ -66,6 +66,8 @@ function visualFor(question: PracticeQuestion, topic: string): VisualModel {
   if (match) return { kind: 'number-line', title: 'Addition jump', left: match[1]!, right: match[2]!, explanation: 'Start at the first number, then make a forward jump by the second number.' };
   match = text.match(/^What is (\d+) - (\d+)\?$/);
   if (match) return { kind: 'number-line', title: 'Subtraction jump', left: match[1]!, right: match[2]!, explanation: 'Start at the larger number and move backwards by the amount being subtracted.' };
+  match = text.match(/^What is (\d+) × (10|100|1000)\?$/);
+  if (match) return { kind: 'place-value', title: 'Place-value shift', left: match[1]!, right: `× ${match[2]}`, explanation: 'Multiplying by 10, 100 or 1,000 changes the place value of each digit.' };
   match = text.match(/^What is (\d+) × (\d+)\?$/);
   if (match) return { kind: 'equal-groups', title: 'Equal groups', left: match[1]!, right: match[2]!, explanation: 'Think of the first number as the number of equal groups and the second as the amount in each group.' };
   match = text.match(/^What is (\d+)\/(\d+) of (\d+)\?$/);
@@ -76,8 +78,6 @@ function visualFor(question: PracticeQuestion, topic: string): VisualModel {
   if (match) return { kind: 'area-array', title: 'Rectangle array', left: `${match[1]} columns`, right: `${match[2]} rows`, explanation: 'Area counts the square units covering the inside: rows multiplied by columns.' };
   match = text.match(/^Divide (\d+) in the ratio (\d+):(\d+)\. What is the first part\?$/);
   if (match) return { kind: 'ratio-bars', title: 'Ratio parts', left: `${match[2]} equal parts`, right: `${match[3]} equal parts`, explanation: 'Add the ratio parts to find the total number of equal units, then share the total.' };
-  match = text.match(/^What is (\d+) × (10|100|1000)\?$/);
-  if (match) return { kind: 'place-value', title: 'Place-value shift', left: match[1]!, right: `× ${match[2]}`, explanation: 'Multiplying by 10, 100 or 1,000 changes the place value of each digit.' };
   return {
     kind: 'reasoning-map',
     title: `${topic} relationship map`,
