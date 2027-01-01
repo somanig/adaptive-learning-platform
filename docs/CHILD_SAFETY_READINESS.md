@@ -21,12 +21,12 @@ Each line states the rule, the evidence that proves it, and the result.
 
 1. **Tutor module is not on `main`.** TASK-020 must land `api/tutor/` with tests for prompt stripping, answer-leak blocking, off-flag refusal and one exchange log line with no child data. Until then the tutor proof is prototype only.
 2. **No live end-to-end proof yet.** Module tests use in-memory stores and one fake SQL client. The MEDHORA Worker runs the older live guardian flow. A full family-journey test in CI (TASK-039) and the real Turso adapters (TASK-022) are still open.
-3. **Monitor fields are free-form.** `createMonitorEvent` keeps any simple key and value; nothing rejects a child id or email in a field. Decide whether to add a field whitelist or redaction rule in a later task.
+3. **Monitor fields were free-form.** Closed for the new metrics path: `api/shared/metrics.ts` keeps a closed field allowlist, builds labels from a fixed route list and drops a text value that holds `@`, a run of six or more digits or anything that is not a short token, proven by `api/shared/tests/metrics.test.ts` and `medhora/tests/request-metrics.test.ts`. The older `createMonitorEvent` helper in `api/shared/monitoring.ts` still accepts any simple key and value; it is used only by its own test, so there is no live path for child data. Decide whether to retire it or bring it under the same allowlist.
 4. **Real children are still blocked.** The repo is public and answer content sits in git history. The owner must decide again before any real child joins.
 5. **Flag rollout plan is open.** TASK-042 covers per-role rollout and kill switches. Generator flags default on; tutor flags default off. Decide the rollout order and who may turn flags on in production.
 6. **Schema overlap.** `api/identity` and `api/guardian` both define `guardian_links`. Choose one table before the guardian Turso adapter lands (TASK-022).
 7. **Cross-store delete and restore guard.** Full export and delete across all Turso stores (TASK-046) and a backup guard before migrations (TASK-041) are not on `main` yet.
-8. **Monitoring and alerts.** Thresholds and an external alert receiver need an owner decision (TASK-047).
+8. **Monitoring and alerts.** The hooks and rules are built and the thresholds and alert targets are written down in `docs/MONITORING.md`. They still need Gopal's approval, and the alert receiver address still needs an owner decision. No vendor is wired and nothing is deployed.
 
 ## How this was checked
 

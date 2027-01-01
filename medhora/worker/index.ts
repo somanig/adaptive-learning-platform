@@ -2,6 +2,7 @@ import { decodeProtectedHeader, importX509, jwtVerify } from 'jose';
 import type { Client } from '@libsql/client/web';
 import type { Env } from './env';
 import { getDb } from './db';
+import { RequestMetrics, recordRequest, type WaitUntil } from './requestMetrics';
 import { handleGuardianRoute, hasActiveConsent } from './guardian';
 import {
   decideEnrollment, handleEnrollment, listEnrollmentRequests, validId,
@@ -514,8 +515,7 @@ async function updateStudentProfile(db: Db, uid: string, body: Record<string, un
 }
 
 export function createWorker(verify: Verify = verifyFirebaseToken) {
-  return {
-    async fetch(request: Request, env: Env): Promise<Response> {
+  const handleRequest = async (request: Request, env: Env): Promise<Response> => {
       const url = new URL(request.url);
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS });
       if (url.pathname === '/api/health') return jsonResponse({ ok: true, service: 'medhora-worker' });
@@ -900,7 +900,17 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         return handleAnswer(uid, request, env);
       }
       return jsonResponse({ error: 'Not found.' }, 404);
+  };
+
+  const metrics = new RequestMetrics();
+
+  return {
+    // Every request is measured around handleRequest, so the routes themselves
+    // stay free of monitoring code.
+    async fetch(request: Request, env: Env, ctx?: WaitUntil): Promise<Response> {
+      return recordRequest(metrics, request, env, ctx, () => handleRequest(request, env));
     },
+    handleRequest,
   };
 }
 
