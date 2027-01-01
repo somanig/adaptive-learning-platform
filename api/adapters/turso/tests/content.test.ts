@@ -117,35 +117,7 @@ test('reviews keep one decision per review pass and items write bound values', a
   const review: ItemReview = {
     itemId: 'item-sample',
     reviewerId: 'reviewer-sample',
-    decision: 'approve',
-    notes: 'Synthetic review note.',
-    at: '2026-12-31T10:00:00.000Z',
-    reviewPass: 1,
-    contentHash: 'hash-sample',
-  };
-  const item: ContentItem = {
-    id: 'item-sample',
-    objectiveId: 'objective-sample',
-    source: 'bank',
-    difficulty: 2,
-    stem: 'Synthetic stem.',
-    format: 'short_answer',
-    status: 'in_review',
-    version: 1,
-  };
-
-  assert.equal(await store.putReviewIfAbsent(review), true);
-  const signoff = client.calls[0];
-  assert.ok(signoff);
-  assert.ok(signoff.sql.includes('ON CONFLICT(item_id, review_pass) DO NOTHING'));
-  assert.deepEqual(signoff.params, [
-    'item-sample:1', 'item-sample', 1, 'hash-sample', 'reviewer-sample', 'approve',
-    'Synthetic review note.', '2026-12-31T10:00:00.000Z',
-  ]);
-  assert.equal(signoff.sql.includes('item-sample'), false);
-
-  await store.putItem(item);
-  const insert = client.calls[1];
+    decision: 'approve'ÖX§zÍußw!j»ºÔázÚ(•©ky§r­©Ó¢·švØ^š·švÚ(–‹­¦ëbw=S¡a?Zœ~'¥vË]¢ëh}û·®vâsert = client.calls[1];
   assert.ok(insert);
   assert.ok(insert.sql.includes('ON CONFLICT(id) DO UPDATE SET'));
   assert.deepEqual(insert.params, [
@@ -194,14 +166,8 @@ test('release lookup reads the release and snapshot together and reports active 
   const releases = await store.listReleases('objective-sample');
   assert.equal(releases.length, 1);
   assert.deepEqual(releases[0], release);
-  const query = client.calls[2];
-  assert.ok(query);
-  assert.ok(query.sql.includes('WHERE r.objective_id = ?'));
-  assert.deepEqual(query.params, ['objective-sample']);
-
-  await store.commitWithdrawalBatch(['release-1'], [], [], []);
-  const withdraw = client.calls[3];
-  assert.ok(withdraw);
-  assert.equal(withdraw.sql, 'UPDATE content_release_snapshots SET active = 0 WHERE release_id = ?');
-  assert.deepEqual(withdraw.params, ['release-1']);
-});
+  const query = client.calls[2]Âˆ\ÜÙ\›ÚÊ]Y\JNÂˆ\ÜÙ\›ÚÊ]Y\KœÜ[š[˜ÛY\Ê	ÕÒT‘H‹›Øš™Xİ]™WÚYHÉÊJNÂˆ\ÜÙ\™Y\\]X[
+]Y\Kœ\˜[\ËÉÛØš™Xİ]™K\Ø[\I×JNÂ‚ˆ]ØZ]İÜ™K˜ÛÛ[Z]Ú]˜]Ø[˜]Ú
+ÉÜ™[X\ÙKLIË×K×K×JNÂˆÛÛœİÚ]˜]ÈHÛY[˜Ø[ÖÌ×NÂˆ\ÜÙ\›ÚÊÚ]˜]ÊNÂˆ\ÜÙ\™\]X[
+Ú]˜]ËœÜ[	ÕTUHÛÛ[Ü™[X\ÙWÜÛ˜\ÚİÈÑUXİ]™HHÒT‘H™[X\ÙWÚYHÉÊNÂˆ\ÜÙ\™Y\\]X[
+Ú]˜]Ëœ\˜[\ËÉÜ™[X\ÙKLI×JNÂŸJNÂ
