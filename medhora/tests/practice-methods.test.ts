@@ -154,7 +154,7 @@ describe('topic practice methods', () => {
       answer: '10:00 am',
     }, 'error-detective', 'Time');
     expect(view.learnerClaim).toBeNull();
-    expect(view.prompt).toBe(view.prompt);
+    expect(view.prompt).toContain('When does it end?');
     expect(view.methodTask).toMatch(/inspect the worked steps/i);
   });
 
