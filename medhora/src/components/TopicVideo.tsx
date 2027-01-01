@@ -176,6 +176,18 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     provider: 'Practicle Math',
     url: 'https://www.youtube.com/watch?v=AGtVPsR7YJ8',
   },
+  '4|common|Line Symmetry': {
+    title: 'Symmetry Song for Kids',
+    description: 'An animated lesson on identifying lines of symmetry in two-dimensional shapes.',
+    provider: 'NUMBEROCK',
+    url: 'https://www.youtube.com/watch?v=SJlhywRfvh8',
+  },
+  '4|common|Nets': {
+    title: 'Primary 4: Nets of 3D Shapes',
+    description: 'Learn to identify and draw nets for cubes, cuboids, cylinders, prisms and pyramids.',
+    provider: 'Singapore Spontaneous Math',
+    url: 'https://www.youtube.com/watch?v=IdX3ZidXjuo',
+  },
   '4|common|Factors and Multiples': {
     title: 'How to Find Factors of a Number',
     description: 'A Primary 4 lesson showing how to identify the factors of a number with worked examples.',
