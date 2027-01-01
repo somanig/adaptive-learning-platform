@@ -45,40 +45,7 @@ type Question = {
   choices?: string[];
 };
 
-type StepTiming = 'wrong' | 'always';
-type PracticeMode = {
-  id: 'quick' | 'quiz' | 'steps';
-  name: string;
-  description: string;
-  questionCount: number;
-  stepsWhen: StepTiming;
-};
-
-// Each option uses the same /api/practice/next and /api/practice/answer
-// endpoints. The differences are only in the learning format.
-const practiceModes: PracticeMode[] = [
-  {
-    id: 'quick',
-    name: 'Quick practice',
-    description: 'A short mixed set of 3 questions.',
-    questionCount: 3,
-    stepsWhen: 'wrong',
-  },
-  {
-    id: 'quiz',
-    name: 'Quiz',
-    description: '10 questions. Your score shows at the end.',
-    questionCount: 10,
-    stepsWhen: 'wrong',
-  },
-  {
-    id: 'steps',
-    name: 'Step by step',
-    description: '3 questions. See the working in steps after each answer.',
-    questionCount: 3,
-    stepsWhen: 'always',
-  },
-];
+type PracticeMode = PracticeMethod;
 
 type Persona = 'student' | 'parent' | 'teacher';
 type Profile = {
