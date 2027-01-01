@@ -5,6 +5,7 @@ import type {
   HintLevel,
   InteractionType,
   PracticeItem,
+  PracticeMethod,
   ResponseEvent,
   StudentResponse,
   TaskPurpose,
@@ -17,6 +18,7 @@ export interface EvidenceBundleInput {
   item: PracticeItem;
   deliveredQuestion?: StudentDeliveredQuestion;
   mode: 'guided' | 'independent' | 'diagnostic' | 'transfer' | 'retention';
+  practiceMethod?: PracticeMethod;
   rawInput: string;
   outcome: 'correct' | 'incorrect' | 'skipped' | 'invalid_format' | 'partial';
   score: number;
@@ -106,6 +108,7 @@ export function build6LayerEvidenceBundle(params: EvidenceBundleInput): Evidence
     (params.mode === 'independent' || params.mode === 'transfer' || params.mode === 'retention') &&
     hintsUsedCount === 0 && params.hintLevelUsed === 0 && !params.isSkipped;
   const evidence: EvidenceRecord = {
+    practiceMethod: params.practiceMethod,
     evidenceId,
     responseId,
     evaluationId,
