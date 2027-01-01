@@ -28,8 +28,8 @@ All endpoints require a verified Firebase bearer token and an enabled guardian r
 - `GET /api/guardian/children/:childId` — reads one linked child profile and its consent history.
 - `POST /api/guardian/children/:childId/consent` — records active consent with the consent text version and grant timestamp. Body: `{}` or `{ "consentTextVersion": "..." }`. The server default version is `sg-primary-maths-child-consent-v1`.
 - `POST /api/guardian/children/:childId/consent/withdraw` — withdraws active consent and records the withdrawal timestamp. Further answer collection for a linked child is blocked with `403` while no active consent exists.
-- `GET /api/guardian/children/:childId/export` — returns one JSON download with `Content-Disposition: attachment`. The payload contains only that child's profile, guardian links, consent records, attempts and progress rows.
-- `POST /api/guardian/children/:childId/deletion-requests` — creates a deletion request and performs the deletion in one D1 batch. It deletes the child profile, guardian links, consent records, attempts, progress and the linked student account. The completed request keeps no child identifier, and `deletion_audit` keeps only actor, timestamps and deleted row counts, not the deleted content.
+- `GET /api/guardian/children/:childId/export` — returns one JSON download with `Content-Disposition: attachment`. The payload contains only that child's profile, guardian links, consent records, attempts, progress rows and sign-in timestamps.
+- `POST /api/guardian/children/:childId/deletion-requests` — creates a deletion request and performs the deletion in one D1 batch. It deletes the child profile, guardian links, consent records, attempts, sign-in history, progress and the linked student account. The completed request keeps no child identifier, and `deletion_audit` keeps only actor, timestamps and deleted row counts, not the deleted content.
 
 ## Parent dashboard
 
