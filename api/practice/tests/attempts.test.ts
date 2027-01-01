@@ -14,7 +14,7 @@ test('saves an attempt once with its result, time and hints', async () => {
   const store = await setup();
   const input = { attemptId: 'attempt-sample', sessionId: 'session-sample', learnerId: 'learner-sample', itemId: 'item-sample', objectiveId: 'objective-sample',
     question: { text: '1/2 + 1/2', answer: '1', format: 'numeric' as const, steps: ['Add the fractions.'] }, response: '1',
-    timeMs: 18500, hintsUsed: 2, at: '2026-12-31T10:02:00.000Z' };
+    timeMs: 18500, hintsUsed: 2, practiceMethod: 'visual' as const, at: '2026-12-31T10:02:00.000Z' };
   const first = await recordAttempt(store, defaultAnswerChecker, input);
   const duplicate = await recordAttempt(store, defaultAnswerChecker, input);
   assert.equal(first.outcome, 'correct'); assert.equal(first.duplicate, false);
@@ -39,6 +39,7 @@ test('same attempt id cannot be reused for a different response', async () => {
     question: { text: '2+2', answer: '4', format: 'numeric' as const }, response: '4' };
   await recordAttempt(store, defaultAnswerChecker, input);
   await assert.rejects(() => recordAttempt(store, defaultAnswerChecker, { ...input, response: '5' }), /different submission/);
+  await assert.rejects(() => recordAttempt(store, defaultAnswerChecker, { ...input, practiceMethod: 'puzzle' }), /different submission/);
 });
 test('skipped answers are saved separately and do not create misconceptions', async () => {
   const store = await setup();
@@ -77,4 +78,11 @@ test('learner-scoped reads never return another learner attempts or sessions', a
   }
   assert.deepEqual((await store.listAttemptsByLearner('learner-a')).map((x) => x.id), ['attempt-a']);
   assert.deepEqual((await store.listSessionsByLearner('learner-b')).map((x) => x.id), ['session-b']);
+});
+
+test('rejects unknown practice method values', async () => {
+  const store = await setup();
+  const input = { attemptId: 'attempt-method-invalid', sessionId: 'session-sample', learnerId: 'learner-sample', itemId: 'item-sample', objectiveId: 'objective-sample',
+    question: { text: '2+2', answer: '4', format: 'numeric' as const }, response: '4', practiceMethod: 'not-a-method' as never };
+  await assert.rejects(() => recordAttempt(store, defaultAnswerChecker, input), /Invalid practice method/);
 });
