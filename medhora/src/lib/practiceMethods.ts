@@ -78,17 +78,17 @@ function visualFor(question: PracticeQuestion, topic: string): VisualModel {
   if (match) return { kind: 'area-array', title: 'Rectangle array', left: `${match[1]} columns`, right: `${match[2]} rows`, explanation: 'Area counts the square units covering the inside: rows multiplied by columns.' };
   match = text.match(/^Divide (\d+) in the ratio (\d+):(\d+)\. What is the first part\?$/);
   if (match) return { kind: 'ratio-bars', title: 'Ratio parts', left: `${match[2]} equal parts`, right: `${match[3]} equal parts`, explanation: 'Add the ratio parts to find the total number of equal units, then share the total.' };
-  match = text.match(/^What is (\\d+)% of (\\d+)\\?$/);
+  match = text.match(/^What is (\d+)% of (\d+)\?$/);
   if (match) return { kind: 'percentage-bar', title: 'Percentage of a whole', left: `${match[1]}%`, right: `${match[2]} is the whole`, explanation: 'Think of the whole as 100 equal percent units, then find the requested share.' };
-  match = text.match(/^What is the average of ([\\d, ]+)\\?$/);
+  match = text.match(/^What is the average of ([\d, ]+)\?$/);
   if (match) return { kind: 'equal-share', title: 'Equal-share model', left: match[1]!, right: 'Same amount each', explanation: 'Combine all values, then share the total equally across the number of values.' };
-  match = text.match(/^A cyclist travels (\\d+) km in (\\d+) hours\\. What is the average speed/i);
+  match = text.match(/^A cyclist travels (\d+) km in (\d+) hours\. What is the average speed/i);
   if (match) return { kind: 'rate-table', title: 'Distance and time', left: `${match[1]} km`, right: `${match[2]} hours`, explanation: 'Average speed compares distance with time: divide the distance by the time taken.' };
-  match = text.match(/^A cuboid has length (\\d+) cm, width (\\d+) cm and height (\\d+) cm/i);
+  match = text.match(/^A cuboid has length (\d+) cm, width (\d+) cm and height (\d+) cm/i);
   if (match) return { kind: 'volume-layer', title: 'Cuboid layers', left: `${match[1]} × ${match[2]} squares per layer`, right: `${match[3]} layers`, explanation: 'Find the number of unit cubes in one layer, then multiply by the number of layers.' };
-  match = text.match(/^Two angles lie on a straight line\\. One angle is (\\d+)°/i);
+  match = text.match(/^Two angles lie on a straight line\. One angle is (\d+)°/i);
   if (match) return { kind: 'angle-line', title: 'Angles on a straight line', left: `${match[1]}°`, right: '180° total', explanation: 'Angles on a straight line add to 180 degrees. Find the missing part of the whole.' };
-  match = text.match(/^Is (\\d+) a factor of (\\d+)\\?/i);
+  match = text.match(/^Is (\d+) a factor of (\d+)\?/i);
   if (match) return { kind: 'factor-check', title: 'Factor check', left: match[2]!, right: `÷ ${match[1]}`, explanation: 'A factor divides a number exactly, leaving no remainder.' };
   return {
     kind: 'reasoning-map',
