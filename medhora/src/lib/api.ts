@@ -59,6 +59,21 @@ export type AdminStudent = {
   lastActive: string | null;
 };
 
+export type AuditFamily = 'role' | 'link' | 'release' | 'report';
+
+export type AuditFamilyFilter = AuditFamily | 'all';
+
+// One recorded change from GET /api/admin/audit. Ids and times only: no name,
+// email, answer or other learner data.
+export type AuditChange = {
+  id: string;
+  family: AuditFamily;
+  action: string;
+  actor: string | null;
+  target: string | null;
+  at: string;
+};
+
 export async function medhoraRequest<T>(user: User, path: string, init: RequestInit = {}): Promise<T> {
   const token = await user.getIdToken();
   const headers = new Headers(init.headers);

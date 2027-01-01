@@ -78,6 +78,98 @@ export interface AuditViewOptions {
   limit?: number;
 }
 
+/** The four change families an admin follows: who got which role, who is linked, what went live, what was reported. */
+export const AUDIT_FAMILIES = ['role', 'link', 'release', 'report'] as const;
+
+export type AuditFamily = (typeof AUDIT_FAMILIES)[number];
+
+export type AuditFamilyFilter = AuditFamily | 'all';
+
+const FAMILY_PREFIXES: Readonly<Record<AuditFamily, readonly string[]>> = {
+  role: ['user.'],
+  link: ['guardian.link', 'guardian.consent'],
+  release: ['release', 'withdraw', 'publish'],
+  report: ['report.'],
+};
+
+export function isAuditFamily(value: unknown): value is AuditFamily {
+  return typeof value === 'string' && (AUDIT_FAMILIES as readonly string[]).includes(value);
+}
+
+/**
+ * Maps an audit action code to its family. Request traffic (`api.request`) has
+ * no family, so it never appears in the change history.
+ */
+export function classifyAuditAction(action: string): AuditFamily | null {
+  for (const family of AUDIT_FAMILIES) {
+    if (FAMILY_PREFIXES[family].some((prefix) => action.startsWith(prefix))) return family;
+  }
+  return null;
+}
+
+export interface AuditChange {
+  id: string;
+  family: AuditFamily;
+  action: string;
+  actor: string | null;
+  target: string | null;
+  at: string;
+}
+
+export interface AuditTrailOptions {
+  limit?: number;
+  family?: AuditFamilyFilter;
+}
+
+export interface AuditTrailResult {
+  ok: boolean;
+  status: 200 | 400 | 403;
+  error?: string;
+  changes?: AuditChange[];
+}
+
+const MAX_LIMIT = 200;
+const DEFAULT_LIMIT = 50;
+
+/** Admin-only change history: one line per role, link, release or report change, newest first. */
+export async function readAuditTrail(
+  reader: AuditReader,
+  actor: AdminActor | null | undefined,
+  options: AuditTrailOptions = {},
+): Promise<AuditTrailResult> {
+  const guard = requireAdminActor(actor);
+  if (!guard.ok) return { ok: false, status: 403, error: guard.error };
+
+  let limit = DEFAULT_LIMIT;
+  if (options.limit !== undefined) {
+    if (!Number.isInteger(options.limit) || options.limit < 1 || options.limit > MAX_LIMIT) {
+      return { ok: false, status: 400, error: `Limit must be a whole number from 1 to ${MAX_LIMIT}.` };
+    }
+    limit = options.limit;
+  }
+
+  const family = options.family ?? 'all';
+  if (family !== 'all' && !isAuditFamily(family)) {
+    return { ok: false, status: 400, error: 'Family must be all, role, link, release or report.' };
+  }
+
+  // Every line the Worker writes for a request joins the same log, so the
+  // change history always scans the newest MAX_LIMIT lines and only then cuts
+  // to the requested size. A quiet family still finds its matches.
+  const rows = await reader.listAudit(MAX_LIMIT);
+  const changes: AuditChange[] = [];
+  for (const row of rows) {
+    const line = projectAuditLine(row);
+    if (!line) continue;
+    const rowFamily = classifyAuditAction(line.action);
+    if (!rowFamily) continue;
+    if (family !== 'all' && rowFamily !== family) continue;
+    changes.push({ id: line.id, family: rowFamily, action: line.action, actor: line.actor, target: line.target, at: line.at });
+  }
+  changes.sort((left, right) => right.at.localeCompare(left.at) || right.id.localeCompare(left.id));
+  return { ok: true, status: 200, changes: changes.slice(0, limit) };
+}
+
 /** Admin-only audit view. Returns no answers, names, emails, ages or learner data. */
 export async function readAuditView(
   reader: AuditReader,

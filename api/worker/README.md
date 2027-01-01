@@ -54,7 +54,7 @@ For every request the Worker does these steps in order:
 | guardian | `GET /api/guardian/children`, `POST /api/guardian/consent` | wired, guardian only |
 | content | `/api/content/*` | not wired, 501 |
 | learning | `/api/learning/*` | not wired, 501 |
-| admin | `GET /api/admin/summary`, `GET /api/admin/students`, `GET /api/admin/students/:uid`; write methods `/api/admin/*` | reads wired, admin only; writes 501 |
+| admin | `GET /api/admin/summary`, `GET /api/admin/students`, `GET /api/admin/students/:uid`, `GET /api/admin/audit`; write methods `/api/admin/*` | reads wired, admin only; writes 501 |
 
 `routes/pending.ts` builds the 501 tables. To wire a module later, replace the
 `pendingRoutes(...)` call in its route file with thin handlers for the same
@@ -83,6 +83,13 @@ content module; the admin student detail spreads the same summary.
 `reads/adminReads.ts` holds the read-only admin port (`AdminReads`): no admin
 module is on main yet, so it is wired when TASK-019 lands. The admin write
 paths stay 501 until TASK-031.
+
+`GET /api/admin/audit` answers `{ changes }` for the admin change history: one
+line per role, link, release and report change with `family`, `action`, `actor`
+and `at`, newest first. `?family=all|role|link|release|report` and
+`?limit=1..200` narrow it, and an unusable value is refused with 400. The lines
+come from `readAuditTrail` in `api/admin` over `deps.sharedStore`, so no name,
+email, answer or learner data can appear.
 
 Secrets are set with `wrangler secret put` (for example `FIREBASE_PROJECT_ID`).
 No key or value is committed.

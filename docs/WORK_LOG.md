@@ -1,3 +1,11 @@
+## 2027-01-01 - OpenHands - TASK-081 audit trail viewer
+
+- Added the admin change history. `GET /api/admin/audit` answers `{ changes }` with one line per role, link, release and report change: `family`, `action`, `actor` and `at`, newest first, admin only. `?family=all|role|link|release|report` and `?limit=1..200` narrow it, and an unusable value is refused with 400.
+- Two API surfaces, one shape. The live MEDHORA Worker reads `enrollment_requests` (role decisions), `guardian_links` and `consents` (links) and `release_audit` (releases) in `medhora/worker/auditTrail.ts`. The unified Worker answers from `audit_log` through `readAuditTrail` in `api/admin/auditView.ts`. Both apply the same family rules and drop `api.request` traffic, so the screen keeps working when the admin routes move to the unified API.
+- The `/admin` screen gained an "Audit trail" panel in `medhora/src/components/AuditTrailPanel.tsx`: family filters, actor and time on every line, empty and error states that leave the dashboard in place.
+- Reports (TASK-036, TASK-079) have no store on main yet, so that family is empty and the screen says so. Content review decisions are not shown either; they belong to the review queue.
+- Tests: 4 in `api/admin`, 3 on the unified route, 6 on the live Worker route and reader, 3 on the screen. Branch `agent/openhands/task-081-audit-trail-viewer`.
+
 ## 2026-12-31 - Freebuff - TASK-011 merge rules and architecture doc
 
 - Added docs/ARCHITECTURE.md (MEDHORA Architecture Design v1.1) with Gopal-only change line. Added .github/pull_request_template.md. Updated AGENT_TASKS.md with TASK-011 and TASK-012 blocks, parallel tasks, architecture section per task, Freebuff merges by default, and safety rules S11-S15. Updated PROTOCOL.md and HANDOVER.md section 18. Made Turso the system of record in README.md, AGENT_STATE.md, HANDOVER.md. Marked PRODUCT_IMPROVEMENT_ROADMAP.md as superseded. Branch agent/freebuff/task-011-rules.

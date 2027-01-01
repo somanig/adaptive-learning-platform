@@ -4,7 +4,7 @@ Plain TypeScript port of the MEDHORA staff console and pilot admin logic: releas
 
 ## Ownership and boundaries
 
-- Owns user enable and role actions, review queue views, review decisions, topic release and withdrawal records, dashboard counts and audit view reads.
+- Owns user enable and role actions, review queue views, review decisions, topic release and withdrawal records, dashboard counts and audit view reads, plus the change history an admin reads.
 - Does not import `medhora/`, `src/`, `server/`, `cloudflare/`, Firestore, Gemini or any network client.
 - Other modules are reached only through small ports in `ports.ts`. No table from another module is read or written here.
 - `MemoryAdminStore` and `MemoryDashboardSource` in `memory.ts` are the test adapters.
@@ -23,6 +23,7 @@ Plain TypeScript port of the MEDHORA staff console and pilot admin logic: releas
 - Review decisions are bound to the content digest. `changes_requested` needs a note. Two independent approvers are needed per dimension before release.
 - Release and withdrawal records name the actor and the time. Withdrawal needs a reason.
 - Audit views keep only `id`, `actor`, `action`, `target` and `at`. They never show answers, names, emails, ages or learner data.
+- The change history (`readAuditTrail`) keeps one line per role, link, release and report change, newest first. `classifyAuditAction` puts each action code in one family: `user.*` is `role`, `guardian.link*` and `guardian.consent*` are `link`, `release`, `withdraw` and `publish` are `release`, and `report.*` is `report`. Request traffic (`api.request`) has no family and is never shown. It scans the newest 200 lines and then cuts to the requested limit, because request lines share the same log.
 - Tests use made-up ids only.
 
 ## Schema

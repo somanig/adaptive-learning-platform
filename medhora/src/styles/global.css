@@ -614,6 +614,17 @@ body { background:#FAF9FF; }
 .admin-topic-list small { color:#8a7d96; font-size:9px; }
 .admin-error { max-width:1240px; margin:0 auto 15px; padding:12px 14px; border:1px solid #f0d7d7; border-radius:10px; color:#9b3e3e; background:#fff6f6; font-size:12px; }
 .admin-footnote { max-width:1240px; margin:18px auto 0; }
+.admin-audit-filters { display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 4px; }
+.admin-audit-filters button { padding:7px 12px; border:1px solid #e4dbea; border-radius:999px; color:#655875; background:#fff; font:inherit; font-size:10px; font-weight:700; cursor:pointer; }
+.admin-audit-filters button:hover { border-color:#d7c6ec; background:#faf7ff; }
+.admin-audit-filters button.is-selected { border-color:#c9b3e8; color:#5b2f96; background:#f1eafb; }
+.admin-audit-list { display:grid; gap:6px; margin:12px 0 14px; padding:0 2px 0 0; list-style:none; max-height:560px; overflow:auto; }
+.admin-audit-list li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:6px 12px; padding:10px 12px; border:1px solid #f0ebf5; border-radius:12px; }
+.admin-audit-list strong { font-size:11px; }
+.admin-audit-list small { grid-column:2 / -1; color:#8a7d96; font-size:9px; overflow-wrap:anywhere; }
+.admin-audit-list code { color:#5b4a6b; font-size:9px; }
+.admin-audit-list time { color:#7d708a; font-size:9px; white-space:nowrap; }
+.admin-audit-kind { padding:3px 8px; border-radius:999px; color:#7148a6; background:#f1eafb; font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; }
 .admin-auth { max-width:480px; margin:15vh auto; text-align:center; }
 .admin-auth h1 { font-size:24px; }
 .admin-auth p { color:#81758e; font-size:12px; }

@@ -3,6 +3,7 @@ import { onAuthStateChanged, type User } from 'firebase/auth';
 import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
 import { medhoraRequest, type AdminOverview, type AdminStudent, type StudentSummary } from '../lib/api';
 import { accountFirstName } from '../lib/useAdminRedirect';
+import AuditTrailPanel from '../components/AuditTrailPanel';
 
 type StudentDetail = StudentSummary & { student: Pick<AdminStudent, 'uid' | 'displayName' | 'level' | 'pathway'> };
 type EnrollmentRequest = { uid: string; email: string; status: string; created_at: string };
@@ -148,6 +149,7 @@ export default function AdminPage() {
       </div>)}
       <button className="admin-text-button" disabled={loading} onClick={() => void refreshEnrollments().catch((cause: unknown) => setError(cause instanceof Error ? cause.message : 'Could not load enrollment requests.'))}>Refresh requests</button>
     </section>
+    <AuditTrailPanel user={user} />
     <div className="admin-layout">
       <section className="admin-panel admin-student-list">
         <div className="admin-panel-heading"><div><p className="eyebrow">LEARNER ACCOUNTS</p><h2>Students</h2></div><span>{students.length}</span></div>

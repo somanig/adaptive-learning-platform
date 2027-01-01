@@ -138,6 +138,53 @@ describe('api worker MEDHORA read routes', () => {
     assert.deepEqual(await off.json(), RECORDED_CONFIG_OFF);
   });
 
+  it('GET /api/admin/audit returns role, link and release changes with actor and time', async () => {
+    const { app, shared } = createTestApp({ subject: 'admin-a' });
+    await shared.appendAudit({ id: 'audit-1', actor: 'admin-a', action: 'api.request', target: 'admin.summary.read', at: '2026-12-31T10:00:00.000Z' });
+    await shared.appendAudit({ id: 'audit-2', actor: 'admin-a', action: 'user.role_changed', target: 'user-a', at: '2026-12-31T10:01:00.000Z' });
+    await shared.appendAudit({ id: 'audit-3', actor: 'guardian-a', action: 'guardian.link_created', target: 'child-a', at: '2026-12-31T10:02:00.000Z' });
+    await shared.appendAudit({ id: 'audit-4', actor: 'admin-a', action: 'release', target: 'topic-a', at: '2026-12-31T10:03:00.000Z' });
+
+    const response = await app.fetch(requestJson('/api/admin/audit', 'GET', VALID_TOKEN));
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('Cache-Control'), 'no-store');
+    assert.deepEqual(await response.json(), {
+      changes: [
+        { id: 'audit-4', family: 'release', action: 'release', actor: 'admin-a', target: 'topic-a', at: '2026-12-31T10:03:00.000Z' },
+        { id: 'audit-3', family: 'link', action: 'guardian.link_created', actor: 'guardian-a', target: 'child-a', at: '2026-12-31T10:02:00.000Z' },
+        { id: 'audit-2', family: 'role', action: 'user.role_changed', actor: 'admin-a', target: 'user-a', at: '2026-12-31T10:01:00.000Z' },
+      ],
+    });
+  });
+
+  it('GET /api/admin/audit filters by family and limit', async () => {
+    const { app, shared } = createTestApp({ subject: 'admin-a' });
+    await shared.appendAudit({ id: 'audit-1', actor: 'admin-a', action: 'user.role_changed', target: 'user-a', at: '2026-12-31T10:01:00.000Z' });
+    await shared.appendAudit({ id: 'audit-2', actor: 'admin-a', action: 'withdraw', target: 'topic-a', at: '2026-12-31T10:02:00.000Z' });
+
+    const roles = await app.fetch(requestJson('/api/admin/audit?family=role', 'GET', VALID_TOKEN));
+    assert.equal(roles.status, 200);
+    assert.deepEqual((await roles.json()).changes.map((change: { id: string }) => change.id), ['audit-1']);
+
+    const reports = await app.fetch(requestJson('/api/admin/audit?family=report', 'GET', VALID_TOKEN));
+    assert.deepEqual(await reports.json(), { changes: [] });
+
+    const limited = await app.fetch(requestJson('/api/admin/audit?limit=1', 'GET', VALID_TOKEN));
+    assert.deepEqual((await limited.json()).changes.map((change: { id: string }) => change.id), ['audit-2']);
+  });
+
+  it('GET /api/admin/audit refuses a non-admin and bad options', async () => {
+    const { app } = createTestApp({ subject: 'student-a' });
+    const refused = await app.fetch(requestJson('/api/admin/audit', 'GET', VALID_TOKEN));
+    assert.equal(refused.status, 403);
+
+    const admin = createTestApp({ subject: 'admin-a' }).app;
+    const badFamily = await admin.fetch(requestJson('/api/admin/audit?family=everything', 'GET', VALID_TOKEN));
+    assert.equal(badFamily.status, 400);
+    const badLimit = await admin.fetch(requestJson('/api/admin/audit?limit=500', 'GET', VALID_TOKEN));
+    assert.equal(badLimit.status, 400);
+  });
+
   it('GET /api/subjects returns the curriculum subject list in the MEDHORA shape', async () => {
     const { app } = createTestApp();
     const response = await app.fetch(requestJson('/api/subjects', 'GET', null));

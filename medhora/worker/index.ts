@@ -14,6 +14,7 @@ import {
 } from './reviewRelease';
 import { computePoints, computeDailyStreak } from './pointsStreak';
 import { getStudentProgress } from './progress';
+import { AUDIT_TRAIL_MAX_LIMIT, readAuditTrail, type AuditFamilyFilter } from './auditTrail';
 import { generateQuestion, checkAnswer } from '../shared/questionGenerator';
 import type { Question, CurriculumRow } from '../shared/questionGenerator';
 
@@ -362,6 +363,21 @@ function nullableString(value: unknown): string | null {
   return value === null || value === undefined ? null : String(value);
 }
 
+// An absent or empty family means "all"; anything unrecognised is refused
+// instead of quietly showing the admin a different list than they asked for.
+function parseAuditFamily(raw: string | null): AuditFamilyFilter | null {
+  if (raw === null || raw === '') return 'all';
+  if (raw === 'all' || raw === 'role' || raw === 'link' || raw === 'release' || raw === 'report') return raw;
+  return null;
+}
+
+function parseAuditLimit(raw: string | null): number | null {
+  if (raw === null || raw === '') return 50;
+  if (!/^[0-9]{1,3}$/.test(raw)) return null;
+  const value = Number(raw);
+  return value >= 1 && value <= AUDIT_TRAIL_MAX_LIMIT ? value : null;
+}
+
 export async function getEnabledRole(db: Db, uid: string): Promise<string | null> {
   const result = await db.execute({ sql: 'SELECT role, enabled FROM users WHERE uid = ?', args: [uid] });
   const row = result.rows[0];
@@ -624,6 +640,13 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           }
           if (url.pathname === '/api/admin/students' && request.method === 'GET') {
             return jsonResponse({ students: await listStudents(db, url.searchParams.get('search') ?? '') });
+          }
+          if (url.pathname === '/api/admin/audit' && request.method === 'GET') {
+            const family = parseAuditFamily(url.searchParams.get('family'));
+            if (!family) return jsonResponse({ error: 'Family must be all, role, link, release or report.' }, 400);
+            const limit = parseAuditLimit(url.searchParams.get('limit'));
+            if (limit === null) return jsonResponse({ error: `Limit must be a whole number from 1 to ${AUDIT_TRAIL_MAX_LIMIT}.` }, 400);
+            return jsonResponse({ changes: await readAuditTrail(db, { family, limit }) });
           }
           const detail = url.pathname.match(/^\/api\/admin\/students\/([^/]+)$/);
           if (detail && request.method === 'GET') {

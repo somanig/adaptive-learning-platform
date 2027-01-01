@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readAuditView } from '../auditView';
+import { classifyAuditAction, readAuditTrail, readAuditView } from '../auditView';
 import type { MemoryAdminSeed } from '../memory';
 import { releaseTopics } from '../releases';
 import { recordReviewDecision } from '../reviewDecision';
@@ -122,4 +122,68 @@ test('audit lines written by user, review and release actions hold no sensitive 
   }
   assert.ok(result.lines?.some((line) => line.action === 'review.decision'));
   assert.ok(result.lines?.some((line) => line.action === 'release'));
+});
+
+test('the change history keeps only role, link, release and report changes', async () => {
+  const store = makeStore({
+    audit: [
+      { id: 'audit-1', actor: 'admin-1', action: 'api.request', target: 'admin.summary.read', at: '2026-12-31T10:00:00.000Z' },
+      { id: 'audit-2', actor: 'admin-1', action: 'user.role_changed', target: 'user-a', at: '2026-12-31T10:01:00.000Z' },
+      { id: 'audit-3', actor: 'guardian-1', action: 'guardian.link_created', target: 'child-a', at: '2026-12-31T10:02:00.000Z' },
+      { id: 'audit-4', actor: 'admin-1', action: 'release', target: 'topic-a', at: '2026-12-31T10:03:00.000Z' },
+      { id: 'audit-5', actor: 'reviewer-1', action: 'review.decision', target: 'item-a', at: '2026-12-31T10:04:00.000Z' },
+    ] as unknown as MemoryAdminSeed['audit'],
+  });
+
+  const trail = await readAuditTrail(store, adminOne);
+  assert.equal(trail.status, 200);
+  assert.deepEqual(trail.changes?.map((change) => change.id), ['audit-4', 'audit-3', 'audit-2']);
+  assert.deepEqual(trail.changes?.map((change) => change.family), ['release', 'link', 'role']);
+  assert.deepEqual(trail.changes?.[0], {
+    id: 'audit-4', family: 'release', action: 'release', actor: 'admin-1', target: 'topic-a', at: '2026-12-31T10:03:00.000Z',
+  });
+  for (const change of trail.changes ?? []) {
+    assert.deepEqual(Object.keys(change).sort(), ['action', 'actor', 'at', 'family', 'id', 'target']);
+  }
+});
+
+test('the change history filters by family and honours the limit', async () => {
+  const store = makeStore({
+    audit: [
+      { id: 'audit-1', actor: 'admin-1', action: 'user.role_changed', target: 'user-a', at: '2026-12-31T10:01:00.000Z' },
+      { id: 'audit-2', actor: 'guardian-1', action: 'guardian.consent_withdrawn', target: 'child-a', at: '2026-12-31T10:02:00.000Z' },
+      { id: 'audit-3', actor: 'admin-1', action: 'withdraw', target: 'topic-a', at: '2026-12-31T10:03:00.000Z' },
+    ] as unknown as MemoryAdminSeed['audit'],
+  });
+
+  assert.deepEqual((await readAuditTrail(store, adminOne, { family: 'role' })).changes?.map((c) => c.id), ['audit-1']);
+  assert.deepEqual((await readAuditTrail(store, adminOne, { family: 'link' })).changes?.map((c) => c.id), ['audit-2']);
+  assert.deepEqual((await readAuditTrail(store, adminOne, { family: 'release' })).changes?.map((c) => c.id), ['audit-3']);
+  assert.deepEqual((await readAuditTrail(store, adminOne, { family: 'report' })).changes, []);
+  assert.deepEqual((await readAuditTrail(store, adminOne, { family: 'all', limit: 1 })).changes?.map((c) => c.id), ['audit-3']);
+});
+
+test('the change history refuses a non-admin and bad options', async () => {
+  const store = makeStore();
+  assert.equal((await readAuditTrail(store, student)).status, 403);
+  assert.equal((await readAuditTrail(store, guardian)).status, 403);
+  assert.equal((await readAuditTrail(store, unknownRole)).status, 403);
+  assert.equal((await readAuditTrail(store, null)).status, 403);
+  assert.equal((await readAuditTrail(store, adminOne, { limit: 0 })).status, 400);
+  assert.equal((await readAuditTrail(store, adminOne, { limit: 201 })).status, 400);
+  assert.equal((await readAuditTrail(store, adminOne, { limit: 1.5 })).status, 400);
+  assert.equal((await readAuditTrail(store, adminOne, { family: 'everything' as never })).status, 400);
+});
+
+test('action codes map to one change family each', () => {
+  assert.equal(classifyAuditAction('user.role_changed'), 'role');
+  assert.equal(classifyAuditAction('user.enabled_changed'), 'role');
+  assert.equal(classifyAuditAction('guardian.link_created'), 'link');
+  assert.equal(classifyAuditAction('guardian.consent_withdrawn'), 'link');
+  assert.equal(classifyAuditAction('release'), 'release');
+  assert.equal(classifyAuditAction('withdraw'), 'release');
+  assert.equal(classifyAuditAction('publish'), 'release');
+  assert.equal(classifyAuditAction('report.flagged'), 'report');
+  assert.equal(classifyAuditAction('api.request'), null);
+  assert.equal(classifyAuditAction('review.decision'), null);
 });
