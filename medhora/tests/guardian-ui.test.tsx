@@ -116,7 +116,7 @@ describe('GuardianDashboard', () => {
 
     await waitFor(() => expect(screen.getByText('Synthetic Child')).toBeTruthy());
 
-    fireEvent.click(screen.getByRole('button', { name: /give consent/i }));
+    fireEvent.click(screen.getByRole('button', { name: /enable practice & insights/i }));
     await waitFor(() => expect(screen.getByRole('button', { name: /withdraw consent/i })).toBeTruthy());
     expect(screen.getByText('Topic understanding evidence')).toBeInTheDocument();
     expect(screen.getByText('75% correct')).toBeInTheDocument();
