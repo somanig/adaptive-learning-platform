@@ -7,9 +7,12 @@ import { describe, test } from 'node:test';
 import { createClient } from '@libsql/client';
 import { dumpDatabase, databaseNameFromUrl, sha256Hex } from '../medhora/scripts/backup-database.mjs';
 import {
+  compareRows,
   compareWithManifest,
   looksLikeLiveDatabase,
   restoreDatabase,
+  rowDigest,
+  spotSampleIndexes,
 } from '../medhora/scripts/restore-database.mjs';
 import { runDrill } from '../medhora/scripts/backup-restore-drill.mjs';
 
@@ -175,13 +178,96 @@ describe('database backup and restore drill', () => {
     assert.deepEqual(readdirSync(outDir), []);
     assert.ok(!JSON.stringify(result).includes('synthetic only'), 'summary must not contain rows');
 
+    // Row values are compared, not only row counts.
+    assert.equal(result.fingerprintedRows, 5);
+    assert.equal(result.spotChecked, 5);
+    assert.equal(result.spotMatched, 5);
+    assert.equal(result.rowTables?.length, 2);
+    type RowTable = { fingerprintOk: boolean; spotChecked: number; spotMatched: number };
+    assert.ok(result.rowTables.every((table: RowTable) => table.fingerprintOk));
+    assert.ok(result.rowTables.every((table: RowTable) => table.spotChecked === table.spotMatched));
+
     // The CLI also exits zero on pass.
     const cliOut = execFileSync(process.execPath, ['medhora/scripts/backup-restore-drill.mjs', '--out', outDir], {
       encoding: 'utf8',
       env: { ...process.env, TURSO_DATABASE_URL: `file:${sourcePath}`, TURSO_AUTH_TOKEN: '' },
     });
     assert.match(cliOut, /Backup and restore drill: PASS/);
+    assert.match(cliOut, /Spot rows: 5 checked, 5 matched/);
+    assert.match(cliOut, /Rows fingerprinted: 5/);
     assert.deepEqual(readdirSync(outDir), []);
+  });
+
+  test('a changed value in the restored copy fails the compare', async () => {
+    const dir = tempDir('medhora-row-compare-test-');
+    const sourcePath = join(dir, 'source.db');
+    await buildSyntheticDatabase(sourcePath);
+    const backup = await dumpDatabase({ url: `file:${sourcePath}`, outDir: dir });
+
+    const restoredPath = join(dir, 'restored.db');
+    const restore = await restoreDatabase({
+      dumpPath: backup.dumpPath,
+      manifestPath: backup.manifestPath,
+      targetUrl: `file:${restoredPath}`,
+    });
+    assert.equal(restore.pass, true);
+    assert.equal(restore.rows.pass, true);
+    assert.equal(restore.rows.checked, 5);
+
+    const db = createClient({ url: `file:${restoredPath}` });
+    try {
+      // Same row count, different value: only the row check can catch this.
+      await db.execute("UPDATE synthetic_students SET level = 5 WHERE uid = 'syn-u1'");
+      const rows = await compareRows(db, backup.dump);
+      assert.equal(rows.pass, false);
+      assert.ok(rows.mismatches.some((item: string) => item.includes('synthetic_students')));
+      assert.equal(rows.matched, rows.checked - 1);
+      const text = JSON.stringify(rows);
+      assert.ok(!text.includes('synthetic only'), 'row check must not print values');
+      assert.ok(!text.includes('syn-u1'), 'row check must not print keys');
+    } finally {
+      db.close();
+    }
+  });
+
+  test('a deleted row fails both the count and the row check', async () => {
+    const dir = tempDir('medhora-row-delete-test-');
+    const sourcePath = join(dir, 'source.db');
+    await buildSyntheticDatabase(sourcePath);
+    const backup = await dumpDatabase({ url: `file:${sourcePath}`, outDir: dir });
+    const restoredPath = join(dir, 'restored.db');
+    await restoreDatabase({
+      dumpPath: backup.dumpPath,
+      manifestPath: backup.manifestPath,
+      targetUrl: `file:${restoredPath}`,
+    });
+
+    const db = createClient({ url: `file:${restoredPath}` });
+    try {
+      await db.execute("DELETE FROM synthetic_attempts WHERE id = 'syn-a2'");
+      const rows = await compareRows(db, backup.dump);
+      assert.equal(rows.pass, false);
+      assert.ok(rows.mismatches.some((item: string) => item.includes('do not match the dump')));
+      const attempts = rows.tables.find((table: { name: string }) => table.name === 'synthetic_attempts');
+      assert.ok(attempts);
+      assert.equal(attempts.fingerprintOk, false);
+      assert.equal(attempts.rows, 2);
+    } finally {
+      db.close();
+    }
+  });
+
+  test('row digests ignore how a value arrived and the spot sample is repeatable', () => {
+    const columns = ['id', 'level', 'payload'];
+    assert.equal(rowDigest(columns, [3]), rowDigest(columns, [BigInt(3)]));
+    assert.equal(
+      rowDigest(columns, [new Uint8Array([1, 2])]),
+      rowDigest(columns, [{ $type: 'base64', value: Buffer.from([1, 2]).toString('base64') }]),
+    );
+    assert.notEqual(rowDigest(columns, [3]), rowDigest(columns, [4]));
+    assert.deepEqual(spotSampleIndexes(5, 5), [0, 1, 2, 3, 4]);
+    assert.deepEqual(spotSampleIndexes(40, 5), [0, 10, 20, 29, 39]);
+    assert.deepEqual(spotSampleIndexes(40, 5), spotSampleIndexes(40, 5));
   });
 
   test('drill exits non-zero on failure and deletes temp files', async () => {

@@ -1,3 +1,11 @@
+## 2027-01-01 - OpenHands - TASK-067 backup and prove a restore
+
+- The drill now proves row values, not only row counts. `compareRows` in `medhora/scripts/restore-database.mjs` fingerprints every row of every table and compares five spot rows per table by primary key. The summary prints `Rows fingerprinted`, `Spot rows: N checked, N matched` and a short row hash per table, and it still prints no data. A row hash is a SHA-256 digest, so it is safe to record.
+- Three new tests prove the compare catches damage: a changed value with the row count unchanged, a deleted row, and a changed manifest count. Two more check that a digest treats `3` and `3n` alike and that the spot sample is repeatable.
+- `docs/BACKUP_AND_RESTORE.md` gains section 10, the drill results log. It records the local synthetic run of today (2 tables, 5 rows, 5 of 5 spot rows matched, PASS) and leaves one clearly marked row for the owner's live run, because the live drill needs `TURSO_AUTH_TOKEN`.
+- The backup guard runs on every deploy to `main` before migrations (`Check Turso restore point: success` in the 2027-01-01T18:28Z deploy). The drill does not call it, because the guard writes a `restore_points` row and the drill is read-only; that decision stays as section 8.4 records it.
+- Not done here: the live restore proof. It needs the owner's token and a manual `workflow_dispatch`. Branch `agent/openhands/task-067-restore-drill`.
+
 ## 2027-01-01 - OpenHands - TASK-055 bar models and pictures inside questions
 
 - What: a generated question can now carry an optional `diagram` field that is drawn from the numbers the question already uses, so the student sees a bar model or a simple picture inside the question, with no image files. Six generator templates attach one: addition (part-whole bar), subtraction (one part known), multiplication (equal groups), division (whole shared into groups), fraction addition (two bars of equal parts) and ratio (comparison bars). The Worker reads the stored diagram back as untrusted data and drops anything outside the drawing limits before it reaches the browser, and the student app draws the result as SVG with a screen-reader description.

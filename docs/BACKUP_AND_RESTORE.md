@@ -2,7 +2,7 @@
 
 This guide explains the backup and restore drill for the live database. The live database is the shared MEDHORA and pilot database, `adaptive-p6-pilot`, hosted on Turso (libSQL). See [One database](DATABASE.md).
 
-The drill proves that a full backup exists and that it restores to the same tables and row counts. It does not change the live database.
+The drill proves that a full backup exists and that it restores to the same tables, the same row counts and the same row values. It does not change the live database.
 
 ## 1. What is backed up
 
@@ -27,7 +27,13 @@ The dump holds real learner data from the live database. Treat it as private dat
 
 ## 3. Run the drill
 
-The drill takes a backup into a temporary folder, restores it into a fresh local copy, compares the table list and row counts with the manifest, prints a short summary, and deletes the temporary dump and copy. It exits non-zero on any mismatch.
+The drill takes a backup into a temporary folder, restores it into a fresh local copy, compares the result with the dump, prints a short summary, and deletes the temporary dump and copy. It exits non-zero on any mismatch. It checks three things:
+
+1. the table list and the row count of every table against the manifest;
+2. a fingerprint over every row of every table, so a changed value fails even when the row count is right;
+3. a spot sample of five rows per table, looked up by primary key, so a named row is compared value by value.
+
+A fingerprint is a SHA-256 hash, so the summary can show it without showing data.
 
 You need `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` in the environment. Never write their values in a file, a command shown to others, or logs.
 
@@ -39,7 +45,7 @@ TURSO_DATABASE_URL=<url> TURSO_AUTH_TOKEN=<token> npm run backup:drill -- --out 
 
 Use a folder outside the repository for `--out`.
 
-The summary shows only the pass or fail result, the table count, row counts per table, the dump SHA-256 hash and whether the temporary files were deleted. It never shows rows.
+The summary shows only the pass or fail result, the table count, row counts per table, the dump SHA-256 hash, how many rows were fingerprinted, how many spot rows were checked and matched, the short row hash for each table, and whether the temporary files were deleted. It never shows rows. Record the numbers in the [drill results](#10-drill-results) table.
 
 ### Run the drill from GitHub Actions
 
@@ -65,7 +71,7 @@ npm run restore:database -- --dump <dump-file> --manifest <manifest-file> --targ
 
 - The default target is a fresh local copy in the system temporary folder.
 - The script refuses to restore into a database that looks like the live database, unless you pass `--allow-live`.
-- The script checks the dump hash against the manifest, restores the schema and rows, then compares the table list and row counts with the manifest. It prints `PASS` or `FAIL` and exits non-zero on a mismatch.
+- The script checks the dump hash against the manifest, restores the schema and rows, then compares the table list, the row counts and the row values with the dump. It prints `PASS` or `FAIL` and exits non-zero on a mismatch.
 - The target must be an empty or new local database.
 
 ## 6. Ask the owner for a live restore
@@ -88,7 +94,7 @@ Never restore over the live database without a verified backup and owner approva
 
 ## 7. Tests
 
-Automated tests use synthetic data only. They build a small local SQLite database, run the backup, restore it into a second local copy, check that every table and row is the same, and check that a changed manifest row count makes the compare fail. Run them with the unit tests:
+Automated tests use synthetic data only. They build a small local SQLite database, run the backup, restore it into a second local copy, and check that every table and row is the same. They also prove the compare catches three kinds of damage: a changed row count in the manifest, a changed value in the restored copy with the row count unchanged, and a deleted row. Run them with the unit tests:
 
 ```bash
 npm run test:unit
@@ -229,6 +235,27 @@ Result: exit 0. The report had `mode: "dry_run"`, `applied: []`, `recorded: fals
 
 - Merge the backup and restore pull request after `CI gate` passes.
 - The owner (or Pooja, when the owner asks) runs the `Database Backup and Restore Drill` workflow once on `main` to prove the drill against the live database.
-- Record the result: date, pass or fail, table count, row counts and dump hash. Do not record learner rows.
+- Record the result in [drill results](#10-drill-results): date, pass or fail, table count, row counts, spot rows, dump hash and row hashes. Do not record learner rows.
 - Take a backup before any future live change that writes data, and keep it in a private place.
 - Check the Turso dashboard for the current built-in backup and point-in-time restore options. This drill covers logical backup and restore through this repository.
+
+## 10. Drill results
+
+Every drill run is recorded here with the numbers from its summary. The dump hash and the row hashes are one-way digests, so they are safe to record; learner rows, tokens and database URLs with tokens are not.
+
+| Date | Where it ran | Target | Tables | Rows | Row check | Dump SHA-256 | Result |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2027-01-01 | Local drill, synthetic database (TASK-067 review of the drill) | fresh `file:` copy | 2 | 5 | 5 of 5 rows fingerprinted, 5 of 5 spot rows matched; table hashes `74b4d5c21041`, `89e133d21702` | `d6b653123092c8ef64a06cd27d53c9797a5c4175eba7201adac27a9635c8a5fd` | PASS |
+| _to fill_ | `Database Backup and Restore Drill` workflow on `main` against the live Turso database | fresh local copy | | | | | |
+
+The table row hashes stay the same while the data stays the same. The dump hash changes with every run, because the dump records the time it was taken, so a new drill always shows a new dump hash.
+
+### Why the live row is still empty
+
+The live drill needs `TURSO_AUTH_TOKEN`, which only the repository owner holds. It is a manual workflow: **Actions → Database Backup and Restore Drill → Run workflow**. The job prints only the summary and deletes the dump and the copy at the end, so copy the summary numbers into the table above before the run log expires.
+
+### Backup guard
+
+The backup guard (`scripts/backupGuard.ts`) runs on every deploy to `main` before the migrations apply, and its result is a restore point in the database. Latest evidence: the `Medhora Production Deploy` run of 2027-01-01T18:28Z shows `Check Turso restore point: success` followed by `Apply Medhora migrations: success`. The guard is covered by `npm run test:backup`.
+
+The drill itself does not call the guard. The guard writes a row to `restore_points`, and section 8.4 records that decision: the guard is for an owner-approved migration, not for a read-only drill. A drill run therefore leaves the live database unchanged, as section 3 promises.

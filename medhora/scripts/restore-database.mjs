@@ -89,6 +89,127 @@ function decodeRow(row) {
   return row.map((value) => decodeValue(value));
 }
 
+// Values arrive as JSON numbers and strings from the dump and as libsql values
+// from the restored copy, so both are reduced to one tag before hashing.
+function valueTag(value) {
+  const decoded = decodeValue(value);
+  if (decoded === null || decoded === undefined) return 'null';
+  if (typeof decoded === 'bigint') {
+    const asNumber = Number(decoded);
+    return Number.isSafeInteger(asNumber) ? `num:${asNumber}` : `big:${decoded.toString()}`;
+  }
+  if (typeof decoded === 'number') return `num:${String(decoded)}`;
+  if (decoded instanceof Uint8Array) return `blob:${Buffer.from(decoded).toString('hex')}`;
+  if (decoded instanceof ArrayBuffer) {
+    return `blob:${Buffer.from(new Uint8Array(decoded)).toString('hex')}`;
+  }
+  return `text:${String(decoded)}`;
+}
+
+/** One-way digest of a single row. Never prints the row itself. */
+export function rowDigest(columns, row) {
+  const values = Array.from(row, (value) => valueTag(value));
+  return sha256Hex(JSON.stringify([columns.map(String), values]));
+}
+
+/** Order-independent digest of every row in a table. */
+export function fingerprintRows(columns, rows) {
+  const digests = Array.from(rows, (row) => rowDigest(columns, row)).sort();
+  return sha256Hex(digests.join(','));
+}
+
+/** Primary key columns in key order, or an empty list when the table has none. */
+export async function tablePrimaryKey(client, table) {
+  const info = await client.execute(`PRAGMA table_info(${quoteIdentifier(table)})`);
+  return info.rows
+    .filter((row) => Number(row.pk) > 0)
+    .sort((a, b) => Number(a.pk) - Number(b.pk))
+    .map((row) => String(row.name));
+}
+
+// First, last and evenly spaced rows. The same row count always yields the same
+// sample, so a drill is repeatable.
+export function spotSampleIndexes(length, size) {
+  if (length <= size) return Array.from({ length }, (_, index) => index);
+  if (size <= 1) return [0];
+  const indexes = new Set();
+  for (let step = 0; step < size; step += 1) {
+    indexes.add(Math.round((step * (length - 1)) / (size - 1)));
+  }
+  return [...indexes].sort((a, b) => a - b);
+}
+
+/**
+ * Compare every row of the restored copy with the dump: a fingerprint over all
+ * rows per table, plus a spot sample of rows looked up by primary key.
+ * Reports counts and table names only, never row values.
+ */
+export async function compareRows(client, dump, { perTable = 5 } = {}) {
+  const tables = [];
+  const mismatches = [];
+  let checked = 0;
+  let matched = 0;
+  let fingerprinted = 0;
+
+  for (const table of dump.tables || []) {
+    const columns = (table.columns || []).map(String);
+    const quoted = columns.map(quoteIdentifier).join(', ');
+    const dumpRows = table.rows || [];
+    const result = await client.execute(`SELECT ${quoted} FROM ${quoteIdentifier(table.name)}`);
+    const targetRows = result.rows.map((row) => columns.map((_, index) => row[index] ?? null));
+    fingerprinted += targetRows.length;
+
+    const dumpFingerprint = fingerprintRows(columns, dumpRows);
+    const targetFingerprint = fingerprintRows(columns, targetRows);
+    const fingerprintOk = dumpFingerprint === targetFingerprint;
+    if (!fingerprintOk) mismatches.push(`Table ${table.name} rows do not match the dump.`);
+
+    const primaryKey = await tablePrimaryKey(client, table.name);
+    let spotChecked = 0;
+    let spotMatched = 0;
+    if (primaryKey.length) {
+      const keyIndexes = primaryKey.map((name) => columns.indexOf(name));
+      for (const index of spotSampleIndexes(dumpRows.length, perTable)) {
+        const dumpRow = dumpRows[index];
+        if (keyIndexes.some((position) => position < 0)) break;
+        const args = keyIndexes.map((position) => decodeValue(dumpRow[position]));
+        const where = primaryKey.map((name) => `${quoteIdentifier(name)} = ?`).join(' AND ');
+        const found = await client.execute({
+          sql: `SELECT ${quoted} FROM ${quoteIdentifier(table.name)} WHERE ${where}`,
+          args,
+        });
+        spotChecked += 1;
+        const foundRow = found.rows[0];
+        if (foundRow && rowDigest(columns, columns.map((_, at) => foundRow[at] ?? null)) === rowDigest(columns, dumpRow)) {
+          spotMatched += 1;
+        }
+      }
+      if (spotMatched !== spotChecked) {
+        mismatches.push(`Table ${table.name}: ${spotChecked - spotMatched} spot row(s) do not match the dump.`);
+      }
+    }
+    checked += spotChecked;
+    matched += spotMatched;
+    tables.push({
+      name: table.name,
+      rows: targetRows.length,
+      spotChecked,
+      spotMatched,
+      fingerprintOk,
+      fingerprint: targetFingerprint.slice(0, 12),
+    });
+  }
+
+  return {
+    pass: mismatches.length === 0,
+    checked,
+    matched,
+    fingerprinted,
+    tables,
+    mismatches,
+  };
+}
+
 /**
  * @param {{ dumpPath?: string, manifestPath?: string, targetUrl?: string, allowLive?: boolean, liveUrl?: string, now?: Date }} [options]
  */
@@ -166,9 +287,11 @@ export async function restoreDatabase({
     }
 
     const comparison = await compareWithManifest(client, manifest);
+    const rows = await compareRows(client, dump);
     return {
-      pass: comparison.pass,
+      pass: comparison.pass && rows.pass,
       comparison,
+      rows,
       targetUrl: targetFileUrl,
       manifest,
     };

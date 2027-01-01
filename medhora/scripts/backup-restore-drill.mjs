@@ -57,6 +57,7 @@ export async function runDrill({ url, authToken, outDir, now = new Date() } = {}
     });
 
     const comparison = restore.comparison;
+    const rows = restore.rows;
     const manifest = backup.manifest;
     result = {
       pass: restore.pass && comparison.pass,
@@ -66,7 +67,11 @@ export async function runDrill({ url, authToken, outDir, now = new Date() } = {}
       tableCount: manifest.tableCount,
       totalRows: manifest.totalRows,
       tables: comparison.tables,
-      mismatches: comparison.mismatches,
+      mismatches: [...comparison.mismatches, ...rows.mismatches],
+      fingerprintedRows: rows.fingerprinted,
+      spotChecked: rows.checked,
+      spotMatched: rows.matched,
+      rowTables: rows.tables,
       error: null,
     };
   } catch (error) {
@@ -97,6 +102,15 @@ export function printDrillSummary(result) {
     console.log(
       `${table.ok ? 'ok  ' : 'FAIL'} ${table.name}: expected ${table.expected ?? 'missing'}, actual ${table.actual ?? 'missing'}`,
     );
+  }
+  if (typeof result.fingerprintedRows === 'number') {
+    console.log(`Rows fingerprinted: ${result.fingerprintedRows}`);
+    console.log(`Spot rows: ${result.spotChecked} checked, ${result.spotMatched} matched`);
+    for (const table of result.rowTables ?? []) {
+      console.log(
+        `${table.fingerprintOk && table.spotMatched === table.spotChecked ? 'ok  ' : 'FAIL'} ${table.name}: ${table.rows} rows, spot ${table.spotMatched}/${table.spotChecked}, row hash ${table.fingerprint}`,
+      );
+    }
   }
   if (result.mismatches?.length) {
     for (const item of result.mismatches) console.log(`- ${item}`);
