@@ -60,4 +60,13 @@ describe('MEDHORA reviewer workspace screen', () => {
     expect(await screen.findByText(/PASS · Answer is valid/i)).toBeInTheDocument();
     expect(await screen.findByText('42')).toBeInTheDocument();
   });
+
+  it('shows what is signed off and what is still remaining for the selected topic', async () => {
+    render(<ReviewerPage />);
+    expect(await screen.findByText('Not ready yet')).toBeInTheDocument();
+    expect(await screen.findByText('Signed off: 0 of 1')).toBeInTheDocument();
+    expect(await screen.findByText('Still to sign off: 1 · Rejected: 0')).toBeInTheDocument();
+    expect(await screen.findByText(/Synthetic Topic · Not ready · 0 of 1 signed off/)).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: '1. Needs sign-off' })).toBeInTheDocument();
+  });
 });
