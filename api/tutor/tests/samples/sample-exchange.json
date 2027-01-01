@@ -1,0 +1,46 @@
+{
+  "note": "Made-up sample exchange. No real names, emails, ages or learner data.",
+  "request": {
+    "requestId": "req_sample_0001",
+    "callerKey": "caller_sample_0001",
+    "intent": "hint",
+    "hintLevel": 1,
+    "question": {
+      "questionId": "q_sample_fraction_0001",
+      "prompt": "A sample bar is cut into 8 equal parts. What fraction is shaded when 5 parts are shaded?",
+      "canonicalAnswer": "5/8",
+      "hintLadder": {
+        "L0": "Look at the bar and count the equal parts.",
+        "L1": "Count the equal parts first, then name one part.",
+        "L2": "Write the shaded count over the total count of equal parts.",
+        "L3": "Use a blank box for the shaded count and one for the total count before you write the fraction."
+      }
+    },
+    "learnerMessage": "I do not know how to start."
+  },
+  "providerText": "Count the equal parts first, then name one part.",
+  "response": {
+    "status": "delivered",
+    "text": "Count the equal parts first, then name one part.",
+    "intent": "hint",
+    "hintLevel": 1,
+    "wasBlocked": false,
+    "wasFallback": false,
+    "piiRedacted": false,
+    "distressDetected": false
+  },
+  "log": {
+    "id": "tx_sample_0001",
+    "at": "2027-01-01T00:00:00.000Z",
+    "requestId": "req_sample_0001",
+    "intent": "hint",
+    "hintLevel": 1,
+    "status": "delivered",
+    "providerId": "test_provider",
+    "modelVersion": "test-model-v1",
+    "wasBlocked": false,
+    "wasFallback": false,
+    "piiRedacted": false,
+    "distressDetected": false
+  }
+}
