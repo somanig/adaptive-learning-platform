@@ -114,6 +114,7 @@ describe('LandingPage', () => {
   });
 
   it('routes a signed-in parent persona to the parent dashboard', async () => {
+    vi.clearAllMocks();
     const user = { uid: 'guardian-1', displayName: 'Sample Parent' } as unknown as User;
     vi.mocked(getFirebaseAuth).mockResolvedValue({} as never);
     vi.mocked(onAuthStateChanged).mockImplementation(((_auth: unknown, callback: (nextUser: User | null) => void) => {
