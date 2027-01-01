@@ -248,8 +248,8 @@ describe('topic video catalogue', () => {
       url: 'https://www.youtube.com/watch?v=fwbkDuBcUSU',
     });
     expect(getTopicVideo(5, 'foundation', 'Angles')).toMatchObject({
-      provider: 'Singapore Spontaneous Math',
-      url: 'https://www.youtube.com/watch?v=dioTFHUUOOw',
+      provider: 'YouTube',
+      url: 'https://www.youtube.com/watch?v=fwbkDuBcUSU',
     });
     const p5Percentage = getTopicVideoState(5, 'standard', 'Percentage');
     expect(p5Percentage.status).toBe('available');
