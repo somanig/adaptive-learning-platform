@@ -1,20 +1,63 @@
 import { describe, expect, it } from 'vitest';
-import { getTopicVideo } from '../src/components/TopicVideo';
+import p1 from '../data/curriculum-p1.json';
+import p2 from '../data/curriculum-p2.json';
+import p3 from '../data/curriculum-p3.json';
+import p4 from '../data/curriculum-p4.json';
+import p5Standard from '../data/curriculum-p5-standard.json';
+import p5Foundation from '../data/curriculum-p5-foundation.json';
+import p6 from '../data/curriculum-p6.json';
+import { getTopicVideo, getTopicVideoState } from '../src/components/TopicVideo';
 
-describe('topic video registry', () => {
-  it('returns a matching P6 Standard Algebra lesson', () => {
+type CurriculumRow = { level: number; pathway: string; topic: string };
+
+const curriculumGroups: Array<{ rows: CurriculumRow[]; level: number; pathway: 'standard' | 'foundation' | null }> = [
+  { rows: p1 as CurriculumRow[], level: 1, pathway: null },
+  { rows: p2 as CurriculumRow[], level: 2, pathway: null },
+  { rows: p3 as CurriculumRow[], level: 3, pathway: null },
+  { rows: p4 as CurriculumRow[], level: 4, pathway: null },
+  { rows: p5Standard as CurriculumRow[], level: 5, pathway: 'standard' },
+  { rows: p5Foundation as CurriculumRow[], level: 5, pathway: 'foundation' },
+  { rows: (p6 as CurriculumRow[]).filter((row) => row.pathway === 'standard'), level: 6, pathway: 'standard' },
+  { rows: (p6 as CurriculumRow[]).filter((row) => row.pathway === 'foundation'), level: 6, pathway: 'foundation' },
+];
+
+describe('topic video catalogue', () => {
+  it('returns the matching P6 Standard Algebra lesson', () => {
     expect(getTopicVideo(6, 'standard', 'Algebra')).toMatchObject({
       provider: 'Khan Academy',
       url: 'https://www.youtube.com/watch?v=640-86yn2wM',
     });
   });
 
-  it('does not reuse the Standard lesson for Foundation or another topic', () => {
+  it('returns the animated P6 Standard Ratio lesson', () => {
+    expect(getTopicVideo(6, 'standard', 'Ratio')).toMatchObject({
+      provider: 'NUMBEROCK',
+      url: 'https://www.youtube.com/watch?v=zTiw-uP8q5w',
+    });
+  });
+
+  it('does not reuse Standard lessons for Foundation or unrelated topics', () => {
     expect(getTopicVideo(6, 'foundation', 'Algebra')).toBeNull();
+    expect(getTopicVideo(6, 'foundation', 'Ratio')).toBeNull();
     expect(getTopicVideo(6, 'standard', 'Percentage')).toBeNull();
   });
 
-  it('uses the common pathway for P1–P4', () => {
-    expect(getTopicVideo(4, null, 'Algebra')).toBeNull();
+  it('classifies every curriculum topic in P1–P6 and both P5/P6 pathways', () => {
+    let topicCount = 0;
+    for (const group of curriculumGroups) {
+      const topics = new Set(group.rows.map((row) => row.topic));
+      for (const topic of topics) {
+        topicCount += 1;
+        const state = getTopicVideoState(group.level, group.pathway, topic);
+        if (state.status === 'available') {
+          expect(state.video.url).toMatch(/^https:\/\/www\.youtube\.com\/watch\?v=/);
+          expect(state.video.title.length).toBeGreaterThan(0);
+          expect(state.video.provider.length).toBeGreaterThan(0);
+        } else {
+          expect(state.status).toBe('coming-soon');
+        }
+      }
+    }
+    expect(topicCount).toBe(81);
   });
 });
