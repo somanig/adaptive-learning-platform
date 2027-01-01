@@ -8,7 +8,7 @@ export type TopicVideoDetails = {
 };
 
 export type TopicVideoState =
-  | { status: 'available'; video: TopicVideoDetails }
+  | { status: 'available'; videos: TopicVideoDetails[] }
   | { status: 'coming-soon' };
 
 type TopicVideoProps = {
@@ -17,13 +17,33 @@ type TopicVideoProps = {
   topic: string;
 };
 
-const topicVideos: Record<string, TopicVideoDetails> = {
+const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
   '1|common|Numbers up to 100': {
     title: 'Primary 1: Numbers to 100',
     description: 'Practise counting, place value, comparing numbers and number bonds up to 100.',
     provider: 'Singapore Spontaneous Math',
     url: 'https://www.youtube.com/watch?v=dw60qbCbc7U',
   },
+  '1|common|2D Shapes': {
+    title: '2D Shapes Song',
+    description: 'A colourful song introducing circles, squares, triangles, rectangles and other common flat shapes.',
+    provider: 'NUMBEROCK',
+    url: 'https://www.youtube.com/watch?v=nFvBPFf9ZK0',
+  },
+  '1|common|Multiplication and Division': [
+    {
+      title: 'Multiplication Using Groups',
+      description: 'Learn how multiplication represents equal groups.',
+      provider: 'Maths Made Easy',
+      url: 'https://www.youtube.com/watch?v=k5LBo2-5DPg',
+    },
+    {
+      title: 'Simple Division by Sharing',
+      description: 'See how to divide by sharing objects equally.',
+      provider: 'Maths Made Easy',
+      url: 'https://www.youtube.com/watch?v=n3h5zlHP5mQ',
+    },
+  ],
   '1|common|Money': {
     title: 'Primary 1: Money',
     description: 'Learn to recognise Singapore currency, count coins and notes, and work with simple money amounts.',
@@ -41,6 +61,12 @@ const topicVideos: Record<string, TopicVideoDetails> = {
     description: 'A short animated introduction to fractions and parts of a whole.',
     provider: 'NUMBEROCK',
     url: 'https://www.youtube.com/watch?v=lTce7f6KGE0',
+  },
+  '2|common|Multiplication and Division': {
+    title: 'Primary 2 Multiplication Word Problem',
+    description: 'A short worked Singapore Maths example from the multiplication part of this topic.',
+    provider: 'Practicle Math',
+    url: 'https://www.youtube.com/watch?v=BOS5VGZzucM',
   },
   '2|common|Money': {
     title: 'Primary 2: Money',
@@ -60,6 +86,12 @@ const topicVideos: Record<string, TopicVideoDetails> = {
     provider: 'NUMBEROCK',
     url: 'https://www.youtube.com/watch?v=ZnZYK83utu0',
   },
+  '3|common|Multiplication and Division': {
+    title: 'Primary 3 Division Word Problem',
+    description: 'A short model-drawing lesson for the division part of this topic.',
+    provider: 'Practicle Math',
+    url: 'https://www.youtube.com/watch?v=E1Pbudqfbrg',
+  },
   '3|common|Numbers up to 10 000': {
     title: 'Numbers to 10 000',
     description: 'A Primary 3 lesson on numbers up to ten thousand.',
@@ -72,11 +104,47 @@ const topicVideos: Record<string, TopicVideoDetails> = {
     provider: 'Maths Made Easy',
     url: 'https://www.youtube.com/watch?v=44qCJDrmjLU',
   },
+  '4|common|Addition and Subtraction': {
+    title: 'Whole Number Addition and Subtraction',
+    description: 'A Primary 4 Singapore Maths worked example using a comparison model.',
+    provider: 'Maths Made Easy',
+    url: 'https://www.youtube.com/watch?v=Of5cIkKyisc',
+  },
+  '4|common|Area and Perimeter': {
+    title: 'Primary 4 Mathematics: Area, Perimeter and Geometry Revision',
+    description: 'A quick Primary 4 revision video that includes area, perimeter, lines and angles.',
+    provider: 'iMatter SG',
+    url: 'https://www.youtube.com/watch?v=7Qe36NElx3k',
+  },
+  '4|common|Angles': {
+    title: 'Primary 4 Mathematics: Lines and Angles Revision',
+    description: 'A quick Primary 4 revision video that includes geometry, lines and angles.',
+    provider: 'iMatter SG',
+    url: 'https://www.youtube.com/watch?v=7Qe36NElx3k',
+  },
   '4|common|Factors and Multiples': {
     title: 'How to Find Factors of a Number',
     description: 'A Primary 4 lesson showing how to identify the factors of a number with worked examples.',
     provider: 'Practicle Math',
     url: 'https://www.youtube.com/watch?v=v4Yq_11Chwo',
+  },
+  '5|standard|Numbers up to 10 million': {
+    title: 'How to Read 7-Digit Numbers',
+    description: 'A Primary 5 lesson showing how to read large whole numbers using place value.',
+    provider: 'Practicle Math',
+    url: 'https://www.youtube.com/watch?v=jpl12gpy9A0',
+  },
+  '5|foundation|Numbers up to 10 million': {
+    title: 'How to Read 7-Digit Numbers',
+    description: 'A Primary 5 lesson showing how to read large whole numbers using place value.',
+    provider: 'Practicle Math',
+    url: 'https://www.youtube.com/watch?v=jpl12gpy9A0',
+  },
+  '5|standard|Four Operations': {
+    title: 'Learn Order of Operations in 5 Minutes',
+    description: 'A Primary 5 lesson explaining which operation to do first when an expression has mixed operations and brackets.',
+    provider: 'Practicle Math',
+    url: 'https://www.youtube.com/watch?v=1ApORnBAPXQ',
   },
   '5|standard|Rate': {
     title: 'Primary 5 Math Question on Rate',
@@ -108,6 +176,26 @@ const topicVideos: Record<string, TopicVideoDetails> = {
     provider: 'Practicle Math',
     url: 'https://www.youtube.com/watch?v=T68s40H-xig',
   },
+  '6|standard|Four Operations': {
+    title: 'Learn Order of Operations in 5 Minutes',
+    description: 'A P5/P6 revision lesson explaining the order of mixed operations and brackets.',
+    provider: 'Practicle Math',
+    url: 'https://www.youtube.com/watch?v=1ApORnBAPXQ',
+  },
+  '6|standard|Area and Circumference of Circle': [
+    {
+      title: 'Area of a Circle',
+      description: 'A visual explanation of the formula for the area of a circle.',
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=XPihvDrsRg4',
+    },
+    {
+      title: 'Circumference of a Circle',
+      description: 'Learn what circumference means and how to calculate it using the diameter or radius.',
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=wxDWyDVnp8w',
+    },
+  ],
   '6|standard|Special Quadrilaterals': {
     title: 'Finding Unknown Angles in Composite Figures',
     description: 'A Primary 6 lesson using angle properties of triangles, squares, rectangles, parallelograms, rhombuses and trapeziums.',
@@ -162,8 +250,12 @@ export function getTopicVideoState(
   topic: string,
 ): TopicVideoState {
   const key = `${level}|${getCurriculumPathway(level, pathway)}|${topic}`;
-  const video = topicVideos[key];
-  return video ? { status: 'available', video } : { status: 'coming-soon' };
+  const matchingVideos = topicVideos[key];
+  if (!matchingVideos) return { status: 'coming-soon' };
+  return {
+    status: 'available',
+    videos: Array.isArray(matchingVideos) ? matchingVideos : [matchingVideos],
+  };
 }
 
 export function getTopicVideo(
@@ -172,7 +264,7 @@ export function getTopicVideo(
   topic: string,
 ): TopicVideoDetails | null {
   const state = getTopicVideoState(level, pathway, topic);
-  return state.status === 'available' ? state.video : null;
+  return state.status === 'available' ? state.videos[0] ?? null : null;
 }
 
 export default function TopicVideo({ level, pathway, topic }: TopicVideoProps) {
@@ -192,21 +284,26 @@ export default function TopicVideo({ level, pathway, topic }: TopicVideoProps) {
         </span>
       </div>
       {state.status === 'available' ? (
-        <a
-          className="mh-topic-video-link"
-          href={state.video.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Watch ${state.video.title} on ${state.video.provider} (opens in a new tab)`}
-        >
-          <span className="mh-topic-video-play" aria-hidden="true">▶</span>
-          <span className="mh-topic-video-copy">
-            <strong>{state.video.title}</strong>
-            <span>{state.video.description}</span>
-            <small>{state.video.provider} · Opens in a new tab</small>
-          </span>
-          <span className="mh-topic-video-arrow" aria-hidden="true">↗</span>
-        </a>
+        <div className="mh-topic-video-lessons">
+          {state.videos.map((video) => (
+            <a
+              className="mh-topic-video-link"
+              href={video.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Watch ${video.title} on ${video.provider} (opens in a new tab)`}
+              key={video.url}
+            >
+              <span className="mh-topic-video-play" aria-hidden="true">▶</span>
+              <span className="mh-topic-video-copy">
+                <strong>{video.title}</strong>
+                <span>{video.description}</span>
+                <small>{video.provider} · Opens in a new tab</small>
+              </span>
+              <span className="mh-topic-video-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
       ) : (
         <p className="mh-topic-video-empty">
           We are preparing a lesson for this exact topic. No unrelated video will be shown.
