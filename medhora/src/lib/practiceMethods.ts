@@ -59,7 +59,7 @@ function visualFor(question: PracticeQuestion, topic: string): VisualModel {
   const text = question.text;
   let match = text.match(/^Solve for x:\s*(x\s*[+-]\s*\d+\s*=\s*\d+)$/i);
   if (match) {
-    const [left, right] = match[1]!.split('=').map((part) => part.trim());
+    const [left = '', right = ''] = (match[1] ?? '').split('=').map((part) => part.trim());
     return { kind: 'balance', title: 'Balanced equation', left, right, explanation: 'The two sides are equal. Keep the balance by doing the same operation to both sides.' };
   }
   match = text.match(/^What is (\d+) \+ (\d+)\?$/);
