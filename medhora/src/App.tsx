@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import LandingPage from './pages/LandingPage';
 import PracticePage from './pages/PracticePage';
 import AdminPage from './pages/AdminPage';
+import ReviewerPage from './pages/ReviewerPage';
 
 export default function App() {
   const [path, setPath] = useState<string>(window.location.pathname);
@@ -14,5 +15,6 @@ export default function App() {
 
   if (path === '/practice') return <PracticePage />;
   if (path === '/admin' || path.startsWith('/admin/')) return <AdminPage />;
+  if (path === '/reviewer' || path.startsWith('/reviewer/')) return <ReviewerPage />;
   return <LandingPage />;
 }

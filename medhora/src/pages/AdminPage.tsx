@@ -4,6 +4,8 @@ import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/fireba
 import { medhoraRequest, type AdminOverview, type AdminStudent, type StudentSummary } from '../lib/api';
 
 type StudentDetail = StudentSummary & { student: Pick<AdminStudent, 'uid' | 'displayName' | 'level' | 'pathway'> };
+type EnrollmentRequest = { uid: string; email: string; status: string; created_at: string };
+type ApprovableRole = 'student' | 'guardian' | 'reviewer';
 
 export default function AdminPage() {
   const [user, setUser] = useState<User | null>(null);
@@ -16,6 +18,9 @@ export default function AdminPage() {
   const [pathway, setPathway] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [enrollments, setEnrollments] = useState<EnrollmentRequest[]>([]);
+  const [enrollmentRoles, setEnrollmentRoles] = useState<Record<string, ApprovableRole>>({});
+  const [enrollmentMessage, setEnrollmentMessage] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -40,6 +45,35 @@ export default function AdminPage() {
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [user, search]);
+
+  async function refreshEnrollments() {
+    if (!user) return;
+    const result = await medhoraRequest<{ requests: EnrollmentRequest[] }>(user, '/api/enrollments');
+    setEnrollments(result.requests ?? []);
+  }
+
+  useEffect(() => {
+    if (!user) { setEnrollments([]); return; }
+    let active = true;
+    medhoraRequest<{ requests: EnrollmentRequest[] }>(user, '/api/enrollments')
+      .then((result) => { if (active) setEnrollments(result.requests ?? []); })
+      .catch(() => { /* admin-only endpoint; ignore when access is denied */ });
+    return () => { active = false; };
+  }, [user]);
+
+  async function decideEnrollment(request: EnrollmentRequest, decision: 'approve' | 'deny') {
+    if (!user) return;
+    const role = enrollmentRoles[request.uid] ?? 'student';
+    setLoading(true); setError(''); setEnrollmentMessage('');
+    try {
+      await medhoraRequest(user, '/api/enrollments/' + encodeURIComponent(request.uid), {
+        method: 'POST', body: JSON.stringify({ decision, role }),
+      });
+      await refreshEnrollments();
+      setEnrollmentMessage(decision === 'approve' ? `Approved ${request.email} as ${role}.` : `Denied ${request.email}.`);
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not save enrollment decision.'); }
+    finally { setLoading(false); }
+  }
 
   async function openStudent(uid: string) {
     if (!user) return;
@@ -86,7 +120,7 @@ export default function AdminPage() {
   if (error === 'Administrator access required.') return <main className="admin-shell"><section className="admin-panel admin-auth"><h1>Administrator access only</h1><p>This account does not have the administrator role. The dashboard and student records are not available.</p><button className="admin-text-button" onClick={signOut}>Sign out</button></section></main>;
 
   return <main className="admin-shell">
-    <header className="admin-header"><a href="/" className="admin-brand">MEDHORA <span>ADMIN</span></a><div>{user.email}<button className="admin-text-button" onClick={signOut}>Sign out</button></div></header>
+    <header className="admin-header"><a href="/" className="admin-brand">MEDHORA <span>ADMIN</span></a><div><a className="admin-text-button" href="/reviewer">Content review</a>{user.email}<button className="admin-text-button" onClick={signOut}>Sign out</button></div></header>
     <div className="admin-heading"><div><p className="eyebrow">PLATFORM OVERVIEW</p><h1>Administrator dashboard</h1><p>Live counts from the shared learning database. This workspace is read-only except for student level and pathway.</p></div></div>
     {error && <p className="admin-error" role="alert">{error}</p>}
     {overview && <section className="admin-stats">
@@ -97,6 +131,22 @@ export default function AdminPage() {
       <article><span>Active days (7d)</span><strong>{overview.activeDaysLast7}</strong></article>
       <article><span>Objectives practised</span><strong>{overview.objectivesPractised} / {overview.curriculumObjectives}</strong></article>
     </section>}
+    <section className="admin-panel" style={{ maxWidth: 1240, margin: '0 auto 22px' }}>
+      <div className="admin-panel-heading"><div><p className="eyebrow">ACCOUNT APPROVALS</p><h2>Enrollment requests</h2></div><span>{enrollments.length}</span></div>
+      {enrollmentMessage && <p role="status">{enrollmentMessage}</p>}
+      {!enrollments.length && <p className="admin-muted">No pending enrollment requests.</p>}
+      {enrollments.map((request) => <div key={request.uid} style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', padding: '10px 0', borderTop: '1px solid #ebe5f2' }}>
+        <div style={{ flex: '1 1 220px' }}><strong>{request.email}</strong><br /><small className="admin-muted">{request.uid}</small></div>
+        <label>Role <select value={enrollmentRoles[request.uid] ?? 'student'} onChange={(event) => setEnrollmentRoles({ ...enrollmentRoles, [request.uid]: event.target.value as ApprovableRole })}>
+          <option value="student">Student</option><option value="guardian">Guardian</option><option value="reviewer">Reviewer</option>
+        </select></label>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button className="button-primary" disabled={loading} onClick={() => void decideEnrollment(request, 'approve')}>Approve</button>
+          <button disabled={loading} onClick={() => void decideEnrollment(request, 'deny')}>Deny</button>
+        </div>
+      </div>)}
+      <button className="admin-text-button" disabled={loading} onClick={() => void refreshEnrollments().catch((cause: unknown) => setError(cause instanceof Error ? cause.message : 'Could not load enrollment requests.'))}>Refresh requests</button>
+    </section>
     <div className="admin-layout">
       <section className="admin-panel admin-student-list">
         <div className="admin-panel-heading"><div><p className="eyebrow">LEARNER ACCOUNTS</p><h2>Students</h2></div><span>{students.length}</span></div>
