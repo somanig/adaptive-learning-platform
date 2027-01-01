@@ -3,9 +3,11 @@ import LandingPage from './pages/LandingPage';
 import PracticePage from './pages/PracticePage';
 import AdminPage from './pages/AdminPage';
 import ReviewerPage from './pages/ReviewerPage';
+import { useAdminRedirect } from './lib/useAdminRedirect';
 
 export default function App() {
   const [path, setPath] = useState<string>(window.location.pathname);
+  useAdminRedirect(path === '/');
 
   useEffect(() => {
     const onPop = () => setPath(window.location.pathname);
