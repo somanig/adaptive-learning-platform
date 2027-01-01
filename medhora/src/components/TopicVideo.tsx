@@ -645,10 +645,10 @@ export default function TopicVideo({ level, pathway, topic }: TopicVideoProps) {
       <div className="mh-topic-video-heading">
         <div>
           <p className="mh-topic-video-eyebrow">LEARN BEFORE YOU PRACTISE</p>
-          <h2 id="mh-topic-video-title">Watch a topic video</h2>
+          <h2 id="mh-topic-video-title">{state.status === 'available' && state.videos.length > 1 ? 'Watch topic videos' : 'Watch a topic video'}</h2>
         </div>
         <span className="mh-topic-video-status">
-          {state.status === 'available' ? 'Video lesson' : 'Coming soon'}
+          {state.status === 'available' ? `${state.videos.length} ${state.videos.length === 1 ? 'video lesson' : 'video lessons'}` : 'Coming soon'}
         </span>
       </div>
       {state.status === 'available' ? (
