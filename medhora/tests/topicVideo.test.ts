@@ -103,6 +103,10 @@ describe('topic video catalogue', () => {
       provider: 'NUMBEROCK',
       url: 'https://www.youtube.com/watch?v=yZJR2MzkBrU',
     });
+    expect(getTopicVideo(3, null, 'Perpendicular and Parallel Lines')).toMatchObject({
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=O7wj6A4XL0M',
+    });
     expect(getTopicVideo(3, null, 'Time')).toMatchObject({
       provider: 'NUMBEROCK',
       url: 'https://www.youtube.com/watch?v=zaOc-4TA4lk',
@@ -167,6 +171,10 @@ describe('topic video catalogue', () => {
     expect(getTopicVideo(4, null, 'Decimals up to 3 decimal places')).toMatchObject({
       provider: 'NUMBEROCK',
       url: 'https://www.youtube.com/watch?v=GYbmY0D_N8Y',
+    });
+    expect(getTopicVideo(4, null, 'Rectangle and Square')).toMatchObject({
+      provider: 'Singapore Spontaneous Math',
+      url: 'https://www.youtube.com/watch?v=u5RqXb6mXJU',
     });
     expect(getTopicVideo(4, null, 'Line Symmetry')).toMatchObject({
       provider: 'NUMBEROCK',
@@ -295,6 +303,14 @@ describe('topic video catalogue', () => {
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=R-u5Kzof3hM',
     });
+    expect(getTopicVideo(5, 'foundation', 'Perpendicular and Parallel Lines')).toMatchObject({
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=O7wj6A4XL0M',
+    });
+    expect(getTopicVideo(5, 'foundation', 'Rectangle and Square')).toMatchObject({
+      provider: 'Singapore Spontaneous Math',
+      url: 'https://www.youtube.com/watch?v=u5RqXb6mXJU',
+    });
     expect(getTopicVideo(5, 'foundation', 'Factors and Multiples')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=v4Yq_11Chwo',
@@ -382,6 +398,6 @@ describe('topic video catalogue', () => {
       }
     }
     expect(topicCount).toBe(85);
-    expect(availableCount).toBe(70);
+    expect(availableCount).toBe(74);
   });
 });
