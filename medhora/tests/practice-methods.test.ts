@@ -126,4 +126,36 @@ describe('topic practice methods', () => {
     }
   });
 
+
+  it('creates a distinct error-detective claim while preserving common answer units', () => {
+    const cases = [
+      ['$2', '$3'],
+      ['53 cm', '54 cm'],
+      ['24 cm³', '25 cm³'],
+      ['4.25', '4.26'],
+      ['1,200', '1,201'],
+    ] as const;
+
+    for (const [answer, expectedClaim] of cases) {
+      const view = presentPracticeQuestion({
+        ...algebraQuestion,
+        text: 'A calculation question',
+        answer,
+      }, 'error-detective', 'Mathematics');
+      expect(view.learnerClaim, answer).toBe(expectedClaim);
+      expect(view.learnerClaim).not.toBe(answer);
+    }
+  });
+
+  it('does not invent numeric claims for clock-time answers', () => {
+    const view = presentPracticeQuestion({
+      ...algebraQuestion,
+      text: 'A lesson starts at 9:15 am and lasts 45 minutes. When does it end?',
+      answer: '10:00 am',
+    }, 'error-detective', 'Time');
+    expect(view.learnerClaim).toBeNull();
+    expect(view.prompt).toBe(view.prompt);
+    expect(view.methodTask).toMatch(/inspect the worked steps/i);
+  });
+
 });
