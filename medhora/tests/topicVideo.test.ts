@@ -92,6 +92,10 @@ describe('topic video catalogue', () => {
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=WX3qOkMspjs',
     });
+    expect(getTopicVideo(3, null, 'Time')).toMatchObject({
+      provider: 'NUMBEROCK',
+      url: 'https://www.youtube.com/watch?v=zaOc-4TA4lk',
+    });
     expect(getTopicVideo(3, null, 'Angles')).toMatchObject({
       provider: 'NUMBEROCK',
       url: 'https://www.youtube.com/watch?v=NVuMULQjb3o',
@@ -162,6 +166,10 @@ describe('topic video catalogue', () => {
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=T68s40H-xig',
     });
+    expect(getTopicVideo(5, 'standard', 'Parallelogram, Rhombus and Trapezium')).toMatchObject({
+      provider: 'Singapore Spontaneous Math',
+      url: 'https://www.youtube.com/watch?v=KOlpcKR5OKU',
+    });
     expect(getTopicVideo(5, 'standard', 'Triangle')).toMatchObject({
       provider: 'Home Campus',
       url: 'https://www.youtube.com/watch?v=iFyFfdd1ZWE',
@@ -221,6 +229,10 @@ describe('topic video catalogue', () => {
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=Z4wC3q2c5Kk',
     });
+    expect(getTopicVideo(6, 'foundation', 'Pie Charts')).toMatchObject({
+      provider: 'Nithin Academy',
+      url: 'https://www.youtube.com/watch?v=oMXKo3-ieBI',
+    });
     expect(getTopicVideo(6, 'foundation', 'Area of Triangle')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=T68s40H-xig',
@@ -271,6 +283,6 @@ describe('topic video catalogue', () => {
       }
     }
     expect(topicCount).toBe(85);
-    expect(availableCount).toBe(46);
+    expect(availableCount).toBe(49);
   });
 });
