@@ -62,6 +62,24 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     provider: 'NUMBEROCK',
     url: 'https://www.youtube.com/watch?v=lTce7f6KGE0',
   },
+  '2|common|Numbers up to 1000': {
+    title: 'Primary 2: Numbers to 1000',
+    description: 'Practise counting, reading, writing, comparing and ordering numbers up to one thousand.',
+    provider: 'Singapore Spontaneous Math',
+    url: 'https://www.youtube.com/watch?v=uT46qzNzqdA',
+  },
+  '2|common|Addition and Subtraction': {
+    title: 'Addition for Primary 2',
+    description: 'A Primary 2 lesson covering the addition part of this topic.',
+    provider: 'Maths Made Easy',
+    url: 'https://www.youtube.com/watch?v=VWk8ygxRm54',
+  },
+  '2|common|Picture Graphs with Scales': {
+    title: 'Primary 2: Picture Graphs',
+    description: 'Learn to read and interpret picture graphs that use scales.',
+    provider: 'Singapore Spontaneous Math',
+    url: 'https://www.youtube.com/watch?v=Z6IDJzxvrys',
+  },
   '2|common|Multiplication and Division': {
     title: 'Primary 2 Multiplication Word Problem',
     description: 'A short worked Singapore Maths example from the multiplication part of this topic.',
@@ -85,6 +103,18 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     description: 'An animated introduction to spheres, cylinders, pyramids, cubes and cones.',
     provider: 'NUMBEROCK',
     url: 'https://www.youtube.com/watch?v=ZnZYK83utu0',
+  },
+  '3|common|Addition and Subtraction': {
+    title: 'How to Solve Addition Problems',
+    description: 'A Primary 3 lesson showing how to solve an addition problem with missing digits.',
+    provider: 'Practicle Math',
+    url: 'https://www.youtube.com/watch?v=WX3qOkMspjs',
+  },
+  '3|common|Angles': {
+    title: 'Angles Song: Acute, Obtuse and Right Angles',
+    description: 'An animated introduction to different types of angles and how to measure them.',
+    provider: 'NUMBEROCK',
+    url: 'https://www.youtube.com/watch?v=NVuMULQjb3o',
   },
   '3|common|Multiplication and Division': {
     title: 'Primary 3 Division Word Problem',
