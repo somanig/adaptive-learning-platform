@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getDb } from '../worker/db';
+import { hasActiveConsent } from '../worker/guardian';
 import { createWorker } from '../worker/index';
 
 vi.mock('../worker/guardian', async (importOriginal) => {
@@ -66,15 +67,55 @@ describe('Medhora Worker Firebase authentication', () => {
     expect(getDb).not.toHaveBeenCalled();
   });
 
-  it('accepts a verified Firebase ID token and records the answer under its UID', async () => {
-    const response = await worker.fetch(answerRequest({
-      Authorization: 'Bearer valid-token',
-    }), env);
+  it('accepts a verified student and grades against the server-stored question', async () => {
+    execute
+      .mockResolvedValueOnce({ rows: [{ persona: 'student' }] })
+      .mockResolvedValueOnce({ rows: [{ uid: 'firebase-user-123', curriculum_id: 'curriculum-1', question_json: JSON.stringify(question) }] })
+      .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [] });
+    const response = await worker.fetch(answerRequest({ Authorization: 'Bearer valid-token' }), env);
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ outcome: 'correct', duplicate: false });
-    expect(execute).toHaveBeenCalledTimes(2);
-    expect(execute).toHaveBeenNthCalledWith(2, expect.objectContaining({
-      args: expect.arrayContaining(['firebase-user-123']),
+    expect(hasActiveConsent).toHaveBeenCalled();
+    expect(execute).toHaveBeenCalledTimes(4);
+    expect(execute).toHaveBeenLastCalledWith(expect.objectContaining({
+      sql: expect.stringContaining('INSERT INTO practice_attempts'),
+      args: expect.arrayContaining(['firebase-user-123', 'curriculum-1']),
+    }));
+  });
+
+  it('blocks an answer after guardian consent is withdrawn without saving it', async () => {
+    vi.mocked(hasActiveConsent).mockResolvedValueOnce(false);
+    execute.mockResolvedValueOnce({ rows: [{ persona: 'student' }] });
+    const response = await worker.fetch(answerRequest({ Authorization: 'Bearer valid-token' }), env);
+    expect(response.status).toBe(403);
+    expect(await response.json()).toMatchObject({ code: 'CONSENT_REQUIRED' });
+    expect(execute).toHaveBeenCalledTimes(1);
+  });
+
+  it('rejects a non-student profile before loading the stored question', async () => {
+    execute.mockResolvedValueOnce({ rows: [{ persona: 'parent' }] });
+    const response = await worker.fetch(answerRequest({ Authorization: 'Bearer valid-token' }), env);
+    expect(response.status).toBe(403);
+    expect(execute).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not accept a browser-tampered question as the answer key', async () => {
+    execute
+      .mockResolvedValueOnce({ rows: [{ persona: 'student' }] })
+      .mockResolvedValueOnce({ rows: [{ uid: 'firebase-user-123', curriculum_id: 'curriculum-1', question_json: JSON.stringify(question) }] })
+      .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [] });
+    const request = new Request('https://medhora.test/api/practice/answer', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer valid-token' },
+      body: JSON.stringify({ attemptId: 'attempt-1', answer: '999', question: { ...question, answer: '999' }, curriculumId: 'attacker-controlled' }),
+    });
+    const response = await worker.fetch(request, env);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ outcome: 'incorrect', correctAnswer: '2' });
+    expect(execute).toHaveBeenLastCalledWith(expect.objectContaining({
+      args: expect.arrayContaining(['firebase-user-123', 'curriculum-1']),
     }));
   });
 
