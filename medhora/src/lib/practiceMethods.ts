@@ -137,7 +137,7 @@ export function presentPracticeQuestion(
     const claim = incorrectClaim(question);
     if (claim !== null) {
       learnerClaim = claim;
-      prompt = 'A learner has suggested the answer shown below. Check the claim, then enter the correct answer.';
+      prompt = `A learner says the answer to this question is shown below: ${question.text} Check the claim, then enter the correct answer.`;
     } else {
       hint = 'Check each step carefully. Look for an operation, fact or assumption that does not follow.';
     }
@@ -156,8 +156,8 @@ export function presentPracticeQuestion(
       hint = 'Think of a familiar situation where these quantities or measurements might appear. What information is important, and what are you trying to find?';
     }
   } else if (method === 'two-ways') {
-    secondStrategy = algebra
-      ? 'Balance method: think of both sides as equal. Undo the same operation on both sides to keep the equation balanced.'
+    secondStrategy = algebra && equation
+      ? `Missing-number method: ask what number plus the known amount makes ${equation.split('=')[1]?.trim()}. Work backwards using the inverse operation, then check by substitution.`
       : 'Representation method: draw or organise the information in a diagram or table, then solve using the relationships shown.';
     hint = 'After finding your answer, check it using a different representation or operation.';
   }
