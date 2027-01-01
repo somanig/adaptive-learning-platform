@@ -264,8 +264,8 @@ describe('topic video catalogue', () => {
       url: 'https://www.youtube.com/watch?v=jC1K7fM91sE',
     });
     expect(getTopicVideo(5, 'standard', 'Area of Triangle')).toMatchObject({
-      provider: 'Practicle Math',
-      url: 'https://www.youtube.com/watch?v=T68s40H-xig',
+      provider: 'YouTube',
+      url: 'https://www.youtube.com/watch?v=-mRqV6DrP_A',
     });
     expect(getTopicVideo(5, 'standard', 'Parallelogram, Rhombus and Trapezium')).toMatchObject({
       provider: 'Singapore Spontaneous Math',
