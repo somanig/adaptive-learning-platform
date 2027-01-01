@@ -91,6 +91,7 @@ export type ChildLearningSummary = {
     outcome: 'correct' | 'incorrect' | 'skipped' | string;
     createdAt: string;
   }[];
+  loginHistory: string[];
   topicWindowDays: number;
 };
 
