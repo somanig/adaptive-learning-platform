@@ -249,6 +249,15 @@ describe('guardian worker routes', () => {
     const status2 = (await statusRes2.json()) as { active: boolean };
     expect(status2.active).toBe(true);
 
+    // Record a learner workspace visit so export and deletion cover this data too.
+    const childProfile = await worker.fetch(
+      new Request('http://localhost/api/me/profile', {
+        headers: { Authorization: 'Bearer child-token' },
+      }),
+      env,
+    );
+    expect(childProfile.status).toBe(200);
+
     // 7. Guardian exports child data
     const exportRes = await worker.fetch(
       new Request('http://localhost/api/guardian/export', {
@@ -259,9 +268,10 @@ describe('guardian worker routes', () => {
       env,
     );
     expect(exportRes.status).toBe(200);
-    const exportData = (await exportRes.json()) as { status: string; profile: { uid: string } };
+    const exportData = (await exportRes.json()) as { status: string; profile: { uid: string }; loginHistory: Array<{ signed_in_at: string }> };
     expect(exportData.status).toBe('done');
     expect(exportData.profile.uid).toBe('child-1');
+    expect(exportData.loginHistory).toHaveLength(1);
 
     // 8. Guardian withdraws consent -> child blocked again, audit line kept
     const withdrawRes = await worker.fetch(
@@ -296,6 +306,8 @@ describe('guardian worker routes', () => {
 
     const remainingProfile = await db.execute({ sql: `SELECT * FROM medhora_profiles WHERE uid = 'child-1'`, args: [] });
     expect(remainingProfile.rows).toHaveLength(0);
+    const remainingLoginHistory = await db.execute({ sql: `SELECT * FROM learner_login_activity WHERE learner_id = 'child-1'`, args: [] });
+    expect(remainingLoginHistory.rows).toHaveLength(0);
 
     const auditRows = await db.execute({
       sql: `SELECT type, requested_by, learner_id, status FROM data_requests WHERE type = 'delete'`,
