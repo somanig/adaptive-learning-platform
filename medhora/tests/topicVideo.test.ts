@@ -36,6 +36,20 @@ describe('topic video catalogue', () => {
     });
   });
 
+  it('returns the matching P2 Fraction of a Whole lesson', () => {
+    expect(getTopicVideo(2, null, 'Fraction of a Whole')).toMatchObject({
+      provider: 'NUMBEROCK',
+      url: 'https://www.youtube.com/watch?v=lTce7f6KGE0',
+    });
+  });
+
+  it('returns the matching P2 3D Shapes lesson', () => {
+    expect(getTopicVideo(2, null, '3D Shapes')).toMatchObject({
+      provider: 'NUMBEROCK',
+      url: 'https://www.youtube.com/watch?v=ZnZYK83utu0',
+    });
+  });
+
   it('does not reuse Standard lessons for Foundation or unrelated topics', () => {
     expect(getTopicVideo(6, 'foundation', 'Algebra')).toBeNull();
     expect(getTopicVideo(6, 'foundation', 'Ratio')).toBeNull();
