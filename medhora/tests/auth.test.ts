@@ -169,6 +169,19 @@ describe('Medhora Worker Firebase authentication', () => {
     expect(getDb).not.toHaveBeenCalled();
   });
 
+
+  it('does not let a parent profile enter student practice through a legacy opt-in flag', async () => {
+    execute.mockResolvedValueOnce({ rows: [{
+      persona: 'parent', primary_level: 4, maths_pathway: null, practise_as_student: 1,
+    }] });
+    const response = await worker.fetch(new Request('https://medhora.test/api/practice/next?curriculumId=mathematics-4-fractions-01', {
+      headers: { Authorization: 'Bearer valid-token' },
+    }), env);
+    expect(response.status).toBe(403);
+    expect(await response.json()).toMatchObject({ error: expect.stringContaining('student profile is required') });
+    expect(execute).toHaveBeenCalledTimes(1);
+  });
+
   it('blocks practice until the signed-in account has an onboarding profile', async () => {
     const response = await worker.fetch(new Request('https://medhora.test/api/practice/next?curriculumId=mathematics-6-standard-algebra-01', {
       headers: { Authorization: 'Bearer valid-token' },
