@@ -34,7 +34,7 @@
 
 - Checks: MEDHORA `npm run verify` pass (lint with two existing `TopicVideo` warnings, typecheck, 43 test files / 293 tests, build 77 modules). Root `npm run lint` pass, `npm run question-bank:validate-drafts` pass (230 files, 8,800 questions), `npm run build` pass, `npm run test` 64 checks pass, `npx tsx --test tests/*.test.ts` 176 pass.
 - Rule exceptions: F4, `medhora/worker/index.ts` was already over 500 lines and grew by the teacher role check and effective-role query; `medhora/src/pages/PracticePage.tsx` was already over 500 lines and grew by one line when the coming-soon card became a workspace link. No new package (D3 not used).
-- Branch: `agent/openhands/task-093-teacher-role`. Not merged, not deployed.
+- Branch: `agent/openhands/task-093-teacher-role`, draft PR #354. Not merged, not deployed.
 
 ## 2027-01-02 03:40 SGT - OpenHands - TASK-090 student pathways
 
