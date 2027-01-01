@@ -50,6 +50,7 @@ function createFetchMock() {
     const url = String(input);
     if (url.includes('/api/me/profile')) return response({ profile: profileData });
     if (url.includes('/api/me/summary')) return response(summaryData);
+    if (url.includes('/api/me/curriculum')) return response({ rows: p6 });
     if (url.includes('/api/practice/next')) {
       const next = questions[nextCount % questions.length]!;
       nextCount += 1;
@@ -84,6 +85,7 @@ async function advance(ms: number) {
 async function openPractice() {
   render(<PracticePage />);
   fireEvent.click(await screen.findByRole('button', { name: 'Practice' }));
+  await flush();
   return screen.findByLabelText('Topic');
 }
 
@@ -325,9 +327,13 @@ describe('MEDHORA onboarding and topic picker', () => {
   });
 
   it('renders the eight student workspaces and honest coming-soon views', async () => {
-    const fetchMock = vi.fn()
-      .mockResolvedValueOnce(response({ profile: profileData }))
-      .mockResolvedValueOnce(response(summaryData));
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes('/api/me/profile')) return response({ profile: profileData });
+      if (url.includes('/api/me/summary')) return response(summaryData);
+      if (url.includes('/api/me/curriculum')) return response({ rows: p6 });
+      return response({});
+    });
     vi.stubGlobal('fetch', fetchMock);
     render(<PracticePage />);
     const navigation = await screen.findByRole('complementary', { name: 'Main navigation' });
