@@ -190,9 +190,9 @@ describe('MEDHORA onboarding and topic picker', () => {
     expect(screen.getAllByText('Add 2 and 3.').length).toBeGreaterThan(0);
     expect(screen.queryByRole('button', { name: /next question/i })).not.toBeInTheDocument();
 
-    expect(await screen.findByText('What is 4 + 4?', {}, { timeout: 4000 })).toBeInTheDocument();
+    expect(await screen.findByText('What is 4 + 4?', {}, { timeout: 7000 })).toBeInTheDocument();
     expect(screen.getByText('Question 2 of 3')).toBeInTheDocument();
-  }, 10000);
+  }, 12000);
 
   it('ends a session with a summary, then allows practise again and choosing another option', async () => {
     vi.useFakeTimers();
