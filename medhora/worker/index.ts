@@ -341,6 +341,7 @@ export async function getStudentSummary(db: Db, uid: string) {
       COUNT(DISTINCT COALESCE(c.topic, p.curriculum_id)) AS topics
       FROM practice_attempts p LEFT JOIN curriculum c ON c.id = p.curriculum_id WHERE p.uid = ?`, args: [uid] }),
     db.execute({ sql: `SELECT p.id AS attemptId, p.curriculum_id AS curriculumId, COALESCE(c.topic, p.curriculum_id) AS topic,
+      json_extract(p.question_json, '$.practiceMethod') AS practiceMethod,
       p.outcome AS outcome, p.created_at AS createdAt
       FROM practice_attempts p LEFT JOIN curriculum c ON c.id = p.curriculum_id
       WHERE p.uid = ? ORDER BY p.created_at DESC, p.id DESC LIMIT 10`, args: [uid] }),
@@ -378,6 +379,7 @@ export async function getStudentSummary(db: Db, uid: string) {
       curriculumId: String(row.curriculumId),
       topic: String(row.topic),
       outcome: String(row.outcome),
+      practiceMethod: row.practiceMethod === null || row.practiceMethod === undefined ? null : String(row.practiceMethod),
       createdAt: String(row.createdAt),
     })),
     accuracyByTopic: topics.rows.map((row) => {
