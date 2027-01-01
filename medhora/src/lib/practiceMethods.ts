@@ -101,11 +101,28 @@ function visualFor(question: PracticeQuestion, topic: string): VisualModel {
 
 function incorrectClaim(question: PracticeQuestion): string | null {
   if (question.format === 'multiple_choice') return question.choices?.find((choice) => choice !== question.answer) ?? null;
-  const value = Number(question.answer);
+
+  // Keep common measurement and currency units attached to the distractor.
+  // Time strings such as "10:00 am" and non-numeric answers are deliberately
+  // excluded rather than being turned into misleading numeric claims.
+  const match = question.answer.match(/^(\\s*(?:S\\$|[$£€])?\\s*)(-?\\d+(?:,\\d{3})*(?:\\.\\d+)?)(\\s*(?:cm(?:²|³)?|mm|km(?:\\/h)?|m|kg|g|L|ml|°|hours?|minutes?)?)$/i);
+  if (!match) return null;
+
+  const numericText = match[2]!.replace(/,/g, '');
+  const value = Number(numericText);
   if (!Number.isFinite(value)) return null;
-  const offset = Math.max(1, Math.abs(value) * 0.1);
-  const wrong = value + offset;
-  return Number.isInteger(value) ? String(Math.round(wrong)) : String(Number(wrong.toFixed(2)));
+
+  const decimalPlaces = numericText.includes('.') ? numericText.split('.')[1]!.length : 0;
+  const step = decimalPlaces > 0 ? 10 ** -decimalPlaces : 1;
+  const wrong = value + step;
+  const formatted = decimalPlaces > 0
+    ? wrong.toFixed(decimalPlaces)
+    : String(Math.round(wrong));
+  const withGrouping = numericText.includes(',')
+    ? Number(formatted).toLocaleString('en-US', { minimumFractionDigits: decimalPlaces, maximumFractionDigits: decimalPlaces })
+    : formatted;
+
+  return `${match[1] ?? ''}${withGrouping}${match[3] ?? ''}`;
 }
 
 function alternativeStrategy(question: PracticeQuestion): string {
