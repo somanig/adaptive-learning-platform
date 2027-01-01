@@ -2,6 +2,7 @@ import type {
   AdaptiveConfig,
   AdaptiveRecommendation,
   ObjectiveProgressRecord,
+  PracticeMethod,
 } from '../content/types/domain';
 import { chooseAdaptiveDifficulty, difficultyBandForLevel } from './calibratedDifficulty';
 import { DEFAULT_ADAPTIVE_CONFIG } from './config';
@@ -34,6 +35,12 @@ function validateAttempt(attempt: AttemptEvidence): void {
   }
   if (attempt.itemSource !== 'bank' && attempt.itemSource !== 'generated') {
     throw new Error('Unknown item source.');
+  }
+  const allowedPracticeMethods: PracticeMethod[] = [
+    'visual', 'guided', 'independent', 'error-detective', 'puzzle', 'real-world', 'two-ways', 'mastery',
+  ];
+  if (attempt.practiceMethod !== undefined && !allowedPracticeMethods.includes(attempt.practiceMethod)) {
+    throw new Error('Unknown practice method.');
   }
 }
 export type NextSessionContext = Omit<SessionContext, 'chooser'>;

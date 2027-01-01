@@ -76,6 +76,7 @@ export function makeAttempt(
     mode: overrides.mode,
     evidenceGroupId: overrides.evidenceGroupId,
     difficulty: overrides.difficulty,
+    practiceMethod: overrides.practiceMethod,
     at: overrides.at ?? '2026-01-01T00:00:00.000Z',
   };
 }

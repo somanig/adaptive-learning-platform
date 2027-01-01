@@ -31,6 +31,35 @@ test('interface: duplicate attempt does not double count', async () => {
   assert.equal(records[0]?.evidenceCount, 1);
   assert.equal(records[0]?.progress.attempts, 1);
 });
+test('interface: practice method metadata survives attempt ingestion into objective progress', async () => {
+  const { reader, engine: learning } = engine();
+  const methods = [
+    'visual', 'guided', 'independent', 'error-detective',
+    'puzzle', 'real-world', 'two-ways', 'mastery',
+  ] as const;
+  methods.forEach((practiceMethod, index) => {
+    reader.addAttempt(makeAttempt({
+      attemptId: 'method_' + index,
+      practiceMethod,
+      evidenceGroupId: 'method_group_' + index,
+      at: new Date(Date.UTC(2026, 0, index + 1)).toISOString(),
+    }));
+  });
+  const records = await learning.syncLearner('learner_a');
+  assert.equal(records.length, 1);
+  assert.deepEqual(records[0]?.progress.practiceMethodsUsed, [...methods]);
+});
+
+test('interface: invalid practice method metadata is rejected', async () => {
+  const { engine: learning } = engine();
+  const invalid = makeAttempt({ attemptId: 'bad_method' }) as unknown as Record<string, unknown>;
+  invalid.practiceMethod = 'invented-method';
+  await assert.rejects(
+    learning.processAttempt(invalid as never),
+    /Unknown practice method/,
+  );
+});
+
 test('interface: empty history gives the first objective', async () => {
   const { engine: learning } = engine();
   const recommendation = await learning.recommendNext('learner_a', 'learner_a', { grade: 'P1', pathway: 'Core' });

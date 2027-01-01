@@ -205,6 +205,30 @@ test('slp: varied independent + transfer reaches demonstrated_independently; fai
   assert.equal(afterMiss.hasHistoricalDemonstration, true);
   assert.ok(afterMiss.stateHistory.length > historyLenBefore);
 });
+test('practice method provenance is retained and deduplicated without changing mastery rules', () => {
+  const methods = [
+    'visual', 'guided', 'independent', 'error-detective',
+    'puzzle', 'real-world', 'two-ways', 'mastery',
+  ] as const;
+  let progress: ObjectiveProgressRecord | undefined;
+  methods.forEach((practiceMethod, index) => {
+    progress = step(
+      progress,
+      'p4_equiv_fractions',
+      'guided',
+      index % 2 === 0,
+      'method_group_' + index,
+      { practiceMethod },
+    );
+  });
+  assert.deepEqual(progress?.practiceMethodsUsed, [...methods]);
+  const repeated = step(progress, 'p4_equiv_fractions', 'guided', true, 'method_group_repeat', {
+    practiceMethod: 'visual',
+  });
+  assert.deepEqual(repeated.practiceMethodsUsed, [...methods]);
+  assert.equal(repeated.status, progress?.status);
+});
+
 test('slp: hint usage (including maxHintLevel=1 on p6s_alg_i1) demotes attempt from independent mastery', () => {
   const demotedByLevel = step(undefined, 'p6s_algebra_intro', 'independent', true, 'grp_alg_hint_l1', {
     maxHintLevel: 1,

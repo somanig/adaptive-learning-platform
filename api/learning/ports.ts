@@ -4,6 +4,7 @@ import type {
   LearningState,
   ObjectiveProgressRecord,
   Pathway,
+  PracticeMethod,
 } from '../content/types/domain';
 import type {
   PublicationStatus,
@@ -33,6 +34,8 @@ export interface AttemptEvidence {
   mode?: LearningMode;
   evidenceGroupId?: string;
   difficulty?: number;
+  /** Student-facing practice approach; not interchangeable with learning mode. */
+  practiceMethod?: PracticeMethod;
   at: string;
 }
 export interface MasteryRecord {

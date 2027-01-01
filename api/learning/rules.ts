@@ -48,6 +48,7 @@ export function applyAttemptToProgress(
     maxHintLevel: attempt.maxHintLevel,
     misconceptionCode: attempt.misconceptionCode,
     resolvesMisconceptionCodes: attempt.resolvesMisconceptionCodes,
+    practiceMethod: attempt.practiceMethod,
     evidenceGroupId:
       attempt.evidenceGroupId ?? `${attempt.sessionKind}:${attempt.attemptId}`,
     spacedReviewDays: config.spacedReviewDays,
