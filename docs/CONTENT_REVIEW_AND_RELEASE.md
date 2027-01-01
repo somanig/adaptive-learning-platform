@@ -56,9 +56,10 @@ A reviewer cannot release or withdraw a topic. Any new sign-off or content edit 
 All endpoints require a verified Firebase bearer token and an enabled D1 user account.
 
 - `GET /api/signoff-queue/:topicId` — reviewer queue with question text, answer, topic, dimensions, checks, content hash, review pass and current sign-off.
-- `POST /api/signoff/:topicId/:questionId` — body `{ "decision": "approved" | "rejected", "comment": "Short comment", "expectedContentHash": "optional current hash" }`. A stale content hash is refused with `409`.
+- `POST /api/signoff/:topicId/:questionId` — body `{ "decision": "approved" | "rejected", "comment": "Short comment", "expectedContentHash": "optional current hash" }`. A stale content hash is refused with `409`. The decision and its audit row are written in one transaction.
+- `POST /api/signoff-batch/:topicId` — reviewer or admin. Body `{ "comment": "Short comment" }`. Approves every question in the topic that passes all checks and is not already approved for the current content. Questions that fail a check are skipped and counted. The whole batch, including one `review_events` audit row per approved question, is written in one transaction: if any write fails, no sign-off in the batch is saved. The response is `{ "approved": number, "skipped": number }`.
 - `GET /api/release-gate/:topicId` — gate result with `canRelease` and `reasons`.
-- `GET /api/release-gates` — gate summary for all topics.
+- `GET /api/release-gates` — gate summary for all topics. Topics that already fail a cheap check show grouped blocker counts instead of one reason per question; only a topic that passes those checks gets the full per-question evaluation.
 - `POST /api/release-batch` — administrator batch release.
 - `POST /api/withdraw-batch` — administrator batch withdrawal with a reason.
 
