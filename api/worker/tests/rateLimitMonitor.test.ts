@@ -7,19 +7,19 @@ describe('api worker rate limit monitoring', () => {
   it('logs one monitoring event when a public IP limit is hit', async () => {
     const { app, monitor } = createTestApp();
     const headers = { 'CF-Connecting-IP': '203.0.113.40' };
-    for (let count = 0; count < 5; count += 1) {
-      await app.fetch(requestJson('/api/report', 'POST', null, {}, headers));
+    for (let count = 0; count < 10; count += 1) {
+      await app.fetch(requestJson('/api/auth/login', 'POST', null, {}, headers));
     }
-    const blocked = await app.fetch(requestJson('/api/report', 'POST', null, {}, headers));
+    const blocked = await app.fetch(requestJson('/api/auth/login', 'POST', null, {}, headers));
     assert.equal(blocked.status, 429);
     assert.equal(monitor.count('rate_limit.blocked'), 1);
     const event = monitor.events.find((item) => item.name === 'rate_limit.blocked');
     assert.ok(event);
     assert.equal(event.level, 'warn');
     assert.deepEqual(event.fields, {
-      bucket: 'report',
+      bucket: 'login',
       keyType: 'ip',
-      route: 'report.create',
+      route: 'auth.login',
     });
     const text = JSON.stringify(event);
     assert.equal(text.includes('203.0.113.40'), false);

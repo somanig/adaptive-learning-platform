@@ -101,6 +101,26 @@ export interface GeneratedItem {
   servedCount: number;
 }
 
+export type QuestionReportReason =
+  | 'wrong_answer'
+  | 'unclear_question'
+  | 'typo_or_broken'
+  | 'not_the_topic'
+  | 'unsafe_or_unkind';
+
+export type QuestionReportStatus = 'open' | 'closed';
+
+// A student report about a served question. It carries no learner id: the id is
+// a per-day hash so the reviewer queue cannot identify a child.
+export interface QuestionReport {
+  id: string;
+  itemId: string;
+  objectiveId: string | null;
+  reason: QuestionReportReason;
+  status: QuestionReportStatus;
+  at: string;
+}
+
 export interface NormalizedQuestionBankQuery {
   cohort?: CohortKey;
   level?: GradeLevel;
@@ -176,6 +196,10 @@ export interface ContentStore {
   getGeneratedItem(id: string): Promise<GeneratedItem | null>;
   listGeneratedItems(objectiveId?: string): Promise<GeneratedItem[]>;
   putGeneratedItem(item: GeneratedItem): Promise<void>;
+
+  putQuestionReportIfAbsent(report: QuestionReport): Promise<boolean>;
+  getQuestionReport(id: string): Promise<QuestionReport | null>;
+  listQuestionReports(): Promise<QuestionReport[]>;
 
   queryPublic(
     filter: NormalizedQuestionBankQuery,

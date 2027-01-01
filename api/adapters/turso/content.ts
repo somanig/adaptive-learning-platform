@@ -5,6 +5,7 @@ import type {
   ContentStore,
   GeneratedItem,
   ItemReview,
+  QuestionReport,
   ReviewEvent,
 } from '../../content/ports';
 import type { SqlRow } from '../sqlClient';
@@ -20,6 +21,7 @@ const RELEASE_COLUMNS =
   + 'COALESCE(s.active, 1) AS active';
 const AUDIT_COLUMNS = 'id, batch_id, action, objective_id, actor_id, at, item_count, approved_count, note, rowid AS write_seq';
 const GENERATED_COLUMNS = 'id, objective_id, generator_version, seed_params_json, flagged, served_count';
+const QUESTION_REPORT_COLUMNS = 'id, item_id, objective_id, reason, status, at';
 
 function parseJson<T>(value: string, label: string): T {
   try {
@@ -123,9 +125,21 @@ function mapGenerated(row: SqlRow): GeneratedItem {
   };
 }
 
+function mapQuestionReport(row: SqlRow): QuestionReport {
+  return {
+    id: readText(row, 'id'),
+    itemId: readText(row, 'item_id'),
+    objectiveId: readNullableText(row, 'objective_id'),
+    reason: readText(row, 'reason') as QuestionReport['reason'],
+    status: readText(row, 'status') as QuestionReport['status'],
+    at: readText(row, 'at'),
+  };
+}
+
 // Turso implementation of ContentStore over the api/content migrations:
 // items, content_review_signoffs, content_review_events, releases with
-// content_release_snapshots, content_release_audit and generated_items.
+// content_release_snapshots, content_release_audit, generated_items and
+// question_reports.
 export class TursoContentStore extends TursoQuestionBankStore implements ContentStore {
   public async getItem(id: string): Promise<ContentItem | null> {
     const result = await this.sql.query(`SELECT ${ITEM_COLUMNS} FROM items WHERE id = ?`, [id]);
@@ -335,5 +349,33 @@ export class TursoContentStore extends TursoQuestionBankStore implements Content
         item.flagged ? 1 : 0, item.servedCount,
       ],
     );
+  }
+
+  public async putQuestionReportIfAbsent(report: QuestionReport): Promise<boolean> {
+    // The hashed id is the unique key, so a second report for the same child,
+    // item and day is a no-op.
+    const result = await this.sql.execute(
+      `INSERT INTO question_reports (id, item_id, objective_id, reason, status, at)
+       VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT(id) DO NOTHING`,
+      [report.id, report.itemId, report.objectiveId, report.reason, report.status, report.at],
+    );
+    return result.rowsAffected > 0;
+  }
+
+  public async getQuestionReport(id: string): Promise<QuestionReport | null> {
+    const result = await this.sql.query(
+      `SELECT ${QUESTION_REPORT_COLUMNS} FROM question_reports WHERE id = ?`,
+      [id],
+    );
+    const row = result.rows[0];
+    return row ? mapQuestionReport(row) : null;
+  }
+
+  public async listQuestionReports(): Promise<QuestionReport[]> {
+    const result = await this.sql.query(
+      `SELECT ${QUESTION_REPORT_COLUMNS} FROM question_reports ORDER BY at DESC, id ASC LIMIT 200`,
+    );
+    return result.rows.map(mapQuestionReport);
   }
 }

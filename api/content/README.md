@@ -31,3 +31,9 @@ Run `npm run test:content` for the content-module tests. The root `test:unit` co
 Review events contain only action, actor ID, objective/item IDs, timestamps, decision metadata, content hash and review pass. They do not copy free-form reviewer comments, question text, answers, learner identifiers or learner activity. Release audit rows contain action, objective, actor, time, item count and approved count; free-form withdrawal reasons are validated but are not copied into audit details.
 
 The store exposes objective-scoped review-event and release-audit listing queries for reviewer/admin reporting. The migration `0003_content_review_release_audit.sql` adds the review-pass sign-off, metadata-only event, release snapshot and release audit tables. It is add-only and was not executed.
+
+## Question reports (TASK-036)
+
+`questionReports.ts` accepts a student report about one served item. Reasons come from a fixed list and there is no free-text field. The report id is `sha256(learnerId|itemId|UTC day)`, so one child can report the same item once per day and the queue entry carries no learner id. `listQuestionReportsForReview` returns the newest reports first, capped at 200.
+
+`migrations/0004_content_question_reports.sql` adds the add-only `question_reports` table and its status/date index. It was not executed. `MemoryContentStore` and `TursoContentStore` implement `putQuestionReportIfAbsent`, `getQuestionReport` and `listQuestionReports`.

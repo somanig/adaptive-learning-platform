@@ -63,9 +63,9 @@ in the old Worker changed. No new package. No migration. No merge or deploy.
 | `api/worker/routes/auth.ts` | added | Pending `POST /api/auth/login` with login bucket | 7 | `tests/rateLimitRoutes.test.ts`, `tests/routeSamples.test.ts` |
 | `api/worker/routes/report.ts` | added | Pending `POST /api/report` with report bucket | 7 | `tests/rateLimitRoutes.test.ts`, `tests/routeSamples.test.ts` |
 | `api/worker/routes/index.ts` | changed | Adds the auth and report route tables | 24 | all route tests |
-| `api/shared/monitoring.ts` | changed | Adds `recordRateLimitBlocked` event writer | 71 | `tests/rateLimitMonitor.test.ts`, `tests/monitoring.test.ts` |
+| `api/shared/monitoring.ts` | changed | Adds `recordRateLimitBlocked` event writer | 76 | `tests/rateLimitMonitor.test.ts`, `tests/monitoring.test.ts` |
 | `api/shared/tests/monitoring.test.ts` | changed | Covers the blocked event and its safe fields | 55 | itself |
-| `api/worker/tests/helpers.ts` | changed | Memory monitor, default rules, IP headers | 121 | shared by all worker tests |
+| `api/worker/tests/helpers.ts` | changed | Memory monitor, default rules, IP headers | 126 | shared by all worker tests |
 | `api/worker/tests/rateLimit.test.ts` | changed | 429 with no details, unknown bucket, every route has a rule | 57 | itself |
 | `api/worker/tests/rateLimitKeys.test.ts` | added | Per-user key, per-IP key, unknown IP, key separation | 72 | itself |
 | `api/worker/tests/rateLimitRoutes.test.ts` | added | Login 10/min, report 5/min, tighter than write | 66 | itself |
@@ -185,7 +185,7 @@ migration, no new package.
 |---|---|---|---:|---|
 | `api/worker/reads/webConfig.ts` | added | Parse the public Firebase web config from env | 35 | `tests/medhoraReads.test.ts` |
 | `api/worker/reads/profile.ts` | added | Map guardian learner profile to MEDHORA profile shape | 40 | `tests/medhoraReads.test.ts` |
-| `api/worker/reads/summary.ts` | added | Build MEDHORA summary from practice summary and content titles | 71 | `tests/medhoraReads.test.ts` |
+| `api/worker/reads/summary.ts` | added | Build MEDHORA summary from practice summary and content titles | 76 | `tests/medhoraReads.test.ts` |
 | `api/worker/reads/adminReads.ts` | added | Admin read port and student detail reply | 64 | `tests/medhoraReads.test.ts` |
 | `api/worker/routes/public.ts` | added | `GET /api/config`, `GET /api/subjects` | 24 | `tests/medhoraReads.test.ts` |
 | `api/worker/routes/identity.ts` | changed | Adds `GET /api/me/profile` | 29 | `tests/medhoraReads.test.ts` |
@@ -234,3 +234,25 @@ migration, no new package.
   MEDHORA Worker gave 400. The router reply is still safe.
 - No coding-rule exceptions. All new files are well under 500 lines. Test data
   uses made-up ids and sample names only. No keys in any file.
+
+## TASK-036 — report this question
+
+**Status:** Implemented on the task branch. CI gate pending for the resulting head.
+
+- `routes/report.ts` replaces the `report.create` placeholder. `POST /api/report` is student only, uses the 5/min `report` bucket, reads only `itemId`, `reason` and `objectiveId`, and rejects any other field so a child cannot send free text. A first report answers 201; a repeat for the same child, item and UTC day answers 200 with `duplicate: true`.
+- `GET /api/report` is the reviewer queue view for an administrator. It returns the newest reports first and never returns a learner id, name, email, age, answer or free text.
+- The handler is thin: it calls `submitQuestionReport` or `listQuestionReportsForReview` in `api/content` and maps `QuestionReportInputError` to a safe 400. No review rule changed.
+- `report.create` and `report.list` reply samples were added or updated. The rate-limit tests now sign in for the report route and use the login route for the public IP-limit case.
+
+| File | Change | Purpose | Lines now | Tests covering it |
+|---|---|---|---:|---|
+| `api/worker/routes/report.ts` | changed | Real create and queue routes | 65 | `api/worker/tests/questionReportRoutes.test.ts` |
+| `api/worker/tests/questionReportRoutes.test.ts` | new | Auth, once-only, duplicate, rate limit, no child data | 126 | Self |
+| `api/worker/tests/routeSamples.test.ts` | changed | Live report create/list samples | 215 | Self |
+| `api/worker/tests/samples/report.create.json` | changed | Success reply shape | 11 | Route sample test |
+| `api/worker/tests/samples/report.list.json` | new | Queue reply shape | 12 | Route sample test |
+| `api/worker/tests/rateLimitRoutes.test.ts` | changed | Signed-in report limit | 76 | Self |
+| `api/worker/tests/rateLimitMonitor.test.ts` | changed | Public IP case uses login | 68 | Self |
+| `api/worker/README.md`, `docs/RATE_LIMITS_PUBLIC_ROUTES.md` | changed | Route table and limits | — | Documentation review |
+
+**Checks:** `npm run test:worker` (98 pass), `npm run test:content` (106 pass), `npm run test:adapters` (45 pass), `npm run lint` and `npm run build:worker` on the task branch. No new dependency. No deployment or merge.

@@ -6,6 +6,7 @@ import { GuardianDashboard } from '../components/GuardianDashboard';
 import { StudentConsentGate } from '../components/StudentConsentGate';
 import TopicVideo from '../components/TopicVideo';
 import QuestionDiagramView from '../components/QuestionDiagram';
+import ReportQuestionButton from '../components/ReportQuestionButton';
 import type { QuestionDiagram } from '../../shared/questionDiagram';
 import { medhoraRequest, type StudentProgress, type StudentSummary } from '../lib/api';
 import { fetchConsentStatus, type ConsentStatus } from '../lib/guardianApi';
@@ -755,6 +756,7 @@ export default function PracticePage() {
                 )}
                 {question.diagram && <QuestionDiagramView diagram={question.diagram} />}
                 <p className="mh-question-text">{presentation?.prompt ?? question.text}</p>
+                {attemptId && <ReportQuestionButton user={user} itemId={attemptId} />}
                 {presentation?.hint && <p className="practice-method-hint"><strong>Try this:</strong> {presentation.hint}</p>}
                 {!result && mode.id === 'guided' && question.steps.length > 0 && (
                   <div className="practice-guided-steps" aria-live="polite">

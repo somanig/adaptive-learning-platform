@@ -8,7 +8,8 @@ IP (`CF-Connecting-IP`). Limits are per bucket, per key, per minute.
 |---|---|---|---|
 | `GET /api/health` | public | 300/min per IP | `ok` |
 | `POST /api/auth/login` | public, wired later | 10/min per IP (tighter) | `error`, `message` (501 until wired) |
-| `POST /api/report` | public, wired later | 5/min per IP (tighter) | `error`, `message` (501 until wired) |
+| `POST /api/report` | student | 5/min per user (tighter) | `report.id`, `report.itemId`, `report.objectiveId`, `report.reason`, `report.status`, `report.at`, `duplicate` |
+| `GET /api/report` | admin | 120/min per user | `reports[].id`, `reports[].itemId`, `reports[].objectiveId`, `reports[].reason`, `reports[].status`, `reports[].at` |
 | `GET /api/config` | public | 120/min per IP | `configured`, `firebase.apiKey`, `firebase.authDomain`, `firebase.projectId`, `firebase.appId` (or only `configured: false`) |
 | `GET /api/subjects` | public | 120/min per IP | `subjects` |
 | `GET /api/me` | any signed-in role | 120/min per user | `user.id`, `user.role` |
