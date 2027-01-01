@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { api } from './api';
+import { useSession } from './session';
 
 export interface Subject {
   slug: string;
@@ -52,11 +53,19 @@ const SUBJECT_KEY = 'medhora.subject';
 const FeaturesContext = createContext<FeaturesValue | null>(null);
 
 export function FeaturesProvider(props: { children: React.ReactNode }): JSX.Element {
+  const { user } = useSession();
+  const userId = user?.id ?? null;
   const [features, setFeatures] = useState<Features | null>(null);
   const [ready, setReady] = useState(false);
   const [subject, setSubjectState] = useState<string>(() => window.localStorage.getItem(SUBJECT_KEY) ?? 'maths');
 
   const refresh = useCallback(async (): Promise<void> => {
+    // These settings need a signed-in account, so a visitor only gets the sign-in screen.
+    if (!userId) {
+      setFeatures(null);
+      setReady(true);
+      return;
+    }
     try {
       const result = await api<Features>('/api/features');
       setFeatures(result);
@@ -65,16 +74,18 @@ export function FeaturesProvider(props: { children: React.ReactNode }): JSX.Elem
         setSubjectState(first);
         window.localStorage.setItem(SUBJECT_KEY, first);
       }
+    } catch {
+      setFeatures(null);
     } finally {
       setReady(true);
     }
-  }, [subject]);
+  }, [subject, userId]);
 
   useEffect(() => {
     void refresh();
-    // Only the first load matters here; the subject is refreshed explicitly.
+    // Reload when the account changes; the subject is refreshed explicitly.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [userId]);
 
   const setSubject = useCallback((slug: string): void => {
     setSubjectState(slug);
