@@ -119,6 +119,20 @@ describe('topic video catalogue', () => {
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=E1Pbudqfbrg',
     });
+    expect(getTopicVideo(3, null, 'Money')).toMatchObject({
+      provider: 'SAM n Philz Club',
+      url: 'https://www.youtube.com/watch?v=YUy_WqQ1ZeE',
+    });
+    const p3Measurement = getTopicVideoState(3, null, 'Length, Mass and Volume');
+    expect(p3Measurement.status).toBe('available');
+    if (p3Measurement.status === 'available') {
+      expect(p3Measurement.videos).toHaveLength(3);
+      expect(p3Measurement.videos.map((video) => video.url)).toEqual([
+        'https://www.youtube.com/watch?v=XNBLEuyLFCs',
+        'https://www.youtube.com/watch?v=575aEAg4o5M',
+        'https://www.youtube.com/watch?v=ybjo2xjEM2Q',
+      ]);
+    }
     expect(getTopicVideo(3, null, 'Area and Perimeter')).toMatchObject({
       provider: 'Maths Made Easy',
       url: 'https://www.youtube.com/watch?v=44qCJDrmjLU',
@@ -310,6 +324,6 @@ describe('topic video catalogue', () => {
       }
     }
     expect(topicCount).toBe(85);
-    expect(availableCount).toBe(55);
+    expect(availableCount).toBe(57);
   });
 });
