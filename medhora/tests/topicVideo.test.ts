@@ -73,6 +73,9 @@ describe('topic video catalogue', () => {
       provider: 'Singapore Spontaneous Math',
       url: 'https://www.youtube.com/watch?v=Z6IDJzxvrys',
     });
+    const p2Graphs = getTopicVideoState(2, null, 'Picture Graphs with Scales');
+    expect(p2Graphs.status).toBe('available');
+    if (p2Graphs.status === 'available') expect(p2Graphs.videos).toHaveLength(2);
     expect(getTopicVideo(2, null, 'Fraction of a Whole')).toMatchObject({
       provider: 'NUMBEROCK',
       url: 'https://www.youtube.com/watch?v=lTce7f6KGE0',
@@ -91,6 +94,10 @@ describe('topic video catalogue', () => {
     expect(getTopicVideo(3, null, 'Addition and Subtraction')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=WX3qOkMspjs',
+    });
+    expect(getTopicVideo(3, null, 'Bar Graphs')).toMatchObject({
+      provider: 'NUMBEROCK',
+      url: 'https://www.youtube.com/watch?v=yZJR2MzkBrU',
     });
     expect(getTopicVideo(3, null, 'Time')).toMatchObject({
       provider: 'NUMBEROCK',
@@ -303,6 +310,6 @@ describe('topic video catalogue', () => {
       }
     }
     expect(topicCount).toBe(85);
-    expect(availableCount).toBe(54);
+    expect(availableCount).toBe(55);
   });
 });
