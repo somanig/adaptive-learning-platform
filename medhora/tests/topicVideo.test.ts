@@ -104,6 +104,10 @@ describe('topic video catalogue', () => {
       provider: 'Home Campus',
       url: 'https://www.youtube.com/watch?v=BzOICjzvvJk',
     });
+    expect(getTopicVideo(6, 'standard', 'Special Quadrilaterals')).toMatchObject({
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=vgvIoZ-Up-0',
+    });
     expect(getTopicVideo(6, 'standard', 'Ratio')).toMatchObject({
       provider: 'NUMBEROCK',
       url: 'https://www.youtube.com/watch?v=zTiw-uP8q5w',
@@ -158,6 +162,6 @@ describe('topic video catalogue', () => {
       }
     }
     expect(topicCount).toBe(85);
-    expect(availableCount).toBe(21);
+    expect(availableCount).toBe(22);
   });
 });
