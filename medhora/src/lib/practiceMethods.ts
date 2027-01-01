@@ -26,79 +26,69 @@ export type PracticeMethod = {
   stepsWhen: 'wrong' | 'always';
 };
 
+export type VisualModel = {
+  kind: 'balance' | 'number-line' | 'equal-groups' | 'fraction-parts' | 'area-array' | 'ratio-bars' | 'place-value' | 'reasoning-map';
+  title: string;
+  left: string;
+  right: string;
+  explanation: string;
+};
+
 export type PracticePresentation = {
   prompt: string;
   hint: string | null;
-  visualLeft: string | null;
-  visualRight: string | null;
+  visualModel: VisualModel | null;
   learnerClaim: string | null;
   secondStrategy: string | null;
+  methodTask: string;
+  reflectionPrompt: string | null;
 };
 
 export const practiceMethods: PracticeMethod[] = [
-  {
-    id: 'visual',
-    name: 'Visual models',
-    description: 'See the relationship using a simple visual model before solving.',
-    questionCount: 3,
-    stepsWhen: 'wrong',
-  },
-  {
-    id: 'guided',
-    name: 'Guided learning',
-    description: 'Get a helpful hint, then work through the question step by step.',
-    questionCount: 3,
-    stepsWhen: 'always',
-  },
-  {
-    id: 'independent',
-    name: 'Independent practice',
-    description: 'Solve questions on your own and check your understanding.',
-    questionCount: 5,
-    stepsWhen: 'wrong',
-  },
-  {
-    id: 'error-detective',
-    name: 'Find the mistake',
-    description: 'Check a learner’s claim, spot the error and enter the correct answer.',
-    questionCount: 3,
-    stepsWhen: 'always',
-  },
-  {
-    id: 'puzzle',
-    name: 'Puzzle challenge',
-    description: 'Approach the same topic as a short reasoning challenge.',
-    questionCount: 3,
-    stepsWhen: 'wrong',
-  },
-  {
-    id: 'real-world',
-    name: 'Real-world problems',
-    description: 'Connect the topic to a practical everyday situation.',
-    questionCount: 3,
-    stepsWhen: 'always',
-  },
-  {
-    id: 'two-ways',
-    name: 'Solve it two ways',
-    description: 'Compare two strategies and understand why they both work.',
-    questionCount: 3,
-    stepsWhen: 'always',
-  },
-  {
-    id: 'mastery',
-    name: 'Mastery quiz',
-    description: 'A longer mixed challenge to check how well you can apply the topic.',
-    questionCount: 10,
-    stepsWhen: 'wrong',
-  },
+  { id: 'visual', name: 'Visual models', description: 'Build a picture of the quantities and how they relate.', questionCount: 3, stepsWhen: 'wrong' },
+  { id: 'guided', name: 'Guided learning', description: 'Use a sequence of small prompts to work through the idea.', questionCount: 3, stepsWhen: 'always' },
+  { id: 'independent', name: 'Independent practice', description: 'Try each question without hints, then review your working.', questionCount: 5, stepsWhen: 'wrong' },
+  { id: 'error-detective', name: 'Find the mistake', description: 'Evaluate a worked claim and correct the mathematical result.', questionCount: 3, stepsWhen: 'always' },
+  { id: 'puzzle', name: 'Puzzle challenge', description: 'Work backwards from a clue and explain the missing value.', questionCount: 3, stepsWhen: 'wrong' },
+  { id: 'real-world', name: 'Real-world problems', description: 'Connect the mathematics to a practical situation.', questionCount: 3, stepsWhen: 'always' },
+  { id: 'two-ways', name: 'Solve it two ways', description: 'Compare two mathematical strategies for the same question.', questionCount: 3, stepsWhen: 'always' },
+  { id: 'mastery', name: 'Mastery quiz', description: 'Complete a longer set across the selected topic and review the result.', questionCount: 10, stepsWhen: 'wrong' },
 ];
 
-function incorrectClaim(question: PracticeQuestion): string | null {
-  if (question.format === 'multiple_choice') {
-    const alternative = question.choices?.find((choice) => choice !== question.answer);
-    return alternative ?? null;
+function visualFor(question: PracticeQuestion, topic: string): VisualModel {
+  const text = question.text;
+  let match = text.match(/^Solve for x:\\s*(x\\s*[+-]\\s*\\d+\\s*=\\s*\\d+)$/i);
+  if (match) {
+    const [left, right] = match[1]!.split('=').map((part) => part.trim());
+    return { kind: 'balance', title: 'Balanced equation', left, right, explanation: 'The two sides are equal. Keep the balance by doing the same operation to both sides.' };
   }
+  match = text.match(/^What is (\\d+) \\+ (\\d+)\\?$/);
+  if (match) return { kind: 'number-line', title: 'Addition jump', left: match[1]!, right: match[2]!, explanation: 'Start at the first number, then make a forward jump by the second number.' };
+  match = text.match(/^What is (\\d+) - (\\d+)\\?$/);
+  if (match) return { kind: 'number-line', title: 'Subtraction jump', left: match[1]!, right: match[2]!, explanation: 'Start at the larger number and move backwards by the amount being subtracted.' };
+  match = text.match(/^What is (\\d+) × (\\d+)\\?$/);
+  if (match) return { kind: 'equal-groups', title: 'Equal groups', left: match[1]!, right: match[2]!, explanation: 'Think of the first number as the number of equal groups and the second as the amount in each group.' };
+  match = text.match(/^What is (\\d+)\\/(\\d+) of (\\d+)\\?$/);
+  if (match) return { kind: 'fraction-parts', title: 'Fraction of a set', left: `${match[1]} of ${match[2]} equal parts`, right: match[3]!, explanation: 'Split the whole into the denominator number of equal groups, then take the numerator number of groups.' };
+  match = text.match(/^What is (\\d+)\\/(\\d+) \\+ (\\d+)\\/(\\d+)\\?$/);
+  if (match) return { kind: 'fraction-parts', title: 'Fraction parts', left: `${match[1]}/${match[2]}`, right: `${match[3]}/${match[4]}`, explanation: 'The denominators show the size of the equal parts. Combine the matching parts, then simplify if needed.' };
+  match = text.match(/^A rectangle has length (\\d+) cm and width (\\d+) cm\\. What is its area/i);
+  if (match) return { kind: 'area-array', title: 'Rectangle array', left: `${match[1]} columns`, right: `${match[2]} rows`, explanation: 'Area counts the square units covering the inside: rows multiplied by columns.' };
+  match = text.match(/^Divide (\\d+) in the ratio (\\d+):(\\d+)\\. What is the first part\\?$/);
+  if (match) return { kind: 'ratio-bars', title: 'Ratio parts', left: `${match[2]} equal parts`, right: `${match[3]} equal parts`, explanation: 'Add the ratio parts to find the total number of equal units, then share the total.' };
+  match = text.match(/^What is (\\d+) × (10|100|1000)\\?$/);
+  if (match) return { kind: 'place-value', title: 'Place-value shift', left: match[1]!, right: `× ${match[2]}`, explanation: 'Multiplying by 10, 100 or 1,000 changes the place value of each digit.' };
+  return {
+    kind: 'reasoning-map',
+    title: `${topic} relationship map`,
+    left: 'What is given?',
+    right: 'What must be found?',
+    explanation: 'Organise the known information, label the unknown, and show how the quantities are connected before calculating.',
+  };
+}
+
+function incorrectClaim(question: PracticeQuestion): string | null {
+  if (question.format === 'multiple_choice') return question.choices?.find((choice) => choice !== question.answer) ?? null;
   const value = Number(question.answer);
   if (!Number.isFinite(value)) return null;
   const offset = Math.max(1, Math.abs(value) * 0.1);
@@ -106,61 +96,91 @@ function incorrectClaim(question: PracticeQuestion): string | null {
   return Number.isInteger(value) ? String(Math.round(wrong)) : String(Number(wrong.toFixed(2)));
 }
 
+function alternativeStrategy(question: PracticeQuestion): string {
+  const text = question.text;
+  let match = text.match(/^What is (\\d+) × (\\d+)\\?$/);
+  if (match) return `Use repeated addition: add ${match[1]} groups of ${match[2]}, then compare the total with your multiplication result.`;
+  match = text.match(/^What is (\\d+) ÷ (\\d+)\\?$/);
+  if (match) return `Use the inverse operation: find the number that multiplied by ${match[2]} gives ${match[1]}.`;
+  match = text.match(/^What is (\\d+) \\+ (\\d+)\\?$/);
+  if (match) return `Use compensation: add ${match[2]} to ${match[1]}, or make a nearby ten/hundred first and adjust.`;
+  match = text.match(/^What is (\\d+)\\/(\\d+) of (\\d+)\\?$/);
+  if (match) return `Find one equal part first by dividing ${match[3]} by ${match[2]}, then multiply that part by ${match[1]}.`;
+  if (/perimeter/i.test(text)) return 'Trace the outside boundary and add every side length. Check that each side is counted once.';
+  if (/area/i.test(text)) return 'Count square units in rows and columns, or split the shape into smaller rectangles and combine their areas.';
+  if (/average/i.test(text)) return 'Balance the values around a central amount: the mean is the equal share each value would receive.';
+  if (/ratio/i.test(text)) return 'Use a bar model: draw one equal unit for each ratio part, then scale the units to match the total.';
+  return 'Represent the same information in a different way, such as a labelled diagram, table, number sentence or inverse operation. Check that both methods preserve the same quantities.';
+}
+
 export function presentPracticeQuestion(
   question: PracticeQuestion,
   method: PracticeMethodId,
   topic: string,
 ): PracticePresentation {
-  const algebra = topic.toLowerCase() === 'algebra';
-  const equation = question.text.match(/^Solve for x:\s*(x\s*[+-]\s*\d+\s*=\s*\d+)$/i)?.[1] ?? null;
   let prompt = question.text;
   let hint: string | null = null;
-  let visualLeft: string | null = null;
-  let visualRight: string | null = null;
+  let visualModel: VisualModel | null = null;
   let learnerClaim: string | null = null;
   let secondStrategy: string | null = null;
+  let methodTask = '';
+  let reflectionPrompt: string | null = null;
 
-  if (method === 'visual') {
-    if (algebra && equation) {
-      const sides = equation.split('=');
-      visualLeft = sides[0]?.trim() ?? null;
-      visualRight = sides[1]?.trim() ?? null;
-      hint = 'Think of the equation as a balanced scale. Whatever you do to one side, do to the other side too.';
-    } else {
-      hint = 'Picture the quantities, groups or relationships in the question. A quick sketch or model may help.';
-    }
-  } else if (method === 'guided') {
-    hint = algebra
-      ? 'What operation is being applied to x? Which inverse operation would undo it?'
-      : 'First identify what the question gives you and what it asks you to find. Then choose a suitable operation.';
-  } else if (method === 'error-detective') {
-    const claim = incorrectClaim(question);
-    if (claim !== null) {
-      learnerClaim = claim;
-      prompt = `A learner says the answer to this question is shown below: ${question.text} Check the claim, then enter the correct answer.`;
-    } else {
-      hint = 'Check each step carefully. Look for an operation, fact or assumption that does not follow.';
-    }
-  } else if (method === 'puzzle') {
-    prompt = `Puzzle challenge: use the clues in this question to work out the missing value. ${question.text}`;
-    hint = 'Try working backwards from what you know. You can use a diagram, a number sentence or a table.';
-  } else if (method === 'real-world') {
-    if (algebra && equation) {
-      const match = equation.match(/^x\s*([+-])\s*(\d+)\s*=\s*(\d+)$/);
-      if (match) {
-        const operation = match[1] === '+' ? 'is increased by' : 'is reduced by';
-        prompt = `A number ${operation} ${match[2]} to make ${match[3]}. What was the original number?`;
-        hint = 'Let the unknown amount be x. Write a number sentence, then use the inverse operation.';
+  switch (method) {
+    case 'visual':
+      visualModel = visualFor(question, topic);
+      hint = visualModel.explanation;
+      methodTask = 'Use the model to explain how the quantities are connected before entering your answer.';
+      reflectionPrompt = 'Which part of the model helped you decide what to do?';
+      break;
+    case 'guided':
+      hint = question.steps[0] ?? 'Identify the information given and what the question asks you to find.';
+      methodTask = 'Guided steps: first identify the known values, next choose the operation, then calculate and check.';
+      reflectionPrompt = 'Which step made the answer clear?';
+      break;
+    case 'independent':
+      methodTask = 'Work it out independently. No hint is shown before you answer; the worked solution appears when you need to review.';
+      break;
+    case 'error-detective': {
+      const claim = incorrectClaim(question);
+      if (claim !== null) {
+        learnerClaim = claim;
+        prompt = `A learner gives the answer ${claim} to this question: ${question.text} Decide whether the claim is correct, then enter the correct answer.`;
+        methodTask = 'Detect the error: compare the claim with the question, identify the incorrect result, and correct it.';
+      } else {
+        hint = 'Check the operation, the values substituted and whether the result answers the question asked.';
+        methodTask = 'Inspect the worked steps and look for the first statement that does not follow.';
       }
-    } else {
-      hint = 'Think of a familiar situation where these quantities or measurements might appear. What information is important, and what are you trying to find?';
+      reflectionPrompt = 'What check would help you catch this mistake next time?';
+      break;
     }
-  } else if (method === 'two-ways') {
-    secondStrategy = algebra && equation
-      ? `Missing-number method: ask what number plus the known amount makes ${equation.split('=')[1]?.trim()}. Work backwards using the inverse operation, then check by substitution.`
-      : 'Representation method: draw or organise the information in a diagram or table, then solve using the relationships shown.';
-    hint = 'After finding your answer, check it using a different representation or operation.';
+    case 'puzzle':
+      prompt = `Puzzle: can you work out the missing value? ${question.text}`;
+      hint = question.steps.length > 1 ? `Clue: ${question.steps[0]}` : 'Start with the relationship between the known values and the missing value.';
+      methodTask = 'Treat the known information as clues. Work backwards or test a sensible value, then verify it.';
+      reflectionPrompt = 'Which clue was most useful?';
+      break;
+    case 'real-world':
+      methodTask = 'Name the quantities and their units. Decide which mathematical relationship represents the situation, then solve.';
+      if (/^Solve for x:/i.test(question.text)) {
+        const equation = question.text.match(/^Solve for x:\\s*x\\s*([+-])\\s*(\\d+)\\s*=\\s*(\\d+)$/i);
+        if (equation) {
+          prompt = `A number is ${equation[1] === '+' ? 'increased' : 'reduced'} by ${equation[2]} and the result is ${equation[3]}. What was the starting number?`;
+        }
+      }
+      hint = 'Draw or describe the situation, label the unknown quantity, and write a number sentence before calculating.';
+      reflectionPrompt = 'Where might this same relationship appear in everyday life?';
+      break;
+    case 'two-ways':
+      secondStrategy = alternativeStrategy(question);
+      hint = 'Solve the question once, then use the alternative strategy below to check that the result agrees.';
+      methodTask = 'Compare the two approaches. Both should preserve the same quantities and lead to the same result.';
+      reflectionPrompt = 'Which strategy felt clearer, and why?';
+      break;
+    case 'mastery':
+      methodTask = 'Apply the topic confidently without hints. After the answer, review any working and look for a method you can reuse.';
+      reflectionPrompt = 'What idea from this question could help with another question in this topic?';
+      break;
   }
-
-  return { prompt, hint, visualLeft, visualRight, learnerClaim, secondStrategy };
+  return { prompt, hint, visualModel, learnerClaim, secondStrategy, methodTask, reflectionPrompt };
 }
