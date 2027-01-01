@@ -200,6 +200,18 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     provider: 'Practicle Math',
     url: 'https://www.youtube.com/watch?v=1ApORnBAPXQ',
   },
+  '5|standard|Angles': {
+    title: 'Primary 5: Angles and Triangles',
+    description: 'Learn angles on a straight line and at a point, vertically opposite angles, and triangle angle properties.',
+    provider: 'Singapore Spontaneous Math',
+    url: 'https://www.youtube.com/watch?v=dioTFHUUOOw',
+  },
+  '5|foundation|Angles': {
+    title: 'Primary 5: Angles and Triangles',
+    description: 'Learn angles on a straight line and at a point, vertically opposite angles, and triangle angle properties.',
+    provider: 'Singapore Spontaneous Math',
+    url: 'https://www.youtube.com/watch?v=dioTFHUUOOw',
+  },
   '5|standard|Rate': {
     title: 'Primary 5 Math Question on Rate',
     description: 'A short Singapore Maths worked example showing how quantities are related in a rate problem.',
@@ -268,6 +280,12 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
       url: 'https://www.youtube.com/watch?v=wxDWyDVnp8w',
     },
   ],
+  '6|standard|Volume of Cube and Cuboid': {
+    title: 'Primary 5: Volume of Cubes and Cuboids',
+    description: 'Review the volume formula for cubes and cuboids before trying more advanced Primary 6 problems.',
+    provider: 'Home Campus',
+    url: 'https://www.youtube.com/watch?v=kWkKGYWWGqQ',
+  },
   '6|standard|Special Quadrilaterals': {
     title: 'Finding Unknown Angles in Composite Figures',
     description: 'A Primary 6 lesson using angle properties of triangles, squares, rectangles, parallelograms, rhombuses and trapeziums.',
