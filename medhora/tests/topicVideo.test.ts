@@ -160,6 +160,10 @@ describe('topic video catalogue', () => {
       provider: 'Singapore Spontaneous Math',
       url: 'https://www.youtube.com/watch?v=IdX3ZidXjuo',
     });
+    expect(getTopicVideo(4, null, 'Four Operations')).toMatchObject({
+      provider: 'NUMBEROCK',
+      url: 'https://www.youtube.com/watch?v=_Vzd16NqR_U',
+    });
     expect(getTopicVideo(4, null, 'Mixed Numbers and Improper Fractions')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=Z4wC3q2c5Kk',
@@ -195,6 +199,15 @@ describe('topic video catalogue', () => {
       provider: 'Singapore Spontaneous Math',
       url: 'https://www.youtube.com/watch?v=dioTFHUUOOw',
     });
+    const p5Percentage = getTopicVideoState(5, 'standard', 'Percentage');
+    expect(p5Percentage.status).toBe('available');
+    if (p5Percentage.status === 'available') {
+      expect(p5Percentage.videos).toHaveLength(2);
+      expect(p5Percentage.videos.map((video) => video.url)).toEqual([
+        'https://www.youtube.com/watch?v=-TpSqEcAGHE',
+        'https://www.youtube.com/watch?v=XvsVuoFWXTY',
+      ]);
+    }
     expect(getTopicVideo(5, 'standard', 'Rate')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=R-u5Kzof3hM',
@@ -270,6 +283,11 @@ describe('topic video catalogue', () => {
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=Z4wC3q2c5Kk',
     });
+    const p6FoundationPercentage = getTopicVideoState(6, 'foundation', 'Percentage');
+    expect(p6FoundationPercentage.status).toBe('available');
+    if (p6FoundationPercentage.status === 'available') {
+      expect(p6FoundationPercentage.videos).toHaveLength(2);
+    }
     expect(getTopicVideo(6, 'foundation', 'Pie Charts')).toMatchObject({
       provider: 'Nithin Academy',
       url: 'https://www.youtube.com/watch?v=oMXKo3-ieBI',
@@ -324,6 +342,6 @@ describe('topic video catalogue', () => {
       }
     }
     expect(topicCount).toBe(85);
-    expect(availableCount).toBe(57);
+    expect(availableCount).toBe(60);
   });
 });
