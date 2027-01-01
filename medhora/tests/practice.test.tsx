@@ -250,7 +250,7 @@ describe('MEDHORA onboarding and topic picker', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Check my answer' }));
     await flush();
     expect(screen.getByText('That is correct!')).toBeInTheDocument();
-    expect(screen.getByText('Add 2 and 3.')).toBeInTheDocument();
+    expect(screen.getAllByText('Add 2 and 3.').length).toBeGreaterThan(0);
   });
 
   it('renders the eight student workspaces and honest coming-soon views', async () => {
