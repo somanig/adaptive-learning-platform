@@ -9,6 +9,7 @@ The migrations are in the existing Wrangler migration folder, `cloudflare/migrat
 - `0004_guardian_children.sql` — adds the `guardian` role to `users`, creates `child_profiles` and `guardian_children`, and adds a trigger that always creates the primary guardian link.
 - `0005_guardian_consent.sql` — creates `consent_records` with the consent text version, grant timestamp, withdrawal timestamp and one active consent per child.
 - `0006_guardian_deletion.sql` — creates `deletion_requests` and `deletion_audit`.
+- `0008_learner_login_activity.sql` — stores minimal learner sign-in timestamps (no IP, device fingerprint, email or token).
 
 Apply them with the normal ordered Wrangler D1 migration process. Do not run ad hoc SQL against the live database.
 
@@ -30,9 +31,9 @@ All endpoints require a verified Firebase bearer token and an enabled guardian r
 - `GET /api/guardian/children/:childId/export` — returns one JSON download with `Content-Disposition: attachment`. The payload contains only that child's profile, guardian links, consent records, attempts and progress rows.
 - `POST /api/guardian/children/:childId/deletion-requests` — creates a deletion request and performs the deletion in one D1 batch. It deletes the child profile, guardian links, consent records, attempts, progress and the linked student account. The completed request keeps no child identifier, and `deletion_audit` keeps only actor, timestamps and deleted row counts, not the deleted content.
 
-## Minimal guardian UI
+## Parent dashboard
 
-The Cloudflare pilot page (`cloudflare/web/main.tsx`) shows a guardian panel after sign-in with guardian role. It supports linking a child, giving consent, withdrawing consent, downloading the JSON export and requesting deletion. Administrators can select `Guardian` when approving an account.
+The live MEDHORA app (`medhora/src/components/GuardianDashboard.tsx`) provides a child-specific parent workspace with tabs for progress, strengths, topics needing practice, weekly activity and sign-in history. Progress is based on saved attempts and topic-level answer evidence, not a global ability score. Topic signals state their thresholds and are not permanent labels. The parent can link a child, grant or withdraw practice and analytics consent, export the child's data, or request deletion. Analytics are hidden until active `analytics` or `all` consent is present. The Worker records a minimal sign-in timestamp when an authenticated learner profile is opened; no IP address, device fingerprint, email or token is stored. The legacy Cloudflare pilot page (`cloudflare/web/main.tsx`) retains its guardian controls.
 
 ## Tests
 
