@@ -14,6 +14,52 @@ import {
 } from './auth';
 import { evaluatePracticeGate, ensureShareCode, consentSummary, type ConsentScope } from './consent';
 import { listObjectives, listTopics, objectiveById, questionById } from './content';
+import {
+  audiencesFor,
+  buyPet,
+  calmMinutesThisWeek,
+  coinsFor,
+  calmSessionsFor,
+  createAnnouncement,
+  donationSummary,
+  donationsForAdmin,
+  isKnownSubject,
+  listAnnouncements,
+  listLessons,
+  listStories,
+  listSubjects,
+  listWorkedExamples,
+  logCalmSession,
+  petShopFor,
+  readStory,
+  recordDonation,
+} from './engage';
+import {
+  addToClass,
+  classFor,
+  createRoom,
+  friendsFor,
+  inviteFriend,
+  joinRoom,
+  leaveRoom,
+  MAX_FRIENDS,
+  postRoomMessage,
+  removeFriend,
+  respondToFriend,
+  roomDetail,
+  roomsFor,
+} from './social';
+import {
+  ADMIN_EMAILS,
+  assertAdminAssignable,
+  changeOwnRole,
+  changePasscode,
+  isTeacherUser,
+  profileFor,
+  signInAdmin,
+  signUp,
+  updateProfile,
+} from './roles';
 import { ApiError, forbidden, invalidInput, notFound, rateLimited, unauthenticated } from './errors';
 import { auditFlagRead, FLAGS, isFlagOn, listFlags, setFlag } from './flags';
 import {
@@ -25,7 +71,7 @@ import {
 } from './guardian';
 import { progressForStudent } from './learning';
 import type { Monitoring } from './monitoring';
-import { nextItem, submitAnswer, type SessionType } from './practice';
+import { isMethod, METHODS, METHOD_LABELS, nextItem, submitAnswer } from './practice';
 import { enforceLimit, type RateLimiter } from './rateLimit';
 import { REPORT_REASONS, REPORT_REASON_LABELS, reportQuestion } from './reports';
 import {
@@ -108,6 +154,15 @@ export function registerRoutes(
     }),
   );
 
+  const startSession = (res: Response, token: string): void => {
+    res.cookie(SESSION_COOKIE, token, {
+      httpOnly: true,
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 8 * 60 * 60 * 1000,
+    });
+  };
+
   app.post(
     '/api/auth/sign-in',
     handler({}, (req, res) => {
@@ -124,12 +179,47 @@ export function registerRoutes(
         monitoring.recordFailedSignIn();
         throw new ApiError(401, 'unauthenticated', 'That name or passcode did not match.');
       }
-      res.cookie(SESSION_COOKIE, result.token, {
-        httpOnly: true,
-        sameSite: 'lax',
-        path: '/',
-        maxAge: 8 * 60 * 60 * 1000,
+      startSession(res, result.token);
+      res.json({ user: result.user });
+    }),
+  );
+
+  app.post(
+    '/api/auth/sign-up',
+    handler({}, (req, res) => {
+      const body = req.body as Record<string, unknown>;
+      const created = signUp(ctx, {
+        displayName: typeof body.displayName === 'string' ? body.displayName : '',
+        username: typeof body.username === 'string' ? body.username : '',
+        passcode: typeof body.passcode === 'string' ? body.passcode : '',
+        role: typeof body.role === 'string' ? body.role : '',
+        level: typeof body.level === 'string' ? body.level : undefined,
+        email: typeof body.email === 'string' ? body.email : undefined,
       });
+      const signedIn = signIn(ctx, created.user.username, String(body.passcode));
+      if (signedIn) startSession(res, signedIn.token);
+      res.status(201).json({ user: created.user });
+    }),
+  );
+
+  // Admin sign-in: only the two school admin addresses are accepted here.
+  app.post(
+    '/api/auth/admin-sign-in',
+    handler({}, (req, res) => {
+      const body = req.body as Record<string, unknown>;
+      const email = typeof body.email === 'string' ? body.email : '';
+      const passcode = typeof body.passcode === 'string' ? body.passcode : '';
+      const ipDecision = enforceLimit(limiter, 'signIn', [`ip:${req.ip ?? 'unknown'}`], Date.now());
+      if (!ipDecision.allowed) {
+        monitoring.recordRateLimited();
+        throw rateLimited();
+      }
+      const result = signInAdmin(ctx, email, passcode);
+      if (!result) {
+        monitoring.recordFailedSignIn();
+        throw new ApiError(401, 'unauthenticated', 'That admin email or passcode did not match.');
+      }
+      startSession(res, result.token);
       res.json({ user: result.user });
     }),
   );
@@ -155,19 +245,77 @@ export function registerRoutes(
     '/api/me/profile',
     handler({ roles: ['student', 'guardian', 'reviewer', 'admin'], bucket: 'read' }, (_req, res, user) => {
       const auth = requireUser(user);
-      if (auth.role !== 'student') {
-        res.json({ profile: { displayName: auth.displayName, role: auth.role } });
-        return;
-      }
-      const studentId = studentIdForUser(ctx, auth.id);
-      const student = studentId ? loadStudent(ctx, studentId) : null;
+      res.json({ profile: profileFor(ctx, auth), adminEmails: ADMIN_EMAILS });
+    }),
+  );
+
+  app.post(
+    '/api/me/profile',
+    handler({ roles: ['student', 'guardian', 'reviewer', 'admin'], bucket: 'write' }, (req, res, user) => {
+      const auth = requireUser(user);
+      const body = req.body as Record<string, unknown>;
+      const profile = updateProfile(ctx, auth, {
+        displayName: typeof body.displayName === 'string' ? body.displayName : undefined,
+        email: typeof body.email === 'string' ? body.email : undefined,
+        level: typeof body.level === 'string' ? body.level : undefined,
+      });
+      res.json({ profile });
+    }),
+  );
+
+  app.post(
+    '/api/me/passcode',
+    handler({ roles: ['student', 'guardian', 'reviewer', 'admin'], bucket: 'write' }, (req, res, user) => {
+      const auth = requireUser(user);
+      const body = req.body as Record<string, unknown>;
+      changePasscode(
+        ctx,
+        auth,
+        typeof body.currentPasscode === 'string' ? body.currentPasscode : '',
+        typeof body.nextPasscode === 'string' ? body.nextPasscode : '',
+      );
+      res.json({ updated: true });
+    }),
+  );
+
+  // The role-lock rule: a student cannot change role, a parent and a teacher may
+  // swap, and an admin may pick anything.
+  app.post(
+    '/api/me/role',
+    handler({ roles: ['student', 'guardian', 'reviewer', 'admin'], bucket: 'write' }, (req, res, user) => {
+      const auth = requireUser(user);
+      const body = req.body as Record<string, unknown>;
+      const next = typeof body.role === 'string' ? body.role : '';
+      const result = changeOwnRole(ctx, auth, next);
+      const refreshed = resolveSession(ctx, readCookie(req, SESSION_COOKIE));
+      res.json({ ...result, user: refreshed });
+    }),
+  );
+
+  // One call for the shell: subjects, the areas that are switched on, and the
+  // updates this person should see.
+  app.get(
+    '/api/features',
+    handler({ roles: ['student', 'guardian', 'reviewer', 'admin'], bucket: 'read' }, (_req, res, user) => {
+      const auth = requireUser(user);
+      const teacher = isTeacherUser(ctx, auth.id);
       res.json({
-        profile: {
-          displayName: auth.displayName,
-          role: auth.role,
-          level: student?.level ?? null,
-          studentId: student?.id ?? null,
+        role: auth.role,
+        isTeacher: teacher,
+        subjects: listSubjects(ctx),
+        flags: {
+          tutor: isFlagOn(ctx, FLAGS.tutor),
+          chill: isFlagOn(ctx, FLAGS.chill),
+          stories: isFlagOn(ctx, FLAGS.stories),
+          petShop: isFlagOn(ctx, FLAGS.petShop),
+          studyCircle: isFlagOn(ctx, FLAGS.studyCircle),
+          lessons: isFlagOn(ctx, FLAGS.lessons),
+          donations: isFlagOn(ctx, FLAGS.donations),
+          teacherView: isFlagOn(ctx, FLAGS.teacherView),
         },
+        methods: METHODS.map((method) => ({ method, label: METHOD_LABELS[method] })),
+        updates: listAnnouncements(ctx, audiencesFor(auth.role, teacher), 10),
+        maxFriends: MAX_FRIENDS,
       });
     }),
   );
@@ -219,9 +367,16 @@ export function registerRoutes(
         gate,
         shareCode: gate.reason === 'no_link' ? ensureShareCode(ctx, student.id) : null,
         consent: consentSummary(ctx, student.id),
+        coins: coinsFor(ctx, student.id),
+        calmMinutes: calmMinutesThisWeek(ctx, student.id),
         flags: {
           practice: isFlagOn(ctx, FLAGS.studentPractice),
           tutor: isFlagOn(ctx, FLAGS.tutor),
+          chill: isFlagOn(ctx, FLAGS.chill),
+          stories: isFlagOn(ctx, FLAGS.stories),
+          petShop: isFlagOn(ctx, FLAGS.petShop),
+          studyCircle: isFlagOn(ctx, FLAGS.studyCircle),
+          lessons: isFlagOn(ctx, FLAGS.lessons),
         },
       });
     }),
@@ -239,9 +394,15 @@ export function registerRoutes(
     '/api/practice/next',
     handler({ roles: ['student'], bucket: 'answer' }, (req, res, user) => {
       const student = studentOf(user);
-      const requested = typeof req.query.session === 'string' ? req.query.session : 'practice';
-      const session: SessionType = requested === 'check' ? 'check' : 'practice';
-      res.json({ item: nextItem(ctx, student, session) });
+      const requested = typeof req.query.method === 'string' ? req.query.method : null;
+      const method = isMethod(requested)
+        ? requested
+        : req.query.session === 'check'
+          ? 'check'
+          : 'practice';
+      const subjectParam = typeof req.query.subject === 'string' ? req.query.subject : null;
+      const subject = subjectParam && isKnownSubject(ctx, subjectParam) ? subjectParam : null;
+      res.json({ item: nextItem(ctx, student, { method, subject }) });
     }),
   );
 
@@ -256,6 +417,7 @@ export function registerRoutes(
         answer: typeof body.answer === 'string' ? body.answer : '',
         sessionType: body.sessionType === 'check' ? 'check' : 'practice',
         hintsUsed: typeof body.hintsUsed === 'number' ? body.hintsUsed : 0,
+        method: isMethod(body.method) ? body.method : undefined,
       });
       res.json({ outcome });
     }),
@@ -459,6 +621,8 @@ export function registerRoutes(
       const auth = requireUser(user);
       const body = req.body as Record<string, unknown>;
       const role = typeof body.role === 'string' ? body.role : '';
+      // Admin access belongs to the two school addresses only.
+      if (role === 'admin') assertAdminAssignable(ctx, req.params.id);
       setUserRole(ctx, auth.id, req.params.id, role);
       res.json({ updated: true });
     }),
@@ -544,6 +708,273 @@ export function registerRoutes(
     '/api/admin/monitoring',
     handler({ roles: ['admin'], bucket: 'read' }, (_req, res) => {
       res.json({ metrics: monitoring.snapshot(), alerts: monitoring.alerts() });
+    }),
+  );
+
+  // ---- subjects, video lessons and worked examples ------------------------
+  app.get(
+    '/api/content/subjects',
+    handler({ roles: ['student', 'guardian', 'reviewer', 'admin'], bucket: 'read' }, (_req, res) => {
+      res.json({ subjects: listSubjects(ctx) });
+    }),
+  );
+
+  app.get(
+    '/api/lessons',
+    handler({ roles: ['student', 'guardian', 'reviewer', 'admin'], bucket: 'read', flag: FLAGS.lessons }, (req, res) => {
+      const subject = typeof req.query.subject === 'string' ? req.query.subject : null;
+      const level = typeof req.query.level === 'string' ? req.query.level : null;
+      res.json({ lessons: listLessons(ctx, subject, level) });
+    }),
+  );
+
+  app.get(
+    '/api/lessons/worked',
+    handler({ roles: ['student', 'guardian', 'reviewer', 'admin'], bucket: 'read', flag: FLAGS.lessons }, (req, res) => {
+      const subject = typeof req.query.subject === 'string' ? req.query.subject : 'maths';
+      const level = typeof req.query.level === 'string' ? req.query.level : 'P6';
+      res.json({ examples: listWorkedExamples(ctx, subject, level) });
+    }),
+  );
+
+  // ---- updates for learners, parents and teachers ------------------------
+  app.get(
+    '/api/updates',
+    handler({ roles: ['student', 'guardian', 'reviewer', 'admin'], bucket: 'read' }, (_req, res, user) => {
+      const auth = requireUser(user);
+      const teacher = isTeacherUser(ctx, auth.id);
+      res.json({ updates: listAnnouncements(ctx, audiencesFor(auth.role, teacher), 20) });
+    }),
+  );
+
+  app.post(
+    '/api/updates',
+    handler({ roles: ['guardian', 'admin'], bucket: 'write', flag: FLAGS.teacherView }, (req, res, user) => {
+      const auth = requireUser(user);
+      if (auth.role !== 'admin' && !isTeacherUser(ctx, auth.id)) throw forbidden();
+      const body = req.body as Record<string, unknown>;
+      const update = createAnnouncement(ctx, auth, {
+        title: typeof body.title === 'string' ? body.title : '',
+        body: typeof body.body === 'string' ? body.body : '',
+        audience: typeof body.audience === 'string' ? body.audience : 'all',
+        kind: typeof body.kind === 'string' ? body.kind : 'update',
+        startsAt: typeof body.startsAt === 'string' ? body.startsAt : undefined,
+        endsAt: typeof body.endsAt === 'string' ? body.endsAt : undefined,
+      });
+      res.status(201).json({ update });
+    }),
+  );
+
+  // ---- chill corner -------------------------------------------------------
+  app.post(
+    '/api/calm',
+    handler({ roles: ['student'], bucket: 'write', flag: FLAGS.chill }, (req, res, user) => {
+      const student = studentOf(user);
+      const body = req.body as Record<string, unknown>;
+      const result = logCalmSession(
+        ctx,
+        student,
+        typeof body.kind === 'string' ? body.kind : 'breathe',
+        typeof body.seconds === 'number' ? body.seconds : 60,
+      );
+      res.json({ ...result, sessions: calmSessionsFor(ctx, student.id) });
+    }),
+  );
+
+  // ---- stories ------------------------------------------------------------
+  app.get(
+    '/api/stories',
+    handler({ roles: ['student'], bucket: 'read', flag: FLAGS.stories }, (_req, res, user) => {
+      const student = studentOf(user);
+      res.json({ stories: listStories(ctx, student.id, student.level) });
+    }),
+  );
+
+  app.post(
+    '/api/stories/read',
+    handler({ roles: ['student'], bucket: 'answer', flag: FLAGS.stories }, (req, res, user) => {
+      const student = studentOf(user);
+      const body = req.body as Record<string, unknown>;
+      res.json(
+        readStory(
+          ctx,
+          student,
+          typeof body.storyId === 'string' ? body.storyId : '',
+          typeof body.answer === 'string' ? body.answer : '',
+        ),
+      );
+    }),
+  );
+
+  // ---- pet shop -----------------------------------------------------------
+  app.get(
+    '/api/pets',
+    handler({ roles: ['student'], bucket: 'read', flag: FLAGS.petShop }, (_req, res, user) => {
+      const student = studentOf(user);
+      res.json(petShopFor(ctx, student.id));
+    }),
+  );
+
+  app.post(
+    '/api/pets/buy',
+    handler({ roles: ['student'], bucket: 'write', flag: FLAGS.petShop }, (req, res, user) => {
+      const student = studentOf(user);
+      const body = req.body as Record<string, unknown>;
+      res.json(
+        buyPet(
+          ctx,
+          student,
+          typeof body.petId === 'string' ? body.petId : '',
+          typeof body.nickname === 'string' ? body.nickname : '',
+        ),
+      );
+    }),
+  );
+
+  // ---- friends and the study circle --------------------------------------
+  app.get(
+    '/api/friends',
+    handler({ roles: ['student'], bucket: 'read', flag: FLAGS.studyCircle }, (_req, res, user) => {
+      const student = studentOf(user);
+      res.json({ friends: friendsFor(ctx, student.id), max: MAX_FRIENDS });
+    }),
+  );
+
+  app.post(
+    '/api/friends/invite',
+    handler({ roles: ['student'], bucket: 'write', flag: FLAGS.studyCircle }, (req, res, user) => {
+      const student = studentOf(user);
+      const body = req.body as Record<string, unknown>;
+      const result = inviteFriend(ctx, student, typeof body.username === 'string' ? body.username : '');
+      res.json({ ...result, friends: friendsFor(ctx, student.id) });
+    }),
+  );
+
+  app.post(
+    '/api/friends/:id/respond',
+    handler({ roles: ['student'], bucket: 'write', flag: FLAGS.studyCircle }, (req, res, user) => {
+      const student = studentOf(user);
+      const body = req.body as Record<string, unknown>;
+      const result = respondToFriend(ctx, student, req.params.id, body.accept === true);
+      res.json({ ...result, friends: friendsFor(ctx, student.id) });
+    }),
+  );
+
+  app.post(
+    '/api/friends/:id/remove',
+    handler({ roles: ['student'], bucket: 'write', flag: FLAGS.studyCircle }, (req, res, user) => {
+      const student = studentOf(user);
+      const result = removeFriend(ctx, student, req.params.id);
+      res.json({ ...result, friends: friendsFor(ctx, student.id) });
+    }),
+  );
+
+  app.get(
+    '/api/circle/rooms',
+    handler({ roles: ['student'], bucket: 'read', flag: FLAGS.studyCircle }, (_req, res, user) => {
+      const student = studentOf(user);
+      res.json({ rooms: roomsFor(ctx, student) });
+    }),
+  );
+
+  app.post(
+    '/api/circle/rooms',
+    handler({ roles: ['student'], bucket: 'write', flag: FLAGS.studyCircle }, (req, res, user) => {
+      const student = studentOf(user);
+      const body = req.body as Record<string, unknown>;
+      const room = createRoom(ctx, student, {
+        name: typeof body.name === 'string' ? body.name : '',
+        subject: typeof body.subject === 'string' ? body.subject : 'maths',
+        goal: typeof body.goal === 'string' ? body.goal : '',
+      });
+      res.status(201).json({ room, rooms: roomsFor(ctx, student) });
+    }),
+  );
+
+  app.post(
+    '/api/circle/join',
+    handler({ roles: ['student'], bucket: 'write', flag: FLAGS.studyCircle }, (req, res, user) => {
+      const student = studentOf(user);
+      const body = req.body as Record<string, unknown>;
+      const room = joinRoom(ctx, student, typeof body.code === 'string' ? body.code : '');
+      res.json({ room, rooms: roomsFor(ctx, student) });
+    }),
+  );
+
+  app.get(
+    '/api/circle/rooms/:id',
+    handler({ roles: ['student'], bucket: 'read', flag: FLAGS.studyCircle }, (req, res, user) => {
+      const student = studentOf(user);
+      res.json(roomDetail(ctx, student, req.params.id));
+    }),
+  );
+
+  app.post(
+    '/api/circle/rooms/:id/messages',
+    handler({ roles: ['student'], bucket: 'write', flag: FLAGS.studyCircle }, (req, res, user) => {
+      const student = studentOf(user);
+      const body = req.body as Record<string, unknown>;
+      res.json(postRoomMessage(ctx, student, req.params.id, typeof body.body === 'string' ? body.body : ''));
+    }),
+  );
+
+  app.post(
+    '/api/circle/rooms/:id/leave',
+    handler({ roles: ['student'], bucket: 'write', flag: FLAGS.studyCircle }, (req, res, user) => {
+      const student = studentOf(user);
+      const result = leaveRoom(ctx, student, req.params.id);
+      res.json({ ...result, rooms: roomsFor(ctx, student) });
+    }),
+  );
+
+  // ---- teacher view -------------------------------------------------------
+  app.get(
+    '/api/teacher/class',
+    handler({ roles: ['guardian', 'admin'], bucket: 'read', flag: FLAGS.teacherView }, (_req, res, user) => {
+      const auth = requireUser(user);
+      if (auth.role !== 'admin' && !isTeacherUser(ctx, auth.id)) throw forbidden();
+      res.json({ members: classFor(ctx, auth.id) });
+    }),
+  );
+
+  app.post(
+    '/api/teacher/class',
+    handler({ roles: ['guardian', 'admin'], bucket: 'write', flag: FLAGS.teacherView }, (req, res, user) => {
+      const auth = requireUser(user);
+      if (auth.role !== 'admin' && !isTeacherUser(ctx, auth.id)) throw forbidden();
+      const body = req.body as Record<string, unknown>;
+      addToClass(ctx, auth.id, typeof body.code === 'string' ? body.code : '');
+      res.json({ members: classFor(ctx, auth.id) });
+    }),
+  );
+
+  // ---- donations ----------------------------------------------------------
+  app.get(
+    '/api/donations',
+    handler({ roles: ['student', 'guardian', 'reviewer', 'admin'], bucket: 'read', flag: FLAGS.donations }, (_req, res) => {
+      res.json({ summary: donationSummary(ctx) });
+    }),
+  );
+
+  app.post(
+    '/api/donations',
+    handler({ roles: ['student', 'guardian', 'reviewer', 'admin'], bucket: 'write', flag: FLAGS.donations }, (req, res) => {
+      const body = req.body as Record<string, unknown>;
+      const amount = Number(body.amountCents);
+      const result = recordDonation(ctx, {
+        name: typeof body.name === 'string' ? body.name : '',
+        email: typeof body.email === 'string' ? body.email : undefined,
+        amountCents: Number.isFinite(amount) ? amount : 0,
+        message: typeof body.message === 'string' ? body.message : undefined,
+      });
+      res.status(201).json(result);
+    }),
+  );
+
+  app.get(
+    '/api/admin/donations',
+    handler({ roles: ['admin'], bucket: 'read' }, (_req, res) => {
+      res.json(donationsForAdmin(ctx, 50));
     }),
   );
 

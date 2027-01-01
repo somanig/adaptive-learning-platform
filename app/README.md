@@ -10,6 +10,25 @@ Handover notes for the standalone MEDHORA demo build that lives in this folder.
 - Storage is SQLite through Node's built-in `node:sqlite` (`app/server/db/database.ts`). Add-only SQL migrations in `app/server/migrations/`.
 - **Synthetic demo data only.** Every account, question and answer comes from `app/server/seed.ts`. Nothing here calls a live service.
 
+## The wider app (added on top of the four areas)
+
+- **Subjects.** Maths, English and Science (`app/server/engage.ts`, seeded in `app/server/seedFeatures.ts`). The subject tab strip sits under the header on every screen; the chosen subject is kept in `localStorage` and sent with each practice request (`?subject=`). Practice, video lessons and worked examples all follow it.
+- **Practice methods.** `practise`, `check`, `flashcards`, `timed` (60-second sprint), `mixed` (any subject), `worked` (steps first) and `video` (lesson first). `session_type` still records only `practice`/`check`, so only a check can confirm mastery; the method is stored on the attempt in `attempts.method` (`app/server/practice.ts`).
+- **Video lessons.** `lessons` table, one or two per subject and level, opened in a new tab. Links are the provider's own topic page (Khan Academy unit pages) or a YouTube search for the exact topic, so no link can rot into a wrong video. They are not hard-coded video ids.
+- **Chill corner.** Three timed breaks; each completed break is logged in `calm_sessions` and earns a coin (`/api/calm`).
+- **Stories.** One short story per subject and level with one question; a correct answer earns three coins (`/api/stories`).
+- **Pet shop.** Coins come from correct answers (+2), calm breaks (+1) and story answers (+3), all in `coin_ledger`. Pets are bought from the catalogue in `pets` (`/api/pets`, `/api/pets/buy`).
+- **Friends and the study circle.** A learner invites friends by their app name, up to **five** active friendships (`MAX_FRIENDS` in `app/server/social.ts`), accepts or declines, and studies in rooms. A room has a code, members and a short message board; only the owner's accepted friends may join with the code.
+- **Teacher view.** Teacher capability lives on the account (`users.is_teacher`), not on the role, so one person can be both a parent and a teacher. A teacher adds a learner with the code from the learner's practice screen and sees practice activity only — never answers or hints (`/api/teacher/class`).
+- **Updates.** `announcements` with an audience (`all`/`students`/`parents`/`teachers`) and a kind (`update`/`upcoming`). Everyone sees the notices for their group on the home screen and on `/updates`; teachers and admins can post. An "upcoming" notice is visible as soon as it is posted; its date is the date of the event.
+- **Donations.** A demo ledger (`donations`), a public summary and a pledge form on `/donate`. **No card is charged and no money moves** — there is no payment provider in this build.
+- **Profile and the role-lock rule** (`app/server/roles.ts`, `/api/me/*`):
+  - A **student** stays a student: `/api/me/role` refuses with 403. Name, level, email and passcode can still be changed.
+  - A **parent** and a **teacher** can switch between those two as often as they like, because many people are both.
+  - An **admin** can view the app as any role, including student, and always switch back: admin accounts keep `chosen_role = 'admin'` while they are viewing as something else.
+  - A **reviewer** keeps the reviewer role; an admin can change it.
+- **Admin sign in.** `/api/auth/admin-sign-in` accepts only the two school addresses in `ADMIN_EMAILS` (`app/server/roles.ts`): `somanipoojasg@gmail.com` and `gksomani@gmail.com`. No other account can be promoted to admin — `/api/admin/users/:id/role` refuses when the target's email is not on that list. The seeded demo passcodes for those two accounts are `medhora-admin-1` and `medhora-admin-2`; change them on the **Me** screen after the first sign-in.
+
 ## Requirements
 
 - **Node 24** — the server imports `node:sqlite` (`DatabaseSync`) directly, and `app/package.json` pins `@types/node` to `^24`. (Commands below were also run on the Node 22.23.5 sandbox, where `node:sqlite` prints an `ExperimentalWarning`.)
@@ -66,18 +85,21 @@ MEDHORA app listening on http://0.0.0.0:3000
 
 ## Demo accounts
 
-All six come from `app/server/seed.ts` (`USERS` / `DEMO_PASSCODES`). Passcodes are scrypt-hashed at seed time.
+All of them come from `app/server/seed.ts` (`USERS` / `DEMO_PASSCODES`) and `app/server/seedFeatures.ts`. Passcodes are scrypt-hashed at seed time.
 
 | Username | Passcode | Role | Seeded state |
 | --- | --- | --- | --- |
 | `admin.demo` | `demo-admin-1` | admin | Admin (demo) |
+| `somanipoojasg@gmail.com` | `medhora-admin-1` | admin | School admin address; signs in on the **Admin sign in** tab |
+| `gksomani@gmail.com` | `medhora-admin-2` | admin | School admin address; signs in on the **Admin sign in** tab |
 | `reviewer.demo` | `demo-reviewer-1` | reviewer | Reviewer (demo) |
 | `guardian.demo` | `demo-guardian-1` | guardian | Guardian One (demo), no child linked yet |
-| `guardian.two` | `demo-guardian-2` | guardian | Guardian Two (demo), linked to Learner Two with practice consent granted |
+| `guardian.two` | `demo-guardian-2` | guardian | Guardian Two (demo), linked to Learner Two with practice and tutor consent granted |
+| `teacher.demo` | `demo-teacher-1` | guardian, `is_teacher = 1` | Teacher Demo (demo), Learner Two already in their class |
 | `student.demo` | `demo-student-1` | student | Learner One (demo), P6, not linked; share code `FROG-2468` |
-| `student.two` | `demo-student-2` | student | Learner Two (demo), P6, linked with practice consent |
+| `student.two` | `demo-student-2` | student | Learner Two (demo), P6, linked, friends with Learner One and in the seeded study room `STUDY-42` |
 
-The sign-in screen (`app/web/src/pages/SignIn.tsx`) shows one-click buttons for `student.demo`, `guardian.demo`, `reviewer.demo` and `admin.demo` only; the other two accounts are in the seed but not on that list.
+The sign-in screen (`app/web/src/pages/SignIn.tsx`) shows one-click buttons for `student.demo`, `student.two`, `guardian.demo`, `teacher.demo`, `reviewer.demo` and `admin.demo`; the two admin email accounts are not on that list and sign in through the **Admin sign in** tab.
 
 Other seeded state worth knowing when demoing:
 
@@ -251,7 +273,7 @@ npx tsx --test server/tests/*.test.ts   # same as: npm test
 npx tsc --noEmit                        # same as: npm run typecheck
 ```
 
-At the time of writing the suite is six files / 43 tests, all passing on Node 22.23.5:
+At the time of writing the suite is seven files / 56 tests, all passing on Node 24:
 
 | File | Top-level test | Covers |
 | --- | --- | --- |
@@ -261,6 +283,7 @@ At the time of writing the suite is six files / 43 tests, all passing on Node 22
 | `server/tests/flags-tutor.test.ts` | `the tutor needs its flag, its own consent scope and strips names` | tutor off until the flag is on, tutor consent scope, prompt stripping and logging, hint progression, student-only access, generation kill switch |
 | `server/tests/review.test.ts` | `the reviewer queue, sign-off and role boundaries` | queue paging, one sign-off per question, release refused without sign-off, generated samples, reports, role boundaries |
 | `server/tests/admin.test.ts` | `admin routes are role-guarded and every change is audited` | admin role guard, dashboard/monitoring with no learner labels, alert thresholds, flag change audited once, user list without secrets, audited role change |
+| `server/tests/features.test.ts` | `the wider app works end to end` | subjects and subject filtering, every practice method, coins and the pet shop, stories, the five-friend limit, room join refused to strangers, the role lock (student refused, parent↔teacher, admin→student→admin), admin sign-in restricted to the two addresses, update audiences, donations, the teacher class list, and the tutor's prompt stripping |
 
 `app/server/tests/helpers.ts` is the harness: one migrated and seeded app and one real HTTP listener per test file (`startServer` / `startServerWith`), in memory by default and optionally on a temp file, plus `call`, `signIn`, the `DEMO` credential table and linking/consent helpers. No test touches the working database file.
 

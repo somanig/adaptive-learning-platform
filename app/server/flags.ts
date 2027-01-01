@@ -14,6 +14,13 @@ export const FLAGS = {
   adminScreens: 'admin.screens',
   tutor: 'tutor.enabled',
   generationGlobal: 'generation.global',
+  chill: 'chill.enabled',
+  stories: 'stories.enabled',
+  petShop: 'petshop.enabled',
+  studyCircle: 'study.circle',
+  lessons: 'lessons.enabled',
+  donations: 'donations.enabled',
+  teacherView: 'teacher.view',
 } as const;
 
 export const KNOWN_FLAGS: readonly string[] = Object.values(FLAGS);

@@ -42,3 +42,17 @@ Method: every row below was checked against the code in this branch. Where a row
 - **Admin routes do not consult the `admin.screens` flag.** They check the `admin` role only; the flag is seeded on and read by no route (`app/server/routes.ts`, `app/server/flags.ts`).
 - **Page rendering is path-based before the API answers.** `app/web/src/App.tsx` → `page(path)` renders by URL for any signed-in role, so a role-mismatched page shows a loading state until the API refuses; no data is returned because every API route checks roles server-side.
 - **Not verified in this review:** a browser click-through of every page, behaviour behind a real reverse proxy (`trust proxy` is on, so `req.ip` follows `X-Forwarded-For`), and multi-instance behaviour.
+
+## Session 2 — new surfaces reviewed
+
+| Surface | What it holds | Controls |
+|---|---|---|
+| Friends and the study circle | friendship rows, room membership, short room messages | learners only; invite by app name; five-friend cap on the server; a room can only be joined with its code **and** an accepted friendship with the owner; messages are trimmed to 240 characters and never shown to grown-ups or staff |
+| Coins, pets, stories, calm breaks | per-learner ledger, owned pets, story answers, break lengths | learner-only routes, every amount computed on the server; coins have no cash value |
+| Donations | supporter name, optional email, amount, short message | visible to any signed-in user (it is a public thank-you list); amounts bounded to $1–$1000; **no card data is collected and no payment provider is connected** |
+| Updates | title, body, audience, date | audience is one of `all`/`students`/`parents`/`teachers`; each role only receives its own audiences (server-side filter, not a hidden tab); teachers and admins may post, learners may not |
+| Teacher view | class list with attempt counts and last-active date | teacher capability is on the account; learners are added only with the code the learner chose to show; **no answers, hints or tutor prompts are exposed** |
+| Profile and roles | name, optional email, level, passcode, chosen role | a student cannot change role (403); a parent may switch to teacher and back; only an admin account may view as any role, and it keeps its admin marker so it can switch back; passcode change requires the current passcode |
+| Admin sign in | the two school addresses | `ADMIN_EMAILS` allowlist checked on sign-in and again before any account is promoted to admin; every promotion is refused for an address that is not on the list |
+
+New audit actions: `account.created`, `role.self_changed`, `profile.updated`, `passcode.changed`, `friend.invited`, `friend.accepted`, `friend.declined`, `friend.removed`, `study_room.created`, `class.linked`, `pet.adopted`, `announcement.created`, `donation.recorded`. None of them carry a child's name, answer or message: the target is an opaque id, a role word or a donation reference.

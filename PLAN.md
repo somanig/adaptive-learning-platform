@@ -212,3 +212,33 @@ Status legend: `[x]` done, `[~]` partly done, `[ ]` not done.
 | 23 | done | journey.test.ts passes (9 checks) on a fresh temporary database |
 | 24 | done | Written at app/docs/SAFETY_REVIEW.md. |
 | 25 | done | Deviation recorded |
+
+## Session 2 — the wider app (students, parents, teachers)
+
+Added on top of the 25-item plan above, after the first handover.
+
+| # | Item | Status | Evidence |
+|---|---|---|---|
+| 26 | More ways to practise: practise, check, flashcards, timed sprint, mixed review, worked example, video lesson | done | `app/server/practice.ts` (`METHODS`, `nextItem`, `attempts.method`); `features.test.ts` asserts the method on the item, the flashcard answer and the subject filter; the flashcard reveal and self-check were driven in the preview |
+| 27 | Correct video links per subject and level | done | `lessons` table seeded in `app/server/seedFeatures.ts`; every link is a provider topic page (Khan Academy unit) or a YouTube search for that exact topic, opened with `rel="noopener noreferrer"`. No invented video ids. Seen on `/lessons` and on the Video lesson method |
+| 28 | Chill corner works | done | `/api/calm`, `calm_sessions`, +1 coin per break; the countdown was run in the preview (58s) |
+| 29 | Stories work | done | `/api/stories`, `/api/stories/read`, +3 coins for a correct answer; covered by `features.test.ts` |
+| 30 | Pet shop works | done | `/api/pets`, `/api/pets/buy`, coins from `coin_ledger`; buying and the "not enough coins" refusal are covered by `features.test.ts`; the shop and the disabled "Save up" state were seen in the preview |
+| 31 | Study circle works | done | `app/server/social.ts`: rooms with codes, members and a message board; friends only; stranger refused (test) |
+| 32 | AI tutor connected | done | `tutor.enabled` is seeded on, the learner has the separate tutor consent, the hint panel is on the practice screen and prompt stripping is asserted in `features.test.ts` |
+| 33 | Invite up to five friends and study together | done | `MAX_FRIENDS = 5` in `app/server/social.ts`; the 5th invite is allowed and the 6th refused (test); the duplicate-invite message was seen in the preview |
+| 34 | Donation system verified | done | `donations` ledger, `/api/donations` summary + pledge, admin totals; a pledge moves the total and a $0.10 pledge is refused (test). **Demo ledger only — no card is charged** |
+| 35 | Admin sign in for the two school addresses | done | `ADMIN_EMAILS` and `signInAdmin` in `app/server/roles.ts`, the Admin sign in tab; the right address signs in, any other is refused, and no other account can be promoted to admin (test) |
+| 36 | Updates so students, parents and teachers know what is coming | done | `announcements` with audience + kind, shown on the home screen and `/updates`; teachers and admins post; each audience sees only its own notices (test); "Fractions check on Friday" was seen as a learner in the preview |
+| 37 | Subject tab to see and switch subjects | done | `subjects` table, `/api/content/subjects`, the tab strip under the header, the choice kept in `localStorage` and sent with each practice request; switching to English changed the question in the preview (and the request carried `subject=english`) |
+| 38 | Teacher view | done | `users.is_teacher`, `/api/teacher/class`, class list with practice activity only; teacher adds a learner by code and a learner is refused (test); the screen was opened in the preview |
+| 39 | Role lock (student fixed; parent↔teacher; admin anything) | done | `changeOwnRole` in `app/server/roles.ts`; student refused 403, parent↔teacher both ways, parent cannot self-promote, admin → student → admin (test); the locked message was seen on the learner's Me screen |
+| 40 | Profile details stay editable | done | `POST /api/me/profile` and `POST /api/me/passcode`; name, email, level and passcode are editable on `/me` for every role |
+
+### What is still open after session 2
+
+- The **donation** flow has no payment provider: it records a pledge and moves no money. A real provider has to be chosen and connected before it can take a payment.
+- **Video links** point at provider topic pages and topic searches, not at fixed videos. If you want exact videos, they need to be picked and pasted in `app/server/seedFeatures.ts` (or added as a `lessons` row).
+- The **study circle** is asynchronous (members + message board). There is no live presence, voice or shared whiteboard.
+- **Coins** are a demo currency with no real reward attached.
+- The legacy root commands (`npm run lint`, `npm run question-bank:validate-drafts`, `npm run build`, `npm test`) still cannot run here because the root dependencies are not installed; the app's own `npx tsc --noEmit` and `npx tsx --test server/tests/*.test.ts` (56 tests) pass.

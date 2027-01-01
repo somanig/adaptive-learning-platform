@@ -2,12 +2,47 @@ import { answersMatch, normaliseAnswer } from './answers';
 import type { Ctx } from './audit';
 import type { StudentRow } from './auth';
 import { evaluatePracticeGate, type GateResult } from './consent';
-import { generatePracticeQuestion, pickCheckQuestion, questionById, type QuestionView } from './content';
+import {
+  generatePracticeQuestion,
+  pickCheckQuestion,
+  pickMixedQuestion,
+  questionById,
+  type QuestionView,
+} from './content';
+import { awardCoins, coinsFor } from './engage';
+import { FLAGS, isFlagOn } from './flags';
 import { ApiError, conflict, invalidInput, notFound } from './errors';
 import { newId } from './ids';
 import { peekMastery, recordMasteryForAttempt } from './learning';
 
 export type SessionType = 'practice' | 'check';
+
+/**
+ * The ways a learner can practise. `check` is the only one that can confirm
+ * mastery; the rest are different shapes of practice so a learner can pick the
+ * one that suits them today.
+ */
+export type Method = 'practice' | 'check' | 'flashcards' | 'timed' | 'mixed' | 'worked' | 'video';
+
+export const METHODS: readonly Method[] = ['practice', 'check', 'flashcards', 'timed', 'mixed', 'worked', 'video'];
+
+export const METHOD_LABELS: Record<Method, string> = {
+  practice: 'Practise',
+  check: 'Check what I know',
+  flashcards: 'Flashcards',
+  timed: 'Timed sprint',
+  mixed: 'Mixed review',
+  worked: 'Worked example',
+  video: 'Video lesson',
+};
+
+export function isMethod(value: unknown): value is Method {
+  return typeof value === 'string' && (METHODS as readonly string[]).includes(value);
+}
+
+export function sessionTypeFor(method: Method): SessionType {
+  return method === 'check' ? 'check' : 'practice';
+}
 
 export interface NextItem {
   questionId: string;
@@ -18,6 +53,15 @@ export interface NextItem {
   objectiveTitle: string;
   mode: 'generated' | 'bank';
   sessionType: SessionType;
+  method: Method;
+  subject: string | null;
+  /** Only filled for flashcards, where showing the answer is the whole point. */
+  answer: string | null;
+}
+
+export interface NextOptions {
+  method?: Method;
+  subject?: string | null;
 }
 
 export function requireGate(ctx: Ctx, student: StudentRow): GateResult {
@@ -28,25 +72,45 @@ export function requireGate(ctx: Ctx, student: StudentRow): GateResult {
   return gate;
 }
 
-export function nextItem(ctx: Ctx, student: StudentRow, sessionType: SessionType): NextItem {
-  requireGate(ctx, student);
-  if (sessionType === 'check') {
-    const question = pickCheckQuestion(ctx, student.id, student.level);
-    if (!question) {
-      throw conflict(
-        'No checked questions are ready for your level yet. Ask your grown-up to try practice instead.',
-      );
-    }
-    return toItem(question, sessionType);
+function pick(ctx: Ctx, student: StudentRow, method: Method, subject: string | null): QuestionView {
+  if (method === 'check') {
+    const checked = pickCheckQuestion(ctx, student.id, student.level, subject ?? undefined);
+    if (checked) return checked;
+    throw conflict('No checked questions are ready for this subject yet. Try practice instead.');
   }
-  const generated = generatePracticeQuestion(ctx, student.level);
-  if (!generated) {
-    throw conflict('There are no practice questions ready for your level yet.');
+  if (method === 'mixed') {
+    const mixed =
+      pickMixedQuestion(ctx, student.id, student.level) ??
+      generatePracticeQuestion(ctx, student.level)?.question ??
+      null;
+    if (mixed) return mixed;
+    throw conflict('There are no questions ready for you yet.');
   }
-  return toItem(generated.question, sessionType);
+  const generated = generatePracticeQuestion(ctx, student.level, subject ?? undefined)?.question;
+  if (generated) return generated;
+  // With new-question generation switched off nothing new is served; reviewed
+  // bank questions are still allowed when generation is on but no template fits.
+  const fromBank = isFlagOn(ctx, FLAGS.generationGlobal)
+    ? pickCheckQuestion(ctx, student.id, student.level, subject ?? undefined)
+    : null;
+  if (fromBank) return fromBank;
+  throw conflict(
+    subject
+      ? 'There are no questions ready in this subject for your level yet.'
+      : 'There are no practice questions ready for your level yet.',
+  );
 }
 
-function toItem(question: QuestionView, sessionType: SessionType): NextItem {
+export function nextItem(ctx: Ctx, student: StudentRow, options: NextOptions = {}): NextItem {
+  requireGate(ctx, student);
+  const method = options.method ?? 'practice';
+  if (!isMethod(method)) throw invalidInput('Choose one of the practice methods.');
+  const subject = options.subject ?? null;
+  const question = pick(ctx, student, method, subject);
+  return toItem(question, method, subject);
+}
+
+function toItem(question: QuestionView, method: Method, subject: string | null): NextItem {
   return {
     questionId: question.id,
     stem: question.stem,
@@ -55,7 +119,10 @@ function toItem(question: QuestionView, sessionType: SessionType): NextItem {
     objectiveId: question.objectiveId,
     objectiveTitle: question.objectiveTitle,
     mode: question.source === 'template' ? 'generated' : 'bank',
-    sessionType,
+    sessionType: sessionTypeFor(method),
+    method,
+    subject,
+    answer: method === 'flashcards' ? question.answer : null,
   };
 }
 
@@ -65,6 +132,7 @@ export interface AnswerInput {
   answer: string;
   sessionType: SessionType;
   hintsUsed: number;
+  method?: Method;
 }
 
 export interface AnswerOutcome {
@@ -72,6 +140,7 @@ export interface AnswerOutcome {
   answerShown: string | null;
   feedback: string;
   attemptsOnQuestion: number;
+  coins: number;
   mastery: {
     state: string;
     label: string;
@@ -108,6 +177,7 @@ function savedOutcome(ctx: Ctx, studentId: string, attemptId: string): AnswerOut
         ? 'Not this time. The answer is shown below — try the next one.'
         : 'Not quite yet. Try again, or ask for a hint.',
     attemptsOnQuestion: tries,
+    coins: coinsFor(ctx, studentId),
     mastery,
   };
 }
@@ -123,7 +193,8 @@ function currentMastery(
 
 /**
  * Checks the answer on the server, saves the attempt exactly once, and moves
- * mastery through the learning engine rules.
+ * mastery through the learning engine rules. Coins are earned for correct
+ * answers whichever method was used.
  */
 export function submitAnswer(ctx: Ctx, student: StudentRow, input: AnswerInput): AnswerOutcome {
   requireGate(ctx, student);
@@ -132,6 +203,7 @@ export function submitAnswer(ctx: Ctx, student: StudentRow, input: AnswerInput):
   if (input.sessionType !== 'practice' && input.sessionType !== 'check') {
     throw invalidInput('Unknown session.');
   }
+  const method: Method = isMethod(input.method) ? input.method : 'practice';
 
   const duplicate = savedOutcome(ctx, student.id, input.attemptId);
   if (duplicate) return duplicate;
@@ -152,8 +224,8 @@ export function submitAnswer(ctx: Ctx, student: StudentRow, input: AnswerInput):
   const difficulty = question.params?.difficulty ?? 2;
 
   ctx.db.run(
-    `INSERT INTO attempts (id, attempt_id, student_id, question_id, objective_id, given_answer, correct, at, session_type, mode, hints_used, difficulty)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO attempts (id, attempt_id, student_id, question_id, objective_id, given_answer, correct, at, session_type, mode, hints_used, difficulty, method)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       newId('att'),
       input.attemptId,
@@ -167,6 +239,7 @@ export function submitAnswer(ctx: Ctx, student: StudentRow, input: AnswerInput):
       question.source === 'template' ? 'generated' : 'bank',
       hintsUsed,
       difficulty,
+      method,
     ],
   );
   ctx.db.run('UPDATE questions SET served_count = served_count + 1 WHERE id = ?', [question.id]);
@@ -184,6 +257,7 @@ export function submitAnswer(ctx: Ctx, student: StudentRow, input: AnswerInput):
     difficulty,
     at,
   });
+  if (correct) awardCoins(ctx, student.id, 2, `${METHOD_LABELS[method]} answer`);
 
   const tries = attemptsOnQuestion(ctx, student.id, question.id);
   const showAnswer = !correct && tries >= 2;
@@ -196,6 +270,7 @@ export function submitAnswer(ctx: Ctx, student: StudentRow, input: AnswerInput):
         ? 'Not this time. The answer is shown below — try the next one.'
         : 'Not quite yet. Try again, or ask for a hint.',
     attemptsOnQuestion: tries,
+    coins: coinsFor(ctx, student.id),
     mastery: {
       state: mastery.state,
       label: mastery.label,

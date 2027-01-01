@@ -7,6 +7,7 @@ import { backupDatabaseFile } from './db/backup';
 import { openDatabase } from './db/database';
 import { applyMigrations } from './db/migrations';
 import { seedDemoData } from './seed';
+import { seedFeatureData } from './seedFeatures';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const appRoot = path.resolve(here, '..');
@@ -24,6 +25,8 @@ if (migration.applied.length > 0) {
 const { app, ctx } = createApp({ db });
 const seeded = seedDemoData(ctx);
 if (seeded.seeded) console.log('demo data seeded (synthetic only)');
+const featureSeed = seedFeatureData(ctx);
+if (featureSeed.seeded) console.log('demo feature data seeded (synthetic only)');
 
 const server = http.createServer(app);
 

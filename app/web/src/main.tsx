@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { FeaturesProvider } from './features';
 import { SessionProvider } from './session';
 import './styles.css';
 
@@ -10,7 +11,9 @@ if (!container) throw new Error('Root element is missing.');
 createRoot(container).render(
   <StrictMode>
     <SessionProvider>
-      <App />
+      <FeaturesProvider>
+        <App />
+      </FeaturesProvider>
     </SessionProvider>
   </StrictMode>,
 );

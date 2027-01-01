@@ -171,13 +171,14 @@ interface ApprovedTemplate {
   objectiveId: string;
 }
 
-function approvedTemplatesForLevel(ctx: Ctx, level: string): ApprovedTemplate[] {
+function approvedTemplatesForLevel(ctx: Ctx, level: string, subject?: string): ApprovedTemplate[] {
   const rows = ctx.db.all(
     `SELECT t.name, t.objective_id FROM templates t
        JOIN objectives o ON o.id = t.objective_id
-      WHERE t.status = 'approved' AND o.level = ?
+       JOIN topics tp ON tp.id = o.topic_id
+      WHERE t.status = 'approved' AND o.level = ? AND (? IS NULL OR tp.subject = ?)
       ORDER BY t.name`,
-    [level],
+    [level, subject ?? null, subject ?? null],
   );
   const result: ApprovedTemplate[] = [];
   for (const row of rows) {
@@ -210,8 +211,9 @@ export interface GeneratedQuestion {
 export function generatePracticeQuestion(
   ctx: Ctx,
   level: string,
+  subject?: string,
 ): GeneratedQuestion | null {
-  const candidates = approvedTemplatesForLevel(ctx, level);
+  const candidates = approvedTemplatesForLevel(ctx, level, subject);
   if (candidates.length === 0) return null;
   const chosen = candidates[Math.floor(Math.random() * candidates.length)] as ApprovedTemplate;
   const seed = Math.floor(Math.random() * 2 ** 31);
@@ -245,8 +247,29 @@ export function generatePracticeQuestion(
 }
 
 /** Checks use released bank questions only, least-attempted first. */
-export function pickCheckQuestion(ctx: Ctx, studentId: string, level: string): QuestionView | null {
+export function pickCheckQuestion(
+  ctx: Ctx,
+  studentId: string,
+  level: string,
+  subject?: string,
+): QuestionView | null {
   const rows = ctx.db.all(
+    `${QUESTION_SELECT}
+      WHERE q.level = ? AND q.status = 'released' AND q.source = 'bank'
+        AND (? IS NULL OR q.topic_id IN (SELECT id FROM topics WHERE subject = ?))
+      ORDER BY (
+        SELECT COUNT(*) FROM attempts a WHERE a.question_id = q.id AND a.student_id = ?
+      ) ASC, q.created_at ASC
+      LIMIT 1`,
+    [level, subject ?? null, subject ?? null, studentId],
+  );
+  const row = rows[0];
+  return row ? toQuestionView(row as Record<string, unknown>) : null;
+}
+
+/** Any released question at this level, used for mixed review across subjects. */
+export function pickMixedQuestion(ctx: Ctx, studentId: string, level: string): QuestionView | null {
+  const row = ctx.db.get(
     `${QUESTION_SELECT}
       WHERE q.level = ? AND q.status = 'released' AND q.source = 'bank'
       ORDER BY (
@@ -255,8 +278,16 @@ export function pickCheckQuestion(ctx: Ctx, studentId: string, level: string): Q
       LIMIT 1`,
     [level, studentId],
   );
-  const row = rows[0];
   return row ? toQuestionView(row as Record<string, unknown>) : null;
+}
+
+/** Subject of the topic an objective belongs to, for the subject tab. */
+export function subjectOfObjective(ctx: Ctx, objectiveId: string): string | null {
+  const row = ctx.db.get(
+    'SELECT t.subject FROM objectives o JOIN topics t ON t.id = o.topic_id WHERE o.id = ?',
+    [objectiveId],
+  );
+  return row ? String(row.subject) : null;
 }
 
 export function countQuestionsByStatus(ctx: Ctx): Record<string, number> {
