@@ -26,6 +26,7 @@ export type GuardianExportResult = {
   attempts: Record<string, unknown>[];
   links: Record<string, unknown>[];
   consents: Record<string, unknown>[];
+  loginHistory: Record<string, unknown>[];
 };
 
 export function fetchConsentStatus(user: User): Promise<ConsentStatus> {
@@ -67,4 +68,37 @@ export function deleteChildData(user: User, learnerId: string): Promise<{ reques
     method: 'POST',
     body: JSON.stringify({ learnerId }),
   });
+}
+
+export type ChildLearningSummary = {
+  attempts: number;
+  correct: number;
+  incorrect: number;
+  topicsPractised: number;
+  lastActive: string | null;
+  activityDaysLast7: number;
+  activityByDay: { day: string; attempts: number }[];
+  topicBreakdown: {
+    topic: string;
+    attempts: number;
+    correct: number;
+    incorrect: number;
+    accuracy: number | null;
+    lastAttemptAt: string;
+  }[];
+  recentActivity: {
+    attemptId: string;
+    topic: string;
+    outcome: 'correct' | 'incorrect' | 'skipped' | string;
+    createdAt: string;
+  }[];
+  loginHistory: string[];
+  topicWindowDays: number;
+};
+
+export function fetchChildLearningSummary(user: User, learnerId: string): Promise<ChildLearningSummary> {
+  return medhoraRequest<ChildLearningSummary>(
+    user,
+    `/api/guardian/children/${encodeURIComponent(learnerId)}/summary`,
+  );
 }

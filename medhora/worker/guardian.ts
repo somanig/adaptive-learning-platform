@@ -239,6 +239,10 @@ async function handleExportData(db: Client, guardianUid: string, request: Reques
     sql: 'SELECT id, scope, version, granted_at, withdrawn_at FROM consents WHERE learner_id = ? AND guardian_user_id = ?',
     args: [learnerId, guardianUid],
   });
+  const loginHistoryRes = await db.execute({
+    sql: 'SELECT signed_in_at FROM learner_login_activity WHERE learner_id = ? ORDER BY signed_in_at DESC',
+    args: [learnerId],
+  });
   await db.execute({
     sql: `UPDATE data_requests SET status = 'done', completed_at = datetime('now') WHERE id = ?`,
     args: [requestId],
@@ -251,6 +255,7 @@ async function handleExportData(db: Client, guardianUid: string, request: Reques
     attempts: attemptsRes.rows,
     links: linksRes.rows,
     consents: consentsRes.rows,
+    loginHistory: loginHistoryRes.rows,
   });
 }
 
@@ -274,6 +279,7 @@ async function handleDeleteData(db: Client, guardianUid: string, request: Reques
     args: [requestId, guardianUid],
   });
   await db.execute({ sql: 'DELETE FROM practice_attempts WHERE uid = ?', args: [learnerId] });
+  await db.execute({ sql: 'DELETE FROM learner_login_activity WHERE learner_id = ?', args: [learnerId] });
   await db.execute({ sql: 'DELETE FROM medhora_profiles WHERE uid = ?', args: [learnerId] });
   await db.execute({ sql: 'DELETE FROM student_profiles WHERE uid = ?', args: [learnerId] });
   await db.execute({ sql: 'DELETE FROM account_profiles WHERE uid = ?', args: [learnerId] });
@@ -285,6 +291,124 @@ async function handleDeleteData(db: Client, guardianUid: string, request: Reques
     args: [requestId],
   });
   return jsonResponse({ requestId, status: 'done', deleted: true });
+}
+
+
+function summaryNumber(value: unknown): number {
+  const parsed = Number(value ?? 0);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+async function handleChildLearningSummary(
+  db: Client,
+  guardianUid: string,
+  learnerId: string,
+): Promise<Response> {
+  if (!(await verifyActiveLink(db, guardianUid, learnerId))) {
+    return jsonResponse({ error: 'No active guardian link for this child.' }, 403);
+  }
+
+  const analyticsConsent = await db.execute({
+    sql: `SELECT 1 FROM consents
+          WHERE learner_id = ? AND guardian_user_id = ?
+            AND withdrawn_at IS NULL AND scope IN ('analytics', 'all')
+          LIMIT 1`,
+    args: [learnerId, guardianUid],
+  });
+  if (!analyticsConsent.rows.length) {
+    return jsonResponse({
+      error: 'Learning insights require active analytics consent from the guardian.',
+      code: 'ANALYTICS_CONSENT_REQUIRED',
+    }, 403);
+  }
+
+  const [counts, topics, recent, activity, logins] = await Promise.all([
+    db.execute({
+      sql: `SELECT COUNT(*) AS attempts,
+        SUM(CASE WHEN p.outcome = 'correct' THEN 1 ELSE 0 END) AS correct,
+        SUM(CASE WHEN p.outcome = 'incorrect' THEN 1 ELSE 0 END) AS incorrect,
+        COUNT(DISTINCT COALESCE(c.topic, p.curriculum_id)) AS topics_practised,
+        MAX(p.created_at) AS last_active
+        FROM practice_attempts p
+        LEFT JOIN curriculum c ON c.id = p.curriculum_id
+        WHERE p.uid = ?`,
+      args: [learnerId],
+    }),
+    db.execute({
+      sql: `SELECT COALESCE(c.topic, p.curriculum_id) AS topic,
+        COUNT(*) AS attempts,
+        SUM(CASE WHEN p.outcome = 'correct' THEN 1 ELSE 0 END) AS correct,
+        SUM(CASE WHEN p.outcome = 'incorrect' THEN 1 ELSE 0 END) AS incorrect,
+        MAX(p.created_at) AS last_attempt_at
+        FROM practice_attempts p
+        LEFT JOIN curriculum c ON c.id = p.curriculum_id
+        WHERE p.uid = ? AND p.outcome IN ('correct', 'incorrect')
+          AND date(p.created_at) >= date('now', '-29 days')
+        GROUP BY COALESCE(c.topic, p.curriculum_id)
+        ORDER BY last_attempt_at DESC, topic
+        LIMIT 50`,
+      args: [learnerId],
+    }),
+    db.execute({
+      sql: `SELECT p.id AS attempt_id,
+        COALESCE(c.topic, p.curriculum_id) AS topic,
+        p.outcome, p.created_at
+        FROM practice_attempts p
+        LEFT JOIN curriculum c ON c.id = p.curriculum_id
+        WHERE p.uid = ?
+        ORDER BY p.created_at DESC, p.id DESC LIMIT 8`,
+      args: [learnerId],
+    }),
+    db.execute({
+      sql: `SELECT date(created_at) AS day, COUNT(*) AS attempts
+        FROM practice_attempts
+        WHERE uid = ? AND date(created_at) >= date('now', '-6 days')
+        GROUP BY date(created_at) ORDER BY day`,
+      args: [learnerId],
+    }),
+    db.execute({
+      sql: `SELECT signed_in_at FROM learner_login_activity
+        WHERE learner_id = ? ORDER BY signed_in_at DESC LIMIT 10`,
+      args: [learnerId],
+    }),
+  ]);
+
+  const count = (counts.rows[0] ?? {}) as Record<string, unknown>;
+  const topicBreakdown = topics.rows.map((row) => {
+    const correct = summaryNumber(row.correct);
+    const incorrect = summaryNumber(row.incorrect);
+    const scored = correct + incorrect;
+    return {
+      topic: String(row.topic),
+      attempts: summaryNumber(row.attempts),
+      correct,
+      incorrect,
+      accuracy: scored ? Math.round((correct / scored) * 100) : null,
+      lastAttemptAt: String(row.last_attempt_at),
+    };
+  });
+
+  return jsonResponse({
+    attempts: summaryNumber(count.attempts),
+    correct: summaryNumber(count.correct),
+    incorrect: summaryNumber(count.incorrect),
+    topicsPractised: summaryNumber(count.topics_practised),
+    lastActive: count.last_active === null || count.last_active === undefined ? null : String(count.last_active),
+    activityDaysLast7: activity.rows.length,
+    activityByDay: activity.rows.map((row) => ({
+      day: String(row.day),
+      attempts: summaryNumber(row.attempts),
+    })),
+    topicBreakdown,
+    recentActivity: recent.rows.map((row) => ({
+      attemptId: String(row.attempt_id),
+      topic: String(row.topic),
+      outcome: String(row.outcome),
+      createdAt: String(row.created_at),
+    })),
+    loginHistory: logins.rows.map((row) => String(row.signed_in_at)),
+    topicWindowDays: 30,
+  });
 }
 
 export async function handleGuardianRoute(
@@ -307,6 +431,17 @@ export async function handleGuardianRoute(
   }
   if (url.pathname === '/api/guardian/children' && request.method === 'GET') {
     return handleListChildren(db, uid);
+  }
+  const childSummaryMatch = url.pathname.match(/^\/api\/guardian\/children\/([^/]+)\/summary$/);
+  if (childSummaryMatch && request.method === 'GET') {
+    let learnerId: string;
+    try {
+      learnerId = decodeURIComponent(childSummaryMatch[1]!);
+    } catch {
+      return jsonResponse({ error: 'Invalid child ID.' }, 400);
+    }
+    if (!learnerId || learnerId.length > 128) return jsonResponse({ error: 'Invalid child ID.' }, 400);
+    return handleChildLearningSummary(db, uid, learnerId);
   }
   if (url.pathname === '/api/guardian/consent' && request.method === 'POST') {
     return handleConsentUpdate(db, uid, request);

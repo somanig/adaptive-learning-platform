@@ -89,8 +89,8 @@ describe('MEDHORA learning summaries and administrator access', () => {
     });
   });
 
-  it('does not expose a summary to an account without a student-practice profile', async () => {
-    execute.mockResolvedValueOnce({ rows: [{ persona: 'parent', practise_as_student: 0 }] });
+  it('does not expose a student summary to a parent even with a legacy student-practice flag', async () => {
+    execute.mockResolvedValueOnce({ rows: [{ persona: 'parent', practise_as_student: 1 }] });
     const response = await worker.fetch(request('/api/me/summary'), env);
     expect(response.status).toBe(403);
     expect(execute).toHaveBeenCalledTimes(1);

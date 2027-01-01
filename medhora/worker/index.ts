@@ -127,6 +127,12 @@ async function handleProfile(uid: string, request: Request, env: Env): Promise<R
         sql: 'SELECT persona, full_name, age, primary_level, maths_pathway, practise_as_student FROM medhora_profiles WHERE uid = ?',
         args: [uid],
       });
+      if (result.rows.length) {
+        await db.execute({
+          sql: 'INSERT INTO learner_login_activity (id, learner_id) VALUES (?, ?)',
+          args: [crypto.randomUUID(), uid],
+        });
+      }
       return jsonResponse({ profile: result.rows.length ? profileFromRow(result.rows[0] as Record<string, unknown>) : null });
     } finally {
       db.close();
@@ -190,6 +196,10 @@ async function handleProfile(uid: string, request: Request, env: Env): Promise<R
               updated_at = datetime('now')`,
       args: [uid, profile.persona, profile.fullName, profile.age, profile.primaryLevel, profile.mathsPathway, profile.practiseAsStudent ? 1 : 0],
     });
+    await db.execute({
+      sql: 'INSERT INTO learner_login_activity (id, learner_id) VALUES (?, ?)',
+      args: [crypto.randomUUID(), uid],
+    });
     return jsonResponse({ profile });
   } finally {
     db.close();
@@ -206,13 +216,13 @@ async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
   if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
   try {
     const profileResult = await db.execute({
-      sql: 'SELECT persona, primary_level, maths_pathway, practise_as_student FROM medhora_profiles WHERE uid = ?',
+      sql: 'SELECT persona, primary_level, maths_pathway FROM medhora_profiles WHERE uid = ?',
       args: [uid],
     });
     if (!profileResult.rows.length) return jsonResponse({ error: 'Complete your MEDHORA profile before practising.' }, 409);
     const profile = profileResult.rows[0]!;
-    if (String(profile.persona) !== 'student' && Number(profile.practise_as_student) !== 1) {
-      return jsonResponse({ error: 'Choose student practice in your profile to continue.' }, 403);
+    if (String(profile.persona) !== 'student') {
+      return jsonResponse({ error: 'A student profile is required to start practice.' }, 403);
     }
     if (String(profile.persona) === 'student' && !(await hasActiveConsent(db, uid))) {
       return jsonResponse({ error: 'Guardian consent is required before practising.', code: 'CONSENT_REQUIRED' }, 403);
@@ -504,10 +514,10 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
         try {
           if (isSummary) {
-            const profile = await db.execute({ sql: 'SELECT persona, practise_as_student FROM medhora_profiles WHERE uid = ?', args: [uid] });
+            const profile = await db.execute({ sql: 'SELECT persona FROM medhora_profiles WHERE uid = ?', args: [uid] });
             const row = profile.rows[0];
-            if (!row || (String(row.persona) !== 'student' && numberValue(row.practise_as_student) !== 1)) {
-              return jsonResponse({ error: 'A student practice profile is required to view this summary.' }, 403);
+            if (!row || String(row.persona) !== 'student') {
+              return jsonResponse({ error: 'A student profile is required to view this summary.' }, 403);
             }
             return jsonResponse(await getStudentSummary(db, uid));
           }

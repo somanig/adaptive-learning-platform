@@ -26,10 +26,13 @@ function makeEnv(dbUrl: string): Env {
 async function applyMigrations(db: Client) {
   const files = [
     '0001_users_and_profiles.sql',
+    '0002_subjects.sql',
+    '0003_curriculum.sql',
     '0004_practice.sql',
     '0005_medhora_profiles.sql',
     '0006_guardian.sql',
     '0007_practice_questions.sql',
+    '0008_learner_login_activity.sql',
   ];
   for (const file of files) {
     const sql = readFileSync(join(process.cwd(), 'migrations', file), 'utf8');
@@ -88,6 +91,108 @@ describe('guardian worker routes', () => {
       makeEnv(dbUrl),
     );
     expect(res.status).toBe(403);
+  });
+
+
+  it('returns consent-scoped learning evidence only to the linked guardian', async () => {
+    await db.execute({
+      sql: `INSERT INTO guardian_links (id, guardian_user_id, learner_id, status)
+            VALUES ('link-child-1', 'guardian-1', 'child-1', 'active')`,
+      args: [],
+    });
+    await db.execute({
+      sql: `INSERT INTO consents (id, learner_id, guardian_user_id, scope, version)
+            VALUES ('analytics-consent-1', 'child-1', 'guardian-1', 'analytics', 'v1')`,
+      args: [],
+    });
+    await db.execute({
+      sql: `INSERT INTO curriculum
+            (id, subject, level, pathway, content_strand, sub_strand, topic, objective_text)
+            VALUES ('p4-fractions', 'mathematics', 4, 'common', 'Number', 'Fractions', 'Fractions', 'Compare fractions')`,
+      args: [],
+    });
+    await db.execute({
+      sql: `INSERT INTO curriculum
+            (id, subject, level, pathway, content_strand, sub_strand, topic, objective_text)
+            VALUES ('p4-fractions-equivalent', 'mathematics', 4, 'common', 'Number', 'Fractions', 'Fractions', 'Find equivalent fractions')`,
+      args: [],
+    });
+    await db.execute({
+      sql: `INSERT INTO practice_attempts
+            (id, uid, curriculum_id, question_json, difficulty, answer_text, outcome, created_at)
+            VALUES
+            ('attempt-1', 'child-1', 'p4-fractions', '{}', '1', '3/4', 'correct', datetime('now', '-1 day')),
+            ('attempt-2', 'child-1', 'p4-fractions', '{}', '1', '2/4', 'incorrect', datetime('now', '-1 day')),
+            ('attempt-3', 'child-1', 'p4-fractions', '{}', '1', '1/4', 'incorrect', datetime('now')),
+            ('attempt-4', 'child-1', 'p4-fractions-equivalent', '{}', '1', '2/3', 'correct', datetime('now'))`,
+      args: [],
+    });
+
+    for (let visit = 0; visit < 2; visit += 1) {
+      const profileResponse = await worker.fetch(
+        new Request('http://localhost/api/me/profile', {
+          headers: { Authorization: 'Bearer child-token' },
+        }),
+        makeEnv(dbUrl),
+      );
+      expect(profileResponse.status).toBe(200);
+    }
+
+    const response = await worker.fetch(
+      new Request('http://localhost/api/guardian/children/child-1/summary', {
+        headers: { Authorization: 'Bearer guardian-token' },
+      }),
+      makeEnv(dbUrl),
+    );
+    expect(response.status).toBe(200);
+    const summary = await response.json() as {
+      attempts: number;
+      topicsPractised: number;
+      correct: number;
+      incorrect: number;
+      activityDaysLast7: number;
+      topicBreakdown: Array<{ topic: string; attempts: number; accuracy: number }>;
+      recentActivity: Array<{ topic: string; outcome: string }>;
+      loginHistory: string[];
+    };
+    expect(summary.attempts).toBe(4);
+    expect(summary.topicsPractised).toBe(1);
+    expect(summary.correct).toBe(2);
+    expect(summary.incorrect).toBe(2);
+    expect(summary.activityDaysLast7).toBe(2);
+    expect(summary.topicBreakdown[0]).toMatchObject({ topic: 'Fractions', attempts: 4, accuracy: 50 });
+    expect(summary.recentActivity).toHaveLength(4);
+    expect(summary.loginHistory).toHaveLength(2);
+    expect(JSON.stringify(summary)).not.toContain('3/4');
+
+    const unrelated = await worker.fetch(
+      new Request('http://localhost/api/guardian/children/child-2/summary', {
+        headers: { Authorization: 'Bearer guardian-token' },
+      }),
+      makeEnv(dbUrl),
+    );
+    expect(unrelated.status).toBe(403);
+  });
+
+  it('requires analytics consent before returning child learning insights', async () => {
+    await db.execute({
+      sql: `INSERT INTO guardian_links (id, guardian_user_id, learner_id, status)
+            VALUES ('link-child-1', 'guardian-1', 'child-1', 'active')`,
+      args: [],
+    });
+    await db.execute({
+      sql: `INSERT INTO consents (id, learner_id, guardian_user_id, scope, version)
+            VALUES ('practice-consent-1', 'child-1', 'guardian-1', 'practice', 'v1')`,
+      args: [],
+    });
+    const response = await worker.fetch(
+      new Request('http://localhost/api/guardian/children/child-1/summary', {
+        headers: { Authorization: 'Bearer guardian-token' },
+      }),
+      makeEnv(dbUrl),
+    );
+    expect(response.status).toBe(403);
+    expect(await response.json()).toMatchObject({ code: 'ANALYTICS_CONSENT_REQUIRED' });
   });
 
   it('blocks unconsented student from practice and completes full guardian journey', async () => {
@@ -158,6 +263,15 @@ describe('guardian worker routes', () => {
     const status2 = (await statusRes2.json()) as { active: boolean };
     expect(status2.active).toBe(true);
 
+    // Record a learner workspace visit so export and deletion cover this data too.
+    const childProfile = await worker.fetch(
+      new Request('http://localhost/api/me/profile', {
+        headers: { Authorization: 'Bearer child-token' },
+      }),
+      env,
+    );
+    expect(childProfile.status).toBe(200);
+
     // 7. Guardian exports child data
     const exportRes = await worker.fetch(
       new Request('http://localhost/api/guardian/export', {
@@ -168,9 +282,10 @@ describe('guardian worker routes', () => {
       env,
     );
     expect(exportRes.status).toBe(200);
-    const exportData = (await exportRes.json()) as { status: string; profile: { uid: string } };
+    const exportData = (await exportRes.json()) as { status: string; profile: { uid: string }; loginHistory: Array<{ signed_in_at: string }> };
     expect(exportData.status).toBe('done');
     expect(exportData.profile.uid).toBe('child-1');
+    expect(exportData.loginHistory).toHaveLength(1);
 
     // 8. Guardian withdraws consent -> child blocked again, audit line kept
     const withdrawRes = await worker.fetch(
@@ -205,6 +320,8 @@ describe('guardian worker routes', () => {
 
     const remainingProfile = await db.execute({ sql: `SELECT * FROM medhora_profiles WHERE uid = 'child-1'`, args: [] });
     expect(remainingProfile.rows).toHaveLength(0);
+    const remainingLoginHistory = await db.execute({ sql: `SELECT * FROM learner_login_activity WHERE learner_id = 'child-1'`, args: [] });
+    expect(remainingLoginHistory.rows).toHaveLength(0);
 
     const auditRows = await db.execute({
       sql: `SELECT type, requested_by, learner_id, status FROM data_requests WHERE type = 'delete'`,

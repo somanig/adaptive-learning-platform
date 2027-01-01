@@ -71,6 +71,20 @@ describe('GuardianDashboard', () => {
           { status: 200 },
         ),
       )
+      // Parent learning summary after analytics consent
+      .mockResolvedValueOnce(new Response(JSON.stringify({
+        attempts: 8,
+        correct: 6,
+        incorrect: 2,
+        topicsPractised: 3,
+        lastActive: '2026-12-31 10:00:00',
+        activityDaysLast7: 2,
+        activityByDay: [{ day: '2026-12-30', attempts: 3 }, { day: '2026-12-31', attempts: 5 }],
+        topicBreakdown: [{ topic: 'Fractions', attempts: 4, correct: 3, incorrect: 1, accuracy: 75, lastAttemptAt: '2026-12-31 10:00:00' }],
+        recentActivity: [{ attemptId: 'attempt-1', topic: 'Fractions', outcome: 'correct', createdAt: '2026-12-31 10:00:00' }],
+        loginHistory: ['2026-12-31 09:00:00', '2026-12-30 08:00:00'],
+        topicWindowDays: 30,
+      }), { status: 200 }))
       // Export data
       .mockResolvedValueOnce(
         new Response(
@@ -95,15 +109,22 @@ describe('GuardianDashboard', () => {
 
     render(<GuardianDashboard user={mockUser} onSignOut={vi.fn()} />);
 
-    await waitFor(() => expect(screen.getByText(/no children linked yet/i)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/your family learning space starts here/i)).toBeTruthy());
 
     fireEvent.change(screen.getByPlaceholderText(/enter 6-character child code/i), { target: { value: 'A3K9P2' } });
     fireEvent.click(screen.getByRole('button', { name: /link child/i }));
 
     await waitFor(() => expect(screen.getByText('Synthetic Child')).toBeTruthy());
 
-    fireEvent.click(screen.getByRole('button', { name: /give consent/i }));
+    fireEvent.click(screen.getByRole('button', { name: /enable practice & insights/i }));
     await waitFor(() => expect(screen.getByRole('button', { name: /withdraw consent/i })).toBeTruthy());
+    expect(screen.getByText('Topic understanding evidence')).toBeInTheDocument();
+    expect(screen.getByText('75% correct')).toBeInTheDocument();
+    expect(screen.getByText('Recent learning activity')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: /weekly activity/i }));
+    expect(screen.getByText('Weekly learning report')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: /login history/i }));
+    expect(screen.getByText('Recent sign-in activity')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /export data/i }));
     await waitFor(() => expect(screen.getByLabelText(/exported child data/i)).toBeTruthy());

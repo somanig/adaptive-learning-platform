@@ -3,6 +3,7 @@ import type { User } from 'firebase/auth';
 import { onAuthStateChanged } from 'firebase/auth';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import { GuardianDashboard } from '../components/GuardianDashboard';
 import { getFirebaseAuth, signOutMedhora } from '../lib/firebase';
 import { medhoraRequest, type StudentSummary } from '../lib/api';
 
@@ -10,7 +11,7 @@ const faqs = [
   { q: 'How do I access the MEDHORA pilot?', a: 'Choose Create account or Sign in. The current practice experience uses Google sign-in through Firebase. Once signed in, you can start a Mathematics practice session.' },
   { q: 'Which levels and pathways are included?', a: 'The curriculum covers Primary 1 to Primary 6. Primary 1 to 4 share a common pathway. Primary 5 and 6 include Standard and Foundation pathways.' },
   { q: 'What kind of questions will I see?', a: 'Practice includes numeric and multiple-choice questions. MEDHORA marks your answer and shows the correct answer with step-by-step working.' },
-  { q: 'Who is the current pilot for?', a: 'The available pilot is for students practising Singapore MOE Primary Mathematics. Parent and teacher workspaces are not part of this pilot yet.' },
+  { q: 'Is a parent workspace available?', a: 'Parents can link a child, review saved Mathematics practice activity and topic-level evidence when analytics consent is active. Teacher workspaces are not part of this pilot yet.' },
   { q: 'How is learning data handled?', a: 'Sign-in is handled by Firebase. Practice requests go through the MEDHORA Worker and saved learning activity stays in the shared application database. Do not share your sign-in details.' },
 ];
 
@@ -96,6 +97,8 @@ export function StudentHome({ user }: { user: User }) {
 export default function LandingPage() {
   const [user, setUser] = useState<User | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
+  const [workspaceUserId, setWorkspaceUserId] = useState<string | null>(null);
+  const [workspacePersona, setWorkspacePersona] = useState<'parent' | 'student'>('student');
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -107,11 +110,41 @@ export default function LandingPage() {
       unsubscribe = onAuthStateChanged(auth, (nextUser) => {
         setUser(nextUser);
         setAuthChecked(true);
+        if (!nextUser) setWorkspaceUserId(null);
       });
     }).catch(() => { if (active) setAuthChecked(true); });
     return () => { active = false; unsubscribe(); };
   }, []);
 
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    setWorkspaceUserId(null);
+    medhoraRequest<{ profile: { persona?: string } | null }>(user, '/api/me/profile')
+      .then(({ profile }) => {
+        if (!active) return;
+        setWorkspacePersona(profile?.persona === 'parent' ? 'parent' : 'student');
+      })
+      .catch(() => {
+        if (active) setWorkspacePersona('student');
+      })
+      .finally(() => {
+        if (active) setWorkspaceUserId(user.uid);
+      });
+    return () => { active = false; };
+  }, [user]);
+
+  async function handleWorkspaceSignOut() {
+    const auth = await getFirebaseAuth();
+    await signOutMedhora(auth);
+  }
+
+  if (authChecked && user && workspaceUserId !== user.uid) {
+    return <main className="guardian-shell"><div className="guardian-loading">Loading your MEDHORA workspace…</div></main>;
+  }
+  if (authChecked && user && workspacePersona === 'parent') {
+    return <GuardianDashboard user={user} onSignOut={() => void handleWorkspaceSignOut()}/>;
+  }
   if (authChecked && user) return <StudentHome user={user}/>;
 
   return (

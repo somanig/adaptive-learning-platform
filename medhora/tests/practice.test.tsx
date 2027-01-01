@@ -116,6 +116,25 @@ describe('MEDHORA onboarding and topic picker', () => {
     expect(screen.queryByRole('heading', { name: 'Maths practice' })).not.toBeInTheDocument();
   });
 
+
+  it('routes a parent persona to the parent dashboard even when an old profile has student-practice enabled', async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes('/api/me/profile')) {
+        return response({ profile: { ...profileData, persona: 'parent', practiseAsStudent: true } });
+      }
+      if (url.includes('/api/guardian/children')) return response({ children: [] });
+      return response({});
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<PracticePage />);
+
+    expect(await screen.findByRole('heading', { name: 'Parent Dashboard' })).toBeInTheDocument();
+    expect(screen.queryByText(/I also want to practise maths as a student/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Maths practice' })).not.toBeInTheDocument();
+  });
+
   it('shows eight distinct practice method cards below the topic dropdown and no start or next button', async () => {
     vi.stubGlobal('fetch', createFetchMock());
     const topicPicker = await openPractice();
