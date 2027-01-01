@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { medhoraRequest } from '../lib/api';
+import { questionSignoffState, topicProgressLabel } from '../lib/reviewStatus';
 
 type Signoff = {
   decision: 'approved' | 'rejected';
@@ -29,14 +30,16 @@ type Queue = {
 type TopicSummary = {
   id: string; title: string; pathway: string; questionCount: number; released: boolean; gate: Gate;
 };
+export type { TopicSummary };
 
-export default function ReviewReleasePanel({ user, topicId, role }: {
+export default function ReviewReleasePanel({ user, topicId, role, topics, onReloadTopics }: {
   user: User;
   topicId: string;
   role: 'reviewer' | 'admin';
+  topics: TopicSummary[];
+  onReloadTopics: () => Promise<void>;
 }) {
   const [queue, setQueue] = useState<Queue | null>(null);
-  const [topics, setTopics] = useState<TopicSummary[]>([]);
   const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
   const [index, setIndex] = useState(0);
   const [comments, setComments] = useState<Record<string, string>>({});
@@ -58,23 +61,14 @@ export default function ReviewReleasePanel({ user, topicId, role }: {
     if (!id) { setQueue(null); return; }
     const data = await medhoraRequest<Queue>(user, '/api/signoff-queue/' + encodeURIComponent(id));
     setQueue(data);
-    const firstPending = data.questions.findIndex((question) =>
-      !question.signoff || question.signoff.decision !== 'approved' || question.signoff.content_hash !== question.contentHash);
+    const firstPending = data.questions.findIndex((question) => questionSignoffState(question) !== 'signed off');
     setIndex(firstPending >= 0 ? firstPending : 0);
-  }
-  async function loadTopics() {
-    const data = await medhoraRequest<{ topics: TopicSummary[] }>(user, '/api/release-gates');
-    setTopics(data.topics);
   }
 
   useEffect(() => {
     void run(async () => { await loadQueue(topicId); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [topicId, user]);
-  useEffect(() => {
-    void run(async () => { await loadTopics(); });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user]);
 
   async function saveSignoff(question: QueueQuestion, decision: 'approved' | 'rejected') {
     const comment = (comments[question.id] ?? '').trim();
@@ -86,7 +80,7 @@ export default function ReviewReleasePanel({ user, topicId, role }: {
       });
       setComments({ ...comments, [question.id]: '' });
       await loadQueue(topicId);
-      await loadTopics();
+      await onReloadTopics();
       setMessage(decision === 'approved' ? 'Question signed off.' : 'Question rejected.');
     });
   }
@@ -96,7 +90,7 @@ export default function ReviewReleasePanel({ user, topicId, role }: {
       const result = await medhoraRequest<{ batchId: string; releasedTopics: string[] }>(user, '/api/release-batch', {
         method: 'POST', body: JSON.stringify({ topicIds: selectedTopics }),
       });
-      await loadTopics(); await loadQueue(topicId);
+      await onReloadTopics(); await loadQueue(topicId);
       setSelectedTopics([]);
       setMessage('Released in batch ' + result.batchId + ': ' + result.releasedTopics.join(', '));
     });
@@ -109,7 +103,7 @@ export default function ReviewReleasePanel({ user, topicId, role }: {
       const result = await medhoraRequest<{ batchId: string; withdrawnTopics: string[] }>(user, '/api/withdraw-batch', {
         method: 'POST', body: JSON.stringify({ topicIds: selectedTopics, note }),
       });
-      await loadTopics(); await loadQueue(topicId);
+      await onReloadTopics(); await loadQueue(topicId);
       setSelectedTopics([]); setWithdrawNote('');
       setMessage('Withdrawn in batch ' + result.batchId + ': ' + result.withdrawnTopics.join(', '));
     });
@@ -125,7 +119,7 @@ export default function ReviewReleasePanel({ user, topicId, role }: {
       setBulkComment('');
       setBulkResult({ approved: result.approved, skipped: result.skipped });
       await loadQueue(topicId);
-      await loadTopics();
+      await onReloadTopics();
       setMessage('Batch sign-off complete: ' + result.approved + ' approved, ' + result.skipped + ' skipped.');
     });
   }
@@ -134,7 +128,7 @@ export default function ReviewReleasePanel({ user, topicId, role }: {
       const result = await medhoraRequest<{ batchId: string; releasedTopics: string[] }>(user, '/api/release-batch', {
         method: 'POST', body: JSON.stringify({ topicIds: [topicId] }),
       });
-      await loadTopics(); await loadQueue(topicId);
+      await onReloadTopics(); await loadQueue(topicId);
       setMessage('Released in batch ' + result.batchId + '.');
     });
   }
@@ -145,23 +139,38 @@ export default function ReviewReleasePanel({ user, topicId, role }: {
       await medhoraRequest(user, '/api/withdraw-batch', {
         method: 'POST', body: JSON.stringify({ topicIds: [topicId], note }),
       });
-      await loadTopics(); await loadQueue(topicId);
+      await onReloadTopics(); await loadQueue(topicId);
       setMessage('Topic withdrawn.');
     });
   }
 
   const question = queue?.questions[index];
+  const total = queue?.summary.total ?? 0;
+  const signedOff = queue?.summary.approved ?? 0;
+  const remaining = queue?.summary.missing ?? 0;
+  const rejected = queue?.summary.rejected ?? 0;
+  const percent = total ? Math.round((signedOff / total) * 100) : 0;
+  const statusLabel = queue
+    ? queue.topic.released ? 'Released to students' : queue.gate.canRelease ? 'Ready to release' : 'Not ready yet'
+    : '';
+
   return <section className="admin-panel">
     <h2>Content sign-off and release gate</h2>
     {error && <p className="admin-error" role="alert">{error}</p>}
     {message && <p role="status">{message}</p>}
     {queue && <article>
       <h3>{queue.topic.title}</h3>
-      <p className="admin-muted">Topic {queue.topic.id} · {queue.summary.total} questions · {queue.summary.approved} approved · {queue.summary.rejected} rejected · {queue.summary.missing} missing sign-off</p>
-      <p><strong>Release gate:</strong> {queue.gate.canRelease ? 'Ready to release.' : 'Cannot release yet.'} {queue.topic.released ? 'This topic is released.' : 'This topic is not released.'}</p>
-      {!queue.gate.canRelease && <details open><summary>{queue.gate.reasons.length} blocking reason(s)</summary>
-        <ul>{queue.gate.reasons.map((reason, i) => <li key={i}>{reason}</li>)}</ul></details>}
-      {role === 'admin' && <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+      <p style={{ fontSize: 20, margin: '8px 0' }}><strong>{statusLabel}</strong></p>
+      <div style={{ height: 12, background: '#ebe5f2', borderRadius: 999, overflow: 'hidden', margin: '8px 0 12px' }}>
+        <div style={{ width: percent + '%', height: '100%', background: '#5b3ea8' }} />
+      </div>
+      <p style={{ margin: '4px 0' }}><strong>Signed off: {signedOff} of {total}</strong></p>
+      <p style={{ margin: '4px 0' }}>Still to sign off: {remaining} · Rejected: {rejected}</p>
+      {!queue.gate.canRelease && <details>
+        <summary>Why it cannot be released yet ({queue.gate.reasons.length} reason(s))</summary>
+        <ul>{queue.gate.reasons.map((reason, i) => <li key={i}>{reason}</li>)}</ul>
+      </details>}
+      {role === 'admin' && <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
         <button className="button-primary" disabled={busy || !queue.gate.canRelease} onClick={() => void releaseCurrent()}>Release this topic</button>
         <button disabled={busy || !queue.topic.released} onClick={() => void withdrawCurrent()}>Withdraw this topic</button>
       </div>}
@@ -169,9 +178,11 @@ export default function ReviewReleasePanel({ user, topicId, role }: {
       <div style={{ maxHeight: 220, overflow: 'auto', border: '1px solid #ebe5f2', borderRadius: 12, padding: 8 }}>
         {queue.questions.map((item, itemIndex) => {
           const passed = item.checks.every((check) => check.passed);
+          const state = questionSignoffState(item);
+          const label = state === 'signed off' ? 'Signed off' : state === 'rejected' ? 'Rejected' : state === 'changed' ? 'Changed, sign off again' : 'Needs sign-off';
           return <button key={item.id} type="button" onClick={() => setIndex(itemIndex)}
             style={{ display: 'block', width: '100%', textAlign: 'left', marginBottom: 4, background: itemIndex === index ? '#f1eafb' : '#fff', color: '#392d4c', borderColor: '#ebe5f2' }}>
-            {item.ordinal + 1}. {item.id} · {passed ? 'PASS' : 'FAIL'} · {!item.signoff ? 'no sign-off' : item.signoff.decision === 'approved' && item.signoff.content_hash === item.contentHash ? 'approved' : 'not current'}
+            {item.ordinal + 1}. {label}{passed ? '' : ' · check failed'}{item.flags.length ? ' · flagged' : ''}
           </button>;
         })}
       </div>
@@ -206,22 +217,22 @@ export default function ReviewReleasePanel({ user, topicId, role }: {
     </article>}
     <article>
       <h3>Topic release gate list</h3>
-      <p className="admin-muted">Every topic shows its gate status. Admin accounts can release or withdraw selected topics.</p>
+      <p className="admin-muted">Every topic shows how many questions are signed off and whether it can be released. Admin accounts can release or withdraw selected topics.</p>
       {topics.map((topic) => <label key={topic.id} style={{ display: 'block' }}>
         {role === 'admin' && <input type="checkbox" checked={selectedTopics.includes(topic.id)} onChange={(event) => {
           setSelectedTopics(event.target.checked
             ? [...selectedTopics, topic.id]
             : selectedTopics.filter((id) => id !== topic.id));
         }} />}{' '}
-        {topic.title} · {topic.released ? 'Released' : topic.gate.canRelease ? 'Ready' : `${topic.gate.reasons.length} blocker(s)`} · {topic.questionCount} questions
+        {topic.title} · {topicProgressLabel(topic)} · {topic.questionCount} questions
       </label>)}
       {role === 'admin' && <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
         <button className="button-primary" disabled={busy || !selectedTopics.length} onClick={() => void releaseSelected()}>Release selected topics</button>
         <input placeholder="Withdrawal reason" value={withdrawNote} onChange={(event) => setWithdrawNote(event.target.value)} />
         <button disabled={busy || !selectedTopics.length || !withdrawNote.trim()} onClick={() => void withdrawSelected()}>Withdraw selected topics</button>
-        <button disabled={busy} onClick={() => void run(loadTopics)}>Refresh topics</button>
+        <button disabled={busy} onClick={() => void run(onReloadTopics)}>Refresh topics</button>
       </div>}
-      {role !== 'admin' && <button disabled={busy} onClick={() => void run(loadTopics)}>Refresh topics</button>}
+      {role !== 'admin' && <button disabled={busy} onClick={() => void run(onReloadTopics)}>Refresh topics</button>}
     </article>
   </section>;
 }
