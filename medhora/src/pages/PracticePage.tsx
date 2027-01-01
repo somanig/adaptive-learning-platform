@@ -585,7 +585,16 @@ export default function PracticePage() {
             {question ? (
               <>
                 <p className="mh-question-title">{curriculumTitle}</p>
-                <p className="mh-question-text">{question.text}</p>
+                {presentation?.visualLeft && presentation.visualRight && (
+                  <div className="practice-visual-model" aria-label="Balanced equation visual model">
+                    <div><span>Left side</span><strong>{presentation.visualLeft}</strong></div>
+                    <span className="practice-balance-equals" aria-hidden="true">=</span>
+                    <div><span>Right side</span><strong>{presentation.visualRight}</strong></div>
+                  </div>
+                )}
+                <p className="mh-question-text">{presentation?.prompt ?? question.text}</p>
+                {presentation?.hint && <p className="practice-method-hint"><strong>Try this:</strong> {presentation.hint}</p>}
+                {presentation?.learnerClaim && <p className="practice-learner-claim"><strong>Learner’s claim:</strong> {presentation.learnerClaim}</p>}
                 {question.format === 'multiple_choice' ? (
                   <div className="mh-answer-choices">
                     {question.choices?.map((choice) => (
@@ -630,6 +639,7 @@ export default function PracticePage() {
                         {result.steps.map((step, index) => <li key={index}>{step}</li>)}
                       </ol>
                     )}
+                    {presentation?.secondStrategy && <p className="practice-second-strategy"><strong>Another way to think about it:</strong> {presentation.secondStrategy}</p>}
                     <p className="practice-next-note">The next question loads by itself.</p>
                   </div>
                 )}
