@@ -280,6 +280,29 @@ All learner queries use the existing shared Turso database and the existing `med
 
 The administrator must already have an enabled `admin` role in the canonical `users` table. Signing in does not grant administrator access.
 
+## Parent dashboard progress
+
+The parent dashboard reads one child summary at a time through
+`GET /api/guardian/children/:learnerId/summary`. The Worker checks the active
+guardian link and active `analytics` or `all` consent before it runs any query.
+The reply contains saved counts, subject and topic evidence, four weeks of
+activity, the last seven daily counts and up to eight recent attempts. It never
+returns an answer, a question stem or another child's data.
+
+The parent screen turns those saved counts into plain evidence labels:
+
+| Label | Rule used by the parent screen |
+|---|---|
+| Clear evidence | At least 5 scored answers across 2 or more days, with 80% or more correct |
+| Building | At least 3 scored answers, but not yet enough for clear evidence |
+| Needs support | At least 2 incorrect answers, and more incorrect than correct answers |
+| More evidence needed | Fewer than 3 scored answers in the last 30 days |
+
+These labels describe recent topic evidence, not a fixed ability score. The
+dashboard says when evidence is insufficient, and it does not invent progress
+or activity. Subject cards, strengths, support topics, next-practice suggestions
+and the weekly trend are all derived from the same saved attempts.
+
 ## Reviewer workspace
 
 The reviewer workspace at `/reviewer` requires an enabled `reviewer` or `admin`

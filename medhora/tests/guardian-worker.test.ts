@@ -151,8 +151,11 @@ describe('guardian worker routes', () => {
       correct: number;
       incorrect: number;
       activityDaysLast7: number;
-      topicBreakdown: Array<{ topic: string; attempts: number; accuracy: number }>;
-      recentActivity: Array<{ topic: string; outcome: string }>;
+      activityDaysLast28: number;
+      weeklyActivity: Array<{ label: string; attempts: number; activeDays: number }>;
+      subjectBreakdown: Array<{ subject: string; attempts: number; topicsPractised: number; accuracy: number }>;
+      topicBreakdown: Array<{ subject: string; strand: string; topic: string; attempts: number; accuracy: number; activeDays: number }>;
+      recentActivity: Array<{ subject: string; topic: string; outcome: string }>;
       loginHistory: string[];
     };
     expect(summary.attempts).toBe(4);
@@ -160,7 +163,16 @@ describe('guardian worker routes', () => {
     expect(summary.correct).toBe(2);
     expect(summary.incorrect).toBe(2);
     expect(summary.activityDaysLast7).toBe(2);
-    expect(summary.topicBreakdown[0]).toMatchObject({ topic: 'Fractions', attempts: 4, accuracy: 50 });
+    expect(summary.activityDaysLast28).toBe(2);
+    expect(summary.subjectBreakdown[0]).toMatchObject({
+      subject: 'mathematics', attempts: 4, topicsPractised: 1, accuracy: 50,
+    });
+    expect(summary.topicBreakdown[0]).toMatchObject({
+      subject: 'mathematics', strand: 'Number', topic: 'Fractions', attempts: 4, accuracy: 50, activeDays: 2,
+    });
+    expect(summary.weeklyActivity).toHaveLength(4);
+    expect(summary.weeklyActivity[3]).toMatchObject({ attempts: 4, activeDays: 2 });
+    expect(summary.recentActivity[0]).toMatchObject({ subject: 'mathematics' });
     expect(summary.recentActivity).toHaveLength(4);
     expect(summary.loginHistory).toHaveLength(2);
     expect(JSON.stringify(summary)).not.toContain('3/4');

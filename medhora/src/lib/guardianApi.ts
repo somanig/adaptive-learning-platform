@@ -77,17 +77,37 @@ export type ChildLearningSummary = {
   topicsPractised: number;
   lastActive: string | null;
   activityDaysLast7: number;
+  activityDaysLast28: number;
   activityByDay: { day: string; attempts: number }[];
+  weeklyActivity: {
+    start: string;
+    label: string;
+    attempts: number;
+    activeDays: number;
+  }[];
+  subjectBreakdown: {
+    subject: string;
+    attempts: number;
+    correct: number;
+    incorrect: number;
+    topicsPractised: number;
+    accuracy: number | null;
+    lastAttemptAt: string;
+  }[];
   topicBreakdown: {
+    subject: string;
+    strand: string;
     topic: string;
     attempts: number;
     correct: number;
     incorrect: number;
     accuracy: number | null;
+    activeDays: number;
     lastAttemptAt: string;
   }[];
   recentActivity: {
     attemptId: string;
+    subject: string;
     topic: string;
     outcome: 'correct' | 'incorrect' | 'skipped' | string;
     createdAt: string;

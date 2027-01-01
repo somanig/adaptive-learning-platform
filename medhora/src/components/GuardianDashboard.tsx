@@ -11,6 +11,7 @@ import {
   type GuardianExportResult,
   type LinkedChild,
 } from '../lib/guardianApi';
+import ParentProgress from './ParentProgress';
 
 type Props = {
   user: User;
@@ -21,167 +22,6 @@ function hasAnalyticsConsent(child: LinkedChild): boolean {
   return child.scopes.includes('analytics') || child.scopes.includes('all');
 }
 
-function formatActivityDate(value: string): string {
-  const date = new Date(value.includes('T') ? value : value.replace(' ', 'T') + 'Z');
-  return Number.isNaN(date.getTime())
-    ? value
-    : date.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
-}
-
-function weekDays(summary: ChildLearningSummary) {
-  const counts = new Map(summary.activityByDay.map((day) => [day.day, day.attempts] as const));
-  return Array.from({ length: 7 }, (_, index) => {
-    const date = new Date();
-    date.setUTCHours(0, 0, 0, 0);
-    date.setUTCDate(date.getUTCDate() - 6 + index);
-    const key = date.toISOString().slice(0, 10);
-    return {
-      key,
-      label: date.toLocaleDateString(undefined, { weekday: 'short', timeZone: 'UTC' }),
-      attempts: counts.get(key) ?? 0,
-    };
-  });
-}
-
-function LearningSummary({ summary, learnerName }: { summary: ChildLearningSummary; learnerName: string }) {
-  const [activeTab, setActiveTab] = useState<'progress' | 'strengths' | 'revisit' | 'weekly' | 'logins'>('progress');
-  const days = weekDays(summary);
-  const maxAttempts = Math.max(1, ...days.map((day) => day.attempts));
-  const topicsToRevisit = summary.topicBreakdown.filter(
-    (topic) => topic.incorrect >= 2 && topic.incorrect > topic.correct,
-  );
-  const strengths = summary.topicBreakdown.filter(
-    (topic) => topic.attempts >= 3 && topic.accuracy !== null && topic.accuracy >= 80,
-  );
-  const tabs = [
-    { id: 'progress', label: 'Progress' },
-    { id: 'strengths', label: 'Strengths' },
-    { id: 'revisit', label: 'Needs practice' },
-    { id: 'weekly', label: 'Weekly activity' },
-    { id: 'logins', label: 'Login history' },
-  ] as const;
-
-  return (
-    <div className="guardian-learning" aria-label={learnerName + ' learning progress'}>
-      <div className="guardian-learning-heading">
-        <div>
-          <p className="eyebrow">LEARNING SNAPSHOT</p>
-          <h3>Progress from saved practice</h3>
-        </div>
-        <span className="guardian-period">All-time activity · Topic evidence: last 30 days</span>
-      </div>
-      <div className="guardian-metrics">
-        <article><strong>{summary.attempts}</strong><span>Attempts</span></article>
-        <article><strong>{summary.correct}</strong><span>Correct</span></article>
-        <article><strong>{summary.incorrect}</strong><span>Incorrect</span></article>
-        <article><strong>{summary.topicsPractised}</strong><span>Topics practised</span></article>
-      </div>
-
-      <div className="guardian-tabs" role="tablist" aria-label={learnerName + ' learning sections'}>
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            role="tab"
-            aria-selected={activeTab === tab.id}
-            onClick={() => setActiveTab(tab.id)}
-          >{tab.label}</button>
-        ))}
-      </div>
-
-      {activeTab === 'progress' ? (
-        <section role="tabpanel" aria-label="Progress">
-          <div className="guardian-topic-section">
-            <h4>Topic understanding evidence</h4>
-            {summary.topicBreakdown.length ? (
-              <div className="guardian-topic-table">
-                {summary.topicBreakdown.map((topic) => (
-                  <article key={topic.topic}>
-                    <div><strong>{topic.topic}</strong><small>{topic.attempts} scored attempts · {topic.correct} correct · {topic.incorrect} incorrect</small></div>
-                    <span>{topic.accuracy === null ? 'Not enough scored data' : topic.accuracy + '% correct'}</span>
-                  </article>
-                ))}
-              </div>
-            ) : <p className="guardian-empty-inline">No scored topic activity in the last 30 days yet.</p>}
-          </div>
-          <div className="guardian-topic-section">
-            <h4>Recent learning activity</h4>
-            {summary.recentActivity.length ? (
-              <ul className="guardian-recent-list">
-                {summary.recentActivity.map((item) => (
-                  <li key={item.attemptId}>
-                    <span className={item.outcome === 'correct' ? 'guardian-outcome is-correct' : item.outcome === 'incorrect' ? 'guardian-outcome is-incorrect' : 'guardian-outcome'} aria-hidden="true">
-                      {item.outcome === 'correct' ? '✓' : item.outcome === 'incorrect' ? '↻' : '•'}
-                    </span>
-                    <span><strong>{item.topic}</strong><small>{formatActivityDate(item.createdAt)}</small></span>
-                    <em>{item.outcome === 'correct' ? 'Correct' : item.outcome === 'incorrect' ? 'Try again' : 'Skipped'}</em>
-                  </li>
-                ))}
-              </ul>
-            ) : <p className="guardian-empty-inline">No saved practice activity yet.</p>}
-          </div>
-        </section>
-      ) : null}
-
-      {activeTab === 'strengths' ? (
-        <section role="tabpanel" aria-label="Strengths" className="guardian-tab-panel">
-          <h4>Topics showing encouraging evidence</h4>
-          <p className="guardian-tab-description">A topic appears here after at least 3 scored attempts in the last 30 days and 80% or more correct answers.</p>
-          {strengths.length ? (
-            <div className="guardian-topic-table">
-              {strengths.map((topic) => <article key={topic.topic}><div><strong>{topic.topic}</strong><small>{topic.attempts} scored attempts</small></div><span>{topic.accuracy}% correct</span></article>)}
-            </div>
-          ) : <p className="guardian-empty-inline">There is not enough recent evidence to highlight a topic yet. More practice will make this view more useful.</p>}
-        </section>
-      ) : null}
-
-      {activeTab === 'revisit' ? (
-        <section role="tabpanel" aria-label="Needs practice" className="guardian-tab-panel">
-          <h4>Topics worth revisiting</h4>
-          <p className="guardian-tab-description">A topic appears here when there are at least 2 incorrect answers and incorrect answers outnumber correct answers in the last 30 days.</p>
-          {topicsToRevisit.length ? (
-            <ul className="guardian-revisit-list">
-              {topicsToRevisit.map((topic) => <li key={topic.topic}><span>{topic.topic}</span><small>{topic.incorrect} incorrect · {topic.correct} correct</small></li>)}
-            </ul>
-          ) : <p className="guardian-empty-inline">No topic currently meets this revisit signal. Keep exploring and check again after more practice.</p>}
-        </section>
-      ) : null}
-
-      {activeTab === 'weekly' ? (
-        <section role="tabpanel" aria-label="Weekly activity" className="guardian-tab-panel guardian-insight-card">
-          <div className="guardian-card-heading">
-            <div><h4>Weekly learning report</h4><p>{summary.activityDaysLast7} active days in the last 7</p></div>
-            <strong>{days.reduce((total, day) => total + day.attempts, 0)} <small>attempts</small></strong>
-          </div>
-          <div className="guardian-week-bars">
-            {days.map((day) => (
-              <div className="guardian-week-day" key={day.key} aria-label={day.label + ': ' + day.attempts + ' attempts'}>
-                <div className="guardian-week-track"><span style={{ height: day.attempts ? Math.max(10, day.attempts / maxAttempts * 100) + '%' : '3px' }} /></div>
-                <small>{day.label}</small>
-              </div>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      {activeTab === 'logins' ? (
-        <section role="tabpanel" aria-label="Login history" className="guardian-tab-panel">
-          <h4>Recent sign-in activity</h4>
-          <p className="guardian-tab-description">Times are recorded when the learner opens their signed-in MEDHORA workspace.</p>
-          {summary.loginHistory.length ? (
-            <ul className="guardian-login-list">
-              {summary.loginHistory.map((entry, index) => (
-                <li key={entry + '-' + index}><span>Signed in</span><strong>{new Date(entry.replace(' ', 'T') + (entry.includes('Z') ? '' : 'Z')).toLocaleString()}</strong></li>
-              ))}
-            </ul>
-          ) : <p className="guardian-empty-inline">No sign-in activity has been recorded yet.</p>}
-        </section>
-      ) : null}
-
-      <p className="guardian-evidence-note">These are records of practice activity, not a fixed ability score or a complete measure of understanding. Topic signals are based on scored answers from the last 30 days.</p>
-    </div>
-  );
-}
 
 export function GuardianDashboard({ user, onSignOut }: Props) {
   const [children, setChildren] = useState<LinkedChild[]>([]);
@@ -346,7 +186,7 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
                 </div>
 
                 {hasAnalyticsConsent(child) ? (
-                  summaries[child.learnerId] ? <LearningSummary summary={summaries[child.learnerId]!} learnerName={child.fullName ?? 'Learner'}/> :
+                  summaries[child.learnerId] ? <ParentProgress summary={summaries[child.learnerId]!} learnerName={child.fullName ?? 'Learner'}/> :
                     <p className="guardian-empty-inline" role="status">{summaryErrors[child.learnerId] ?? 'Loading saved learning insights…'}</p>
                 ) : (
                   <div className="guardian-consent-prompt"><strong>Progress details are off for this child.</strong><p>Turn on practice and progress details to see topics practised, recent activity and the weekly summary. You can switch this off again at any time.</p></div>

@@ -5,6 +5,31 @@
 - Checks: pathway suite 36 tests pass, `npm run test:learning` pass, `npm run test:unit` pass, typecheck, lint, build, drafts, docs links clean.
 - Open: the route has no HTTP endpoint yet; `api/worker/routes/learning.ts` answers 501 until TASK-030. The migration is add-only and unrun.
 
+## 2027-01-02 02:26 SGT - OpenHands - TASK-033 parent and guardian screens
+
+- What: the parent dashboard now shows saved progress by subject and topic, with plain evidence labels for clear evidence, building, needs support and more evidence needed. It adds a four-week trend, a seven-day activity chart, recent learning history, sign-in history, a strengths view, a revisit view and up to three next-practice suggestions. Every label comes from saved attempts; the screen says when evidence is insufficient instead of guessing. The existing guardian summary endpoint returns the extra subject, topic, weekly and recent fields after the same active-link and analytics-consent checks. No new endpoint, database, migration, consent rule, live write or deployment.
+- File table:
+
+| File | Change | Purpose | Lines now | Tests covering it |
+|---|---|---|---|---|
+| `medhora/worker/guardianSummary.ts` | added | scoped summary queries, subject and topic grouping, four-week and seven-day activity | 273 | `medhora/tests/guardian-worker.test.ts` |
+| `medhora/worker/guardian.ts` | changed | keeps link and consent checks, delegates summary data to the new module | 366 | `medhora/tests/guardian-worker.test.ts` |
+| `medhora/src/lib/guardianApi.ts` | changed | summary response types for subject, topic, weekly and recent fields | 124 | `medhora/tests/guardian-ui.test.tsx`, `medhora/tests/parent-progress-screen.test.tsx` |
+| `medhora/src/lib/parentProgress.ts` | added | evidence thresholds, subject grouping, trend wording, next-practice suggestions and formatting | 286 | `medhora/tests/parent-progress.test.ts` |
+| `medhora/src/components/ParentProgress.tsx` | added | subject cards, evidence cards, strengths, revisit, weekly, history and sign-in tabs | 302 | `medhora/tests/parent-progress-screen.test.tsx`, `medhora/tests/guardian-ui.test.tsx` |
+| `medhora/src/components/GuardianDashboard.tsx` | changed | replaces the old inline summary with the parent progress screen | 237 | `medhora/tests/guardian-ui.test.tsx` |
+| `medhora/src/styles/parent-dashboard.css` | added | bright responsive dashboard, badges, cards, charts and reduced-motion rules | 172 | visual only |
+| `medhora/tests/parent-progress.test.ts` | added | evidence thresholds, subject grouping, next-practice order, trend wording and insufficient-evidence copy | 139 | this file |
+| `medhora/tests/parent-progress-screen.test.tsx` | added | parent screen tabs, keyboard movement, strengths, revisit, weekly and sign-in panels | 95 | this file |
+| `medhora/tests/guardian-ui.test.tsx` | changed | journey now checks subject cards, next practice, weekly trend and sign-in panel | 213 | this file |
+| `medhora/tests/guardian-worker.test.ts` | changed | summary test now checks subject, topic, active-day, weekly and recent fields | 346 | this file |
+| `medhora/tests/practice.test.tsx` | changed | waits for the link code before reading it, removing a consent-screen race in the full suite | 390 | this file |
+| `medhora/README.md` | changed | parent dashboard evidence rules and summary fields | n/a | documentation |
+
+- Checks: root `npm run lint` pass, `npm run question-bank:validate-drafts` pass, `npm run build` pass, `npm run test` 64 checks pass, `tests/*.test.ts` 176 pass. Medhora `npm run lint` pass (two existing TopicVideo warnings), `npm run typecheck` pass, `npm run test` 297 pass, `npm run build` pass.
+- Rule exceptions: none. No file is over 500 lines, tests are in separate files and no large JSON was hand-written.
+- Branch / PR: `agent/openhands/task-033-guardian-portal`, [PR #351](https://github.com/somanig/adaptive-learning-platform/pull/351). Not merged, not deployed.
+
 ## 2027-01-01 - OpenHands - TASK-055 bar models and pictures inside questions
 
 - What: a generated question can now carry an optional `diagram` field that is drawn from the numbers the question already uses, so the student sees a bar model or a simple picture inside the question, with no image files. Six generator templates attach one: addition (part-whole bar), subtraction (one part known), multiplication (equal groups), division (whole shared into groups), fraction addition (two bars of equal parts) and ratio (comparison bars). The Worker reads the stored diagram back as untrusted data and drops anything outside the drawing limits before it reaches the browser, and the student app draws the result as SVG with a screen-reader description.

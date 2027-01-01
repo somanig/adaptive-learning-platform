@@ -97,9 +97,17 @@ describe('GuardianDashboard', () => {
         topicsPractised: 3,
         lastActive: '2026-12-31 10:00:00',
         activityDaysLast7: 2,
+        activityDaysLast28: 4,
         activityByDay: [{ day: '2026-12-30', attempts: 3 }, { day: '2026-12-31', attempts: 5 }],
-        topicBreakdown: [{ topic: 'Fractions', attempts: 4, correct: 3, incorrect: 1, accuracy: 75, lastAttemptAt: '2026-12-31 10:00:00' }],
-        recentActivity: [{ attemptId: 'attempt-1', topic: 'Fractions', outcome: 'correct', createdAt: '2026-12-31 10:00:00' }],
+        weeklyActivity: [
+          { start: '2026-12-04', label: '3 weeks ago', attempts: 1, activeDays: 1 },
+          { start: '2026-12-11', label: '2 weeks ago', attempts: 2, activeDays: 1 },
+          { start: '2026-12-18', label: 'Last week', attempts: 3, activeDays: 1 },
+          { start: '2026-12-25', label: 'This week', attempts: 4, activeDays: 2 },
+        ],
+        subjectBreakdown: [{ subject: 'mathematics', attempts: 4, correct: 3, incorrect: 1, topicsPractised: 1, accuracy: 75, lastAttemptAt: '2026-12-31 10:00:00' }],
+        topicBreakdown: [{ subject: 'mathematics', strand: 'Number', topic: 'Fractions', attempts: 4, correct: 3, incorrect: 1, accuracy: 75, activeDays: 2, lastAttemptAt: '2026-12-31 10:00:00' }],
+        recentActivity: [{ attemptId: 'attempt-1', subject: 'mathematics', topic: 'Fractions', outcome: 'correct', createdAt: '2026-12-31 10:00:00' }],
         loginHistory: ['2026-12-31 09:00:00', '2026-12-30 08:00:00'],
         topicWindowDays: 30,
       }), { status: 200 }))
@@ -137,11 +145,14 @@ describe('GuardianDashboard', () => {
     fireEvent.click(screen.getByRole('button', { name: /turn on practice and progress details/i }));
     await waitFor(() => expect(screen.getByRole('button', { name: /withdraw consent/i })).toBeTruthy());
     expect(screen.getByText(/practice is on · progress details are on/i)).toBeInTheDocument();
+    expect(screen.getByText('Mathematics')).toBeInTheDocument();
     expect(screen.getByText('Topic understanding evidence')).toBeInTheDocument();
     expect(screen.getByText('75% correct')).toBeInTheDocument();
+    expect(screen.getByText('What to practise next')).toBeInTheDocument();
     expect(screen.getByText('Recent learning activity')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', { name: /weekly activity/i }));
     expect(screen.getByText('Weekly learning report')).toBeInTheDocument();
+    expect(screen.getByText('More practice than last week')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', { name: /login history/i }));
     expect(screen.getByText('Recent sign-in activity')).toBeInTheDocument();
 
