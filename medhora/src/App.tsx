@@ -4,6 +4,7 @@ import PracticePage from './pages/PracticePage';
 import ProgressPage from './pages/ProgressPage';
 import AdminPage from './pages/AdminPage';
 import AccountsPage from './pages/AccountsPage';
+import AuditPage from './pages/AuditPage';
 import ReviewerPage from './pages/ReviewerPage';
 import { shouldSendAdminHome, useAdminRedirect } from './lib/useAdminRedirect';
 
@@ -21,6 +22,7 @@ export default function App() {
   if (path === '/practice') return <PracticePage />;
   if (path === '/progress') return <ProgressPage />;
   if (path === '/admin/accounts') return <AccountsPage />;
+  if (path === '/admin/audit') return <AuditPage />;
   if (path === '/admin' || path.startsWith('/admin/')) return <AdminPage />;
   if (path === '/reviewer' || path.startsWith('/reviewer/')) return <ReviewerPage />;
   return <LandingPage />;
