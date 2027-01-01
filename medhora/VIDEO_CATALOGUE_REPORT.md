@@ -34,4 +34,4 @@ The catalogue is complete in terms of topic coverage, but the videos are from th
 - No successful GitHub Actions run is visible for the latest head commit.
 - No dependencies changed.
 - No database, migrations, production data, live service or deployment touched.
-- No merge performed. The draft PR branch remains two commits behind main and has a non-mergeable status; repository instructions say not to merge main into this task branch automatically.
+- No merge or deployment performed. This final task branch was created from the latest main and is five commits ahead with no commits behind; the draft PR still requires verification and review.
