@@ -334,6 +334,10 @@ describe('topic video catalogue', () => {
       provider: 'Lim Yu Su',
       url: 'https://www.youtube.com/watch?v=UjZisNqPYo4',
     });
+    expect(getTopicVideo(5, 'foundation', 'Time')).toMatchObject({
+      provider: 'Education Galaxy',
+      url: 'https://www.youtube.com/watch?v=wwTd5qttmDg',
+    });
     expect(getTopicVideo(5, 'foundation', 'Rate')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=R-u5Kzof3hM',
@@ -441,6 +445,6 @@ describe('topic video catalogue', () => {
       }
     }
     expect(topicCount).toBe(85);
-    expect(availableCount).toBe(84);
+    expect(availableCount).toBe(85);
   });
 });
