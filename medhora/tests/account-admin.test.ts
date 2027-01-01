@@ -60,13 +60,30 @@ describe('account and role admin routes', () => {
     expect(await response.json()).toMatchObject({ updated: true, account: { uid: 'user-2', role: 'guardian', enabled: 1 } });
   });
 
-  it('refuses to change the actor own role', async () => {
+  it('allows an admin to change their own role when another active admin remains', async () => {
     execute
       .mockResolvedValueOnce({ rows: [{ role: 'admin', enabled: 1 }] })
-      .mockResolvedValueOnce({ rows: [{ uid: 'firebase-admin-1', role: 'admin', enabled: 1, display_name: 'Admin', primary_level: null, pathway: null }] });
+      .mockResolvedValueOnce({ rows: [{ uid: 'firebase-admin-1', role: 'admin', enabled: 1, display_name: 'Admin', primary_level: null, pathway: null }] })
+      .mockResolvedValueOnce({ rows: [{ total: 2 }] })
+      .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [] });
+    const response = await worker.fetch(request('/api/admin/accounts/firebase-admin-1', 'PATCH', { role: 'student' }, 'admin-token'), env);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ updated: true, account: { uid: 'firebase-admin-1', role: 'student' } });
+    expect(execute).toHaveBeenCalledWith(expect.objectContaining({
+      sql: 'UPDATE users SET role = ?, enabled = ? WHERE uid = ?',
+      args: ['student', 1, 'firebase-admin-1'],
+    }));
+  });
+
+  it('refuses an admin self-demotion when they are the last active admin', async () => {
+    execute
+      .mockResolvedValueOnce({ rows: [{ role: 'admin', enabled: 1 }] })
+      .mockResolvedValueOnce({ rows: [{ uid: 'firebase-admin-1', role: 'admin', enabled: 1, display_name: 'Admin', primary_level: null, pathway: null }] })
+      .mockResolvedValueOnce({ rows: [{ total: 1 }] });
     const response = await worker.fetch(request('/api/admin/accounts/firebase-admin-1', 'PATCH', { role: 'student' }, 'admin-token'), env);
     expect(response.status).toBe(403);
-    expect(await response.json()).toEqual({ error: 'You cannot change your own role.' });
+    expect(await response.json()).toEqual({ error: 'The last active administrator cannot be changed.' });
   });
 
   it('refuses to change the last active admin', async () => {
