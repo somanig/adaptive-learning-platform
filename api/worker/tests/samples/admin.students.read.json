@@ -1,0 +1,43 @@
+{
+  "student": {
+    "uid": "student-a",
+    "displayName": "Sample Learner A",
+    "level": 4,
+    "pathway": null
+  },
+  "attempts": 2,
+  "correct": 1,
+  "incorrect": 1,
+  "topicsPractised": 1,
+  "activityDaysLast7": 1,
+  "lastActive": "2026-01-06T10:00:00.000Z",
+  "points": 14,
+  "streakDays": 1,
+  "activityDatesLast7": [
+    "2026-01-06"
+  ],
+  "recentAttempts": [
+    {
+      "attemptId": "attempt-2",
+      "curriculumId": "obj-1",
+      "topic": "obj-1",
+      "outcome": "incorrect",
+      "createdAt": "2026-01-06T10:00:00.000Z"
+    },
+    {
+      "attemptId": "attempt-1",
+      "curriculumId": "obj-1",
+      "topic": "obj-1",
+      "outcome": "correct",
+      "createdAt": "2026-01-06T09:00:00.000Z"
+    }
+  ],
+  "accuracyByTopic": [
+    {
+      "topic": "obj-1",
+      "correct": 1,
+      "incorrect": 1,
+      "accuracy": 50
+    }
+  ]
+}
