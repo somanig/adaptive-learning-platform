@@ -2,7 +2,7 @@ import type { ContentStore } from '../content';
 import type { GuardianStore } from '../guardian';
 import type { IdentityStore, TokenVerifier } from '../identity';
 import type { AnswerChecker, PracticeStore } from '../practice';
-import { RateLimiter, type RateLimitRule, type SharedStore } from '../shared';
+import { RateLimiter, type Monitor, type RateLimitRule, type SharedStore } from '../shared';
 import type { WorkerEnv } from './env';
 import type { AdminReads } from './reads/adminReads';
 import type { PublicWebConfig } from './reads/webConfig';
@@ -17,16 +17,20 @@ export interface WorkerDeps {
   sharedStore: SharedStore;
   adminReads: AdminReads;
   rateLimiter: RateLimiter;
+  monitor: Monitor;
   publicConfig?: PublicWebConfig;
   nowSeconds?: () => number;
   now?: () => Date;
 }
 
-// Rate limit buckets used by the route tables. A route names a bucket and the
-// shared limiter applies these rules; an unknown bucket is refused.
+// Rate limit buckets used by the route tables. Every route names one bucket.
+// Login and report are tighter than the general write bucket.
 export const RATE_LIMIT_RULES: Readonly<Record<string, RateLimitRule>> = {
+  health: { limit: 300, windowMs: 60_000 },
   read: { limit: 120, windowMs: 60_000 },
   write: { limit: 30, windowMs: 60_000 },
+  login: { limit: 10, windowMs: 60_000 },
+  report: { limit: 5, windowMs: 60_000 },
 };
 
 export function createRateLimiter(): RateLimiter {

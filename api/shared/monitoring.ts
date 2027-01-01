@@ -43,3 +43,20 @@ export const noopMonitor: Monitor = {
 export function recordError(monitor: Monitor, name: string, status: number): void {
   monitor.record(createMonitorEvent(name, status >= 500 ? 'error' : 'warn', { status }));
 }
+
+export type RateLimitKeyType = 'user' | 'ip';
+
+// One monitoring event per blocked request. It carries the route, bucket and
+// key type only: no user id, no IP address and no request body.
+export function recordRateLimitBlocked(
+  monitor: Monitor,
+  route: string,
+  bucket: string,
+  keyType: RateLimitKeyType,
+): void {
+  try {
+    monitor.record(createMonitorEvent('rate_limit.blocked', 'warn', { bucket, keyType, route }));
+  } catch {
+    // A broken monitor must never change the reply to the client.
+  }
+}

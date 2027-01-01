@@ -24,7 +24,8 @@ export interface Route {
   method: HttpMethod;
   path: string;
   auth?: { roles: readonly IdentityRole[] };
-  rateLimit?: { bucket: string };
+  // Required so a route cannot ship without a listed limit.
+  rateLimit: { bucket: string };
   handler: RouteHandler;
 }
 
