@@ -9,7 +9,7 @@ type ExistingUser = { role: string; enabled: number };
 type BootstrapRow = { email: string | null; claimed_uid: string | null };
 
 const idPattern = /^[A-Za-z0-9_-]{1,128}$/;
-const APPROVABLE_ROLES = ['student', 'guardian', 'reviewer'];
+const APPROVABLE_ROLES = ['student', 'guardian', 'reviewer', 'teacher'];
 
 export function validId(value: unknown): string | null {
   return typeof value === 'string' && idPattern.test(value) ? value : null;
@@ -115,19 +115,32 @@ export async function decideEnrollment(
     return { status: 400, body: { error: 'Invalid enrollment decision.' } };
   }
   const now = new Date().toISOString();
-  const results = await db.batch([
+  const storedRole = role === 'teacher' ? 'student' : role;
+  const statements: { sql: string; args: unknown[] }[] = [
     {
       sql: `INSERT INTO users(uid,role,enabled) SELECT uid,?,1 FROM enrollment_requests WHERE uid=? AND status='pending'
         AND ?='approve' AND EXISTS(SELECT 1 FROM users WHERE uid=? AND role='admin' AND enabled=1) ON CONFLICT(uid) DO NOTHING`,
-      args: [role, uid, decision, adminUid],
+      args: [storedRole, uid, decision, adminUid],
     },
-    {
-      sql: `UPDATE enrollment_requests SET status=?,decided_at=?,decided_by=? WHERE uid=? AND status='pending'
-        AND EXISTS(SELECT 1 FROM users WHERE uid=? AND role='admin' AND enabled=1) RETURNING uid`,
-      args: [decision === 'approve' ? 'approved' : 'denied', now, adminUid, uid, adminUid],
-    },
-  ] as never, 'write');
-  const updateResult = results[1];
+  ];
+  if (role === 'teacher') {
+    statements.push({
+      sql: `INSERT INTO teacher_accounts(uid, approved_by, approved_at, revoked_at)
+        SELECT r.uid, ?, ?, NULL FROM enrollment_requests r
+        WHERE r.uid = ? AND r.status = 'pending' AND ? = 'approve'
+          AND EXISTS(SELECT 1 FROM users WHERE uid = ? AND role = 'admin' AND enabled = 1)
+        ON CONFLICT(uid) DO UPDATE SET approved_by = excluded.approved_by,
+          approved_at = excluded.approved_at, revoked_at = NULL`,
+      args: [adminUid, now, uid, decision, adminUid],
+    });
+  }
+  statements.push({
+    sql: `UPDATE enrollment_requests SET status=?,decided_at=?,decided_by=? WHERE uid=? AND status='pending'
+      AND EXISTS(SELECT 1 FROM users WHERE uid=? AND role='admin' AND enabled=1) RETURNING uid`,
+    args: [decision === 'approve' ? 'approved' : 'denied', now, adminUid, uid, adminUid],
+  });
+  const results = await db.batch(statements as never, 'write');
+  const updateResult = results[results.length - 1];
   if (!updateResult || updateResult.rows.length === 0) {
     return { status: 409, body: { error: 'Request is no longer pending.' } };
   }

@@ -51,7 +51,7 @@ Note: TASK-040 rate limits is done, merged (#311).
 17. TASK-052 reviewer helper and queue order: assigned 2 January, branch `agent/openhands/task-052-reviewer-helper` from latest main. Needs TASK-027, merged.
 18. TASK-067 backup and prove a restore: drafted, PR #339 open. Needs TASK-041 and TASK-049, both merged.
 19. TASK-090 student pathways: drafted, PR #340 open. Needs TASK-059 and TASK-061, both merged.
-20. TASK-093 teacher role and login: assigned 2 January, branch `agent/openhands/task-093-teacher-role` from latest main. Needs TASK-080, merged.
+20. TASK-093 teacher role and login: drafted on branch `agent/openhands/task-093-teacher-role` from latest main. Needs TASK-080, merged.
 21. TASK-034 reviewer screens in MEDHORA: assigned 2 January, branch `agent/openhands/task-034-reviewer-screens` from latest main. Needs TASK-027 (merged) and TASK-031 on main. TASK-031 is draft PR #338, so start when TASK-031 is merged.
 22. TASK-020 tutor module: moved from the pilot lead list, assigned 2 January, branch `agent/openhands/task-020-tutor` from latest main. Ready now; old PR #234 is closed, start fresh.
 23. TASK-033 parent and guardian screens: moved from the pilot lead list, assigned 2 January, branch `agent/openhands/task-033-guardian-portal` from latest main. Needs TASK-029 on main. TASK-029 is draft PR #335, so start when TASK-029 is merged.

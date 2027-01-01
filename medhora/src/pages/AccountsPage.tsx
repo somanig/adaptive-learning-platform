@@ -101,6 +101,7 @@ export default function AccountsPage() {
                   <select value={account.role} disabled={loading} onChange={(event) => void changeRole(account, event.target.value)}>
                     <option value="student">Student</option>
                     <option value="guardian">Guardian</option>
+                    <option value="teacher">Teacher</option>
                     <option value="admin">Admin</option>
                   </select>
                 </td>

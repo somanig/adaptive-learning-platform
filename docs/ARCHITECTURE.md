@@ -105,7 +105,7 @@ Everything runs on **one modular Cloudflare Worker API**, using **Turso** for da
 
 | Module | Owns | Taken from |
 |---|---|---|
-| `auth` | Verifies Firebase tokens, resolves the user, enforces roles (`student`, `guardian`, `reviewer`, `admin`) | Both live apps |
+| `auth` | Verifies Firebase tokens, resolves the user, enforces roles (`student`, `guardian`, `teacher`, `reviewer`, `admin`) | Both live apps |
 | `content` | Curriculum (subjects → levels → strands → objectives), question bank, generator, review queue, release state | MEDHORA curriculum + pilot review/release |
 | `practice` | Practice sessions, check sessions, attempts, scoring | MEDHORA practice flow |
 | `learning` | Learner profile, mastery states, diagnostic, misconceptions, next-item selection, spaced revisit | Ported from the prototype |
@@ -191,7 +191,7 @@ This is what you chose. It is faster than reviewed-only, but it exposes children
 ## 8. Sign-in and roles
 
 - Keep Firebase Authentication with Google sign-in. The API checks the Firebase ID token on every request.
-- One role set: `student`, `guardian`, `reviewer`, `admin`. Stored in `users.role`, with admin roles granted only by an existing admin and recorded in `audit_log`.
+- One role set: `student`, `guardian`, `teacher`, `reviewer`, `admin`. `student`, `guardian`, `reviewer` and `admin` are stored in `users.role`. The teacher role is an add-only grant in `teacher_accounts`, because the canonical `users.role` check predates it; the effective role is `teacher` unless the account is an admin. Admin and teacher roles are granted only by an existing admin and recorded in `audit_log`.
 - A child account becomes active only after a guardian links to it and gives consent. This is the pilot's flow, applied across MEDHORA.
 
 ---

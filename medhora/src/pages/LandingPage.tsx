@@ -98,7 +98,7 @@ export default function LandingPage() {
   const [user, setUser] = useState<User | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
   const [workspaceUserId, setWorkspaceUserId] = useState<string | null>(null);
-  const [workspacePersona, setWorkspacePersona] = useState<'parent' | 'student'>('student');
+  const [workspacePersona, setWorkspacePersona] = useState<'parent' | 'student' | 'teacher'>('student');
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -123,7 +123,7 @@ export default function LandingPage() {
     medhoraRequest<{ profile: { persona?: string } | null }>(user, '/api/me/profile')
       .then(({ profile }) => {
         if (!active) return;
-        setWorkspacePersona(profile?.persona === 'parent' ? 'parent' : 'student');
+        setWorkspacePersona(profile?.persona === 'parent' ? 'parent' : profile?.persona === 'teacher' ? 'teacher' : 'student');
       })
       .catch(() => {
         if (active) setWorkspacePersona('student');
@@ -144,6 +144,9 @@ export default function LandingPage() {
   }
   if (authChecked && user && workspacePersona === 'parent') {
     return <GuardianDashboard user={user} onSignOut={() => void handleWorkspaceSignOut()}/>;
+  }
+  if (authChecked && user && workspacePersona === 'teacher') {
+    return <main className="guardian-shell"><div className="guardian-loading">Opening your teacher workspace…</div></main>;
   }
   if (authChecked && user) return <StudentHome user={user}/>;
 

@@ -720,8 +720,8 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
             if (!body) return jsonResponse({ error: 'Invalid JSON body.' }, 400);
             const role = body.role;
             const enabled = body.enabled;
-            if (role !== undefined && (typeof role !== 'string' || !['student', 'guardian', 'admin'].includes(role))) {
-              return jsonResponse({ error: 'Role must be student, guardian or admin.' }, 400);
+            if (role !== undefined && (typeof role !== 'string' || !['student', 'guardian', 'teacher', 'admin'].includes(role))) {
+              return jsonResponse({ error: 'Role must be student, guardian, teacher or admin.' }, 400);
             }
             if (enabled !== undefined && typeof enabled !== 'boolean' && enabled !== 0 && enabled !== 1) {
               return jsonResponse({ error: 'Enabled must be true or false.' }, 400);
@@ -762,7 +762,14 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         const db = getDb(env);
         if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
         try {
-          const account = await db.execute({ sql: 'SELECT role, enabled FROM users WHERE uid = ?', args: [uid] });
+          const account = await db.execute({
+            sql: `SELECT CASE WHEN t.uid IS NOT NULL AND u.role <> 'admin' THEN 'teacher' ELSE u.role END AS role,
+              u.enabled AS enabled
+              FROM users u
+              LEFT JOIN teacher_accounts t ON t.uid = u.uid AND t.revoked_at IS NULL
+              WHERE u.uid = ?`,
+            args: [uid],
+          });
           const row = account.rows[0] as { role?: unknown; enabled?: unknown } | undefined;
           if (!row) return jsonResponse({ error: 'This account has not been enrolled.' }, 403);
           if (Number(row.enabled) !== 1) return jsonResponse({ error: 'This account is disabled.' }, 403);

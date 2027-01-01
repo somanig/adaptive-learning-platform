@@ -12,9 +12,10 @@ export function accountFirstName(user: User | null): string {
   return user.email ?? '';
 }
 
-// A signed-in admin lands on the admin dashboard from the home page and the practice page.
-// The parent view link adds ?view=parent, and that stays where it is so an admin who is also
-// a parent can open the parent dashboard without editing the address.
+// A signed-in admin or teacher lands in the matching workspace from the home
+// page and the practice page. The parent view link adds ?view=parent, and that
+// stays where it is so a staff account can open the parent dashboard without
+// editing the address.
 export function shouldSendAdminHome(path: string, search: string): boolean {
   if (path !== '/' && path !== '/practice') return false;
   const view = new URLSearchParams(search).get('view');
@@ -32,9 +33,11 @@ export function useAdminRedirect(enabled: boolean): void {
         if (!user) return;
         medhoraRequest<{ role?: string }>(user, '/api/me')
           .then((me) => {
-            if (!active || me?.role !== 'admin') return;
-            if (window.location.pathname === '/admin' || window.location.pathname.startsWith('/admin/')) return;
-            window.history.replaceState(null, '', '/admin');
+            if (!active) return;
+            const target = me?.role === 'admin' ? '/admin' : me?.role === 'teacher' ? '/teacher' : null;
+            if (!target) return;
+            if (window.location.pathname === target || window.location.pathname.startsWith(target + '/')) return;
+            window.history.replaceState(null, '', target);
             window.dispatchEvent(new PopStateEvent('popstate'));
           })
           .catch(() => {});

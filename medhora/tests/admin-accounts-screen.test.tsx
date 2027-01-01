@@ -35,6 +35,7 @@ describe('admin accounts screen', () => {
   it('confirms and submits a self-role change', async () => {
     render(<AccountsPage />);
     const select = await screen.findByDisplayValue('Admin');
+    expect(screen.getByRole('option', { name: 'Teacher' })).toBeInTheDocument();
     fireEvent.change(select, { target: { value: 'student' } });
     expect(window.confirm).toHaveBeenCalledWith(expect.stringContaining('Your administrator access will be removed immediately'));
     await waitFor(() => expect(medhoraRequest).toHaveBeenCalledWith(admin, '/api/admin/accounts/user-2', expect.objectContaining({ method: 'PATCH' })));

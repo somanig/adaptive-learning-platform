@@ -52,6 +52,18 @@ describe('useAdminRedirect', () => {
     await waitFor(() => expect(window.location.pathname).toBe('/admin'));
   });
 
+  it('sends a signed-in teacher from the home page to the teacher workspace', async () => {
+    vi.clearAllMocks();
+    window.history.replaceState(null, '', '/');
+    const user = { uid: 'teacher-1' } as unknown as User;
+    signInAs(user, 'teacher');
+
+    render(<Harness enabled />);
+
+    await waitFor(() => expect(window.location.pathname).toBe('/teacher'));
+    expect(medhoraRequest).toHaveBeenCalledWith(user, '/api/me');
+  });
+
   it('leaves students and parents on the home page', async () => {
     vi.clearAllMocks();
     window.history.replaceState(null, '', '/');
