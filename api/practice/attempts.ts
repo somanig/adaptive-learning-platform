@@ -3,7 +3,7 @@ import type { AnswerChecker, AttemptOutcome, CheckableQuestion, PracticeAttempt,
 export interface RecordAttemptInput {
   attemptId: string; sessionId: string; learnerId: string; itemId?: string | null; generatedItemId?: string | null;
   objectiveId: string; question: CheckableQuestion; response: string; skipped?: boolean;
-  timeMs?: number; hintsUsed?: number; misconceptionCode?: string | null; at?: string;
+  timeMs?: number; hintsUsed?: number; misconceptionCode?: string | null; practiceMethod?: PracticeAttempt['practiceMethod']; at?: string;
 }
 export interface RecordAttemptResult {
   outcome: AttemptOutcome; correct: boolean; correctAnswer: string; steps: readonly string[];
@@ -42,6 +42,8 @@ function validate(input: RecordAttemptInput): void {
   if (input.hintsUsed !== undefined && (!Number.isSafeInteger(input.hintsUsed) || input.hintsUsed < 0)) throw new Error('hintsUsed must be a non-negative integer.');
   if (input.at !== undefined && !Number.isFinite(Date.parse(input.at))) throw new Error('Invalid attempt timestamp.');
   if (input.misconceptionCode != null && !/^[A-Za-z0-9_.-]{1,100}$/.test(input.misconceptionCode)) throw new Error('Invalid misconception code.');
+  const practiceMethods = ['visual', 'guided', 'independent', 'error-detective', 'puzzle', 'real-world', 'two-ways', 'mastery'];
+  if (input.practiceMethod !== undefined && !practiceMethods.includes(input.practiceMethod)) throw new Error('Invalid practice method.');
 }
 function sameAttempt(existing: PracticeAttempt, input: RecordAttemptInput): boolean {
   const expectedMisconception = input.skipped ? null : (existing.correct ? null : input.misconceptionCode ?? null);
@@ -49,7 +51,7 @@ function sameAttempt(existing: PracticeAttempt, input: RecordAttemptInput): bool
     existing.itemId === (input.itemId ?? null) && existing.generatedItemId === (input.generatedItemId ?? null) &&
     existing.response === input.response && existing.timeMs === (input.timeMs ?? 0) &&
     existing.hintsUsed === (input.hintsUsed ?? 0) && (existing.outcome === 'skipped') === Boolean(input.skipped) &&
-    existing.misconceptionCode === expectedMisconception;
+    existing.misconceptionCode === expectedMisconception && existing.practiceMethod === input.practiceMethod;
 }
 async function persistMisconception(store: PracticeStore, attempt: PracticeAttempt, objectiveId: string): Promise<void> {
   if (!attempt.misconceptionCode) return;
@@ -87,6 +89,7 @@ export async function recordAttempt(store: PracticeStore, checker: AnswerChecker
     itemId: input.itemId ?? null, generatedItemId: input.generatedItemId ?? null,
     response: input.response, correct, outcome, timeMs: input.timeMs ?? 0, hintsUsed: input.hintsUsed ?? 0,
     misconceptionCode: outcome === 'incorrect' ? input.misconceptionCode ?? null : null,
+    practiceMethod: input.practiceMethod,
     at: input.at ?? new Date().toISOString(),
   };
   const inserted = await store.createAttemptIfAbsent(attempt);
