@@ -38,6 +38,10 @@ export default function AccountsPage() {
 
   async function changeRole(account: AdminAccount, role: string) {
     if (!user) return;
+    const isSelf = account.uid === user.uid;
+    if (isSelf && !window.confirm('Change your own role? Your administrator access will be removed immediately. You will need another active administrator to restore it.')) return;
+    if (role === 'admin' && account.role !== 'admin' && !window.confirm('Grant administrator access to this account?')) return;
+    if (account.role === 'admin' && role !== 'admin' && !window.confirm('Remove administrator access from this account?')) return;
     setLoading(true); setError(''); setMessage('');
     try {
       await medhoraRequest(user, '/api/admin/accounts/' + encodeURIComponent(account.uid), {
