@@ -7,6 +7,10 @@ export type TopicVideoDetails = {
   url: string;
 };
 
+export type TopicVideoState =
+  | { status: 'available'; video: TopicVideoDetails }
+  | { status: 'coming-soon' };
+
 type TopicVideoProps = {
   level: number;
   pathway: 'standard' | 'foundation' | null;
@@ -20,21 +24,37 @@ const topicVideos: Record<string, TopicVideoDetails> = {
     provider: 'Khan Academy',
     url: 'https://www.youtube.com/watch?v=640-86yn2wM',
   },
+  '6|standard|Ratio': {
+    title: 'Ratios Song',
+    description: 'An animated song introducing ratios, comparing quantities and simplifying ratios.',
+    provider: 'NUMBEROCK',
+    url: 'https://www.youtube.com/watch?v=zTiw-uP8q5w',
+  },
 };
+
+export function getTopicVideoState(
+  level: number,
+  pathway: 'standard' | 'foundation' | null,
+  topic: string,
+): TopicVideoState {
+  const curriculumPathway = level >= 5 ? pathway ?? 'standard' : 'common';
+  const video = topicVideos[`${level}|${curriculumPathway}|${topic}`];
+  return video ? { status: 'available', video } : { status: 'coming-soon' };
+}
 
 export function getTopicVideo(
   level: number,
   pathway: 'standard' | 'foundation' | null,
   topic: string,
 ): TopicVideoDetails | null {
-  const curriculumPathway = level >= 5 ? pathway ?? 'standard' : 'common';
-  return topicVideos[`${level}|${curriculumPathway}|${topic}`] ?? null;
+  const state = getTopicVideoState(level, pathway, topic);
+  return state.status === 'available' ? state.video : null;
 }
 
 export default function TopicVideo({ level, pathway, topic }: TopicVideoProps) {
   if (!topic) return null;
 
-  const video = getTopicVideo(level, pathway, topic);
+  const state = getTopicVideoState(level, pathway, topic);
 
   return (
     <section className="mh-topic-video" aria-labelledby="mh-topic-video-title">
@@ -43,21 +63,23 @@ export default function TopicVideo({ level, pathway, topic }: TopicVideoProps) {
           <p className="mh-topic-video-eyebrow">LEARN BEFORE YOU PRACTISE</p>
           <h2 id="mh-topic-video-title">Watch a topic video</h2>
         </div>
-        <span className="mh-topic-video-duration">{video ? 'Video lesson' : 'Coming soon'}</span>
+        <span className="mh-topic-video-duration">
+          {state.status === 'available' ? 'Video lesson' : 'Coming soon'}
+        </span>
       </div>
-      {video ? (
+      {state.status === 'available' ? (
         <a
           className="mh-topic-video-link"
-          href={video.url}
+          href={state.video.url}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Watch ${video.title} on ${video.provider} (opens in a new tab)`}
+          aria-label={`Watch ${state.video.title} on ${state.video.provider} (opens in a new tab)`}
         >
           <span className="mh-topic-video-play" aria-hidden="true">▶</span>
           <span className="mh-topic-video-copy">
-            <strong>{video.title}</strong>
-            <span>{video.description}</span>
-            <small>{video.provider} · Opens in a new tab</small>
+            <strong>{state.video.title}</strong>
+            <span>{state.video.description}</span>
+            <small>{state.video.provider} · Opens in a new tab</small>
           </span>
           <span className="mh-topic-video-arrow" aria-hidden="true">↗</span>
         </a>
