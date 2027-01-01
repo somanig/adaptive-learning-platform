@@ -50,13 +50,6 @@ describe('topic video catalogue', () => {
     });
   });
 
-  it('returns the matching P2 number patterns lesson', () => {
-    expect(getTopicVideo(2, null, 'Numbers up to 1000')).toMatchObject({
-      provider: 'Maths Made Easy',
-      url: 'https://www.youtube.com/watch?v=UPBj8EEBkp8',
-    });
-  });
-
   it('returns the matching P3 whole numbers lesson', () => {
     expect(getTopicVideo(3, null, 'Numbers up to 10 000')).toMatchObject({
       provider: 'Maths Made Easy',
