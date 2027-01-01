@@ -155,6 +155,8 @@ describe('MEDHORA onboarding and topic picker', () => {
       .find((url) => url.includes('/api/practice/next'));
     expect(sentUrl).toBeTruthy();
     const sentId = new URL(sentUrl!, 'https://example.test').searchParams.get('curriculumId');
+    expect(new URL(sentUrl!, 'https://example.test').searchParams.get('method')).toBe('visual');
+    expect(screen.getByText('Addition jump')).toBeInTheDocument();
     expect(sentId).not.toBeNull();
     expect(exactCurriculumIds).toContain(sentId);
     expect(screen.getByText('Question 1 of 3')).toBeInTheDocument();
