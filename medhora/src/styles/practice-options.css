@@ -33,3 +33,14 @@
   .practice-visual-model { gap: 8px; padding: 10px; }
   .practice-visual-model > div { min-width: 72px; padding: 9px 6px; }
 }
+
+.practice-visual-model { display: grid; gap: 10px; margin: 14px 0; padding: 15px; border: 1px solid #c9d8f5; border-radius: 16px; background: linear-gradient(135deg, #f0f7ff, #f8f4ff); color: #27345b; }
+.practice-visual-title { color: #4c3a91; font-size: 13px; }
+.practice-visual-pair { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.practice-visual-pair > div { display: grid; gap: 5px; min-width: 90px; max-width: 100%; padding: 11px; border: 1px solid #d8def0; border-radius: 12px; background: #fff; text-align: center; overflow-wrap: anywhere; }
+.practice-visual-pair span { color: #64748b; font-size: 10px; }
+.practice-visual-pair strong { color: #312e81; font-size: 16px; }
+.practice-balance-equals { color: #7c3aed; font-size: 22px; font-weight: 800; }
+.practice-visual-model > p { margin: 0; color: #514b6c; font-size: 12px; line-height: 1.55; }
+.practice-method-task, .practice-reflection-prompt { margin: 10px 0; padding: 11px 13px; border-radius: 12px; background: #f0f8ff; color: #294b69; font-size: 12px; line-height: 1.6; }
+.practice-reflection-prompt { border: 1px solid #cce8dc; background: #f0fbf5; color: #24543e; }

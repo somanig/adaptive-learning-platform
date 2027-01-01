@@ -20,28 +20,29 @@ describe('topic practice methods', () => {
 
   it('turns an algebra equation into a balanced visual model', () => {
     const view = presentPracticeQuestion(algebraQuestion, 'visual', 'Algebra');
-    expect(view.visualLeft).toBe('x + 5');
-    expect(view.visualRight).toBe('12');
-    expect(view.hint).toMatch(/balanced scale/i);
+    expect(view.visualModel).toMatchObject({ kind: 'balance', left: 'x + 5', right: '12' });
+    expect(view.hint).toMatch(/balance/i);
+    expect(view.methodTask).toMatch(/model/i);
   });
 
   it('presents an incorrect learner claim without changing the answer key', () => {
     const view = presentPracticeQuestion(algebraQuestion, 'error-detective', 'Algebra');
     expect(view.learnerClaim).not.toBe(algebraQuestion.answer);
-    expect(view.prompt).toMatch(/check the claim/i);
+    expect(view.methodTask).toMatch(/detect the error/i);
+    expect(view.prompt).toMatch(/decide whether the claim is correct/i);
     expect(algebraQuestion.answer).toBe('7');
   });
 
   it('reframes algebra as a real-world unknown-number problem', () => {
     const view = presentPracticeQuestion(algebraQuestion, 'real-world', 'Algebra');
     expect(view.prompt).toMatch(/number is increased by 5/i);
-    expect(view.prompt).toMatch(/make 12/i);
+    expect(view.prompt).toMatch(/result is 12/i);
   });
 
   it('offers a second strategy for compare-method practice', () => {
     const view = presentPracticeQuestion(algebraQuestion, 'two-ways', 'Algebra');
-    expect(view.secondStrategy).toMatch(/missing-number method/i);
-    expect(view.hint).toMatch(/different representation/i);
+    expect(view.secondStrategy).toMatch(/inverse operation|different way|representation/i);
+    expect(view.hint).toMatch(/alternative strategy/i);
   });
 
   it('keeps a topic-specific reasoning hint for non-algebra visual practice', () => {
@@ -49,7 +50,46 @@ describe('topic practice methods', () => {
       ...algebraQuestion,
       text: 'A rectangle is 4 cm long and 3 cm wide. Find its area.',
     }, 'visual', 'Area and Perimeter');
-    expect(view.visualLeft).toBeNull();
-    expect(view.hint).toMatch(/quick sketch or model/i);
+    expect(view.visualModel).toMatchObject({ kind: 'reasoning-map' });
+    expect(view.hint).toMatch(/organise the known information/i);
   });
+  it('builds different visual representations for multiplication, fractions, area and ratio', () => {
+    const multiplication = presentPracticeQuestion({ ...algebraQuestion, text: 'What is 6 × 4?' }, 'visual', 'Multiplication');
+    const fraction = presentPracticeQuestion({ ...algebraQuestion, text: 'What is 2/5 of 30?' }, 'visual', 'Fractions');
+    const area = presentPracticeQuestion({ ...algebraQuestion, text: 'A rectangle has length 8 cm and width 3 cm. What is its area in cm²?' }, 'visual', 'Area and Perimeter');
+    const ratio = presentPracticeQuestion({ ...algebraQuestion, text: 'Divide 24 in the ratio 1:2. What is the first part?' }, 'visual', 'Ratio');
+    const percentage = presentPracticeQuestion({ ...algebraQuestion, text: 'What is 25% of 80?' }, 'visual', 'Percentage');
+    expect(multiplication.visualModel?.kind).toBe('equal-groups');
+    expect(fraction.visualModel?.kind).toBe('fraction-parts');
+    expect(area.visualModel?.kind).toBe('area-array');
+    expect(ratio.visualModel?.kind).toBe('ratio-bars');
+    expect(percentage.visualModel?.kind).toBe('percentage-bar');
+  });
+
+  it('provides an actual alternate strategy for common operations', () => {
+    const multiplication = presentPracticeQuestion({ ...algebraQuestion, text: 'What is 6 × 4?' }, 'two-ways', 'Multiplication');
+    const fraction = presentPracticeQuestion({ ...algebraQuestion, text: 'What is 2/5 of 30?' }, 'two-ways', 'Fractions');
+    expect(multiplication.secondStrategy).toMatch(/repeated addition/i);
+    expect(fraction.secondStrategy).toMatch(/one equal part/i);
+  });
+
+  it('gives every method a distinct learning task rather than only renaming the same question', () => {
+    const views = practiceMethods.map((method) => presentPracticeQuestion(algebraQuestion, method.id, 'Algebra'));
+    expect(views.every((view) => view.methodTask.length > 20)).toBe(true);
+    expect(new Set(views.map((view) => view.methodTask)).size).toBe(8);
+    expect(views.some((view) => view.reflectionPrompt !== null)).toBe(true);
+  });
+
+  it('keeps real-world questions grounded in the original context when no rewrite is supported', () => {
+    const question = { ...algebraQuestion, text: 'A cyclist travels 60 km in 3 hours. What is the average speed in km/h?' };
+    const view = presentPracticeQuestion(question, 'real-world', 'Speed');
+    expect(view.prompt).toBe(question.text);
+    expect(view.methodTask).toMatch(/units/i);
+    const addition = presentPracticeQuestion({ ...algebraQuestion, text: 'What is 12 + 9?' }, 'real-world', 'Addition');
+    expect(addition.prompt).toMatch(/storybooks/i);
+    expect(addition.prompt).toMatch(/12/);
+    const division = presentPracticeQuestion({ ...algebraQuestion, text: 'What is 36 ÷ 4?' }, 'real-world', 'Division');
+    expect(division.prompt).toMatch(/shares 36 cards equally among 4 groups/i);
+  });
+
 });

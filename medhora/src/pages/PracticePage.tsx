@@ -258,7 +258,7 @@ export default function PracticePage() {
     }
   }, [topicRows, curriculumId]);
 
-  const fetchQuestion = useCallback(async (topic: string, nextNumber: number) => {
+  const fetchQuestion = useCallback(async (topic: string, nextNumber: number, methodId: PracticeMode['id']) => {
     if (!user || !profile) return;
     const matching = rows.filter((item) =>
       item.level === profile.primaryLevel &&
@@ -279,7 +279,7 @@ export default function PracticePage() {
       const token = await user.getIdToken();
       const id = curriculumRowId(row);
       setActiveCurriculumId(id);
-      const response = await fetch(`${API_BASE}/api/practice/next?curriculumId=${encodeURIComponent(id)}&after=${Date.now()}`, {
+      const response = await fetch(`${API_BASE}/api/practice/next?curriculumId=${encodeURIComponent(id)}&method=${encodeURIComponent(methodId)}&after=${Date.now()}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
@@ -303,7 +303,7 @@ export default function PracticePage() {
       if (questionNumber >= mode.questionCount) {
         setSessionDone(true);
       } else {
-        void fetchQuestion(curriculumId, questionNumber + 1);
+        void fetchQuestion(curriculumId, questionNumber + 1, mode.id);
       }
     }, delay);
     return () => window.clearTimeout(timer);
@@ -375,7 +375,7 @@ export default function PracticePage() {
     if (!user || !profile || !curriculumId) return;
     clearSession();
     setMode(selected);
-    await fetchQuestion(curriculumId, 1);
+    await fetchQuestion(curriculumId, 1, selected.id);
   }
 
   async function checkAnswer() {
@@ -585,15 +585,20 @@ export default function PracticePage() {
             {question ? (
               <>
                 <p className="mh-question-title">{curriculumTitle}</p>
-                {presentation?.visualLeft && presentation.visualRight && (
-                  <div className="practice-visual-model" aria-label="Balanced equation visual model">
-                    <div><span>Left side</span><strong>{presentation.visualLeft}</strong></div>
-                    <span className="practice-balance-equals" aria-hidden="true">=</span>
-                    <div><span>Right side</span><strong>{presentation.visualRight}</strong></div>
+                {presentation?.visualModel && (
+                  <div className={`practice-visual-model is-${presentation.visualModel.kind}`} aria-label={presentation.visualModel.title}>
+                    <strong className="practice-visual-title">{presentation.visualModel.title}</strong>
+                    <div className="practice-visual-pair">
+                      <div><span>First part</span><strong>{presentation.visualModel.left}</strong></div>
+                      <span className="practice-balance-equals" aria-hidden="true">↔</span>
+                      <div><span>Related part</span><strong>{presentation.visualModel.right}</strong></div>
+                    </div>
+                    <p>{presentation.visualModel.explanation}</p>
                   </div>
                 )}
                 <p className="mh-question-text">{presentation?.prompt ?? question.text}</p>
                 {presentation?.hint && <p className="practice-method-hint"><strong>Try this:</strong> {presentation.hint}</p>}
+                {presentation?.methodTask && <p className="practice-method-task">{presentation.methodTask}</p>}
                 {presentation?.learnerClaim && <p className="practice-learner-claim"><strong>Learner’s claim:</strong> {presentation.learnerClaim}</p>}
                 {question.format === 'multiple_choice' ? (
                   <div className="mh-answer-choices">
@@ -639,7 +644,8 @@ export default function PracticePage() {
                         {result.steps.map((step, index) => <li key={index}>{step}</li>)}
                       </ol>
                     )}
-                    {presentation?.secondStrategy && <p className="practice-second-strategy"><strong>Another way to think about it:</strong> {presentation.secondStrategy}</p>}
+                    {presentation?.secondStrategy && <p className="practice-second-strategy"><strong>Another way to solve it:</strong> {presentation.secondStrategy}</p>}
+                    {presentation?.reflectionPrompt && <p className="practice-reflection-prompt"><strong>Think back:</strong> {presentation.reflectionPrompt}</p>}
                     <p className="practice-next-note">The next question loads by itself.</p>
                   </div>
                 )}
@@ -649,7 +655,7 @@ export default function PracticePage() {
             ) : (
               <div className="mh-practice-empty">
                 <p>We could not load a question.</p>
-                <button className="mh-outline-button" onClick={() => { void fetchQuestion(curriculumId, questionNumber || 1); }}>Try again</button>
+                <button className="mh-outline-button" onClick={() => { void fetchQuestion(curriculumId, questionNumber || 1, mode.id); }}>Try again</button>
               </div>
             )}
 

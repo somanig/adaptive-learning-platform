@@ -199,6 +199,9 @@ async function handleProfile(uid: string, request: Request, env: Env): Promise<R
 async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
   const curriculumId = url.searchParams.get('curriculumId');
   if (!curriculumId) return jsonResponse({ error: 'curriculumId is required.' }, 400);
+  const requestedMethod = url.searchParams.get('method') ?? 'independent';
+  const allowedMethods = new Set(['visual', 'guided', 'independent', 'error-detective', 'puzzle', 'real-world', 'two-ways', 'mastery']);
+  if (!allowedMethods.has(requestedMethod)) return jsonResponse({ error: 'Unknown practice method.' }, 400);
   const db = getDb(env);
   if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
   try {
@@ -240,10 +243,13 @@ async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
     const question = generateQuestion(curriculumRow);
     if (!question) return jsonResponse({ error: 'No question template for this topic yet.' }, 404);
     const attemptId = crypto.randomUUID();
+    // Persist the selected learning method with the server-owned question so the
+    // completed attempt retains evidence of how the learner practised.
+    const questionWithMethod = { ...question, practiceMethod: requestedMethod };
     await db.execute({
       sql: `INSERT INTO practice_questions (attempt_id, uid, curriculum_id, question_json)
             VALUES (?, ?, ?, ?)`,
-      args: [attemptId, uid, String(curriculumRow.id), JSON.stringify(question)],
+      args: [attemptId, uid, String(curriculumRow.id), JSON.stringify(questionWithMethod)],
     });
     return jsonResponse({
       attemptId,
@@ -335,6 +341,7 @@ export async function getStudentSummary(db: Db, uid: string) {
       COUNT(DISTINCT COALESCE(c.topic, p.curriculum_id)) AS topics
       FROM practice_attempts p LEFT JOIN curriculum c ON c.id = p.curriculum_id WHERE p.uid = ?`, args: [uid] }),
     db.execute({ sql: `SELECT p.id AS attemptId, p.curriculum_id AS curriculumId, COALESCE(c.topic, p.curriculum_id) AS topic,
+      json_extract(p.question_json, '$.practiceMethod') AS practiceMethod,
       p.outcome AS outcome, p.created_at AS createdAt
       FROM practice_attempts p LEFT JOIN curriculum c ON c.id = p.curriculum_id
       WHERE p.uid = ? ORDER BY p.created_at DESC, p.id DESC LIMIT 10`, args: [uid] }),
@@ -372,6 +379,7 @@ export async function getStudentSummary(db: Db, uid: string) {
       curriculumId: String(row.curriculumId),
       topic: String(row.topic),
       outcome: String(row.outcome),
+      practiceMethod: row.practiceMethod === null || row.practiceMethod === undefined ? null : String(row.practiceMethod),
       createdAt: String(row.createdAt),
     })),
     accuracyByTopic: topics.rows.map((row) => {

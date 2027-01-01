@@ -12,7 +12,7 @@ export type StudentSummary = {
   lastActive: string | null;
   points?: number;
   streakDays?: number;
-  recentAttempts: { attemptId: string; curriculumId: string; topic: string; outcome: string; createdAt: string }[];
+  recentAttempts: { attemptId: string; curriculumId: string; topic: string; outcome: string; practiceMethod: string | null; createdAt: string }[];
   accuracyByTopic: { topic: string; correct: number; incorrect: number; accuracy: number | null }[];
 };
 

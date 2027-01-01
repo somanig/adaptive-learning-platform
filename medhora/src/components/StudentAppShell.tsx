@@ -54,6 +54,15 @@ function prettyDate(value: string) {
   return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 }
 
+function practiceMethodLabel(value: string | null) {
+  const labels: Record<string, string> = {
+    visual: 'Visual models', guided: 'Guided learning', independent: 'Independent practice',
+    'error-detective': 'Find the mistake', puzzle: 'Puzzle challenge', 'real-world': 'Real-world problems',
+    'two-ways': 'Solve it two ways', mastery: 'Mastery quiz',
+  };
+  return value ? labels[value] ?? 'Practice method' : 'Method not recorded';
+}
+
 export default function StudentAppShell(props: Props) {
   const {
     user, profile, topicRows, curriculumId, onTopicChange, summary,
@@ -222,7 +231,7 @@ export default function StudentAppShell(props: Props) {
             <section className="mh-card mh-recent-card">
               <div className="mh-card-heading"><div><p className="mh-eyebrow">YOUR ACTIVITY</p><h2>Recent work</h2></div><button className="mh-text-link" onClick={() => navigate('Levels & topics')}>Browse levels & topics →</button></div>
               {summaryLoading ? <p className="mh-muted">Loading recent activity…</p> : summaryError ? <p className="mh-error" role="alert">{summaryError}</p> : summary?.recentAttempts.length ? <div className="mh-recent-list">{summary.recentAttempts.map((item) => <div className="mh-recent-row" key={item.attemptId}>
-                <span className="mh-recent-icon">✎</span><div><strong>{item.topic}</strong><small>{prettyDate(item.createdAt)} · {item.outcome === 'correct' ? 'Correct' : 'Try again'}</small></div><b className={item.outcome === 'correct' ? 'is-correct' : 'is-review'}>{item.outcome === 'correct' ? 'Correct' : 'Review'}</b>
+                <span className="mh-recent-icon">✎</span><div><strong>{item.topic}</strong><small>{prettyDate(item.createdAt)} · {item.outcome === 'correct' ? 'Correct' : 'Try again'} · {practiceMethodLabel(item.practiceMethod)}</small></div><b className={item.outcome === 'correct' ? 'is-correct' : 'is-review'}>{item.outcome === 'correct' ? 'Correct' : 'Review'}</b>
               </div>)}</div> : <div className="mh-empty-inline"><span>◷</span><div><strong>No saved practice yet</strong><p>Your recent questions will appear here after your first practice session.</p></div><button className="mh-button-primary" onClick={() => navigate('Practice')}>Start practising</button></div>}
             </section>
 
