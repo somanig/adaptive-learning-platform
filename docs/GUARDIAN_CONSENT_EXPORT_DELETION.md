@@ -1,17 +1,18 @@
 # Guardian, consent, export and deletion layer
 
-This layer adds server-side guardian ownership and child-data controls to the Cloudflare Worker and D1 application. Firebase Authentication is still used for sign-in only. All child-data authorization is checked in the Worker against D1 on every request.
+This document covers the legacy Cloudflare/D1 guardian controls and the live MEDHORA Worker/Turso parent workspace. Firebase Authentication is used for sign-in only. Child-data authorization is checked server-side on every request.
 
 ## Migrations
 
-The migrations are in the existing Wrangler migration folder, `cloudflare/migrations/`, and use only numbers `0004` to `0006`:
+The legacy D1 migrations are in the Wrangler folder, `cloudflare/migrations/`, and use numbers `0004` to `0006`:
 
 - `0004_guardian_children.sql` — adds the `guardian` role to `users`, creates `child_profiles` and `guardian_children`, and adds a trigger that always creates the primary guardian link.
 - `0005_guardian_consent.sql` — creates `consent_records` with the consent text version, grant timestamp, withdrawal timestamp and one active consent per child.
 - `0006_guardian_deletion.sql` — creates `deletion_requests` and `deletion_audit`.
-- `0008_learner_login_activity.sql` — stores minimal learner sign-in timestamps (no IP, device fingerprint, email or token).
 
-Apply them with the normal ordered Wrangler D1 migration process. Do not run ad hoc SQL against the live database.
+Apply the legacy files with the normal ordered Wrangler D1 migration process. Do not run ad hoc SQL against the live database.
+
+The live MEDHORA Worker uses the ordered Turso migration set in `medhora/migrations/`. The parent dashboard adds `0008_learner_login_activity.sql` there to store minimal learner sign-in timestamps (no IP, device fingerprint, email or token). The normal MEDHORA deploy workflow applies it after the backup guard; coding tasks must not run it against the live database.
 
 ## Roles and family isolation
 
