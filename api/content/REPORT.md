@@ -242,3 +242,27 @@ The current GitHub pull-request diff reports 3,000 additions and 12 deletions. T
 | `api/content/REPORT.md` | changed | Record this follow-up | 247 | Documentation review |
 
 **Checks:** GitHub source inspection confirms the implementation changes are limited to `api/content/` and both test files were not edited. Local runtime tests were not run because no terminal is being used. CI gate on the current head is the required runtime verification; no pass is claimed before it completes. No new dependencies.
+
+## TASK-052: reviewer helper and queue order
+
+**Status:** Draft PR on the existing branch. Local checks pass; CI on the head is the required runtime check.
+
+- Added `api/content/reviewHelper.ts`, a pure helper that flags the three likely-problem kinds from the task: duplicate wording or duplicate answer set against the other questions in the objective, a hint that gives the answer away, and a stored answer that disagrees with its own evaluator or with the marked option.
+- The helper does not re-implement detection. Hint leaks call `checkHintForAnswerLeak` from `lib/hintAnswerLeak.ts`, so the L0–L3 rule and the stem-number false-positive guard are the same ones used when a question is validated. Answer mismatches call `evaluateDeterministicAnswer` from `lib/mathEvaluator.ts`, so equivalent forms (`0.5` against `1/2`, unsimplified ratios) are not reported.
+- Two deliberate limits are recorded in the README. A shared answer only counts as a duplicate when the answer is distinctive, because a bare one or two digit number repeats across a topic by chance and would flag most of it. Flags never change the release gate; `reviewChecks.ts` still decides whether an objective can be released, and the helper only decides order and what the reviewer reads.
+- `getReviewQueue` now attaches `flags`, `reported` and `reasons` to each question, sorts reported first, then `answer_mismatch`, `hint_leak`, duplicates, then clean items, and sets `ordinal` to the display position. `getReviewQueueForActor` passes an optional `ReviewQueueOptions` through.
+- Student reports do not exist yet: the report route is still a placeholder (TASK-036). The queue therefore takes `reportedItemIds` as an explicit input instead of inventing a second report store. When the report route lands, the caller passes the reported IDs and the ordering applies with no further change.
+- The live MEDHORA reviewer panel already received `flagReasons` from its Worker queue but only showed "· flagged". It now lists the reasons under "Likely problems" for the selected question.
+
+| File | Change | Purpose | Lines now | Tests covering it |
+|---|---|---|---:|---|
+| `api/content/reviewHelper.ts` | added | Duplicate, hint-leak and answer-mismatch flags with plain reasons and severity | 203 | `api/content/tests/reviewHelper.test.ts` |
+| `api/content/reviewQueue.ts` | changed | Attach flags, reported state and reasons; order likely problems first | 470 | `api/content/tests/reviewQueue.test.ts` |
+| `api/content/tests/reviewHelper.test.ts` | added | Every flag kind, the shared-number guard, the stem-number guard, severity order and record mapping | 189 | Self |
+| `api/content/tests/reviewQueue.test.ts` | changed | Flagged above clean, reported above flagged, reasons shown, wrapper passes options | 276 | Self |
+| `api/content/tests/reviewReleaseFixtures.ts` | changed | Optional bundle mutator so a test can seed a leaking or reworded item | 116 | Both suites above |
+| `medhora/src/components/ReviewReleasePanel.tsx` | changed | Show the flag reasons for the selected question | 242 | `medhora/tests/reviewer-page.test.tsx` |
+| `medhora/tests/reviewer-page.test.tsx` | changed | A flagged question shows its reason | 97 | Self |
+| `api/content/README.md`, `api/content/REPORT.md` | changed | Record the helper, its reuse and its deliberate limits | | Documentation review |
+
+**Checks:** `npm run test:content` and `npm run lint` at the repository root, `npm run verify` in `medhora/`. No new package, no migration, no database change and no deployment. The helper reads records that were already loaded for the queue, so the queue makes no extra store call.

@@ -48,8 +48,10 @@ export async function seedBankItem(
   id: string,
   objectiveId = 'objective-synthetic-1',
   status: ContentItem['status'] = 'draft',
+  mutate?: (bundle: CanonicalQuestionBundle) => void,
 ): Promise<ContentItem> {
   const bundle = cloneBundle(id, objectiveId);
+  mutate?.(bundle);
   await store.upsertBundlesIdempotent({
     bundles: [bundle],
     workedExamples: [],
