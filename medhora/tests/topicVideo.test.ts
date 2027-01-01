@@ -268,8 +268,8 @@ describe('topic video catalogue', () => {
       url: 'https://www.youtube.com/watch?v=-mRqV6DrP_A',
     });
     expect(getTopicVideo(5, 'standard', 'Parallelogram, Rhombus and Trapezium')).toMatchObject({
-      provider: 'Singapore Spontaneous Math',
-      url: 'https://www.youtube.com/watch?v=KOlpcKR5OKU',
+      provider: 'YouTube',
+      url: 'https://www.youtube.com/watch?v=WMkY_uIku9Q',
     });
     expect(getTopicVideo(5, 'standard', 'Triangle')).toMatchObject({
       provider: 'Home Campus',
