@@ -174,14 +174,14 @@ export function presentPracticeQuestion(
       break;
     case 'real-world':
       methodTask = 'Name the quantities and their units. Decide which mathematical relationship represents the situation, then solve.';
-      const addition = question.text.match(/^What is (\\d+) \\+ (\\d+)\\?$/);
-      const subtraction = question.text.match(/^What is (\\d+) - (\\d+)\\?$/);
-      const multiplication = question.text.match(/^What is (\\d+) × (\\d+)\\?$/);
-      const division = question.text.match(/^What is (\\d+) ÷ (\\d+)\\?$/);
-      const fractionOf = question.text.match(/^What is (\\d+)\\/(\\d+) of (\\d+)\\?$/);
-      const percentageOf = question.text.match(/^What is (\\d+)% of (\\d+)\\?$/);
-      const ratioShare = question.text.match(/^Divide (\\d+) in the ratio (\\d+):(\\d+)\\. What is the first part\\?$/);
-      const equation = question.text.match(/^Solve for x:\\s*x\\s*([+-])\\s*(\\d+)\\s*=\\s*(\\d+)$/i);
+      const addition = question.text.match(/^What is (\d+) \+ (\d+)\?$/);
+      const subtraction = question.text.match(/^What is (\d+) - (\d+)\?$/);
+      const multiplication = question.text.match(/^What is (\d+) × (\d+)\?$/);
+      const division = question.text.match(/^What is (\d+) ÷ (\d+)\?$/);
+      const fractionOf = question.text.match(/^What is (\d+)\/(\d+) of (\d+)\?$/);
+      const percentageOf = question.text.match(/^What is (\d+)% of (\d+)\?$/);
+      const ratioShare = question.text.match(/^Divide (\d+) in the ratio (\d+):(\d+)\. What is the first part\?$/);
+      const equation = question.text.match(/^Solve for x:\s*x\s*([+-])\s*(\d+)\s*=\s*(\d+)$/i);
       if (equation) {
         prompt = `A number is ${equation[1] === '+' ? 'increased' : 'reduced'} by ${equation[2]} and the result is ${equation[3]}. What was the starting number?`;
       } else if (addition) {
