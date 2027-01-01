@@ -17,6 +17,7 @@ import { computePoints, computeDailyStreak } from './pointsStreak';
 import { getStudentProgress } from './progress';
 import { getStudentNextSteps } from './nextSteps';
 import { generateQuestion, checkAnswer } from '../shared/questionGenerator';
+import { readQuestionDiagram } from '../shared/questionDiagram';
 import type { Question, CurriculumRow } from '../shared/questionGenerator';
 
 const CORS_HEADERS = {
@@ -278,8 +279,10 @@ async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
         (curriculumRow.level >= 5 && curriculumRow.pathway !== String(profile.maths_pathway))) {
       return jsonResponse({ error: 'That topic is outside your saved level and pathway.' }, 403);
     }
-    const question = generateQuestion(curriculumRow);
-    if (!question) return jsonResponse({ error: 'No question template for this topic yet.' }, 404);
+    const generated = generateQuestion(curriculumRow);
+    if (!generated) return jsonResponse({ error: 'No question template for this topic yet.' }, 404);
+    // The diagram is drawn in the browser, so it is read back as untrusted data before serving.
+    const question: Question = { ...generated, diagram: readQuestionDiagram(generated.diagram) ?? undefined };
     const attemptId = crypto.randomUUID();
     // Persist the selected learning method with the server-owned question so the
     // completed attempt retains evidence of how the learner practised.

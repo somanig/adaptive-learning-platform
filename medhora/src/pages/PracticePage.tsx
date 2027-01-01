@@ -5,6 +5,8 @@ import StudentAppShell from '../components/StudentAppShell';
 import { GuardianDashboard } from '../components/GuardianDashboard';
 import { StudentConsentGate } from '../components/StudentConsentGate';
 import TopicVideo from '../components/TopicVideo';
+import QuestionDiagramView from '../components/QuestionDiagram';
+import type { QuestionDiagram } from '../../shared/questionDiagram';
 import { medhoraRequest, type StudentProgress, type StudentSummary } from '../lib/api';
 import { fetchConsentStatus, type ConsentStatus } from '../lib/guardianApi';
 import { practiceMethods, presentPracticeQuestion, type PracticeMethod } from '../lib/practiceMethods';
@@ -36,6 +38,7 @@ type Question = {
   difficulty: string;
   misconceptionTag: string;
   choices?: string[];
+  diagram?: QuestionDiagram;
 };
 
 type PracticeMode = PracticeMethod;
@@ -632,6 +635,7 @@ export default function PracticePage() {
                     <p>{presentation.visualModel.explanation}</p>
                   </div>
                 )}
+                {question.diagram && <QuestionDiagramView diagram={question.diagram} />}
                 <p className="mh-question-text">{presentation?.prompt ?? question.text}</p>
                 {presentation?.hint && <p className="practice-method-hint"><strong>Try this:</strong> {presentation.hint}</p>}
                 {!result && mode.id === 'guided' && question.steps.length > 0 && (
