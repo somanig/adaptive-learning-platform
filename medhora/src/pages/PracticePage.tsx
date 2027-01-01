@@ -529,6 +529,9 @@ export default function PracticePage() {
     mode.stepsWhen === 'always' ||
     (mode.stepsWhen === 'wrong' && result.outcome !== 'correct')
   );
+  const presentation = mode && question
+    ? presentPracticeQuestion(question, mode.id, curriculumId)
+    : null;
 
   const practiceContent = (
     <div className="mh-practice-page">
@@ -554,7 +557,7 @@ export default function PracticePage() {
           <div className="practice-options">
             <h2 className="practice-options-title">Choose how to practise</h2>
             <div className="practice-option-grid">
-              {practiceModes.map((option) => (
+              {practiceMethods.map((option) => (
                 <button
                   key={option.id}
                   type="button"
