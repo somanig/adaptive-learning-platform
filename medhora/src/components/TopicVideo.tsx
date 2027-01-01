@@ -108,6 +108,12 @@ const topicVideos: Record<string, TopicVideoDetails> = {
     provider: 'Practicle Math',
     url: 'https://www.youtube.com/watch?v=T68s40H-xig',
   },
+  '6|standard|Special Quadrilaterals': {
+    title: 'Finding Unknown Angles in Composite Figures',
+    description: 'A Primary 6 lesson using angle properties of triangles, squares, rectangles, parallelograms, rhombuses and trapeziums.',
+    provider: 'Home Campus',
+    url: 'https://www.youtube.com/watch?v=vgvIoZ-Up-0',
+  },
   '6|standard|Algebra': {
     title: 'What Is Algebra and Algebraic Expressions?',
     description: 'A short Primary 6 lesson introducing variables and writing algebraic expressions.',
