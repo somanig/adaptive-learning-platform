@@ -34,4 +34,4 @@ The catalogue is complete in terms of topic coverage, but the videos are from th
 - The test suite checks all 85 topic/pathway combinations and validates the YouTube URL format for every mapped lesson.
 - No dependencies changed.
 - No database, migrations, production data, live service or deployment touched.
-- No merge or deployment performed. This final task branch is eight commits ahead of main and zero commits behind; the PR is ready for review.
+- No merge or deployment performed. This task branch is based on the latest main and has no commits behind; the PR is ready for review.
