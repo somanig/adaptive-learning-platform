@@ -34,6 +34,21 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
+### TASK-040 - Rate limits and abuse controls on every public route
+- Agent: freebuff
+- Lane: 31, Limits
+- Branch: `agent/freebuff/task-040-rate-limits` from main
+- Status: review
+- Needs first: TASK-023 on main.
+- Objective: every public route in the new Worker has a rate limit and a safe error, and abuse spikes raise a monitoring event. Carries out section 4.1 shared.
+- Scope: `api/worker/` middleware and `api/shared/` wiring only. Do not change limits in the old Worker.
+- Tests: limit hit returns 429 with no details; per-user and per-IP keys; login and report routes get their own tighter limit; event logged.
+- Done when: tests pass and every route has a listed limit in the report.
+
+
+#### Agent report
+Done on branch `agent/freebuff/task-040-rate-limits`, rebased onto newest main (includes the TASK-024 read routes). Added required `rateLimit` buckets to every route in the new Worker, with per-user keys for signed-in callers and per-IP keys for public callers, safe 429 replies with no details, and a `rate_limit.blocked` monitoring event through `api/shared/monitoring.ts`. Login (`POST /api/auth/login`, 10/min) and report (`POST /api/report`, 5/min) are pending routes with tighter buckets than the general write bucket (30/min). Added tests for 429 safety, user and IP keys, tighter login and report limits and the logged event, one sample reply file per route under `api/worker/tests/samples/` (23 routes), and a one-page contract in `docs/RATE_LIMITS_PUBLIC_ROUTES.md`. The report lists the limit per route. Local checks pass: worker 80/80, shared 33/33, `tsc --noEmit` 0, `build:worker` dry run 0, `test:unit` 0, repo safety pass. Only `api/worker/`, `api/shared/`, tests and docs changed; the old Worker, `medhora/`, `cloudflare/`, `src/`, `server/` and deploy workflows are untouched. No merge, no deploy.
+
 ### TASK-024 - Move MEDHORA read routes onto the new Worker
 - Agent: freebuff
 - Lane: 16, Routes
