@@ -20,9 +20,9 @@ Room 1 is complete. Freebuff opens a new room from `docs/AGENT_CONTEXT.md` for t
 ### pilot lead
 1. TASK-021 Turso adapters for shared, identity and practice: done, merged.
 2. TASK-023 new API Worker skeleton with module routes: done, merged.
-3. TASK-024 move MEDHORA read routes onto the new Worker. Needs TASK-023 and TASK-019.
-4. TASK-040 rate limits on every public route. Needs TASK-023.
-5. TASK-047 monitoring dashboards and alerts. Needs TASK-023.
+3. TASK-024 move MEDHORA read routes onto the new Worker: running. Branch `agent/freebuff/task-024-medhora-read-routes`. Needs TASK-023 and TASK-019, both merged.
+4. TASK-040 rate limits on every public route: next. Needs TASK-023, merged.
+5. TASK-047 monitoring dashboards and alerts. Needs TASK-023, merged.
 
 ### second coder
 1. TASK-025 curriculum tables and load the 288 objectives: done, merged.
