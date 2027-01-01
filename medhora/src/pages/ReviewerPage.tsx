@@ -2,12 +2,11 @@ import { useEffect, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
 import { medhoraRequest } from '../lib/api';
-import ReviewReleasePanel from '../components/ReviewReleasePanel';
+import ReviewReleasePanel, { type TopicSummary } from '../components/ReviewReleasePanel';
 import ReviewerQueuePanel from '../components/ReviewerQueuePanel';
 import { accountFirstName } from '../lib/useAdminRedirect';
 
 type Identity = { uid: string; role: string };
-type TopicSummary = { id: string; title: string; pathway: string; questionCount: number; released: boolean };
 
 export default function ReviewerPage() {
   const [user, setUser] = useState<User | null>(null);
@@ -55,6 +54,12 @@ export default function ReviewerPage() {
     return () => { active = false; };
   }, [user]);
 
+  async function reloadTopics() {
+    if (!user) return;
+    const gates = await medhoraRequest<{ topics: TopicSummary[] }>(user, '/api/release-gates');
+    setTopics(gates.topics);
+  }
+
   async function signIn() {
     try { const auth = await getFirebaseAuth(); await signInWithGoogle(auth); }
     catch (cause) { setError(cause instanceof Error ? cause.message : 'Google sign-in failed.'); }
@@ -85,7 +90,7 @@ export default function ReviewerPage() {
         </select></label>
         {!topics.length && !loading && <p className="admin-muted">No pilot topics found in the shared database.</p>}
       </section>
-      {topicId && <ReviewReleasePanel user={user} topicId={topicId} role={role} />}
+      {topicId && <ReviewReleasePanel user={user} topicId={topicId} role={role} topics={topics} onReloadTopics={reloadTopics} />}
       {topicId && <ReviewerQueuePanel user={user} topicId={topicId} role={role} />}
     </>}
   </main>;
