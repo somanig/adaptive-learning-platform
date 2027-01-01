@@ -6,6 +6,7 @@ import { GuardianDashboard } from '../components/GuardianDashboard';
 import { StudentConsentGate } from '../components/StudentConsentGate';
 import { medhoraRequest, type StudentSummary } from '../lib/api';
 import { fetchConsentStatus, type ConsentStatus } from '../lib/guardianApi';
+import { practiceMethods, presentPracticeQuestion, type PracticeMethod } from '../lib/practiceMethods';
 import '../styles/practice-options.css';
 import p1 from '../../data/curriculum-p1.json';
 import p2 from '../../data/curriculum-p2.json';
@@ -44,40 +45,7 @@ type Question = {
   choices?: string[];
 };
 
-type StepTiming = 'wrong' | 'always';
-type PracticeMode = {
-  id: 'quick' | 'quiz' | 'steps';
-  name: string;
-  description: string;
-  questionCount: number;
-  stepsWhen: StepTiming;
-};
-
-// Each option uses the same /api/practice/next and /api/practice/answer
-// endpoints. The differences are only in the learning format.
-const practiceModes: PracticeMode[] = [
-  {
-    id: 'quick',
-    name: 'Quick practice',
-    description: 'A short mixed set of 3 questions.',
-    questionCount: 3,
-    stepsWhen: 'wrong',
-  },
-  {
-    id: 'quiz',
-    name: 'Quiz',
-    description: '10 questions. Your score shows at the end.',
-    questionCount: 10,
-    stepsWhen: 'wrong',
-  },
-  {
-    id: 'steps',
-    name: 'Step by step',
-    description: '3 questions. See the working in steps after each answer.',
-    questionCount: 3,
-    stepsWhen: 'always',
-  },
-];
+type PracticeMode = PracticeMethod;
 
 type Persona = 'student' | 'parent' | 'teacher';
 type Profile = {
@@ -105,8 +73,8 @@ function nextStepAdvice(mode: PracticeMode, correct: number, wrong: number): str
   if (correct + wrong === 0) return 'No answers were checked this time. Practise again when you are ready.';
   if (wrong === 0) return 'Great work. Practise again, or choose another option for a different pace.';
   if (correct >= wrong) return 'Good work. Practise again to build your score, or choose another option.';
-  if (mode.id === 'steps') return 'Keep going. Read the working in Step by step again, then practise again.';
-  return 'Try Step by step to see the working, then practise again.';
+  if (mode.id === 'guided') return 'Keep going. Use the hints and worked steps, then practise again.';
+  return 'Try Guided learning for hints and worked steps, then practise again.';
 }
 
 const blankForm: ProfileForm = {
@@ -561,6 +529,9 @@ export default function PracticePage() {
     mode.stepsWhen === 'always' ||
     (mode.stepsWhen === 'wrong' && result.outcome !== 'correct')
   );
+  const presentation = mode && question
+    ? presentPracticeQuestion(question, mode.id, curriculumId)
+    : null;
 
   const practiceContent = (
     <div className="mh-practice-page">
@@ -586,7 +557,7 @@ export default function PracticePage() {
           <div className="practice-options">
             <h2 className="practice-options-title">Choose how to practise</h2>
             <div className="practice-option-grid">
-              {practiceModes.map((option) => (
+              {practiceMethods.map((option) => (
                 <button
                   key={option.id}
                   type="button"
@@ -614,7 +585,16 @@ export default function PracticePage() {
             {question ? (
               <>
                 <p className="mh-question-title">{curriculumTitle}</p>
-                <p className="mh-question-text">{question.text}</p>
+                {presentation?.visualLeft && presentation.visualRight && (
+                  <div className="practice-visual-model" aria-label="Balanced equation visual model">
+                    <div><span>Left side</span><strong>{presentation.visualLeft}</strong></div>
+                    <span className="practice-balance-equals" aria-hidden="true">=</span>
+                    <div><span>Right side</span><strong>{presentation.visualRight}</strong></div>
+                  </div>
+                )}
+                <p className="mh-question-text">{presentation?.prompt ?? question.text}</p>
+                {presentation?.hint && <p className="practice-method-hint"><strong>Try this:</strong> {presentation.hint}</p>}
+                {presentation?.learnerClaim && <p className="practice-learner-claim"><strong>Learner’s claim:</strong> {presentation.learnerClaim}</p>}
                 {question.format === 'multiple_choice' ? (
                   <div className="mh-answer-choices">
                     {question.choices?.map((choice) => (
@@ -659,6 +639,7 @@ export default function PracticePage() {
                         {result.steps.map((step, index) => <li key={index}>{step}</li>)}
                       </ol>
                     )}
+                    {presentation?.secondStrategy && <p className="practice-second-strategy"><strong>Another way to think about it:</strong> {presentation.secondStrategy}</p>}
                     <p className="practice-next-note">The next question loads by itself.</p>
                   </div>
                 )}
@@ -686,7 +667,7 @@ export default function PracticePage() {
             </div>
             <h2>Session complete</h2>
             <p className="practice-summary-counts">Right: {sessionCorrect} · Wrong: {sessionWrong}</p>
-            {mode.id === 'quiz' && (
+            {mode.id === 'mastery' && (
               <p>Your score: {sessionCorrect} of {sessionCorrect + sessionWrong}</p>
             )}
             <p>{nextStepAdvice(mode, sessionCorrect, sessionWrong)}</p>

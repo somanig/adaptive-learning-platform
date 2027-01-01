@@ -116,19 +116,19 @@ describe('MEDHORA onboarding and topic picker', () => {
     expect(screen.queryByRole('heading', { name: 'Maths practice' })).not.toBeInTheDocument();
   });
 
-  it('shows three practice option cards below the topic dropdown and no start or next button', async () => {
+  it('shows eight distinct practice method cards below the topic dropdown and no start or next button', async () => {
     vi.stubGlobal('fetch', createFetchMock());
     const topicPicker = await openPractice();
     expect(topicPicker).toBeInTheDocument();
 
-    const optionNames = ['Quick practice', 'Quiz', 'Step by step'];
+    const optionNames = ['Visual models', 'Guided learning', 'Independent practice', 'Find the mistake', 'Puzzle challenge', 'Real-world problems', 'Solve it two ways', 'Mastery quiz'];
     for (const name of optionNames) {
       const card = screen.getByRole('button', { name: new RegExp(`^${name}`, 'i') });
       expect(card).toBeInTheDocument();
     }
-    expect(screen.getByText(/short mixed set/i)).toBeInTheDocument();
-    expect(screen.getByText(/your score shows at the end/i)).toBeInTheDocument();
-    expect(screen.getByText(/see the working in steps/i)).toBeInTheDocument();
+    expect(screen.getByText(/simple visual model/i)).toBeInTheDocument();
+    expect(screen.getByText(/longer mixed challenge/i)).toBeInTheDocument();
+    expect(screen.getByText(/helpful hint/i)).toBeInTheDocument();
 
     expect(screen.queryByRole('button', { name: /start/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /next question/i })).not.toBeInTheDocument();
@@ -147,7 +147,7 @@ describe('MEDHORA onboarding and topic picker', () => {
     const exactCurriculumIds = algebraRows.map((row) => `${row.subject}-${row.level}-${row.pathway}-${row.objective_code}`);
 
     fireEvent.change(topicPicker, { target: { value: 'Algebra' } });
-    fireEvent.click(screen.getByRole('button', { name: /^Quick practice/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Visual models/i }));
 
     expect(await screen.findByText('What is 2 + 3?')).toBeInTheDocument();
     const sentUrl = fetchMock.mock.calls
@@ -165,7 +165,7 @@ describe('MEDHORA onboarding and topic picker', () => {
   it('marks the answer, shows the correct answer, and loads the next question by itself', async () => {
     vi.stubGlobal('fetch', createFetchMock());
     await openPractice();
-    fireEvent.click(screen.getByRole('button', { name: /^Quick practice/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Visual models/i }));
     expect(await screen.findByText('What is 2 + 3?')).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: '4' } });
@@ -187,7 +187,7 @@ describe('MEDHORA onboarding and topic picker', () => {
     await flush();
     fireEvent.click(screen.getByRole('button', { name: 'Practice' }));
     await flush();
-    fireEvent.click(screen.getByRole('button', { name: /^Quick practice/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Visual models/i }));
     await flush();
     expect(screen.getByText('What is 2 + 3?')).toBeInTheDocument();
 
@@ -230,18 +230,18 @@ describe('MEDHORA onboarding and topic picker', () => {
     // Choose another option returns to the option cards.
     fireEvent.click(screen.getByRole('button', { name: 'Choose another option' }));
     await flush();
-    expect(screen.getByRole('button', { name: /^Quick practice/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Quiz/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Visual models/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Mastery quiz/i })).toBeInTheDocument();
   });
 
-  it('shows the working after every answer in Step by step', async () => {
+  it('shows the working after every answer in Guided learning', async () => {
     vi.useFakeTimers();
     vi.stubGlobal('fetch', createFetchMock());
     render(<PracticePage />);
     await flush();
     fireEvent.click(screen.getByRole('button', { name: 'Practice' }));
     await flush();
-    fireEvent.click(screen.getByRole('button', { name: /^Step by step/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Guided learning/i }));
     await flush();
 
     fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: '5' } });
