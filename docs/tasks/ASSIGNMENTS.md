@@ -49,7 +49,7 @@ Note: TASK-040 rate limits is done, merged (#311).
 15. TASK-036 report this question button: assigned 2 January, branch `agent/openhands/task-036-report-question` from latest main. Needs TASK-028 and TASK-032, both merged.
 16. TASK-031 MEDHORA write routes on the new Worker: assigned 2 January, branch `agent/openhands/task-031-medhora-write-routes` from latest main. Needs TASK-024, merged.
 17. TASK-052 reviewer helper and queue order: assigned 2 January, branch `agent/openhands/task-052-reviewer-helper` from latest main. Needs TASK-027, merged.
-18. TASK-067 backup and prove a restore: assigned 2 January, branch `agent/openhands/task-067-restore-drill` from latest main. Needs TASK-041 and TASK-049, both merged.
+18. TASK-067 backup and prove a restore: PR #339 open, branch `agent/openhands/task-067-restore-drill`. The drill now compares row values as well as row counts, and section 10 of `docs/BACKUP_AND_RESTORE.md` is the results log. The live drill row is left for the owner, because it needs `TURSO_AUTH_TOKEN`.
 19. TASK-090 student pathways: assigned 2 January, branch `agent/openhands/task-090-student-pathways` from latest main. Needs TASK-059 and TASK-061, both merged.
 20. TASK-093 teacher role and login: assigned 2 January, branch `agent/openhands/task-093-teacher-role` from latest main. Needs TASK-080, merged.
 
