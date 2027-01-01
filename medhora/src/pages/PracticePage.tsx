@@ -645,8 +645,9 @@ export default function PracticePage() {
         </div>
         <section className="practice-auth-card">
           <p className="eyebrow">Teacher space</p>
-          <h1>Your teacher workspace is coming soon</h1>
-          <p>We are preparing the teacher workspace. You can update your profile or sign out here.</p>
+          <h1>Teacher workspace</h1>
+          <p>Your teacher workspace is separate from student practice. Open it to check your teacher access.</p>
+          <a className="button-primary" href="/teacher">Open teacher workspace</a>
         </section>
       </main>
     );

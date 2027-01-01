@@ -154,7 +154,7 @@ describe('MEDHORA onboarding and topic picker', () => {
     render(<PracticePage />);
 
     expect(await screen.findByRole('heading', { name: /ask a parent or guardian to link your account/i })).toBeInTheDocument();
-    expect(screen.getByTestId('student-link-code').textContent).toBe('A3K9P2');
+    expect((await screen.findByTestId('student-link-code')).textContent).toBe('A3K9P2');
     expect(screen.queryByLabelText('Topic')).toBeNull();
     expect(screen.queryByText(/what is 2 \+ 3/i)).toBeNull();
     expect(fetchMock.mock.calls.some(([input]) => String(input).includes('/api/practice/next'))).toBe(false);

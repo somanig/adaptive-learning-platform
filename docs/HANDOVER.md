@@ -121,7 +121,7 @@ Known overlap: `api/identity` and `api/guardian` both define a `guardian_links` 
 - One shared Turso database in Singapore holds MEDHORA tables and pilot tables. See [`docs/DATABASE.md`](DATABASE.md).
 - **Migrations are add-only.** Add new tables and columns. Never drop or rename an old table or column in the same release. Old objects are dropped only in a later, separate release. See rule D1 in [`docs/CODING_RULES.md`](CODING_RULES.md).
 - **Coding tasks never run migrations or scripts against live Turso.** Module migrations in `api/*/migrations/` are merged unrun. They are not yet wired into any deploy workflow.
-- Live MEDHORA migrations are SQL files in `medhora/migrations/` (`0001` to `0006`). The `medhora-deploy.yml` workflow runs `node scripts/apply-migrations.mjs` and `node scripts/import-curriculum.mjs` on `main` after owner approval. That runner tracks applied files in `_migrations`.
+- Live MEDHORA migrations are SQL files in `medhora/migrations/` (`0001` to `0017`). The `medhora-deploy.yml` workflow runs `node scripts/apply-migrations.mjs` and `node scripts/import-curriculum.mjs` on `main` after owner approval. That runner tracks applied files in `_migrations`.
 - Legacy pilot migrations are SQL files in `cloudflare/migrations/`, tracked in `schema_migrations` by `scripts/tursoMigrations.ts`. Do not run them by hand.
 - A backup or restore drill exists in `medhora/scripts/` (`npm run backup:database`, `backup:drill`, `restore:database`) and in the manual workflow `Database Backup and Restore Drill`. It must never upload or print rows. See [`docs/BACKUP_AND_RESTORE.md`](BACKUP_AND_RESTORE.md).
 - The backup guard before every migration and the deploy guard are on `main` (TASK-041, merged as `69fa6c6`): `scripts/backupGuard.ts`, `scripts/migrationRunner.ts` and `api/backup/`. Both deploy workflows run the guard before migrations or deploy. The rollback runbook and its argument test are in open PR #269 (TASK-049); the live drill result is still not recorded.
@@ -130,7 +130,7 @@ Known overlap: `api/identity` and `api/guardian` both define a `guardian_links` 
 
 Firebase Authentication handles sign-in. The Worker verifies the Firebase ID token on every protected request, then reads the user row from Turso and checks that the account is enabled and has the right role.
 
-Roles in the Turso `users` table are `student`, `guardian`, `reviewer` and `admin`. The MEDHORA onboarding profile in `medhora_profiles` has a separate persona field: `student`, `parent` or `teacher`. The older `parent` role name is renamed to `guardian` by the add-only merge in `api/migrations/merge/` (TASK-026, merged as `a64410e`); the backfill script was not run.
+Roles in the Turso `users` table are `student`, `guardian`, `reviewer` and `admin`. Teacher access is an enabled account with an active grant in the add-only `teacher_accounts` table, resolved as the effective `teacher` role; an `admin` role still takes precedence. The MEDHORA onboarding profile in `medhora_profiles` has a separate persona field: `student`, `parent` or `teacher`. The older `parent` role name is renamed to `guardian` by the add-only merge in `api/migrations/merge/` (TASK-026, merged as `a64410e`); the backfill script was not run.
 
 - The first administrator is claimed once from the private `bootstrap_admin` table. Never commit that email or any account email.
 - New users request access. An administrator approves or denies and picks a role.

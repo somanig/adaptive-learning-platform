@@ -113,6 +113,23 @@ describe('LandingPage', () => {
     expect(screen.getByText(/No practice activity has been recorded/i)).toBeInTheDocument();
   });
 
+  it('hands a signed-in teacher persona to the teacher workspace', async () => {
+    vi.clearAllMocks();
+    const user = { uid: 'teacher-1', displayName: 'Synthetic Teacher' } as unknown as User;
+    vi.mocked(getFirebaseAuth).mockResolvedValue({} as never);
+    vi.mocked(onAuthStateChanged).mockImplementation(((_auth: unknown, callback: (nextUser: User | null) => void) => {
+      callback(user);
+      return () => {};
+    }) as never);
+    vi.mocked(medhoraRequest).mockResolvedValueOnce({ profile: { persona: 'teacher' } } as never);
+
+    render(<LandingPage />);
+
+    await waitFor(() => expect(screen.getByText(/Opening your teacher workspace/i)).toBeInTheDocument());
+    expect(medhoraRequest).toHaveBeenCalledWith(user, '/api/me/profile');
+    expect(screen.queryByRole('heading', { name: /Welcome back/i })).not.toBeInTheDocument();
+  });
+
   it('routes a signed-in parent persona to the parent dashboard', async () => {
     vi.clearAllMocks();
     const user = { uid: 'guardian-1', displayName: 'Sample Parent' } as unknown as User;

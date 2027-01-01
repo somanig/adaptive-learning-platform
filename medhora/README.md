@@ -2,7 +2,7 @@
 
 An adaptive learning platform designed to grow across subjects and school stages, from Primary through Secondary. The first available learning experience is Singapore Primary Mathematics practice.
 
-**The current MEDHORA Primary Mathematics pilot is free to use.** Broader subjects, school stages and parent/teacher experiences are not part of the available pilot.
+**The current MEDHORA Primary Mathematics pilot is free to use.** Broader subjects and school stages are not part of the available pilot. Parent and teacher screens cover the pilot workflows described below; full class tools remain future work.
 
 Tagline: *Every subject. Every learner. Every step forward.*
 
@@ -276,9 +276,15 @@ The signed-in student home requests `GET /api/me/summary` through the MEDHORA Wo
 
 The administrator workspace is available at `/admin`. Every `/api/admin/*` endpoint checks the signed-in UID against the existing `users` table and requires an enabled `admin` role. The workspace shows database-backed platform counts, a searchable list of student profiles, and a student detail view with recent attempts and topic accuracy. The only write action is changing a student's Primary level and, for Primary 5–6, Standard or Foundation pathway.
 
-All learner queries use the existing shared Turso database and the existing `medhora_profiles`, `practice_attempts`, `curriculum` and `users` tables. No new database or migration is introduced. Student summary queries are scoped to the verified Firebase UID. Administrator list and detail queries use saved MEDHORA student profiles; disabled platform accounts are excluded when a corresponding `users` row exists.
+All learner queries use the existing shared Turso database and the existing `medhora_profiles`, `practice_attempts`, `curriculum` and `users` tables. The administrator workspace itself introduces no new table. Student summary queries are scoped to the verified Firebase UID. Administrator list and detail queries use saved MEDHORA student profiles; disabled platform accounts are excluded when a corresponding `users` row exists.
 
 The administrator must already have an enabled `admin` role in the canonical `users` table. Signing in does not grant administrator access.
+
+## Teacher workspace
+
+The teacher workspace is available at `/teacher`. It requires an enabled account with an active teacher approval. An administrator grants that approval from `/admin/accounts`, or by approving a pending enrollment request as `teacher`; the same account screen can revoke it. The workspace shell shows the approved teacher state and the class, assignment, report and message areas that later teacher tasks will fill. It never shows learner data before a class is connected.
+
+The canonical `users.role` check predates the teacher role, so teacher approval is stored in the add-only `teacher_accounts` table (`medhora/migrations/0017_teacher_accounts.sql`). The Worker resolves the effective role as `teacher` when an enabled account has an active grant, while an `admin` role still takes precedence. `GET /api/me` returns that effective role. Signing in does not grant teacher access.
 
 ## Reviewer workspace
 

@@ -6,7 +6,7 @@ import { accountFirstName } from '../lib/useAdminRedirect';
 
 type StudentDetail = StudentSummary & { student: Pick<AdminStudent, 'uid' | 'displayName' | 'level' | 'pathway'> };
 type EnrollmentRequest = { uid: string; email: string; status: string; created_at: string };
-type ApprovableRole = 'student' | 'guardian' | 'reviewer';
+type ApprovableRole = 'student' | 'guardian' | 'reviewer' | 'teacher';
 
 export default function AdminPage() {
   const [user, setUser] = useState<User | null>(null);
@@ -213,7 +213,7 @@ export default function AdminPage() {
       {enrollments.map((request) => <div key={request.uid} style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', padding: '10px 0', borderTop: '1px solid #ebe5f2' }}>
         <div style={{ flex: '1 1 220px' }}><strong>{request.email}</strong><br /><small className="admin-muted">{request.uid}</small></div>
         <label>Role <select value={enrollmentRoles[request.uid] ?? 'student'} onChange={(event) => setEnrollmentRoles({ ...enrollmentRoles, [request.uid]: event.target.value as ApprovableRole })}>
-          <option value="student">Student</option><option value="guardian">Guardian</option><option value="reviewer">Reviewer</option>
+          <option value="student">Student</option><option value="guardian">Guardian</option><option value="reviewer">Reviewer</option><option value="teacher">Teacher</option>
         </select></label>
         <div style={{ display: 'flex', gap: 8 }}>
           <button className="button-primary" disabled={loading} onClick={() => void decideEnrollment(request, 'approve')}>Approve</button>

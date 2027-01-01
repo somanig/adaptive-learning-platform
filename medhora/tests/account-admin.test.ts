@@ -76,6 +76,25 @@ describe('account and role admin routes', () => {
     }));
   });
 
+  it('grants the teacher role for an admin', async () => {
+    execute
+      .mockResolvedValueOnce({ rows: [{ role: 'admin', enabled: 1 }] })
+      .mockResolvedValueOnce({ rows: [{ uid: 'user-2', role: 'student', enabled: 1, display_name: 'User Two', primary_level: 3, pathway: 'standard' }] })
+      .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [] });
+    const response = await worker.fetch(request('/api/admin/accounts/user-2', 'PATCH', { role: 'teacher' }, 'admin-token'), env);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ updated: true, account: { uid: 'user-2', role: 'teacher', enabled: 1 } });
+    expect(execute.mock.calls.some(([input]) => String(input.sql).includes('INSERT INTO teacher_accounts'))).toBe(true);
+  });
+
+  it('returns the teacher role from /api/me when the grant is active', async () => {
+    execute.mockResolvedValueOnce({ rows: [{ role: 'teacher', enabled: 1 }] });
+    const response = await worker.fetch(request('/api/me', 'GET', undefined, 'student-token'), env);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ uid: 'firebase-student-1', role: 'teacher' });
+  });
+
   it('refuses an admin self-demotion when they are the last active admin', async () => {
     execute
       .mockResolvedValueOnce({ rows: [{ role: 'admin', enabled: 1 }] })

@@ -1,3 +1,41 @@
+## 2027-01-02 - OpenHands - TASK-093 teacher role and workspace
+
+- What: added administrator-approved teacher access and a teacher workspace shell at `/teacher`. The account screen and pending-enrollment approval now offer `Teacher`. The Worker resolves an enabled account with an active teacher grant as `teacher`, while `admin` still takes precedence. A teacher signs in and sees the workspace; an account without the grant sees a fail-closed access message. The workspace shows the class, assignment, report and message areas that later teacher tasks will fill, with no learner data before a class is connected.
+- Add-only storage: the canonical `users.role` check predates the teacher role, so approval is stored in the new `teacher_accounts` table. No existing table or column is dropped or changed. `GET /api/me` returns the effective role.
+- Files:
+
+| File | Change | Purpose | Lines now | Tests covering it |
+|---|---|---|---|---|
+| `medhora/migrations/0017_teacher_accounts.sql` | added | add-only teacher approval grant | 12 | `medhora/tests/enrollment.test.ts` |
+| `medhora/src/pages/TeacherPage.tsx` | added | teacher sign-in, access gate and workspace shell | 228 | `medhora/tests/teacher-page.test.tsx` |
+| `medhora/src/styles/teacher-workspace.css` | added | teacher workspace and gate styles | 383 | none (visual only) |
+| `medhora/tests/teacher-page.test.tsx` | added | approved teacher, denial, unreadable access and signed-out states | 77 | this file |
+| `medhora/worker/accounts.ts` | changed | teacher grant, effective role, approval and revocation | 198 | `medhora/tests/account-admin.test.ts` |
+| `medhora/worker/enrollment.ts` | changed | approve a pending request as teacher | 148 | `medhora/tests/enrollment.test.ts` |
+| `medhora/worker/index.ts` | changed | teacher role in account PATCH and `/api/me` | 1064 | `medhora/tests/account-admin.test.ts` |
+| `medhora/src/App.tsx` | changed | `/teacher` route | 31 | `medhora/tests/teacher-page.test.tsx` |
+| `medhora/src/lib/useAdminRedirect.ts` | changed | send teachers to `/teacher` from home and practice | 48 | `medhora/tests/admin-redirect.test.tsx` |
+| `medhora/src/pages/AccountsPage.tsx` | changed | teacher option in the account role selector | 119 | `medhora/tests/admin-accounts-screen.test.tsx` |
+| `medhora/src/pages/AdminPage.tsx` | changed | teacher option in enrollment approval | 263 | `medhora/tests/admin-page.test.tsx` |
+| `medhora/src/pages/LandingPage.tsx` | changed | teacher persona waits for the teacher workspace | 316 | `medhora/tests/landing.test.tsx` |
+| `medhora/src/pages/PracticePage.tsx` | changed | teacher persona links to the workspace instead of a coming-soon card | 908 | `medhora/tests/practice.test.tsx` |
+| `medhora/tests/landing.test.tsx` | changed | teacher persona hands off to the teacher workspace | 152 | this file |
+| `medhora/tests/account-admin.test.ts` | changed | teacher grant and `/api/me` teacher role | 123 | this file |
+| `medhora/tests/admin-accounts-screen.test.tsx` | changed | teacher option is visible | 43 | this file |
+| `medhora/tests/admin-redirect.test.tsx` | changed | teacher redirect | 99 | this file |
+| `medhora/tests/enrollment.test.ts` | changed | teacher approval and active grant | 148 | this file |
+| `medhora/tests/practice.test.tsx` | changed | wait for the consent link code before reading it | 390 | this file |
+| `medhora/README.md` | changed | teacher workspace and add-only approval | 381 | not applicable (documentation) |
+| `docs/ARCHITECTURE.md` | changed | teacher in the role set and effective-role rule | 326 | not applicable (documentation) |
+| `docs/HANDOVER.md` | changed | teacher grant and migration range | 285 | not applicable (documentation) |
+| `docs/DATABASE.md` | changed | teacher grant table and stored roles | 19 | not applicable (documentation) |
+| `docs/AGENT_STATE.md` | changed | records the drafted TASK-093 branch | 41 | not applicable (documentation) |
+| `docs/tasks/ASSIGNMENTS.md` | changed | marks TASK-093 as drafted | 98 | not applicable (documentation) |
+
+- Checks: MEDHORA `npm run verify` pass (lint with two existing `TopicVideo` warnings, typecheck, 43 test files / 294 tests, build 77 modules). Root `npm run lint` pass, `npm run question-bank:validate-drafts` pass (230 files, 8,800 questions), `npm run build` pass, `npm run test` 64 checks pass, `npx tsx --test tests/*.test.ts` 176 pass.
+- Rule exceptions: F4, `medhora/worker/index.ts` was already over 500 lines and grew by the teacher role check and effective-role query; `medhora/src/pages/PracticePage.tsx` was already over 500 lines and grew by one line when the coming-soon card became a workspace link. No new package (D3 not used).
+- Branch: `agent/openhands/task-093-teacher-role`, draft PR #354. Not merged, not deployed.
+
 ## 2027-01-02 03:40 SGT - OpenHands - TASK-090 student pathways
 
 - What: the app proposes a route through steps, and a required step finishes only when its evidence rule is met. A due revisit becomes one retention step. Practice answers can move a route along, but a step that claims independence needs a released bank question in a check session. `finishStep` re-reads the evidence and refuses an unmet required step instead of trusting the caller.

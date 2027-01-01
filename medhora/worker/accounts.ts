@@ -1,10 +1,12 @@
 import type { Client } from '@libsql/client/web';
 
-type AccountDb = Pick<Client, 'execute'>;
+type AccountDb = Pick<Client, 'execute'> & Partial<Pick<Client, 'batch'>>;
 
 export interface AccountRow {
   uid: string;
   role: string;
+  storedRole: string;
+  teacherApproved: boolean;
   enabled: number;
   displayName: string | null;
   primaryLevel: number | null;
@@ -28,15 +30,36 @@ export interface UpdateAccountResult {
   enabled?: number;
 }
 
-const ALLOWED_ROLES = new Set(['student', 'guardian', 'admin']);
+const ALLOWED_ROLES = new Set(['student', 'guardian', 'teacher', 'admin']);
+
+function accountFromRow(rawRow: Record<string, unknown>): AccountRow {
+  const storedRole = rawRow.stored_role === undefined || rawRow.stored_role === null
+    ? String(rawRow.role)
+    : String(rawRow.stored_role);
+  return {
+    uid: String(rawRow.uid),
+    role: String(rawRow.role),
+    storedRole,
+    teacherApproved: Number(rawRow.teacher_approved) === 1,
+    enabled: Number(rawRow.enabled) === 1 ? 1 : 0,
+    displayName: rawRow.display_name === null || rawRow.display_name === undefined ? null : String(rawRow.display_name),
+    primaryLevel: rawRow.primary_level === null || rawRow.primary_level === undefined ? null : Number(rawRow.primary_level),
+    pathway: rawRow.pathway === null || rawRow.pathway === undefined ? null : String(rawRow.pathway),
+  };
+}
 
 async function loadAccount(db: AccountDb, uid: string): Promise<AccountRow | null> {
   const result = await db.execute({
-    sql: `SELECT u.uid AS uid, u.role AS role, u.enabled AS enabled,
+    sql: `SELECT u.uid AS uid,
+      CASE WHEN t.uid IS NOT NULL AND u.role <> 'admin' THEN 'teacher' ELSE u.role END AS role,
+      u.role AS stored_role,
+      CASE WHEN t.uid IS NOT NULL THEN 1 ELSE 0 END AS teacher_approved,
+      u.enabled AS enabled,
       COALESCE(ap.display_name, mp.full_name) AS display_name,
       COALESCE(mp.primary_level, sp.primary_level) AS primary_level,
       COALESCE(mp.maths_pathway, sp.maths_pathway) AS pathway
       FROM users u
+      LEFT JOIN teacher_accounts t ON t.uid = u.uid AND t.revoked_at IS NULL
       LEFT JOIN account_profiles ap ON ap.uid = u.uid
       LEFT JOIN medhora_profiles mp ON mp.uid = u.uid
       LEFT JOIN student_profiles sp ON sp.uid = u.uid
@@ -44,15 +67,7 @@ async function loadAccount(db: AccountDb, uid: string): Promise<AccountRow | nul
     args: [uid],
   });
   const row = result.rows[0] as Record<string, unknown> | undefined;
-  if (!row) return null;
-  return {
-    uid: String(row.uid),
-    role: String(row.role),
-    enabled: Number(row.enabled) === 1 ? 1 : 0,
-    displayName: row.display_name === null || row.display_name === undefined ? null : String(row.display_name),
-    primaryLevel: row.primary_level === null || row.primary_level === undefined ? null : Number(row.primary_level),
-    pathway: row.pathway === null || row.pathway === undefined ? null : String(row.pathway),
-  };
+  return row ? accountFromRow(row) : null;
 }
 
 async function countActiveAdmins(db: AccountDb): Promise<number> {
@@ -65,28 +80,23 @@ async function countActiveAdmins(db: AccountDb): Promise<number> {
 
 export async function listAccounts(db: AccountDb): Promise<AccountRow[]> {
   const result = await db.execute({
-    sql: `SELECT u.uid AS uid, u.role AS role, u.enabled AS enabled,
+    sql: `SELECT u.uid AS uid,
+      CASE WHEN t.uid IS NOT NULL AND u.role <> 'admin' THEN 'teacher' ELSE u.role END AS role,
+      u.role AS stored_role,
+      CASE WHEN t.uid IS NOT NULL THEN 1 ELSE 0 END AS teacher_approved,
+      u.enabled AS enabled,
       COALESCE(ap.display_name, mp.full_name) AS display_name,
       COALESCE(mp.primary_level, sp.primary_level) AS primary_level,
       COALESCE(mp.maths_pathway, sp.maths_pathway) AS pathway
       FROM users u
+      LEFT JOIN teacher_accounts t ON t.uid = u.uid AND t.revoked_at IS NULL
       LEFT JOIN account_profiles ap ON ap.uid = u.uid
       LEFT JOIN medhora_profiles mp ON mp.uid = u.uid
       LEFT JOIN student_profiles sp ON sp.uid = u.uid
       ORDER BY COALESCE(ap.display_name, mp.full_name, u.uid)`,
     args: [],
   });
-  return result.rows.map((rawRow) => {
-    const row = rawRow as Record<string, unknown>;
-    return {
-      uid: String(row.uid),
-      role: String(row.role),
-      enabled: Number(row.enabled) === 1 ? 1 : 0,
-      displayName: row.display_name === null || row.display_name === undefined ? null : String(row.display_name),
-      primaryLevel: row.primary_level === null || row.primary_level === undefined ? null : Number(row.primary_level),
-      pathway: row.pathway === null || row.pathway === undefined ? null : String(row.pathway),
-    };
-  });
+  return result.rows.map((rawRow) => accountFromRow(rawRow as Record<string, unknown>));
 }
 
 export async function updateAccount(db: AccountDb, params: UpdateAccountParams): Promise<UpdateAccountResult> {
@@ -96,7 +106,7 @@ export async function updateAccount(db: AccountDb, params: UpdateAccountParams):
     return { ok: false, status: 400, error: 'A role or enabled value is required.' };
   }
   if (hasRole && (typeof params.role !== 'string' || !ALLOWED_ROLES.has(params.role))) {
-    return { ok: false, status: 400, error: 'Role must be student, guardian or admin.' };
+    return { ok: false, status: 400, error: 'Role must be student, guardian, teacher or admin.' };
   }
 
   const target = await loadAccount(db, params.targetUid);
@@ -106,6 +116,8 @@ export async function updateAccount(db: AccountDb, params: UpdateAccountParams):
     ? (params.enabled === true || params.enabled === 1 ? 1 : 0)
     : target.enabled;
   const roleValue = hasRole ? String(params.role) : target.role;
+  const teacherValue = roleValue === 'teacher';
+  const storedRoleValue = teacherValue ? 'student' : roleValue;
 
   if (params.targetUid === params.actorUid && hasEnabled && enabledValue === 0) {
     return { ok: false, status: 403, error: 'You cannot disable your own account.' };
@@ -121,17 +133,45 @@ export async function updateAccount(db: AccountDb, params: UpdateAccountParams):
   }
 
   const changingRole = roleValue !== target.role;
+  const changingStoredRole = hasRole && storedRoleValue !== target.storedRole;
   const changingEnabled = enabledValue !== target.enabled;
-  if (!changingRole && !changingEnabled) {
+  const grantingTeacher = hasRole && teacherValue && !target.teacherApproved;
+  const revokingTeacher = hasRole && !teacherValue && target.teacherApproved;
+  if (!changingRole && !changingStoredRole && !changingEnabled && !grantingTeacher && !revokingTeacher) {
     return { ok: true, status: 200, updated: false, uid: target.uid, role: target.role, enabled: target.enabled };
   }
 
-  await db.execute({
-    sql: 'UPDATE users SET role = ?, enabled = ? WHERE uid = ?',
-    args: [roleValue, enabledValue, params.targetUid],
-  });
-
   const now = new Date().toISOString();
+  const statements: { sql: string; args: unknown[] }[] = [];
+  if (grantingTeacher) {
+    statements.push({
+      sql: `INSERT INTO teacher_accounts(uid, approved_by, approved_at, revoked_at)
+        VALUES(?, ?, ?, NULL)
+        ON CONFLICT(uid) DO UPDATE SET approved_by = excluded.approved_by,
+          approved_at = excluded.approved_at, revoked_at = NULL`,
+      args: [params.targetUid, params.actorUid, now],
+    });
+  }
+  if (changingStoredRole || changingEnabled) {
+    statements.push({
+      sql: 'UPDATE users SET role = ?, enabled = ? WHERE uid = ?',
+      args: [changingStoredRole ? storedRoleValue : target.storedRole, enabledValue, params.targetUid],
+    });
+  }
+  if (revokingTeacher) {
+    statements.push({
+      sql: 'UPDATE teacher_accounts SET revoked_at = ? WHERE uid = ? AND revoked_at IS NULL',
+      args: [now, params.targetUid],
+    });
+  }
+  if (db.batch) {
+    await db.batch(statements as never, 'write');
+  } else {
+    for (const statement of statements) {
+      await db.execute({ sql: statement.sql, args: statement.args as never });
+    }
+  }
+
   await db.execute({
     sql: `INSERT INTO review_events(id, topic_id, question_id, uid, action, details, at)
       VALUES(?, ?, NULL, ?, 'account_change', ?, ?)`,
@@ -144,8 +184,11 @@ export async function updateAccount(db: AccountDb, params: UpdateAccountParams):
         displayName: target.displayName,
         fromRole: target.role,
         toRole: roleValue,
+        fromStoredRole: target.storedRole,
+        toStoredRole: storedRoleValue,
         fromEnabled: target.enabled,
         toEnabled: enabledValue,
+        teacherApproved: grantingTeacher ? true : revokingTeacher ? false : target.teacherApproved,
       }),
       now,
     ],
