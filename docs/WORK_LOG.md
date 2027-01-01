@@ -28,7 +28,7 @@
 
 - Checks: root `npm run lint` pass, `npm run question-bank:validate-drafts` pass, `npm run build` pass, `npm run test` 64 checks pass, `tests/*.test.ts` 176 pass. Medhora `npm run lint` pass (two existing TopicVideo warnings), `npm run typecheck` pass, `npm run test` 297 pass, `npm run build` pass.
 - Rule exceptions: none. No file is over 500 lines, tests are in separate files and no large JSON was hand-written.
-- Branch / PR: `agent/openhands/task-033-guardian-portal`, [PR #351](https://github.com/somanig/adaptive-learning-platform/pull/351). Not merged, not deployed.
+- Branch / PR: `agent/openhands/task-033-guardian-portal`, [PR #352](https://github.com/somanig/adaptive-learning-platform/pull/352). Not merged, not deployed.
 
 ## 2027-01-01 - OpenHands - TASK-055 bar models and pictures inside questions
 
