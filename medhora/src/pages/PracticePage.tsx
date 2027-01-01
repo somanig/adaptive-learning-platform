@@ -5,7 +5,7 @@ import StudentAppShell from '../components/StudentAppShell';
 import { GuardianDashboard } from '../components/GuardianDashboard';
 import { StudentConsentGate } from '../components/StudentConsentGate';
 import TopicVideo from '../components/TopicVideo';
-import { medhoraRequest, type StudentSummary } from '../lib/api';
+import { medhoraRequest, type StudentProgress, type StudentSummary } from '../lib/api';
 import { fetchConsentStatus, type ConsentStatus } from '../lib/guardianApi';
 import { practiceMethods, presentPracticeQuestion, type PracticeMethod } from '../lib/practiceMethods';
 import '../styles/practice-options.css';
@@ -100,6 +100,8 @@ export default function PracticePage() {
   const [summary, setSummary] = useState<StudentSummary | null>(null);
   const [summaryError, setSummaryError] = useState<string>('');
   const [summaryLoading, setSummaryLoading] = useState<boolean>(false);
+  const [progress, setProgress] = useState<StudentProgress | null>(null);
+  const [progressLoading, setProgressLoading] = useState<boolean>(false);
   const [curriculumRows, setCurriculumRows] = useState<CurriculumRow[]>([]);
 
   const topicRows = useMemo(() => {
@@ -221,6 +223,27 @@ export default function PracticePage() {
       .then((data) => { if (active) setSummary(data); })
       .catch((cause: unknown) => { if (active) { setSummary(null); setSummaryError(cause instanceof Error ? cause.message : 'Could not load your learning summary.'); } })
       .finally(() => { if (active) setSummaryLoading(false); });
+    return () => { active = false; };
+  }, [user, profile]);
+
+  useEffect(() => {
+    if (!user || !profile || profile.persona !== 'student') {
+      setProgress(null);
+      setProgressLoading(false);
+      return;
+    }
+    let active = true;
+    setProgressLoading(true);
+    medhoraRequest<StudentProgress>(user, '/api/me/progress')
+      .then((data) => {
+        if (!active) return;
+        // Tolerate an older API that does not serve progress yet.
+        const objectives = Array.isArray(data?.objectives) ? data.objectives : [];
+        const revisitPrompts = Array.isArray(data?.revisitPrompts) ? data.revisitPrompts : [];
+        setProgress({ objectives, revisitPrompts });
+      })
+      .catch(() => { if (active) setProgress(null); })
+      .finally(() => { if (active) setProgressLoading(false); });
     return () => { active = false; };
   }, [user, profile]);
 
@@ -724,6 +747,8 @@ export default function PracticePage() {
       summary={summary}
       summaryError={summaryError}
       summaryLoading={summaryLoading}
+      progress={progress}
+      progressLoading={progressLoading}
       onEditProfile={() => setEditingProfile(true)}
       onSignOut={handleSignOut}
       practiceContent={practiceContent}

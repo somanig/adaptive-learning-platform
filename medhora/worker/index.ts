@@ -13,6 +13,7 @@ import {
   withdrawTopics, type ReviewDimension,
 } from './reviewRelease';
 import { computePoints, computeDailyStreak } from './pointsStreak';
+import { getStudentProgress } from './progress';
 import { generateQuestion, checkAnswer } from '../shared/questionGenerator';
 import type { Question, CurriculumRow } from '../shared/questionGenerator';
 
@@ -571,6 +572,30 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
             notes: item.notes === null ? null : String(item.notes),
           }));
           return jsonResponse({ rows });
+        } finally {
+          db.close();
+        }
+      }
+
+      const isProgressRead = url.pathname === '/api/me/progress' && request.method === 'GET';
+      if (isProgressRead) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          const profile = await db.execute({
+            sql: 'SELECT persona FROM medhora_profiles WHERE uid = ?',
+            args: [uid],
+          });
+          const row = profile.rows[0];
+          if (!row || String(row.persona) !== 'student') {
+            return jsonResponse({ error: 'A student profile is required to view progress.' }, 403);
+          }
+          // The learner id comes only from the verified token. Any learner id in
+          // the query string is ignored, so a child reads only their own progress.
+          return jsonResponse(await getStudentProgress(db, uid, new Date().toISOString()));
         } finally {
           db.close();
         }
