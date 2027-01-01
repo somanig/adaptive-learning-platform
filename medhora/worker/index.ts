@@ -2,6 +2,9 @@ import { decodeProtectedHeader, importX509, jwtVerify } from 'jose';
 import type { Client } from '@libsql/client/web';
 import type { Env } from './env';
 import { getDb } from './db';
+import { chooseAdaptiveNext } from './adaptivePractice';
+import type { AdaptivePick } from './adaptiveNext';
+import { savePick } from './practicePicks';
 import { handleGuardianRoute, hasActiveConsent } from './guardian';
 import {
   decideEnrollment, handleEnrollment, listEnrollmentRequests, validId,
@@ -233,8 +236,11 @@ async function handleProfile(uid: string, request: Request, env: Env): Promise<R
 }
 
 async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
-  const curriculumId = url.searchParams.get('curriculumId');
-  if (!curriculumId) return jsonResponse({ error: 'curriculumId is required.' }, 400);
+  // adaptive=1 asks the engine to choose the objective from the saved profile, so
+  // the client sends no curriculum id and cannot steer the choice.
+  const adaptive = url.searchParams.get('adaptive') === '1';
+  const requestedCurriculumId = url.searchParams.get('curriculumId');
+  if (!adaptive && !requestedCurriculumId) return jsonResponse({ error: 'curriculumId is required.' }, 400);
   const requestedMethod = url.searchParams.get('method') ?? 'independent';
   const allowedMethods = new Set(['visual', 'guided', 'independent', 'error-detective', 'puzzle', 'real-world', 'two-ways', 'mastery']);
   if (!allowedMethods.has(requestedMethod)) return jsonResponse({ error: 'Unknown practice method.' }, 400);
@@ -252,6 +258,18 @@ async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
     }
     if (String(profile.persona) === 'student' && !(await hasActiveConsent(db, uid))) {
       return jsonResponse({ error: 'Guardian consent is required before practising.', code: 'CONSENT_REQUIRED' }, 403);
+    }
+    let curriculumId = requestedCurriculumId;
+    let adaptivePick: AdaptivePick | null = null;
+    if (adaptive) {
+      const level = Number(profile.primary_level);
+      const pathway = level >= 5 ? String(profile.maths_pathway ?? 'standard') : 'common';
+      const outcome = await chooseAdaptiveNext(db, uid, level, pathway, new Date().toISOString());
+      if (outcome.kind === 'no-curriculum') {
+        return jsonResponse({ error: 'No curriculum is loaded for your level yet.' }, 404);
+      }
+      adaptivePick = outcome.pick;
+      curriculumId = outcome.pick.curriculumId;
     }
     const rowResult = await db.execute({
       sql: `SELECT id, subject, level, pathway, content_strand, sub_strand, topic, objective_code, objective_text, notes
@@ -287,11 +305,27 @@ async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
             VALUES (?, ?, ?, ?)`,
       args: [attemptId, uid, String(curriculumRow.id), JSON.stringify(questionWithMethod)],
     });
+    if (adaptivePick) await savePick(db, uid, adaptivePick);
     return jsonResponse({
       attemptId,
       curriculumTitle: curriculumRow.topic,
       curriculumId: curriculumRow.id,
       question,
+      ...(adaptivePick
+        ? {
+            adaptive: {
+              ruleId: adaptivePick.ruleId,
+              reason: adaptivePick.reason,
+              objective: {
+                curriculumId: adaptivePick.curriculumId,
+                code: adaptivePick.code,
+                title: adaptivePick.title,
+                topic: adaptivePick.topic,
+                masteryLabel: adaptivePick.masteryLabel,
+              },
+            },
+          }
+        : {}),
     });
   } finally {
     db.close();

@@ -99,6 +99,37 @@ The importer reads `data/curriculum.json` and upserts rows by
 - `npm run worker:deploy` — Wrangler deploy
 - `npm run db:migrate` — apply pending migrations
 
+## Adaptive next question with a saved reason (TASK-058)
+
+`GET /api/practice/next?adaptive=1` lets the worker choose what to practise
+instead of the client naming a curriculum row. The rules run in a fixed order and
+each pick is stored with the reason it gave.
+
+| Order | Rule id | When it applies |
+|---|---|---|
+| 1 | `revisit_due` | A mastery review date has passed. The earliest date wins. |
+| 2 | `needs_work` | Saved answers are under 60% correct. The lowest accuracy wins. |
+| 3 | `new_objective` | Nothing saved yet. The next objective in curriculum order wins. |
+| 4 | `keep_strong` | Everything has evidence and nothing is due. The oldest attempt wins. |
+
+Level and pathway come from the saved profile, and any `curriculumId` sent with
+`adaptive=1` is ignored, so a child cannot steer the choice or reach another
+level. Each pick writes one `practice_picks` row (rule, child reason, parent
+reason). Guardian consent is still required, exactly as for ordinary practice.
+
+The parent reads those reasons through
+`GET /api/guardian/children/:learnerId/picks` (5 most recent), behind an active
+guardian link and analytics consent. A signed-out request is 401, a non-student is
+403, and a child who is not linked is 403.
+
+On the practice screen a "Next for me" card starts an adaptive session and shows
+the stored reason above the question. The eight manual method cards are unchanged
+and never show an adaptive reason.
+
+`medhora/migrations/0013_practice_picks.sql` adds the table. It has not been
+applied, so the pick write fails closed: the route answers 500 and no plan is
+recorded until the migration runs.
+
 ## Progress page and come-back prompts (TASK-037)
 
 `/progress` shows the signed-in child their mastery per objective, how many

@@ -44,3 +44,10 @@
 .practice-visual-model > p { margin: 0; color: #514b6c; font-size: 12px; line-height: 1.55; }
 .practice-method-task, .practice-reflection-prompt { margin: 10px 0; padding: 11px 13px; border-radius: 12px; background: #f0f8ff; color: #294b69; font-size: 12px; line-height: 1.6; }
 .practice-reflection-prompt { border: 1px solid #cce8dc; background: #f0fbf5; color: #24543e; }
+
+.practice-adaptive{display:grid;gap:4px;width:100%;margin:0 0 18px;padding:16px 18px;text-align:left;border:1px dashed #b9a6ea;border-radius:16px;background:#faf7ff;cursor:pointer}
+.practice-adaptive strong{font-size:15px;color:#4b218e}
+.practice-adaptive span{font-size:13px;color:var(--muted)}
+.practice-adaptive:disabled{opacity:.6;cursor:default}
+.practice-adaptive-reason{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#f5f1ff;color:var(--deep);font-size:14px;font-weight:600}
+.practice-adaptive-reason span{margin-right:8px;color:#6d3fc0;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}

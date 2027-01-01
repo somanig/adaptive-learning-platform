@@ -240,6 +240,9 @@ Done when: a new student finishes the check and practice starts from that level.
 Needs: TASK-030, 032.
 
 ### TASK-058 - Adaptive next question with saved reason (roadmap 10)
+Agent: OpenHands (moved from the second coder list on the owner's instruction, 1 January 2027)
+Branch: `agent/openhands/task-058-adaptive-next`
+Status: in review
 Build: the engine picks the next objective, then the next question, and saves the reason with each pick.
 Done when: the next question follows the profile and the reason is stored and readable by the parent view.
 Needs: TASK-030.

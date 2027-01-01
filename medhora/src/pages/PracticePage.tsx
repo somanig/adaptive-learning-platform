@@ -98,6 +98,7 @@ export default function PracticePage() {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
   const [summary, setSummary] = useState<StudentSummary | null>(null);
+  const [adaptiveReason, setAdaptiveReason] = useState<{ reason: string; topic: string; ruleId: string } | null>(null);
   const [summaryError, setSummaryError] = useState<string>('');
   const [summaryLoading, setSummaryLoading] = useState<boolean>(false);
   const [progress, setProgress] = useState<StudentProgress | null>(null);
@@ -262,6 +263,7 @@ export default function PracticePage() {
 
   function clearSession() {
     setMode(null);
+    setAdaptiveReason(null);
     setActiveCurriculumId('');
     setQuestion(null);
     setAttemptId('');
@@ -406,6 +408,36 @@ export default function PracticePage() {
     clearSession();
     setMode(selected);
     await fetchQuestion(curriculumId, 1, selected.id);
+  }
+
+  async function startAdaptive() {
+    if (!user || !profile) return;
+    clearSession();
+    setLoading(true);
+    setError('');
+    try {
+      const token = await user.getIdToken();
+      const response = await fetch(`${API_BASE}/api/practice/next?adaptive=1&method=independent&after=${Date.now()}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error ?? 'Failed to load your next step.');
+      const method = practiceMethods.find((option) => option.id === 'independent') ?? practiceMethods[0]!;
+      setMode(method);
+      setActiveCurriculumId(String(data.curriculumId ?? ''));
+      setCurriculumTitle(String(data.curriculumTitle ?? ''));
+      setQuestion(data.question as Question);
+      setAttemptId(String(data.attemptId ?? ''));
+      setQuestionNumber(1);
+      setGuidedStepIndex(0);
+      setAdaptiveReason(data.adaptive
+        ? { reason: String(data.adaptive.reason), topic: String(data.adaptive.objective?.topic ?? ''), ruleId: String(data.adaptive.ruleId) }
+        : null);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Failed to load your next step.');
+    } finally {
+      setLoading(false);
+    }
   }
 
   async function checkAnswer() {
@@ -577,6 +609,15 @@ export default function PracticePage() {
 
         {!mode && (
           <div className="practice-options">
+            <button
+              type="button"
+              className="practice-adaptive"
+              onClick={() => { void startAdaptive(); }}
+              disabled={loading}
+            >
+              <strong>Next for me</strong>
+              <span>The engine picks what to practise from your saved work, and tells you why.</span>
+            </button>
             <h2 className="practice-options-title">Choose how to practise</h2>
             <div className="practice-option-grid">
               {practiceMethods.map((option) => (
@@ -597,6 +638,11 @@ export default function PracticePage() {
 
         {mode && !sessionDone && (
           <div className="practice-session">
+            {adaptiveReason && (
+              <p className="practice-adaptive-reason" role="status">
+                <span>Why this work</span> {adaptiveReason.reason}
+              </p>
+            )}
             <div className="mh-practice-top">
               <span>{mode.name} · {curriculumId}</span>
               <span className="mh-progress-label">Question {questionNumber} of {mode.questionCount}</span>
