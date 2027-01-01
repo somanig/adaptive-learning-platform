@@ -9,7 +9,7 @@ Adds an accessible, responsive topic video card beneath the selected topic on th
 | `medhora/src/components/TopicVideo.tsx` | Added | Exact topic-to-video mapping, multi-link lessons and accessible video card | 683 | `medhora/tests/topicVideo.test.ts` |
 | `medhora/src/components/TopicVideo.css` | Added | Responsive video-card styling and stacked lesson links | 114 | Visual review required |
 | `medhora/src/pages/PracticePage.tsx` | Changed | Mounts the topic video card below selected topic metadata | 739 | `medhora/tests/topicVideo.test.ts` |
-| `medhora/tests/topicVideo.test.ts` | Added | Verifies mappings, pathway handling, multi-video topics and all curriculum combinations | 451 | itself |
+| `medhora/tests/topicVideo.test.ts` | Added | Verifies mappings, pathway handling, multi-video topics and all curriculum combinations | 457 | itself |
 | `medhora/VIDEO_CATALOGUE_REPORT.md` | Added | Change and verification record | 38 | n/a |
 
 ## Catalogue coverage
@@ -29,9 +29,9 @@ The catalogue includes number and operation topics, fractions, decimals, percent
 The catalogue is complete in terms of topic coverage, but the videos are from third-party educators and vary in length, animation style and teaching approach. Not every link is as short or song-based as NUMBEROCK. MEDHORA's original AI-generated animated explanations remain a separate future feature; these links are the current starter library, not AI-generated MEDHORA videos.
 
 ## Checks and release status
-- Automated tests are written to assert all 85 topic/pathway combinations are available and all 95 lesson URLs are valid YouTube watch URLs. Tests have not been run locally.
-- MEDHORA lint, typecheck, Vitest and production build have not been run because the connected GitHub workspace provides repository editing but no local Node runtime; the container could not clone the repository because network DNS was unavailable.
-- No successful GitHub Actions run is visible for the latest head commit.
+- GitHub Actions Cloud CI run #2129 passed: all 15 test files and 101 tests passed; lint, typecheck and production build succeeded.
+- Lint reported two non-blocking React Fast Refresh warnings. The production build also emitted a bundle-size advisory (546.57 kB main JS chunk); the build itself succeeded.
+- The test suite checks all 85 topic/pathway combinations and validates the YouTube URL format for every mapped lesson.
 - No dependencies changed.
 - No database, migrations, production data, live service or deployment touched.
-- No merge or deployment performed. This final task branch was created from the latest main and is five commits ahead with no commits behind; the draft PR still requires verification and review.
+- No merge or deployment performed. This final task branch is eight commits ahead of main and zero commits behind; the PR is ready for review.
