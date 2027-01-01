@@ -4,6 +4,7 @@ import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/fireba
 import { medhoraRequest } from '../lib/api';
 import ReviewReleasePanel from '../components/ReviewReleasePanel';
 import ReviewerQueuePanel from '../components/ReviewerQueuePanel';
+import { accountFirstName } from '../lib/useAdminRedirect';
 
 type Identity = { uid: string; role: string };
 type TopicSummary = { id: string; title: string; pathway: string; questionCount: number; released: boolean };
@@ -72,7 +73,7 @@ export default function ReviewerPage() {
   return <main className="admin-shell">
     <header className="admin-header">
       <a href="/" className="admin-brand">MEDHORA <span>REVIEW</span></a>
-      <div>{role === 'admin' && <a className="admin-text-button" href="/admin">Admin dashboard</a>}{user.email}<button className="admin-text-button" onClick={signOut}>Sign out</button></div>
+      <div>{role === 'admin' && <a className="admin-text-button" href="/admin">Admin dashboard</a>}{role === 'admin' && <a className="admin-text-button" href="/?view=parent">Parent view</a>}<span>{accountFirstName(user)}</span><button className="admin-text-button" onClick={signOut}>Sign out</button></div>
     </header>
     <div className="admin-heading"><div><p className="eyebrow">CONTENT REVIEW</p><h1>Review and release workspace</h1><p>Content sign-off, release gate, reviewer queue and review decisions for the pilot question bank.</p></div></div>
     {error && <p className="admin-error" role="alert">{error}</p>}
