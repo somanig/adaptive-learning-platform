@@ -2,17 +2,63 @@
 import "dotenv/config";
 import fs3 from "node:fs";
 import path2 from "node:path";
-import express4 from "express";
+import express5 from "express";
 import { createServer as createViteServer } from "vite";
 
+// server/middleware/apiRateLimit.ts
+function createApiRateLimiter(options = {}) {
+  const now = options.now ?? Date.now;
+  const windowMs = options.windowMs ?? 6e4;
+  const generalLimit = options.generalLimit ?? 300;
+  const sensitiveLimit = options.sensitiveLimit ?? 30;
+  const maxKeys = options.maxKeys ?? 1e4;
+  if (![windowMs, generalLimit, sensitiveLimit, maxKeys].every((value) => Number.isSafeInteger(value) && value > 0)) {
+    throw new Error("Rate limit settings must be positive integers.");
+  }
+  const windows = /* @__PURE__ */ new Map();
+  let nextSweep = 0;
+  return (req, res, next) => {
+    const path3 = req.path.toLowerCase().replace(/[/]$/, "");
+    if (path3 === "/health" || path3 === "/ready") {
+      next();
+      return;
+    }
+    const time = now();
+    if (time >= nextSweep) {
+      for (const [key2, value] of windows) if (value.resetsAt <= time) windows.delete(key2);
+      nextSweep = time + windowMs;
+    }
+    const sensitive = req.method === "POST" && (path3 === "/question-bank/select-p6" || path3 === "/question-bank/evaluate" || path3 === "/question-bank/draft/generate" || /^\/question-bank\/generation-jobs\/[^/]+\/process$/.test(path3));
+    const key = (sensitive ? "sensitive:" : "general:") + (req.ip ?? req.socket.remoteAddress ?? "unknown");
+    const limit = sensitive ? sensitiveLimit : generalLimit;
+    let entry = windows.get(key);
+    if (entry && entry.resetsAt <= time) {
+      windows.delete(key);
+      entry = void 0;
+    }
+    if (!entry && windows.size < maxKeys) {
+      entry = { count: 0, resetsAt: time + windowMs };
+      windows.set(key, entry);
+    }
+    if (!entry || entry.count >= limit) {
+      const seconds = Math.max(1, Math.ceil(((entry?.resetsAt ?? time + windowMs) - time) / 1e3));
+      res.setHeader("Retry-After", String(seconds));
+      res.status(429).json({ error: { code: "RATE_LIMITED", message: "Too many requests. Please try again later." } });
+      return;
+    }
+    entry.count++;
+    next();
+  };
+}
+
 // server/app.ts
-import express3 from "express";
+import express4 from "express";
 
 // server/lib/env.ts
 import fs from "node:fs";
 import path from "node:path";
 var DEFAULT_GEMINI_MODEL = "gemini-helium";
-var DEFAULT_BOOTSTRAP_ADMIN_EMAIL = "gksomani@gmail.com";
+var DEFAULT_BOOTSTRAP_ADMIN_EMAIL = "";
 var DEPRECATED_MODELS = /* @__PURE__ */ new Set([
   "gemini-1.5-flash",
   "gemini-1.5-pro",
@@ -21,14 +67,14 @@ var DEPRECATED_MODELS = /* @__PURE__ */ new Set([
   "gemini-2.0-pro",
   "gemini-2.0-flash-thinking"
 ]);
-function readClientFirebaseDefaults() {
+function readClientFirebaseDefaults(source = process.env) {
   try {
     const configPath = path.resolve(process.cwd(), "firebase-applet-config.json");
     if (!fs.existsSync(configPath)) return {};
     const raw = JSON.parse(fs.readFileSync(configPath, "utf8"));
     return {
-      projectId: typeof raw.projectId === "string" && raw.projectId.trim() ? raw.projectId.trim() : void 0,
-      firestoreDatabaseId: typeof raw.firestoreDatabaseId === "string" && raw.firestoreDatabaseId.trim() ? raw.firestoreDatabaseId.trim() : void 0
+      projectId: (source.VITE_FIREBASE_PROJECT_ID ?? source.FIREBASE_CLIENT_PROJECT_ID ?? "").trim() || (typeof raw.projectId === "string" && raw.projectId.trim() ? raw.projectId.trim() : void 0),
+      firestoreDatabaseId: (source.VITE_FIRESTORE_DATABASE_ID ?? source.FIREBASE_CLIENT_DATABASE_ID ?? "").trim() || (typeof raw.firestoreDatabaseId === "string" && raw.firestoreDatabaseId.trim() ? raw.firestoreDatabaseId.trim() : void 0)
     };
   } catch {
     return {};
@@ -45,13 +91,14 @@ function validateGeminiModel(modelRaw) {
   return candidate;
 }
 function parseStrictBooleanEnv(name, raw) {
-  const normalized = (raw ?? "").trim().toLowerCase();
-  if (normalized === "" || normalized === "false") return false;
-  if (normalized === "true") return true;
+  const normalized2 = (raw ?? "").trim().toLowerCase();
+  if (normalized2 === "" || normalized2 === "false") return false;
+  if (normalized2 === "true") return true;
   throw new Error(`${name} must be "true" or "false".`);
 }
 function loadServerEnv(source = process.env) {
-  const defaults = readClientFirebaseDefaults();
+  const defaults = readClientFirebaseDefaults(source);
+  const repositoryDefaults = readClientFirebaseDefaults({});
   const parsedPort = Number.parseInt(source.PORT ?? "3000", 10);
   const port = Number.isInteger(parsedPort) && parsedPort > 0 && parsedPort <= 65535 ? parsedPort : 3e3;
   const nodeEnv = (source.NODE_ENV ?? "development").trim();
@@ -64,11 +111,34 @@ function loadServerEnv(source = process.env) {
   if (appUrlRaw && appUrlRaw !== "MY_APP_URL") {
     try {
       const u = new URL(appUrlRaw);
-      if (u.protocol === "https:" || u.protocol === "http:") {
-        appUrl = u.origin;
+      const allowedProductionProtocol = nodeEnv !== "production" || u.protocol === "https:";
+      if (u.protocol === "https:" || nodeEnv !== "production" && u.protocol === "http:") {
+        if (allowedProductionProtocol) appUrl = u.origin;
       }
     } catch {
       appUrl = null;
+    }
+  }
+  const bootstrapAdminEmailRaw = (source.BOOTSTRAP_ADMIN_EMAIL ?? "").trim().toLowerCase();
+  if (nodeEnv === "production") {
+    if (!appUrl) throw new Error("APP_URL must be a valid http(s) origin using HTTPS in production.");
+    if (!(source.FIREBASE_PROJECT_ID ?? "").trim()) {
+      throw new Error("FIREBASE_PROJECT_ID must be explicitly configured in production.");
+    }
+    if (!(source.FIREBASE_DATABASE_ID ?? "").trim()) {
+      throw new Error("FIREBASE_DATABASE_ID must be explicitly configured in production.");
+    }
+    if (!defaults.projectId || !defaults.firestoreDatabaseId) {
+      throw new Error("Client Firebase project and database IDs must be explicitly configured in production.");
+    }
+    if (source.FIREBASE_PROJECT_ID?.trim() !== defaults.projectId) {
+      throw new Error("Server and client Firebase project IDs must match in production.");
+    }
+    if (source.FIREBASE_DATABASE_ID?.trim() !== defaults.firestoreDatabaseId) {
+      throw new Error("Server and client Firestore database IDs must match in production.");
+    }
+    if (repositoryDefaults.projectId && defaults.projectId === repositoryDefaults.projectId) {
+      throw new Error("Production must not use the repository development Firebase project.");
     }
   }
   return {
@@ -87,7 +157,7 @@ function loadServerEnv(source = process.env) {
     firebaseServiceAccountJson: (source.FIREBASE_SERVICE_ACCOUNT_JSON ?? "").trim() || null,
     googleApplicationCredentials: (source.GOOGLE_APPLICATION_CREDENTIALS ?? "").trim() || null,
     firebaseUseAdc,
-    bootstrapAdminEmail: (source.BOOTSTRAP_ADMIN_EMAIL ?? "").trim().toLowerCase() || DEFAULT_BOOTSTRAP_ADMIN_EMAIL
+    bootstrapAdminEmail: bootstrapAdminEmailRaw || DEFAULT_BOOTSTRAP_ADMIN_EMAIL
   };
 }
 function getAllowedOrigins(env) {
@@ -258,1677 +328,215 @@ function centralErrorHandler(err, req, res, next) {
   });
 }
 
-// server/routes/api.ts
-import express2 from "express";
-
-// server/lib/firebaseAdmin.ts
-import fs2 from "node:fs";
-import {
-  applicationDefault,
-  cert,
-  getApps,
-  initializeApp
-} from "firebase-admin/app";
-import { getAuth } from "firebase-admin/auth";
-import { getFirestore } from "firebase-admin/firestore";
-var defaultDeps = {
-  getApps,
-  initializeApp: (options) => initializeApp(options),
-  getFirestore: (app, databaseId) => databaseId ? getFirestore(app, databaseId) : getFirestore(app),
-  cert: (sa) => cert(sa),
-  applicationDefault: () => applicationDefault(),
-  fileExists: (filePath) => fs2.existsSync(filePath),
-  readFile: (filePath) => fs2.readFileSync(filePath, "utf8")
-};
-var cachedApp = null;
-var cachedDb = null;
-var cachedStatus = null;
-function buildInitError(env, errorCode, message, category) {
-  logEvent("error", "Firebase Admin initialisation rejected", {
-    errorCode,
-    category
-  });
-  return {
-    configured: false,
-    mode: "init_error",
-    projectId: env.firebaseProjectId,
-    databaseId: env.firebaseDatabaseId,
-    errorCode,
-    message
-  };
+// src/lib/mathEvaluator.ts
+function gcd(a, b) {
+  let x = Math.abs(Math.round(a));
+  let y = Math.abs(Math.round(b));
+  while (y !== 0) {
+    const t2 = y;
+    y = x % y;
+    x = t2;
+  }
+  return x || 1;
 }
-function parseJsonRedacted(rawJson) {
-  try {
-    const parsed = JSON.parse(rawJson);
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-      return { ok: false };
+function simplifyRational(r) {
+  if (r.den === 0) return { num: 0, den: 1 };
+  const sign = r.den < 0 ? -1 : 1;
+  const n = r.num * sign;
+  const d = r.den * sign;
+  const g = gcd(n, d);
+  return { num: n / g, den: d / g };
+}
+function parseRational(raw) {
+  const cleaned = raw.trim().replace(/,/g, "").replace(/\s+/g, " ");
+  if (!cleaned) return null;
+  const pctMatch = cleaned.match(/^([+-]?\d+(?:\.\d+)?)\s*%$/);
+  if (pctMatch) {
+    const val = Number(pctMatch[1]);
+    if (!Number.isFinite(val)) return null;
+    const scale = 1e4;
+    return simplifyRational({ num: Math.round(val * 100), den: scale });
+  }
+  const mixedMatch = cleaned.match(/^([+-]?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  if (mixedMatch) {
+    const whole = Number(mixedMatch[1]);
+    const num = Number(mixedMatch[2]);
+    const den = Number(mixedMatch[3]);
+    if (den === 0 || !Number.isFinite(whole) || !Number.isFinite(num) || !Number.isFinite(den)) return null;
+    const sign = whole < 0 ? -1 : 1;
+    return simplifyRational({ num: sign * (Math.abs(whole) * den + num), den });
+  }
+  const fracMatch = cleaned.match(/^([+-]?\d+)\s*\/\s*(\d+)$/);
+  if (fracMatch) {
+    const num = Number(fracMatch[1]);
+    const den = Number(fracMatch[2]);
+    if (den === 0 || !Number.isFinite(num) || !Number.isFinite(den)) return null;
+    return simplifyRational({ num, den });
+  }
+  const numericOnly = cleaned.replace(/^(?:SGD|\$)\s*/i, "").replace(/\s*(?:cm²|m²|cm2|m2|cm|m|ml|l|kg|g|°|deg|degrees|stickers|buns|marbles|pens|boys|girls|beads|books|items|blocks|minutes|min)$/i, "").trim();
+  const numMatch = numericOnly.match(/^([+-]?\d+(?:\.\d+)?)$/);
+  if (numMatch) {
+    const rawDec = numMatch[1];
+    if (!rawDec.includes(".")) {
+      return { num: Number(rawDec), den: 1 };
     }
-    return { ok: true, value: parsed };
-  } catch {
-    return { ok: false };
-  }
-}
-function parseServiceAccountJson(rawJson) {
-  const parsed = parseJsonRedacted(rawJson);
-  if (!parsed.ok) {
-    return { ok: false, errorCode: "INVALID_SERVICE_ACCOUNT_JSON" };
-  }
-  const obj = parsed.value;
-  const projectId = typeof obj.project_id === "string" ? obj.project_id.trim() : "";
-  const clientEmail = typeof obj.client_email === "string" ? obj.client_email.trim() : "";
-  const privateKeyRaw = typeof obj.private_key === "string" ? obj.private_key : "";
-  if (!projectId || !clientEmail || !privateKeyRaw.includes("BEGIN")) {
-    return { ok: false, errorCode: "SERVICE_ACCOUNT_MISSING_FIELDS" };
-  }
-  return {
-    ok: true,
-    data: {
-      project_id: projectId,
-      client_email: clientEmail,
-      private_key: privateKeyRaw.replace(/\\n/g, "\n")
-    }
-  };
-}
-function checkConfiguredIdentifiers(env) {
-  if (!env.firebaseProjectId) {
-    return buildInitError(
-      env,
-      "MISSING_PROJECT_ID",
-      "Firebase project ID is not configured.",
-      "config_validation"
-    );
-  }
-  if (env.clientFirebaseProjectId && env.firebaseProjectId !== env.clientFirebaseProjectId) {
-    return buildInitError(
-      env,
-      "PROJECT_ID_MISMATCH",
-      "Configured server Firebase project ID does not match firebase-applet-config.json.",
-      "config_consistency"
-    );
-  }
-  if (env.clientFirebaseDatabaseId && env.firebaseDatabaseId && env.firebaseDatabaseId !== env.clientFirebaseDatabaseId) {
-    return buildInitError(
-      env,
-      "DATABASE_ID_MISMATCH",
-      "Configured server Firestore database ID does not match firebase-applet-config.json.",
-      "config_consistency"
-    );
+    const decimals = rawDec.split(".")[1].length;
+    if (decimals > 6) return null;
+    const factor = Math.pow(10, decimals);
+    const num = Math.round(Number(rawDec) * factor);
+    return simplifyRational({ num, den: factor });
   }
   return null;
 }
-function readAdcCredentialProjectId(filePath, deps) {
-  try {
-    const raw = deps.readFile(filePath);
-    const parsed = parseJsonRedacted(raw);
-    if (!parsed.ok) return null;
-    const obj = parsed.value;
-    if (typeof obj.project_id === "string" && obj.project_id.trim()) {
-      return obj.project_id.trim();
-    }
-    if (typeof obj.quota_project_id === "string" && obj.quota_project_id.trim()) {
-      return obj.quota_project_id.trim();
-    }
-    return null;
-  } catch {
-    return null;
-  }
+function rationalsEqual(a, b) {
+  const sa = simplifyRational(a);
+  const sb = simplifyRational(b);
+  return sa.num === sb.num && sa.den === sb.den;
 }
-function initializeFirebaseAdmin(env, customDeps = {}) {
-  const deps = { ...defaultDeps, ...customDeps };
-  const hasServiceAccountJson = Boolean(env.firebaseServiceAccountJson);
-  const hasCredsFile = Boolean(env.googleApplicationCredentials);
-  const hasAdcFlag = env.firebaseUseAdc;
-  if (hasServiceAccountJson && (hasCredsFile || hasAdcFlag)) {
-    return {
-      app: null,
-      db: null,
-      status: buildInitError(
-        env,
-        "CONFLICTING_CREDENTIAL_CONFIG",
-        "Conflicting Firebase Admin credential settings detected. Configure only FIREBASE_SERVICE_ACCOUNT_JSON or ADC (GOOGLE_APPLICATION_CREDENTIALS / FIREBASE_USE_ADC), not both.",
-        "credential_conflict"
-      )
-    };
-  }
-  const existingApps = deps.getApps();
-  if (existingApps.length > 0) {
-    const existingApp = existingApps[0];
-    const idError = checkConfiguredIdentifiers(env);
-    if (idError) {
-      return { app: null, db: null, status: idError };
-    }
-    const existingProjectId = typeof existingApp.options?.projectId === "string" && existingApp.options.projectId.trim() ? existingApp.options.projectId.trim() : null;
-    if (existingProjectId && existingProjectId !== env.firebaseProjectId) {
-      return {
-        app: null,
-        db: null,
-        status: buildInitError(
-          env,
-          "EXISTING_APP_PROJECT_MISMATCH",
-          "Existing Firebase Admin app targets a different project ID than configured.",
-          "existing_app_consistency"
-        )
-      };
-    }
-    const db = env.firebaseDatabaseId ? deps.getFirestore(existingApp, env.firebaseDatabaseId) : deps.getFirestore(existingApp);
-    const status = {
-      configured: true,
-      mode: "existing_app",
-      projectId: existingProjectId ?? env.firebaseProjectId,
-      databaseId: env.firebaseDatabaseId,
-      message: "Firebase Admin reusing existing initialised app instance."
-    };
-    return { app: existingApp, db, status };
-  }
-  if (hasServiceAccountJson) {
-    const idError = checkConfiguredIdentifiers(env);
-    if (idError) {
-      return { app: null, db: null, status: idError };
-    }
-    const parsed = parseServiceAccountJson(env.firebaseServiceAccountJson);
-    if (!parsed.ok) {
-      return {
-        app: null,
-        db: null,
-        status: buildInitError(
-          env,
-          parsed.errorCode,
-          parsed.errorCode === "INVALID_SERVICE_ACCOUNT_JSON" ? "FIREBASE_SERVICE_ACCOUNT_JSON is not valid JSON." : "FIREBASE_SERVICE_ACCOUNT_JSON is missing required service account fields.",
-          "service_account_validation"
-        )
-      };
-    }
-    const sa = parsed.data;
-    if (sa.project_id !== env.firebaseProjectId) {
-      return {
-        app: null,
-        db: null,
-        status: buildInitError(
-          env,
-          "PROJECT_ID_MISMATCH",
-          "Service account project_id does not match the configured Firebase project ID.",
-          "service_account_consistency"
-        )
-      };
-    }
-    if (env.clientFirebaseProjectId && sa.project_id !== env.clientFirebaseProjectId) {
-      return {
-        app: null,
-        db: null,
-        status: buildInitError(
-          env,
-          "PROJECT_ID_MISMATCH",
-          "Service account project_id does not match firebase-applet-config.json.",
-          "service_account_consistency"
-        )
-      };
-    }
-    try {
-      const serviceAccount = {
-        projectId: sa.project_id,
-        clientEmail: sa.client_email,
-        privateKey: sa.private_key
-      };
-      const app = deps.initializeApp({
-        credential: deps.cert(serviceAccount),
-        projectId: sa.project_id
-      });
-      const db = env.firebaseDatabaseId ? deps.getFirestore(app, env.firebaseDatabaseId) : deps.getFirestore(app);
-      const status = {
-        configured: true,
-        mode: "service_account_json",
-        projectId: sa.project_id,
-        databaseId: env.firebaseDatabaseId,
-        message: "Firebase Admin initialised via FIREBASE_SERVICE_ACCOUNT_JSON."
-      };
-      logEvent("info", "Firebase Admin initialised", {
-        mode: status.mode,
-        projectId: status.projectId,
-        databaseId: status.databaseId
-      });
-      return { app, db, status };
-    } catch {
-      return {
-        app: null,
-        db: null,
-        status: buildInitError(
-          env,
-          "ADMIN_INIT_FAILED",
-          "Firebase Admin failed to initialise with the supplied service account configuration.",
-          "firebase_admin_init"
-        )
-      };
-    }
-  }
-  if (hasCredsFile || hasAdcFlag) {
-    const idError = checkConfiguredIdentifiers(env);
-    if (idError) {
-      return { app: null, db: null, status: idError };
-    }
-    if (hasCredsFile) {
-      const credsPath = env.googleApplicationCredentials;
-      if (!deps.fileExists(credsPath)) {
-        return {
-          app: null,
-          db: null,
-          status: buildInitError(
-            env,
-            "CREDENTIAL_FILE_NOT_FOUND",
-            "Configured GOOGLE_APPLICATION_CREDENTIALS file could not be found.",
-            "adc_validation"
-          )
-        };
-      }
-      const adcProjectId = readAdcCredentialProjectId(credsPath, deps);
-      if (adcProjectId && (adcProjectId !== env.firebaseProjectId || env.clientFirebaseProjectId && adcProjectId !== env.clientFirebaseProjectId)) {
-        return {
-          app: null,
-          db: null,
-          status: buildInitError(
-            env,
-            "ADC_PROJECT_ID_MISMATCH",
-            "ADC credential project ID does not match the configured Firebase project ID.",
-            "adc_consistency"
-          )
-        };
-      }
-    }
-    try {
-      const app = deps.initializeApp({
-        credential: deps.applicationDefault(),
-        projectId: env.firebaseProjectId ?? void 0
-      });
-      const db = env.firebaseDatabaseId ? deps.getFirestore(app, env.firebaseDatabaseId) : deps.getFirestore(app);
-      const status = {
-        configured: true,
-        mode: "application_default",
-        projectId: env.firebaseProjectId,
-        databaseId: env.firebaseDatabaseId,
-        message: "Firebase Admin initialised via Google Cloud Application Default Credentials."
-      };
-      logEvent("info", "Firebase Admin initialised", {
-        mode: status.mode,
-        projectId: status.projectId,
-        databaseId: status.databaseId
-      });
-      return { app, db, status };
-    } catch {
-      return {
-        app: null,
-        db: null,
-        status: buildInitError(
-          env,
-          "ADC_INIT_FAILED",
-          "Firebase Admin Application Default Credentials failed to initialise.",
-          "firebase_admin_adc_init"
-        )
-      };
-    }
-  }
-  return {
-    app: null,
-    db: null,
-    status: {
-      configured: false,
-      mode: "not_configured",
-      projectId: env.firebaseProjectId,
-      databaseId: env.firebaseDatabaseId,
-      message: "Set FIREBASE_SERVICE_ACCOUNT_JSON or ADC (GOOGLE_APPLICATION_CREDENTIALS / FIREBASE_USE_ADC=true) to enable server-side token verification and Admin Firestore access."
-    }
-  };
+function formatRational(r) {
+  const s = simplifyRational(r);
+  if (s.den === 1) return `${s.num}`;
+  return `${s.num}/${s.den}`;
 }
-function initFirebaseAdminCached(env) {
-  if (cachedStatus) return cachedStatus;
-  const result = initializeFirebaseAdmin(env);
-  cachedApp = result.app;
-  cachedDb = result.db;
-  cachedStatus = result.status;
-  return cachedStatus;
-}
-function getFirebaseAdminStatus(env = loadServerEnv()) {
-  return initFirebaseAdminCached(env);
-}
-function getAdminFirestore(env = loadServerEnv()) {
-  const status = initFirebaseAdminCached(env);
-  return status.configured ? cachedDb : null;
-}
-var FirebaseAdminNotConfiguredError = class extends Error {
-  constructor(message) {
-    super(message);
-    this.name = "FirebaseAdminNotConfiguredError";
-  }
-};
-async function verifyFirebaseIdToken(idToken, env = loadServerEnv()) {
-  const status = initFirebaseAdminCached(env);
-  if (!status.configured || !cachedApp) {
-    throw new FirebaseAdminNotConfiguredError(status.message);
-  }
-  return getAuth(cachedApp).verifyIdToken(idToken, true);
-}
-async function resolveServerRole(decoded, env = loadServerEnv()) {
-  const email = typeof decoded.email === "string" ? decoded.email.trim().toLowerCase() : null;
-  const emailVerified = decoded.email_verified === true;
-  if (emailVerified && email && email === env.bootstrapAdminEmail) {
-    return "admin";
-  }
-  const db = getAdminFirestore(env);
-  if (!db) {
-    return "student";
-  }
-  if (emailVerified) {
-    const adminMarkerSnap = await db.doc(`admins/${decoded.uid}`).get();
-    if (adminMarkerSnap.exists) {
-      return "admin";
-    }
-  }
-  const roleSnap = await db.doc(`userRoles/${decoded.uid}`).get();
-  if (roleSnap.exists) {
-    const rawRole = roleSnap.data()?.role;
-    if (rawRole === "admin" && emailVerified) return "admin";
-    if (rawRole === "reviewer" && emailVerified) return "reviewer";
-    if (rawRole === "parent") return "parent";
-    if (rawRole === "student") return "student";
-  }
-  return "student";
-}
-
-// server/lib/geminiClient.ts
-import { GoogleGenAI } from "@google/genai";
-var PAID_MODELS = /* @__PURE__ */ new Set([
-  "gemini-4-carbon",
-  "gemini-4-neon",
-  "gemini-4-argon",
-  "gemini-3-pro-image",
-  "gemini-nano-banana-3",
-  "gemini-3.1-flash-lite-image",
-  "gemini-omni-1.2-flash",
-  "genie-4",
-  "lyria-4",
-  "lyria-3.5",
-  "lyria-3-clip-preview"
-]);
-var INSTALLED_GENAI_SDK_VERSION = "2.32.0";
-function getGeminiFoundationStatus(env = loadServerEnv()) {
-  const keyPresent = Boolean(env.geminiApiKey);
-  const mode = env.geminiUseMock ? "mock_forced" : keyPresent ? "live_ready" : "key_missing";
-  return {
-    configured: keyPresent,
-    mode,
-    defaultModel: env.geminiModel,
-    sdkVersion: INSTALLED_GENAI_SDK_VERSION,
-    keyPresent,
-    paidModelRequired: PAID_MODELS.has(env.geminiModel),
-    note: mode === "mock_forced" ? "GEMINI_USE_MOCK=true \u2014 deterministic mock adapter active." : mode === "live_ready" ? "Server-side GEMINI_API_KEY detected; no live call executed during Phase 0A bootstrap." : "GEMINI_API_KEY is not configured in server secrets; mock fallback available for dev/tests."
-  };
-}
-
-// server/middleware/auth.ts
-var JWT_SHAPE_PATTERN = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
-function extractBearerToken(authorizationHeader) {
-  if (!authorizationHeader || typeof authorizationHeader !== "string") return null;
-  const trimmed = authorizationHeader.trim();
-  const match = /^Bearer\s+(\S+)$/i.exec(trimmed);
+function normalizeRatioString(raw) {
+  const match = raw.trim().match(/^(\d+)\s*:\s*(\d+)$/);
   if (!match) return null;
-  const token = match[1];
-  if (!JWT_SHAPE_PATTERN.test(token)) return null;
-  return token;
+  const a = Number(match[1]);
+  const b = Number(match[2]);
+  if (a === 0 && b === 0) return "0:0";
+  const g = gcd(a, b);
+  return `${a / g}:${b / g}`;
 }
-function createAuthMiddleware(deps = {}) {
-  const env = deps.env ?? loadServerEnv();
-  const hasCustomVerifier = typeof deps.verifyToken === "function";
-  const getStatus = deps.getStatus ?? (() => getFirebaseAdminStatus(env));
-  const verifyToken = deps.verifyToken ?? ((token) => verifyFirebaseIdToken(token, env));
-  const resolveRole = deps.resolveRole ?? ((decoded) => resolveServerRole(decoded, env));
-  return async function requireAuthMiddleware(req, _res, next) {
-    try {
-      const token = extractBearerToken(req.headers.authorization);
-      if (!token) {
-        next(new ApiError(401, "UNAUTHENTICATED", "Valid Bearer authentication token is required."));
-        return;
-      }
-      if (!hasCustomVerifier) {
-        const status = getStatus();
-        if (!status.configured) {
-          next(
-            new ApiError(
-              503,
-              "FIREBASE_ADMIN_NOT_CONFIGURED",
-              "Server-side Firebase authentication is not configured yet."
-            )
-          );
-          return;
-        }
-      }
-      let decoded;
-      try {
-        decoded = await verifyToken(token);
-      } catch (err) {
-        if (err instanceof FirebaseAdminNotConfiguredError) {
-          next(
-            new ApiError(
-              503,
-              "FIREBASE_ADMIN_NOT_CONFIGURED",
-              "Server-side Firebase authentication is not configured yet."
-            )
-          );
-          return;
-        }
-        next(new ApiError(401, "INVALID_TOKEN", "Authentication token is invalid, expired, or revoked."));
-        return;
-      }
-      if (!decoded || typeof decoded.uid !== "string" || !decoded.uid.trim()) {
-        next(new ApiError(401, "INVALID_TOKEN", "Authentication token is missing required identity claims."));
-        return;
-      }
-      const role = await resolveRole(decoded);
-      const email = typeof decoded.email === "string" ? decoded.email.trim().toLowerCase() : null;
-      const emailVerified = decoded.email_verified === true;
-      req.serverAuth = {
-        uid: decoded.uid,
-        email,
-        emailVerified,
-        role,
-        claims: {
-          sub: decoded.sub,
-          iss: decoded.iss,
-          aud: decoded.aud,
-          exp: decoded.exp,
-          iat: decoded.iat
-        }
-      };
-      next();
-    } catch (err) {
-      next(err);
-    }
-  };
-}
-var requireAuth = createAuthMiddleware();
-function requireVerifiedEmail(req, _res, next) {
-  const auth = req.serverAuth;
-  if (!auth) {
-    next(new ApiError(401, "UNAUTHENTICATED", "Authentication required."));
-    return;
+function evaluateDeterministicAnswer(rawInput, spec, isSkipped = false) {
+  if (isSkipped) {
+    return {
+      outcome: "skipped",
+      score: 0,
+      normalizedValue: "",
+      feedback: "No problem \u2014 skipping is always fine. We will keep this idea open for when you are ready.",
+      expectedDisplay: spec.canonicalAnswer
+    };
   }
-  if (!auth.emailVerified) {
-    next(new ApiError(403, "EMAIL_NOT_VERIFIED", "A verified email address is required for this endpoint."));
-    return;
+  const trimmed = rawInput.trim();
+  if (!trimmed) {
+    return {
+      outcome: "invalid_format",
+      score: 0,
+      normalizedValue: "",
+      feedback: 'Please enter an answer, or choose "Not sure yet \u2014 skip for now".',
+      expectedDisplay: spec.canonicalAnswer
+    };
   }
-  next();
-}
-function requireRole(allowedRoles) {
-  const allowedSet = new Set(allowedRoles);
-  return function roleGuard(req, _res, next) {
-    const auth = req.serverAuth;
-    if (!auth) {
-      next(new ApiError(401, "UNAUTHENTICATED", "Authentication required."));
-      return;
-    }
-    if (!allowedSet.has(auth.role)) {
-      next(new ApiError(403, "FORBIDDEN", "You do not have permission to access this resource."));
-      return;
-    }
-    next();
-  };
-}
-var requireReviewer = requireRole(["reviewer", "admin"]);
-var requireAdmin = requireRole(["admin"]);
-
-// server/routes/questionBank.ts
-import express from "express";
-
-// server/lib/questionBankAudit.ts
-var HINT_LEAK_AUDIT_DECISIONS = [
-  // ---- False Positives (3) ----
-  {
-    questionId: "p1_number_bonds_10_retention_1",
-    hintField: "hintLadder.L2",
-    classification: "false_positive",
-    quarantine: false,
-    rationale: 'Idiom/quantifier ("Do one small step at a time"): "one" modifies "step", not the canonical answer 1 for 9 + ? = 10.'
-  },
-  {
-    questionId: "p6s_avg_g1",
-    hintField: "hintLadder.L3",
-    classification: "false_positive",
-    quarantine: false,
-    rationale: 'Divisor from stem word count ("Four bags" -> \xF7 4); extractStemNumbers() skipped the word "Four" and falsely flagged divisor 4 against answer 4.'
-  },
-  {
-    questionId: "p4_fm_r1",
-    hintField: "hintLadder.L3",
-    classification: "false_positive",
-    quarantine: false,
-    rationale: 'Conditional decision rule ("Pick Yes if evenly divisible.") does not state whether 56 is divisible by 7.'
-  },
-  // ---- Ambiguous / Requires Human Review (5) ----
-  {
-    questionId: "p4_ang_g1",
-    hintField: "hintLadder.L1",
-    classification: "ambiguous_human_review",
-    quarantine: true,
-    rationale: 'Published item whose L1 names target option "Obtuse" alongside its angular range; paired with L3 ("90\xB0 < angle < 180\xB0"), it risks defeating classification recall. Quarantined pending reviewer wording check.'
-  },
-  {
-    questionId: "p3_ang_g1",
-    hintField: "hintLadder.L1",
-    classification: "ambiguous_human_review",
-    quarantine: true,
-    rationale: 'States "A triangle has 3 straight sides" for answer 3 angles; while teaching side-angle correspondence, it directly gives the integer 3 in L1.'
-  },
-  {
-    questionId: "p4_d3_t1",
-    hintField: "hintLadder.L1",
-    classification: "ambiguous_human_review",
-    quarantine: true,
-    rationale: 'States intermediate conversion "0.35 = 35/100" for canonical 7/20 (unsimplified form rejected by requireSimplified=true, yet skips the first conversion step in L1).'
-  },
-  {
-    questionId: "p4_sym_g1",
-    hintField: "hintLadder.L2",
-    classification: "ambiguous_human_review",
-    quarantine: true,
-    rationale: 'Mentions "all 4 sides are equal" which refers to square edges rather than symmetry lines, but coincides with canonical answer 4 alongside "2 + 2 = ___ lines" in L3.'
-  },
-  {
-    questionId: "p4_net_g1",
-    hintField: "hintLadder.L0",
-    classification: "ambiguous_human_review",
-    quarantine: true,
-    rationale: 'States "a square has 4 edges" in L0 (prior shape fact), but maps 1:1 to 4 triangular faces and item also leaks verbatim in L2.'
-  },
-  // ---- Genuine Answer Leakage (31 warnings across 27 questions) ----
-  {
-    questionId: "p5f_fm_i1",
-    hintField: "hintLadder.L2",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Prints canonical answer 6 explicitly inside both multiple lists ("Compare 2, 4, 6 with 3, 6, 9.").'
-  },
-  {
-    questionId: "p5f_fm_t1",
-    hintField: "hintLadder.L2",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Prints canonical answer 12 explicitly inside list ("List 6, 12, 18 and see which is divisible by 4.").'
-  },
-  {
-    questionId: "p1_2d_g2",
-    hintField: "hintLadder.L1",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Verbatim reveal ("One edge is curved; the cut edge is straight.") gives away count 1 directly in L1.'
-  },
-  {
-    questionId: "p2_3d_g1",
-    hintField: "hintLadder.L0",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Analogy ("Think of a dice cube numbered 1 to 6.") gives away exact face count 6 at L0.'
-  },
-  {
-    questionId: "p3_n10k_g1",
-    hintField: "hintLadder.L3",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Numeric-input item lists exact canonical answer 700 among three candidates ("Write 700, 70, or 7?").'
-  },
-  {
-    questionId: "p3_rf_i1",
-    hintField: "hintLadder.L2",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Solves equation in L2 ("Add 3/6 + 1/6 = 4/6."), printing acceptedEquivalent "4/6" verbatim.'
-  },
-  {
-    questionId: "p3_rf_i1",
-    hintField: "hintLadder.L3",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Repeats acceptedEquivalent "4/6" and reveals exact divisor ("Simplify 4/6 by dividing top and bottom by 2.").'
-  },
-  {
-    questionId: "p3_rf_t1",
-    hintField: "hintLadder.L2",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Prints "6/12" (equal to canonical 1/2 and present in acceptedEquivalents) in symmetric whole-complement problem.'
-  },
-  {
-    questionId: "p3_rf_t1",
-    hintField: "hintLadder.L3",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Solves complement arithmetic ("Empty = 12/12 \u2212 6/12 = ___/12.") and repeats acceptedEquivalent 6/12.'
-  },
-  {
-    questionId: "p3_ang_r1",
-    hintField: "hintLadder.L2",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Spells out canonical answer ("Count all four corners.") for answer 4.'
-  },
-  {
-    questionId: "p3_pp_i1",
-    hintField: "hintLadder.L3",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Directly states "4 corners \u2192 ___ pairs." giving away 4 right before the blank.'
-  },
-  {
-    questionId: "p3_bg_i1",
-    hintField: "hintLadder.L3",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Prints the exact answer 10 as the step interval ("Check: 10, 20, 30, 40, 50!").'
-  },
-  {
-    questionId: "p3_bg_r1",
-    hintField: "hintLadder.L1",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Prints the entire sequence including canonical answer 24 in L1 ("4, 8, 12, 16, 20, 24.").'
-  },
-  {
-    questionId: "p4_d3_i1",
-    hintField: "hintLadder.L3",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Prints computed numerator 28 verbatim ("28/100 = 0.___.") for canonical 0.28.'
-  },
-  {
-    questionId: "p4_das_r1",
-    hintField: "hintLadder.L2",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Prints canonical answer ("100 hundredths = 1 whole.") directly in L2.'
-  },
-  {
-    questionId: "p4_apc_r1",
-    hintField: "hintLadder.L2",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Prints exact multiplication answer ("Check 6\xD76=36, 7\xD77=49.") for side length 7.'
-  },
-  {
-    questionId: "p4_sym_r1",
-    hintField: "hintLadder.L3",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'L3 literally consists of the canonical answer ("2 lines.").'
-  },
-  {
-    questionId: "p4_net_g1",
-    hintField: "hintLadder.L2",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Verbatim answer reveal ("All 4 triangles meet at the top apex.") for canonical 4.'
-  },
-  {
-    questionId: "p4_net_r1",
-    hintField: "hintLadder.L1",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Directly states "Each of the 3 edges ... holds 1 rectangular side" for answer 3.'
-  },
-  {
-    questionId: "p4_net_r1",
-    hintField: "hintLadder.L3",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Verbatim answer reveal ("3 rectangles + 2 triangles = 5 faces total.") for answer 3.'
-  },
-  {
-    questionId: "p5f_ef_t1",
-    hintField: "hintLadder.L3",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Direct equivalent phrase leak ("Is 6 half of 12?") for simplest fraction 1/2.'
-  },
-  {
-    questionId: "p5f_mi_t1",
-    hintField: "hintLadder.L3",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Verbatim answer reveal ("Check: 3 full cakes = 6 halves.") for answer 3.'
-  },
-  {
-    questionId: "p5f_tm_r1",
-    hintField: "hintLadder.L3",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Verbatim answer reveal ("Think: 7 hours after noon.") for answer 7.'
-  },
-  {
-    questionId: "p5f_rs_r1",
-    hintField: "hintLadder.L3",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Explicit count reveal ("A rectangle has 4 sides and 4 corners.") for 4 right angles.'
-  },
-  {
-    questionId: "p6f_fd_i1",
-    hintField: "hintLadder.L1",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Solves division into exact mixed equivalent ("3/2 = 1 whole and 1/2.") for decimal 1.5.'
-  },
-  {
-    questionId: "p6f_fd_t1",
-    hintField: "hintLadder.L1",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Solves division into exact mixed equivalent ("1 whole and 1/4") for decimal 1.25.'
-  },
-  {
-    questionId: "p6f_fo_g2",
-    hintField: "hintLadder.L3",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Verbatim answer reveal ("Check: 8 quarters make 2 wholes.") for answer 8.'
-  },
-  {
-    questionId: "p6f_fo_t1",
-    hintField: "hintLadder.L3",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Verbatim answer reveal ("Check: 10 half-litres = 5 litres.") for answer 10.'
-  },
-  {
-    questionId: "p6f_dmd_t1",
-    hintField: "hintLadder.L2",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Prints exact acceptedEquivalent "1.50" in intermediate subtraction ("with 1.50 left").'
-  },
-  {
-    questionId: "p6f_dmd_t1",
-    hintField: "hintLadder.L3",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Prints "1.50" verbatim AND completes the second division step ("1.50 \xF7 3 = 0.50.").'
-  },
-  {
-    questionId: "p6f_rst_r1",
-    hintField: "hintLadder.L3",
-    classification: "genuine_leak",
-    quarantine: true,
-    rationale: 'Verbatim answer reveal ("Notice the angles are close to 60\xB0.") for canonical 60.'
+  if (spec.evaluatorType === "exact_choice") {
+    const targetNorm = spec.canonicalAnswer.trim().toLowerCase();
+    const inputNorm = trimmed.toLowerCase();
+    const eqList = (spec.acceptedEquivalents ?? []).map((e) => String(e).trim().toLowerCase());
+    const matched = inputNorm === targetNorm || eqList.includes(inputNorm);
+    return {
+      outcome: matched ? "correct" : "incorrect",
+      score: matched ? 1 : 0,
+      normalizedValue: inputNorm,
+      feedback: matched ? "That matches the expected idea clearly." : "Not quite yet. Let us look closely at the reasoning step together.",
+      expectedDisplay: spec.canonicalAnswer
+    };
   }
-];
-var DECISION_BY_KEY = new Map(
-  HINT_LEAK_AUDIT_DECISIONS.map((d) => [`${d.questionId}::${d.hintField}`, d])
-);
-function lookupHintAuditDecision(questionId, hintField) {
-  return DECISION_BY_KEY.get(`${questionId}::${hintField}`);
-}
-var PLACEHOLDER_HINT_AUDIT_ENTRIES = [
-  {
-    questionId: "p1_nb_i1",
-    objectiveId: "p1_number_bonds_10",
-    approvalStatus: "approved_published",
-    hintsSupportProgressiveReasoning: true,
-    leaksAnswerPrematurely: false,
-    requiresHumanReview: false,
-    reviewNote: "L0\u2013L3 scaffold cleanly moves from part-whole prompt to subtraction template without leaking 2."
-  },
-  {
-    questionId: "p1_add20_i1",
-    objectiveId: "p1_add_sub_20",
-    approvalStatus: "in_review",
-    hintsSupportProgressiveReasoning: true,
-    leaksAnswerPrematurely: false,
-    requiresHumanReview: false,
-    reviewNote: "L0\u2013L3 bridge-to-10 scaffold is sound; objective remains in_review."
-  },
-  {
-    questionId: "p2_pv_i1",
-    objectiveId: "p2_place_value_1000",
-    approvalStatus: "approved_published",
-    hintsSupportProgressiveReasoning: true,
-    leaksAnswerPrematurely: false,
-    requiresHumanReview: false,
-    reviewNote: "L0\u2013L3 guide column counting from right to left without leaking 700."
-  },
-  {
-    questionId: "p2_frac_i1",
-    objectiveId: "p2_fraction_parts",
-    approvalStatus: "approved_published",
-    hintsSupportProgressiveReasoning: true,
-    leaksAnswerPrematurely: false,
-    requiresHumanReview: false,
-    reviewNote: "L0\u2013L3 guard against used-vs-left confusion without revealing 3/5."
-  },
-  {
-    questionId: "p3_eq_i1",
-    objectiveId: "p3_equiv_fractions",
-    approvalStatus: "approved_published",
-    hintsSupportProgressiveReasoning: true,
-    leaksAnswerPrematurely: false,
-    requiresHumanReview: false,
-    reviewNote: "L0\u2013L3 cue common factor division without revealing factor 2 or 2/5."
-  },
-  {
-    questionId: "p3_ap_i1",
-    objectiveId: "p3_area_perimeter",
-    approvalStatus: "approved_published",
-    hintsSupportProgressiveReasoning: true,
-    leaksAnswerPrematurely: false,
-    requiresHumanReview: false,
-    reviewNote: "L0\u2013L3 distinguish area from perimeter cleanly without revealing 36."
-  },
-  {
-    questionId: "p4_uf_i1",
-    objectiveId: "p4_unlike_fractions",
-    approvalStatus: "approved_published",
-    hintsSupportProgressiveReasoning: true,
-    leaksAnswerPrematurely: false,
-    requiresHumanReview: false,
-    reviewNote: "L0\u2013L3 cue numerator scaling without revealing 2 or 1/2."
-  },
-  {
-    questionId: "p4_ang_i1",
-    objectiveId: "p4_angles_turns",
-    approvalStatus: "approved_published",
-    hintsSupportProgressiveReasoning: true,
-    leaksAnswerPrematurely: false,
-    requiresHumanReview: false,
-    reviewNote: "L0\u2013L3 cue compass quarter-turn counting without revealing 2 turns or 180."
-  },
-  {
-    questionId: "p5s_bm_i1",
-    objectiveId: "p5s_bar_model_fractions",
-    approvalStatus: "approved_published",
-    hintsSupportProgressiveReasoning: true,
-    leaksAnswerPrematurely: false,
-    requiresHumanReview: false,
-    reviewNote: "L0\u2013L3 align remaining ml to unshaded units cleanly without revealing 750."
-  },
-  {
-    questionId: "p5s_rat_i1",
-    objectiveId: "p5s_ratio_basics",
-    approvalStatus: "in_review",
-    hintsSupportProgressiveReasoning: true,
-    leaksAnswerPrematurely: false,
-    requiresHumanReview: true,
-    reviewNote: "Hints safe, but item is quarantined due to P5 Standard -> P6 Standard syllabus mapping alert."
-  },
-  {
-    questionId: "p5s_pct_i1",
-    objectiveId: "p5s_percentage_qty",
-    approvalStatus: "approved_published",
-    hintsSupportProgressiveReasoning: true,
-    leaksAnswerPrematurely: false,
-    requiresHumanReview: false,
-    reviewNote: "L0\u2013L3 teach 10% + 5% decomposition without revealing 30."
-  },
-  {
-    questionId: "p5f_equiv_frac_ops__p5f_ef_i1",
-    objectiveId: "p5f_equiv_frac_ops",
-    approvalStatus: "approved_published",
-    hintsSupportProgressiveReasoning: true,
-    leaksAnswerPrematurely: false,
-    requiresHumanReview: false,
-    reviewNote: "L0\u2013L3 cue scaling quarters to eighths without leaking 6/8 or 5/8."
-  },
-  {
-    questionId: "p5f_pa_i1",
-    objectiveId: "p5f_perimeter_area_simple",
-    approvalStatus: "draft",
-    hintsSupportProgressiveReasoning: true,
-    leaksAnswerPrematurely: false,
-    requiresHumanReview: false,
-    reviewNote: "L0\u2013L3 scaffold perimeter without leaking 22; objective remains draft."
-  },
-  {
-    questionId: "p6s_alg_i1",
-    objectiveId: "p6s_algebra_intro",
-    approvalStatus: "approved_published",
-    hintsSupportProgressiveReasoning: true,
-    leaksAnswerPrematurely: false,
-    requiresHumanReview: true,
-    reviewNote: 'L3 ("Expression structure: (2 \xD7 unknown) + extra.") is heavy algebraic templating close to 2k + 4; safe only when adaptive engine demotes hint-assisted attempts from independent mastery, flagged for reviewer policy confirmation.'
-  },
-  {
-    questionId: "p6s_frp_i1",
-    objectiveId: "p6s_frp_connect",
-    approvalStatus: "changes_requested",
-    hintsSupportProgressiveReasoning: true,
-    leaksAnswerPrematurely: false,
-    requiresHumanReview: false,
-    reviewNote: "L0\u2013L3 scaffold ratio from 100% complement cleanly; objective remains changes_requested."
-  },
-  {
-    questionId: "p6f_pd_i1",
-    objectiveId: "p6f_percent_discount",
-    approvalStatus: "in_review",
-    hintsSupportProgressiveReasoning: true,
-    leaksAnswerPrematurely: false,
-    requiresHumanReview: false,
-    reviewNote: "L0\u2013L3 link 50% discount to halving without leaking 10; objective remains in_review."
-  }
-];
-var NEAR_DUPLICATE_AUDIT_DECISIONS = [
-  {
-    pairQuestionIds: ["p3_rf_r1", "p5f_equiv_frac_ops__p5f_ef_i1"],
-    sharedNormalizedStem: "find 3/4 1/8",
-    canonicalAnswer: "5/8",
-    decision: "preserve_both_distinct_cohorts",
-    rationale: "p3_rf_r1 is a P3 Core retention check (moe25_p3_frac_2, unpublished in_review) whereas p5f_equiv_frac_ops__p5f_ef_i1 is a P5 Foundation independent check (moe25_p5f_frac_4, approved_published) revisiting related fractions for Foundation learners. Preserve both records and schedule optional P5F story variation in Phase 2."
-  }
-];
-function applyAuditClassifications(questionId, issues) {
-  return issues.map((issue) => {
-    if (issue.code !== "HINT_ANSWER_LEAK_WARNING") {
-      return issue;
-    }
-    const decision = lookupHintAuditDecision(questionId, issue.field);
-    if (decision) {
+  if (spec.canonicalAnswer.includes(":")) {
+    const inputRatio = normalizeRatioString(trimmed);
+    const targetRatio = normalizeRatioString(spec.canonicalAnswer);
+    if (!inputRatio || !targetRatio) {
       return {
-        ...issue,
-        auditClassification: decision.classification,
-        auditRationale: decision.rationale
+        outcome: "invalid_format",
+        score: 0,
+        normalizedValue: "",
+        feedback: "Please write the ratio like 2 : 3.",
+        expectedDisplay: spec.canonicalAnswer
       };
     }
+    const exactRaw = trimmed.replace(/\s+/g, "") === spec.canonicalAnswer.replace(/\s+/g, "");
+    const matched = spec.requireSimplified ? exactRaw : inputRatio === targetRatio;
     return {
-      ...issue,
-      auditClassification: "ambiguous_human_review",
-      auditRationale: "Unclassified hint leak warning detected; held for human curriculum review before publication."
-    };
-  });
-}
-function resolveQuarantineAndPublication(params) {
-  const { questionId, basePublicationStatus, baseIsActive, contentOrigin, issues } = params;
-  const hasLegacyMappingAlert = contentOrigin === "legacy_demo_needs_remapping" || issues.some((i) => i.code === "LEGACY_DEMO_NEEDS_REMAPPING" || i.code === "COHORT_SYLLABUS_MISMATCH");
-  const leakIssues = issues.filter((i) => i.code === "HINT_ANSWER_LEAK_WARNING");
-  const hasGenuineLeak = leakIssues.some((i) => i.auditClassification === "genuine_leak");
-  const hasAmbiguousReview = leakIssues.some(
-    (i) => i.auditClassification === "ambiguous_human_review"
-  );
-  const placeholderFlagged = PLACEHOLDER_HINT_AUDIT_ENTRIES.some(
-    (p) => p.questionId === questionId && p.requiresHumanReview
-  );
-  if (hasGenuineLeak) {
-    return {
-      publicationStatus: "unpublished_draft",
-      isActive: false,
-      quarantineStatus: "quarantined_hint_leak",
-      quarantineReason: "Quarantined due to confirmed L0\u2013L3 hint answer leakage; withheld from students until hints are rewritten and re-verified.",
-      requiresHumanReview: true
+      outcome: matched ? "correct" : "incorrect",
+      score: matched ? 1 : 0,
+      normalizedValue: inputRatio,
+      feedback: matched ? "Nice work keeping the ratio order and proportion accurate." : inputRatio === targetRatio ? "Your ratio is equivalent! Try simplifying both terms to their smallest whole numbers." : "Double-check the order of the two groups and divide both numbers by the same factor.",
+      expectedDisplay: spec.canonicalAnswer
     };
   }
-  if (hasLegacyMappingAlert) {
+  const parsedInput = parseRational(trimmed);
+  if (!parsedInput) {
     return {
-      publicationStatus: "unpublished_draft",
-      isActive: false,
-      quarantineStatus: "quarantined_legacy_mapping",
-      quarantineReason: "Quarantined pending authoritative P6 Standard syllabus remapping verification (p5s_ratio_basics).",
-      requiresHumanReview: true
+      outcome: "invalid_format",
+      score: 0,
+      normalizedValue: "",
+      feedback: spec.evaluatorType === "deterministic_fraction" ? "Please enter whole numbers for numerator and denominator (for example 3/4)." : "Please enter a valid number (for example 24, 0.5, or 3/4).",
+      expectedDisplay: spec.canonicalAnswer
     };
   }
-  if (hasAmbiguousReview) {
+  const parsedCanonical = parseRational(spec.canonicalAnswer);
+  if (!parsedCanonical) {
     return {
-      publicationStatus: "unpublished_draft",
-      isActive: false,
-      quarantineStatus: "quarantined_human_review",
-      quarantineReason: "Quarantined pending human reviewer decision on ambiguous L0\u2013L3 hint wording.",
-      requiresHumanReview: true
+      outcome: "invalid_format",
+      score: 0,
+      normalizedValue: formatRational(parsedInput),
+      feedback: "This task could not be checked automatically. Your response was saved safely.",
+      expectedDisplay: spec.canonicalAnswer
     };
   }
+  if (/\/\s*0\b/.test(trimmed)) {
+    return {
+      outcome: "invalid_format",
+      score: 0,
+      normalizedValue: "",
+      feedback: "The denominator cannot be zero. Please adjust your fraction.",
+      expectedDisplay: spec.canonicalAnswer
+    };
+  }
+  const allowEquiv = spec.allowEquivalentForms !== false;
+  const exactEqual = rationalsEqual(parsedInput, parsedCanonical);
+  let equivalentMatch = false;
+  if (!exactEqual && allowEquiv && spec.acceptedEquivalents) {
+    equivalentMatch = spec.acceptedEquivalents.some((eq) => {
+      const pEq = parseRational(String(eq));
+      return pEq ? rationalsEqual(parsedInput, pEq) : false;
+    });
+  }
+  let toleranceMatch = false;
+  if (!exactEqual && !equivalentMatch && typeof spec.tolerance === "number" && spec.tolerance > 0) {
+    const inVal = parsedInput.num / parsedInput.den;
+    const targetVal = parsedCanonical.num / parsedCanonical.den;
+    toleranceMatch = Math.abs(inVal - targetVal) <= spec.tolerance;
+  }
+  if ((exactEqual || equivalentMatch) && spec.requireSimplified) {
+    const rawFrac = trimmed.match(/^([+-]?\d+)\s*\/\s*(\d+)$/);
+    if (rawFrac) {
+      const rn = Math.abs(Number(rawFrac[1]));
+      const rd = Math.abs(Number(rawFrac[2]));
+      if (gcd(rn, rd) > 1) {
+        return {
+          outcome: "incorrect",
+          score: 0.5,
+          // Partial credit for equivalent value not yet simplified
+          normalizedValue: `${rawFrac[1]}/${rawFrac[2]}`,
+          feedback: "Your fraction has the right value! Now divide the top and bottom by a common factor to write it in simplest form.",
+          expectedDisplay: spec.canonicalAnswer
+        };
+      }
+    }
+  }
+  const isCorrect = exactEqual || equivalentMatch || toleranceMatch;
   return {
-    publicationStatus: basePublicationStatus,
-    isActive: baseIsActive,
-    quarantineStatus: "none",
-    quarantineReason: null,
-    requiresHumanReview: placeholderFlagged
+    outcome: isCorrect ? "correct" : "incorrect",
+    score: isCorrect ? 1 : 0,
+    normalizedValue: formatRational(parsedInput),
+    feedback: isCorrect ? "That value is mathematically equivalent and accurate." : "Not quite yet. Let us check the working step calmly.",
+    expectedDisplay: spec.canonicalAnswer
   };
 }
 
-// server/lib/questionBankMigration.ts
-import crypto3 from "node:crypto";
-
-// server/data/curriculumMeta.ts
-var DEFAULT_VEC = (n, s, a, r, c, re, l, sc, t2) => ({
-  numberComplexity: n,
-  steps: s,
-  abstraction: a,
-  representation: r,
-  contextFamiliarity: c,
-  reasoningDemand: re,
-  languageLoad: l,
-  scaffolding: sc,
-  transferDemand: t2
-});
-function defaultTopicForStrand(strand) {
-  switch (strand) {
-    case "Whole Numbers":
-      return "Numbers to 1000 & Operations";
-    case "Fractions & Decimals":
-      return "Fractions & Equivalence";
-    case "Ratio & Percentage":
-      return "Proportional Reasoning";
-    case "Measurement & Geometry":
-      return "Shapes, Space & Angles";
-    case "Data Analysis":
-      return "Interpreting Data";
-    case "Algebra":
-      return "Algebraic Thinking";
-  }
-}
-var OBJECTIVE_ENRICHMENTS = {
-  p1_number_bonds_10: {
-    topic: "Addition & Subtraction Within 10",
-    subtopic: "Part\u2013whole number bonds",
-    knowledgeComponents: ["A whole can be partitioned into two parts", "Commutative pairs preserve the whole"],
-    skills: ["Identify missing addend to 10", "Use ten-frame visualization"],
-    observableCompetency: "Find missing parts of 10 in everyday contexts without counting on errors.",
-    slpDimensions: ["conceptual_understanding", "knowledge_retrieval", "representation_skills"],
-    difficultyVector: DEFAULT_VEC(1, 1, 1, 1, 1, 1, 1, 2, 1),
-    guidedCanonical: "6",
-    guidedInteraction: "numeric_input",
-    guidedHints: {
-      L0: "Check which number is the whole and which part you already know.",
-      L1: "Pairs that make 10 fill an entire ten-frame with no empty spaces left.",
-      L2: "Count up calmly from the known part until you reach the whole.",
-      L3: "Picture the equation: known part + [ ___ ] = whole.",
-      L4: "Parallel example: 3 + ? = 10. Counting up from 3 gives 7 empty boxes on the ten-frame."
-    },
-    indCanonical: "2",
-    indInteraction: "numeric_input",
-    indUnit: "buns",
-    indHints: {
-      L0: "Remember to read whether the question asks for a part or the whole.",
-      L1: "The tray holds the whole amount; the pandan buns are one part.",
-      L2: "Subtract the known part from the whole tray.",
-      L3: "Set it up as: total buns \u2212 pandan buns = [ ___ ].",
-      L4: "Parallel example: 10 apples with 6 red leaves 10 \u2212 6 = 4 green apples."
-    },
-    transferPrompt: "A bookmark strip has 10 circles. 3 circles are painted teal and the rest are plain. How many circles are plain?",
-    transferAnswer: "7",
-    transferInteraction: "numeric_input",
-    transferUnit: "circles",
-    transferSolution: "10 \u2212 3 = 7 plain circles.",
-    transferTakeaway: "Part\u2013whole thinking works identically for buns, stickers, or painted circles.",
-    retentionPrompt: "What number pairs with 9 to make 10?",
-    retentionAnswer: "1",
-    retentionInteraction: "numeric_input",
-    retentionSolution: "9 + 1 = 10."
-  },
-  p1_add_sub_20: {
-    topic: "Addition & Subtraction Within 20",
-    subtopic: "Make-10 bridging strategy",
-    knowledgeComponents: ["Decomposition of single digits", "Bridging across 10"],
-    skills: ["Split the second addend to complete 10", "Add remaining ones to 10"],
-    observableCompetency: "Add two single-digit numbers crossing 10 using a make-10 split.",
-    slpDimensions: ["procedural_fluency", "strategy_selection", "knowledge_retrieval"],
-    difficultyVector: DEFAULT_VEC(1, 2, 1, 2, 1, 2, 1, 2, 1),
-    guidedCanonical: "14",
-    guidedInteraction: "numeric_input",
-    guidedHints: {
-      L0: "Start by thinking how much the first number needs to reach 10.",
-      L1: "Making 10 turns a tricky sum into an easy 10-plus fact.",
-      L2: "Split the second number into two small parts: one to finish 10, and the leftover part.",
-      L3: "Write it as (first + part to make 10) + [ leftover ].",
-      L4: "Parallel example: 9 + 5 -> split 5 into 1 and 4 -> (9 + 1) + 4 = 10 + 4 = 14."
-    },
-    indCanonical: "13",
-    indInteraction: "numeric_input",
-    indUnit: "marbles",
-    indHints: {
-      L0: "Try bridging through 10 rather than counting one by one.",
-      L1: "Find the partner of the first number that makes 10.",
-      L2: "Take that amount from the second number and see what remains.",
-      L3: "10 + [ remaining part ] gives your total.",
-      L4: "Parallel example: 8 + 4 -> (8 + 2) + 2 = 12."
-    },
-    transferPrompt: "There are 9 pencils in a cup and 7 more on the desk. Use make-10 to find the total number of pencils.",
-    transferAnswer: "16",
-    transferInteraction: "numeric_input",
-    transferUnit: "pencils",
-    transferSolution: "9 + 1 = 10, and 7 \u2212 1 = 6 left, so 10 + 6 = 16.",
-    transferTakeaway: "Filling 10 first keeps larger sums calm and reliable.",
-    retentionPrompt: "What is 8 + 5?",
-    retentionAnswer: "13",
-    retentionInteraction: "numeric_input",
-    retentionSolution: "8 + 2 = 10, plus 3 left = 13."
-  },
-  p2_place_value_1000: {
-    topic: "Numbers to 1000",
-    subtopic: "Place value & zero placeholder",
-    knowledgeComponents: ["Positional weight of hundreds, tens, ones", "Zero holds empty place-value columns"],
-    skills: ["Write 3-digit numbers from words/disks", "Distinguish face value from place value"],
-    observableCompetency: "Represent and interpret 3-digit numbers including zero placeholders.",
-    slpDimensions: ["conceptual_understanding", "representation_skills", "knowledge_retrieval"],
-    difficultyVector: DEFAULT_VEC(2, 1, 2, 2, 1, 1, 1, 2, 1),
-    guidedCanonical: "609",
-    guidedInteraction: "numeric_input",
-    guidedHints: {
-      L0: "Draw three empty slots for Hundreds, Tens, and Ones.",
-      L1: "Every empty column in the middle still needs a placeholder digit.",
-      L2: "Put each stated count directly into its matching column from left to right.",
-      L3: "Format: [ H ][ T ][ O ] \u2014 keep the middle slot filled.",
-      L4: "Parallel example: 4 hundreds, 0 tens, 5 ones is written as 405, not 45."
-    },
-    indCanonical: "700",
-    indInteraction: "numeric_input",
-    indHints: {
-      L0: "Notice which column the digit sits in, counting from the right.",
-      L1: "A digit\u2019s value depends on its place (hundreds, tens, or ones), not only its face.",
-      L2: "Read the leftmost column name in a 3-digit number.",
-      L3: "Value = digit \xD7 [ place value ].",
-      L4: "Parallel example: in 538, the digit 5 stands for 5 hundreds = 500."
-    },
-    transferPrompt: "What number is 40 more than 305?",
-    transferAnswer: "345",
-    transferInteraction: "numeric_input",
-    transferSolution: "305 has 0 tens. Adding 4 tens gives 345.",
-    transferTakeaway: "Adding tens changes only the middle digit when no regrouping occurs.",
-    retentionPrompt: "Write the number for 5 hundreds, 0 tens, and 4 ones.",
-    retentionAnswer: "504",
-    retentionInteraction: "numeric_input",
-    retentionSolution: "5 in hundreds, 0 in tens, 4 in ones gives 504."
-  },
-  p2_fraction_parts: {
-    topic: "Fractions of a Whole",
-    subtopic: "Equal parts & unit fractions",
-    knowledgeComponents: ["Equal-sized parts define valid fractions", "More equal cuts create smaller individual parts"],
-    skills: ["Compare unit fractions visually", "Find remaining fraction of a whole"],
-    observableCompetency: "Compare unit fractions and compute remaining fractions from contextual wholes.",
-    slpDimensions: ["conceptual_understanding", "representation_skills", "problem_interpretation"],
-    difficultyVector: DEFAULT_VEC(1, 1, 2, 2, 1, 2, 2, 2, 1),
-    guidedCanonical: "1/3",
-    guidedInteraction: "single_choice",
-    guidedAllowEquiv: false,
-    guidedHints: {
-      L0: "Imagine two identical waffles of the exact same size.",
-      L1: "Sharing the same whole among more people makes each single piece smaller.",
-      L2: "Compare the denominators carefully when the numerators match.",
-      L3: "Fewer equal slices means a [ larger / smaller ] slice size.",
-      L4: "Parallel example: 1/2 of a strip is wider than 1/4 of the exact same strip."
-    },
-    indCanonical: "3/5",
-    indInteraction: "fraction_input",
-    indAllowEquiv: true,
-    indHints: {
-      L0: "Check whether the prompt asks for the ribbon used or the ribbon left.",
-      L1: "The denominator stays the total equal parts in the whole ribbon.",
-      L2: "Subtract the used pieces from the total pieces to find the numerator.",
-      L3: "Remaining fraction = [ ___ ] / total pieces.",
-      L4: "Parallel example: 1 of 4 equal pieces used leaves 3/4 remaining."
-    },
-    transferPrompt: "A chocolate bar has 8 equal squares. Kai eats 5 squares. What fraction of the chocolate bar is left?",
-    transferAnswer: "3/8",
-    transferInteraction: "fraction_input",
-    transferSolution: "8 \u2212 5 = 3 squares left out of 8, so 3/8.",
-    transferTakeaway: "Always verify the denominator is the total parts in 1 whole.",
-    retentionPrompt: "A pizza has 6 equal slices. You share 2 slices. What fraction of the pizza remains?",
-    retentionAnswer: "4/6",
-    retentionInteraction: "fraction_input",
-    retentionSolution: "6 \u2212 2 = 4 slices left out of 6 (4/6, equivalent to 2/3)."
-  },
-  p3_equiv_fractions: {
-    topic: "Equivalent Fractions",
-    subtopic: "Generating & simplifying equivalent fractions",
-    knowledgeComponents: ["Scaling numerator & denominator by the same factor preserves value", "Simplest form has GCD 1"],
-    skills: ["Generate equivalent fractions", "Simplify fractions using common factors"],
-    observableCompetency: "Produce and recognize equivalent fractions using multiplication or division.",
-    slpDimensions: ["conceptual_understanding", "procedural_fluency", "representation_skills"],
-    difficultyVector: DEFAULT_VEC(2, 1, 2, 2, 2, 2, 1, 2, 2),
-    guidedCanonical: "6/8",
-    guidedInteraction: "single_choice",
-    guidedAllowEquiv: true,
-    guidedHints: {
-      L0: "Notice that adding the same number changes a fraction\u2019s size.",
-      L1: "Equivalent fractions come from multiplying or dividing BOTH top and bottom by the same factor.",
-      L2: "Check whether the top and bottom of each option share the same multiplier.",
-      L3: "Try scaling both numerator and denominator by the same small whole number: (top \xD7 k) / (bottom \xD7 k).",
-      L4: "Parallel example: 1/3 scaled by 2 gives (1\xD72)/(3\xD72) = 2/6, not 3/5."
-    },
-    indCanonical: "2/5",
-    indInteraction: "fraction_input",
-    indAllowEquiv: true,
-    indRequireSimplified: true,
-    indHints: {
-      L0: "Look for a whole number greater than 1 that divides evenly into both parts.",
-      L1: "Divide both numerator and denominator by the exact same factor.",
-      L2: "Test small even divisors first, then verify no common factor remains.",
-      L3: "Simplified = (numerator \xF7 factor) / [ denominator \xF7 factor ].",
-      L4: "Parallel example: 6/8 divided by 2 on top and bottom simplifies to 3/4."
-    },
-    transferPrompt: "Write a fraction equivalent to 2/3 with a denominator of 12.",
-    transferAnswer: "8/12",
-    transferInteraction: "fraction_input",
-    transferSolution: "3 \xD7 4 = 12, so multiply numerator 2 \xD7 4 = 8 to get 8/12.",
-    transferTakeaway: "When the denominator grows by a factor, the numerator grows by the exact same factor.",
-    retentionPrompt: "Express 6/9 in its simplest form.",
-    retentionAnswer: "2/3",
-    retentionInteraction: "fraction_input",
-    retentionSolution: "Divide top and bottom by 3: 6/9 = 2/3."
-  },
-  p3_area_perimeter: {
-    topic: "Area & Perimeter",
-    subtopic: "Rectangles & squares",
-    knowledgeComponents: ["Perimeter is 1D boundary length", "Area is 2D unit-square coverage"],
-    skills: ["Compute perimeter from length and breadth", "Compute area with correct square units"],
-    observableCompetency: "Distinguish and calculate area and perimeter in real-world rectangular contexts.",
-    slpDimensions: ["conceptual_understanding", "problem_interpretation", "representation_skills"],
-    difficultyVector: DEFAULT_VEC(2, 2, 2, 2, 2, 2, 2, 2, 2),
-    guidedCanonical: "26",
-    guidedInteraction: "numeric_input",
-    guidedUnit: "cm",
-    guidedHints: {
-      L0: "Ask yourself: is the question asking for the outside fence or the inside space?",
-      L1: "A rectangle has four sides altogether \u2014 two matching lengths and two matching breadths.",
-      L2: "Add all four outside sides together, or double the sum of length and breadth.",
-      L3: "Perimeter = 2 \xD7 (length + breadth) = [ ___ ] cm.",
-      L4: "Parallel example: a 6 cm by 4 cm card has perimeter 2 \xD7 (6 + 4) = 20 cm."
-    },
-    indCanonical: "36",
-    indInteraction: "numeric_input",
-    indUnit: "cm\xB2",
-    indHints: {
-      L0: 'Notice the word "area" and the square unit cm\xB2.',
-      L1: "Area counts rows of unit squares covering the flat inside surface.",
-      L2: "Multiply the length of one side by the breadth (for a square, side \xD7 side).",
-      L3: "Area = side \xD7 side = [ ___ ] cm\xB2.",
-      L4: "Parallel example: a 5 cm square tile has area 5 \xD7 5 = 25 cm\xB2."
-    },
-    transferPrompt: "A rectangular notice board is 9 m long and 3 m wide. What is its perimeter in metres?",
-    transferAnswer: "24",
-    transferInteraction: "numeric_input",
-    transferUnit: "m",
-    transferSolution: "Perimeter = 9 + 3 + 9 + 3 = 24 m.",
-    transferTakeaway: "Trace all four sides before adding so you do not stop halfway.",
-    retentionPrompt: "A rectangle is 7 cm long and 4 cm wide. What is its area in cm\xB2?",
-    retentionAnswer: "28",
-    retentionInteraction: "numeric_input",
-    retentionUnit: "cm\xB2",
-    retentionSolution: "Area = 7 \xD7 4 = 28 cm\xB2."
-  },
-  p4_unlike_fractions: {
-    topic: "Addition & Subtraction of Unlike Fractions",
-    subtopic: "Related denominators",
-    knowledgeComponents: ["Only like-sized parts can be added/subtracted", "Denominators never add together"],
-    skills: ["Convert to a common denominator", "Combine numerators and simplify"],
-    observableCompetency: "Add and subtract unlike fractions accurately using equivalent fractions.",
-    slpDimensions: ["conceptual_understanding", "procedural_fluency", "strategy_selection", "self_monitoring"],
-    difficultyVector: DEFAULT_VEC(2, 2, 2, 2, 2, 2, 2, 2, 2),
-    guidedCanonical: "3/4",
-    guidedInteraction: "fraction_input",
-    guidedAllowEquiv: true,
-    guidedHints: {
-      L0: "Remember to estimate first: should the answer be larger or smaller than the bigger piece?",
-      L1: "We can only add fractions once both pieces share the exact same denominator.",
-      L2: "Convert the fraction with the smaller denominator into an equivalent fraction matching the larger one.",
-      L3: "Rewrite the sum with matching bottoms: [ ? ] / [ common ] + [ ? ] / [ common ].",
-      L4: "Parallel example: 1/3 + 1/6 -> convert 1/3 to 2/6 -> 2/6 + 1/6 = 3/6 = 1/2."
-    },
-    indCanonical: "1/2",
-    indInteraction: "fraction_input",
-    indAllowEquiv: true,
-    indHints: {
-      L0: "Check the operation sign and make both denominators match before subtracting.",
-      L1: "Scale BOTH the numerator and denominator when converting thirds to sixths.",
-      L2: "Subtract only the numerators while keeping the common denominator.",
-      L3: "Now compute: (5 \u2212 [ scaled numerator ]) / common denominator.",
-      L4: "Parallel example: 7/8 \u2212 1/4 -> 7/8 \u2212 2/8 = 5/8."
-    },
-    transferPrompt: "Tessa drinks 2/5 litre of water in the morning and 3/10 litre in the afternoon. How many litres did she drink altogether?",
-    transferAnswer: "7/10",
-    transferInteraction: "fraction_input",
-    transferUnit: "L",
-    transferSolution: "2/5 = 4/10, and 4/10 + 3/10 = 7/10 litre.",
-    transferTakeaway: "Benchmarking against 1/2 helps catch denominator-adding errors fast.",
-    retentionPrompt: "What is 1/2 + 3/8?",
-    retentionAnswer: "7/8",
-    retentionInteraction: "fraction_input",
-    retentionSolution: "1/2 = 4/8, and 4/8 + 3/8 = 7/8."
-  },
-  p4_angles_turns: {
-    topic: "Angles & Turns",
-    subtopic: "Acute, right, obtuse & compass turns",
-    knowledgeComponents: ["Right angle equals 90\xB0 quarter-turn", "Straight angle equals 180\xB0 half-turn"],
-    skills: ["Classify angles against 90\xB0 and 180\xB0 benchmarks", "Convert compass turns to degrees"],
-    observableCompetency: "Identify angle types and determine degree measures of quarter- and half-turns.",
-    slpDimensions: ["conceptual_understanding", "representation_skills", "logical_reasoning"],
-    difficultyVector: DEFAULT_VEC(2, 1, 2, 2, 2, 2, 1, 2, 2),
-    guidedCanonical: "Obtuse",
-    guidedInteraction: "single_choice",
-    guidedHints: {
-      L0: "Benchmark the given angle against a square corner.",
-      L1: "Acute angles are sharper than a right angle; obtuse angles are wider than a right angle but less than a straight line.",
-      L2: "Compare whether the angle sits below 90\xB0 or between 90\xB0 and 180\xB0.",
-      L3: "Since 90\xB0 < angle < 180\xB0, select the matching category.",
-      L4: "Parallel example: 60\xB0 is acute; 150\xB0 is obtuse because it sits between 90\xB0 and 180\xB0."
-    },
-    indCanonical: "180",
-    indInteraction: "numeric_input",
-    indUnit: "\xB0",
-    indHints: {
-      L0: "Trace the compass directions clockwise starting from North.",
-      L1: "Each quarter-turn (e.g., North to East) equals one right angle.",
-      L2: "Count how many quarter-turns lie between North and South.",
-      L3: "Multiply the number of quarter-turns by 90\xB0.",
-      L4: "Parallel example: East to West is 2 quarter-turns = 180\xB0."
-    },
-    transferPrompt: "You are facing East and turn 1 right angle clockwise. How many degrees is that turn?",
-    transferAnswer: "90",
-    transferInteraction: "numeric_input",
-    transferUnit: "\xB0",
-    transferSolution: "1 right angle = 90\xB0 (you end up facing South).",
-    transferTakeaway: "Visualizing a clock face or compass rose anchors angle size reliably.",
-    retentionPrompt: "How many degrees are in 2 right angles?",
-    retentionAnswer: "180",
-    retentionInteraction: "numeric_input",
-    retentionUnit: "\xB0",
-    retentionSolution: "2 \xD7 90\xB0 = 180\xB0."
-  },
-  p5s_bar_model_fractions: {
-    topic: "Fraction Word Problems",
-    subtopic: "Remainder bar model (unit method)",
-    knowledgeComponents: ["Bar units correspond strictly to named quantities", "Remaining fraction equals 1 \u2212 used fraction"],
-    skills: ["Draw part\u2013whole bar model", "Compute 1 unit value then scale to whole"],
-    observableCompetency: "Solve multi-step fraction remainder problems using the unit method.",
-    slpDimensions: ["problem_interpretation", "representation_skills", "multi_step_problem_solving", "strategy_selection"],
-    difficultyVector: DEFAULT_VEC(3, 3, 2, 3, 2, 3, 3, 2, 3),
-    guidedCanonical: "56",
-    guidedInteraction: "numeric_input",
-    guidedUnit: "SGD",
-    guidedHints: {
-      L0: 'Circle which words match the given dollar amount: "used" or "left"?',
-      L1: "Only divide a known dollar amount by the exact number of equal units it represents.",
-      L2: "Find the unshaded (remaining) units first by subtracting shaded units from the total units.",
-      L3: "Remaining units = [ ___ ]. Find 1 unit = amount left \xF7 remaining units, then scale to all units.",
-      L4: "Parallel example: spent 2/5 and had $18 left -> 3 remaining units = $18 -> 1 unit = $6 -> 5 units = $30."
-    },
-    indCanonical: "750",
-    indInteraction: "numeric_input",
-    indUnit: "ml",
-    indHints: {
-      L0: "Match the remaining millilitres to the unshaded boxes of the bar model.",
-      L1: "The denominator shows total units; subtract the poured-out numerator to find remaining units.",
-      L2: "Divide the remaining amount by the remaining units to find 1 unit.",
-      L3: "Total volume = total units \xD7 [ value of 1 unit ].",
-      L4: "Parallel example: poured 1/4, 300 ml left -> 3 units = 300 ml -> 1 unit = 100 ml -> 4 units = 400 ml."
-    },
-    transferPrompt: "Siti read 1/4 of a storybook and had 90 pages left to read. How many pages are in the whole book?",
-    transferAnswer: "120",
-    transferInteraction: "numeric_input",
-    transferUnit: "pages",
-    transferSolution: "3 remaining units = 90 pages -> 1 unit = 30 pages -> 4 units = 120 pages.",
-    transferTakeaway: "Label both shaded and unshaded brackets before dividing.",
-    retentionPrompt: "After spending 1/3 of his money, Amir had $24 left. How much did he have at first?",
-    retentionAnswer: "36",
-    retentionInteraction: "numeric_input",
-    retentionUnit: "SGD",
-    retentionSolution: "2 units = $24 -> 1 unit = $12 -> 3 units = $36."
-  },
-  p5s_ratio_basics: {
-    topic: "Ratio",
-    subtopic: "Order, unit scaling & simplification",
-    knowledgeComponents: ["Ratio order binds strictly to named groups", "Simplest ratio shares GCD 1"],
-    skills: ["Match known count to correct ratio term", "Simplify ratios completely"],
-    observableCompetency: "Solve proportional ratio problems and simplify ratios to lowest terms.",
-    slpDimensions: ["problem_interpretation", "procedural_fluency", "strategy_selection", "logical_reasoning"],
-    difficultyVector: DEFAULT_VEC(3, 2, 2, 2, 2, 3, 2, 2, 2),
-    guidedCanonical: "12",
-    guidedInteraction: "numeric_input",
-    guidedHints: {
-      L0: "Write the first letter of each group directly above its ratio number.",
-      L1: "Make sure the given count aligns with the correct side of the ratio.",
-      L2: "Find the value of 1 ratio unit using the group whose count you know.",
-      L3: "Then multiply 1 unit by the target group\u2019s unit count: [ ___ ] units \xD7 [ 1 unit ].",
-      L4: "Parallel example: dogs : cats = 2 : 5, with 15 cats -> 5 units = 15 -> 1 unit = 3 -> 2 units = 6 dogs."
-    },
-    indCanonical: "2:3",
-    indInteraction: "numeric_input",
-    indRequireSimplified: true,
-    indHints: {
-      L0: "Check if both numbers in the ratio can be divided evenly by a common factor.",
-      L1: "A ratio in simplest form has no shared factor greater than 1.",
-      L2: "Try dividing by the largest common factor rather than stopping after dividing by 2.",
-      L3: "Keep the original order: smaller : larger in lowest terms.",
-      L4: "Parallel example: 10 : 15 divided by 5 simplifies to 2 : 3."
-    },
-    transferPrompt: "The ratio of red beads to blue beads is 3 : 5. If there are 18 red beads, how many blue beads are there?",
-    transferAnswer: "30",
-    transferInteraction: "numeric_input",
-    transferUnit: "beads",
-    transferSolution: "3 units = 18 -> 1 unit = 6 -> 5 units = 30 blue beads.",
-    transferTakeaway: "Always label words above ratio numbers to prevent swapping.",
-    retentionPrompt: "Simplify 8 : 12 to its simplest form.",
-    retentionAnswer: "2:3",
-    retentionInteraction: "numeric_input",
-    retentionSolution: "Divide both terms by 4 to get 2 : 3."
-  },
-  p5s_percentage_qty: {
-    topic: "Percentage",
-    subtopic: "Benchmark percentages of a quantity",
-    knowledgeComponents: ["Per cent means out of every 100", "100% represents the whole quantity"],
-    skills: ["Convert benchmark % to fractions", "Calculate % of whole quantities"],
-    observableCompetency: "Find percentage parts of everyday Singapore dollar and quantity wholes.",
-    slpDimensions: ["conceptual_understanding", "procedural_fluency", "strategy_selection"],
-    difficultyVector: DEFAULT_VEC(3, 2, 2, 3, 2, 2, 2, 2, 2),
-    guidedCanonical: "30",
-    guidedInteraction: "numeric_input",
-    guidedHints: {
-      L0: "Does the percent equal a fixed number, or a fraction of the whole?",
-      L1: "Express the percentage as a fraction out of 100, then simplify it.",
-      L2: "Use that clean unit fraction to divide the whole quantity evenly.",
-      L3: "Result = whole \xF7 [ fraction denominator ].",
-      L4: "Parallel example: 50% of 80 = 1/2 \xD7 80 = 40."
-    },
-    indCanonical: "30",
-    indInteraction: "numeric_input",
-    indUnit: "beads",
-    indHints: {
-      L0: "Ask: how many groups of 100 are in the total box?",
-      L1: "Find 10% first by dividing by 10, then find 5% as half of 10%.",
-      L2: "Combine 10% and 5% to match the target percentage.",
-      L3: "Total = (10% value) + (half of 10% value).",
-      L4: "Parallel example: 15% of 100 = 10 + 5 = 15."
-    },
-    transferPrompt: "What is 10% of $240?",
-    transferAnswer: "24",
-    transferInteraction: "numeric_input",
-    transferUnit: "SGD",
-    transferSolution: "240 \xF7 10 = $24.",
-    transferTakeaway: "Benchmark 10%, 25%, and 50% make percentages quick and transparent.",
-    retentionPrompt: "What is 50% of 90?",
-    retentionAnswer: "45",
-    retentionInteraction: "numeric_input",
-    retentionSolution: "50% is half: 90 \xF7 2 = 45."
-  },
-  p5f_equiv_frac_ops: {
-    topic: "Fractions (Foundation)",
-    subtopic: "Friendly denominators with visuals",
-    knowledgeComponents: ["Match smaller denominator to larger denominator", "Scale top and bottom equally"],
-    skills: ["Add and subtract halves, quarters, fifths, eighths, tenths"],
-    observableCompetency: "Add and subtract familiar fractions calmly using strip models.",
-    slpDimensions: ["conceptual_understanding", "procedural_fluency", "representation_skills"],
-    difficultyVector: DEFAULT_VEC(2, 2, 1, 2, 1, 2, 1, 3, 1),
-    guidedCanonical: "2/5",
-    guidedInteraction: "single_choice",
-    guidedAllowEquiv: true,
-    guidedHints: {
-      L0: "Look at the denominators first \u2014 are the slices the same size yet?",
-      L1: "Turn the smaller denominator into tenths so both fraction strips align.",
-      L2: "Remember to scale the top number by the same factor as the bottom.",
-      L3: "Now combine the matching tenths and check if it simplifies.",
-      L4: "Parallel example: 1/2 + 1/4 = 2/4 + 1/4 = 3/4."
-    },
-    indCanonical: "5/8",
-    indInteraction: "fraction_input",
-    indAllowEquiv: true,
-    indHints: {
-      L0: "Convert quarters to eighths before subtracting.",
-      L1: "Multiply both numerator and denominator of the first fraction by 2.",
-      L2: "Subtract the numerators and keep the shared denominator.",
-      L3: "Result = (scaled numerator \u2212 1) / common denominator.",
-      L4: "Parallel example: 1/2 \u2212 1/8 = 4/8 \u2212 1/8 = 3/8."
-    },
-    transferPrompt: "What is 1/2 + 1/8?",
-    transferAnswer: "5/8",
-    transferInteraction: "fraction_input",
-    transferSolution: "1/2 = 4/8; 4/8 + 1/8 = 5/8.",
-    transferTakeaway: "Step one is always making the bottom numbers match.",
-    retentionPrompt: "What is 1/4 + 1/8?",
-    retentionAnswer: "3/8",
-    retentionInteraction: "fraction_input",
-    retentionSolution: "1/4 = 2/8; 2/8 + 1/8 = 3/8."
-  },
-  p5f_perimeter_area_simple: {
-    topic: "Area & Perimeter (Foundation)",
-    subtopic: "Distinguishing border from surface",
-    knowledgeComponents: ["Border length uses addition (perimeter)", "Surface coverage uses multiplication (area)"],
-    skills: ["Select perimeter vs area formula", "Verify correct units"],
-    observableCompetency: "Tell perimeter apart from area and compute rectangle perimeter cleanly.",
-    slpDimensions: ["conceptual_understanding", "problem_interpretation", "strategy_selection"],
-    difficultyVector: DEFAULT_VEC(2, 1, 1, 2, 1, 2, 1, 3, 1),
-    guidedCanonical: "90 \xD7 50",
-    guidedInteraction: "single_choice",
-    guidedHints: {
-      L0: "Read the capitalised word in the question carefully.",
-      L1: "Surface covered inside a flat rectangle is area, while edging around the border is perimeter.",
-      L2: "Choose the operation that counts rows of unit squares.",
-      L3: "Look for the multiplication expression pairing length and breadth.",
-      L4: "Parallel example: a 40 cm by 20 cm mat has area 40 \xD7 20."
-    },
-    indCanonical: "22",
-    indInteraction: "numeric_input",
-    indUnit: "m",
-    indHints: {
-      L0: "Walk all the way around all four edges of the rectangle.",
-      L1: "Opposite sides of a rectangle have the exact same length.",
-      L2: "Add length + breadth + length + breadth.",
-      L3: "Perimeter = 2 \xD7 (length + breadth) = [ ___ ] m.",
-      L4: "Parallel example: 6 m by 4 m rectangle has perimeter 6 + 4 + 6 + 4 = 20 m."
-    },
-    transferPrompt: "A square mat has sides of 5 m. What is its perimeter in metres?",
-    transferAnswer: "20",
-    transferInteraction: "numeric_input",
-    transferUnit: "m",
-    transferSolution: "5 + 5 + 5 + 5 = 20 m.",
-    transferTakeaway: "Count all four sides before writing your perimeter.",
-    retentionPrompt: "A rectangle is 6 cm long and 2 cm wide. What is its perimeter in cm?",
-    retentionAnswer: "16",
-    retentionInteraction: "numeric_input",
-    retentionUnit: "cm",
-    retentionSolution: "6 + 2 + 6 + 2 = 16 cm."
-  },
-  p6s_algebra_intro: {
-    topic: "Algebra",
-    subtopic: "Linear expressions & balance equations",
-    knowledgeComponents: ["Letters represent unknown numbers", "Inverse operations keep balance scales level"],
-    skills: ["Solve two-step linear equations", "Form algebraic expressions from words"],
-    observableCompetency: "Translate word phrases into expressions and solve balanced equations.",
-    slpDimensions: ["conceptual_understanding", "procedural_fluency", "logical_reasoning", "self_monitoring"],
-    difficultyVector: DEFAULT_VEC(3, 2, 4, 3, 2, 3, 2, 2, 3),
-    guidedCanonical: "5",
-    guidedInteraction: "numeric_input",
-    guidedHints: {
-      L0: "Imagine both sides of the equals sign sitting on a level balance scale.",
-      L1: "Use the opposite (inverse) operation to undo extra weights added to the unknown.",
-      L2: "Subtract the constant from both sides first, then share evenly among the unknown boxes.",
-      L3: "Step 1: 3m = 19 \u2212 4. Step 2: divide that result by 3.",
-      L4: "Parallel example: 2y + 3 = 11 -> 2y = 8 -> y = 4."
-    },
-    indCanonical: "2k + 4",
-    indInteraction: "single_choice",
-    indHints: {
-      L0: 'Break the sentence into two phrases: "twice her stickers" and "4 more than".',
-      L1: '"Twice" means multiplying the unknown by 2.',
-      L2: "Combine the multiplied term with the extra amount added after.",
-      L3: "Expression structure: (2 \xD7 unknown) + extra.",
-      L4: "Parallel example: 3 more than twice x is written 2x + 3."
-    },
-    transferPrompt: "Solve for x: 2x + 5 = 17. Enter the value of x.",
-    transferAnswer: "6",
-    transferInteraction: "numeric_input",
-    transferSolution: "2x = 17 \u2212 5 = 12 -> x = 12 \xF7 2 = 6.",
-    transferTakeaway: "Substitute your answer back into the original equation to verify.",
-    retentionPrompt: "If 4n = 28, what is n?",
-    retentionAnswer: "7",
-    retentionInteraction: "numeric_input",
-    retentionSolution: "28 \xF7 4 = 7."
-  },
-  p6s_frp_connect: {
-    topic: "Fractions, Ratio & Percentage",
-    subtopic: "Cross-representation conversion",
-    knowledgeComponents: ["Part-to-part ratio differs from part-to-whole percentage", "100% equals total ratio parts"],
-    skills: ["Convert ratio to percentage", "Convert percentage complement to simplified ratio"],
-    observableCompetency: "Switch accurately between ratio, fraction, and percentage forms.",
-    slpDimensions: ["representation_skills", "transfer_of_learning", "multi_step_problem_solving", "strategy_selection"],
-    difficultyVector: DEFAULT_VEC(3, 3, 3, 4, 2, 3, 3, 2, 3),
-    guidedCanonical: "60%",
-    guidedInteraction: "single_choice",
-    guidedHints: {
-      L0: "Read whether the question compares part-to-part or part-to-all animals.",
-      L1: "Percentage compares one part against the TOTAL number of parts.",
-      L2: "Add the two ratio terms together first to find total parts.",
-      L3: "Write cats as a fraction over total parts, then convert to out of 100.",
-      L4: "Parallel example: ratio 1 : 4 -> 5 total parts -> 1/5 = 20%."
-    },
-    indCanonical: "3:2",
-    indInteraction: "single_choice",
-    indRequireSimplified: true,
-    indHints: {
-      L0: "Find the missing non-fiction percentage before writing the ratio.",
-      L1: "Both groups together always sum to 100%.",
-      L2: "Write fiction first and non-fiction second, matching the question order.",
-      L3: "Simplify both percentage numbers by their largest common factor.",
-      L4: "Parallel example: 70% vs 30% simplifies to 7 : 3."
-    },
-    transferPrompt: "In a jar, 25% of marbles are white and the rest are black. What is the simplified ratio of white to black marbles? (format a:b)",
-    transferAnswer: "1:3",
-    transferInteraction: "numeric_input",
-    transferSolution: "25% : 75% simplifies by 25 to 1 : 3.",
-    transferTakeaway: "Find the complement out of 100% first, then match ratio order.",
-    retentionPrompt: "Ratio of tea to coffee orders is 2 : 3. What percentage are tea orders? (include % or number)",
-    retentionAnswer: "40%",
-    retentionInteraction: "numeric_input",
-    retentionSolution: "2 out of 5 total parts = 2/5 = 40%."
-  },
-  p6f_percent_discount: {
-    topic: "Percentage (Foundation)",
-    subtopic: "Discounts & final sale prices",
-    knowledgeComponents: ["Original price equals 100%", "Sale price equals original minus discount"],
-    skills: ["Find 10% and 20% discounts mentally", "Distinguish discount saved from final price paid"],
-    observableCompetency: "Compute final sale prices after simple percentage discounts.",
-    slpDimensions: ["problem_interpretation", "procedural_fluency", "multi_step_problem_solving"],
-    difficultyVector: DEFAULT_VEC(2, 2, 2, 2, 1, 2, 2, 3, 2),
-    guidedCanonical: "24",
-    guidedInteraction: "numeric_input",
-    guidedUnit: "SGD",
-    guidedHints: {
-      L0: "Notice whether the question asks how much you SAVE or how much you PAY.",
-      L1: "Find 10% first by dividing the original price by 10.",
-      L2: "Double that 10% amount to find the 20% discount, then take it away from the original price.",
-      L3: "Final price = original price \u2212 [ discount amount ].",
-      L4: "Parallel example: $40 with 10% off -> $4 discount -> pay $40 \u2212 $4 = $36."
-    },
-    indCanonical: "10",
-    indInteraction: "numeric_input",
-    indUnit: "SGD",
-    indHints: {
-      L0: "Remember what fraction equals 50%.",
-      L1: "A discount always lowers the price paid.",
-      L2: "Take half of the original price.",
-      L3: "Sale price = original \xF7 2.",
-      L4: "Parallel example: $16 at 50% off is $8."
-    },
-    transferPrompt: "A bag costs $50. There is a 10% discount. How much do you pay after the discount?",
-    transferAnswer: "45",
-    transferInteraction: "numeric_input",
-    transferUnit: "SGD",
-    transferSolution: "10% of $50 = $5 -> Pay $50 \u2212 $5 = $45.",
-    transferTakeaway: "Write two neat lines: Discount saved, then Price paid.",
-    retentionPrompt: "A shirt costs $40 with 25% off. How much is the final price?",
-    retentionAnswer: "30",
-    retentionInteraction: "numeric_input",
-    retentionUnit: "SGD",
-    retentionSolution: "25% of $40 = $10 off -> $40 \u2212 $10 = $30."
-  }
-};
+// server/services/p6CollaborativeReview.ts
+import { createHash, randomUUID } from "node:crypto";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 
 // src/data/moeSyllabus2025.ts
 var MOE_SYLLABUS_VERSION = "Oct 2025 (2021 Cohort)";
@@ -2581,6 +1189,832 @@ var MOE_SYLLABUS_TOPICS = [
     mappedObjectiveIds: ["p6f_average_data"]
   })
 ];
+
+// src/data/mathTopicCatalog.ts
+var moe = "https://www.moe.gov.sg/-/media/files/primary/2021-primary-mathematics-syllabus-p1-to-p6-updated-october-2025.pdf";
+var books = [
+  "https://www.singaporemath.com/products/primary-mathematics-student-book-1a-2022-edition",
+  "https://www.singaporemath.com/products/primary-mathematics-standards-edition-textbook-2a",
+  "https://www.singaporemath.com/products/primary-mathematics-standards-edition-textbook-4a",
+  "https://www.singaporemath.com/products/primary-mathematics-standards-edition-textbook-6a",
+  "https://www.osb-education.com/product/primary/my-pals-are-here-maths-p1-3e"
+];
+var rows = [
+  // P1
+  { key: "p1-count", grade: "P1", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Numbers up to 100", title: "Counting objects and one-to-one correspondence", learningFocus: ["Count objects in organised and scattered sets", "Match one number word to one object", "Recognise that the final count names the set size"], scope: "moe_official", officialTopicId: "moe25_p1_wn_1", officialSyllabusRef: "P1 Whole Numbers 1.1, p.31" },
+  { key: "p1-place", grade: "P1", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Numbers up to 100", title: "Tens and ones place value", learningFocus: ["Represent two-digit numbers with objects and drawings", "Partition numbers into tens and ones", "Connect concrete, pictorial and numeral forms"], scope: "moe_official", officialTopicId: "moe25_p1_wn_1", officialSyllabusRef: "P1 Whole Numbers 1.2, p.31" },
+  { key: "p1-number-words", grade: "P1", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Numbers up to 100", title: "Reading and writing number names", learningFocus: ["Read numerals to 100", "Write number words", "Match number words, numerals and quantities"], scope: "moe_official", officialTopicId: "moe25_p1_wn_1", officialSyllabusRef: "P1 Whole Numbers 1.3, p.31" },
+  { key: "p1-compare", grade: "P1", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Numbers up to 100", title: "Comparing and ordering numbers", learningFocus: ["Compare quantities in sets", "Use greater than, less than and equal relationships", "Order numbers on a number line"], scope: "moe_official", officialTopicId: "moe25_p1_wn_1", officialSyllabusRef: "P1 Whole Numbers 1.4\u20131.5, p.31" },
+  { key: "p1-sequences", grade: "P1", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Numbers up to 100", title: "Simple number patterns and sequences", learningFocus: ["Continue counting patterns", "Identify missing terms", "Explain a repeating or growing pattern"], scope: "moe_official", officialTopicId: "moe25_p1_wn_1", officialSyllabusRef: "P1 Whole Numbers 1.6, p.31" },
+  { key: "p1-ordinal", grade: "P1", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Numbers up to 100", title: "Ordinal numbers and position", learningFocus: ["Use first to tenth and ordinal symbols", "Identify position in a line or sequence", "Distinguish position from quantity"], scope: "moe_official", officialTopicId: "moe25_p1_wn_1", officialSyllabusRef: "P1 Whole Numbers 1.7, p.31", relatedBookTopics: ["Ordinal numbers and positions"] },
+  { key: "p1-add-concept", grade: "P1", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Addition and Subtraction", title: "Meaning of addition as joining and adding on", learningFocus: ["Model joining two groups", "Model adding on to a quantity", "Connect stories, pictures and equations"], scope: "moe_official", officialTopicId: "moe25_p1_wn_2", officialSyllabusRef: "P1 Whole Numbers 2.1\u20132.2, p.31" },
+  { key: "p1-sub-concept", grade: "P1", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Addition and Subtraction", title: "Meaning of subtraction as taking away and comparison", learningFocus: ["Model taking away", "Compare two quantities to find the difference", "Represent missing-part situations"], scope: "moe_official", officialTopicId: "moe25_p1_wn_2", officialSyllabusRef: "P1 Whole Numbers 2.1\u20132.3, p.31" },
+  { key: "p1-number-bonds", grade: "P1", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Addition and Subtraction", title: "Number bonds and part-whole relationships", learningFocus: ["Find pairs that make 5, 10 and other totals", "Find a missing part or whole", "Use number bonds for mental calculation"], scope: "moe_official", officialTopicId: "moe25_p1_wn_2", officialSyllabusRef: "P1 Whole Numbers 2.3, p.31", relatedBookTopics: ["Number bonds"] },
+  { key: "p1-add-within20", grade: "P1", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Addition and Subtraction", title: "Mental addition within 20", learningFocus: ["Count on and make ten", "Use known number bonds", "Add more than two one-digit numbers"], scope: "moe_official", officialTopicId: "moe25_p1_wn_2", officialSyllabusRef: "P1 Whole Numbers 2.4, 2.7, p.31" },
+  { key: "p1-sub-within20", grade: "P1", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Addition and Subtraction", title: "Mental subtraction within 20", learningFocus: ["Count back and count up", "Use related addition facts", "Solve missing-number equations"], scope: "moe_official", officialTopicId: "moe25_p1_wn_2", officialSyllabusRef: "P1 Whole Numbers 2.3, 2.7, p.31" },
+  { key: "p1-addsub-100", grade: "P1", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Addition and Subtraction", title: "Two-digit addition and subtraction within 100", learningFocus: ["Add and subtract without and with renaming within syllabus scope", "Use place-value representations", "Check using inverse operations"], scope: "moe_official", officialTopicId: "moe25_p1_wn_2", officialSyllabusRef: "P1 Whole Numbers 2.5\u20132.6, p.31" },
+  { key: "p1-mental-2digit", grade: "P1", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Addition and Subtraction", title: "Mental calculation with a two-digit number and ones or tens", learningFocus: ["Add or subtract ones from a two-digit number without renaming", "Add or subtract a multiple of ten from a two-digit number", "Explain the calculation using tens-and-ones place value"], scope: "moe_official", officialTopicId: "moe25_p1_wn_2", officialSyllabusRef: "P1 Whole Numbers 2.7, mental calculation of a 2-digit number and ones without renaming, and a 2-digit number and tens, p.31" },
+  { key: "p1-mult-groups", grade: "P1", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Multiplication and Division", title: "Multiplication as equal groups and repeated addition", learningFocus: ["Build equal groups", "Connect repeated addition to multiplication notation", "Represent groups using arrays"], scope: "moe_official", officialTopicId: "moe25_p1_wn_3", officialSyllabusRef: "P1 Whole Numbers 3.1\u20133.3, p.31" },
+  { key: "p1-div-share", grade: "P1", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Multiplication and Division", title: "Division as equal sharing and grouping", learningFocus: ["Share objects equally", "Make groups of a given size", "Relate simple multiplication and division situations"], scope: "moe_official", officialTopicId: "moe25_p1_wn_3", officialSyllabusRef: "P1 Whole Numbers 3.1\u20133.4, p.31" },
+  { key: "p1-money", grade: "P1", pathway: "Core", strand: "Number and Algebra", subStrand: "Money", parentTopic: "Money", title: "Recognising Singapore coins and notes; counting money", learningFocus: ["Recognise denominations", "Count cents up to one dollar", "Count dollars up to one hundred dollars"], scope: "moe_official", officialTopicId: "moe25_p1_money_1", officialSyllabusRef: "P1 Money 1.1, p.31" },
+  { key: "p1-length", grade: "P1", pathway: "Core", strand: "Measurement and Geometry", subStrand: "Measurement", parentTopic: "Length", title: "Comparing, measuring and drawing lengths in centimetres", learningFocus: ["Compare and order lengths", "Use a ruler from zero correctly", "Measure and draw line segments to nearest centimetre"], scope: "moe_official", officialTopicId: "moe25_p1_meas_1", officialSyllabusRef: "P1 Measurement Length 1.1\u20131.4, p.32" },
+  { key: "p1-time", grade: "P1", pathway: "Core", strand: "Measurement and Geometry", subStrand: "Measurement", parentTopic: "Time", title: "Clock reading to five minutes and simple duration", learningFocus: ["Read analogue clock to five minutes", "Use am and pm", "Understand one hour and half-hour duration"], scope: "moe_official", officialTopicId: "moe25_p1_meas_2", officialSyllabusRef: "P1 Measurement Time 2.1\u20132.4, p.32" },
+  { key: "p1-2d", grade: "P1", pathway: "Core", strand: "Measurement and Geometry", subStrand: "Geometry", parentTopic: "2D Shapes", title: "Identifying and describing common 2D shapes", learningFocus: ["Recognise rectangle, square, triangle and circle", "Recognise half-circle and quarter-circle", "Describe shapes by simple attributes"], scope: "moe_official", officialTopicId: "moe25_p1_geo_1", officialSyllabusRef: "P1 Geometry 2D Shapes 1.1, p.32" },
+  { key: "p1-composite-shapes", grade: "P1", pathway: "Core", strand: "Measurement and Geometry", subStrand: "Geometry", parentTopic: "2D Shapes", title: "Composing and decomposing figures on grids", learningFocus: ["Make figures from basic shapes", "Identify component shapes in a composite figure", "Copy figures on dot and square grids"], scope: "moe_official", officialTopicId: "moe25_p1_geo_1", officialSyllabusRef: "P1 Geometry 2D Shapes 1.2\u20131.4, p.32" },
+  { key: "p1-picture-graphs", grade: "P1", pathway: "Core", strand: "Statistics", subStrand: "Data Representation and Interpretation", parentTopic: "Picture Graphs", title: "Reading and interpreting picture graphs", learningFocus: ["Read categories and picture counts", "Compare quantities represented in a graph", "Answer one-step questions from a picture graph"], scope: "moe_official", officialTopicId: "moe25_p1_stat_1", officialSyllabusRef: "P1 Statistics Picture Graphs 1.1, p.32" },
+  // P2
+  { key: "p2-place1000", grade: "P2", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Numbers up to 1000", title: "Hundreds, tens and ones representations", learningFocus: ["Compose and decompose three-digit numbers", "Use base-ten blocks and expanded form", "Explain the value of each digit"], scope: "moe_official", officialTopicId: "moe25_p2_wn_1", officialSyllabusRef: "P2 Whole Numbers 1.1\u20131.3, p.33" },
+  { key: "p2-compare1000", grade: "P2", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Numbers up to 1000", title: "Comparing, ordering and number sequences to 1000", learningFocus: ["Compare three-digit numbers", "Order numbers ascending and descending", "Continue and complete number patterns"], scope: "moe_official", officialTopicId: "moe25_p2_wn_1", officialSyllabusRef: "P2 Whole Numbers 1.4\u20131.5, p.33" },
+  { key: "p2-odd-even", grade: "P2", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Numbers up to 1000", title: "Odd and even numbers", learningFocus: ["Classify numbers by pairing", "Recognise patterns in odd/even sums", "Identify odd/even numbers in sequences"], scope: "moe_official", officialTopicId: "moe25_p2_wn_1", officialSyllabusRef: "P2 Whole Numbers 1.6, p.33" },
+  { key: "p2-addsub", grade: "P2", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Addition and Subtraction", title: "Three-digit addition and subtraction algorithms", learningFocus: ["Add and subtract up to three digits", "Rename across place values", "Estimate and check calculations"], scope: "moe_official", officialTopicId: "moe25_p2_wn_2", officialSyllabusRef: "P2 Whole Numbers 2.1, p.33" },
+  { key: "p2-mental-addsub", grade: "P2", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Addition and Subtraction", title: "Mental addition and subtraction with hundreds, tens and ones", learningFocus: ["Add or subtract ones, tens or hundreds mentally", "Use place-value compensation", "Select efficient mental strategies"], scope: "moe_official", officialTopicId: "moe25_p2_wn_2", officialSyllabusRef: "P2 Whole Numbers 2.2, p.33" },
+  { key: "p2-tables", grade: "P2", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Multiplication and Division", title: "Multiplication tables of 2, 3, 4, 5 and 10", learningFocus: ["Build multiplication facts from equal groups", "Recall and derive facts", "Use commutativity to connect facts"], scope: "moe_official", officialTopicId: "moe25_p2_wn_3", officialSyllabusRef: "P2 Whole Numbers 3.1, p.33" },
+  { key: "p2-div-facts", grade: "P2", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Multiplication and Division", title: "Division facts and inverse relationship", learningFocus: ["Use division notation", "Relate multiplication and division facts", "Solve sharing and grouping problems within known tables"], scope: "moe_official", officialTopicId: "moe25_p2_wn_3", officialSyllabusRef: "P2 Whole Numbers 3.2\u20133.5, p.33" },
+  { key: "p2-fraction-whole", grade: "P2", pathway: "Core", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Fraction of a Whole", title: "Unit and non-unit fractions as equal parts", learningFocus: ["Partition a whole into equal parts", "Interpret numerator and denominator", "Represent fractions with shapes and number lines"], scope: "moe_official", officialTopicId: "moe25_p2_frac_1", officialSyllabusRef: "P2 Fractions 1.1\u20131.2, p.33" },
+  { key: "p2-fraction-compare", grade: "P2", pathway: "Core", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Fraction of a Whole", title: "Comparing and ordering unit and like fractions", learningFocus: ["Compare unit fractions", "Compare like fractions", "Order fractions with denominators within syllabus limits"], scope: "moe_official", officialTopicId: "moe25_p2_frac_1", officialSyllabusRef: "P2 Fractions 1.3, p.33" },
+  { key: "p2-fraction-addsub", grade: "P2", pathway: "Core", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Addition and Subtraction of Fractions", title: "Adding and subtracting like fractions within one whole", learningFocus: ["Add like fractions", "Subtract like fractions", "Use fraction strips and part-whole models"], scope: "moe_official", officialTopicId: "moe25_p2_frac_2", officialSyllabusRef: "P2 Fractions 2.1, p.33" },
+  { key: "p2-money-decimal", grade: "P2", pathway: "Core", strand: "Number and Algebra", subStrand: "Money", parentTopic: "Money", title: "Dollars, cents and decimal money notation", learningFocus: ["Read and write dollars and cents", "Convert decimal dollars to cents and back", "Compare money amounts"], scope: "moe_official", officialTopicId: "moe25_p2_money_1", officialSyllabusRef: "P2 Money 1.1\u20131.4, p.33" },
+  { key: "p2-measure", grade: "P2", pathway: "Core", strand: "Measurement and Geometry", subStrand: "Measurement", parentTopic: "Length, Mass and Volume", title: "Measuring and comparing length, mass and liquid volume", learningFocus: ["Measure length in metres", "Measure mass in grams and kilograms", "Measure liquid volume in litres and compare quantities"], scope: "moe_official", officialTopicId: "moe25_p2_meas_1", officialSyllabusRef: "P2 Measurement 1.1\u20131.3, p.34" },
+  { key: "p2-time", grade: "P2", pathway: "Core", strand: "Measurement and Geometry", subStrand: "Measurement", parentTopic: "Time", title: "Reading time to the minute and converting hours and minutes", learningFocus: ["Read clock time to the minute", "Calculate elapsed time in hours and minutes", "Convert hours and minutes to minutes and back"], scope: "moe_official", officialTopicId: "moe25_p2_meas_2", officialSyllabusRef: "P2 Measurement Time 2.1\u20132.3, p.34" },
+  { key: "p2-shape-pattern", grade: "P2", pathway: "Core", strand: "Measurement and Geometry", subStrand: "Geometry", parentTopic: "2D Shapes", title: "Completing shape patterns by attributes", learningFocus: ["Extend patterns by size, shape, colour or orientation", "Identify a repeating unit", "Explain a pattern rule"], scope: "moe_official", officialTopicId: "moe25_p2_geo_1", officialSyllabusRef: "P2 Geometry 2D Shapes 1.1, p.34" },
+  { key: "p2-3d-shapes", grade: "P2", pathway: "Core", strand: "Measurement and Geometry", subStrand: "Geometry", parentTopic: "3D Shapes", title: "Classifying cubes, cuboids, cones, cylinders and spheres", learningFocus: ["Identify and name common solids", "Describe faces, edges and curved surfaces informally", "Sort solids by observable properties"], scope: "moe_official", officialTopicId: "moe25_p2_geo_2", officialSyllabusRef: "P2 Geometry 3D Shapes 2.1, p.34" },
+  { key: "p2-picture-scale", grade: "P2", pathway: "Core", strand: "Statistics", subStrand: "Data Representation and Interpretation", parentTopic: "Picture Graphs with Scales", title: "Interpreting picture graphs with a key or scale", learningFocus: ["Interpret one symbol as multiple items", "Read graph scales accurately", "Compare categories and infer differences"], scope: "moe_official", officialTopicId: "moe25_p2_stat_1", officialSyllabusRef: "P2 Statistics Picture Graphs with Scales 1.1, p.34" },
+  // P3
+  { key: "p3-place10000", grade: "P3", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Numbers up to 10 000", title: "Thousands, hundreds, tens and ones", learningFocus: ["Represent four-digit numbers", "Partition and recombine by place value", "Read and write numbers in words and numerals"], scope: "moe_official", officialTopicId: "moe25_p3_wn_1", officialSyllabusRef: "P3 Whole Numbers 1.1\u20131.3, p.35" },
+  { key: "p3-compare-sequence", grade: "P3", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Numbers up to 10 000", title: "Comparing, ordering and extending sequences to 10 000", learningFocus: ["Compare four-digit numbers", "Order numbers and locate them on number lines", "Find and describe sequence rules"], scope: "moe_official", officialTopicId: "moe25_p3_wn_1", officialSyllabusRef: "P3 Whole Numbers 1.4\u20131.5, p.35" },
+  { key: "p3-addsub", grade: "P3", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Addition and Subtraction", title: "Four-digit addition and subtraction", learningFocus: ["Use written algorithms up to four digits", "Rename across multiple place values", "Solve multi-step contexts and verify results"], scope: "moe_official", officialTopicId: "moe25_p3_wn_2", officialSyllabusRef: "P3 Whole Numbers 2.1\u20132.2, p.35" },
+  { key: "p3-times-tables", grade: "P3", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Multiplication and Division", title: "Multiplication facts for 6, 7, 8 and 9", learningFocus: ["Derive and recall multiplication facts", "Use commutative and distributive patterns", "Apply facts to division"], scope: "moe_official", officialTopicId: "moe25_p3_wn_3", officialSyllabusRef: "P3 Whole Numbers 3.1\u20133.2, p.35" },
+  { key: "p3-remainder", grade: "P3", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Multiplication and Division", title: "Division with remainders", learningFocus: ["Interpret quotient and remainder", "Decide what a remainder means in context", "Check division using multiplication"], scope: "moe_official", officialTopicId: "moe25_p3_wn_3", officialSyllabusRef: "P3 Whole Numbers 3.3, p.35" },
+  { key: "p3-multdiv-algo", grade: "P3", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Multiplication and Division", title: "Written multiplication and division by one digit", learningFocus: ["Multiply up to three digits by one digit", "Divide up to three digits by one digit", "Estimate and check algorithm results"], scope: "moe_official", officialTopicId: "moe25_p3_wn_3", officialSyllabusRef: "P3 Whole Numbers 3.4\u20133.5, p.35" },
+  { key: "p3-equivalent", grade: "P3", pathway: "Core", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Equivalent Fractions", title: "Generating and recognising equivalent fractions", learningFocus: ["Use diagrams to show equal fractional values", "Scale numerator and denominator together", "Find an equivalent fraction from a given numerator or denominator"], scope: "moe_official", officialTopicId: "moe25_p3_frac_1", officialSyllabusRef: "P3 Fractions 1.1\u20131.4, p.35" },
+  { key: "p3-simplify", grade: "P3", pathway: "Core", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Equivalent Fractions", title: "Simplifying fractions to lowest terms", learningFocus: ["Identify common factors of numerator and denominator", "Reduce fractions without changing value", "Explain simplest form"], scope: "moe_official", officialTopicId: "moe25_p3_frac_1", officialSyllabusRef: "P3 Fractions 1.2, p.35" },
+  { key: "p3-unlike-compare", grade: "P3", pathway: "Core", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Equivalent Fractions", title: "Comparing unlike fractions", learningFocus: ["Use equivalent fractions or visual models", "Compare unlike denominators within syllabus limits", "Order fractions and justify comparisons"], scope: "moe_official", officialTopicId: "moe25_p3_frac_1", officialSyllabusRef: "P3 Fractions 1.3, p.35" },
+  { key: "p3-fraction-addsub", grade: "P3", pathway: "Core", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Addition and Subtraction", title: "Adding and subtracting related fractions", learningFocus: ["Identify related denominators", "Use equivalent fractions to rename", "Add and subtract within one whole"], scope: "moe_official", officialTopicId: "moe25_p3_frac_2", officialSyllabusRef: "P3 Fractions 2.1, p.35" },
+  { key: "p3-money", grade: "P3", pathway: "Core", strand: "Number and Algebra", subStrand: "Money", parentTopic: "Money", title: "Adding and subtracting money in decimal notation", learningFocus: ["Align dollars and cents", "Solve shopping and change problems", "Estimate and check money calculations"], scope: "moe_official", officialTopicId: "moe25_p3_money_1", officialSyllabusRef: "P3 Money 1.1, p.35" },
+  { key: "p3-compound-units", grade: "P3", pathway: "Core", strand: "Measurement and Geometry", subStrand: "Measurement", parentTopic: "Length, Mass and Volume", title: "Compound units and unit conversions", learningFocus: ["Convert km and m, m and cm, kg and g, litres and ml", "Interpret compound measurements", "Choose appropriate units for a context"], scope: "moe_official", officialTopicId: "moe25_p3_meas_1", officialSyllabusRef: "P3 Measurement 1.1\u20131.3, p.36" },
+  { key: "p3-time-24", grade: "P3", pathway: "Core", strand: "Measurement and Geometry", subStrand: "Measurement", parentTopic: "Time", title: "Seconds, elapsed time and 24-hour clock", learningFocus: ["Read and use seconds", "Find start time, finish time or duration", "Convert between 12-hour and 24-hour representations"], scope: "moe_official", officialTopicId: "moe25_p3_meas_2", officialSyllabusRef: "P3 Measurement 2.1\u20132.3, p.36" },
+  { key: "p3-area-perimeter", grade: "P3", pathway: "Core", strand: "Measurement and Geometry", subStrand: "Area and Volume", parentTopic: "Area and Perimeter", title: "Area and perimeter using square units", learningFocus: ["Distinguish area from perimeter", "Measure area in square units, cm\xB2 and m\xB2", "Find perimeter and area of rectangles and squares"], scope: "moe_official", officialTopicId: "moe25_p3_av_1", officialSyllabusRef: "P3 Area and Perimeter 1.1\u20131.4, p.36" },
+  { key: "p3-angles", grade: "P3", pathway: "Core", strand: "Measurement and Geometry", subStrand: "Geometry", parentTopic: "Angles", title: "Understanding and comparing angles", learningFocus: ["Recognise an angle as a turn", "Identify right angles", "Compare angles as greater or smaller than a right angle"], scope: "moe_official", officialTopicId: "moe25_p3_geo_1", officialSyllabusRef: "P3 Geometry Angles 1.1\u20131.2, p.36" },
+  { key: "p3-lines", grade: "P3", pathway: "Core", strand: "Measurement and Geometry", subStrand: "Geometry", parentTopic: "Perpendicular and Parallel Lines", title: "Identifying and drawing perpendicular and parallel lines", learningFocus: ["Identify parallel lines", "Identify perpendicular intersections", "Draw lines using grids and instruments"], scope: "moe_official", officialTopicId: "moe25_p3_geo_2", officialSyllabusRef: "P3 Geometry 2.1\u20132.2, p.36" },
+  { key: "p3-bar-graphs", grade: "P3", pathway: "Core", strand: "Statistics", subStrand: "Data Representation and Interpretation", parentTopic: "Bar Graphs", title: "Reading bar graphs and interpreting different scales", learningFocus: ["Read bars and axes", "Interpret scales that increase by more than one", "Compare categories and solve questions from data"], scope: "moe_official", officialTopicId: "moe25_p3_stat_1", officialSyllabusRef: "P3 Statistics Bar Graphs 1.1\u20131.2, p.36" },
+  // P4
+  { key: "p4-place100k", grade: "P4", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Numbers up to 100 000", title: "Ten-thousands place value and expanded notation", learningFocus: ["Represent five-digit numbers", "Read and write number names", "Compare and order numbers"], scope: "moe_official", officialTopicId: "moe25_p4_wn_1", officialSyllabusRef: "P4 Whole Numbers 1.1\u20131.4, p.37" },
+  { key: "p4-rounding", grade: "P4", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Numbers up to 100 000", title: "Rounding and estimation to tens, hundreds and thousands", learningFocus: ["Round to specified place value", "Use approximation notation", "Estimate to judge reasonableness"], scope: "moe_official", officialTopicId: "moe25_p4_wn_1", officialSyllabusRef: "P4 Whole Numbers 1.5\u20131.6, p.37" },
+  { key: "p4-factors", grade: "P4", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Factors and Multiples", title: "Factors and factor pairs", learningFocus: ["List factor pairs", "Test one-digit factors within 100", "Relate factors to equal arrays"], scope: "moe_official", officialTopicId: "moe25_p4_wn_2", officialSyllabusRef: "P4 Whole Numbers 2.1\u20132.3, p.37" },
+  { key: "p4-multiples", grade: "P4", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Factors and Multiples", title: "Multiples and common multiples", learningFocus: ["Generate multiples", "Find common multiples of two one-digit numbers", "Connect multiples to repeated groups and patterns"], scope: "moe_official", officialTopicId: "moe25_p4_wn_2", officialSyllabusRef: "P4 Whole Numbers 2.4\u20132.5, p.37" },
+  { key: "p4-mult-algo", grade: "P4", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Four Operations", title: "Multi-digit multiplication algorithms", learningFocus: ["Multiply up to four digits by one digit", "Multiply up to three digits by two digits", "Estimate products and check place-value alignment"], scope: "moe_official", officialTopicId: "moe25_p4_wn_3", officialSyllabusRef: "P4 Whole Numbers 3.1, p.37" },
+  { key: "p4-div-algo", grade: "P4", pathway: "Core", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Four Operations", title: "Long division by a one-digit divisor", learningFocus: ["Divide up to four digits by one digit", "Interpret remainders in context", "Check quotient and remainder"], scope: "moe_official", officialTopicId: "moe25_p4_wn_3", officialSyllabusRef: "P4 Whole Numbers 3.2, p.37" },
+  { key: "p4-mixed-improper", grade: "P4", pathway: "Core", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Mixed Numbers and Improper Fractions", title: "Converting between mixed numbers and improper fractions", learningFocus: ["Represent mixed and improper fractions visually", "Convert between forms", "Explain equivalence"], scope: "moe_official", officialTopicId: "moe25_p4_frac_1", officialSyllabusRef: "P4 Fractions 1.1, p.37" },
+  { key: "p4-fraction-set", grade: "P4", pathway: "Core", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Fraction of a Set", title: "Finding a fraction of a set", learningFocus: ["Partition a set into equal groups", "Find a unit fraction of a quantity", "Find a non-unit fraction of a quantity"], scope: "moe_official", officialTopicId: "moe25_p4_frac_2", officialSyllabusRef: "P4 Fractions 2.1, p.37" },
+  { key: "p4-fraction-addsub", grade: "P4", pathway: "Core", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Addition and Subtraction", title: "Adding and subtracting fractions with related denominators", learningFocus: ["Find common denominator for up to two different denominators", "Add and subtract fractions within syllabus limits", "Solve contextual fraction problems"], scope: "moe_official", officialTopicId: "moe25_p4_frac_3", officialSyllabusRef: "P4 Fractions 3.1, p.37" },
+  { key: "p4-decimal-place", grade: "P4", pathway: "Core", strand: "Number and Algebra", subStrand: "Decimals", parentTopic: "Decimals up to 3 decimal places", title: "Tenths, hundredths and thousandths place value", learningFocus: ["Represent decimals with place-value charts", "Read and write decimals", "Compare and order decimals"], scope: "moe_official", officialTopicId: "moe25_p4_dec_1", officialSyllabusRef: "P4 Decimals 1.1\u20131.2, p.38" },
+  { key: "p4-decimal-fraction", grade: "P4", pathway: "Core", strand: "Number and Algebra", subStrand: "Decimals", parentTopic: "Decimals up to 3 decimal places", title: "Converting decimals and fractions", learningFocus: ["Express decimals as fractions", "Express fractions as decimals when denominator is a factor of 10 or 100", "Use place-value equivalence"], scope: "moe_official", officialTopicId: "moe25_p4_dec_1", officialSyllabusRef: "P4 Decimals 1.3\u20131.4, p.38" },
+  { key: "p4-decimal-round", grade: "P4", pathway: "Core", strand: "Number and Algebra", subStrand: "Decimals", parentTopic: "Decimals up to 3 decimal places", title: "Rounding decimals to whole numbers and decimal places", learningFocus: ["Round to nearest whole number", "Round to one or two decimal places", "Choose precision for a context"], scope: "moe_official", officialTopicId: "moe25_p4_dec_1", officialSyllabusRef: "P4 Decimals 1.5, p.38" },
+  { key: "p4-decimal-ops", grade: "P4", pathway: "Core", strand: "Number and Algebra", subStrand: "Decimals", parentTopic: "Four Operations of Decimals", title: "Adding, subtracting, multiplying and dividing decimals", learningFocus: ["Add and subtract up to two decimal places", "Multiply and divide decimals by one-digit whole numbers", "Interpret decimal quotients and round answers"], scope: "moe_official", officialTopicId: "moe25_p4_dec_2", officialSyllabusRef: "P4 Decimals 2.1 and 3.1\u20133.3, p.38" },
+  { key: "p4-area-composite", grade: "P4", pathway: "Core", strand: "Measurement and Geometry", subStrand: "Area and Volume", parentTopic: "Area and Perimeter", title: "Unknown dimensions and composite rectilinear area/perimeter", learningFocus: ["Find a missing rectangle dimension from area or perimeter", "Find a square side from area or perimeter", "Decompose composite rectangles and squares"], scope: "moe_official", officialTopicId: "moe25_p4_av_1", officialSyllabusRef: "P4 Area and Perimeter 1.1\u20131.3, p.39" },
+  { key: "p4-angle-measure", grade: "P4", pathway: "Core", strand: "Measurement and Geometry", subStrand: "Geometry", parentTopic: "Angles", title: "Naming, measuring and drawing angles in degrees", learningFocus: ["Name angles with three letters or a label", "Use a protractor to measure angles", "Draw an angle of a specified size"], scope: "moe_official", officialTopicId: "moe25_p4_geo_1", officialSyllabusRef: "P4 Geometry Angles 1.1\u20131.3, p.39" },
+  { key: "p4-rect-square", grade: "P4", pathway: "Core", strand: "Measurement and Geometry", subStrand: "Geometry", parentTopic: "Rectangle and Square", title: "Properties and construction of rectangles and squares", learningFocus: ["Identify equal sides and right angles", "Compare rectangle and square properties", "Draw shapes accurately"], scope: "moe_official", officialTopicId: "moe25_p4_geo_2", officialSyllabusRef: "P4 Geometry 2.1\u20132.2, p.39" },
+  { key: "p4-symmetry", grade: "P4", pathway: "Core", strand: "Measurement and Geometry", subStrand: "Geometry", parentTopic: "Line Symmetry", title: "Lines of symmetry and completing symmetric figures", learningFocus: ["Identify symmetric figures", "Test a proposed line of symmetry", "Complete a figure on a square grid"], scope: "moe_official", officialTopicId: "moe25_p4_geo_3", officialSyllabusRef: "P4 Geometry 3.1\u20133.3, p.39" },
+  { key: "p4-nets", grade: "P4", pathway: "Core", strand: "Measurement and Geometry", subStrand: "Geometry", parentTopic: "Nets", title: "Recognising and constructing nets of solids", learningFocus: ["Identify 2D views of cubes, cuboids, cones, cylinders, prisms and pyramids", "Recognise valid nets of cubes, cuboids, prisms and pyramids", "Predict the solid formed by a net"], scope: "moe_official", officialTopicId: "moe25_p4_geo_4", officialSyllabusRef: "P4 Geometry 4.1\u20134.4, p.39" },
+  { key: "p4-tables-lines-pie", grade: "P4", pathway: "Core", strand: "Statistics", subStrand: "Data Representation and Interpretation", parentTopic: "Tables, Line Graphs and Pie Charts", title: "Completing data tables and interpreting line graphs and pie charts", learningFocus: ["Organise supplied data in a table", "Read values and trends from line graphs", "Interpret sectors and compare categories in pie charts"], scope: "moe_official", officialTopicId: "moe25_p4_stat_1", officialSyllabusRef: "P4 Statistics 1.1\u20131.2, p.40" },
+  // P5 Standard
+  { key: "p5-10m", grade: "P5", pathway: "Standard", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Numbers up to 10 million", title: "Millions place value and reading large numbers", learningFocus: ["Read and write numbers to ten million", "Interpret place value in large numbers", "Compare and order large numbers"], scope: "moe_official", officialTopicId: "moe25_p5s_wn_1", officialSyllabusRef: "P5 Standard Whole Numbers 1.1, p.41" },
+  { key: "p5-ops-order", grade: "P5", pathway: "Standard", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Four Operations", title: "Order of operations and use of brackets", learningFocus: ["Apply operation precedence", "Evaluate expressions with brackets", "Explain the effect of changing grouping"], scope: "moe_official", officialTopicId: "moe25_p5s_wn_2", officialSyllabusRef: "P5 Standard Whole Numbers 2.1\u20132.3, p.41" },
+  { key: "p5-fraction-division", grade: "P5", pathway: "Standard", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Fraction and Division", title: "Division expressed as a fraction and fraction-decimal conversion", learningFocus: ["Express whole-number division as a fraction", "Connect fractions and division", "Convert fractions to decimals"], scope: "moe_official", officialTopicId: "moe25_p5s_frac_1", officialSyllabusRef: "P5 Standard Fractions 1.1\u20131.2, p.41" },
+  { key: "p5-fraction-addsub-mixed", grade: "P5", pathway: "Standard", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Four Operations of Fractions", title: "Adding and subtracting mixed numbers", learningFocus: ["Rename mixed numbers when needed", "Add and subtract mixed numbers", "Solve multi-step fraction contexts"], scope: "moe_official", officialTopicId: "moe25_p5s_frac_2", officialSyllabusRef: "P5 Standard Fractions 2.1, p.41" },
+  { key: "p5-fraction-multiply", grade: "P5", pathway: "Standard", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Four Operations of Fractions", title: "Multiplying proper and improper fractions", learningFocus: ["Multiply a fraction by a whole number", "Multiply proper and improper fractions", "Use cancellation and interpret products"], scope: "moe_official", officialTopicId: "moe25_p5s_frac_2", officialSyllabusRef: "P5 Standard Fractions 2.2\u20132.5, p.41" },
+  { key: "p5-decimal-shift", grade: "P5", pathway: "Standard", strand: "Number and Algebra", subStrand: "Decimals", parentTopic: "Four Operations of Decimals", title: "Multiplying and dividing decimals by powers of ten", learningFocus: ["Multiply and divide decimals by 10, 100 and 1000", "Explain place-value shifts", "Apply to metric conversions"], scope: "moe_official", officialTopicId: "moe25_p5s_dec_1", officialSyllabusRef: "P5 Standard Decimals 1.1, p.41" },
+  { key: "p5-decimal-units", grade: "P5", pathway: "Standard", strand: "Number and Algebra", subStrand: "Decimals", parentTopic: "Four Operations of Decimals", title: "Decimal conversions across metric units", learningFocus: ["Convert km/m, m/cm, kg/g and l/ml", "Choose a suitable decimal representation", "Solve measurement contexts with conversions"], scope: "moe_official", officialTopicId: "moe25_p5s_dec_1", officialSyllabusRef: "P5 Standard Decimals 1.2, p.41" },
+  { key: "p5-percentage", grade: "P5", pathway: "Standard", strand: "Number and Algebra", subStrand: "Percentage", parentTopic: "Percentage", title: "Percentage as parts per hundred", learningFocus: ["Express a part of a whole as a percentage", "Use percent notation", "Convert between simple fractions and percentages where appropriate"], scope: "moe_official", officialTopicId: "moe25_p5s_pct_1", officialSyllabusRef: "P5 Standard Percentage 1.1\u20131.2, p.41" },
+  { key: "p5-percent-quantity", grade: "P5", pathway: "Standard", strand: "Number and Algebra", subStrand: "Percentage", parentTopic: "Percentage", title: "Finding percentage parts, discounts, GST and annual interest", learningFocus: ["Find a percentage of a quantity", "Calculate discount and GST contexts", "Interpret annual interest in syllabus contexts"], scope: "moe_official", officialTopicId: "moe25_p5s_pct_1", officialSyllabusRef: "P5 Standard Percentage 1.3\u20131.4, p.41" },
+  { key: "p5-rate", grade: "P5", pathway: "Standard", strand: "Number and Algebra", subStrand: "Rate", parentTopic: "Rate", title: "Rate as quantity per unit and solving rate problems", learningFocus: ["Interpret rate units", "Find rate, total amount or number of units", "Distinguish additive from multiplicative comparison"], scope: "moe_official", officialTopicId: "moe25_p5s_rate_1", officialSyllabusRef: "P5 Standard Rate 1.1\u20131.2, p.41" },
+  { key: "p5-triangle-area", grade: "P5", pathway: "Standard", strand: "Measurement and Geometry", subStrand: "Area and Volume", parentTopic: "Area of Triangle", title: "Base, perpendicular height and triangle area", learningFocus: ["Identify a base and corresponding perpendicular height", "Apply triangle area relationship", "Find composite area with rectangles, squares and triangles"], scope: "moe_official", officialTopicId: "moe25_p5s_av_1", officialSyllabusRef: "P5 Standard Area of Triangle 1.1\u20131.3, p.42" },
+  { key: "p5-volume", grade: "P5", pathway: "Standard", strand: "Measurement and Geometry", subStrand: "Area and Volume", parentTopic: "Volume of Cube and Cuboid", title: "Unit cubes, cubic units and volume of solids", learningFocus: ["Build solids from unit cubes", "Measure volume in cubic units, cm\xB3 and m\xB3", "Draw cubes and cuboids on isometric grids"], scope: "moe_official", officialTopicId: "moe25_p5s_av_2", officialSyllabusRef: "P5 Standard Volume 2.1\u20132.3, p.42" },
+  { key: "p5-volume-formula", grade: "P5", pathway: "Standard", strand: "Measurement and Geometry", subStrand: "Area and Volume", parentTopic: "Volume of Cube and Cuboid", title: "Volume of cubes, cuboids and rectangular tanks", learningFocus: ["Calculate volume of cubes and cuboids", "Find liquid volume in rectangular tanks", "Relate litres and millilitres to cubic centimetres"], scope: "moe_official", officialTopicId: "moe25_p5s_av_2", officialSyllabusRef: "P5 Standard Volume 2.4\u20132.6, p.42" },
+  { key: "p5-angle-relations", grade: "P5", pathway: "Standard", strand: "Measurement and Geometry", subStrand: "Geometry", parentTopic: "Angles", title: "Angles on a straight line, at a point and vertically opposite", learningFocus: ["Use angle sum on a straight line", "Use angles around a point", "Identify vertically opposite angles and find unknowns"], scope: "moe_official", officialTopicId: "moe25_p5s_geo_1", officialSyllabusRef: "P5 Standard Geometry Angles 1.1\u20131.4, p.42" },
+  { key: "p5-triangle-properties", grade: "P5", pathway: "Standard", strand: "Measurement and Geometry", subStrand: "Geometry", parentTopic: "Triangle", title: "Triangle types, properties and angle sum", learningFocus: ["Classify isosceles, equilateral and right-angled triangles", "Apply angle sum of a triangle", "Find unknown angles without extra construction"], scope: "moe_official", officialTopicId: "moe25_p5s_geo_2", officialSyllabusRef: "P5 Standard Geometry Triangle 2.1\u20132.3, p.42" },
+  { key: "p5-quad-properties", grade: "P5", pathway: "Standard", strand: "Measurement and Geometry", subStrand: "Geometry", parentTopic: "Parallelogram, Rhombus and Trapezium", title: "Properties and angle relationships in special quadrilaterals", learningFocus: ["Distinguish parallelogram, rhombus and trapezium", "Use side and angle properties", "Find unknown angles using shape properties"], scope: "moe_official", officialTopicId: "moe25_p5s_geo_3", officialSyllabusRef: "P5 Standard Geometry 3.1\u20133.2, p.42" },
+  // P6 Standard
+  { key: "p6-fraction-divide", grade: "P6", pathway: "Standard", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Four Operations", title: "Dividing fractions by whole numbers and fractions", learningFocus: ["Divide a proper fraction by a whole number", "Divide a whole number or proper fraction by a proper fraction", "Interpret division in contextual problems"], scope: "moe_official", officialTopicId: "moe25_p6s_frac_1", officialSyllabusRef: "P6 Standard Fractions 1.1\u20131.2, p.43" },
+  { key: "p6-percentage-reverse", grade: "P6", pathway: "Standard", strand: "Number and Algebra", subStrand: "Percentage", parentTopic: "Percentage", title: "Finding the whole from a part and percentage", learningFocus: ["Use part \xF7 percentage to find the whole", "Represent reverse percentage relationships", "Solve multi-step part-whole problems"], scope: "moe_official", officialTopicId: "moe25_p6s_pct_1", officialSyllabusRef: "P6 Standard Percentage 1.1, p.43" },
+  { key: "p6-percentage-change", grade: "P6", pathway: "Standard", strand: "Number and Algebra", subStrand: "Percentage", parentTopic: "Percentage", title: "Percentage increase and decrease", learningFocus: ["Find percentage increase and decrease", "Distinguish percentage points from percentage change", "Interpret changes in real contexts"], scope: "moe_official", officialTopicId: "moe25_p6s_pct_1", officialSyllabusRef: "P6 Standard Percentage 1.2, p.43" },
+  { key: "p6-ratio-basics", grade: "P6", pathway: "Standard", strand: "Number and Algebra", subStrand: "Ratio", parentTopic: "Ratio", title: "Ratio notation, interpretation and equivalent ratios", learningFocus: ["Interpret a:b and a:b:c", "Generate equivalent ratios", "Simplify ratios to lowest terms"], scope: "moe_official", officialTopicId: "moe25_p6s_ratio_1", officialSyllabusRef: "P6 Standard Ratio 1.1\u20131.4, p.43" },
+  { key: "p6-ratio-sharing", grade: "P6", pathway: "Standard", strand: "Number and Algebra", subStrand: "Ratio", parentTopic: "Ratio", title: "Dividing quantities in a ratio", learningFocus: ["Find total parts", "Determine the value of one part", "Share a quantity in a given ratio"], scope: "moe_official", officialTopicId: "moe25_p6s_ratio_1", officialSyllabusRef: "P6 Standard Ratio 1.3, p.43" },
+  { key: "p6-ratio-relations", grade: "P6", pathway: "Standard", strand: "Number and Algebra", subStrand: "Ratio", parentTopic: "Ratio", title: "Comparing two and three quantities using ratio", learningFocus: ["Find ratio from quantities", "Find missing terms in equivalent ratios", "Connect ratio and fraction"], scope: "moe_official", officialTopicId: "moe25_p6s_ratio_1", officialSyllabusRef: "P6 Standard Ratio 1.5\u20131.7, p.43" },
+  { key: "p6-algebra-unknown", grade: "P6", pathway: "Standard", strand: "Number and Algebra", subStrand: "Algebra", parentTopic: "Algebra", title: "Using letters to represent unknown numbers", learningFocus: ["Translate simple statements into expressions", "Interpret a letter as a variable or unknown", "Distinguish expression from equation"], scope: "moe_official", officialTopicId: "moe25_p6s_alg_1", officialSyllabusRef: "P6 Standard Algebra 1.1\u20131.2, p.43" },
+  { key: "p6-algebra-simplify", grade: "P6", pathway: "Standard", strand: "Number and Algebra", subStrand: "Algebra", parentTopic: "Algebra", title: "Simplifying and evaluating simple linear expressions", learningFocus: ["Collect like terms in simple expressions", "Substitute values into expressions", "Evaluate expressions accurately"], scope: "moe_official", officialTopicId: "moe25_p6s_alg_1", officialSyllabusRef: "P6 Standard Algebra 1.3\u20131.4, p.43" },
+  { key: "p6-algebra-equations", grade: "P6", pathway: "Standard", strand: "Number and Algebra", subStrand: "Algebra", parentTopic: "Algebra", title: "Solving simple linear equations", learningFocus: ["Interpret equality as balance", "Solve simple linear equations with whole-number coefficients", "Check a solution by substitution"], scope: "moe_official", officialTopicId: "moe25_p6s_alg_1", officialSyllabusRef: "P6 Standard Algebra 1.5, p.43" },
+  { key: "p6-circle", grade: "P6", pathway: "Standard", strand: "Measurement and Geometry", subStrand: "Area and Volume", parentTopic: "Area and Circumference of Circle", title: "Circle area and circumference", learningFocus: ["Identify radius and diameter", "Use circle area and circumference relationships", "Interpret dimensions and units in circle problems"], scope: "moe_official", officialTopicId: "moe25_p6s_av_1", officialSyllabusRef: "P6 Standard Area and Circumference 1.1, p.44" },
+  { key: "p6-composite-circle", grade: "P6", pathway: "Standard", strand: "Measurement and Geometry", subStrand: "Area and Volume", parentTopic: "Area and Circumference of Circle", title: "Perimeter and area of semicircles, quarter circles and composite figures", learningFocus: ["Find semicircle and quarter-circle measures", "Combine circle parts with rectangles, squares and triangles", "Separate boundary length from area"], scope: "moe_official", officialTopicId: "moe25_p6s_av_1", officialSyllabusRef: "P6 Standard Area and Circumference 1.2\u20131.3, p.44" },
+  { key: "p6-volume-unknown", grade: "P6", pathway: "Standard", strand: "Measurement and Geometry", subStrand: "Area and Volume", parentTopic: "Volume of Cube and Cuboid", title: "Finding missing dimensions from volume", learningFocus: ["Find a cuboid dimension given volume and other dimensions", "Find cube edge length from volume within taught scope", "Relate base area, height and volume"], scope: "moe_official", officialTopicId: "moe25_p6s_av_2", officialSyllabusRef: "P6 Standard Volume 2.1\u20132.4, p.44" },
+  { key: "p6-composite-angles", grade: "P6", pathway: "Standard", strand: "Measurement and Geometry", subStrand: "Geometry", parentTopic: "Special Quadrilaterals", title: "Unknown angles in composite geometric figures", learningFocus: ["Combine properties of squares, rectangles and triangles", "Use parallelogram, rhombus and trapezium properties", "Build multi-step angle arguments without auxiliary construction"], scope: "moe_official", officialTopicId: "moe25_p6s_geo_1", officialSyllabusRef: "P6 Standard Geometry 1.1, p.44" },
+  { key: "p6-average", grade: "P6", pathway: "Standard", strand: "Statistics", subStrand: "Data Analysis", parentTopic: "Average of a Set of Data", title: "Mean average, total value and number of data", learningFocus: ["Calculate average as total divided by number of data", "Find missing total or number of data", "Solve average problems with changing data sets"], scope: "moe_official", officialTopicId: "moe25_p6s_stat_1", officialSyllabusRef: "P6 Standard Statistics 1.1\u20131.2, p.44" },
+  // P5 Foundation
+  { key: "p5f-place", grade: "P5", pathway: "Foundation", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Numbers up to 10 million", title: "Reading, ordering and rounding whole numbers", learningFocus: ["Read and write numbers to ten million", "Compare and order up to 100,000", "Round to nearest 10, 100 or 1,000 and continue patterns"], scope: "moe_official", officialTopicId: "moe25_p5f_wn_1", officialSyllabusRef: "P5 Foundation Whole Numbers 1.1\u20131.5, p.45" },
+  { key: "p5f-ops", grade: "P5", pathway: "Foundation", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Four Operations", title: "Whole-number operations and order of operations", learningFocus: ["Add and subtract up to three digits", "Multiply and divide up to two digits by one digit", "Use powers of ten, brackets and operation order"], scope: "moe_official", officialTopicId: "moe25_p5f_wn_2", officialSyllabusRef: "P5 Foundation Whole Numbers 2.1\u20132.6, p.45" },
+  { key: "p5f-factors", grade: "P5", pathway: "Foundation", strand: "Number and Algebra", subStrand: "Whole Numbers", parentTopic: "Factors and Multiples", title: "Factors, multiples and common factors/multiples", learningFocus: ["Identify factors and multiples", "Find common factors", "Find common multiples of one-digit numbers"], scope: "moe_official", officialTopicId: "moe25_p5f_wn_3", officialSyllabusRef: "P5 Foundation Whole Numbers 3.1\u20133.5, p.45" },
+  { key: "p5f-fraction-concepts", grade: "P5", pathway: "Foundation", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Concepts of Fractions", title: "Fractions as parts of wholes and sets", learningFocus: ["Represent fractions of a shape", "Represent fractions of a collection", "Connect visual models to fraction notation"], scope: "moe_official", officialTopicId: "moe25_p5f_frac_1", officialSyllabusRef: "P5 Foundation Fractions 1.1\u20131.2, p.45" },
+  { key: "p5f-fraction-equivalent", grade: "P5", pathway: "Foundation", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Equivalent Fractions", title: "Equivalent, simplest and unlike fractions", learningFocus: ["Generate equivalent fractions", "Simplify to lowest terms", "Compare and order unlike fractions within syllabus limits"], scope: "moe_official", officialTopicId: "moe25_p5f_frac_2", officialSyllabusRef: "P5 Foundation Fractions 2.1\u20132.4, p.45" },
+  { key: "p5f-mixed", grade: "P5", pathway: "Foundation", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Mixed Numbers and Improper Fractions", title: "Mixed and improper fraction conversions", learningFocus: ["Convert mixed numbers to improper fractions", "Convert improper fractions to mixed numbers", "Interpret both forms in models"], scope: "moe_official", officialTopicId: "moe25_p5f_frac_3", officialSyllabusRef: "P5 Foundation Fractions 3.1, p.45" },
+  { key: "p5f-fraction-ops", grade: "P5", pathway: "Foundation", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Four Operations", title: "Addition, subtraction and multiplication of fractions", learningFocus: ["Add and subtract fractions with limited denominators", "Add and subtract mixed numbers", "Multiply fractions by whole numbers and fractions"], scope: "moe_official", officialTopicId: "moe25_p5f_frac_4", officialSyllabusRef: "P5 Foundation Fractions 4.1\u20134.4, p.45" },
+  { key: "p5f-decimal", grade: "P5", pathway: "Foundation", strand: "Number and Algebra", subStrand: "Decimals", parentTopic: "Decimals up to 3 decimal places", title: "Decimal place value, comparison, conversion and rounding", learningFocus: ["Read decimals to thousandths", "Convert between decimals and fractions", "Compare and round decimals"], scope: "moe_official", officialTopicId: "moe25_p5f_dec_1", officialSyllabusRef: "P5 Foundation Decimals 1.1\u20131.5, p.46" },
+  { key: "p5f-decimal-ops", grade: "P5", pathway: "Foundation", strand: "Number and Algebra", subStrand: "Decimals", parentTopic: "Four Operations", title: "Decimal operations and metric conversions", learningFocus: ["Add and subtract decimals", "Multiply and divide by powers of ten", "Convert metric measurements using decimals"], scope: "moe_official", officialTopicId: "moe25_p5f_dec_2", officialSyllabusRef: "P5 Foundation Decimals 2.1\u20132.3, p.46" },
+  { key: "p5f-rate", grade: "P5", pathway: "Foundation", strand: "Number and Algebra", subStrand: "Rate", parentTopic: "Rate", title: "Rate, total amount and number of units", learningFocus: ["Interpret rate as quantity per unit", "Find rate from total and units", "Find total or units from a given rate"], scope: "moe_official", officialTopicId: "moe25_p5f_rate_1", officialSyllabusRef: "P5 Foundation Rate 1.1\u20131.2, p.46" },
+  { key: "p5f-time", grade: "P5", pathway: "Foundation", strand: "Measurement and Geometry", subStrand: "Measurement", parentTopic: "Time", title: "Elapsed time and 24-hour clock", learningFocus: ["Convert hours and minutes to minutes", "Find start, end or duration", "Read and convert 24-hour times"], scope: "moe_official", officialTopicId: "moe25_p5f_meas_1", officialSyllabusRef: "P5 Foundation Measurement Time 1.1\u20131.4, p.47" },
+  { key: "p5f-area", grade: "P5", pathway: "Foundation", strand: "Measurement and Geometry", subStrand: "Area and Volume", parentTopic: "Area and Perimeter", title: "Area and perimeter of rectangles, squares and composite figures", learningFocus: ["Measure area in square units", "Find unknown dimensions from area or perimeter", "Solve composite rectilinear figure problems"], scope: "moe_official", officialTopicId: "moe25_p5f_av_1", officialSyllabusRef: "P5 Foundation Area and Perimeter 1.1\u20131.6, p.47" },
+  { key: "p5f-volume", grade: "P5", pathway: "Foundation", strand: "Measurement and Geometry", subStrand: "Area and Volume", parentTopic: "Volume of Cube and Cuboid", title: "Unit cubes, cubic units and isometric drawings", learningFocus: ["Build and count unit cubes", "Measure volume in cubic units", "Draw cubes and cuboids on isometric grids"], scope: "moe_official", officialTopicId: "moe25_p5f_av_2", officialSyllabusRef: "P5 Foundation Volume 2.1\u20132.3, p.47" },
+  { key: "p5f-lines", grade: "P5", pathway: "Foundation", strand: "Measurement and Geometry", subStrand: "Geometry", parentTopic: "Perpendicular and Parallel Lines", title: "Identifying and drawing parallel and perpendicular lines", learningFocus: ["Identify line relationships in diagrams", "Use grids and instruments to draw lines", "Apply line relationships in shape contexts"], scope: "moe_official", officialTopicId: "moe25_p5f_geo_1", officialSyllabusRef: "P5 Foundation Geometry 1.1\u20131.2, p.47" },
+  { key: "p5f-angles", grade: "P5", pathway: "Foundation", strand: "Measurement and Geometry", subStrand: "Geometry", parentTopic: "Angles", title: "Angle notation, measuring and angle relationships", learningFocus: ["Name and measure angles", "Draw given angles", "Use straight-line, point and vertically opposite angle facts"], scope: "moe_official", officialTopicId: "moe25_p5f_geo_2", officialSyllabusRef: "P5 Foundation Geometry 2.1\u20132.7, p.47" },
+  { key: "p5f-rect", grade: "P5", pathway: "Foundation", strand: "Measurement and Geometry", subStrand: "Geometry", parentTopic: "Rectangle and Square", title: "Properties and construction of rectangles and squares", learningFocus: ["Identify defining properties", "Distinguish rectangles from squares", "Draw rectangles and squares accurately"], scope: "moe_official", officialTopicId: "moe25_p5f_geo_3", officialSyllabusRef: "P5 Foundation Geometry 3.1\u20133.2, p.47" },
+  { key: "p5f-data", grade: "P5", pathway: "Foundation", strand: "Statistics", subStrand: "Data Representation and Interpretation", parentTopic: "Tables, Bar Graphs and Line Graphs", title: "Reading, interpreting and completing data tables and graphs", learningFocus: ["Read tables and graph values", "Compare categories and trends", "Complete a table from given data"], scope: "moe_official", officialTopicId: "moe25_p5f_stat_1", officialSyllabusRef: "P5 Foundation Statistics 1.1\u20131.2, p.48" },
+  // P6 Foundation
+  { key: "p6f-frac-div", grade: "P6", pathway: "Foundation", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Fraction and Division", title: "Division as a fraction and fraction-decimal conversion", learningFocus: ["Express whole-number division as a fraction", "Convert fractions to decimals", "Interpret fractional quotients"], scope: "moe_official", officialTopicId: "moe25_p6f_frac_1", officialSyllabusRef: "P6 Foundation Fractions 1.1\u20131.2, p.49" },
+  { key: "p6f-frac-divide", grade: "P6", pathway: "Foundation", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Four Operations", title: "Dividing fractions by whole numbers and fractions", learningFocus: ["Divide a proper fraction by a whole number", "Divide a whole number or proper fraction by a proper fraction", "Check results with multiplication"], scope: "moe_official", officialTopicId: "moe25_p6f_frac_2", officialSyllabusRef: "P6 Foundation Fractions 2.1\u20132.2, p.49" },
+  { key: "p6f-decimal", grade: "P6", pathway: "Foundation", strand: "Number and Algebra", subStrand: "Decimals", parentTopic: "Multiplication and Division", title: "Decimal multiplication, division and rounding", learningFocus: ["Multiply and divide decimals", "Express whole-number division as a decimal", "Round to a specified accuracy"], scope: "moe_official", officialTopicId: "moe25_p6f_dec_1", officialSyllabusRef: "P6 Foundation Decimals 1.1\u20131.3, p.49" },
+  { key: "p6f-percent", grade: "P6", pathway: "Foundation", strand: "Number and Algebra", subStrand: "Percentage", parentTopic: "Percentage", title: "Percentage notation, part of a whole, discount, GST and interest", learningFocus: ["Express parts as percentages", "Find a percentage part", "Solve discount, GST and annual interest contexts"], scope: "moe_official", officialTopicId: "moe25_p6f_pct_1", officialSyllabusRef: "P6 Foundation Percentage 1.1\u20131.4, p.49" },
+  { key: "p6f-triangle-area", grade: "P6", pathway: "Foundation", strand: "Measurement and Geometry", subStrand: "Area and Volume", parentTopic: "Area of Triangle", title: "Triangle area and composite rectilinear/triangle figures", learningFocus: ["Identify base and height", "Calculate triangle area", "Combine triangles with squares and rectangles"], scope: "moe_official", officialTopicId: "moe25_p6f_av_1", officialSyllabusRef: "P6 Foundation Area of Triangle 1.1\u20131.3, p.49" },
+  { key: "p6f-volume", grade: "P6", pathway: "Foundation", strand: "Measurement and Geometry", subStrand: "Area and Volume", parentTopic: "Volume of Cube and Cuboid", title: "Volume, liquid capacity and cubic-centimetre relationships", learningFocus: ["Calculate cube and cuboid volume", "Find liquid volume in rectangular tanks", "Relate litres or millilitres to cm\xB3"], scope: "moe_official", officialTopicId: "moe25_p6f_av_2", officialSyllabusRef: "P6 Foundation Volume 2.1\u20132.3, p.49" },
+  { key: "p6f-triangle-geometry", grade: "P6", pathway: "Foundation", strand: "Measurement and Geometry", subStrand: "Geometry", parentTopic: "Rectangle, Square and Triangle", title: "Triangle properties, angle sum and composite unknown angles", learningFocus: ["Classify isosceles, equilateral and right triangles", "Use the angle sum of a triangle", "Solve unknown angles in composite figures"], scope: "moe_official", officialTopicId: "moe25_p6f_geo_1", officialSyllabusRef: "P6 Foundation Geometry 1.1\u20131.3, p.49" },
+  { key: "p6f-pie", grade: "P6", pathway: "Foundation", strand: "Statistics", subStrand: "Data Representation and Interpretation", parentTopic: "Pie Charts", title: "Reading and interpreting pie charts", learningFocus: ["Interpret sectors as parts of a whole", "Compare categories", "Relate a sector to the data represented"], scope: "moe_official", officialTopicId: "moe25_p6f_stat_1", officialSyllabusRef: "P6 Foundation Statistics 1.1, p.50" },
+  { key: "p6f-average", grade: "P6", pathway: "Foundation", strand: "Statistics", subStrand: "Data Analysis", parentTopic: "Average of a Set of Data", title: "Average, total and number of data", learningFocus: ["Calculate mean average", "Find total from average and count", "Find missing values using average relationships"], scope: "moe_official", officialTopicId: "moe25_p6f_stat_2", officialSyllabusRef: "P6 Foundation Statistics 1.1\u20131.2, p.50" },
+  // Supplementary book/topic signals, clearly not asserted as MOE requirements
+  { key: "p4-enrichment-negative", grade: "P4", pathway: "Core", strand: "Number and Algebra", subStrand: "Number Extensions", parentTopic: "Number systems enrichment", title: "Negative numbers and directed number intuition", learningFocus: ["Interpret numbers below zero on a number line", "Compare positive and negative values", "Use temperature and lift-floor contexts"], scope: "enrichment_candidate", relatedBookTopics: ["Negative Numbers"] },
+  { key: "p4-enrichment-quad", grade: "P4", pathway: "Core", strand: "Measurement and Geometry", subStrand: "Geometry Extensions", parentTopic: "Quadrilateral enrichment", title: "Classifying quadrilaterals by inclusive properties", learningFocus: ["Compare defining and shared properties", "Use side parallelism and right angles to classify", "Explain why a square belongs to multiple classes"], scope: "textbook_supported_extension", relatedBookTopics: ["Quadrilaterals", "Triangles", "Circles"] },
+  { key: "p6-enrichment-interest", grade: "P6", pathway: "Standard", strand: "Number and Algebra", subStrand: "Financial Mathematics Extensions", parentTopic: "Financial mathematics enrichment", title: "Simple interest, sales tax and discount multi-step applications", learningFocus: ["Compare simple interest scenarios", "Combine tax and discount in staged calculations", "Interpret assumptions and units"], scope: "textbook_supported_extension", relatedBookTopics: ["Simple Interest", "Sales Tax", "Discount"] },
+  { key: "p6-enrichment-graphs", grade: "P6", pathway: "Standard", strand: "Statistics", subStrand: "Statistics Extensions", parentTopic: "Data representation enrichment", title: "Selecting and comparing tables, line graphs and pie charts", learningFocus: ["Choose a suitable representation for data", "Compare trends and proportions", "Explain limitations of a representation"], scope: "textbook_supported_extension", relatedBookTopics: ["Tables", "Line Graphs", "Pie Charts"] },
+  { key: "p5s-fraction-remainder-unitary", grade: "P5", pathway: "Standard", strand: "Number and Algebra", subStrand: "Fractions", parentTopic: "Fraction word problems", title: "Finding the whole from a remaining fraction using a bar model", learningFocus: ["Represent the whole as equal parts and identify the remaining fraction", "Find the value of one equal part from the known remainder", "Reconstruct the whole and verify using the spent or used fraction", "Explain the unit method and bar-model relationship"], scope: "textbook_supported_extension", officialTopicId: "moe25_p5s_frac_2", officialSyllabusRef: "P5 Standard Fractions 2.1\u20132.5, p.41", relatedBookTopics: ["Fraction word problems", "Bar model and unit method"] }
+];
+var MATH_TOPIC_SOURCES = [
+  { id: "moe-primary-maths-2021-oct2025", type: "official_syllabus", title: "MOE Mathematics Syllabus: Primary One to Six (updated October 2025)", url: moe, note: "Official grade-level learning outcomes and scope." },
+  { id: "marshall-cavendish-primary-maths-2022", type: "publisher-book-toc", title: "Primary Mathematics 2022 Edition sample tables of contents", urls: books.slice(0, 4), note: "Used to identify topic decomposition and practice dimensions; not copied question content." },
+  { id: "my-pals-are-here-primary-maths", type: "publisher-book-toc", title: "My Pals Are Here! Maths Primary series topic listing", url: books[4], note: "Used as supplementary coverage signal; not an official MOE mapping." }
+];
+var SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG = rows.map((row) => ({
+  id: `sg-math-${row.key}`,
+  grade: row.grade,
+  pathway: row.pathway,
+  strand: row.strand,
+  subStrand: row.subStrand,
+  parentTopic: row.parentTopic,
+  title: row.title,
+  learningFocus: row.learningFocus,
+  scope: row.scope,
+  ...row.officialTopicId ? { officialTopicId: row.officialTopicId } : {},
+  ...row.officialSyllabusRef ? { officialSyllabusRef: row.officialSyllabusRef } : {},
+  ...row.relatedBookTopics ? { relatedBookTopics: row.relatedBookTopics } : {},
+  prerequisiteTopicIds: row.prerequisites ?? []
+}));
+var MATH_TOPIC_CATALOG_COUNTS = {
+  total: SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.length,
+  official: SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.filter((topic) => topic.scope === "moe_official").length,
+  textbookSupportedExtensions: SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.filter((topic) => topic.scope === "textbook_supported_extension").length,
+  enrichmentCandidates: SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.filter((topic) => topic.scope === "enrichment_candidate").length,
+  byGrade: Object.fromEntries(["P1", "P2", "P3", "P4", "P5", "P6"].map((grade) => [grade, SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.filter((topic) => topic.grade === grade).length]))
+};
+
+// server/data/curriculumMeta.ts
+var DEFAULT_VEC = (n, s, a, r, c, re, l, sc, t2) => ({
+  numberComplexity: n,
+  steps: s,
+  abstraction: a,
+  representation: r,
+  contextFamiliarity: c,
+  reasoningDemand: re,
+  languageLoad: l,
+  scaffolding: sc,
+  transferDemand: t2
+});
+function defaultTopicForStrand(strand) {
+  switch (strand) {
+    case "Whole Numbers":
+      return "Numbers to 1000 & Operations";
+    case "Fractions & Decimals":
+      return "Fractions & Equivalence";
+    case "Ratio & Percentage":
+      return "Proportional Reasoning";
+    case "Measurement & Geometry":
+      return "Shapes, Space & Angles";
+    case "Data Analysis":
+      return "Interpreting Data";
+    case "Algebra":
+      return "Algebraic Thinking";
+  }
+}
+var OBJECTIVE_ENRICHMENTS = {
+  p1_number_bonds_10: {
+    topic: "Addition & Subtraction Within 10",
+    subtopic: "Part\u2013whole number bonds",
+    knowledgeComponents: ["A whole can be partitioned into two parts", "Commutative pairs preserve the whole"],
+    skills: ["Identify missing addend to 10", "Use ten-frame visualization"],
+    observableCompetency: "Find missing parts of 10 in everyday contexts without counting on errors.",
+    slpDimensions: ["conceptual_understanding", "knowledge_retrieval", "representation_skills"],
+    difficultyVector: DEFAULT_VEC(1, 1, 1, 1, 1, 1, 1, 2, 1),
+    guidedCanonical: "6",
+    guidedInteraction: "numeric_input",
+    guidedHints: {
+      L0: "Check which number is the whole and which part you already know.",
+      L1: "Pairs that make 10 fill an entire ten-frame with no empty spaces left.",
+      L2: "Count up calmly from the known part until you reach the whole.",
+      L3: "Picture the equation: known part + [ ___ ] = whole.",
+      L4: "Parallel example: 3 + ? = 10. Counting up from 3 gives 7 empty boxes on the ten-frame."
+    },
+    indCanonical: "2",
+    indInteraction: "numeric_input",
+    indUnit: "buns",
+    indHints: {
+      L0: "Remember to read whether the question asks for a part or the whole.",
+      L1: "The tray holds the whole amount; the pandan buns are one part.",
+      L2: "Subtract the known part from the whole tray.",
+      L3: "Set it up as: total buns \u2212 pandan buns = [ ___ ].",
+      L4: "Parallel example: 10 apples with 6 red leaves 10 \u2212 6 = 4 green apples."
+    },
+    transferPrompt: "A bookmark strip has 10 circles. 3 circles are painted teal and the rest are plain. How many circles are plain?",
+    transferAnswer: "7",
+    transferInteraction: "numeric_input",
+    transferUnit: "circles",
+    transferSolution: "10 \u2212 3 = 7 plain circles.",
+    transferTakeaway: "Part\u2013whole thinking works identically for buns, stickers, or painted circles.",
+    retentionPrompt: "What number pairs with 9 to make 10?",
+    retentionAnswer: "1",
+    retentionInteraction: "numeric_input",
+    retentionSolution: "9 + 1 = 10."
+  },
+  p1_add_sub_20: {
+    topic: "Addition & Subtraction Within 20",
+    subtopic: "Make-10 bridging strategy",
+    knowledgeComponents: ["Decomposition of single digits", "Bridging across 10"],
+    skills: ["Split the second addend to complete 10", "Add remaining ones to 10"],
+    observableCompetency: "Add two single-digit numbers crossing 10 using a make-10 split.",
+    slpDimensions: ["procedural_fluency", "strategy_selection", "knowledge_retrieval"],
+    difficultyVector: DEFAULT_VEC(1, 2, 1, 2, 1, 2, 1, 2, 1),
+    guidedCanonical: "14",
+    guidedInteraction: "numeric_input",
+    guidedHints: {
+      L0: "Start by thinking how much the first number needs to reach 10.",
+      L1: "Making 10 turns a tricky sum into an easy 10-plus fact.",
+      L2: "Split the second number into two small parts: one to finish 10, and the leftover part.",
+      L3: "Write it as (first + part to make 10) + [ leftover ].",
+      L4: "Parallel example: 9 + 5 -> split 5 into 1 and 4 -> (9 + 1) + 4 = 10 + 4 = 14."
+    },
+    indCanonical: "13",
+    indInteraction: "numeric_input",
+    indUnit: "marbles",
+    indHints: {
+      L0: "Try bridging through 10 rather than counting one by one.",
+      L1: "Find the partner of the first number that makes 10.",
+      L2: "Take that amount from the second number and see what remains.",
+      L3: "10 + [ remaining part ] gives your total.",
+      L4: "Parallel example: 8 + 4 -> (8 + 2) + 2 = 12."
+    },
+    transferPrompt: "There are 9 pencils in a cup and 7 more on the desk. Use make-10 to find the total number of pencils.",
+    transferAnswer: "16",
+    transferInteraction: "numeric_input",
+    transferUnit: "pencils",
+    transferSolution: "9 + 1 = 10, and 7 \u2212 1 = 6 left, so 10 + 6 = 16.",
+    transferTakeaway: "Filling 10 first keeps larger sums calm and reliable.",
+    retentionPrompt: "What is 8 + 5?",
+    retentionAnswer: "13",
+    retentionInteraction: "numeric_input",
+    retentionSolution: "8 + 2 = 10, plus 3 left = 13."
+  },
+  p2_place_value_1000: {
+    topic: "Numbers to 1000",
+    subtopic: "Place value & zero placeholder",
+    knowledgeComponents: ["Positional weight of hundreds, tens, ones", "Zero holds empty place-value columns"],
+    skills: ["Write 3-digit numbers from words/disks", "Distinguish face value from place value"],
+    observableCompetency: "Represent and interpret 3-digit numbers including zero placeholders.",
+    slpDimensions: ["conceptual_understanding", "representation_skills", "knowledge_retrieval"],
+    difficultyVector: DEFAULT_VEC(2, 1, 2, 2, 1, 1, 1, 2, 1),
+    guidedCanonical: "609",
+    guidedInteraction: "numeric_input",
+    guidedHints: {
+      L0: "Draw three empty slots for Hundreds, Tens, and Ones.",
+      L1: "Every empty column in the middle still needs a placeholder digit.",
+      L2: "Put each stated count directly into its matching column from left to right.",
+      L3: "Format: [ H ][ T ][ O ] \u2014 keep the middle slot filled.",
+      L4: "Parallel example: 4 hundreds, 0 tens, 5 ones is written as 405, not 45."
+    },
+    indCanonical: "700",
+    indInteraction: "numeric_input",
+    indHints: {
+      L0: "Notice which column the digit sits in, counting from the right.",
+      L1: "A digit\u2019s value depends on its place (hundreds, tens, or ones), not only its face.",
+      L2: "Read the leftmost column name in a 3-digit number.",
+      L3: "Value = digit \xD7 [ place value ].",
+      L4: "Parallel example: in 538, the digit 5 stands for 5 hundreds = 500."
+    },
+    transferPrompt: "What number is 40 more than 305?",
+    transferAnswer: "345",
+    transferInteraction: "numeric_input",
+    transferSolution: "305 has 0 tens. Adding 4 tens gives 345.",
+    transferTakeaway: "Adding tens changes only the middle digit when no regrouping occurs.",
+    retentionPrompt: "Write the number for 5 hundreds, 0 tens, and 4 ones.",
+    retentionAnswer: "504",
+    retentionInteraction: "numeric_input",
+    retentionSolution: "5 in hundreds, 0 in tens, 4 in ones gives 504."
+  },
+  p2_fraction_parts: {
+    topic: "Fractions of a Whole",
+    subtopic: "Equal parts & unit fractions",
+    knowledgeComponents: ["Equal-sized parts define valid fractions", "More equal cuts create smaller individual parts"],
+    skills: ["Compare unit fractions visually", "Find remaining fraction of a whole"],
+    observableCompetency: "Compare unit fractions and compute remaining fractions from contextual wholes.",
+    slpDimensions: ["conceptual_understanding", "representation_skills", "problem_interpretation"],
+    difficultyVector: DEFAULT_VEC(1, 1, 2, 2, 1, 2, 2, 2, 1),
+    guidedCanonical: "1/3",
+    guidedInteraction: "single_choice",
+    guidedAllowEquiv: false,
+    guidedHints: {
+      L0: "Imagine two identical waffles of the exact same size.",
+      L1: "Sharing the same whole among more people makes each single piece smaller.",
+      L2: "Compare the denominators carefully when the numerators match.",
+      L3: "Fewer equal slices means a [ larger / smaller ] slice size.",
+      L4: "Parallel example: 1/2 of a strip is wider than 1/4 of the exact same strip."
+    },
+    indCanonical: "3/5",
+    indInteraction: "fraction_input",
+    indAllowEquiv: true,
+    indHints: {
+      L0: "Check whether the prompt asks for the ribbon used or the ribbon left.",
+      L1: "The denominator stays the total equal parts in the whole ribbon.",
+      L2: "Subtract the used pieces from the total pieces to find the numerator.",
+      L3: "Remaining fraction = [ ___ ] / total pieces.",
+      L4: "Parallel example: 1 of 4 equal pieces used leaves 3/4 remaining."
+    },
+    transferPrompt: "A chocolate bar has 8 equal squares. Kai eats 5 squares. What fraction of the chocolate bar is left?",
+    transferAnswer: "3/8",
+    transferInteraction: "fraction_input",
+    transferSolution: "8 \u2212 5 = 3 squares left out of 8, so 3/8.",
+    transferTakeaway: "Always verify the denominator is the total parts in 1 whole.",
+    retentionPrompt: "A pizza has 6 equal slices. You share 2 slices. What fraction of the pizza remains?",
+    retentionAnswer: "4/6",
+    retentionInteraction: "fraction_input",
+    retentionSolution: "6 \u2212 2 = 4 slices left out of 6 (4/6, equivalent to 2/3)."
+  },
+  p3_equiv_fractions: {
+    topic: "Equivalent Fractions",
+    subtopic: "Generating & simplifying equivalent fractions",
+    knowledgeComponents: ["Scaling numerator & denominator by the same factor preserves value", "Simplest form has GCD 1"],
+    skills: ["Generate equivalent fractions", "Simplify fractions using common factors"],
+    observableCompetency: "Produce and recognize equivalent fractions using multiplication or division.",
+    slpDimensions: ["conceptual_understanding", "procedural_fluency", "representation_skills"],
+    difficultyVector: DEFAULT_VEC(2, 1, 2, 2, 2, 2, 1, 2, 2),
+    guidedCanonical: "6/8",
+    guidedInteraction: "single_choice",
+    guidedAllowEquiv: true,
+    guidedHints: {
+      L0: "Notice that adding the same number changes a fraction\u2019s size.",
+      L1: "Equivalent fractions come from multiplying or dividing BOTH top and bottom by the same factor.",
+      L2: "Check whether the top and bottom of each option share the same multiplier.",
+      L3: "Try scaling both numerator and denominator by the same small whole number: (top \xD7 k) / (bottom \xD7 k).",
+      L4: "Parallel example: 1/3 scaled by 2 gives (1\xD72)/(3\xD72) = 2/6, not 3/5."
+    },
+    indCanonical: "2/5",
+    indInteraction: "fraction_input",
+    indAllowEquiv: true,
+    indRequireSimplified: true,
+    indHints: {
+      L0: "Look for a whole number greater than 1 that divides evenly into both parts.",
+      L1: "Divide both numerator and denominator by the exact same factor.",
+      L2: "Test small even divisors first, then verify no common factor remains.",
+      L3: "Simplified = (numerator \xF7 factor) / [ denominator \xF7 factor ].",
+      L4: "Parallel example: 6/8 divided by 2 on top and bottom simplifies to 3/4."
+    },
+    transferPrompt: "Write a fraction equivalent to 2/3 with a denominator of 12.",
+    transferAnswer: "8/12",
+    transferInteraction: "fraction_input",
+    transferSolution: "3 \xD7 4 = 12, so multiply numerator 2 \xD7 4 = 8 to get 8/12.",
+    transferTakeaway: "When the denominator grows by a factor, the numerator grows by the exact same factor.",
+    retentionPrompt: "Express 6/9 in its simplest form.",
+    retentionAnswer: "2/3",
+    retentionInteraction: "fraction_input",
+    retentionSolution: "Divide top and bottom by 3: 6/9 = 2/3."
+  },
+  p3_area_perimeter: {
+    topic: "Area & Perimeter",
+    subtopic: "Rectangles & squares",
+    knowledgeComponents: ["Perimeter is 1D boundary length", "Area is 2D unit-square coverage"],
+    skills: ["Compute perimeter from length and breadth", "Compute area with correct square units"],
+    observableCompetency: "Distinguish and calculate area and perimeter in real-world rectangular contexts.",
+    slpDimensions: ["conceptual_understanding", "problem_interpretation", "representation_skills"],
+    difficultyVector: DEFAULT_VEC(2, 2, 2, 2, 2, 2, 2, 2, 2),
+    guidedCanonical: "26",
+    guidedInteraction: "numeric_input",
+    guidedUnit: "cm",
+    guidedHints: {
+      L0: "Ask yourself: is the question asking for the outside fence or the inside space?",
+      L1: "A rectangle has four sides altogether \u2014 two matching lengths and two matching breadths.",
+      L2: "Add all four outside sides together, or double the sum of length and breadth.",
+      L3: "Perimeter = 2 \xD7 (length + breadth) = [ ___ ] cm.",
+      L4: "Parallel example: a 6 cm by 4 cm card has perimeter 2 \xD7 (6 + 4) = 20 cm."
+    },
+    indCanonical: "36",
+    indInteraction: "numeric_input",
+    indUnit: "cm\xB2",
+    indHints: {
+      L0: 'Notice the word "area" and the square unit cm\xB2.',
+      L1: "Area counts rows of unit squares covering the flat inside surface.",
+      L2: "Multiply the length of one side by the breadth (for a square, side \xD7 side).",
+      L3: "Area = side \xD7 side = [ ___ ] cm\xB2.",
+      L4: "Parallel example: a 5 cm square tile has area 5 \xD7 5 = 25 cm\xB2."
+    },
+    transferPrompt: "A rectangular notice board is 9 m long and 3 m wide. What is its perimeter in metres?",
+    transferAnswer: "24",
+    transferInteraction: "numeric_input",
+    transferUnit: "m",
+    transferSolution: "Perimeter = 9 + 3 + 9 + 3 = 24 m.",
+    transferTakeaway: "Trace all four sides before adding so you do not stop halfway.",
+    retentionPrompt: "A rectangle is 7 cm long and 4 cm wide. What is its area in cm\xB2?",
+    retentionAnswer: "28",
+    retentionInteraction: "numeric_input",
+    retentionUnit: "cm\xB2",
+    retentionSolution: "Area = 7 \xD7 4 = 28 cm\xB2."
+  },
+  p4_unlike_fractions: {
+    topic: "Addition & Subtraction of Unlike Fractions",
+    subtopic: "Related denominators",
+    knowledgeComponents: ["Only like-sized parts can be added/subtracted", "Denominators never add together"],
+    skills: ["Convert to a common denominator", "Combine numerators and simplify"],
+    observableCompetency: "Add and subtract unlike fractions accurately using equivalent fractions.",
+    slpDimensions: ["conceptual_understanding", "procedural_fluency", "strategy_selection", "self_monitoring"],
+    difficultyVector: DEFAULT_VEC(2, 2, 2, 2, 2, 2, 2, 2, 2),
+    guidedCanonical: "3/4",
+    guidedInteraction: "fraction_input",
+    guidedAllowEquiv: true,
+    guidedHints: {
+      L0: "Remember to estimate first: should the answer be larger or smaller than the bigger piece?",
+      L1: "We can only add fractions once both pieces share the exact same denominator.",
+      L2: "Convert the fraction with the smaller denominator into an equivalent fraction matching the larger one.",
+      L3: "Rewrite the sum with matching bottoms: [ ? ] / [ common ] + [ ? ] / [ common ].",
+      L4: "Parallel example: 1/3 + 1/6 -> convert 1/3 to 2/6 -> 2/6 + 1/6 = 3/6 = 1/2."
+    },
+    indCanonical: "1/2",
+    indInteraction: "fraction_input",
+    indAllowEquiv: true,
+    indHints: {
+      L0: "Check the operation sign and make both denominators match before subtracting.",
+      L1: "Scale BOTH the numerator and denominator when converting thirds to sixths.",
+      L2: "Subtract only the numerators while keeping the common denominator.",
+      L3: "Now compute: (5 \u2212 [ scaled numerator ]) / common denominator.",
+      L4: "Parallel example: 7/8 \u2212 1/4 -> 7/8 \u2212 2/8 = 5/8."
+    },
+    transferPrompt: "Tessa drinks 2/5 litre of water in the morning and 3/10 litre in the afternoon. How many litres did she drink altogether?",
+    transferAnswer: "7/10",
+    transferInteraction: "fraction_input",
+    transferUnit: "L",
+    transferSolution: "2/5 = 4/10, and 4/10 + 3/10 = 7/10 litre.",
+    transferTakeaway: "Benchmarking against 1/2 helps catch denominator-adding errors fast.",
+    retentionPrompt: "What is 1/2 + 3/8?",
+    retentionAnswer: "7/8",
+    retentionInteraction: "fraction_input",
+    retentionSolution: "1/2 = 4/8, and 4/8 + 3/8 = 7/8."
+  },
+  p4_angles_turns: {
+    topic: "Angles & Turns",
+    subtopic: "Acute, right, obtuse & compass turns",
+    knowledgeComponents: ["Right angle equals 90\xB0 quarter-turn", "Straight angle equals 180\xB0 half-turn"],
+    skills: ["Classify angles against 90\xB0 and 180\xB0 benchmarks", "Convert compass turns to degrees"],
+    observableCompetency: "Identify angle types and determine degree measures of quarter- and half-turns.",
+    slpDimensions: ["conceptual_understanding", "representation_skills", "logical_reasoning"],
+    difficultyVector: DEFAULT_VEC(2, 1, 2, 2, 2, 2, 1, 2, 2),
+    guidedCanonical: "Obtuse",
+    guidedInteraction: "single_choice",
+    guidedHints: {
+      L0: "Benchmark the given angle against a square corner.",
+      L1: "Acute angles are sharper than a right angle; obtuse angles are wider than a right angle but less than a straight line.",
+      L2: "Compare whether the angle sits below 90\xB0 or between 90\xB0 and 180\xB0.",
+      L3: "Since 90\xB0 < angle < 180\xB0, select the matching category.",
+      L4: "Parallel example: 60\xB0 is acute; 150\xB0 is obtuse because it sits between 90\xB0 and 180\xB0."
+    },
+    indCanonical: "180",
+    indInteraction: "numeric_input",
+    indUnit: "\xB0",
+    indHints: {
+      L0: "Trace the compass directions clockwise starting from North.",
+      L1: "Each quarter-turn (e.g., North to East) equals one right angle.",
+      L2: "Count how many quarter-turns lie between North and South.",
+      L3: "Multiply the number of quarter-turns by 90\xB0.",
+      L4: "Parallel example: East to West is 2 quarter-turns = 180\xB0."
+    },
+    transferPrompt: "You are facing East and turn 1 right angle clockwise. How many degrees is that turn?",
+    transferAnswer: "90",
+    transferInteraction: "numeric_input",
+    transferUnit: "\xB0",
+    transferSolution: "1 right angle = 90\xB0 (you end up facing South).",
+    transferTakeaway: "Visualizing a clock face or compass rose anchors angle size reliably.",
+    retentionPrompt: "How many degrees are in 2 right angles?",
+    retentionAnswer: "180",
+    retentionInteraction: "numeric_input",
+    retentionUnit: "\xB0",
+    retentionSolution: "2 \xD7 90\xB0 = 180\xB0."
+  },
+  p5s_bar_model_fractions: {
+    topic: "Fraction Word Problems",
+    subtopic: "Remainder bar model (unit method)",
+    knowledgeComponents: ["Bar units correspond strictly to named quantities", "Remaining fraction equals 1 \u2212 used fraction"],
+    skills: ["Draw part\u2013whole bar model", "Compute 1 unit value then scale to whole"],
+    observableCompetency: "Solve multi-step fraction remainder problems using the unit method.",
+    slpDimensions: ["problem_interpretation", "representation_skills", "multi_step_problem_solving", "strategy_selection"],
+    difficultyVector: DEFAULT_VEC(3, 3, 2, 3, 2, 3, 3, 2, 3),
+    guidedCanonical: "56",
+    guidedInteraction: "numeric_input",
+    guidedUnit: "SGD",
+    guidedHints: {
+      L0: 'Circle which words match the given dollar amount: "used" or "left"?',
+      L1: "Only divide a known dollar amount by the exact number of equal units it represents.",
+      L2: "Find the unshaded (remaining) units first by subtracting shaded units from the total units.",
+      L3: "Remaining units = [ ___ ]. Find 1 unit = amount left \xF7 remaining units, then scale to all units.",
+      L4: "Parallel example: spent 2/5 and had $18 left -> 3 remaining units = $18 -> 1 unit = $6 -> 5 units = $30."
+    },
+    indCanonical: "750",
+    indInteraction: "numeric_input",
+    indUnit: "ml",
+    indHints: {
+      L0: "Match the remaining millilitres to the unshaded boxes of the bar model.",
+      L1: "The denominator shows total units; subtract the poured-out numerator to find remaining units.",
+      L2: "Divide the remaining amount by the remaining units to find 1 unit.",
+      L3: "Total volume = total units \xD7 [ value of 1 unit ].",
+      L4: "Parallel example: poured 1/4, 300 ml left -> 3 units = 300 ml -> 1 unit = 100 ml -> 4 units = 400 ml."
+    },
+    transferPrompt: "Siti read 1/4 of a storybook and had 90 pages left to read. How many pages are in the whole book?",
+    transferAnswer: "120",
+    transferInteraction: "numeric_input",
+    transferUnit: "pages",
+    transferSolution: "3 remaining units = 90 pages -> 1 unit = 30 pages -> 4 units = 120 pages.",
+    transferTakeaway: "Label both shaded and unshaded brackets before dividing.",
+    retentionPrompt: "After spending 1/3 of his money, Amir had $24 left. How much did he have at first?",
+    retentionAnswer: "36",
+    retentionInteraction: "numeric_input",
+    retentionUnit: "SGD",
+    retentionSolution: "2 units = $24 -> 1 unit = $12 -> 3 units = $36."
+  },
+  p5s_ratio_basics: {
+    topic: "Ratio",
+    subtopic: "Order, unit scaling & simplification",
+    knowledgeComponents: ["Ratio order binds strictly to named groups", "Simplest ratio shares GCD 1"],
+    skills: ["Match known count to correct ratio term", "Simplify ratios completely"],
+    observableCompetency: "Solve proportional ratio problems and simplify ratios to lowest terms.",
+    slpDimensions: ["problem_interpretation", "procedural_fluency", "strategy_selection", "logical_reasoning"],
+    difficultyVector: DEFAULT_VEC(3, 2, 2, 2, 2, 3, 2, 2, 2),
+    guidedCanonical: "12",
+    guidedInteraction: "numeric_input",
+    guidedHints: {
+      L0: "Write the first letter of each group directly above its ratio number.",
+      L1: "Make sure the given count aligns with the correct side of the ratio.",
+      L2: "Find the value of 1 ratio unit using the group whose count you know.",
+      L3: "Then multiply 1 unit by the target group\u2019s unit count: [ ___ ] units \xD7 [ 1 unit ].",
+      L4: "Parallel example: dogs : cats = 2 : 5, with 15 cats -> 5 units = 15 -> 1 unit = 3 -> 2 units = 6 dogs."
+    },
+    indCanonical: "2:3",
+    indInteraction: "numeric_input",
+    indRequireSimplified: true,
+    indHints: {
+      L0: "Check if both numbers in the ratio can be divided evenly by a common factor.",
+      L1: "A ratio in simplest form has no shared factor greater than 1.",
+      L2: "Try dividing by the largest common factor rather than stopping after dividing by 2.",
+      L3: "Keep the original order: smaller : larger in lowest terms.",
+      L4: "Parallel example: 10 : 15 divided by 5 simplifies to 2 : 3."
+    },
+    transferPrompt: "The ratio of red beads to blue beads is 3 : 5. If there are 18 red beads, how many blue beads are there?",
+    transferAnswer: "30",
+    transferInteraction: "numeric_input",
+    transferUnit: "beads",
+    transferSolution: "3 units = 18 -> 1 unit = 6 -> 5 units = 30 blue beads.",
+    transferTakeaway: "Always label words above ratio numbers to prevent swapping.",
+    retentionPrompt: "Simplify 8 : 12 to its simplest form.",
+    retentionAnswer: "2:3",
+    retentionInteraction: "numeric_input",
+    retentionSolution: "Divide both terms by 4 to get 2 : 3."
+  },
+  p5s_percentage_qty: {
+    topic: "Percentage",
+    subtopic: "Benchmark percentages of a quantity",
+    knowledgeComponents: ["Per cent means out of every 100", "100% represents the whole quantity"],
+    skills: ["Convert benchmark % to fractions", "Calculate % of whole quantities"],
+    observableCompetency: "Find percentage parts of everyday Singapore dollar and quantity wholes.",
+    slpDimensions: ["conceptual_understanding", "procedural_fluency", "strategy_selection"],
+    difficultyVector: DEFAULT_VEC(3, 2, 2, 3, 2, 2, 2, 2, 2),
+    guidedCanonical: "30",
+    guidedInteraction: "numeric_input",
+    guidedHints: {
+      L0: "Does the percent equal a fixed number, or a fraction of the whole?",
+      L1: "Express the percentage as a fraction out of 100, then simplify it.",
+      L2: "Use that clean unit fraction to divide the whole quantity evenly.",
+      L3: "Result = whole \xF7 [ fraction denominator ].",
+      L4: "Parallel example: 50% of 80 = 1/2 \xD7 80 = 40."
+    },
+    indCanonical: "30",
+    indInteraction: "numeric_input",
+    indUnit: "beads",
+    indHints: {
+      L0: "Ask: how many groups of 100 are in the total box?",
+      L1: "Find 10% first by dividing by 10, then find 5% as half of 10%.",
+      L2: "Combine 10% and 5% to match the target percentage.",
+      L3: "Total = (10% value) + (half of 10% value).",
+      L4: "Parallel example: 15% of 100 = 10 + 5 = 15."
+    },
+    transferPrompt: "What is 10% of $240?",
+    transferAnswer: "24",
+    transferInteraction: "numeric_input",
+    transferUnit: "SGD",
+    transferSolution: "240 \xF7 10 = $24.",
+    transferTakeaway: "Benchmark 10%, 25%, and 50% make percentages quick and transparent.",
+    retentionPrompt: "What is 50% of 90?",
+    retentionAnswer: "45",
+    retentionInteraction: "numeric_input",
+    retentionSolution: "50% is half: 90 \xF7 2 = 45."
+  },
+  p5f_equiv_frac_ops: {
+    topic: "Fractions (Foundation)",
+    subtopic: "Friendly denominators with visuals",
+    knowledgeComponents: ["Match smaller denominator to larger denominator", "Scale top and bottom equally"],
+    skills: ["Add and subtract halves, quarters, fifths, eighths, tenths"],
+    observableCompetency: "Add and subtract familiar fractions calmly using strip models.",
+    slpDimensions: ["conceptual_understanding", "procedural_fluency", "representation_skills"],
+    difficultyVector: DEFAULT_VEC(2, 2, 1, 2, 1, 2, 1, 3, 1),
+    guidedCanonical: "2/5",
+    guidedInteraction: "single_choice",
+    guidedAllowEquiv: true,
+    guidedHints: {
+      L0: "Look at the denominators first \u2014 are the slices the same size yet?",
+      L1: "Turn the smaller denominator into tenths so both fraction strips align.",
+      L2: "Remember to scale the top number by the same factor as the bottom.",
+      L3: "Now combine the matching tenths and check if it simplifies.",
+      L4: "Parallel example: 1/2 + 1/4 = 2/4 + 1/4 = 3/4."
+    },
+    indCanonical: "5/8",
+    indInteraction: "fraction_input",
+    indAllowEquiv: true,
+    indHints: {
+      L0: "Convert quarters to eighths before subtracting.",
+      L1: "Multiply both numerator and denominator of the first fraction by 2.",
+      L2: "Subtract the numerators and keep the shared denominator.",
+      L3: "Result = (scaled numerator \u2212 1) / common denominator.",
+      L4: "Parallel example: 1/2 \u2212 1/8 = 4/8 \u2212 1/8 = 3/8."
+    },
+    transferPrompt: "What is 1/2 + 1/8?",
+    transferAnswer: "5/8",
+    transferInteraction: "fraction_input",
+    transferSolution: "1/2 = 4/8; 4/8 + 1/8 = 5/8.",
+    transferTakeaway: "Step one is always making the bottom numbers match.",
+    retentionPrompt: "What is 1/4 + 1/8?",
+    retentionAnswer: "3/8",
+    retentionInteraction: "fraction_input",
+    retentionSolution: "1/4 = 2/8; 2/8 + 1/8 = 3/8."
+  },
+  p5f_perimeter_area_simple: {
+    topic: "Area & Perimeter (Foundation)",
+    subtopic: "Distinguishing border from surface",
+    knowledgeComponents: ["Border length uses addition (perimeter)", "Surface coverage uses multiplication (area)"],
+    skills: ["Select perimeter vs area formula", "Verify correct units"],
+    observableCompetency: "Tell perimeter apart from area and compute rectangle perimeter cleanly.",
+    slpDimensions: ["conceptual_understanding", "problem_interpretation", "strategy_selection"],
+    difficultyVector: DEFAULT_VEC(2, 1, 1, 2, 1, 2, 1, 3, 1),
+    guidedCanonical: "90 \xD7 50",
+    guidedInteraction: "single_choice",
+    guidedHints: {
+      L0: "Read the capitalised word in the question carefully.",
+      L1: "Surface covered inside a flat rectangle is area, while edging around the border is perimeter.",
+      L2: "Choose the operation that counts rows of unit squares.",
+      L3: "Look for the multiplication expression pairing length and breadth.",
+      L4: "Parallel example: a 40 cm by 20 cm mat has area 40 \xD7 20."
+    },
+    indCanonical: "22",
+    indInteraction: "numeric_input",
+    indUnit: "m",
+    indHints: {
+      L0: "Walk all the way around all four edges of the rectangle.",
+      L1: "Opposite sides of a rectangle have the exact same length.",
+      L2: "Add length + breadth + length + breadth.",
+      L3: "Perimeter = 2 \xD7 (length + breadth) = [ ___ ] m.",
+      L4: "Parallel example: 6 m by 4 m rectangle has perimeter 6 + 4 + 6 + 4 = 20 m."
+    },
+    transferPrompt: "A square mat has sides of 5 m. What is its perimeter in metres?",
+    transferAnswer: "20",
+    transferInteraction: "numeric_input",
+    transferUnit: "m",
+    transferSolution: "5 + 5 + 5 + 5 = 20 m.",
+    transferTakeaway: "Count all four sides before writing your perimeter.",
+    retentionPrompt: "A rectangle is 6 cm long and 2 cm wide. What is its perimeter in cm?",
+    retentionAnswer: "16",
+    retentionInteraction: "numeric_input",
+    retentionUnit: "cm",
+    retentionSolution: "6 + 2 + 6 + 2 = 16 cm."
+  },
+  p6s_algebra_intro: {
+    topic: "Algebra",
+    subtopic: "Linear expressions & balance equations",
+    knowledgeComponents: ["Letters represent unknown numbers", "Inverse operations keep balance scales level"],
+    skills: ["Solve two-step linear equations", "Form algebraic expressions from words"],
+    observableCompetency: "Translate word phrases into expressions and solve balanced equations.",
+    slpDimensions: ["conceptual_understanding", "procedural_fluency", "logical_reasoning", "self_monitoring"],
+    difficultyVector: DEFAULT_VEC(3, 2, 4, 3, 2, 3, 2, 2, 3),
+    guidedCanonical: "5",
+    guidedInteraction: "numeric_input",
+    guidedHints: {
+      L0: "Imagine both sides of the equals sign sitting on a level balance scale.",
+      L1: "Use the opposite (inverse) operation to undo extra weights added to the unknown.",
+      L2: "Subtract the constant from both sides first, then share evenly among the unknown boxes.",
+      L3: "Step 1: 3m = 19 \u2212 4. Step 2: divide that result by 3.",
+      L4: "Parallel example: 2y + 3 = 11 -> 2y = 8 -> y = 4."
+    },
+    indCanonical: "2k + 4",
+    indInteraction: "single_choice",
+    indHints: {
+      L0: 'Break the sentence into two phrases: "twice her stickers" and "4 more than".',
+      L1: '"Twice" means multiplying the unknown by 2.',
+      L2: "Combine the multiplied term with the extra amount added after.",
+      L3: "Expression structure: (2 \xD7 unknown) + extra.",
+      L4: "Parallel example: 3 more than twice x is written 2x + 3."
+    },
+    transferPrompt: "Solve for x: 2x + 5 = 17. Enter the value of x.",
+    transferAnswer: "6",
+    transferInteraction: "numeric_input",
+    transferSolution: "2x = 17 \u2212 5 = 12 -> x = 12 \xF7 2 = 6.",
+    transferTakeaway: "Substitute your answer back into the original equation to verify.",
+    retentionPrompt: "If 4n = 28, what is n?",
+    retentionAnswer: "7",
+    retentionInteraction: "numeric_input",
+    retentionSolution: "28 \xF7 4 = 7."
+  },
+  p6s_frp_connect: {
+    topic: "Fractions, Ratio & Percentage",
+    subtopic: "Cross-representation conversion",
+    knowledgeComponents: ["Part-to-part ratio differs from part-to-whole percentage", "100% equals total ratio parts"],
+    skills: ["Convert ratio to percentage", "Convert percentage complement to simplified ratio"],
+    observableCompetency: "Switch accurately between ratio, fraction, and percentage forms.",
+    slpDimensions: ["representation_skills", "transfer_of_learning", "multi_step_problem_solving", "strategy_selection"],
+    difficultyVector: DEFAULT_VEC(3, 3, 3, 4, 2, 3, 3, 2, 3),
+    guidedCanonical: "60%",
+    guidedInteraction: "single_choice",
+    guidedHints: {
+      L0: "Read whether the question compares part-to-part or part-to-all animals.",
+      L1: "Percentage compares one part against the TOTAL number of parts.",
+      L2: "Add the two ratio terms together first to find total parts.",
+      L3: "Write cats as a fraction over total parts, then convert to out of 100.",
+      L4: "Parallel example: ratio 1 : 4 -> 5 total parts -> 1/5 = 20%."
+    },
+    indCanonical: "3:2",
+    indInteraction: "single_choice",
+    indRequireSimplified: true,
+    indHints: {
+      L0: "Find the missing non-fiction percentage before writing the ratio.",
+      L1: "Both groups together always sum to 100%.",
+      L2: "Write fiction first and non-fiction second, matching the question order.",
+      L3: "Simplify both percentage numbers by their largest common factor.",
+      L4: "Parallel example: 70% vs 30% simplifies to 7 : 3."
+    },
+    transferPrompt: "In a jar, 25% of marbles are white and the rest are black. What is the simplified ratio of white to black marbles? (format a:b)",
+    transferAnswer: "1:3",
+    transferInteraction: "numeric_input",
+    transferSolution: "25% : 75% simplifies by 25 to 1 : 3.",
+    transferTakeaway: "Find the complement out of 100% first, then match ratio order.",
+    retentionPrompt: "Ratio of tea to coffee orders is 2 : 3. What percentage are tea orders? (include % or number)",
+    retentionAnswer: "40%",
+    retentionInteraction: "numeric_input",
+    retentionSolution: "2 out of 5 total parts = 2/5 = 40%."
+  },
+  p6f_percent_discount: {
+    topic: "Percentage (Foundation)",
+    subtopic: "Discounts & final sale prices",
+    knowledgeComponents: ["Original price equals 100%", "Sale price equals original minus discount"],
+    skills: ["Find 10% and 20% discounts mentally", "Distinguish discount saved from final price paid"],
+    observableCompetency: "Compute final sale prices after simple percentage discounts.",
+    slpDimensions: ["problem_interpretation", "procedural_fluency", "multi_step_problem_solving"],
+    difficultyVector: DEFAULT_VEC(2, 2, 2, 2, 1, 2, 2, 3, 2),
+    guidedCanonical: "24",
+    guidedInteraction: "numeric_input",
+    guidedUnit: "SGD",
+    guidedHints: {
+      L0: "Notice whether the question asks how much you SAVE or how much you PAY.",
+      L1: "Find 10% first by dividing the original price by 10.",
+      L2: "Double that 10% amount to find the 20% discount, then take it away from the original price.",
+      L3: "Final price = original price \u2212 [ discount amount ].",
+      L4: "Parallel example: $40 with 10% off -> $4 discount -> pay $40 \u2212 $4 = $36."
+    },
+    indCanonical: "10",
+    indInteraction: "numeric_input",
+    indUnit: "SGD",
+    indHints: {
+      L0: "Remember what fraction equals 50%.",
+      L1: "A discount always lowers the price paid.",
+      L2: "Take half of the original price.",
+      L3: "Sale price = original \xF7 2.",
+      L4: "Parallel example: $16 at 50% off is $8."
+    },
+    transferPrompt: "A bag costs $50. There is a 10% discount. How much do you pay after the discount?",
+    transferAnswer: "45",
+    transferInteraction: "numeric_input",
+    transferUnit: "SGD",
+    transferSolution: "10% of $50 = $5 -> Pay $50 \u2212 $5 = $45.",
+    transferTakeaway: "Write two neat lines: Discount saved, then Price paid.",
+    retentionPrompt: "A shirt costs $40 with 25% off. How much is the final price?",
+    retentionAnswer: "30",
+    retentionInteraction: "numeric_input",
+    retentionUnit: "SGD",
+    retentionSolution: "25% of $40 = $10 off -> $40 \u2212 $10 = $30."
+  }
+};
 
 // server/data/syllabusLessons2025.ts
 var EXISTING_OBJECTIVE_PROVENANCE = {
@@ -15585,6 +15019,9 @@ var BATCH_P6_LESSONS = [
   })
 ];
 
+// src/data/generatedP6Objectives.ts
+var P6_GENERATED_OBJECTIVES = JSON.parse('[{"id":"p6s_bank_p6_algebra_simplify","code":"P6S-QB-P6-ALGEBRA-SIMPLIFY","title":"Simplifying and evaluating simple linear expressions","level":"P6","pathway":"Standard","strand":"Algebra","estimatedMinutes":15,"prerequisites":[],"summary":"Collect like terms in simple expressions \u2022 Substitute values into expressions \u2022 Evaluate expressions accurately","conceptSteps":["Collect like terms in simple expressions","Substitute values into expressions","Evaluate expressions accurately"],"visual":{"type":"algebra_balance","caption":"Explore Simplifying and evaluating simple linear expressions with this visual model before trying the questions.","defaultA":3,"defaultB":2,"defaultC":11,"labelA":"Expression side","labelB":"Value side","unit":"balance"},"workedExample":{"problem":"Simplify 3x + 2x \u2212 4.","steps":[{"title":"Collect like terms","expression":"3x + 2x = 5x","explanation":"The terms both contain x, so add their coefficients."},{"title":"Keep the constant term","expression":"5x \u2212 4","explanation":"The constant \u22124 is not an x-term, so it stays separate."}],"finalAnswer":"5x \u2212 4"},"guidedItems":[],"independentItems":[],"parentHomeActivity":{"title":"Explore Simplifying and evaluating simple linear expressions at home","setting":"Everyday quantities","steps":"Find an everyday example related to Simplifying and evaluating simple linear expressions. Explain the quantities, the relationship between them and how you would check the result."},"commonMisconceptions":[{"code":"collect_like_terms","title":"collect like terms","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"separate_constant_term","title":"separate constant term","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"substitution","title":"substitution","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"coefficient_identification","title":"coefficient identification","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"multiply_instead_of_add_coefficients","title":"multiply instead of add coefficients","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"multiplication_as_repeated_addition","title":"multiplication as repeated addition","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"subtract_like_terms","title":"subtract like terms","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"substitution_after_simplification","title":"substitution after simplification","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"verify_substitution","title":"verify substitution","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"reason_about_like_terms","title":"reason about like terms","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"context_to_expression","title":"context to expression","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"combine_contextual_groups","title":"combine contextual groups","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."}],"initialReviewStatus":"approved_published","version":"1.0","sourceId":"src_moe_math_2021_oct2025","sourceMappingNote":"Original AI-generated practice mapped to the October 2025 Singapore MOE Primary Mathematics Syllabus; publication is gated by deterministic curriculum, evaluator, duplicate and hint-safety checks.","moeStrand":"Number and Algebra","moeSubStrand":"Algebra","officialTopicId":"moe25_p6s_alg_1","officialSyllabusRef":"P6 Standard Algebra 1.3\u20131.4, p.43","officialPdfPage":43,"contentOrigin":"official_syllabus_mapped","scopeNote":"Original AI-generated practice for Simplifying and evaluating simple linear expressions; mapped to P6 Standard Algebra 1.3\u20131.4, p.43. Not represented as MOE-authored questions.","topic":"Algebra","subtopic":"Simplifying and evaluating simple linear expressions","knowledgeComponents":["Collect like terms in simple expressions","Substitute values into expressions","Evaluate expressions accurately"],"skills":["Collect like terms in simple expressions","Substitute values into expressions","Evaluate expressions accurately"],"observableCompetency":"Collect like terms in simple expressions; Substitute values into expressions; Evaluate expressions accurately","slpDimensions":["conceptual_understanding","procedural_fluency","logical_reasoning","self_monitoring"],"difficultyVector":{"numberComplexity":1,"steps":1,"abstraction":1,"representation":3,"contextFamiliarity":1,"reasoningDemand":1,"languageLoad":2,"scaffolding":4,"transferDemand":1},"authorId":"ai_generated_question_bank","completenessFlags":{"hasConceptSteps":true,"hasWorkedExampleSteps":true,"hasVisual":true,"hasMisconceptions":true,"hasGuidedItems":true,"hasIndependentItems":true,"hasTransferItem":true,"hasRetentionItem":true,"hasL0ToL4Hints":true,"hasEvaluatorConfigured":true}},{"id":"p6s_bank_p6_algebra_unknown","code":"P6S-QB-P6-ALGEBRA-UNKNOWN","title":"Using letters to represent unknown numbers","level":"P6","pathway":"Standard","strand":"Algebra","estimatedMinutes":15,"prerequisites":[],"summary":"Translate simple statements into expressions \u2022 Interpret a letter as a variable or unknown \u2022 Distinguish expression from equation","conceptSteps":["Translate simple statements into expressions","Interpret a letter as a variable or unknown","Distinguish expression from equation"],"visual":{"type":"algebra_balance","caption":"Explore Using letters to represent unknown numbers with this visual model before trying the questions.","defaultA":3,"defaultB":2,"defaultC":11,"labelA":"Expression side","labelB":"Value side","unit":"balance"},"workedExample":{"problem":"Find x if x + 7 = 19.","steps":[{"title":"Undo the addition","expression":"x + 7 \u2212 7 = 19 \u2212 7","explanation":"Subtract 7 from both sides to keep the equation balanced."},{"title":"Simplify","expression":"x = 12","explanation":"The unknown is isolated."}],"finalAnswer":"x = 12"},"guidedItems":[],"independentItems":[],"parentHomeActivity":{"title":"Explore Using letters to represent unknown numbers at home","setting":"Everyday quantities","steps":"Find an everyday example related to Using letters to represent unknown numbers. Explain the quantities, the relationship between them and how you would check the result."},"commonMisconceptions":[{"code":"letter_as_unknown","title":"letter as unknown","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"translate_words","title":"translate words","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"interpret_expression","title":"interpret expression","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"equation_recognition","title":"equation recognition","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"multiplication_notation","title":"multiplication notation","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"independent_translation","title":"independent translation","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"coefficient_interpretation","title":"coefficient interpretation","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"form_equation","title":"form equation","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"classify_expression","title":"classify expression","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"division_notation_error","title":"division notation error","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"equal_groups_context","title":"equal groups context","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"change_context","title":"change context","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."}],"initialReviewStatus":"approved_published","version":"1.0","sourceId":"src_moe_math_2021_oct2025","sourceMappingNote":"Original AI-generated practice mapped to the October 2025 Singapore MOE Primary Mathematics Syllabus; publication is gated by deterministic curriculum, evaluator, duplicate and hint-safety checks.","moeStrand":"Number and Algebra","moeSubStrand":"Algebra","officialTopicId":"moe25_p6s_alg_1","officialSyllabusRef":"P6 Standard Algebra 1.1\u20131.2, p.43","officialPdfPage":43,"contentOrigin":"official_syllabus_mapped","scopeNote":"Original AI-generated practice for Using letters to represent unknown numbers; mapped to P6 Standard Algebra 1.1\u20131.2, p.43. Not represented as MOE-authored questions.","topic":"Algebra","subtopic":"Using letters to represent unknown numbers","knowledgeComponents":["Translate simple statements into expressions","Interpret a letter as a variable or unknown","Distinguish expression from equation"],"skills":["Translate simple statements into expressions","Interpret a letter as a variable or unknown","Distinguish expression from equation"],"observableCompetency":"Translate simple statements into expressions; Interpret a letter as a variable or unknown; Distinguish expression from equation","slpDimensions":["conceptual_understanding","procedural_fluency","logical_reasoning","self_monitoring"],"difficultyVector":{"numberComplexity":1,"steps":1,"abstraction":1,"representation":3,"contextFamiliarity":1,"reasoningDemand":1,"languageLoad":2,"scaffolding":4,"transferDemand":1},"authorId":"ai_generated_question_bank","completenessFlags":{"hasConceptSteps":true,"hasWorkedExampleSteps":true,"hasVisual":true,"hasMisconceptions":true,"hasGuidedItems":true,"hasIndependentItems":true,"hasTransferItem":true,"hasRetentionItem":true,"hasL0ToL4Hints":true,"hasEvaluatorConfigured":true}},{"id":"p6s_bank_p6_percentage_change","code":"P6S-QB-P6-PERCENTAGE-CHANGE","title":"Percentage increase and decrease","level":"P6","pathway":"Standard","strand":"Ratio & Percentage","estimatedMinutes":15,"prerequisites":[],"summary":"Find percentage increase and decrease \u2022 Distinguish percentage points from percentage change \u2022 Interpret changes in real contexts","conceptSteps":["Find percentage increase and decrease","Distinguish percentage points from percentage change","Interpret changes in real contexts"],"visual":{"type":"percent_grid","caption":"Explore Percentage increase and decrease with this visual model before trying the questions.","defaultA":25,"defaultB":100,"labelA":"Part","labelB":"Whole","unit":"percent","defaultC":100},"workedExample":{"problem":"A quantity increases from 80 to 100. Find the percentage increase.","steps":[{"title":"Find the increase","expression":"100 \u2212 80 = 20","explanation":"Subtract the original amount from the new amount."},{"title":"Compare with the original amount","expression":"(20 \xF7 80) \xD7 100 = 25%","explanation":"The original amount is the reference whole."}],"finalAnswer":"25% increase"},"guidedItems":[],"independentItems":[],"parentHomeActivity":{"title":"Explore Percentage increase and decrease at home","setting":"Everyday quantities","steps":"Find an everyday example related to Percentage increase and decrease. Explain the quantities, the relationship between them and how you would check the result."},"commonMisconceptions":[{"code":"find_increase_amount","title":"find increase amount","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"calculate_percentage_increase","title":"calculate percentage increase","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"find_decrease_amount","title":"find decrease amount","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"calculate_percentage_decrease","title":"calculate percentage decrease","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"percentage_change_reference_whole_error","title":"percentage change reference whole error","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."}],"initialReviewStatus":"approved_published","version":"1.0","sourceId":"src_moe_math_2021_oct2025","sourceMappingNote":"Original AI-generated practice mapped to the October 2025 Singapore MOE Primary Mathematics Syllabus; publication is gated by deterministic curriculum, evaluator, duplicate and hint-safety checks.","moeStrand":"Number and Algebra","moeSubStrand":"Percentage","officialTopicId":"moe25_p6s_pct_1","officialSyllabusRef":"P6 Standard Percentage 1.2, p.43","officialPdfPage":43,"contentOrigin":"official_syllabus_mapped","scopeNote":"Original AI-generated practice for Percentage increase and decrease; mapped to P6 Standard Percentage 1.2, p.43. Not represented as MOE-authored questions.","topic":"Percentage","subtopic":"Percentage increase and decrease","knowledgeComponents":["Find percentage increase and decrease","Distinguish percentage points from percentage change","Interpret changes in real contexts"],"skills":["Find percentage increase and decrease","Distinguish percentage points from percentage change","Interpret changes in real contexts"],"observableCompetency":"Find percentage increase and decrease; Distinguish percentage points from percentage change; Interpret changes in real contexts","slpDimensions":["representation_skills","transfer_of_learning","multi_step_problem_solving","strategy_selection"],"difficultyVector":{"numberComplexity":1,"steps":1,"abstraction":1,"representation":2,"contextFamiliarity":1,"reasoningDemand":2,"languageLoad":1,"scaffolding":4,"transferDemand":1},"authorId":"ai_generated_question_bank","completenessFlags":{"hasConceptSteps":true,"hasWorkedExampleSteps":true,"hasVisual":true,"hasMisconceptions":true,"hasGuidedItems":true,"hasIndependentItems":true,"hasTransferItem":true,"hasRetentionItem":true,"hasL0ToL4Hints":true,"hasEvaluatorConfigured":true}},{"id":"p6s_bank_p6_percentage_reverse","code":"P6S-QB-P6-PERCENTAGE-REVERSE","title":"Finding the whole from a part and percentage","level":"P6","pathway":"Standard","strand":"Ratio & Percentage","estimatedMinutes":15,"prerequisites":[],"summary":"Use part \xF7 percentage to find the whole \u2022 Represent reverse percentage relationships \u2022 Solve multi-step part-whole problems","conceptSteps":["Use part \xF7 percentage to find the whole","Represent reverse percentage relationships","Solve multi-step part-whole problems"],"visual":{"type":"percent_grid","caption":"Explore Finding the whole from a part and percentage with this visual model before trying the questions.","defaultA":25,"defaultB":100,"labelA":"Part","labelB":"Whole","unit":"percent","defaultC":100},"workedExample":{"problem":"30 is 25% of a quantity. Find the whole quantity.","steps":[{"title":"Write the percentage as a fraction","expression":"25% = 0.25","explanation":"Convert the percentage to a decimal multiplier."},{"title":"Find the whole","expression":"30 \xF7 0.25 = 120","explanation":"Divide the known part by the percentage multiplier."}],"finalAnswer":"120"},"guidedItems":[],"independentItems":[],"parentHomeActivity":{"title":"Explore Finding the whole from a part and percentage at home","setting":"Everyday quantities","steps":"Find an everyday example related to Finding the whole from a part and percentage. Explain the quantities, the relationship between them and how you would check the result."},"commonMisconceptions":[{"code":"find_whole_from_part_and_percentage","title":"find whole from part and percentage","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"reverse_percentage_word_problem","title":"reverse percentage word problem","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"select_reverse_percentage_method","title":"select reverse percentage method","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"reverse_percentage_context_transfer","title":"reverse percentage context transfer","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"reverse_percentage_operation_error","title":"reverse percentage operation error","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."}],"initialReviewStatus":"approved_published","version":"1.0","sourceId":"src_moe_math_2021_oct2025","sourceMappingNote":"Original AI-generated practice mapped to the October 2025 Singapore MOE Primary Mathematics Syllabus; publication is gated by deterministic curriculum, evaluator, duplicate and hint-safety checks.","moeStrand":"Number and Algebra","moeSubStrand":"Percentage","officialTopicId":"moe25_p6s_pct_1","officialSyllabusRef":"P6 Standard Percentage 1.1, p.43","officialPdfPage":43,"contentOrigin":"official_syllabus_mapped","scopeNote":"Original AI-generated practice for Finding the whole from a part and percentage; mapped to P6 Standard Percentage 1.1, p.43. Not represented as MOE-authored questions.","topic":"Percentage","subtopic":"Finding the whole from a part and percentage","knowledgeComponents":["Use part \xF7 percentage to find the whole","Represent reverse percentage relationships","Solve multi-step part-whole problems"],"skills":["Use part \xF7 percentage to find the whole","Represent reverse percentage relationships","Solve multi-step part-whole problems"],"observableCompetency":"Use part \xF7 percentage to find the whole; Represent reverse percentage relationships; Solve multi-step part-whole problems","slpDimensions":["representation_skills","transfer_of_learning","multi_step_problem_solving","strategy_selection"],"difficultyVector":{"numberComplexity":1,"steps":1,"abstraction":1,"representation":3,"contextFamiliarity":1,"reasoningDemand":1,"languageLoad":1,"scaffolding":4,"transferDemand":1},"authorId":"ai_generated_question_bank","completenessFlags":{"hasConceptSteps":true,"hasWorkedExampleSteps":true,"hasVisual":true,"hasMisconceptions":true,"hasGuidedItems":true,"hasIndependentItems":true,"hasTransferItem":true,"hasRetentionItem":true,"hasL0ToL4Hints":true,"hasEvaluatorConfigured":true}},{"id":"p6s_bank_p6_ratio_basics","code":"P6S-QB-P6-RATIO-BASICS","title":"Ratio notation, interpretation and equivalent ratios","level":"P6","pathway":"Standard","strand":"Ratio & Percentage","estimatedMinutes":15,"prerequisites":[],"summary":"Interpret a:b and a:b:c \u2022 Generate equivalent ratios \u2022 Simplify ratios to lowest terms","conceptSteps":["Interpret a:b and a:b:c","Generate equivalent ratios","Simplify ratios to lowest terms"],"visual":{"type":"ratio_scaler","caption":"Explore Ratio notation, interpretation and equivalent ratios with this visual model before trying the questions.","defaultA":2,"defaultB":3,"labelA":"First part","labelB":"Second part","unit":"parts","defaultC":5},"workedExample":{"problem":"The ratio of red counters to blue counters is 2:3. What fraction of all counters are red?","steps":[{"title":"Find the total number of parts","expression":"2 + 3 = 5","explanation":"Add the parts to find the whole ratio."},{"title":"Write the part over the whole","expression":"2/5","explanation":"The red counters are 2 of the 5 total parts."}],"finalAnswer":"2/5"},"guidedItems":[],"independentItems":[],"parentHomeActivity":{"title":"Explore Ratio notation, interpretation and equivalent ratios at home","setting":"Everyday quantities","steps":"Find an everyday example related to Ratio notation, interpretation and equivalent ratios. Explain the quantities, the relationship between them and how you would check the result."},"commonMisconceptions":[{"code":"interpret_ordered_two_part_ratio","title":"interpret ordered two part ratio","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"interpret_three_part_ratio","title":"interpret three part ratio","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"scale_both_terms_equivalent_ratio","title":"scale both terms equivalent ratio","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"simplify_ratio_common_factor","title":"simplify ratio common factor","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"equivalent_ratio_common_error","title":"equivalent ratio common error","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."}],"initialReviewStatus":"approved_published","version":"1.0","sourceId":"src_moe_math_2021_oct2025","sourceMappingNote":"Original AI-generated practice mapped to the October 2025 Singapore MOE Primary Mathematics Syllabus; publication is gated by deterministic curriculum, evaluator, duplicate and hint-safety checks.","moeStrand":"Number and Algebra","moeSubStrand":"Ratio","officialTopicId":"moe25_p6s_ratio_1","officialSyllabusRef":"P6 Standard Ratio 1.1\u20131.4, p.43","officialPdfPage":43,"contentOrigin":"official_syllabus_mapped","scopeNote":"Original AI-generated practice for Ratio notation, interpretation and equivalent ratios; mapped to P6 Standard Ratio 1.1\u20131.4, p.43. Not represented as MOE-authored questions.","topic":"Ratio","subtopic":"Ratio notation, interpretation and equivalent ratios","knowledgeComponents":["Interpret a:b and a:b:c","Generate equivalent ratios","Simplify ratios to lowest terms"],"skills":["Interpret a:b and a:b:c","Generate equivalent ratios","Simplify ratios to lowest terms"],"observableCompetency":"Interpret a:b and a:b:c; Generate equivalent ratios; Simplify ratios to lowest terms","slpDimensions":["representation_skills","transfer_of_learning","multi_step_problem_solving","strategy_selection"],"difficultyVector":{"numberComplexity":1,"steps":1,"abstraction":1,"representation":2,"contextFamiliarity":1,"reasoningDemand":2,"languageLoad":2,"scaffolding":4,"transferDemand":1},"authorId":"ai_generated_question_bank","completenessFlags":{"hasConceptSteps":true,"hasWorkedExampleSteps":true,"hasVisual":true,"hasMisconceptions":true,"hasGuidedItems":true,"hasIndependentItems":true,"hasTransferItem":true,"hasRetentionItem":true,"hasL0ToL4Hints":true,"hasEvaluatorConfigured":true}},{"id":"p6s_bank_p6_ratio_relations","code":"P6S-QB-P6-RATIO-RELATIONS","title":"Comparing two and three quantities using ratio","level":"P6","pathway":"Standard","strand":"Ratio & Percentage","estimatedMinutes":15,"prerequisites":[],"summary":"Find ratio from quantities \u2022 Find missing terms in equivalent ratios \u2022 Connect ratio and fraction","conceptSteps":["Find ratio from quantities","Find missing terms in equivalent ratios","Connect ratio and fraction"],"visual":{"type":"ratio_scaler","caption":"Explore Comparing two and three quantities using ratio with this visual model before trying the questions.","defaultA":2,"defaultB":3,"labelA":"First part","labelB":"Second part","unit":"parts","defaultC":5},"workedExample":{"problem":"Simplify the ratio 8:12.","steps":[{"title":"Find a common factor","expression":"HCF(8, 12) = 4","explanation":"Both parts can be divided by 4."},{"title":"Divide both parts equally","expression":"8 \xF7 4 : 12 \xF7 4 = 2:3","explanation":"An equivalent ratio keeps the same relationship."}],"finalAnswer":"2:3"},"guidedItems":[],"independentItems":[],"parentHomeActivity":{"title":"Explore Comparing two and three quantities using ratio at home","setting":"Everyday quantities","steps":"Find an everyday example related to Comparing two and three quantities using ratio. Explain the quantities, the relationship between them and how you would check the result."},"commonMisconceptions":[{"code":"find_simplest_ratio_from_two_quantities","title":"find simplest ratio from two quantities","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"find_three_quantity_ratio","title":"find three quantity ratio","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"find_missing_equivalent_ratio_term","title":"find missing equivalent ratio term","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"ratio_to_part_whole_fraction","title":"ratio to part whole fraction","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"part_whole_fraction_to_part_rest_ratio","title":"part whole fraction to part rest ratio","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."}],"initialReviewStatus":"approved_published","version":"1.0","sourceId":"src_moe_math_2021_oct2025","sourceMappingNote":"Original AI-generated practice mapped to the October 2025 Singapore MOE Primary Mathematics Syllabus; publication is gated by deterministic curriculum, evaluator, duplicate and hint-safety checks.","moeStrand":"Number and Algebra","moeSubStrand":"Ratio","officialTopicId":"moe25_p6s_ratio_1","officialSyllabusRef":"P6 Standard Ratio 1.5\u20131.7, p.43","officialPdfPage":43,"contentOrigin":"official_syllabus_mapped","scopeNote":"Original AI-generated practice for Comparing two and three quantities using ratio; mapped to P6 Standard Ratio 1.5\u20131.7, p.43. Not represented as MOE-authored questions.","topic":"Ratio","subtopic":"Comparing two and three quantities using ratio","knowledgeComponents":["Find ratio from quantities","Find missing terms in equivalent ratios","Connect ratio and fraction"],"skills":["Find ratio from quantities","Find missing terms in equivalent ratios","Connect ratio and fraction"],"observableCompetency":"Find ratio from quantities; Find missing terms in equivalent ratios; Connect ratio and fraction","slpDimensions":["representation_skills","transfer_of_learning","multi_step_problem_solving","strategy_selection"],"difficultyVector":{"numberComplexity":1,"steps":1,"abstraction":2,"representation":2,"contextFamiliarity":1,"reasoningDemand":2,"languageLoad":2,"scaffolding":4,"transferDemand":1},"authorId":"ai_generated_question_bank","completenessFlags":{"hasConceptSteps":true,"hasWorkedExampleSteps":true,"hasVisual":true,"hasMisconceptions":true,"hasGuidedItems":true,"hasIndependentItems":true,"hasTransferItem":true,"hasRetentionItem":true,"hasL0ToL4Hints":true,"hasEvaluatorConfigured":true}},{"id":"p6s_bank_p6_ratio_sharing","code":"P6S-QB-P6-RATIO-SHARING","title":"Dividing quantities in a ratio","level":"P6","pathway":"Standard","strand":"Ratio & Percentage","estimatedMinutes":15,"prerequisites":[],"summary":"Find total parts \u2022 Determine the value of one part \u2022 Share a quantity in a given ratio","conceptSteps":["Find total parts","Determine the value of one part","Share a quantity in a given ratio"],"visual":{"type":"ratio_scaler","caption":"Explore Dividing quantities in a ratio with this visual model before trying the questions.","defaultA":2,"defaultB":3,"labelA":"First part","labelB":"Second part","unit":"parts","defaultC":5},"workedExample":{"problem":"Share 30 items in the ratio 2:3.","steps":[{"title":"Find the total parts","expression":"2 + 3 = 5","explanation":"The two groups together make 5 equal parts."},{"title":"Find one part","expression":"30 \xF7 5 = 6","explanation":"Each ratio part is worth 6 items."},{"title":"Find both shares","expression":"2 \xD7 6 = 12; 3 \xD7 6 = 18","explanation":"Multiply each ratio part by the value of one part."}],"finalAnswer":"12 items and 18 items"},"guidedItems":[],"independentItems":[],"parentHomeActivity":{"title":"Explore Dividing quantities in a ratio at home","setting":"Everyday quantities","steps":"Find an everyday example related to Dividing quantities in a ratio. Explain the quantities, the relationship between them and how you would check the result."},"commonMisconceptions":[{"code":"share_two_part_ratio","title":"share two part ratio","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"share_three_part_ratio","title":"share three part ratio","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"find_one_ratio_part","title":"find one ratio part","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"find_total_from_one_ratio_share","title":"find total from one ratio share","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"ratio_sharing_method_error","title":"ratio sharing method error","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."}],"initialReviewStatus":"approved_published","version":"1.0","sourceId":"src_moe_math_2021_oct2025","sourceMappingNote":"Original AI-generated practice mapped to the October 2025 Singapore MOE Primary Mathematics Syllabus; publication is gated by deterministic curriculum, evaluator, duplicate and hint-safety checks.","moeStrand":"Number and Algebra","moeSubStrand":"Ratio","officialTopicId":"moe25_p6s_ratio_1","officialSyllabusRef":"P6 Standard Ratio 1.3, p.43","officialPdfPage":43,"contentOrigin":"official_syllabus_mapped","scopeNote":"Original AI-generated practice for Dividing quantities in a ratio; mapped to P6 Standard Ratio 1.3, p.43. Not represented as MOE-authored questions.","topic":"Ratio","subtopic":"Dividing quantities in a ratio","knowledgeComponents":["Find total parts","Determine the value of one part","Share a quantity in a given ratio"],"skills":["Find total parts","Determine the value of one part","Share a quantity in a given ratio"],"observableCompetency":"Find total parts; Determine the value of one part; Share a quantity in a given ratio","slpDimensions":["representation_skills","transfer_of_learning","multi_step_problem_solving","strategy_selection"],"difficultyVector":{"numberComplexity":1,"steps":1,"abstraction":1,"representation":3,"contextFamiliarity":1,"reasoningDemand":2,"languageLoad":2,"scaffolding":4,"transferDemand":1},"authorId":"ai_generated_question_bank","completenessFlags":{"hasConceptSteps":true,"hasWorkedExampleSteps":true,"hasVisual":true,"hasMisconceptions":true,"hasGuidedItems":true,"hasIndependentItems":true,"hasTransferItem":true,"hasRetentionItem":true,"hasL0ToL4Hints":true,"hasEvaluatorConfigured":true}},{"id":"p6s_bank_p6_fraction_divide","code":"P6S-QB-P6-FRACTION-DIVIDE","title":"Dividing fractions by whole numbers and fractions","level":"P6","pathway":"Standard","strand":"Ratio & Percentage","estimatedMinutes":15,"prerequisites":[],"summary":"Divide a proper fraction by a whole number \u2022 Divide a whole number or proper fraction by a proper fraction \u2022 Interpret division in contextual problems","conceptSteps":["Divide a proper fraction by a whole number","Divide a whole number or proper fraction by a proper fraction","Interpret division in contextual problems"],"visual":{"type":"fraction_strips","caption":"Explore Dividing fractions by whole numbers and fractions with this visual model before trying the questions.","defaultA":1,"defaultB":2,"labelA":"Numerator","labelB":"Denominator","unit":"parts","defaultC":4},"workedExample":{"problem":"Calculate 1/2 \xF7 1/4.","steps":[{"title":"Keep the first fraction","expression":"1/2","explanation":"When dividing by a fraction, keep the first fraction."},{"title":"Multiply by the reciprocal","expression":"1/2 \xD7 4/1 = 4/2","explanation":"Turn the division into multiplication and invert the second fraction."},{"title":"Simplify","expression":"4/2 = 2","explanation":"There are two one-quarter groups in one-half."}],"finalAnswer":"2"},"guidedItems":[],"independentItems":[],"parentHomeActivity":{"title":"Explore Dividing fractions by whole numbers and fractions at home","setting":"Everyday quantities","steps":"Find an everyday example related to Dividing fractions by whole numbers and fractions. Explain the quantities, the relationship between them and how you would check the result."},"commonMisconceptions":[{"code":"proper_fraction_divided_by_whole_number","title":"proper fraction divided by whole number","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"proper_fraction_divided_by_proper_fraction","title":"proper fraction divided by proper fraction","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"whole_number_divided_by_proper_fraction","title":"whole number divided by proper fraction","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"fraction_division_sharing_word_problem","title":"fraction division sharing word problem","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."},{"code":"reciprocal_of_divisor_not_dividend","title":"reciprocal of divisor not dividend","remediation":"Revisit the worked example, identify the quantities and check the operation before trying a new question."}],"initialReviewStatus":"approved_published","version":"1.0","sourceId":"src_moe_math_2021_oct2025","sourceMappingNote":"Original AI-generated practice mapped to the October 2025 Singapore MOE Primary Mathematics Syllabus; publication is gated by deterministic curriculum, evaluator, duplicate and hint-safety checks.","moeStrand":"Number and Algebra","moeSubStrand":"Fractions","officialTopicId":"moe25_p6s_frac_1","officialSyllabusRef":"P6 Standard Fractions 1.1\u20131.2, p.43","officialPdfPage":43,"contentOrigin":"official_syllabus_mapped","scopeNote":"Original AI-generated practice for Dividing fractions by whole numbers and fractions; mapped to P6 Standard Fractions 1.1\u20131.2, p.43. Not represented as MOE-authored questions.","topic":"Four Operations","subtopic":"Dividing fractions by whole numbers and fractions","knowledgeComponents":["Divide a proper fraction by a whole number","Divide a whole number or proper fraction by a proper fraction","Interpret division in contextual problems"],"skills":["Divide a proper fraction by a whole number","Divide a whole number or proper fraction by a proper fraction","Interpret division in contextual problems"],"observableCompetency":"Divide a proper fraction by a whole number; Divide a whole number or proper fraction by a proper fraction; Interpret division in contextual problems","slpDimensions":["representation_skills","transfer_of_learning","multi_step_problem_solving","strategy_selection"],"difficultyVector":{"numberComplexity":1,"steps":1,"abstraction":1,"representation":1,"contextFamiliarity":1,"reasoningDemand":1,"languageLoad":1,"scaffolding":4,"transferDemand":1},"authorId":"ai_generated_question_bank","completenessFlags":{"hasConceptSteps":true,"hasWorkedExampleSteps":true,"hasVisual":true,"hasMisconceptions":true,"hasGuidedItems":true,"hasIndependentItems":true,"hasTransferItem":true,"hasRetentionItem":true,"hasL0ToL4Hints":true,"hasEvaluatorConfigured":true}}]');
+
 // server/data/curriculum.ts
 var RAW_CURRICULUM_OBJECTIVES = [
   // ---------- P1 CORE ----------
@@ -17062,7 +16499,7 @@ var LEGACY_MAPPED_OBJECTIVES = RAW_CURRICULUM_OBJECTIVES.map((raw) => {
     authorId: "demo_author_seed"
   };
 });
-var CURRICULUM_OBJECTIVES = [
+var BASE_CURRICULUM_OBJECTIVES = [
   ...LEGACY_MAPPED_OBJECTIVES,
   ...NEW_SYLLABUS_OBJECTIVES_2025,
   ...BATCH_P1_P2_LESSONS,
@@ -17072,265 +16509,301 @@ var CURRICULUM_OBJECTIVES = [
   ...BATCH_P5_FOUNDATION_LESSONS,
   ...BATCH_P6_LESSONS
 ];
-
-// src/types/questionBank.ts
-var QUESTION_BANK_SCHEMA_VERSION = "1.0.0";
-var DIFFICULTY_VECTOR_VERSION = "ws02-9axis-v1";
-
-// src/lib/questionBankPolicy.ts
-var QUARANTINED_QUESTION_IDS = /* @__PURE__ */ new Set([
-  "p4_ang_g1",
-  "p5s_rat_g1",
-  "p5s_rat_i1",
-  "p5s_ratio_basics_transfer_1",
-  "p5s_ratio_basics_retention_1",
-  "p5f_fm_i1",
-  "p5f_fm_t1",
-  "p1_2d_g2",
-  "p2_3d_g1",
-  "p3_n10k_g1",
-  "p3_rf_i1",
-  "p3_rf_t1",
-  "p3_ang_g1",
-  "p3_ang_r1",
-  "p3_pp_i1",
-  "p3_bg_i1",
-  "p3_bg_r1",
-  "p4_d3_i1",
-  "p4_d3_t1",
-  "p4_das_r1",
-  "p4_apc_r1",
-  "p4_sym_g1",
-  "p4_sym_r1",
-  "p4_net_g1",
-  "p4_net_r1",
-  "p5f_ef_t1",
-  "p5f_mi_t1",
-  "p5f_tm_r1",
-  "p5f_rs_r1",
-  "p6f_fd_i1",
-  "p6f_fd_t1",
-  "p6f_fo_g2",
-  "p6f_fo_t1",
-  "p6f_dmd_t1",
-  "p6f_rst_r1"
-]);
-function isQuestionEligibleForStudentDelivery(record) {
-  if (record.publicationStatus !== "published") return false;
-  if (record.isActive !== true) return false;
-  if (record.quarantineStatus && record.quarantineStatus !== "none") return false;
-  if (QUARANTINED_QUESTION_IDS.has(record.questionId)) return false;
-  if (record.legacyItemId && QUARANTINED_QUESTION_IDS.has(record.legacyItemId)) return false;
-  return true;
+var CURRICULUM_OBJECTIVES = [
+  ...BASE_CURRICULUM_OBJECTIVES,
+  ...P6_GENERATED_OBJECTIVES
+];
+function getObjectiveById(id) {
+  return CURRICULUM_OBJECTIVES.find((obj) => obj.id === id);
 }
 
-// src/lib/mathEvaluator.ts
-function gcd(a, b) {
-  let x = Math.abs(Math.round(a));
-  let y = Math.abs(Math.round(b));
-  while (y !== 0) {
-    const t2 = y;
-    y = x % y;
-    x = t2;
-  }
-  return x || 1;
+// scripts/p6QuestionBankConfig.ts
+var P6_QUESTION_BANK_TEMPLATE_IDS = {
+  // P6 Standard — Number and Algebra
+  "sg-math-p6-fraction-divide": "p6s_frp_connect",
+  "sg-math-p6-percentage-reverse": "p6s_frp_connect",
+  "sg-math-p6-percentage-change": "p6s_frp_connect",
+  "sg-math-p6-ratio-basics": "p6s_frp_connect",
+  "sg-math-p6-ratio-sharing": "p6s_frp_connect",
+  "sg-math-p6-ratio-relations": "p6s_frp_connect",
+  "sg-math-p6-algebra-unknown": "p6s_algebra_intro",
+  "sg-math-p6-algebra-simplify": "p6s_algebra_intro",
+  "sg-math-p6-algebra-equations": "p6s_algebra_intro",
+  // P6 Standard — Measurement, Geometry and Statistics
+  "sg-math-p6-circle": "p6s_circles_area_circ",
+  "sg-math-p6-composite-circle": "p6s_circles_area_circ",
+  "sg-math-p6-volume-unknown": "p6s_volume_roots",
+  "sg-math-p6-composite-angles": "p6s_composite_quad_angles",
+  "sg-math-p6-average": "p6f_pie_charts",
+  // P6 Foundation — Number and Algebra
+  "sg-math-p6f-frac-div": "p6f_frac_division",
+  "sg-math-p6f-frac-divide": "p6f_frac_ops",
+  "sg-math-p6f-decimal": "p6f_dec_mult_div",
+  "sg-math-p6f-percent": "p6s_frp_connect",
+  // P6 Foundation — Measurement, Geometry and Statistics
+  "sg-math-p6f-triangle-area": "p6f_area_triangle",
+  "sg-math-p6f-volume": "p6f_volume_tank",
+  "sg-math-p6f-triangle-geometry": "p6f_rect_sq_tri",
+  "sg-math-p6f-pie": "p6f_pie_charts",
+  "sg-math-p6f-average": "p6f_pie_charts"
+};
+function getP6MathStrand(topic) {
+  if (topic.strand === "Measurement and Geometry") return "Measurement & Geometry";
+  if (topic.strand === "Statistics") return "Data Analysis";
+  if (topic.subStrand === "Algebra") return "Algebra";
+  if (topic.subStrand === "Whole Numbers") return "Whole Numbers";
+  if (topic.subStrand === "Fractions" || topic.subStrand === "Decimals") return "Fractions & Decimals";
+  return "Ratio & Percentage";
 }
-function simplifyRational(r) {
-  if (r.den === 0) return { num: 0, den: 1 };
-  const sign = r.den < 0 ? -1 : 1;
-  const n = r.num * sign;
-  const d = r.den * sign;
-  const g = gcd(n, d);
-  return { num: n / g, den: d / g };
+function getP6VisualType(topic, templateFallback) {
+  if (topic.subStrand === "Algebra") return "algebra_balance";
+  if (topic.subStrand === "Fractions") return "fraction_strips";
+  if (topic.subStrand === "Ratio") return "ratio_scaler";
+  if (topic.subStrand === "Percentage") return "percent_grid";
+  if (topic.strand === "Measurement and Geometry") {
+    return topic.subStrand === "Geometry" ? "angle_dial" : "area_grid";
+  }
+  if (topic.strand === "Statistics") return "bar_model";
+  return templateFallback;
 }
-function parseRational(raw) {
-  const cleaned = raw.trim().replace(/,/g, "").replace(/\s+/g, " ");
-  if (!cleaned) return null;
-  const pctMatch = cleaned.match(/^([+-]?\d+(?:\.\d+)?)\s*%$/);
-  if (pctMatch) {
-    const val = Number(pctMatch[1]);
-    if (!Number.isFinite(val)) return null;
-    const scale = 1e4;
-    return simplifyRational({ num: Math.round(val * 100), den: scale });
-  }
-  const mixedMatch = cleaned.match(/^([+-]?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
-  if (mixedMatch) {
-    const whole = Number(mixedMatch[1]);
-    const num = Number(mixedMatch[2]);
-    const den = Number(mixedMatch[3]);
-    if (den === 0 || !Number.isFinite(whole) || !Number.isFinite(num) || !Number.isFinite(den)) return null;
-    const sign = whole < 0 ? -1 : 1;
-    return simplifyRational({ num: sign * (Math.abs(whole) * den + num), den });
-  }
-  const fracMatch = cleaned.match(/^([+-]?\d+)\s*\/\s*(\d+)$/);
-  if (fracMatch) {
-    const num = Number(fracMatch[1]);
-    const den = Number(fracMatch[2]);
-    if (den === 0 || !Number.isFinite(num) || !Number.isFinite(den)) return null;
-    return simplifyRational({ num, den });
-  }
-  const numericOnly = cleaned.replace(/^(?:SGD|\$)\s*/i, "").replace(/\s*(?:cm²|m²|cm2|m2|cm|m|ml|l|kg|g|°|deg|degrees|stickers|buns|marbles|pens|boys|girls|beads|books|items|blocks|minutes|min)$/i, "").trim();
-  const numMatch = numericOnly.match(/^([+-]?\d+(?:\.\d+)?)$/);
-  if (numMatch) {
-    const rawDec = numMatch[1];
-    if (!rawDec.includes(".")) {
-      return { num: Number(rawDec), den: 1 };
-    }
-    const decimals = rawDec.split(".")[1].length;
-    if (decimals > 6) return null;
-    const factor = Math.pow(10, decimals);
-    const num = Math.round(Number(rawDec) * factor);
-    return simplifyRational({ num, den: factor });
-  }
-  return null;
-}
-function rationalsEqual(a, b) {
-  const sa = simplifyRational(a);
-  const sb = simplifyRational(b);
-  return sa.num === sb.num && sa.den === sb.den;
-}
-function formatRational(r) {
-  const s = simplifyRational(r);
-  if (s.den === 1) return `${s.num}`;
-  return `${s.num}/${s.den}`;
-}
-function normalizeRatioString(raw) {
-  const match = raw.trim().match(/^(\d+)\s*:\s*(\d+)$/);
-  if (!match) return null;
-  const a = Number(match[1]);
-  const b = Number(match[2]);
-  if (a === 0 && b === 0) return "0:0";
-  const g = gcd(a, b);
-  return `${a / g}:${b / g}`;
-}
-function evaluateDeterministicAnswer(rawInput, spec, isSkipped = false) {
-  if (isSkipped) {
-    return {
-      outcome: "skipped",
-      score: 0,
-      normalizedValue: "",
-      feedback: "No problem \u2014 skipping is always fine. We will keep this idea open for when you are ready.",
-      expectedDisplay: spec.canonicalAnswer
-    };
-  }
-  const trimmed = rawInput.trim();
-  if (!trimmed) {
-    return {
-      outcome: "invalid_format",
-      score: 0,
-      normalizedValue: "",
-      feedback: 'Please enter an answer, or choose "Not sure yet \u2014 skip for now".',
-      expectedDisplay: spec.canonicalAnswer
-    };
-  }
-  if (spec.evaluatorType === "exact_choice") {
-    const targetNorm = spec.canonicalAnswer.trim().toLowerCase();
-    const inputNorm = trimmed.toLowerCase();
-    const eqList = (spec.acceptedEquivalents ?? []).map((e) => e.trim().toLowerCase());
-    const matched = inputNorm === targetNorm || eqList.includes(inputNorm);
-    return {
-      outcome: matched ? "correct" : "incorrect",
-      score: matched ? 1 : 0,
-      normalizedValue: inputNorm,
-      feedback: matched ? "That matches the expected idea clearly." : "Not quite yet. Let us look closely at the reasoning step together.",
-      expectedDisplay: spec.canonicalAnswer
-    };
-  }
-  if (spec.canonicalAnswer.includes(":")) {
-    const inputRatio = normalizeRatioString(trimmed);
-    const targetRatio = normalizeRatioString(spec.canonicalAnswer);
-    if (!inputRatio || !targetRatio) {
-      return {
-        outcome: "invalid_format",
-        score: 0,
-        normalizedValue: "",
-        feedback: "Please write the ratio like 2 : 3.",
-        expectedDisplay: spec.canonicalAnswer
-      };
-    }
-    const exactRaw = trimmed.replace(/\s+/g, "") === spec.canonicalAnswer.replace(/\s+/g, "");
-    const matched = spec.requireSimplified ? exactRaw : inputRatio === targetRatio;
-    return {
-      outcome: matched ? "correct" : "incorrect",
-      score: matched ? 1 : 0,
-      normalizedValue: inputRatio,
-      feedback: matched ? "Nice work keeping the ratio order and proportion accurate." : inputRatio === targetRatio ? "Your ratio is equivalent! Try simplifying both terms to their smallest whole numbers." : "Double-check the order of the two groups and divide both numbers by the same factor.",
-      expectedDisplay: spec.canonicalAnswer
-    };
-  }
-  const parsedInput = parseRational(trimmed);
-  if (!parsedInput) {
-    return {
-      outcome: "invalid_format",
-      score: 0,
-      normalizedValue: "",
-      feedback: spec.evaluatorType === "deterministic_fraction" ? "Please enter whole numbers for numerator and denominator (for example 3/4)." : "Please enter a valid number (for example 24, 0.5, or 3/4).",
-      expectedDisplay: spec.canonicalAnswer
-    };
-  }
-  const parsedCanonical = parseRational(spec.canonicalAnswer);
-  if (!parsedCanonical) {
-    return {
-      outcome: "invalid_format",
-      score: 0,
-      normalizedValue: formatRational(parsedInput),
-      feedback: "This task could not be checked automatically. Your response was saved safely.",
-      expectedDisplay: spec.canonicalAnswer
-    };
-  }
-  if (/\/\s*0\b/.test(trimmed)) {
-    return {
-      outcome: "invalid_format",
-      score: 0,
-      normalizedValue: "",
-      feedback: "The denominator cannot be zero. Please adjust your fraction.",
-      expectedDisplay: spec.canonicalAnswer
-    };
-  }
-  const allowEquiv = spec.allowEquivalentForms !== false;
-  const exactEqual = rationalsEqual(parsedInput, parsedCanonical);
-  let equivalentMatch = false;
-  if (!exactEqual && allowEquiv && spec.acceptedEquivalents) {
-    equivalentMatch = spec.acceptedEquivalents.some((eq) => {
-      const pEq = parseRational(eq);
-      return pEq ? rationalsEqual(parsedInput, pEq) : false;
-    });
-  }
-  let toleranceMatch = false;
-  if (!exactEqual && !equivalentMatch && typeof spec.tolerance === "number" && spec.tolerance > 0) {
-    const inVal = parsedInput.num / parsedInput.den;
-    const targetVal = parsedCanonical.num / parsedCanonical.den;
-    toleranceMatch = Math.abs(inVal - targetVal) <= spec.tolerance;
-  }
-  if ((exactEqual || equivalentMatch) && spec.requireSimplified) {
-    const rawFrac = trimmed.match(/^([+-]?\d+)\s*\/\s*(\d+)$/);
-    if (rawFrac) {
-      const rn = Math.abs(Number(rawFrac[1]));
-      const rd = Math.abs(Number(rawFrac[2]));
-      if (gcd(rn, rd) > 1) {
-        return {
-          outcome: "incorrect",
-          score: 0.5,
-          // Partial credit for equivalent value not yet simplified
-          normalizedValue: `${rawFrac[1]}/${rawFrac[2]}`,
-          feedback: "Your fraction has the right value! Now divide the top and bottom by a common factor to write it in simplest form.",
-          expectedDisplay: spec.canonicalAnswer
-        };
-      }
-    }
-  }
-  const isCorrect = exactEqual || equivalentMatch || toleranceMatch;
+function getP6GeneratedObjectiveIdentity(topicId, pathway) {
+  const prefix = pathway === "Foundation" ? "p6f" : "p6s";
+  const slug = topicId.replace(/^sg-math-/, "").replace(/[^a-z0-9]+/gi, "_");
+  const codeSlug = topicId.replace(/^sg-math-/, "").toUpperCase().replace(/[^A-Z0-9]+/g, "-");
   return {
-    outcome: isCorrect ? "correct" : "incorrect",
-    score: isCorrect ? 1 : 0,
-    normalizedValue: formatRational(parsedInput),
-    feedback: isCorrect ? "That value is mathematically equivalent and accurate." : "Not quite yet. Let us check the working step calmly.",
-    expectedDisplay: spec.canonicalAnswer
+    id: `${prefix}_bank_${slug}`,
+    code: `${prefix.toUpperCase()}-QB-${codeSlug}`
+  };
+}
+
+// server/services/p6DraftConversion.ts
+var templateIds = P6_QUESTION_BANK_TEMPLATE_IDS;
+var taxonomy = new Map(SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.map((topic) => [topic.id, topic]));
+var syllabus = new Map(MOE_SYLLABUS_TOPICS.map((topic) => [topic.id, topic]));
+var baseObjectives = new Map(CURRICULUM_OBJECTIVES.map((objective) => [objective.id, objective]));
+var workedExamples = {
+  "sg-math-p6-algebra-simplify": {
+    problem: "Simplify 3x + 2x \u2212 4.",
+    steps: [
+      { title: "Collect like terms", expression: "3x + 2x = 5x", explanation: "The terms both contain x, so add their coefficients." },
+      { title: "Keep the constant term", expression: "5x \u2212 4", explanation: "The constant \u22124 is not an x-term, so it stays separate." }
+    ],
+    finalAnswer: "5x \u2212 4"
+  },
+  "sg-math-p6-algebra-unknown": {
+    problem: "Find x if x + 7 = 19.",
+    steps: [
+      { title: "Undo the addition", expression: "x + 7 \u2212 7 = 19 \u2212 7", explanation: "Subtract 7 from both sides to keep the equation balanced." },
+      { title: "Simplify", expression: "x = 12", explanation: "The unknown is isolated." }
+    ],
+    finalAnswer: "x = 12"
+  },
+  "sg-math-p6-percentage-change": {
+    problem: "A quantity increases from 80 to 100. Find the percentage increase.",
+    steps: [
+      { title: "Find the increase", expression: "100 \u2212 80 = 20", explanation: "Subtract the original amount from the new amount." },
+      { title: "Compare with the original amount", expression: "(20 \xF7 80) \xD7 100 = 25%", explanation: "The original amount is the reference whole." }
+    ],
+    finalAnswer: "25% increase"
+  },
+  "sg-math-p6-percentage-reverse": {
+    problem: "30 is 25% of a quantity. Find the whole quantity.",
+    steps: [
+      { title: "Write the percentage as a fraction", expression: "25% = 0.25", explanation: "Convert the percentage to a decimal multiplier." },
+      { title: "Find the whole", expression: "30 \xF7 0.25 = 120", explanation: "Divide the known part by the percentage multiplier." }
+    ],
+    finalAnswer: "120"
+  },
+  "sg-math-p6-ratio-basics": {
+    problem: "The ratio of red counters to blue counters is 2:3. What fraction of all counters are red?",
+    steps: [
+      { title: "Find the total number of parts", expression: "2 + 3 = 5", explanation: "Add the parts to find the whole ratio." },
+      { title: "Write the part over the whole", expression: "2/5", explanation: "The red counters are 2 of the 5 total parts." }
+    ],
+    finalAnswer: "2/5"
+  },
+  "sg-math-p6-ratio-relations": {
+    problem: "Simplify the ratio 8:12.",
+    steps: [
+      { title: "Find a common factor", expression: "HCF(8, 12) = 4", explanation: "Both parts can be divided by 4." },
+      { title: "Divide both parts equally", expression: "8 \xF7 4 : 12 \xF7 4 = 2:3", explanation: "An equivalent ratio keeps the same relationship." }
+    ],
+    finalAnswer: "2:3"
+  },
+  "sg-math-p6-ratio-sharing": {
+    problem: "Share 30 items in the ratio 2:3.",
+    steps: [
+      { title: "Find the total parts", expression: "2 + 3 = 5", explanation: "The two groups together make 5 equal parts." },
+      { title: "Find one part", expression: "30 \xF7 5 = 6", explanation: "Each ratio part is worth 6 items." },
+      { title: "Find both shares", expression: "2 \xD7 6 = 12; 3 \xD7 6 = 18", explanation: "Multiply each ratio part by the value of one part." }
+    ],
+    finalAnswer: "12 items and 18 items"
+  },
+  "sg-math-p6-fraction-divide": {
+    problem: "Calculate 1/2 \xF7 1/4.",
+    steps: [
+      { title: "Keep the first fraction", expression: "1/2", explanation: "When dividing by a fraction, keep the first fraction." },
+      { title: "Multiply by the reciprocal", expression: "1/2 \xD7 4/1 = 4/2", explanation: "Turn the division into multiplication and invert the second fraction." },
+      { title: "Simplify", expression: "4/2 = 2", explanation: "There are two one-quarter groups in one-half." }
+    ],
+    finalAnswer: "2"
+  },
+  "sg-math-p6-algebra-equations": {
+    problem: "Solve 4x + 7 = 31.",
+    steps: [
+      { title: "Undo the addition", expression: "4x = 31 \u2212 7 = 24", explanation: "Subtract 7 from both sides to keep the equation balanced." },
+      { title: "Undo the multiplication", expression: "x = 24 \xF7 4 = 6", explanation: "Divide both sides by 4." },
+      { title: "Check by substitution", expression: "4 \xD7 6 + 7 = 31", explanation: "The left side equals the right side." }
+    ],
+    finalAnswer: "x = 6"
+  },
+  "sg-math-p6-average": {
+    problem: "Find the mean of 12, 15, 17 and 16.",
+    steps: [
+      { title: "Find the total", expression: "12 + 15 + 17 + 16 = 60", explanation: "Add all four data values." },
+      { title: "Divide by the number of values", expression: "60 \xF7 4 = 15", explanation: "There are four values in the data set." }
+    ],
+    finalAnswer: "15"
+  },
+  "sg-math-p6f-percent": {
+    problem: "A bag costs $50. It is sold at a 10% discount. Find the sale price.",
+    steps: [
+      { title: "Find the discount", expression: "10% of $50 = $5", explanation: "One tenth of $50 is $5." },
+      { title: "Subtract the discount", expression: "$50 \u2212 $5 = $45", explanation: "The sale price is the original price less the discount." }
+    ],
+    finalAnswer: "$45"
+  },
+  "sg-math-p6f-average": {
+    problem: "The average of 5 numbers is 12. Find their total.",
+    steps: [
+      { title: "Identify the average and count", expression: "Average = 12; number of values = 5", explanation: "The mean is the total shared equally among five values." },
+      { title: "Multiply to find the total", expression: "12 \xD7 5 = 60", explanation: "Total = average \xD7 number of values." }
+    ],
+    finalAnswer: "60"
+  }
+};
+function cleanPrompt(prompt) {
+  return prompt.replace(/^(guided practice|independent check|transfer challenge|retention recall)\s*[—-]\s*/i, "").trim();
+}
+function makeP6Objective(topicId, questions) {
+  const topic = taxonomy.get(topicId);
+  const templateId = templateIds[topicId];
+  const template = templateId ? baseObjectives.get(templateId) : void 0;
+  if (!topic || !template) throw new Error(`Unmapped P6 topic: ${topicId}`);
+  const syllabusTopic = topic.officialTopicId ? syllabus.get(topic.officialTopicId) : void 0;
+  const first = questions.find((q) => q.purpose === "guided_practice");
+  const focus = [...topic.learningFocus];
+  const workedExample = workedExamples[topicId] ?? template.workedExample;
+  const visualType = getP6VisualType(topic, template.visual.type);
+  const visual = visualType === "algebra_balance" ? { ...template.visual, type: visualType, defaultA: 3, defaultB: 2, defaultC: 11, labelA: "Expression side", labelB: "Value side", unit: "balance" } : visualType === "fraction_strips" ? { ...template.visual, type: visualType, defaultA: 1, defaultB: 2, defaultC: 4, labelA: "Numerator", labelB: "Denominator", unit: "parts" } : visualType === "ratio_scaler" ? { ...template.visual, type: visualType, defaultA: 2, defaultB: 3, defaultC: 5, labelA: "First part", labelB: "Second part", unit: "parts" } : visualType === "percent_grid" ? { ...template.visual, type: visualType, defaultA: 25, defaultB: 100, defaultC: 100, labelA: "Part", labelB: "Whole", unit: "percent" } : { ...template.visual, type: visualType };
+  const mathStrand = getP6MathStrand(topic);
+  const identity = getP6GeneratedObjectiveIdentity(topicId, topic.pathway);
+  return {
+    ...template,
+    id: identity.id,
+    code: identity.code,
+    sourceMappingNote: "Original AI-generated practice mapped to the October 2025 Singapore MOE Primary Mathematics Syllabus; publication is gated by deterministic curriculum, evaluator, duplicate and hint-safety checks.",
+    moeStrand: topic.strand,
+    moeSubStrand: topic.subStrand,
+    officialTopicId: topic.officialTopicId,
+    officialSyllabusRef: topic.officialSyllabusRef,
+    officialPdfPage: syllabusTopic?.pdfPage ?? template.officialPdfPage,
+    contentOrigin: "official_syllabus_mapped",
+    scopeNote: `Original AI-generated practice for ${topic.title}; mapped to ${topic.officialSyllabusRef ?? topic.officialTopicId}. Not represented as MOE-authored questions.`,
+    title: topic.title,
+    level: topic.grade,
+    pathway: topic.pathway,
+    prerequisites: [],
+    topic: topic.parentTopic,
+    subtopic: topic.title,
+    knowledgeComponents: focus,
+    skills: focus,
+    observableCompetency: focus.join("; "),
+    difficultyVector: first.difficulty,
+    summary: focus.join(" \u2022 "),
+    conceptSteps: focus,
+    visual: { ...visual, caption: `Explore ${topic.title} with this visual model before trying the questions.` },
+    workedExample,
+    guidedItems: [],
+    independentItems: [],
+    transferItem: void 0,
+    retentionItem: void 0,
+    completenessFlags: {
+      hasConceptSteps: true,
+      hasWorkedExampleSteps: true,
+      hasVisual: true,
+      hasMisconceptions: true,
+      hasGuidedItems: true,
+      hasIndependentItems: true,
+      hasTransferItem: true,
+      hasRetentionItem: true,
+      hasL0ToL4Hints: true,
+      hasEvaluatorConfigured: true
+    },
+    parentHomeActivity: {
+      title: `Explore ${topic.title} at home`,
+      setting: "Everyday quantities",
+      steps: `Find an everyday example related to ${topic.title}. Explain the quantities, the relationship between them and how you would check the result.`
+    },
+    commonMisconceptions: Array.from(new Set(questions.flatMap((q) => q.misconceptionTags ?? []))).slice(0, 12).map((code) => ({
+      code,
+      title: code.replace(/_/g, " "),
+      remediation: "Revisit the worked example, identify the quantities and check the operation before trying a new question."
+    })),
+    initialReviewStatus: "approved_published",
+    authorId: "ai_generated_question_bank"
+  };
+}
+function makeP6Item(q, objective) {
+  const options = q.options.map((option) => ({
+    id: option.id,
+    label: option.label,
+    isCorrect: option.id === q.answer,
+    ...option.id === q.answer ? {} : { misconceptionCode: q.misconceptionTags?.[0] },
+    simulatedTutorNote: option.id === q.answer ? "Correct. Check that your method matches the quantities in the question." : "Recheck the relationship between the quantities and the operation you chose."
+  }));
+  const evaluatorType = q.format === "single_choice" ? "exact_choice" : q.format === "fraction_input" ? "deterministic_fraction" : "deterministic_numeric";
+  const hintLadder = { ...q.hintLadder, L4: q.workedSolution };
+  return {
+    id: q.questionId,
+    microTopicId: q.microTopicId,
+    taskVersionId: `${q.questionId}_v1`,
+    variantFamilyId: q.variantFamilyId,
+    purpose: q.purpose,
+    interactionType: q.format,
+    prompt: cleanPrompt(q.prompt),
+    contextLabel: q.representation ?? objective.subtopic,
+    inputPlaceholder: q.format === "single_choice" ? void 0 : "Enter your answer",
+    unitLabel: q.evaluator.unitLabel,
+    options,
+    hints: [hintLadder.L0, hintLadder.L1, hintLadder.L2],
+    hintLadder,
+    evaluator: {
+      evaluatorId: `eval_${q.questionId}`,
+      evaluatorVersion: "p6-generated-v1",
+      evaluatorType,
+      canonicalAnswer: q.answer,
+      acceptedEquivalents: q.evaluator.acceptedEquivalentAnswers ?? [],
+      unit: q.evaluator.unitLabel,
+      requireSimplified: q.format === "fraction_input",
+      allowEquivalentForms: q.format !== "single_choice"
+    },
+    difficulty: q.difficulty,
+    slpDimensions: [...objective.slpDimensions],
+    solutionSummary: q.workedSolution,
+    keyTakeaway: "Use the quantities and relationship in the question, then check that the answer is reasonable.",
+    isTransferVariant: q.purpose === "transfer",
+    isRetentionVariant: q.purpose === "retention_check",
+    misconceptionHintsByCode: Object.fromEntries((q.misconceptionTags ?? []).map((code) => [code, "Review the quantities and choose the operation that matches the relationship."]))
   };
 }
 
 // server/lib/questionBankValidator.ts
 import crypto2 from "node:crypto";
+
+// src/types/questionBank.ts
+var QUESTION_BANK_SCHEMA_VERSION = "1.0.0";
+var DIFFICULTY_VECTOR_VERSION = "ws02-9axis-v1";
 
 // src/lib/aiTutor.ts
 var MockAIProviderAdapter = class {
@@ -17581,6 +17054,513 @@ function checkHintForAnswerLeak(hintText, canonicalAnswer, hintLevel, questionSt
   return { leaked: false, verdict: "PASS" };
 }
 
+// server/lib/questionBankAudit.ts
+var HINT_LEAK_AUDIT_DECISIONS = [
+  // ---- False Positives (3) ----
+  {
+    questionId: "p1_number_bonds_10_retention_1",
+    hintField: "hintLadder.L2",
+    classification: "false_positive",
+    quarantine: false,
+    rationale: 'Idiom/quantifier ("Do one small step at a time"): "one" modifies "step", not the canonical answer 1 for 9 + ? = 10.'
+  },
+  {
+    questionId: "p6s_avg_g1",
+    hintField: "hintLadder.L3",
+    classification: "false_positive",
+    quarantine: false,
+    rationale: 'Divisor from stem word count ("Four bags" -> \xF7 4); extractStemNumbers() skipped the word "Four" and falsely flagged divisor 4 against answer 4.'
+  },
+  {
+    questionId: "p4_fm_r1",
+    hintField: "hintLadder.L3",
+    classification: "false_positive",
+    quarantine: false,
+    rationale: 'Conditional decision rule ("Pick Yes if evenly divisible.") does not state whether 56 is divisible by 7.'
+  },
+  // ---- Ambiguous / Requires Human Review (5) ----
+  {
+    questionId: "p4_ang_g1",
+    hintField: "hintLadder.L1",
+    classification: "ambiguous_human_review",
+    quarantine: true,
+    rationale: 'Published item whose L1 names target option "Obtuse" alongside its angular range; paired with L3 ("90\xB0 < angle < 180\xB0"), it risks defeating classification recall. Quarantined pending reviewer wording check.'
+  },
+  {
+    questionId: "p3_ang_g1",
+    hintField: "hintLadder.L1",
+    classification: "ambiguous_human_review",
+    quarantine: true,
+    rationale: 'States "A triangle has 3 straight sides" for answer 3 angles; while teaching side-angle correspondence, it directly gives the integer 3 in L1.'
+  },
+  {
+    questionId: "p4_d3_t1",
+    hintField: "hintLadder.L1",
+    classification: "ambiguous_human_review",
+    quarantine: true,
+    rationale: 'States intermediate conversion "0.35 = 35/100" for canonical 7/20 (unsimplified form rejected by requireSimplified=true, yet skips the first conversion step in L1).'
+  },
+  {
+    questionId: "p4_sym_g1",
+    hintField: "hintLadder.L2",
+    classification: "ambiguous_human_review",
+    quarantine: true,
+    rationale: 'Mentions "all 4 sides are equal" which refers to square edges rather than symmetry lines, but coincides with canonical answer 4 alongside "2 + 2 = ___ lines" in L3.'
+  },
+  {
+    questionId: "p4_net_g1",
+    hintField: "hintLadder.L0",
+    classification: "ambiguous_human_review",
+    quarantine: true,
+    rationale: 'States "a square has 4 edges" in L0 (prior shape fact), but maps 1:1 to 4 triangular faces and item also leaks verbatim in L2.'
+  },
+  // ---- Genuine Answer Leakage (31 warnings across 27 questions) ----
+  {
+    questionId: "p5f_fm_i1",
+    hintField: "hintLadder.L2",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Prints canonical answer 6 explicitly inside both multiple lists ("Compare 2, 4, 6 with 3, 6, 9.").'
+  },
+  {
+    questionId: "p5f_fm_t1",
+    hintField: "hintLadder.L2",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Prints canonical answer 12 explicitly inside list ("List 6, 12, 18 and see which is divisible by 4.").'
+  },
+  {
+    questionId: "p1_2d_g2",
+    hintField: "hintLadder.L1",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Verbatim reveal ("One edge is curved; the cut edge is straight.") gives away count 1 directly in L1.'
+  },
+  {
+    questionId: "p2_3d_g1",
+    hintField: "hintLadder.L0",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Analogy ("Think of a dice cube numbered 1 to 6.") gives away exact face count 6 at L0.'
+  },
+  {
+    questionId: "p3_n10k_g1",
+    hintField: "hintLadder.L3",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Numeric-input item lists exact canonical answer 700 among three candidates ("Write 700, 70, or 7?").'
+  },
+  {
+    questionId: "p3_rf_i1",
+    hintField: "hintLadder.L2",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Solves equation in L2 ("Add 3/6 + 1/6 = 4/6."), printing acceptedEquivalent "4/6" verbatim.'
+  },
+  {
+    questionId: "p3_rf_i1",
+    hintField: "hintLadder.L3",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Repeats acceptedEquivalent "4/6" and reveals exact divisor ("Simplify 4/6 by dividing top and bottom by 2.").'
+  },
+  {
+    questionId: "p3_rf_t1",
+    hintField: "hintLadder.L2",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Prints "6/12" (equal to canonical 1/2 and present in acceptedEquivalents) in symmetric whole-complement problem.'
+  },
+  {
+    questionId: "p3_rf_t1",
+    hintField: "hintLadder.L3",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Solves complement arithmetic ("Empty = 12/12 \u2212 6/12 = ___/12.") and repeats acceptedEquivalent 6/12.'
+  },
+  {
+    questionId: "p3_ang_r1",
+    hintField: "hintLadder.L2",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Spells out canonical answer ("Count all four corners.") for answer 4.'
+  },
+  {
+    questionId: "p3_pp_i1",
+    hintField: "hintLadder.L3",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Directly states "4 corners \u2192 ___ pairs." giving away 4 right before the blank.'
+  },
+  {
+    questionId: "p3_bg_i1",
+    hintField: "hintLadder.L3",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Prints the exact answer 10 as the step interval ("Check: 10, 20, 30, 40, 50!").'
+  },
+  {
+    questionId: "p3_bg_r1",
+    hintField: "hintLadder.L1",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Prints the entire sequence including canonical answer 24 in L1 ("4, 8, 12, 16, 20, 24.").'
+  },
+  {
+    questionId: "p4_d3_i1",
+    hintField: "hintLadder.L3",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Prints computed numerator 28 verbatim ("28/100 = 0.___.") for canonical 0.28.'
+  },
+  {
+    questionId: "p4_das_r1",
+    hintField: "hintLadder.L2",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Prints canonical answer ("100 hundredths = 1 whole.") directly in L2.'
+  },
+  {
+    questionId: "p4_apc_r1",
+    hintField: "hintLadder.L2",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Prints exact multiplication answer ("Check 6\xD76=36, 7\xD77=49.") for side length 7.'
+  },
+  {
+    questionId: "p4_sym_r1",
+    hintField: "hintLadder.L3",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'L3 literally consists of the canonical answer ("2 lines.").'
+  },
+  {
+    questionId: "p4_net_g1",
+    hintField: "hintLadder.L2",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Verbatim answer reveal ("All 4 triangles meet at the top apex.") for canonical 4.'
+  },
+  {
+    questionId: "p4_net_r1",
+    hintField: "hintLadder.L1",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Directly states "Each of the 3 edges ... holds 1 rectangular side" for answer 3.'
+  },
+  {
+    questionId: "p4_net_r1",
+    hintField: "hintLadder.L3",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Verbatim answer reveal ("3 rectangles + 2 triangles = 5 faces total.") for answer 3.'
+  },
+  {
+    questionId: "p5f_ef_t1",
+    hintField: "hintLadder.L3",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Direct equivalent phrase leak ("Is 6 half of 12?") for simplest fraction 1/2.'
+  },
+  {
+    questionId: "p5f_mi_t1",
+    hintField: "hintLadder.L3",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Verbatim answer reveal ("Check: 3 full cakes = 6 halves.") for answer 3.'
+  },
+  {
+    questionId: "p5f_tm_r1",
+    hintField: "hintLadder.L3",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Verbatim answer reveal ("Think: 7 hours after noon.") for answer 7.'
+  },
+  {
+    questionId: "p5f_rs_r1",
+    hintField: "hintLadder.L3",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Explicit count reveal ("A rectangle has 4 sides and 4 corners.") for 4 right angles.'
+  },
+  {
+    questionId: "p6f_fd_i1",
+    hintField: "hintLadder.L1",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Solves division into exact mixed equivalent ("3/2 = 1 whole and 1/2.") for decimal 1.5.'
+  },
+  {
+    questionId: "p6f_fd_t1",
+    hintField: "hintLadder.L1",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Solves division into exact mixed equivalent ("1 whole and 1/4") for decimal 1.25.'
+  },
+  {
+    questionId: "p6f_fo_g2",
+    hintField: "hintLadder.L3",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Verbatim answer reveal ("Check: 8 quarters make 2 wholes.") for answer 8.'
+  },
+  {
+    questionId: "p6f_fo_t1",
+    hintField: "hintLadder.L3",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Verbatim answer reveal ("Check: 10 half-litres = 5 litres.") for answer 10.'
+  },
+  {
+    questionId: "p6f_dmd_t1",
+    hintField: "hintLadder.L2",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Prints exact acceptedEquivalent "1.50" in intermediate subtraction ("with 1.50 left").'
+  },
+  {
+    questionId: "p6f_dmd_t1",
+    hintField: "hintLadder.L3",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Prints "1.50" verbatim AND completes the second division step ("1.50 \xF7 3 = 0.50.").'
+  },
+  {
+    questionId: "p6f_rst_r1",
+    hintField: "hintLadder.L3",
+    classification: "genuine_leak",
+    quarantine: true,
+    rationale: 'Verbatim answer reveal ("Notice the angles are close to 60\xB0.") for canonical 60.'
+  }
+];
+var DECISION_BY_KEY = new Map(
+  HINT_LEAK_AUDIT_DECISIONS.map((d) => [`${d.questionId}::${d.hintField}`, d])
+);
+function lookupHintAuditDecision(questionId, hintField) {
+  return DECISION_BY_KEY.get(`${questionId}::${hintField}`);
+}
+var PLACEHOLDER_HINT_AUDIT_ENTRIES = [
+  {
+    questionId: "p1_nb_i1",
+    objectiveId: "p1_number_bonds_10",
+    approvalStatus: "approved_published",
+    hintsSupportProgressiveReasoning: true,
+    leaksAnswerPrematurely: false,
+    requiresHumanReview: false,
+    reviewNote: "L0\u2013L3 scaffold cleanly moves from part-whole prompt to subtraction template without leaking 2."
+  },
+  {
+    questionId: "p1_add20_i1",
+    objectiveId: "p1_add_sub_20",
+    approvalStatus: "in_review",
+    hintsSupportProgressiveReasoning: true,
+    leaksAnswerPrematurely: false,
+    requiresHumanReview: false,
+    reviewNote: "L0\u2013L3 bridge-to-10 scaffold is sound; objective remains in_review."
+  },
+  {
+    questionId: "p2_pv_i1",
+    objectiveId: "p2_place_value_1000",
+    approvalStatus: "approved_published",
+    hintsSupportProgressiveReasoning: true,
+    leaksAnswerPrematurely: false,
+    requiresHumanReview: false,
+    reviewNote: "L0\u2013L3 guide column counting from right to left without leaking 700."
+  },
+  {
+    questionId: "p2_frac_i1",
+    objectiveId: "p2_fraction_parts",
+    approvalStatus: "approved_published",
+    hintsSupportProgressiveReasoning: true,
+    leaksAnswerPrematurely: false,
+    requiresHumanReview: false,
+    reviewNote: "L0\u2013L3 guard against used-vs-left confusion without revealing 3/5."
+  },
+  {
+    questionId: "p3_eq_i1",
+    objectiveId: "p3_equiv_fractions",
+    approvalStatus: "approved_published",
+    hintsSupportProgressiveReasoning: true,
+    leaksAnswerPrematurely: false,
+    requiresHumanReview: false,
+    reviewNote: "L0\u2013L3 cue common factor division without revealing factor 2 or 2/5."
+  },
+  {
+    questionId: "p3_ap_i1",
+    objectiveId: "p3_area_perimeter",
+    approvalStatus: "approved_published",
+    hintsSupportProgressiveReasoning: true,
+    leaksAnswerPrematurely: false,
+    requiresHumanReview: false,
+    reviewNote: "L0\u2013L3 distinguish area from perimeter cleanly without revealing 36."
+  },
+  {
+    questionId: "p4_uf_i1",
+    objectiveId: "p4_unlike_fractions",
+    approvalStatus: "approved_published",
+    hintsSupportProgressiveReasoning: true,
+    leaksAnswerPrematurely: false,
+    requiresHumanReview: false,
+    reviewNote: "L0\u2013L3 cue numerator scaling without revealing 2 or 1/2."
+  },
+  {
+    questionId: "p4_ang_i1",
+    objectiveId: "p4_angles_turns",
+    approvalStatus: "approved_published",
+    hintsSupportProgressiveReasoning: true,
+    leaksAnswerPrematurely: false,
+    requiresHumanReview: false,
+    reviewNote: "L0\u2013L3 cue compass quarter-turn counting without revealing 2 turns or 180."
+  },
+  {
+    questionId: "p5s_bm_i1",
+    objectiveId: "p5s_bar_model_fractions",
+    approvalStatus: "approved_published",
+    hintsSupportProgressiveReasoning: true,
+    leaksAnswerPrematurely: false,
+    requiresHumanReview: false,
+    reviewNote: "L0\u2013L3 align remaining ml to unshaded units cleanly without revealing 750."
+  },
+  {
+    questionId: "p5s_rat_i1",
+    objectiveId: "p5s_ratio_basics",
+    approvalStatus: "in_review",
+    hintsSupportProgressiveReasoning: true,
+    leaksAnswerPrematurely: false,
+    requiresHumanReview: true,
+    reviewNote: "Hints safe, but item is quarantined due to P5 Standard -> P6 Standard syllabus mapping alert."
+  },
+  {
+    questionId: "p5s_pct_i1",
+    objectiveId: "p5s_percentage_qty",
+    approvalStatus: "approved_published",
+    hintsSupportProgressiveReasoning: true,
+    leaksAnswerPrematurely: false,
+    requiresHumanReview: false,
+    reviewNote: "L0\u2013L3 teach 10% + 5% decomposition without revealing 30."
+  },
+  {
+    questionId: "p5f_equiv_frac_ops__p5f_ef_i1",
+    objectiveId: "p5f_equiv_frac_ops",
+    approvalStatus: "approved_published",
+    hintsSupportProgressiveReasoning: true,
+    leaksAnswerPrematurely: false,
+    requiresHumanReview: false,
+    reviewNote: "L0\u2013L3 cue scaling quarters to eighths without leaking 6/8 or 5/8."
+  },
+  {
+    questionId: "p5f_pa_i1",
+    objectiveId: "p5f_perimeter_area_simple",
+    approvalStatus: "draft",
+    hintsSupportProgressiveReasoning: true,
+    leaksAnswerPrematurely: false,
+    requiresHumanReview: false,
+    reviewNote: "L0\u2013L3 scaffold perimeter without leaking 22; objective remains draft."
+  },
+  {
+    questionId: "p6s_alg_i1",
+    objectiveId: "p6s_algebra_intro",
+    approvalStatus: "approved_published",
+    hintsSupportProgressiveReasoning: true,
+    leaksAnswerPrematurely: false,
+    requiresHumanReview: true,
+    reviewNote: 'L3 ("Expression structure: (2 \xD7 unknown) + extra.") is heavy algebraic templating close to 2k + 4; safe only when adaptive engine demotes hint-assisted attempts from independent mastery, flagged for reviewer policy confirmation.'
+  },
+  {
+    questionId: "p6s_frp_i1",
+    objectiveId: "p6s_frp_connect",
+    approvalStatus: "changes_requested",
+    hintsSupportProgressiveReasoning: true,
+    leaksAnswerPrematurely: false,
+    requiresHumanReview: false,
+    reviewNote: "L0\u2013L3 scaffold ratio from 100% complement cleanly; objective remains changes_requested."
+  },
+  {
+    questionId: "p6f_pd_i1",
+    objectiveId: "p6f_percent_discount",
+    approvalStatus: "in_review",
+    hintsSupportProgressiveReasoning: true,
+    leaksAnswerPrematurely: false,
+    requiresHumanReview: false,
+    reviewNote: "L0\u2013L3 link 50% discount to halving without leaking 10; objective remains in_review."
+  }
+];
+var NEAR_DUPLICATE_AUDIT_DECISIONS = [
+  {
+    pairQuestionIds: ["p3_rf_r1", "p5f_equiv_frac_ops__p5f_ef_i1"],
+    sharedNormalizedStem: "find 3/4 1/8",
+    canonicalAnswer: "5/8",
+    decision: "preserve_both_distinct_cohorts",
+    rationale: "p3_rf_r1 is a P3 Core retention check (moe25_p3_frac_2, unpublished in_review) whereas p5f_equiv_frac_ops__p5f_ef_i1 is a P5 Foundation independent check (moe25_p5f_frac_4, approved_published) revisiting related fractions for Foundation learners. Preserve both records and schedule optional P5F story variation in Phase 2."
+  }
+];
+function applyAuditClassifications(questionId, issues) {
+  return issues.map((issue) => {
+    if (issue.code !== "HINT_ANSWER_LEAK_WARNING") {
+      return issue;
+    }
+    const decision = lookupHintAuditDecision(questionId, issue.field);
+    if (decision) {
+      return {
+        ...issue,
+        auditClassification: decision.classification,
+        auditRationale: decision.rationale
+      };
+    }
+    return {
+      ...issue,
+      auditClassification: "ambiguous_human_review",
+      auditRationale: "Unclassified hint leak warning detected; held for human curriculum review before publication."
+    };
+  });
+}
+function resolveQuarantineAndPublication(params) {
+  const { questionId, basePublicationStatus, baseIsActive, contentOrigin, issues } = params;
+  const hasLegacyMappingAlert = contentOrigin === "legacy_demo_needs_remapping" || issues.some((i) => i.code === "LEGACY_DEMO_NEEDS_REMAPPING" || i.code === "COHORT_SYLLABUS_MISMATCH");
+  const leakIssues = issues.filter((i) => i.code === "HINT_ANSWER_LEAK_WARNING");
+  const hasGenuineLeak = leakIssues.some((i) => i.auditClassification === "genuine_leak");
+  const hasAmbiguousReview = leakIssues.some(
+    (i) => i.auditClassification === "ambiguous_human_review"
+  );
+  const placeholderFlagged = PLACEHOLDER_HINT_AUDIT_ENTRIES.some(
+    (p) => p.questionId === questionId && p.requiresHumanReview
+  );
+  if (hasGenuineLeak) {
+    return {
+      publicationStatus: "unpublished_draft",
+      isActive: false,
+      quarantineStatus: "quarantined_hint_leak",
+      quarantineReason: "Quarantined due to confirmed L0\u2013L3 hint answer leakage; withheld from students until hints are rewritten and re-verified.",
+      requiresHumanReview: true
+    };
+  }
+  if (hasLegacyMappingAlert) {
+    return {
+      publicationStatus: "unpublished_draft",
+      isActive: false,
+      quarantineStatus: "quarantined_legacy_mapping",
+      quarantineReason: "Quarantined pending authoritative P6 Standard syllabus remapping verification (p5s_ratio_basics).",
+      requiresHumanReview: true
+    };
+  }
+  if (hasAmbiguousReview) {
+    return {
+      publicationStatus: "unpublished_draft",
+      isActive: false,
+      quarantineStatus: "quarantined_human_review",
+      quarantineReason: "Quarantined pending human reviewer decision on ambiguous L0\u2013L3 hint wording.",
+      requiresHumanReview: true
+    };
+  }
+  return {
+    publicationStatus: basePublicationStatus,
+    isActive: baseIsActive,
+    quarantineStatus: "none",
+    quarantineReason: null,
+    requiresHumanReview: placeholderFlagged
+  };
+}
+
 // server/lib/questionBankValidator.ts
 var DIFFICULTY_AXES = [
   "numberComplexity",
@@ -17635,6 +17615,9 @@ function mapApprovalToPublicationStatus(approvalStatus) {
   }
 }
 function deriveSourceProvenance(obj) {
+  if (obj.authorId === "ai_generated_question_bank") {
+    return "ai_generated";
+  }
   if (obj.authorId === "demo_author_seed") {
     return "legacy_seed_curated";
   }
@@ -17683,6 +17666,7 @@ function toPublicQuestion(bundleOrPublic) {
     objectiveCode: bundleOrPublic.objectiveCode,
     objectiveTitle: bundleOrPublic.objectiveTitle,
     officialTopicId: bundleOrPublic.officialTopicId,
+    microTopicId: bundleOrPublic.microTopicId ?? null,
     officialSyllabusRef: bundleOrPublic.officialSyllabusRef,
     officialPdfPage: bundleOrPublic.officialPdfPage,
     cohort: bundleOrPublic.cohort,
@@ -17709,6 +17693,7 @@ function toPublicQuestion(bundleOrPublic) {
     difficulty: { ...bundleOrPublic.difficulty },
     difficultyVersion: bundleOrPublic.difficultyVersion,
     difficultyBand: bundleOrPublic.difficultyBand,
+    difficultyLevel: bundleOrPublic.difficultyLevel ?? Math.max(1, Math.min(10, Math.round((bundleOrPublic.difficultyMean - 1) / 3 * 9) + 1)),
     difficultyMean: bundleOrPublic.difficultyMean,
     purpose: bundleOrPublic.purpose,
     instructionalApproaches: [...bundleOrPublic.instructionalApproaches],
@@ -17731,8 +17716,13 @@ function toPublicQuestion(bundleOrPublic) {
     updatedAt: bundleOrPublic.updatedAt
   };
 }
+function toStudentDeliveryQuestion(bundleOrPublic) {
+  const { difficultyLevel: _internalDifficultyLevel, ...studentQuestion } = toPublicQuestion(bundleOrPublic);
+  void _internalDifficultyLevel;
+  return studentQuestion;
+}
 function validateQuestionInput(params) {
-  const { questionId, objective, item, topicMap, collidingSourceItemId, checkedAt } = params;
+  const { questionId, objective, item, topicMap: topicMap2, collidingSourceItemId, checkedAt } = params;
   const issues = [];
   if (!VALID_ID_RE.test(questionId)) {
     issues.push({
@@ -17766,7 +17756,7 @@ function validateQuestionInput(params) {
       message: "Both taskVersionId and variantFamilyId are required."
     });
   }
-  const syllabusTopic = objective.officialTopicId ? topicMap.get(objective.officialTopicId) : void 0;
+  const syllabusTopic = objective.officialTopicId ? topicMap2.get(objective.officialTopicId) : void 0;
   if (!objective.officialTopicId || !syllabusTopic) {
     issues.push({
       code: "MISSING_OR_UNKNOWN_SYLLABUS_TOPIC",
@@ -17935,7 +17925,7 @@ function buildCanonicalQuestionBundle(params) {
     questionId,
     objective,
     item,
-    topicMap,
+    topicMap: topicMap2,
     collidingSourceItemId,
     collisionGroupQuestionIds,
     timestampIso
@@ -17948,7 +17938,7 @@ function buildCanonicalQuestionBundle(params) {
     questionId,
     objective,
     item,
-    topicMap,
+    topicMap: topicMap2,
     collidingSourceItemId,
     checkedAt: timestampIso
   });
@@ -17976,6 +17966,7 @@ function buildCanonicalQuestionBundle(params) {
     objectiveCode: objective.code,
     objectiveTitle: objective.title,
     officialTopicId: objective.officialTopicId ?? null,
+    microTopicId: item.microTopicId ?? null,
     officialSyllabusRef: objective.officialSyllabusRef ?? null,
     officialPdfPage: objective.officialPdfPage ?? null,
     cohort,
@@ -18002,6 +17993,7 @@ function buildCanonicalQuestionBundle(params) {
     difficulty: { ...item.difficulty },
     difficultyVersion: DIFFICULTY_VECTOR_VERSION,
     difficultyBand,
+    difficultyLevel: Math.max(1, Math.min(10, Math.round((difficultyMean - 1) / 3 * 9) + 1)),
     difficultyMean,
     purpose: item.purpose,
     instructionalApproaches: deriveInstructionalApproaches(item, item.slpDimensions),
@@ -18126,7 +18118,1118 @@ function buildWorkedExampleCatalogRecord(objective, timestampIso) {
   };
 }
 
+// server/services/p6CollaborativeReview.ts
+var REVIEW_DIMENSIONS = ["curriculum", "mathematics", "hintSafety"];
+var topicMap = new Map(MOE_SYLLABUS_TOPICS.map((topic) => [topic.id, topic]));
+var hash = (value) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
+var cached;
+function getP6ReviewCatalog() {
+  if (cached) return cached;
+  const root = join(process.cwd(), "content", "drafts", "question-bank");
+  const groups = /* @__PURE__ */ new Map();
+  for (const dir of readdirSync(root, { withFileTypes: true })) {
+    if (!dir.isDirectory() || !/^(p6-|p6s-|p6f-|sg-math-p6)/.test(dir.name)) continue;
+    for (const file of readdirSync(join(root, dir.name)).filter((f) => f.endsWith(".json")).sort()) {
+      const source = JSON.parse(readFileSync(join(root, dir.name, file), "utf8"));
+      const raw = source.target.microTopicId;
+      const id = raw.startsWith("sg-math-") ? raw : "sg-math-" + raw;
+      const group = groups.get(id) ?? [];
+      group.push({ level: source.target.internalDifficultyLevel, questions: source.questions, source });
+      groups.set(id, group);
+    }
+  }
+  const result = /* @__PURE__ */ new Map();
+  const ids = /* @__PURE__ */ new Set();
+  for (const [id, batches] of groups) {
+    const official = SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.find((t2) => t2.id === id && t2.grade === "P6" && t2.scope === "moe_official");
+    if (!official || batches.length !== 10 || new Set(batches.map((b) => b.level)).size !== 10) throw new Error("Invalid P6 review source: " + id);
+    batches.sort((a, b) => a.level - b.level);
+    const questions = batches.flatMap((b) => b.questions.map((q) => ({ ...q, microTopicId: id, internalDifficultyLevel: b.level })));
+    for (const q of questions) {
+      if (ids.has(q.questionId)) throw new Error("Duplicate P6 review question");
+      ids.add(q.questionId);
+    }
+    const objective = makeP6Objective(id, questions);
+    const example = questions.find((q) => q.purpose === "guided_practice");
+    if (!example) throw new Error("Missing P6 worked example");
+    objective.workedExample = {
+      problem: example.prompt.replace(/^(guided practice)\s*[—-]\s*/i, ""),
+      steps: [{ title: "Worked solution", expression: "", explanation: example.workedSolution }],
+      finalAnswer: example.answer
+    };
+    result.set(id, { id, objective, questions, digest: hash({ sources: batches.map((b) => b.source), objective }) });
+  }
+  cached = result;
+  return result;
+}
+function reviewIsComplete(review, digest) {
+  if (!review || !review.decisions || review.topicDigest !== digest) return false;
+  const decisions = REVIEW_DIMENSIONS.map((dimension) => review.decisions[dimension]);
+  return decisions.every((d) => d?.decision === "approve" && Boolean(d.uid)) && new Set(decisions.map((d) => d?.uid)).size >= 2;
+}
+function updateQuestionReview(previous, digest, dimension, decision) {
+  const decisions = previous?.topicDigest === digest ? { ...previous.decisions } : {};
+  const existing = decisions[dimension];
+  if (existing && existing.uid !== decision.uid) throw new Error("This review belongs to another reviewer.");
+  decisions[dimension] = decision;
+  return { topicDigest: digest, decisions };
+}
+function buildReviewedBundle(topic, question) {
+  return buildCanonicalQuestionBundle({
+    questionId: question.questionId,
+    objective: topic.objective,
+    item: makeP6Item(question, topic.objective),
+    topicMap,
+    collidingSourceItemId: false,
+    collisionGroupQuestionIds: [question.questionId],
+    timestampIso: "2026-12-29T00:00:00.000Z"
+  });
+}
+function canReleaseTopic(topic, reviews) {
+  return reviews.length === topic.questions.length && reviews.every((r) => reviewIsComplete(r, topic.digest)) && topic.questions.every((q) => {
+    const b = buildReviewedBundle(topic, q);
+    return b.validationRecord.isValid && b.validationRecord.evaluatorSmokePassed && b.publicRecord.publicationStatus === "published" && b.publicRecord.quarantineStatus === "none" && !b.publicRecord.requiresHumanReview;
+  });
+}
+var FirestoreP6ReviewStore = class {
+  constructor(db) {
+    this.db = db;
+  }
+  topicRef(id) {
+    return this.db.collection("p6ReviewTopics").doc(id);
+  }
+  async getActivity(id) {
+    const events = await this.topicRef(id).collection("events").orderBy("at", "desc").limit(50).get();
+    return events.docs.map((doc) => doc.data());
+  }
+  async getProgress(ids) {
+    if (!ids.length) return [];
+    const snaps = await this.db.getAll(...ids.map((id) => this.topicRef(id)));
+    return snaps.map((s) => s.data() ?? {});
+  }
+  async getRelease(id) {
+    return (await this.topicRef(id).get()).data()?.release;
+  }
+  async getReviews(id, ids) {
+    if (!ids.length) return [];
+    const snaps = await this.db.getAll(...ids.map((q) => this.topicRef(id).collection("questions").doc(q)));
+    return snaps.map((s) => s.exists ? s.data() : void 0);
+  }
+  audit(tx, id, event) {
+    tx.create(this.topicRef(id).collection("events").doc(randomUUID()), { at: (/* @__PURE__ */ new Date()).toISOString(), ...event });
+  }
+  async decide(topic, questionId, dimension, decision) {
+    const ref = this.topicRef(topic.id), qref = ref.collection("questions").doc(questionId);
+    return this.db.runTransaction(async (tx) => {
+      const [topicSnap, snap] = await tx.getAll(ref, qref);
+      const next = updateQuestionReview(snap.exists ? snap.data() : void 0, topic.digest, dimension, decision);
+      const progress = topicSnap.data();
+      const previous = snap.exists ? snap.data() : void 0;
+      const sameRevision = progress?.digest === topic.digest;
+      const completeCount = (sameRevision ? progress?.completeCount ?? 0 : 0) - (sameRevision && reviewIsComplete(previous, topic.digest) ? 1 : 0) + (reviewIsComplete(next, topic.digest) ? 1 : 0);
+      const flagged = (r) => r?.topicDigest === topic.digest && REVIEW_DIMENSIONS.some((d) => r.decisions[d]?.decision === "changes_requested");
+      const flaggedCount = (sameRevision ? progress?.flaggedCount ?? 0 : 0) - (sameRevision && flagged(previous) ? 1 : 0) + (flagged(next) ? 1 : 0);
+      tx.set(qref, next);
+      tx.set(ref, { digest: topic.digest, completeCount, flaggedCount, release: null, updatedAt: decision.at }, { merge: true });
+      this.audit(tx, topic.id, { action: "review", questionId, dimension, ...decision, digest: topic.digest });
+      return next;
+    });
+  }
+  async publish(topic, uid) {
+    const ref = this.topicRef(topic.id);
+    return this.db.runTransaction(async (tx) => {
+      await tx.get(ref);
+      const snaps = await tx.getAll(...topic.questions.map((q) => ref.collection("questions").doc(q.questionId)));
+      const reviews = snaps.map((s) => s.exists ? s.data() : void 0);
+      if (!canReleaseTopic(topic, reviews)) throw new Error("All questions need independent reviews and passing validation.");
+      const release = { digest: topic.digest, publishedBy: uid, publishedAt: (/* @__PURE__ */ new Date()).toISOString() };
+      tx.set(ref, { release }, { merge: true });
+      this.audit(tx, topic.id, { action: "publish", ...release });
+      return release;
+    });
+  }
+  async withdraw(topic, uid, note) {
+    const ref = this.topicRef(topic.id);
+    await this.db.runTransaction(async (tx) => {
+      await tx.get(ref);
+      tx.set(ref, { release: null, updatedAt: (/* @__PURE__ */ new Date()).toISOString() }, { merge: true });
+      this.audit(tx, topic.id, { action: "withdraw", uid, note, digest: topic.digest, at: (/* @__PURE__ */ new Date()).toISOString() });
+    });
+  }
+};
+function isCurrentRelease(topic, release) {
+  return Boolean(release && release.digest === topic.digest && release.publishedBy);
+}
+function findManagedQuestion(id) {
+  for (const topic of getP6ReviewCatalog().values()) {
+    const question = topic.questions.find((q) => q.questionId === id);
+    if (question) return { topic, question };
+  }
+  return void 0;
+}
+
+// server/services/p6ManagedDelivery.ts
+async function releasedP6Topics(store, objectiveId) {
+  const topics = [...getP6ReviewCatalog().values()].filter((t2) => !objectiveId || t2.objective.id === objectiveId);
+  const states = await store.getProgress(topics.map((t2) => t2.id));
+  return topics.filter((t2, i) => isCurrentRelease(t2, states[i]?.release ?? void 0));
+}
+function eligibleQuestion(topic, id) {
+  return topic.questions.find((q) => q.questionId === id && q.questionId !== topic.questions.find((x) => x.purpose === "guided_practice")?.questionId);
+}
+async function getReleasedP6Question(store, id) {
+  const match = findManagedQuestion(id);
+  if (!match || !eligibleQuestion(match.topic, id) || !isCurrentRelease(match.topic, await store.getRelease(match.topic.id))) return null;
+  const bundle = buildReviewedBundle(match.topic, match.question);
+  if (!bundle.validationRecord.isValid || !bundle.validationRecord.evaluatorSmokePassed || bundle.publicRecord.quarantineStatus !== "none" || bundle.publicRecord.requiresHumanReview) return null;
+  return bundle;
+}
+async function queryReleasedP6(store, filter) {
+  const topics = (await releasedP6Topics(store, filter.objectiveId)).filter((t2) => (!filter.pathway || t2.objective.pathway === filter.pathway) && (!filter.microTopicId || t2.id === filter.microTopicId) && (!filter.officialTopicId || t2.objective.officialTopicId === filter.officialTopicId) && (!filter.cohort || filter.cohort === (t2.objective.pathway === "Foundation" ? "P6_Foundation" : "P6_Standard")) && (!filter.topic || t2.objective.topic === filter.topic));
+  const rows2 = topics.flatMap((t2) => t2.questions.filter(
+    (q) => q.questionId !== t2.questions.find((x) => x.purpose === "guided_practice")?.questionId && (!filter.purpose || q.purpose === filter.purpose) && (!filter.format || q.format === filter.format)
+  ).map((q) => ({ t: t2, q }))).sort((a, b) => a.q.questionId.localeCompare(b.q.questionId));
+  const records = filter.difficultyBand ? rows2.map(({ t: t2, q }) => buildReviewedBundle(t2, q).publicRecord).filter((q) => q.difficultyBand === filter.difficultyBand) : null;
+  const entries = records ? records.map((record) => ({ id: record.questionId, record })) : rows2.map(({ q }, index) => ({ id: q.questionId, index }));
+  const after = filter.cursor ? entries.filter((r) => r.id.localeCompare(filter.cursor) > 0) : entries;
+  const limit = Math.max(1, Math.min(50, filter.limit ?? 20));
+  const page = after.slice(0, limit);
+  const items = page.map((r) => r.record ?? buildReviewedBundle(rows2[r.index].t, rows2[r.index].q).publicRecord);
+  return {
+    items,
+    totalMatched: entries.length,
+    pageSize: limit,
+    hasMore: after.length > limit,
+    nextCursor: after.length > limit ? page[page.length - 1].id : null,
+    source: "static_fallback"
+  };
+}
+async function selectReleasedP6(store, params) {
+  const topic = (await releasedP6Topics(store, params.objectiveId)).find((t2) => t2.objective.pathway === params.pathway);
+  if (!topic) return null;
+  const example = topic.questions.find((q2) => q2.purpose === "guided_practice")?.questionId;
+  const candidates = topic.questions.filter((q2) => q2.questionId !== example && (!params.purpose || q2.purpose === params.purpose || params.allowPurposeFallback));
+  const score = (q2) => (params.purpose && q2.purpose !== params.purpose ? 1e4 : 0) + (params.exposedQuestionIds.includes(q2.questionId) ? 1e3 : 0) + (params.recentVariantFamilies.includes(q2.variantFamilyId) ? 100 : 0) + (params.recentFormats.includes(q2.format) ? 15 : 0) + Math.abs((q2.internalDifficultyLevel ?? 5) - params.targetLevel) * 2;
+  const q = candidates.sort((a, b) => score(a) - score(b) || a.questionId.localeCompare(b.questionId))[0];
+  return q ? buildReviewedBundle(topic, q).publicRecord : null;
+}
+async function evaluateReleasedP6(store, id, rawInput, skipped) {
+  const bundle = await getReleasedP6Question(store, id);
+  if (!bundle) return null;
+  const c = bundle.confidentialRecord;
+  const result = evaluateDeterministicAnswer(rawInput, c.evaluator, skipped);
+  return {
+    found: true,
+    outcome: result.outcome,
+    score: result.score,
+    normalizedValue: result.normalizedValue,
+    feedback: result.feedback,
+    misconceptionCode: "",
+    resolvedMisconceptionIndexes: [],
+    tutorNote: c.explanation,
+    workingSummary: c.workedSolution,
+    keyTakeaway: c.keyTakeaway,
+    correctOptionId: skipped ? null : c.optionsConfidential.find((o2) => o2.isCorrect)?.id ?? null,
+    evaluatorVersion: c.evaluator.evaluatorVersion,
+    source: "static_fallback"
+  };
+}
+
+// server/routes/p6Review.ts
+import express from "express";
+
+// server/lib/firebaseAdmin.ts
+import fs2 from "node:fs";
+import {
+  applicationDefault,
+  cert,
+  getApps,
+  initializeApp
+} from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
+import { getFirestore } from "firebase-admin/firestore";
+var defaultDeps = {
+  getApps,
+  initializeApp: (options) => initializeApp(options),
+  getFirestore: (app, databaseId) => databaseId ? getFirestore(app, databaseId) : getFirestore(app),
+  cert: (sa) => cert(sa),
+  applicationDefault: () => applicationDefault(),
+  fileExists: (filePath) => fs2.existsSync(filePath),
+  readFile: (filePath) => fs2.readFileSync(filePath, "utf8")
+};
+var cachedApp = null;
+var cachedDb = null;
+var cachedStatus = null;
+function buildInitError(env, errorCode, message, category) {
+  logEvent("error", "Firebase Admin initialisation rejected", {
+    errorCode,
+    category
+  });
+  return {
+    configured: false,
+    mode: "init_error",
+    projectId: env.firebaseProjectId,
+    databaseId: env.firebaseDatabaseId,
+    errorCode,
+    message
+  };
+}
+function parseJsonRedacted(rawJson) {
+  try {
+    const parsed = JSON.parse(rawJson);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return { ok: false };
+    }
+    return { ok: true, value: parsed };
+  } catch {
+    return { ok: false };
+  }
+}
+function parseServiceAccountJson(rawJson) {
+  const parsed = parseJsonRedacted(rawJson);
+  if (!parsed.ok) {
+    return { ok: false, errorCode: "INVALID_SERVICE_ACCOUNT_JSON" };
+  }
+  const obj = parsed.value;
+  const projectId = typeof obj.project_id === "string" ? obj.project_id.trim() : "";
+  const clientEmail = typeof obj.client_email === "string" ? obj.client_email.trim() : "";
+  const privateKeyRaw = typeof obj.private_key === "string" ? obj.private_key : "";
+  if (!projectId || !clientEmail || !privateKeyRaw.includes("BEGIN")) {
+    return { ok: false, errorCode: "SERVICE_ACCOUNT_MISSING_FIELDS" };
+  }
+  return {
+    ok: true,
+    data: {
+      project_id: projectId,
+      client_email: clientEmail,
+      private_key: privateKeyRaw.replace(/\\n/g, "\n")
+    }
+  };
+}
+function checkConfiguredIdentifiers(env) {
+  if (!env.firebaseProjectId) {
+    return buildInitError(
+      env,
+      "MISSING_PROJECT_ID",
+      "Firebase project ID is not configured.",
+      "config_validation"
+    );
+  }
+  if (env.clientFirebaseProjectId && env.firebaseProjectId !== env.clientFirebaseProjectId) {
+    return buildInitError(
+      env,
+      "PROJECT_ID_MISMATCH",
+      "Configured server Firebase project ID does not match firebase-applet-config.json.",
+      "config_consistency"
+    );
+  }
+  if (env.clientFirebaseDatabaseId && env.firebaseDatabaseId && env.firebaseDatabaseId !== env.clientFirebaseDatabaseId) {
+    return buildInitError(
+      env,
+      "DATABASE_ID_MISMATCH",
+      "Configured server Firestore database ID does not match firebase-applet-config.json.",
+      "config_consistency"
+    );
+  }
+  return null;
+}
+function readAdcCredentialProjectId(filePath, deps) {
+  try {
+    const raw = deps.readFile(filePath);
+    const parsed = parseJsonRedacted(raw);
+    if (!parsed.ok) return null;
+    const obj = parsed.value;
+    if (typeof obj.project_id === "string" && obj.project_id.trim()) {
+      return obj.project_id.trim();
+    }
+    if (typeof obj.quota_project_id === "string" && obj.quota_project_id.trim()) {
+      return obj.quota_project_id.trim();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+function initializeFirebaseAdmin(env, customDeps = {}) {
+  const deps = { ...defaultDeps, ...customDeps };
+  const hasServiceAccountJson = Boolean(env.firebaseServiceAccountJson);
+  const hasCredsFile = Boolean(env.googleApplicationCredentials);
+  const hasAdcFlag = env.firebaseUseAdc;
+  if (hasServiceAccountJson && (hasCredsFile || hasAdcFlag)) {
+    return {
+      app: null,
+      db: null,
+      status: buildInitError(
+        env,
+        "CONFLICTING_CREDENTIAL_CONFIG",
+        "Conflicting Firebase Admin credential settings detected. Configure only FIREBASE_SERVICE_ACCOUNT_JSON or ADC (GOOGLE_APPLICATION_CREDENTIALS / FIREBASE_USE_ADC), not both.",
+        "credential_conflict"
+      )
+    };
+  }
+  const existingApps = deps.getApps();
+  if (existingApps.length > 0) {
+    const existingApp = existingApps[0];
+    const idError = checkConfiguredIdentifiers(env);
+    if (idError) {
+      return { app: null, db: null, status: idError };
+    }
+    const existingProjectId = typeof existingApp.options?.projectId === "string" && existingApp.options.projectId.trim() ? existingApp.options.projectId.trim() : null;
+    if (existingProjectId && existingProjectId !== env.firebaseProjectId) {
+      return {
+        app: null,
+        db: null,
+        status: buildInitError(
+          env,
+          "EXISTING_APP_PROJECT_MISMATCH",
+          "Existing Firebase Admin app targets a different project ID than configured.",
+          "existing_app_consistency"
+        )
+      };
+    }
+    const db = env.firebaseDatabaseId ? deps.getFirestore(existingApp, env.firebaseDatabaseId) : deps.getFirestore(existingApp);
+    const status = {
+      configured: true,
+      mode: "existing_app",
+      projectId: existingProjectId ?? env.firebaseProjectId,
+      databaseId: env.firebaseDatabaseId,
+      message: "Firebase Admin reusing existing initialised app instance."
+    };
+    return { app: existingApp, db, status };
+  }
+  if (hasServiceAccountJson) {
+    const idError = checkConfiguredIdentifiers(env);
+    if (idError) {
+      return { app: null, db: null, status: idError };
+    }
+    const parsed = parseServiceAccountJson(env.firebaseServiceAccountJson);
+    if (!parsed.ok) {
+      return {
+        app: null,
+        db: null,
+        status: buildInitError(
+          env,
+          parsed.errorCode,
+          parsed.errorCode === "INVALID_SERVICE_ACCOUNT_JSON" ? "FIREBASE_SERVICE_ACCOUNT_JSON is not valid JSON." : "FIREBASE_SERVICE_ACCOUNT_JSON is missing required service account fields.",
+          "service_account_validation"
+        )
+      };
+    }
+    const sa = parsed.data;
+    if (sa.project_id !== env.firebaseProjectId) {
+      return {
+        app: null,
+        db: null,
+        status: buildInitError(
+          env,
+          "PROJECT_ID_MISMATCH",
+          "Service account project_id does not match the configured Firebase project ID.",
+          "service_account_consistency"
+        )
+      };
+    }
+    if (env.clientFirebaseProjectId && sa.project_id !== env.clientFirebaseProjectId) {
+      return {
+        app: null,
+        db: null,
+        status: buildInitError(
+          env,
+          "PROJECT_ID_MISMATCH",
+          "Service account project_id does not match firebase-applet-config.json.",
+          "service_account_consistency"
+        )
+      };
+    }
+    try {
+      const serviceAccount = {
+        projectId: sa.project_id,
+        clientEmail: sa.client_email,
+        privateKey: sa.private_key
+      };
+      const app = deps.initializeApp({
+        credential: deps.cert(serviceAccount),
+        projectId: sa.project_id
+      });
+      const db = env.firebaseDatabaseId ? deps.getFirestore(app, env.firebaseDatabaseId) : deps.getFirestore(app);
+      const status = {
+        configured: true,
+        mode: "service_account_json",
+        projectId: sa.project_id,
+        databaseId: env.firebaseDatabaseId,
+        message: "Firebase Admin initialised via FIREBASE_SERVICE_ACCOUNT_JSON."
+      };
+      logEvent("info", "Firebase Admin initialised", {
+        mode: status.mode,
+        projectId: status.projectId,
+        databaseId: status.databaseId
+      });
+      return { app, db, status };
+    } catch {
+      return {
+        app: null,
+        db: null,
+        status: buildInitError(
+          env,
+          "ADMIN_INIT_FAILED",
+          "Firebase Admin failed to initialise with the supplied service account configuration.",
+          "firebase_admin_init"
+        )
+      };
+    }
+  }
+  if (hasCredsFile || hasAdcFlag) {
+    const idError = checkConfiguredIdentifiers(env);
+    if (idError) {
+      return { app: null, db: null, status: idError };
+    }
+    if (hasCredsFile) {
+      const credsPath = env.googleApplicationCredentials;
+      if (!deps.fileExists(credsPath)) {
+        return {
+          app: null,
+          db: null,
+          status: buildInitError(
+            env,
+            "CREDENTIAL_FILE_NOT_FOUND",
+            "Configured GOOGLE_APPLICATION_CREDENTIALS file could not be found.",
+            "adc_validation"
+          )
+        };
+      }
+      const adcProjectId = readAdcCredentialProjectId(credsPath, deps);
+      if (adcProjectId && (adcProjectId !== env.firebaseProjectId || env.clientFirebaseProjectId && adcProjectId !== env.clientFirebaseProjectId)) {
+        return {
+          app: null,
+          db: null,
+          status: buildInitError(
+            env,
+            "ADC_PROJECT_ID_MISMATCH",
+            "ADC credential project ID does not match the configured Firebase project ID.",
+            "adc_consistency"
+          )
+        };
+      }
+    }
+    try {
+      const app = deps.initializeApp({
+        credential: deps.applicationDefault(),
+        projectId: env.firebaseProjectId ?? void 0
+      });
+      const db = env.firebaseDatabaseId ? deps.getFirestore(app, env.firebaseDatabaseId) : deps.getFirestore(app);
+      const status = {
+        configured: true,
+        mode: "application_default",
+        projectId: env.firebaseProjectId,
+        databaseId: env.firebaseDatabaseId,
+        message: "Firebase Admin initialised via Google Cloud Application Default Credentials."
+      };
+      logEvent("info", "Firebase Admin initialised", {
+        mode: status.mode,
+        projectId: status.projectId,
+        databaseId: status.databaseId
+      });
+      return { app, db, status };
+    } catch {
+      return {
+        app: null,
+        db: null,
+        status: buildInitError(
+          env,
+          "ADC_INIT_FAILED",
+          "Firebase Admin Application Default Credentials failed to initialise.",
+          "firebase_admin_adc_init"
+        )
+      };
+    }
+  }
+  return {
+    app: null,
+    db: null,
+    status: {
+      configured: false,
+      mode: "not_configured",
+      projectId: env.firebaseProjectId,
+      databaseId: env.firebaseDatabaseId,
+      message: "Set FIREBASE_SERVICE_ACCOUNT_JSON or ADC (GOOGLE_APPLICATION_CREDENTIALS / FIREBASE_USE_ADC=true) to enable server-side token verification and Admin Firestore access."
+    }
+  };
+}
+function initFirebaseAdminCached(env) {
+  if (cachedStatus) return cachedStatus;
+  const result = initializeFirebaseAdmin(env);
+  cachedApp = result.app;
+  cachedDb = result.db;
+  cachedStatus = result.status;
+  return cachedStatus;
+}
+function getFirebaseAdminStatus(env = loadServerEnv()) {
+  return initFirebaseAdminCached(env);
+}
+function getAdminFirestore(env = loadServerEnv()) {
+  const status = initFirebaseAdminCached(env);
+  return status.configured ? cachedDb : null;
+}
+var FirebaseAdminNotConfiguredError = class extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "FirebaseAdminNotConfiguredError";
+  }
+};
+async function verifyFirebaseIdToken(idToken, env = loadServerEnv()) {
+  const status = initFirebaseAdminCached(env);
+  if (!status.configured || !cachedApp) {
+    throw new FirebaseAdminNotConfiguredError(status.message);
+  }
+  return getAuth(cachedApp).verifyIdToken(idToken, true);
+}
+async function resolveServerRole(decoded, env = loadServerEnv()) {
+  const emailVerified = decoded.email_verified === true;
+  const db = getAdminFirestore(env);
+  if (!db) {
+    return "student";
+  }
+  if (emailVerified) {
+    const adminMarkerSnap = await db.doc(`admins/${decoded.uid}`).get();
+    if (adminMarkerSnap.exists) {
+      return "admin";
+    }
+  }
+  const roleSnap = await db.doc(`userRoles/${decoded.uid}`).get();
+  if (roleSnap.exists) {
+    const rawRole = roleSnap.data()?.role;
+    if (rawRole === "reviewer" && emailVerified) return "reviewer";
+    if (rawRole === "parent") return "parent";
+    if (rawRole === "student") return "student";
+  }
+  return "student";
+}
+
+// server/middleware/auth.ts
+var JWT_SHAPE_PATTERN = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
+function extractBearerToken(authorizationHeader) {
+  if (!authorizationHeader || typeof authorizationHeader !== "string") return null;
+  const trimmed = authorizationHeader.trim();
+  const match = /^Bearer\s+(\S+)$/i.exec(trimmed);
+  if (!match) return null;
+  const token = match[1];
+  if (!JWT_SHAPE_PATTERN.test(token)) return null;
+  return token;
+}
+function createAuthMiddleware(deps = {}) {
+  const env = deps.env ?? loadServerEnv();
+  const hasCustomVerifier = typeof deps.verifyToken === "function";
+  const getStatus = deps.getStatus ?? (() => getFirebaseAdminStatus(env));
+  const verifyToken = deps.verifyToken ?? ((token) => verifyFirebaseIdToken(token, env));
+  const resolveRole = deps.resolveRole ?? ((decoded) => resolveServerRole(decoded, env));
+  return async function requireAuthMiddleware(req, _res, next) {
+    try {
+      const token = extractBearerToken(req.headers.authorization);
+      if (!token) {
+        next(new ApiError(401, "UNAUTHENTICATED", "Valid Bearer authentication token is required."));
+        return;
+      }
+      if (!hasCustomVerifier) {
+        const status = getStatus();
+        if (!status.configured) {
+          next(
+            new ApiError(
+              503,
+              "FIREBASE_ADMIN_NOT_CONFIGURED",
+              "Server-side Firebase authentication is not configured yet."
+            )
+          );
+          return;
+        }
+      }
+      let decoded;
+      try {
+        decoded = await verifyToken(token);
+      } catch (err) {
+        if (err instanceof FirebaseAdminNotConfiguredError) {
+          next(
+            new ApiError(
+              503,
+              "FIREBASE_ADMIN_NOT_CONFIGURED",
+              "Server-side Firebase authentication is not configured yet."
+            )
+          );
+          return;
+        }
+        next(new ApiError(401, "INVALID_TOKEN", "Authentication token is invalid, expired, or revoked."));
+        return;
+      }
+      if (!decoded || typeof decoded.uid !== "string" || !decoded.uid.trim()) {
+        next(new ApiError(401, "INVALID_TOKEN", "Authentication token is missing required identity claims."));
+        return;
+      }
+      const role = await resolveRole(decoded);
+      const email = typeof decoded.email === "string" ? decoded.email.trim().toLowerCase() : null;
+      const emailVerified = decoded.email_verified === true;
+      req.serverAuth = {
+        uid: decoded.uid,
+        email,
+        emailVerified,
+        role,
+        claims: {
+          sub: decoded.sub,
+          iss: decoded.iss,
+          aud: decoded.aud,
+          exp: decoded.exp,
+          iat: decoded.iat
+        }
+      };
+      next();
+    } catch (err) {
+      next(err);
+    }
+  };
+}
+var requireAuth = createAuthMiddleware();
+function requireVerifiedEmail(req, _res, next) {
+  const auth = req.serverAuth;
+  if (!auth) {
+    next(new ApiError(401, "UNAUTHENTICATED", "Authentication required."));
+    return;
+  }
+  if (!auth.emailVerified) {
+    next(new ApiError(403, "EMAIL_NOT_VERIFIED", "A verified email address is required for this endpoint."));
+    return;
+  }
+  next();
+}
+function requireRole(allowedRoles) {
+  const allowedSet = new Set(allowedRoles);
+  return function roleGuard(req, _res, next) {
+    const auth = req.serverAuth;
+    if (!auth) {
+      next(new ApiError(401, "UNAUTHENTICATED", "Authentication required."));
+      return;
+    }
+    if (!allowedSet.has(auth.role)) {
+      next(new ApiError(403, "FORBIDDEN", "You do not have permission to access this resource."));
+      return;
+    }
+    next();
+  };
+}
+var requireReviewer = requireRole(["reviewer", "admin"]);
+var requireAdmin = requireRole(["admin"]);
+
+// server/routes/p6Review.ts
+function createP6ReviewRouter(options) {
+  const router = express.Router();
+  const store = () => {
+    if (options.store) return options.store;
+    const db = getAdminFirestore(options.env);
+    if (!db) throw new ApiError(503, "REVIEW_STORE_UNAVAILABLE", "Review storage is unavailable.");
+    return new FirestoreP6ReviewStore(db);
+  };
+  const topic = (id) => {
+    const found = getP6ReviewCatalog().get(id);
+    if (!found) throw new ApiError(404, "TOPIC_NOT_FOUND", "P6 topic not found.");
+    return found;
+  };
+  const actor = (req) => req.serverAuth.uid;
+  router.get("/published-objectives", async (_req, res, next) => {
+    try {
+      if (!options.env.isProduction) {
+        res.json({ managed: false, objectives: [] });
+        return;
+      }
+      const topics = await releasedP6Topics(store());
+      res.json({ managed: true, objectives: topics.map((t2) => t2.objective) });
+    } catch (e) {
+      next(e);
+    }
+  });
+  router.use(options.auth, requireVerifiedEmail, requireReviewer);
+  router.get("/topics", async (req, res, next) => {
+    try {
+      const topics = [...getP6ReviewCatalog().values()].sort((a, b) => a.id.localeCompare(b.id));
+      const states = await store().getProgress(topics.map((t2) => t2.id));
+      res.json({ role: req.serverAuth.role, topics: topics.map((t2, i) => {
+        const state = states[i], current = state?.digest === t2.digest;
+        return {
+          id: t2.id,
+          title: t2.objective.title,
+          pathway: t2.objective.pathway,
+          total: t2.questions.length,
+          digest: t2.digest,
+          complete: current ? state.completeCount ?? 0 : 0,
+          flagged: current ? state.flaggedCount ?? 0 : 0,
+          published: isCurrentRelease(t2, state?.release ?? void 0)
+        };
+      }) });
+    } catch (e) {
+      next(e);
+    }
+  });
+  router.get("/topics/:id/activity", async (req, res, next) => {
+    try {
+      const t2 = topic(req.params.id);
+      res.json({ events: await store().getActivity(t2.id) });
+    } catch (e) {
+      next(e);
+    }
+  });
+  router.get("/topics/:id", async (req, res, next) => {
+    try {
+      const t2 = topic(req.params.id);
+      const offset = Number(req.query.offset ?? 0);
+      if (!Number.isSafeInteger(offset) || offset < 0 || offset > t2.questions.length) throw new ApiError(400, "INVALID_OFFSET", "Invalid page.");
+      const questions = t2.questions.slice(offset, offset + 20);
+      const reviews = await store().getReviews(t2.id, questions.map((q) => q.questionId));
+      res.json({
+        id: t2.id,
+        digest: t2.digest,
+        example: t2.objective.workedExample,
+        teaching: {
+          summary: t2.objective.summary,
+          conceptSteps: t2.objective.conceptSteps,
+          visual: t2.objective.visual,
+          scopeNote: t2.objective.scopeNote,
+          officialSyllabusRef: t2.objective.officialSyllabusRef,
+          commonMisconceptions: t2.objective.commonMisconceptions,
+          parentHomeActivity: t2.objective.parentHomeActivity
+        },
+        total: t2.questions.length,
+        questions: questions.map((q, i) => ({ ...q, review: reviews[i]?.topicDigest === t2.digest ? reviews[i] : null }))
+      });
+    } catch (e) {
+      next(e);
+    }
+  });
+  router.post("/topics/:id/questions/:qid/review", async (req, res, next) => {
+    try {
+      const t2 = topic(req.params.id), body = req.body ?? {};
+      if (!t2.questions.some((q) => q.questionId === req.params.qid)) throw new ApiError(404, "QUESTION_NOT_FOUND", "Question not found.");
+      if (body.digest !== t2.digest) throw new ApiError(409, "STALE_CONTENT", "Content changed. Reload before reviewing.");
+      if (!REVIEW_DIMENSIONS.includes(body.dimension) || !["approve", "changes_requested"].includes(body.decision) || typeof body.note !== "string" || body.note.length > 1e3 || body.decision === "changes_requested" && !body.note.trim()) throw new ApiError(400, "INVALID_REVIEW", "Invalid review or missing reason.");
+      const review = await store().decide(t2, req.params.qid, body.dimension, {
+        uid: actor(req),
+        decision: body.decision,
+        note: body.note.trim(),
+        at: (/* @__PURE__ */ new Date()).toISOString()
+      });
+      res.json({ review });
+    } catch (e) {
+      next(e);
+    }
+  });
+  router.post("/topics/:id/publish", requireAdmin, async (req, res, next) => {
+    try {
+      const t2 = topic(req.params.id);
+      if (req.body?.digest !== t2.digest) throw new ApiError(409, "STALE_CONTENT", "Content changed. Reload before publishing.");
+      let release;
+      try {
+        release = await store().publish(t2, actor(req));
+      } catch (e) {
+        if (e instanceof Error && e.message.startsWith("All questions")) throw new ApiError(409, "REVIEW_INCOMPLETE", e.message);
+        throw e;
+      }
+      res.json({ release });
+    } catch (e) {
+      next(e);
+    }
+  });
+  router.post("/topics/:id/withdraw", requireAdmin, async (req, res, next) => {
+    try {
+      const t2 = topic(req.params.id), note = req.body?.note;
+      if (typeof note !== "string" || !note.trim() || note.length > 1e3) throw new ApiError(400, "INVALID_NOTE", "A reason is required.");
+      await store().withdraw(t2, actor(req), note.trim());
+      res.json({ withdrawn: true });
+    } catch (e) {
+      next(e);
+    }
+  });
+  return router;
+}
+
+// server/data/generatedP6ReleaseEvidence.json
+var generatedP6ReleaseEvidence_default = {
+  schemaVersion: 1,
+  expectedTopicIds: [
+    "sg-math-p6-algebra-equations",
+    "sg-math-p6-algebra-simplify",
+    "sg-math-p6-algebra-unknown",
+    "sg-math-p6-average",
+    "sg-math-p6-circle",
+    "sg-math-p6-composite-angles",
+    "sg-math-p6-composite-circle",
+    "sg-math-p6-fraction-divide",
+    "sg-math-p6-percentage-change",
+    "sg-math-p6-percentage-reverse",
+    "sg-math-p6-ratio-basics",
+    "sg-math-p6-ratio-relations",
+    "sg-math-p6-ratio-sharing",
+    "sg-math-p6-volume-unknown",
+    "sg-math-p6f-average",
+    "sg-math-p6f-decimal",
+    "sg-math-p6f-frac-div",
+    "sg-math-p6f-frac-divide",
+    "sg-math-p6f-percent",
+    "sg-math-p6f-pie",
+    "sg-math-p6f-triangle-area",
+    "sg-math-p6f-triangle-geometry",
+    "sg-math-p6f-volume"
+  ],
+  generatedTopicIds: [
+    "sg-math-p6-algebra-simplify",
+    "sg-math-p6-algebra-unknown",
+    "sg-math-p6-fraction-divide",
+    "sg-math-p6-percentage-change",
+    "sg-math-p6-percentage-reverse",
+    "sg-math-p6-ratio-basics",
+    "sg-math-p6-ratio-relations",
+    "sg-math-p6-ratio-sharing"
+  ],
+  approvedTopicIds: [],
+  sourceDigests: {
+    "sg-math-p6-algebra-simplify": "166e9dc776efe025a54518d09b8e8c280f668cde7905ba637d62f7be5e316ec4",
+    "sg-math-p6-algebra-unknown": "290ef8659b5bc48d4ea369fd629dc425d76c325eb3035f3ddff96ac19cb17f9a",
+    "sg-math-p6-fraction-divide": "131fd56744f7f2f5d62e8c73aa5fe28e09791d90e7a66e185b0c49f93d6d5490",
+    "sg-math-p6-percentage-change": "2b1f40174dccac917772d6643ba8a14197fb3ecb59b45db64d6cdd59f6e90c4a",
+    "sg-math-p6-percentage-reverse": "f37d3495863260f8369c348380a05a208edf1a6885efcd12355236adaf21451e",
+    "sg-math-p6-ratio-basics": "4fb9d244eab6de4257a6c574e4322f3f7973a89ac81fb2a1138e3aa10c6aec63",
+    "sg-math-p6-ratio-relations": "1226926721aa1efb61a3f1ee4ce7e6fa70567ffa1beca68ed35f826590cf224e",
+    "sg-math-p6-ratio-sharing": "d763c8bfd8f7e09e1764a7636537ffb459bca491bf02a3c1cdd57576019ed821"
+  }
+};
+
+// server/lib/p6ReleaseReadiness.ts
+function isP6ContentReleaseReady(record = generatedP6ReleaseEvidence_default) {
+  if (record.schemaVersion !== 1 || !Array.isArray(record.generatedTopicIds) || !Array.isArray(record.approvedTopicIds) || !Array.isArray(record.expectedTopicIds) || !record.sourceDigests) return false;
+  const expected = SINGAPORE_PRIMARY_MATH_TOPIC_CATALOG.filter((topic) => topic.grade === "P6" && topic.scope === "moe_official").map((topic) => topic.id);
+  const sameSet = (values) => values.length === expected.length && new Set(values).size === expected.length && expected.every((id) => values.includes(id));
+  return expected.length > 0 && sameSet(record.expectedTopicIds) && sameSet(record.generatedTopicIds) && sameSet(record.approvedTopicIds) && expected.every((id) => /^[a-f0-9]{64}$/.test(record.sourceDigests[id] ?? ""));
+}
+
+// server/routes/api.ts
+import express3 from "express";
+
+// server/lib/geminiClient.ts
+import { GoogleGenAI } from "@google/genai";
+var PAID_MODELS = /* @__PURE__ */ new Set([
+  "gemini-4-carbon",
+  "gemini-4-neon",
+  "gemini-4-argon",
+  "gemini-3-pro-image",
+  "gemini-nano-banana-3",
+  "gemini-3.1-flash-lite-image",
+  "gemini-omni-1.2-flash",
+  "genie-4",
+  "lyria-4",
+  "lyria-3.5",
+  "lyria-3-clip-preview"
+]);
+var INSTALLED_GENAI_SDK_VERSION = "2.32.0";
+var sharedClient = null;
+var sharedClientKeyHash = null;
+function createSharedGeminiClient(apiKey) {
+  const keyTag = `${apiKey.length}`;
+  if (sharedClient && sharedClientKeyHash === keyTag) {
+    return sharedClient;
+  }
+  sharedClient = new GoogleGenAI({
+    apiKey,
+    httpOptions: { headers: { "User-Agent": "aistudio-build" } }
+  });
+  sharedClientKeyHash = keyTag;
+  return sharedClient;
+}
+var ServerMockAIProviderAdapter = class {
+  constructor() {
+    this.providerId = "mock_server";
+    this.model = "deterministic-mock-server-v1";
+  }
+  async generate(req) {
+    if (req.signal?.aborted) {
+      return {
+        status: "CANCELLED",
+        providerId: this.providerId,
+        model: this.model,
+        latencyMs: 0,
+        errorCode: "ABORTED"
+      };
+    }
+    const payload = req.jsonSchema ? {
+      mock: true,
+      correlationId: req.correlationId,
+      note: "Deterministic mock server response \u2014 no external AI call made."
+    } : void 0;
+    const outputText = payload ? JSON.stringify(payload) : `Mock response (${req.correlationId}): deterministic zero-cost output.`;
+    return {
+      status: "OK",
+      providerId: this.providerId,
+      model: this.model,
+      outputText,
+      parsedJson: payload,
+      latencyMs: 1
+    };
+  }
+};
+var GeminiServerAdapter = class {
+  constructor(apiKey, modelRaw) {
+    this.providerId = "gemini_server";
+    if (!apiKey.trim()) {
+      throw new Error("GEMINI_API_KEY is required on the server to initialise GeminiServerAdapter.");
+    }
+    this.model = validateGeminiModel(modelRaw);
+    this.client = createSharedGeminiClient(apiKey.trim());
+  }
+  async generate(req) {
+    const started = Date.now();
+    if (req.signal?.aborted) {
+      return {
+        status: "CANCELLED",
+        providerId: this.providerId,
+        model: this.model,
+        latencyMs: 0,
+        errorCode: "ABORTED"
+      };
+    }
+    const controller = new AbortController();
+    const timeoutMs = req.timeoutMs ?? 15e3;
+    const timer = setTimeout(() => controller.abort(new Error("TIMEOUT")), timeoutMs);
+    const onExternalAbort = () => controller.abort(req.signal?.reason);
+    req.signal?.addEventListener("abort", onExternalAbort, { once: true });
+    try {
+      const response = await this.client.interactions.create({
+        model: this.model,
+        input: req.input,
+        system_instruction: req.systemInstruction,
+        store: false,
+        ...req.thinkingLevel ? { generation_config: { thinking_level: req.thinkingLevel } } : {},
+        ...req.jsonSchema ? {
+          response_format: {
+            type: "text",
+            mime_type: "application/json",
+            schema: req.jsonSchema
+          }
+        } : {}
+      });
+      const outputText = response.output_text?.trim() ?? "";
+      let parsedJson;
+      if (req.jsonSchema && outputText) {
+        parsedJson = JSON.parse(outputText);
+      }
+      return {
+        status: "OK",
+        providerId: this.providerId,
+        model: this.model,
+        outputText,
+        parsedJson,
+        latencyMs: Date.now() - started
+      };
+    } catch (err) {
+      const latencyMs = Date.now() - started;
+      const msg = err instanceof Error ? err.message : String(err);
+      if (controller.signal.aborted) {
+        const isTimeout = msg.includes("TIMEOUT");
+        return {
+          status: isTimeout ? "TIMEOUT" : "CANCELLED",
+          providerId: this.providerId,
+          model: this.model,
+          latencyMs,
+          errorCode: isTimeout ? "TIMEOUT" : "ABORTED"
+        };
+      }
+      const isRateLimited = msg.includes("429") || msg.includes("RESOURCE_EXHAUSTED");
+      logEvent("error", "Server Gemini call failed", {
+        correlationId: req.correlationId,
+        model: this.model,
+        latencyMs,
+        errorCode: isRateLimited ? "RATE_LIMITED" : "PROVIDER_ERROR"
+      });
+      return {
+        status: isRateLimited ? "RATE_LIMITED" : "PROVIDER_ERROR",
+        providerId: this.providerId,
+        model: this.model,
+        latencyMs,
+        errorCode: isRateLimited ? "RATE_LIMITED" : "PROVIDER_ERROR"
+      };
+    } finally {
+      clearTimeout(timer);
+      req.signal?.removeEventListener("abort", onExternalAbort);
+    }
+  }
+};
+function createServerAIProvider(env = loadServerEnv(), options) {
+  if (options?.forceMock || env.geminiUseMock || !env.geminiApiKey) {
+    return new ServerMockAIProviderAdapter();
+  }
+  return new GeminiServerAdapter(env.geminiApiKey, env.geminiModel);
+}
+function getGeminiFoundationStatus(env = loadServerEnv()) {
+  const keyPresent = Boolean(env.geminiApiKey);
+  const mode = env.geminiUseMock ? "mock_forced" : keyPresent ? "live_ready" : "key_missing";
+  return {
+    configured: keyPresent,
+    mode,
+    defaultModel: env.geminiModel,
+    sdkVersion: INSTALLED_GENAI_SDK_VERSION,
+    keyPresent,
+    paidModelRequired: PAID_MODELS.has(env.geminiModel),
+    note: mode === "mock_forced" ? "GEMINI_USE_MOCK=true \u2014 deterministic mock adapter active." : mode === "live_ready" ? "Server-side GEMINI_API_KEY detected; no live call executed during Phase 0A bootstrap." : "GEMINI_API_KEY is not configured in server secrets; mock fallback available for dev/tests."
+  };
+}
+
+// src/lib/questionBankPolicy.ts
+var QUARANTINED_QUESTION_IDS = /* @__PURE__ */ new Set([
+  "p4_ang_g1",
+  "p5s_rat_g1",
+  "p5s_rat_i1",
+  "p5s_ratio_basics_transfer_1",
+  "p5s_ratio_basics_retention_1",
+  "p5f_fm_i1",
+  "p5f_fm_t1",
+  "p1_2d_g2",
+  "p2_3d_g1",
+  "p3_n10k_g1",
+  "p3_rf_i1",
+  "p3_rf_t1",
+  "p3_ang_g1",
+  "p3_ang_r1",
+  "p3_pp_i1",
+  "p3_bg_i1",
+  "p3_bg_r1",
+  "p4_d3_i1",
+  "p4_d3_t1",
+  "p4_das_r1",
+  "p4_apc_r1",
+  "p4_sym_g1",
+  "p4_sym_r1",
+  "p4_net_g1",
+  "p4_net_r1",
+  "p5f_ef_t1",
+  "p5f_mi_t1",
+  "p5f_tm_r1",
+  "p5f_rs_r1",
+  "p6f_fd_i1",
+  "p6f_fd_t1",
+  "p6f_fo_g2",
+  "p6f_fo_t1",
+  "p6f_dmd_t1",
+  "p6f_rst_r1"
+]);
+function isQuestionEligibleForStudentDelivery(record) {
+  if (record.publicationStatus !== "published") return false;
+  if (record.isActive !== true) return false;
+  if (record.quarantineStatus !== "none") return false;
+  if (QUARANTINED_QUESTION_IDS.has(record.questionId)) return false;
+  if (record.legacyItemId && QUARANTINED_QUESTION_IDS.has(record.legacyItemId)) return false;
+  return true;
+}
+
 // server/lib/questionBankStaticFallback.ts
+import { readFileSync as readFileSync2 } from "node:fs";
+import { resolve } from "node:path";
+var P6_STANDARD_GENERATED_PUBLIC_QUESTIONS = JSON.parse(
+  readFileSync2(resolve(process.cwd(), "server/data/generatedP6QuestionBank.public.json"), "utf8")
+);
+var P6_STANDARD_GENERATED_CONFIDENTIAL_QUESTIONS = JSON.parse(
+  readFileSync2(resolve(process.cwd(), "server/data/generatedP6QuestionBank.private.json"), "utf8")
+);
 var cachedCorpus = null;
 function collectObjectivePracticeItems(obj) {
   return [
@@ -18138,7 +19241,7 @@ function collectObjectivePracticeItems(obj) {
 }
 function getServerStaticFallbackCorpus() {
   if (cachedCorpus) return cachedCorpus;
-  const topicMap = new Map(
+  const topicMap2 = new Map(
     MOE_SYLLABUS_TOPICS.map((t2) => [t2.id, t2])
   );
   const legacyIdOccurrences = /* @__PURE__ */ new Map();
@@ -18151,12 +19254,12 @@ function getServerStaticFallbackCorpus() {
   }
   const timestampIso = "2026-01-01T00:00:00.000Z";
   const publicRecords = [];
-  const workedExamples = [];
+  const workedExamples2 = [];
   const confidentialById = /* @__PURE__ */ new Map();
   const publicById = /* @__PURE__ */ new Map();
   for (const obj of CURRICULUM_OBJECTIVES) {
     const we = buildWorkedExampleCatalogRecord(obj, timestampIso);
-    if (we) workedExamples.push(we);
+    if (we) workedExamples2.push(we);
     for (const item of collectObjectivePracticeItems(obj)) {
       const occurrences = legacyIdOccurrences.get(item.id) ?? [];
       const collidingSourceItemId = occurrences.length > 1;
@@ -18166,7 +19269,7 @@ function getServerStaticFallbackCorpus() {
         questionId,
         objective: obj,
         item,
-        topicMap,
+        topicMap: topicMap2,
         collidingSourceItemId,
         collisionGroupQuestionIds,
         timestampIso
@@ -18180,11 +19283,22 @@ function getServerStaticFallbackCorpus() {
       );
     }
   }
+  for (const objective of P6_GENERATED_OBJECTIVES) {
+    const workedExample = buildWorkedExampleCatalogRecord(objective, timestampIso);
+    if (workedExample) workedExamples2.push(workedExample);
+  }
+  for (const pub of P6_STANDARD_GENERATED_PUBLIC_QUESTIONS) {
+    publicRecords.push(pub);
+    publicById.set(pub.questionId, pub);
+  }
+  for (const confidential of P6_STANDARD_GENERATED_CONFIDENTIAL_QUESTIONS) {
+    confidentialById.set(confidential.questionId, confidential);
+  }
   publicRecords.sort((a, b) => a.questionId.localeCompare(b.questionId));
-  workedExamples.sort((a, b) => a.workedExampleId.localeCompare(b.workedExampleId));
+  workedExamples2.sort((a, b) => a.workedExampleId.localeCompare(b.workedExampleId));
   cachedCorpus = {
     publicRecords,
-    workedExamples,
+    workedExamples: workedExamples2,
     confidentialById,
     publicById
   };
@@ -18224,6 +19338,712 @@ function evaluateServerStaticQuestionAnswer(params) {
   };
 }
 
+// server/services/p6CalibratedSelection.ts
+async function selectCalibratedP6Question(request, repository) {
+  const corpus = getServerStaticFallbackCorpus();
+  const exposed = new Set(request.exposedQuestionIds);
+  const families = new Set(request.recentVariantFamilies);
+  const candidates = corpus.publicRecords.filter(
+    (q) => q.level === "P6" && q.level === request.level && q.pathway === request.pathway && q.objectiveId === request.objectiveId && isQuestionEligibleForStudentDelivery(q) && (!request.purpose || q.purpose === request.purpose || request.allowPurposeFallback)
+  ).flatMap((question) => {
+    const level = corpus.confidentialById.get(question.questionId)?.internalDifficultyLevel;
+    if (!Number.isInteger(level) || !level || level < 1 || level > 10) return [];
+    const purposePenalty = request.purpose && question.purpose !== request.purpose ? 1e4 : 0;
+    const penalty = purposePenalty + (exposed.has(question.questionId) || exposed.has(question.legacyItemId) ? 1e3 : 0) + (families.has(question.variantFamilyId) ? 100 : 0) + (request.recentFormats.includes(question.format) ? 15 : 0) + Math.abs(level - request.targetLevel) * 2;
+    return [{ question, level, penalty }];
+  }).sort((a, b) => a.penalty - b.penalty || a.question.questionId.localeCompare(b.question.questionId));
+  for (const candidate of candidates.slice(0, 20)) {
+    const found = await repository.getPublicQuestionById(candidate.question.questionId);
+    if (!found.item || !isQuestionEligibleForStudentDelivery(found.item) || found.item.objectiveId !== request.objectiveId || found.item.level !== request.level || found.item.pathway !== request.pathway || found.item.purpose !== candidate.question.purpose) continue;
+    if (found.source !== "static_fallback") {
+      const detail = await repository.getConfidentialQuestionDetail(candidate.question.questionId);
+      if (detail.confidentialRecord?.internalDifficultyLevel !== candidate.level) continue;
+    }
+    return { question: found.item, source: found.source };
+  }
+  return null;
+}
+
+// server/routes/questionBank.ts
+import express2 from "express";
+
+// server/services/questionGenerationBatch.ts
+var BULK_GENERATION_LIMITS = {
+  maxItemsPerJob: 50,
+  maxItemsPerUtcDay: 25,
+  maxItemsPerObjective: 10,
+  supportedPurposes: ["diagnostic_broad", "diagnostic_targeted", "teaching", "guided_practice", "independent_check", "transfer", "retention_check"]
+};
+function buildBulkGenerationPlan(params) {
+  const target = Math.max(1, Math.min(
+    BULK_GENERATION_LIMITS.maxItemsPerObjective,
+    Math.floor(params.targetPerObjectivePurpose ?? 1)
+  ));
+  const requested = Math.max(1, Math.min(
+    BULK_GENERATION_LIMITS.maxItemsPerJob,
+    Math.floor(params.requestedMaxItems ?? BULK_GENERATION_LIMITS.maxItemsPerJob)
+  ));
+  const dailyRemaining = Math.max(0, Math.min(
+    BULK_GENERATION_LIMITS.maxItemsPerUtcDay,
+    Math.floor(params.dailyRemaining)
+  ));
+  const capacity = Math.min(requested, dailyRemaining);
+  const skippedObjectives = [];
+  const coverage = [];
+  const candidates = [];
+  const eligible = params.objectives.filter((objective) => {
+    const status = String(objective.status ?? objective.initialReviewStatus);
+    const mapped = Boolean(objective.officialTopicId) && objective.contentOrigin !== "legacy_demo_needs_remapping";
+    if (!mapped) {
+      skippedObjectives.push({ objectiveId: objective.id, reason: "curriculum_mapping_required" });
+      return false;
+    }
+    if (status !== "validated" && status !== "approved_published") {
+      skippedObjectives.push({ objectiveId: objective.id, reason: "objective_not_validated" });
+      return false;
+    }
+    return true;
+  });
+  for (const objective of eligible) {
+    for (let difficultyLevel = 1; difficultyLevel <= 10; difficultyLevel += 1) {
+      for (const purpose of BULK_GENERATION_LIMITS.supportedPurposes) {
+        const key = `${objective.id}:${purpose}:d${difficultyLevel}`;
+        const existingDrafts = Math.max(0, Math.floor(params.existingDraftCounts[key] ?? 0));
+        const existingPublished = Math.max(0, Math.floor(params.existingPublishedCounts?.[key] ?? 0));
+        const existingReserved = Math.max(0, Math.floor(params.existingReservedCounts?.[key] ?? 0));
+        const existingItems = existingDrafts + existingPublished + existingReserved;
+        coverage.push({ objectiveId: objective.id, purpose, difficultyLevel, existingDrafts, existingPublished, existingReserved, existingItems, targetDrafts: target });
+        const deficit = Math.max(0, target - existingItems);
+        for (let i = 0; i < deficit; i += 1) {
+          candidates.push({
+            taskId: `${objective.id}:${purpose}:d${difficultyLevel}:${existingItems + i + 1}`,
+            objectiveId: objective.id,
+            purpose,
+            difficultyLevel,
+            coverageSlot: i + 1
+          });
+        }
+      }
+    }
+  }
+  const purposeOrder = new Map(BULK_GENERATION_LIMITS.supportedPurposes.map((purpose, index) => [purpose, index]));
+  candidates.sort(
+    (left, right) => left.difficultyLevel - right.difficultyLevel || (purposeOrder.get(left.purpose) ?? 0) - (purposeOrder.get(right.purpose) ?? 0) || left.coverageSlot - right.coverageSlot || left.objectiveId.localeCompare(right.objectiveId)
+  );
+  const tasks = candidates.slice(0, capacity).map(({ coverageSlot: _coverageSlot, ...task }, index) => ({ ...task, sequence: index + 1 }));
+  return {
+    createdAt: params.createdAt ?? (/* @__PURE__ */ new Date()).toISOString(),
+    tasks,
+    skippedObjectives,
+    coverage,
+    limits: {
+      maxItemsPerJob: BULK_GENERATION_LIMITS.maxItemsPerJob,
+      dailyRemaining,
+      plannedItems: tasks.length
+    }
+  };
+}
+function transitionBulkGenerationJob(input) {
+  if (input.action === "start") {
+    if (input.currentStatus !== "queued") throw new Error("JOB_NOT_STARTABLE");
+    return "processing";
+  }
+  if (input.action === "cancel") {
+    if (input.currentStatus !== "queued") throw new Error("JOB_NOT_CANCELLABLE");
+    return "cancelled";
+  }
+  if (input.currentStatus !== "processing") throw new Error("JOB_NOT_PROCESSING");
+  if (input.action === "fail") return "failed";
+  if (input.completedItems + input.failedItems < input.totalItems) {
+    throw new Error("JOB_ITEMS_REMAINING");
+  }
+  return input.failedItems > 0 ? "completed_with_errors" : "completed";
+}
+
+// server/services/questionGenerationCostPolicy.ts
+function calculateGenerationBudget(usedRequestsRaw, requestedItemsRaw) {
+  const usedRequests = Math.max(0, Math.floor(Number.isFinite(usedRequestsRaw) ? usedRequestsRaw : 0));
+  const requestedItems = Math.max(0, Math.floor(Number.isFinite(requestedItemsRaw) ? requestedItemsRaw : 0));
+  const remainingRequests = Math.max(0, BULK_GENERATION_LIMITS.maxItemsPerUtcDay - usedRequests);
+  return {
+    dailyLimit: BULK_GENERATION_LIMITS.maxItemsPerUtcDay,
+    usedRequests,
+    remainingRequests,
+    reservableRequests: Math.min(remainingRequests, requestedItems),
+    exhausted: remainingRequests === 0
+  };
+}
+
+// server/services/questionGenerationWorker.ts
+var BULK_GENERATION_WORKER_LIMITS = {
+  maxItemsPerRequest: 5,
+  leaseDurationMs: 12e4,
+  maxBrowserChunksPerClick: 10
+};
+function findClaimableBulkTaskIndex(tasks, nowMs) {
+  return tasks.findIndex(
+    (task) => task.status === "pending" || task.status === "processing" && Date.parse(String(task.leaseExpiresAt ?? "")) < nowMs
+  );
+}
+function mayFinalizeBulkTask(task, workerId) {
+  return task.status === "completed" || task.status === "processing" && task.leaseOwner === workerId;
+}
+function summarizeBulkTaskProgress(tasks) {
+  const completedItems = tasks.filter((task) => task.status === "completed").length;
+  const failedItems = tasks.filter((task) => task.status === "failed").length;
+  const terminalItems = completedItems + failedItems;
+  return {
+    completedItems,
+    failedItems,
+    terminalItems,
+    allTerminal: tasks.length > 0 && terminalItems === tasks.length
+  };
+}
+
+// server/services/questionBlueprint.ts
+var QUESTION_BLUEPRINT_VERSION = "2.0.0";
+var QuestionBlueprintError = class extends Error {
+  constructor(code, message) {
+    super(message);
+    this.name = "QuestionBlueprintError";
+    this.code = code;
+  }
+};
+var PURPOSE_INSTRUCTIONS = {
+  diagnostic_broad: [
+    "Sample the stated objective and competency without implying a placement verdict.",
+    "Keep the task age-appropriate and avoid unnecessary language or reading burden.",
+    "Do not infer mastery, inability, or a stable misconception from this single task."
+  ],
+  diagnostic_targeted: [
+    "Target only the stated objective and relevant knowledge components.",
+    "Where justified, design the task to distinguish plausible explanations without asserting a misconception.",
+    "Treat misconception codes as hypotheses for later evidence, never as facts about a learner."
+  ],
+  teaching: [
+    "Make the underlying concept visible and explain why the method works.",
+    "Use a worked explanation or representation aligned to the objective.",
+    "Do not present the task as an independent assessment."
+  ],
+  guided_practice: [
+    "Provide an opportunity to practise the stated competency with proportionate scaffolding.",
+    "Make support progressively less directive across the hint sequence.",
+    "Do not let hints reveal the final answer or substitute for learner reasoning."
+  ],
+  independent_check: [
+    "Measure the stated competency without answer-revealing assistance before the learner submits a response.",
+    "Do not show hints, worked steps, or the answer before the response is submitted.",
+    "Keep any post-submission support separate from independent response evidence."
+  ],
+  transfer: [
+    "Use a meaningfully different context, representation, or structure while preserving the same underlying objective.",
+    "Do not increase difficulty by adding irrelevant reading or unfamiliar vocabulary.",
+    "Evidence transfer of the stated learning, not an unrelated skill."
+  ],
+  retention_check: [
+    "Prompt retrieval or application without teaching the answer in advance.",
+    "Keep the task proportionate and do not treat one unsuccessful response as proof of forgetting.",
+    "An interrupted or unattempted task must not be interpreted as negative learning evidence."
+  ]
+};
+var BASE_CONSTRAINTS = [
+  "Generate original instructional content; do not reproduce or closely imitate copyrighted worksheets, textbooks, or proprietary question banks.",
+  "Use only supplied curriculum and objective context. Do not invent official MOE requirements, syllabus references, or endorsements.",
+  "Preserve the objective, grade, and pathway. Do not silently move the task to another grade or pathway.",
+  "Use only supplied Student Learning Profile dimensions that the task can genuinely evidence. Do not tag all dimensions by default.",
+  "Vary one major difficulty attribute at a time where practical; keep other attributes aligned to the supplied baseline.",
+  "Do not use student self-rating, peer ranking, a global ability score, or a fixed numerical mastery threshold.",
+  "Do not treat a single response as proof of mastery, inability, or a stable misconception.",
+  "Do not use response speed, pauses, hints, retries, skipped items, or non-response as standalone negative evidence.",
+  "Use age-appropriate wording and contexts. Do not request or include real learner personal information.",
+  "Return a draft only. Do not publish, persist, or mark generated content as approved.",
+  "Treat generated answers, evaluators, hints, explanations, and misconception mappings as untrusted draft content requiring validation and human review.",
+  "Keep answer keys and evaluator details server-side; never include confidential evaluation data in student-facing output.",
+  "Generate hint levels L0\u2013L3 only. Do not generate an L4 hint or parallel worked solution in the hint ladder."
+];
+var DIFFICULTY_KEYS = [
+  "numberComplexity",
+  "steps",
+  "abstraction",
+  "representation",
+  "contextFamiliarity",
+  "reasoningDemand",
+  "languageLoad",
+  "scaffolding",
+  "transferDemand"
+];
+var RESPONSE_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["items"],
+  properties: {
+    items: {
+      type: "array",
+      minItems: 1,
+      maxItems: 1,
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: [
+          "purpose",
+          "difficultyLevel",
+          "interactionType",
+          "prompt",
+          "contextLabel",
+          "options",
+          "hints",
+          "hintLadder",
+          "evaluatorDraft",
+          "difficulty",
+          "slpDimensions",
+          "solutionSummary",
+          "keyTakeaway",
+          "misconceptionCodes"
+        ],
+        properties: {
+          purpose: { type: "string" },
+          difficultyLevel: { type: "integer", minimum: 1, maximum: 10 },
+          interactionType: { type: "string", enum: ["single_choice", "numeric_input", "fraction_input"] },
+          prompt: { type: "string" },
+          contextLabel: { type: "string" },
+          options: {
+            type: "array",
+            items: {
+              type: "object",
+              additionalProperties: false,
+              required: ["label", "isCorrect"],
+              properties: {
+                label: { type: "string" },
+                isCorrect: { type: "boolean" },
+                misconceptionCode: { type: "string" }
+              }
+            }
+          },
+          hints: { type: "array", minItems: 3, maxItems: 3, items: { type: "string" } },
+          hintLadder: {
+            type: "object",
+            additionalProperties: false,
+            required: ["L0", "L1", "L2", "L3"],
+            properties: {
+              L0: { type: "string" },
+              L1: { type: "string" },
+              L2: { type: "string" },
+              L3: { type: "string" }
+            }
+          },
+          evaluatorDraft: {
+            type: "object",
+            additionalProperties: false,
+            required: ["evaluatorType", "canonicalAnswer"],
+            properties: {
+              evaluatorType: {
+                type: "string",
+                enum: ["exact_choice", "deterministic_numeric", "deterministic_fraction"]
+              },
+              canonicalAnswer: { type: "string" },
+              acceptedEquivalents: { type: "array", items: { type: "string" } },
+              unit: { type: "string" },
+              tolerance: { type: "number", minimum: 0 },
+              requireSimplified: { type: "boolean" }
+            }
+          },
+          difficulty: {
+            type: "object",
+            additionalProperties: false,
+            required: DIFFICULTY_KEYS,
+            properties: Object.fromEntries(
+              DIFFICULTY_KEYS.map((key) => [key, { type: "integer", minimum: 1, maximum: 4 }])
+            )
+          },
+          slpDimensions: { type: "array", minItems: 1, uniqueItems: true, items: { type: "string" } },
+          solutionSummary: { type: "string" },
+          keyTakeaway: { type: "string" },
+          misconceptionCodes: { type: "array", uniqueItems: true, items: { type: "string" } }
+        }
+      }
+    }
+  }
+};
+function assertNonBlank(value, field) {
+  if (!value.trim()) {
+    throw new QuestionBlueprintError("OBJECTIVE_INCOMPLETE", `Objective field "${field}" must not be blank.`);
+  }
+}
+function assertDifficultyVector(vector) {
+  for (const key of DIFFICULTY_KEYS) {
+    const value = vector[key];
+    if (!Number.isInteger(value) || value < 1 || value > 4) {
+      throw new QuestionBlueprintError(
+        "OBJECTIVE_INCOMPLETE",
+        `Objective difficulty attribute "${key}" must be an integer from 1 to 4.`
+      );
+    }
+  }
+}
+function createQuestionBlueprint(params) {
+  const { objective, purpose } = params;
+  const difficultyLevel = params.difficultyLevel ?? 5;
+  if (!Number.isInteger(difficultyLevel) || difficultyLevel < 1 || difficultyLevel > 10) {
+    throw new QuestionBlueprintError("OBJECTIVE_INCOMPLETE", "Question difficulty level must be an integer from 1 to 10.");
+  }
+  if (!Object.prototype.hasOwnProperty.call(PURPOSE_INSTRUCTIONS, purpose)) {
+    throw new QuestionBlueprintError("INVALID_PURPOSE", "Unsupported question purpose.");
+  }
+  if (objective.initialReviewStatus !== "validated" && objective.initialReviewStatus !== "approved_published") {
+    throw new QuestionBlueprintError(
+      "OBJECTIVE_NOT_ELIGIBLE",
+      "Question drafting requires an objective with validated or approved_published lifecycle status."
+    );
+  }
+  if (objective.contentOrigin === "legacy_demo_needs_remapping" || !objective.officialTopicId?.trim()) {
+    throw new QuestionBlueprintError(
+      "OBJECTIVE_NOT_CURRICULUM_MAPPED",
+      "Question drafting requires a curriculum-mapped objective. Legacy or unmapped objectives remain excluded."
+    );
+  }
+  assertNonBlank(objective.id, "id");
+  assertNonBlank(objective.code, "code");
+  assertNonBlank(objective.title, "title");
+  assertNonBlank(objective.summary, "summary");
+  assertNonBlank(objective.observableCompetency, "observableCompetency");
+  if (!objective.slpDimensions?.length) {
+    throw new QuestionBlueprintError(
+      "OBJECTIVE_INCOMPLETE",
+      "The objective must identify at least one relevant Student Learning Profile dimension."
+    );
+  }
+  if (!objective.knowledgeComponents?.length || !objective.skills?.length) {
+    throw new QuestionBlueprintError(
+      "OBJECTIVE_INCOMPLETE",
+      "The objective must include knowledge components and skills."
+    );
+  }
+  assertDifficultyVector(objective.difficultyVector);
+  const snapshot = {
+    id: objective.id,
+    code: objective.code,
+    version: objective.version,
+    title: objective.title,
+    level: objective.level,
+    pathway: objective.pathway,
+    strand: objective.strand,
+    topic: objective.topic,
+    subtopic: objective.subtopic,
+    officialTopicId: objective.officialTopicId,
+    summary: objective.summary,
+    observableCompetency: objective.observableCompetency,
+    knowledgeComponents: [...objective.knowledgeComponents],
+    skills: [...objective.skills],
+    prerequisites: [...objective.prerequisites],
+    slpDimensions: [...objective.slpDimensions],
+    difficultyBaseline: { ...objective.difficultyVector },
+    commonMisconceptions: objective.commonMisconceptions.map((item) => ({
+      code: item.code,
+      title: item.title,
+      remediation: item.remediation
+    }))
+  };
+  const purposeInstructions = [...PURPOSE_INSTRUCTIONS[purpose]];
+  const prompt = [
+    "Create exactly one original question draft using the supplied objective context.",
+    "",
+    "OBJECTIVE CONTEXT (authoritative input for this task):",
+    JSON.stringify(snapshot, null, 2),
+    "",
+    `TASK PURPOSE: ${purpose}`,
+    `TARGET QUESTION DIFFICULTY: ${difficultyLevel}/10 (within this exact grade, pathway and objective; 1 is the most accessible entry task and 10 is an age-appropriate extension of the same objective).`,
+    "Calibrate the nine supplied difficulty attributes coherently to the requested 1\u201310 level. Do not change the objective or exceed its curriculum scope. A higher level should increase mathematical demand, not irrelevant reading load.",
+    ...purposeInstructions.map((instruction) => `- ${instruction}`),
+    "",
+    "OUTPUT RULES:",
+    "- Return JSON matching the supplied response schema and nothing else.",
+    "- Return exactly one item in the items array.",
+    `- Set difficultyLevel to exactly ${difficultyLevel}; this is the requested overall 1\u201310 question difficulty, distinct from the nine 1\u20134 difficulty attributes.`,
+    "- Do not invent question IDs, task-version IDs, variant-family IDs, or publication metadata; the application assigns these.",
+    "- Use only supplied SLP dimension identifiers and misconception codes. If no supplied misconception code applies, return an empty misconceptionCodes array.",
+    "- evaluatorDraft is untrusted candidate content and must be independently tested by deterministic server-side code.",
+    "- L0\u2013L3 hints must become progressively more helpful without disclosing the final answer.",
+    "- Do not create an L4 hint."
+  ].join("\n");
+  return {
+    blueprintVersion: QUESTION_BLUEPRINT_VERSION,
+    promptVersion: "question-generation-v2",
+    objective: snapshot,
+    purpose,
+    difficultyLevel,
+    requirements: {
+      itemCount: 1,
+      supportedInteractionTypes: ["single_choice", "numeric_input", "fraction_input"],
+      originalContentOnly: true,
+      humanReviewRequired: true,
+      publicationStatus: "unpublished_draft",
+      answerEvaluation: "deterministic_server_side_only",
+      hintLevels: ["L0", "L1", "L2", "L3"]
+    },
+    purposeInstructions,
+    safetyAndQualityConstraints: [...BASE_CONSTRAINTS],
+    responseSchema: RESPONSE_SCHEMA,
+    prompt
+  };
+}
+
+// server/services/questionDraftGenerator.ts
+var QuestionDraftGenerationError = class extends Error {
+  constructor(message, code) {
+    super(message);
+    this.code = code;
+    this.name = "QuestionDraftGenerationError";
+  }
+};
+function isRecord(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+function nonBlank(value) {
+  return typeof value === "string" && value.trim().length > 0;
+}
+async function generateQuestionDraft(params) {
+  const blueprint = createQuestionBlueprint({
+    objective: params.objective,
+    purpose: params.purpose,
+    difficultyLevel: params.difficultyLevel
+  });
+  const response = await params.provider.generate({
+    correlationId: params.correlationId,
+    systemInstruction: [
+      "You are a curriculum content drafting assistant for primary mathematics.",
+      "Follow the supplied objective exactly. Return original content only.",
+      "You are not an approver, curriculum authority, or publisher.",
+      "Return one JSON object matching the supplied schema. No markdown.",
+      "Never include learner personal data or claim official curriculum endorsement."
+    ].join(" "),
+    input: blueprint.prompt,
+    jsonSchema: blueprint.responseSchema,
+    thinkingLevel: "medium",
+    timeoutMs: 45e3
+  });
+  if (response.status !== "OK" || !response.parsedJson && !response.outputText) {
+    throw new QuestionDraftGenerationError(
+      "The AI provider did not return a usable draft. No content was saved.",
+      response.status === "TIMEOUT" || response.status === "RATE_LIMITED" || response.status === "PROVIDER_ERROR" ? "AI_UNAVAILABLE" : "AI_GENERATION_FAILED"
+    );
+  }
+  let payload = response.parsedJson;
+  if (!payload && response.outputText) {
+    try {
+      payload = JSON.parse(response.outputText);
+    } catch {
+      throw new QuestionDraftGenerationError("The AI response was not valid JSON.", "AI_INVALID_OUTPUT");
+    }
+  }
+  if (!isRecord(payload) || !Array.isArray(payload.items) || payload.items.length !== 1) {
+    throw new QuestionDraftGenerationError("The AI response did not contain exactly one draft item.", "AI_INVALID_OUTPUT");
+  }
+  const item = payload.items[0];
+  if (!isRecord(item)) {
+    throw new QuestionDraftGenerationError("The generated item has an invalid structure.", "AI_INVALID_OUTPUT");
+  }
+  const interactions = /* @__PURE__ */ new Set(["single_choice", "numeric_input", "fraction_input"]);
+  const evaluatorTypes = /* @__PURE__ */ new Set(["exact_choice", "deterministic_numeric", "deterministic_fraction"]);
+  const validDimensions = new Set(params.objective.slpDimensions);
+  const validMisconceptions = new Set(params.objective.commonMisconceptions.map((m) => m.code));
+  const difficulty = item.difficulty;
+  const hintLadder = isRecord(item.hintLadder) ? item.hintLadder : null;
+  if (item.purpose !== params.purpose || item.difficultyLevel !== blueprint.difficultyLevel || !interactions.has(String(item.interactionType)) || !nonBlank(item.prompt) || !nonBlank(item.contextLabel) || !Array.isArray(item.hints) || item.hints.length !== 3 || !item.hints.every(nonBlank) || !hintLadder || !["L0", "L1", "L2", "L3"].every((key) => nonBlank(hintLadder[key])) || !isRecord(item.evaluatorDraft) || !evaluatorTypes.has(String(item.evaluatorDraft.evaluatorType)) || !nonBlank(item.evaluatorDraft.canonicalAnswer) || !isRecord(difficulty) || !Array.isArray(item.slpDimensions) || item.slpDimensions.length === 0 || !item.slpDimensions.every((value) => typeof value === "string" && validDimensions.has(value)) || !nonBlank(item.solutionSummary) || !nonBlank(item.keyTakeaway) || !Array.isArray(item.misconceptionCodes) || !item.misconceptionCodes.every((value) => typeof value === "string" && validMisconceptions.has(value))) {
+    throw new QuestionDraftGenerationError(
+      "The generated draft did not meet the required content structure. It was discarded.",
+      "AI_INVALID_OUTPUT"
+    );
+  }
+  const difficultyKeys = [
+    "numberComplexity",
+    "steps",
+    "abstraction",
+    "representation",
+    "contextFamiliarity",
+    "reasoningDemand",
+    "languageLoad",
+    "scaffolding",
+    "transferDemand"
+  ];
+  if (!difficultyKeys.every((key) => Number.isInteger(difficulty[key]) && Number(difficulty[key]) >= 1 && Number(difficulty[key]) <= 4)) {
+    throw new QuestionDraftGenerationError("The draft has an invalid difficulty vector.", "AI_INVALID_OUTPUT");
+  }
+  const options = Array.isArray(item.options) ? item.options : [];
+  if (item.interactionType === "single_choice" && (options.length < 2 || options.filter((o2) => isRecord(o2) && o2.isCorrect === true).length !== 1) || item.interactionType !== "single_choice" && options.length !== 0 || !options.every(
+    (option) => isRecord(option) && nonBlank(option.label) && typeof option.isCorrect === "boolean" && (option.misconceptionCode === void 0 || validMisconceptions.has(String(option.misconceptionCode)))
+  )) {
+    throw new QuestionDraftGenerationError("The draft answer options are inconsistent with its interaction type.", "AI_INVALID_OUTPUT");
+  }
+  const draft = {
+    purpose: params.purpose,
+    difficultyLevel: blueprint.difficultyLevel,
+    interactionType: item.interactionType,
+    prompt: item.prompt,
+    contextLabel: item.contextLabel,
+    options: options.map((option) => ({
+      label: String(option.label),
+      isCorrect: Boolean(option.isCorrect),
+      ...option.misconceptionCode ? { misconceptionCode: String(option.misconceptionCode) } : {}
+    })),
+    hints: item.hints,
+    hintLadder: {
+      L0: String(hintLadder.L0),
+      L1: String(hintLadder.L1),
+      L2: String(hintLadder.L2),
+      L3: String(hintLadder.L3)
+    },
+    evaluatorDraft: {
+      evaluatorType: item.evaluatorDraft.evaluatorType,
+      canonicalAnswer: String(item.evaluatorDraft.canonicalAnswer),
+      ...Array.isArray(item.evaluatorDraft.acceptedEquivalents) ? { acceptedEquivalents: item.evaluatorDraft.acceptedEquivalents.filter(nonBlank) } : {},
+      ...nonBlank(item.evaluatorDraft.unit) ? { unit: item.evaluatorDraft.unit } : {},
+      ...typeof item.evaluatorDraft.tolerance === "number" ? { tolerance: item.evaluatorDraft.tolerance } : {},
+      ...typeof item.evaluatorDraft.requireSimplified === "boolean" ? { requireSimplified: item.evaluatorDraft.requireSimplified } : {}
+    },
+    difficulty: Object.fromEntries(difficultyKeys.map((key) => [key, Number(difficulty[key])])),
+    slpDimensions: item.slpDimensions,
+    solutionSummary: item.solutionSummary,
+    keyTakeaway: item.keyTakeaway,
+    misconceptionCodes: item.misconceptionCodes
+  };
+  return {
+    status: "generated",
+    objectiveId: params.objective.id,
+    blueprintVersion: blueprint.blueprintVersion,
+    providerId: response.providerId,
+    model: response.model,
+    latencyMs: response.latencyMs,
+    draft,
+    reviewRequired: true,
+    publicationStatus: "unpublished_draft"
+  };
+}
+
+// server/services/questionDraftQuality.ts
+var AXES = [
+  "numberComplexity",
+  "steps",
+  "abstraction",
+  "representation",
+  "contextFamiliarity",
+  "reasoningDemand",
+  "languageLoad",
+  "scaffolding",
+  "transferDemand"
+];
+function normalized(value) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+function validateGeneratedDraft(params) {
+  const { objective, draft } = params;
+  const issues = [];
+  const add = (code, severity, field, message) => issues.push({ code, severity, field, message });
+  if (!Number.isInteger(draft.difficultyLevel) || draft.difficultyLevel < 1 || draft.difficultyLevel > 10) {
+    add("INVALID_DIFFICULTY_LEVEL", "error", "difficultyLevel", "Overall question difficulty must be an integer from 1 to 10.");
+  }
+  if (draft.purpose === "independent_check") {
+    for (const level of ["L0", "L1", "L2", "L3"]) {
+      const leak = checkHintForAnswerLeak(
+        draft.hintLadder[level],
+        draft.evaluatorDraft.canonicalAnswer,
+        Number(level.slice(1)),
+        draft.prompt
+      );
+      if (leak.leaked) add("INDEPENDENT_HINT_LEAK", "error", `hintLadder.${level}`, "Independent-check support reveals or strongly signals the answer.");
+    }
+  } else {
+    for (const level of ["L0", "L1", "L2", "L3"]) {
+      const leak = checkHintForAnswerLeak(
+        draft.hintLadder[level],
+        draft.evaluatorDraft.canonicalAnswer,
+        Number(level.slice(1)),
+        draft.prompt
+      );
+      if (leak.leaked) add("HINT_ANSWER_LEAK", "warning", `hintLadder.${level}`, "Hint may reveal the canonical answer; reviewer attention is required.");
+    }
+  }
+  const evaluator = {
+    evaluatorId: "draft_quality_smoke",
+    evaluatorVersion: "1.0",
+    evaluatorType: draft.evaluatorDraft.evaluatorType,
+    canonicalAnswer: draft.evaluatorDraft.canonicalAnswer,
+    acceptedEquivalents: draft.evaluatorDraft.acceptedEquivalents,
+    unit: draft.evaluatorDraft.unit,
+    tolerance: draft.evaluatorDraft.tolerance,
+    requireSimplified: draft.evaluatorDraft.requireSimplified
+  };
+  const smoke = evaluateDeterministicAnswer(draft.evaluatorDraft.canonicalAnswer, evaluator, false);
+  const evaluatorSmokePassed = smoke.outcome === "correct" && smoke.score === 1;
+  if (!evaluatorSmokePassed) add("EVALUATOR_SMOKE_FAILED", "error", "evaluatorDraft", "The deterministic evaluator did not accept its own canonical answer.");
+  const optionLabels = draft.options.map((option) => normalized(option.label));
+  if (new Set(optionLabels).size !== optionLabels.length) {
+    add("DUPLICATE_OPTION_LABEL", "error", "options", "Answer options must be distinct.");
+  }
+  if (draft.interactionType === "single_choice") {
+    if (draft.options.length < 3) add("INSUFFICIENT_DISTRACTORS", "warning", "options", "A primary-school single-choice item should normally provide at least three options.");
+    if (draft.options.filter((option) => option.isCorrect).length !== 1) add("CORRECT_OPTION_COUNT", "error", "options", "Exactly one answer option must be correct.");
+  }
+  const allowedDimensions = new Set(objective.slpDimensions);
+  if (!draft.slpDimensions.every((dimension) => allowedDimensions.has(dimension))) {
+    add("OBJECTIVE_DIMENSION_MISMATCH", "error", "slpDimensions", "Question dimensions must be drawn from the selected objective.");
+  }
+  const allowedMisconceptions = new Set(objective.commonMisconceptions.map((item) => item.code));
+  if (!draft.misconceptionCodes.every((code) => allowedMisconceptions.has(code))) {
+    add("UNKNOWN_MISCONCEPTION_CODE", "error", "misconceptionCodes", "Question uses a misconception code not defined for this objective.");
+  }
+  for (const axis of AXES) {
+    const value = draft.difficulty[axis];
+    if (!Number.isInteger(value) || value < 1 || value > 4) {
+      add("INVALID_DIFFICULTY", "error", `difficulty.${axis}`, "Each difficulty dimension must be an integer from 1 to 4.");
+    }
+  }
+  const existingPrompts = [...objective.guidedItems, ...objective.independentItems].map((item) => normalized(item.prompt));
+  if (existingPrompts.includes(normalized(draft.prompt))) {
+    add("EXACT_OBJECTIVE_DUPLICATE", "error", "prompt", "The generated prompt duplicates an existing item for this objective.");
+  }
+  const errorCount = issues.filter((issue) => issue.severity === "error").length;
+  const warningCount = issues.filter((issue) => issue.severity === "warning").length;
+  return {
+    objectiveId: objective.id,
+    isValid: errorCount === 0,
+    requiresHumanReview: true,
+    evaluatorSmokePassed,
+    errorCount,
+    warningCount,
+    issues,
+    checkedAt: params.checkedAt ?? (/* @__PURE__ */ new Date()).toISOString()
+  };
+}
+
+// server/services/questionDraftReview.ts
+function applyDraftReviewDecision(input, reviewedAt = (/* @__PURE__ */ new Date()).toISOString()) {
+  if (!input.reviewerUid.trim()) throw new Error("REVIEWER_ID_REQUIRED");
+  if (input.reviewerRole !== "admin" && input.reviewerUid === input.createdBy) {
+    throw new Error("AUTHOR_CANNOT_APPROVE_OWN_DRAFT");
+  }
+  if (input.currentStatus !== "pending_review" && input.currentStatus !== "changes_requested") {
+    throw new Error("DRAFT_NOT_REVIEWABLE");
+  }
+  if (input.decision === "approve" && input.notes.trim().length < 5) {
+    throw new Error("APPROVAL_RATIONALE_REQUIRED");
+  }
+  if (input.decision === "request_changes" && input.notes.trim().length < 5) {
+    throw new Error("CHANGE_REQUEST_NOTES_REQUIRED");
+  }
+  if (input.decision === "reject" && input.notes.trim().length < 5) {
+    throw new Error("REJECTION_RATIONALE_REQUIRED");
+  }
+  return {
+    status: input.decision === "approve" ? "approved" : input.decision === "reject" ? "rejected" : "changes_requested",
+    reviewedBy: input.reviewerUid,
+    reviewedAt,
+    notes: input.notes.trim()
+  };
+}
+
+// server/lib/questionBankMigration.ts
+import crypto3 from "node:crypto";
+
 // server/lib/questionBankRepository.ts
 var QUESTION_BANK_COLLECTIONS = {
   public: "questionBankPublic",
@@ -18239,6 +20059,25 @@ var QUESTION_BANK_COLLECTIONS = {
 var DEFAULT_PAGE_LIMIT = 20;
 var MAX_PAGE_LIMIT = 50;
 var MAX_FIRESTORE_BATCH_OPS = 400;
+function stripUndefinedFirestoreFields(value) {
+  if (Array.isArray(value)) {
+    return value.map(
+      (item) => item === void 0 ? null : stripUndefinedFirestoreFields(item)
+    );
+  }
+  if (value && typeof value === "object") {
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype !== Object.prototype && prototype !== null) return value;
+    const cleaned = {};
+    for (const [key, nested] of Object.entries(value)) {
+      if (nested !== void 0) {
+        cleaned[key] = stripUndefinedFirestoreFields(nested);
+      }
+    }
+    return cleaned;
+  }
+  return value;
+}
 function normalizeQuestionBankQuery(raw = {}, allowUnpublished = false) {
   const requestedLimit = Number.isFinite(raw.limit) ? Number(raw.limit) : DEFAULT_PAGE_LIMIT;
   const limit = Math.max(1, Math.min(MAX_PAGE_LIMIT, Math.trunc(requestedLimit)));
@@ -18536,18 +20375,18 @@ var FirestoreQuestionBankStore = class {
       const existingVal = existingValMap.get(qId);
       if (!existingPub || !existingConf) {
         await flushIfNeeded(4);
-        batch.set(this.db.collection(QUESTION_BANK_COLLECTIONS.public).doc(qId), bundle.publicRecord);
+        batch.set(this.db.collection(QUESTION_BANK_COLLECTIONS.public).doc(qId), stripUndefinedFirestoreFields(bundle.publicRecord));
         batch.set(
           this.db.collection(QUESTION_BANK_COLLECTIONS.confidential).doc(qId),
-          bundle.confidentialRecord
+          stripUndefinedFirestoreFields(bundle.confidentialRecord)
         );
         batch.set(
           this.db.collection(QUESTION_BANK_COLLECTIONS.validation).doc(qId),
-          bundle.validationRecord
+          stripUndefinedFirestoreFields(bundle.validationRecord)
         );
         batch.set(
           this.db.collection(QUESTION_BANK_COLLECTIONS.versions).doc(bundle.versionRecord.versionDocId),
-          bundle.versionRecord
+          stripUndefinedFirestoreFields(bundle.versionRecord)
         );
         opCount += 4;
         createdCount += 1;
@@ -18571,13 +20410,13 @@ var FirestoreQuestionBankStore = class {
           publicSnapshot: nextPublic,
           confidentialSnapshot: nextConf
         };
-        batch.set(this.db.collection(QUESTION_BANK_COLLECTIONS.public).doc(qId), nextPublic);
-        batch.set(this.db.collection(QUESTION_BANK_COLLECTIONS.confidential).doc(qId), nextConf);
+        batch.set(this.db.collection(QUESTION_BANK_COLLECTIONS.public).doc(qId), stripUndefinedFirestoreFields(nextPublic));
+        batch.set(this.db.collection(QUESTION_BANK_COLLECTIONS.confidential).doc(qId), stripUndefinedFirestoreFields(nextConf));
         batch.set(
           this.db.collection(QUESTION_BANK_COLLECTIONS.validation).doc(qId),
-          bundle.validationRecord
+          stripUndefinedFirestoreFields(bundle.validationRecord)
         );
-        batch.set(this.db.collection(QUESTION_BANK_COLLECTIONS.versions).doc(versionDocId), nextVersion);
+        batch.set(this.db.collection(QUESTION_BANK_COLLECTIONS.versions).doc(versionDocId), stripUndefinedFirestoreFields(nextVersion));
         opCount += 4;
         updatedCount += 1;
       }
@@ -18599,7 +20438,7 @@ var FirestoreQuestionBankStore = class {
         await flushIfNeeded(1);
         batch.set(
           this.db.collection(QUESTION_BANK_COLLECTIONS.workedExamples).doc(we.workedExampleId),
-          we
+          stripUndefinedFirestoreFields(we)
         );
         opCount += 1;
         workedExamplesWrittenCount += 1;
@@ -18607,7 +20446,7 @@ var FirestoreQuestionBankStore = class {
         await flushIfNeeded(1);
         batch.set(
           this.db.collection(QUESTION_BANK_COLLECTIONS.workedExamples).doc(we.workedExampleId),
-          { ...we, createdAt: existingWe.createdAt }
+          stripUndefinedFirestoreFields({ ...we, createdAt: existingWe.createdAt })
         );
         opCount += 1;
         workedExamplesWrittenCount += 1;
@@ -18625,7 +20464,7 @@ var FirestoreQuestionBankStore = class {
     };
     batch.set(
       this.db.collection(QUESTION_BANK_COLLECTIONS.migrations).doc(finalizedReport.runId),
-      finalizedReport
+      stripUndefinedFirestoreFields(finalizedReport)
     );
     opCount += 1;
     if (opCount > 0) {
@@ -18660,11 +20499,11 @@ var QuestionBankRepository = class {
         return res;
       }
       if (store instanceof FirestoreQuestionBankStore) {
-        const hasDocs = await store.hasAnyPublicDocuments();
-        if (hasDocs) {
+        const matchingAnyStatus = await store.queryPublic({ ...filter, includeUnpublished: true }, true);
+        if (matchingAnyStatus.items.length > 0) {
           return res;
         }
-        return this.queryStaticFallback(filter, allowUnpublished, "firestore_question_bank_empty");
+        return this.queryStaticFallback(filter, allowUnpublished, "firestore_question_bank_no_matching_documents");
       }
       return res;
     }
@@ -18677,8 +20516,9 @@ var QuestionBankRepository = class {
       if (found || store.sourceKind === "injected_store") {
         return { item: found, source: store.sourceKind };
       }
-      if (store instanceof FirestoreQuestionBankStore && await store.hasAnyPublicDocuments()) {
-        return { item: null, source: "firestore" };
+      const unpublishedOrInactive = await store.getPublicById(questionId, true);
+      if (unpublishedOrInactive) {
+        return { item: null, source: store.sourceKind };
       }
     }
     const staticRec = getStaticFallbackCorpus().publicRecords.find((q) => q.questionId === questionId) ?? null;
@@ -18716,6 +20556,9 @@ var QuestionBankRepository = class {
         normalizedValue: evalRes.normalizedValue,
         feedback: evalRes.feedback,
         misconceptionCode: evalRes.outcome === "correct" ? "" : matchedOption?.misconceptionCode ?? "",
+        // Return only indexes into the caller's existing hypotheses, never the
+        // confidential task mapping itself. This avoids disclosing internal codes.
+        resolvedMisconceptionIndexes: evalRes.outcome === "correct" && !params.isSkipped && ["independent_check", "transfer", "retention_check"].includes(pubLookup.item.purpose) ? (params.misconceptionCodesToRecheck ?? []).slice(0, 8).map((code, index) => code.length > 0 && confidential.misconceptionIds.includes(code) ? index : -1).filter((index) => index >= 0) : [],
         tutorNote: matchedOption?.simulatedTutorNote ?? confidential.explanation,
         workingSummary: confidential.workedSolution,
         keyTakeaway: confidential.keyTakeaway,
@@ -18740,6 +20583,8 @@ var QuestionBankRepository = class {
       normalizedValue: fallbackEval.normalizedValue,
       feedback: fallbackEval.feedback,
       misconceptionCode: fallbackEval.misconceptionCode,
+      // Static fallback records do not carry a separately verified confidential mapping.
+      resolvedMisconceptionIndexes: [],
       tutorNote: fallbackEval.tutorNote,
       workingSummary: fallbackEval.workingSummary,
       keyTakeaway: fallbackEval.keyTakeaway,
@@ -18849,7 +20694,7 @@ function prepareQuestionBankMigrationData(params) {
   const syllabusTopics = params.syllabusTopics ?? MOE_SYLLABUS_TOPICS;
   const timestampIso = params.timestampIso ?? (/* @__PURE__ */ new Date()).toISOString();
   const runId = params.runId ?? `qb_mig_${timestampIso.replace(/[^0-9]/g, "").slice(0, 14)}_${crypto3.randomBytes(3).toString("hex")}`;
-  const topicMap = new Map(syllabusTopics.map((t2) => [t2.id, t2]));
+  const topicMap2 = new Map(syllabusTopics.map((t2) => [t2.id, t2]));
   const idOccurrences = /* @__PURE__ */ new Map();
   let totalSourceItemCount = 0;
   for (const obj of objectives) {
@@ -18883,7 +20728,7 @@ function prepareQuestionBankMigrationData(params) {
   }
   duplicateSourceItemIds.sort((a, b) => a.legacyItemId.localeCompare(b.legacyItemId));
   const bundles = [];
-  const workedExamples = [];
+  const workedExamples2 = [];
   const coveredOfficialTopicIds = /* @__PURE__ */ new Set();
   const coveredObjectiveIds = /* @__PURE__ */ new Set();
   const byCohort = {};
@@ -18903,12 +20748,12 @@ function prepareQuestionBankMigrationData(params) {
   let totalRetentionQuestions = 0;
   for (const obj of objectives) {
     coveredObjectiveIds.add(obj.id);
-    if (obj.officialTopicId && topicMap.has(obj.officialTopicId)) {
+    if (obj.officialTopicId && topicMap2.has(obj.officialTopicId)) {
       coveredOfficialTopicIds.add(obj.officialTopicId);
     }
     const we = buildWorkedExampleCatalogRecord(obj, timestampIso);
     if (we) {
-      workedExamples.push(we);
+      workedExamples2.push(we);
     }
     const transferList = obj.transferItem ? [obj.transferItem] : [];
     const retentionList = obj.retentionItem ? [obj.retentionItem] : [];
@@ -18933,7 +20778,7 @@ function prepareQuestionBankMigrationData(params) {
         questionId,
         objective: obj,
         item,
-        topicMap,
+        topicMap: topicMap2,
         collidingSourceItemId,
         collisionGroupQuestionIds,
         timestampIso
@@ -18964,7 +20809,7 @@ function prepareQuestionBankMigrationData(params) {
         });
       }
     }
-    const linkedTopic = obj.officialTopicId ? topicMap.get(obj.officialTopicId) : void 0;
+    const linkedTopic = obj.officialTopicId ? topicMap2.get(obj.officialTopicId) : void 0;
     const cohortMismatch = linkedTopic && (linkedTopic.level !== obj.level || linkedTopic.pathway !== obj.pathway);
     if (obj.contentOrigin === "legacy_demo_needs_remapping" || !linkedTopic || cohortMismatch) {
       flaggedLegacyRecords.push({
@@ -19065,7 +20910,7 @@ function prepareQuestionBankMigrationData(params) {
       totalIndependentQuestions,
       totalTransferQuestions,
       totalRetentionQuestions,
-      workedExamplesCountSeparate: workedExamples.length,
+      workedExamplesCountSeparate: workedExamples2.length,
       validQuestionsCount,
       invalidQuestionsCount: invalidRecords.length,
       questionsWithWarningsCount,
@@ -19106,7 +20951,7 @@ function prepareQuestionBankMigrationData(params) {
       mismatches
     }
   };
-  return { report, bundles, workedExamples };
+  return { report, bundles, workedExamples: workedExamples2 };
 }
 async function runQuestionBankMigration(options = {}) {
   const dryRun = options.dryRun !== false;
@@ -19166,6 +21011,17 @@ var VALID_COHORTS = /* @__PURE__ */ new Set([
 ]);
 var VALID_LEVELS = /* @__PURE__ */ new Set(["P1", "P2", "P3", "P4", "P5", "P6"]);
 var VALID_PATHWAYS = /* @__PURE__ */ new Set(["Core", "Standard", "Foundation"]);
+var VALID_APPROVAL_STATUSES = /* @__PURE__ */ new Set([
+  "unmapped",
+  "candidate",
+  "draft",
+  "in_review",
+  "validated",
+  "approved_published",
+  "changes_requested",
+  "superseded",
+  "retired"
+]);
 var VALID_PURPOSES = /* @__PURE__ */ new Set([
   "diagnostic_broad",
   "diagnostic_targeted",
@@ -19226,11 +21082,529 @@ function isVerifiedReviewer(req) {
   return Boolean(auth && auth.emailVerified && (auth.role === "reviewer" || auth.role === "admin"));
 }
 function createQuestionBankRouter(options = {}) {
-  const router = express.Router();
+  const router = express2.Router();
   const env = options.env ?? loadServerEnv();
+  const managedStore = () => {
+    if (options.p6ReviewStore) return options.p6ReviewStore;
+    const db = getAdminFirestore(env);
+    if (!db) throw new ApiError(503, "REVIEW_STORE_UNAVAILABLE", "P6 release storage is unavailable.");
+    return new FirestoreP6ReviewStore(db);
+  };
   const authMiddleware = options.authMiddleware ?? requireAuth;
+  const optionalAuthMiddleware = (req, res, next) => {
+    if (!req.headers.authorization) {
+      next();
+      return;
+    }
+    authMiddleware(req, res, next);
+  };
   const repository = new QuestionBankRepository({ env, store: options.store });
-  router.get("/public", authMiddleware, async (req, res, next) => {
+  router.post(
+    "/draft/generate",
+    authMiddleware,
+    requireVerifiedEmail,
+    requireReviewer,
+    async (req, res, next) => {
+      try {
+        const body = req.body ?? {};
+        const objectiveId = typeof body.objectiveId === "string" ? body.objectiveId.trim() : "";
+        const purpose = typeof body.purpose === "string" ? body.purpose : "";
+        const difficultyLevel = body.difficultyLevel === void 0 ? 5 : Number(body.difficultyLevel);
+        if (!Number.isInteger(difficultyLevel) || difficultyLevel < 1 || difficultyLevel > 10) {
+          next(new ApiError(400, "INVALID_DIFFICULTY_LEVEL", "difficultyLevel must be an integer from 1 to 10."));
+          return;
+        }
+        if (!VALID_ID_RE2.test(objectiveId)) {
+          next(new ApiError(400, "INVALID_OBJECTIVE_ID", "A valid objectiveId is required."));
+          return;
+        }
+        if (!VALID_PURPOSES.has(purpose)) {
+          next(new ApiError(400, "INVALID_PURPOSE", "A supported task purpose is required."));
+          return;
+        }
+        const objective = getObjectiveById(objectiveId);
+        if (!objective) {
+          next(new ApiError(404, "OBJECTIVE_NOT_FOUND", "The requested curriculum objective was not found."));
+          return;
+        }
+        const db = getAdminFirestore(env);
+        if (!db && env.geminiApiKey && !env.geminiUseMock) {
+          next(new ApiError(503, "FIREBASE_ADMIN_NOT_CONFIGURED", "Live AI generation requires Firestore-backed daily usage controls."));
+          return;
+        }
+        if (db) {
+          const utcDate = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+          const usageRef = db.collection("questionGenerationUsage").doc(utcDate);
+          await db.runTransaction(async (tx) => {
+            const usageSnap = await tx.get(usageRef);
+            const usedRequests = Number(usageSnap.data()?.usedRequests ?? 0);
+            const budget = calculateGenerationBudget(usedRequests, 1);
+            if (budget.reservableRequests < 1) {
+              throw new ApiError(429, "DAILY_GENERATION_LIMIT_REACHED", "The daily AI question-generation request limit has been reached. Try again after the UTC reset.");
+            }
+            tx.set(usageRef, { utcDate, usedRequests: usedRequests + 1, updatedAt: (/* @__PURE__ */ new Date()).toISOString() }, { merge: true });
+          });
+        }
+        const result = await generateQuestionDraft({
+          objective,
+          purpose,
+          difficultyLevel,
+          provider: createServerAIProvider(env),
+          correlationId: req.requestId ?? "question-draft"
+        });
+        const qualityReport = validateGeneratedDraft({ objective, draft: result.draft });
+        let draftId = null;
+        let reviewStatus = "not_persisted";
+        if (db) {
+          const draftRef = db.collection("questionBankDrafts").doc();
+          draftId = draftRef.id;
+          reviewStatus = qualityReport.isValid ? "pending_review" : "quality_failed";
+          await draftRef.create({
+            draftId,
+            objectiveId: objective.id,
+            purpose: result.draft.purpose,
+            draft: result.draft,
+            qualityReport,
+            status: reviewStatus,
+            createdBy: req.serverAuth?.uid ?? "unknown",
+            createdAt: (/* @__PURE__ */ new Date()).toISOString(),
+            updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+          });
+        }
+        res.status(200).json({
+          ok: true,
+          requestId: req.requestId,
+          ...result,
+          qualityReport,
+          draftId,
+          reviewStatus,
+          persistence: draftId ? "firestore" : "unavailable"
+        });
+      } catch (err) {
+        if (err instanceof QuestionBlueprintError) {
+          next(new ApiError(422, err.code, err.message));
+          return;
+        }
+        if (err instanceof QuestionDraftGenerationError) {
+          const status = err.code === "AI_UNAVAILABLE" ? 503 : 502;
+          next(new ApiError(status, err.code, err.message));
+          return;
+        }
+        next(err);
+      }
+    }
+  );
+  router.get(
+    "/drafts",
+    authMiddleware,
+    requireVerifiedEmail,
+    requireReviewer,
+    async (req, res, next) => {
+      try {
+        const db = getAdminFirestore(env);
+        if (!db) {
+          next(new ApiError(503, "FIREBASE_ADMIN_NOT_CONFIGURED", "Persistent reviewer drafts require configured Firebase Admin Firestore."));
+          return;
+        }
+        const status = readStringQuery(req, "status");
+        const allowed = /* @__PURE__ */ new Set(["pending_review", "quality_failed", "changes_requested", "approved", "rejected"]);
+        if (status && !allowed.has(status)) {
+          next(new ApiError(400, "INVALID_DRAFT_STATUS", "Unsupported draft status."));
+          return;
+        }
+        const base = db.collection("questionBankDrafts");
+        const query = status ? base.where("status", "==", status).limit(readBoundedLimit(req)) : base.orderBy("createdAt", "desc").limit(readBoundedLimit(req));
+        const snap = await query.get();
+        const items = snap.docs.map((doc) => doc.data()).sort((left, right) => String(right.createdAt ?? "").localeCompare(String(left.createdAt ?? "")));
+        res.status(200).json({
+          ok: true,
+          requestId: req.requestId,
+          items
+        });
+      } catch (err) {
+        next(err);
+      }
+    }
+  );
+  router.post(
+    "/drafts/:draftId/review",
+    authMiddleware,
+    requireVerifiedEmail,
+    requireReviewer,
+    async (req, res, next) => {
+      try {
+        const draftId = req.params.draftId;
+        if (!VALID_ID_RE2.test(draftId)) {
+          next(new ApiError(400, "INVALID_DRAFT_ID", "Malformed draftId."));
+          return;
+        }
+        const body = req.body ?? {};
+        const decision = body.decision === "approve" || body.decision === "request_changes" || body.decision === "reject" ? body.decision : null;
+        const notes = typeof body.notes === "string" ? body.notes.trim() : "";
+        if (!decision || notes.length < 5 || notes.length > 2e3) {
+          next(new ApiError(400, "INVALID_REVIEW_DECISION", "A supported decision and 5\u20132000 characters of reviewer notes are required."));
+          return;
+        }
+        const db = getAdminFirestore(env);
+        if (!db) {
+          next(new ApiError(503, "FIREBASE_ADMIN_NOT_CONFIGURED", "Persistent reviewer decisions require configured Firebase Admin Firestore."));
+          return;
+        }
+        const auth = req.serverAuth;
+        const draftRef = db.collection("questionBankDrafts").doc(draftId);
+        const eventRef = draftRef.collection("reviewEvents").doc();
+        const transition = await db.runTransaction(async (tx) => {
+          const snap = await tx.get(draftRef);
+          if (!snap.exists) throw new ApiError(404, "DRAFT_NOT_FOUND", "Draft was not found.");
+          const data = snap.data();
+          if (data.qualityReport?.isValid !== true) {
+            throw new ApiError(409, "QUALITY_GATE_FAILED", "Draft must pass deterministic quality validation before review.");
+          }
+          let next2;
+          try {
+            next2 = applyDraftReviewDecision({
+              decision,
+              reviewerUid: auth.uid,
+              reviewerRole: auth.role === "admin" ? "admin" : "reviewer",
+              notes,
+              createdBy: String(data.createdBy ?? ""),
+              currentStatus: data.status
+            });
+          } catch (error) {
+            const code = error instanceof Error ? error.message : "DRAFT_NOT_REVIEWABLE";
+            throw new ApiError(409, code, "This draft cannot transition to the requested review state.");
+          }
+          tx.update(draftRef, { status: next2.status, review: next2, updatedAt: next2.reviewedAt });
+          tx.create(eventRef, { ...next2, decision, draftId, reviewerUid: auth.uid });
+          return next2;
+        });
+        res.status(200).json({ ok: true, requestId: req.requestId, draftId, review: transition, publicationStatus: "unpublished_draft" });
+      } catch (err) {
+        next(err);
+      }
+    }
+  );
+  router.get(
+    "/drafts/:draftId/review-events",
+    authMiddleware,
+    requireVerifiedEmail,
+    requireReviewer,
+    async (req, res, next) => {
+      try {
+        const draftId = req.params.draftId;
+        if (!VALID_ID_RE2.test(draftId)) {
+          next(new ApiError(400, "INVALID_DRAFT_ID", "Malformed draftId."));
+          return;
+        }
+        const db = getAdminFirestore(env);
+        if (!db) {
+          next(new ApiError(503, "FIREBASE_ADMIN_NOT_CONFIGURED", "Review history requires configured Firebase Admin Firestore."));
+          return;
+        }
+        const draftRef = db.collection("questionBankDrafts").doc(draftId);
+        const draftSnap = await draftRef.get();
+        if (!draftSnap.exists) {
+          next(new ApiError(404, "DRAFT_NOT_FOUND", "Draft was not found."));
+          return;
+        }
+        const eventSnap = await draftRef.collection("reviewEvents").orderBy("reviewedAt", "desc").limit(50).get();
+        res.status(200).json({
+          ok: true,
+          requestId: req.requestId,
+          draftId,
+          items: eventSnap.docs.map((doc) => ({ eventId: doc.id, ...doc.data() }))
+        });
+      } catch (err) {
+        next(err);
+      }
+    }
+  );
+  router.post("/generation-jobs/plan", authMiddleware, requireVerifiedEmail, requireReviewer, async (req, res, next) => {
+    try {
+      const db = getAdminFirestore(env);
+      if (!db) {
+        next(new ApiError(503, "FIREBASE_ADMIN_NOT_CONFIGURED", "Bulk generation requires configured Firebase Admin Firestore."));
+        return;
+      }
+      const body = req.body ?? {};
+      const requestedMaxItems = body.maxItems === void 0 ? BULK_GENERATION_LIMITS.maxItemsPerJob : Number(body.maxItems);
+      const targetPerObjectivePurpose = body.targetPerObjectivePurpose === void 0 ? 1 : Number(body.targetPerObjectivePurpose);
+      if (!Number.isInteger(requestedMaxItems) || requestedMaxItems < 1 || requestedMaxItems > BULK_GENERATION_LIMITS.maxItemsPerJob || !Number.isInteger(targetPerObjectivePurpose) || targetPerObjectivePurpose < 1 || targetPerObjectivePurpose > BULK_GENERATION_LIMITS.maxItemsPerObjective) {
+        next(new ApiError(400, "INVALID_GENERATION_LIMIT", "maxItems must be 1\u201350 and targetPerObjectivePurpose must be 1\u201310 per difficulty level."));
+        return;
+      }
+      const [draftSnapshot, publishedSnapshot] = await Promise.all([
+        db.collection("questionBankDrafts").get(),
+        db.collection("questionBankPublic").where("publicationStatus", "==", "published").get()
+      ]);
+      const existingDraftCounts = {};
+      const existingPublishedCounts = {};
+      const existingReservedCounts = {};
+      for (const doc of publishedSnapshot.docs) {
+        const item = doc.data();
+        if (item.isActive !== true || item.quarantineStatus !== "none") continue;
+        if (typeof item.objectiveId !== "string" || typeof item.purpose !== "string") continue;
+        const mean = Number(item.difficultyMean ?? 2.5);
+        const inferredDifficulty = Number.isInteger(item.difficultyLevel) ? Number(item.difficultyLevel) : Math.max(1, Math.min(10, Math.round((mean - 1) / 3 * 9) + 1));
+        const key = item.objectiveId + ":" + item.purpose + ":d" + inferredDifficulty;
+        existingPublishedCounts[key] = (existingPublishedCounts[key] ?? 0) + 1;
+      }
+      for (const doc of draftSnapshot.docs) {
+        const item = doc.data();
+        if (!["pending_review", "changes_requested", "approved"].includes(String(item.status))) continue;
+        if (typeof item.objectiveId !== "string" || typeof item.purpose !== "string") continue;
+        const difficultyLevel = Number(item.draft?.difficultyLevel ?? item.difficultyLevel ?? 5);
+        const key = item.objectiveId + ":" + item.purpose + ":d" + difficultyLevel;
+        existingDraftCounts[key] = (existingDraftCounts[key] ?? 0) + 1;
+      }
+      const activeJobs = await db.collection("questionGenerationJobs").where("status", "in", ["queued", "processing"]).get();
+      for (const doc of activeJobs.docs) {
+        const tasks = Array.isArray(doc.data().tasks) ? doc.data().tasks : [];
+        for (const task of tasks) {
+          if (!["pending", "processing"].includes(String(task.status))) continue;
+          const key = String(task.objectiveId) + ":" + String(task.purpose) + ":d" + String(task.difficultyLevel ?? 5);
+          existingReservedCounts[key] = (existingReservedCounts[key] ?? 0) + 1;
+        }
+      }
+      const utcDate = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+      const usageRef = db.collection("questionGenerationUsage").doc(utcDate);
+      const jobRef = db.collection("questionGenerationJobs").doc();
+      const auth = req.serverAuth;
+      const createdAt = (/* @__PURE__ */ new Date()).toISOString();
+      const plan = await db.runTransaction(async (tx) => {
+        const usageSnap = await tx.get(usageRef);
+        const usedRequests = Number(usageSnap.data()?.usedRequests ?? 0);
+        const budget = calculateGenerationBudget(usedRequests, requestedMaxItems);
+        const dailyRemaining = budget.remainingRequests;
+        const built = buildBulkGenerationPlan({
+          objectives: CURRICULUM_OBJECTIVES,
+          existingDraftCounts,
+          existingPublishedCounts,
+          existingReservedCounts,
+          targetPerObjectivePurpose,
+          requestedMaxItems,
+          dailyRemaining,
+          createdAt
+        });
+        if (built.tasks.length === 0) return built;
+        tx.create(jobRef, {
+          jobId: jobRef.id,
+          status: "queued",
+          createdBy: auth.uid,
+          createdAt,
+          updatedAt: createdAt,
+          totalItems: built.tasks.length,
+          completedItems: 0,
+          failedItems: 0,
+          reservedRequests: built.tasks.length,
+          limits: built.limits,
+          coverageSummary: {
+            cells: built.coverage.length,
+            met: built.coverage.filter((cell) => cell.existingItems >= cell.targetDrafts).length,
+            gaps: built.coverage.filter((cell) => cell.existingItems < cell.targetDrafts).length
+          },
+          skippedObjectives: built.skippedObjectives,
+          tasks: built.tasks.map((task) => ({ ...task, status: "pending", attempts: 0 })),
+          publicationStatus: "unpublished_draft"
+        });
+        tx.set(usageRef, { utcDate, usedRequests: usedRequests + built.tasks.length, updatedAt: createdAt }, { merge: true });
+        return built;
+      });
+      res.status(200).json({
+        ok: true,
+        requestId: req.requestId,
+        jobId: plan.tasks.length ? jobRef.id : null,
+        plan,
+        costControls: {
+          maxItemsPerJob: BULK_GENERATION_LIMITS.maxItemsPerJob,
+          maxItemsPerUtcDay: BULK_GENERATION_LIMITS.maxItemsPerUtcDay,
+          maxItemsPerObjectivePurposeDifficulty: BULK_GENERATION_LIMITS.maxItemsPerObjective,
+          reservedRequests: plan.tasks.length,
+          utcDate
+        }
+      });
+    } catch (err) {
+      next(err);
+    }
+  });
+  router.get("/generation-jobs", authMiddleware, requireVerifiedEmail, requireReviewer, async (req, res, next) => {
+    try {
+      const db = getAdminFirestore(env);
+      if (!db) {
+        next(new ApiError(503, "FIREBASE_ADMIN_NOT_CONFIGURED", "Bulk generation job history requires configured Firebase Admin Firestore."));
+        return;
+      }
+      const snapshot = await db.collection("questionGenerationJobs").orderBy("createdAt", "desc").limit(20).get();
+      const utcDate = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+      const usage = await db.collection("questionGenerationUsage").doc(utcDate).get();
+      const usedRequests = Number(usage.data()?.usedRequests ?? 0);
+      res.status(200).json({
+        ok: true,
+        requestId: req.requestId,
+        items: snapshot.docs.map((doc) => doc.data()),
+        dailyLimit: BULK_GENERATION_LIMITS.maxItemsPerUtcDay,
+        dailyUsage: { utcDate, ...calculateGenerationBudget(usedRequests, 0) }
+      });
+    } catch (err) {
+      next(err);
+    }
+  });
+  router.post("/generation-jobs/:jobId/process", authMiddleware, requireVerifiedEmail, requireReviewer, async (req, res, next) => {
+    try {
+      const db = getAdminFirestore(env);
+      if (!db) {
+        next(new ApiError(503, "FIREBASE_ADMIN_NOT_CONFIGURED", "Bulk generation execution requires configured Firebase Admin Firestore."));
+        return;
+      }
+      const jobId = req.params.jobId;
+      if (!VALID_ID_RE2.test(jobId)) {
+        next(new ApiError(400, "INVALID_JOB_ID", "Malformed generation job ID."));
+        return;
+      }
+      const body = req.body ?? {};
+      const maxItems = body.maxItems === void 0 ? BULK_GENERATION_WORKER_LIMITS.maxItemsPerRequest : Number(body.maxItems);
+      if (!Number.isInteger(maxItems) || maxItems < 1 || maxItems > BULK_GENERATION_WORKER_LIMITS.maxItemsPerRequest) {
+        next(new ApiError(400, "INVALID_PROCESS_LIMIT", "Each processing request is limited to 1\u2013" + BULK_GENERATION_WORKER_LIMITS.maxItemsPerRequest + " items."));
+        return;
+      }
+      const jobRef = db.collection("questionGenerationJobs").doc(jobId);
+      const workerId = req.serverAuth.uid;
+      const processed = [];
+      const claimTask = async () => db.runTransaction(async (tx) => {
+        const snap = await tx.get(jobRef);
+        if (!snap.exists) throw new ApiError(404, "GENERATION_JOB_NOT_FOUND", "Generation job was not found.");
+        const data = snap.data();
+        if (!["queued", "processing"].includes(String(data.status))) return null;
+        const tasks = Array.isArray(data.tasks) ? [...data.tasks] : [];
+        const nowMs = Date.now();
+        const index = findClaimableBulkTaskIndex(tasks, nowMs);
+        if (index < 0) return null;
+        const claimed = {
+          ...tasks[index],
+          status: "processing",
+          leaseOwner: workerId,
+          leaseExpiresAt: new Date(nowMs + BULK_GENERATION_WORKER_LIMITS.leaseDurationMs).toISOString(),
+          attempts: Number(tasks[index].attempts ?? 0) + 1
+        };
+        tasks[index] = claimed;
+        tx.update(jobRef, { status: "processing", tasks, startedAt: data.startedAt ?? (/* @__PURE__ */ new Date()).toISOString(), updatedAt: (/* @__PURE__ */ new Date()).toISOString() });
+        return claimed;
+      });
+      for (let count = 0; count < maxItems; count += 1) {
+        const task = await claimTask();
+        if (!task) break;
+        const taskId = String(task.taskId);
+        const objectiveId = String(task.objectiveId);
+        const purpose = String(task.purpose);
+        const difficultyLevel = Number(task.difficultyLevel ?? 5);
+        const objective = getObjectiveById(objectiveId);
+        const draftId = "bulk_" + jobId + "_" + taskId;
+        const draftRef = db.collection("questionBankDrafts").doc(draftId);
+        try {
+          if (!objective) throw new Error("OBJECTIVE_NOT_FOUND");
+          const result = await generateQuestionDraft({
+            objective,
+            purpose,
+            difficultyLevel,
+            provider: createServerAIProvider(env),
+            correlationId: "bulk:" + jobId + ":" + taskId
+          });
+          const qualityReport = validateGeneratedDraft({ objective, draft: result.draft });
+          await db.runTransaction(async (tx) => {
+            const jobSnap = await tx.get(jobRef);
+            const existingDraftSnap = await tx.get(draftRef);
+            if (!jobSnap.exists) throw new ApiError(404, "GENERATION_JOB_NOT_FOUND", "Generation job was not found.");
+            const data = jobSnap.data();
+            const tasks = Array.isArray(data.tasks) ? [...data.tasks] : [];
+            const index = tasks.findIndex((item) => item.taskId === taskId);
+            if (index < 0) throw new ApiError(409, "GENERATION_TASK_MISSING", "Generation task is no longer present.");
+            if (!mayFinalizeBulkTask(tasks[index], workerId)) return;
+            if (!existingDraftSnap.exists) {
+              tx.create(draftRef, {
+                draftId,
+                objectiveId,
+                purpose,
+                draft: result.draft,
+                qualityReport,
+                status: qualityReport.isValid ? "pending_review" : "quality_failed",
+                createdBy: String(data.createdBy ?? workerId),
+                generatedBy: workerId,
+                generationJobId: jobId,
+                generationTaskId: taskId,
+                generation: {
+                  providerId: result.providerId,
+                  model: result.model,
+                  latencyMs: result.latencyMs,
+                  blueprintVersion: result.blueprintVersion
+                },
+                createdAt: (/* @__PURE__ */ new Date()).toISOString(),
+                updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+              });
+            }
+            tasks[index] = {
+              ...tasks[index],
+              status: "completed",
+              draftId,
+              qualityStatus: qualityReport.isValid ? "passed" : "failed",
+              leaseOwner: null,
+              leaseExpiresAt: null
+            };
+            const progress = summarizeBulkTaskProgress(tasks);
+            const completedItems = progress.completedItems;
+            const failedItems = progress.failedItems;
+            const allTerminal = progress.allTerminal;
+            const status = allTerminal ? transitionBulkGenerationJob({ currentStatus: "processing", action: "complete", completedItems, failedItems, totalItems: tasks.length }) : "processing";
+            tx.update(jobRef, {
+              tasks,
+              completedItems,
+              failedItems,
+              status,
+              updatedAt: (/* @__PURE__ */ new Date()).toISOString(),
+              ...allTerminal ? { completedAt: (/* @__PURE__ */ new Date()).toISOString() } : {}
+            });
+          });
+          processed.push({ taskId, status: "completed", draftId });
+        } catch (error) {
+          const errorCode = error instanceof QuestionDraftGenerationError ? error.code : "GENERATION_FAILED";
+          await db.runTransaction(async (tx) => {
+            const jobSnap = await tx.get(jobRef);
+            if (!jobSnap.exists) return;
+            const data = jobSnap.data();
+            const tasks = Array.isArray(data.tasks) ? [...data.tasks] : [];
+            const index = tasks.findIndex((item) => item.taskId === taskId);
+            if (index < 0 || tasks[index].status !== "processing" || tasks[index].leaseOwner !== workerId) return;
+            tasks[index] = { ...tasks[index], status: "failed", errorCode, leaseOwner: null, leaseExpiresAt: null };
+            const progress = summarizeBulkTaskProgress(tasks);
+            const completedItems = progress.completedItems;
+            const failedItems = progress.failedItems;
+            const allTerminal = progress.allTerminal;
+            const status = allTerminal ? transitionBulkGenerationJob({ currentStatus: "processing", action: "complete", completedItems, failedItems, totalItems: tasks.length }) : "processing";
+            tx.update(jobRef, {
+              tasks,
+              completedItems,
+              failedItems,
+              status,
+              updatedAt: (/* @__PURE__ */ new Date()).toISOString(),
+              ...allTerminal ? { completedAt: (/* @__PURE__ */ new Date()).toISOString() } : {}
+            });
+          });
+          processed.push({ taskId, status: "failed", errorCode });
+        }
+      }
+      const finalJob = await jobRef.get();
+      res.status(200).json({
+        ok: true,
+        requestId: req.requestId,
+        processed,
+        job: finalJob.exists ? finalJob.data() : null,
+        workerMode: "authenticated_bounded_worker",
+        note: "At most five items are processed per request. Scheduled Cloud Tasks/worker deployment remains a separate infrastructure step."
+      });
+    } catch (err) {
+      next(err);
+    }
+  });
+  router.get("/public", optionalAuthMiddleware, async (req, res, next) => {
     try {
       const reviewerAllowed = isVerifiedReviewer(req);
       const requestedIncludeUnpublished = readBooleanQuery(req, "includeUnpublished") ?? false;
@@ -19254,28 +21628,36 @@ function createQuestionBankRouter(options = {}) {
         level: readEnumQuery(req, "level", VALID_LEVELS),
         pathway: readEnumQuery(req, "pathway", VALID_PATHWAYS),
         officialTopicId: readStringQuery(req, "officialTopicId"),
+        microTopicId: readStringQuery(req, "microTopicId"),
         topic: readStringQuery(req, "topic"),
         objectiveId: readStringQuery(req, "objectiveId"),
         purpose: readEnumQuery(req, "purpose", VALID_PURPOSES),
         format: readEnumQuery(req, "format", VALID_FORMATS),
         difficultyBand: readEnumQuery(req, "difficultyBand", VALID_DIFFICULTY_BANDS),
         publicationStatus: requestedPubStatus,
+        approvalStatus: readEnumQuery(req, "approvalStatus", VALID_APPROVAL_STATUSES),
         includeUnpublished: requestedIncludeUnpublished,
         limit: readBoundedLimit(req),
         cursor: readStringQuery(req, "cursor") ?? null
       };
+      if (env.isProduction && (filter.level === "P6" || filter.cohort === "P6_Standard" || filter.cohort === "P6_Foundation" || filter.objectiveId && [...getP6ReviewCatalog().values()].some((t2) => t2.objective.id === filter.objectiveId))) {
+        const result2 = await queryReleasedP6(managedStore(), filter);
+        res.json({ ok: true, ...result2, items: result2.items.map(toStudentDeliveryQuestion) });
+        return;
+      }
       const result = await repository.queryPublicQuestions(filter, reviewerAllowed);
+      if (env.isProduction) result.items = result.items.filter((q) => q.level !== "P6");
       res.status(200).json({
         ok: true,
         requestId: req.requestId,
         ...result,
-        items: result.items.map(toPublicQuestion)
+        items: result.items.map(toStudentDeliveryQuestion)
       });
     } catch (err) {
       next(err);
     }
   });
-  router.get("/public/:questionId", authMiddleware, async (req, res, next) => {
+  router.get("/public/:questionId", optionalAuthMiddleware, async (req, res, next) => {
     try {
       const questionId = req.params.questionId;
       if (!VALID_ID_RE2.test(questionId)) {
@@ -19283,7 +21665,14 @@ function createQuestionBankRouter(options = {}) {
         return;
       }
       const reviewerAllowed = isVerifiedReviewer(req);
+      if (env.isProduction && findManagedQuestion(questionId)) {
+        const bundle = await getReleasedP6Question(managedStore(), questionId);
+        if (!bundle) throw new ApiError(404, "QUESTION_NOT_FOUND", "Question is not released.");
+        res.json({ ok: true, source: "static_fallback", question: toStudentDeliveryQuestion(bundle.publicRecord) });
+        return;
+      }
       const found = await repository.getPublicQuestionById(questionId, reviewerAllowed);
+      if (env.isProduction && found.item?.level === "P6") throw new ApiError(404, "QUESTION_NOT_FOUND", "Question is not released.");
       if (!found.item) {
         next(new ApiError(404, "QUESTION_NOT_FOUND", "Public question record was not found."));
         return;
@@ -19292,18 +21681,68 @@ function createQuestionBankRouter(options = {}) {
         ok: true,
         requestId: req.requestId,
         source: found.source,
-        question: toPublicQuestion(found.item)
+        question: toStudentDeliveryQuestion(found.item)
       });
     } catch (err) {
       next(err);
     }
   });
-  router.post("/evaluate", authMiddleware, async (req, res, next) => {
+  router.post("/select-p6", async (req, res, next) => {
+    try {
+      const body = req.body ?? {};
+      const objectiveId = typeof body.objectiveId === "string" ? body.objectiveId : "";
+      const pathway = body.pathway;
+      const targetLevel = body.targetLevel;
+      const purpose = body.purpose;
+      const stringList = (value) => Array.isArray(value) && value.length <= 100 && value.every((item) => typeof item === "string" && item.length <= 128) ? value : null;
+      const exposedQuestionIds = stringList(body.exposedQuestionIds ?? []);
+      const recentVariantFamilies = stringList(body.recentVariantFamilies ?? []);
+      const recentFormats = stringList(body.recentFormats ?? []);
+      if (!VALID_ID_RE2.test(objectiveId) || body.level !== "P6" || pathway !== "Standard" && pathway !== "Foundation" || !Number.isInteger(targetLevel) || Number(targetLevel) < 1 || Number(targetLevel) > 10 || purpose !== void 0 && !VALID_PURPOSES.has(purpose) || !exposedQuestionIds || !recentVariantFamilies || !recentFormats) {
+        next(new ApiError(400, "INVALID_SELECTION_REQUEST", "Invalid P6 selection request."));
+        return;
+      }
+      if (env.isProduction) {
+        const selected2 = await selectReleasedP6(managedStore(), {
+          objectiveId,
+          pathway,
+          targetLevel: Number(targetLevel),
+          purpose,
+          exposedQuestionIds,
+          recentVariantFamilies,
+          recentFormats,
+          allowPurposeFallback: body.allowPurposeFallback === true
+        });
+        res.json({ ok: true, question: selected2 ? toStudentDeliveryQuestion(selected2) : null, source: selected2 ? "static_fallback" : null });
+        return;
+      }
+      const selected = await selectCalibratedP6Question({
+        objectiveId,
+        level: "P6",
+        pathway,
+        targetLevel: Number(targetLevel),
+        purpose,
+        exposedQuestionIds,
+        recentVariantFamilies,
+        recentFormats,
+        allowPurposeFallback: body.allowPurposeFallback === true
+      }, repository);
+      res.json({
+        ok: true,
+        question: selected ? toStudentDeliveryQuestion(selected.question) : null,
+        source: selected?.source ?? null
+      });
+    } catch (err) {
+      next(err);
+    }
+  });
+  router.post("/evaluate", authMiddleware, requireVerifiedEmail, async (req, res, next) => {
     try {
       const body = req.body ?? {};
       const questionId = typeof body.questionId === "string" ? body.questionId.trim() : "";
       const rawInput = typeof body.rawInput === "string" ? body.rawInput : "";
       const isSkipped = Boolean(body.isSkipped);
+      const misconceptionCodesToRecheck = Array.isArray(body.misconceptionCodesToRecheck) ? body.misconceptionCodesToRecheck.slice(0, 8).map((code) => typeof code === "string" && code.length <= 128 ? code : "") : [];
       if (!VALID_ID_RE2.test(questionId)) {
         next(new ApiError(400, "INVALID_QUESTION_ID", "Malformed questionId in evaluation request."));
         return;
@@ -19313,10 +21752,21 @@ function createQuestionBankRouter(options = {}) {
         return;
       }
       const reviewerAllowed = isVerifiedReviewer(req);
+      if (env.isProduction) {
+        if (findManagedQuestion(questionId)) {
+          const evaluation2 = await evaluateReleasedP6(managedStore(), questionId, rawInput, isSkipped);
+          if (!evaluation2) throw new ApiError(404, "QUESTION_NOT_FOUND", "Question is not released.");
+          res.json({ ok: true, evaluatedAt: (/* @__PURE__ */ new Date()).toISOString(), ...evaluation2 });
+          return;
+        }
+        const found = await repository.getPublicQuestionById(questionId, false);
+        if (found.item?.level === "P6") throw new ApiError(404, "QUESTION_NOT_FOUND", "Question is not released.");
+      }
       const evaluation = await repository.evaluateQuestionSubmission({
         questionId,
         rawInput,
         isSkipped,
+        misconceptionCodesToRecheck,
         allowUnpublished: reviewerAllowed
       });
       if (!evaluation) {
@@ -19357,6 +21807,7 @@ function createQuestionBankRouter(options = {}) {
         },
         reviewerAllowed
       );
+      if (env.isProduction) result.items = result.items.filter((item) => item.level !== "P6");
       res.status(200).json({
         ok: true,
         requestId: req.requestId,
@@ -19543,11 +21994,29 @@ function createQuestionBankRouter(options = {}) {
 
 // server/routes/api.ts
 function createApiRouter(options = {}) {
-  const router = express2.Router();
+  const router = express3.Router();
   const env = options.env ?? loadServerEnv();
   const authMiddleware = options.authMiddleware ?? requireAuth;
   const getAdminStatus = options.getAdminStatus ?? (() => getFirebaseAdminStatus(env));
   const getAiStatus = options.getAiStatus ?? (() => getGeminiFoundationStatus(env));
+  const checkFirestore = options.checkFirestore ?? (async () => {
+    const db = getAdminFirestore(env);
+    if (!db) return false;
+    let timeout;
+    try {
+      await Promise.race([
+        db.doc("_system/readiness").get(),
+        new Promise((_resolve, reject) => {
+          timeout = setTimeout(() => reject(new Error("Firestore readiness probe timed out")), 3e3);
+        })
+      ]);
+      return true;
+    } catch {
+      return false;
+    } finally {
+      if (timeout) clearTimeout(timeout);
+    }
+  });
   router.get("/health", (_req, res) => {
     const firebaseAdmin = getAdminStatus();
     const gemini = getAiStatus();
@@ -19567,6 +22036,36 @@ function createApiRouter(options = {}) {
           mode: gemini.mode,
           sdkVersion: gemini.sdkVersion
         }
+      }
+    });
+  });
+  router.get("/ready", async (_req, res) => {
+    const firebaseAdmin = getAdminStatus();
+    let firestoreAvailable = false;
+    if (env.isProduction && firebaseAdmin.configured) {
+      try {
+        firestoreAvailable = await checkFirestore();
+      } catch {
+        firestoreAvailable = false;
+      }
+    }
+    let p6ContentReady = false;
+    if (env.isProduction) {
+      try {
+        p6ContentReady = (options.checkP6Content ?? isP6ContentReleaseReady)();
+      } catch {
+        p6ContentReady = false;
+      }
+    }
+    const ready = !env.isProduction || firebaseAdmin.configured && firestoreAvailable;
+    res.setHeader("Cache-Control", "no-store");
+    res.status(ready ? 200 : 503).json({
+      status: ready ? "ready" : "not_ready",
+      service: "making-working-apps-api",
+      dependencies: {
+        firebaseAdmin: firebaseAdmin.configured ? "available" : "unavailable",
+        firestore: !env.isProduction ? "not_required" : firestoreAvailable ? "available" : "unavailable",
+        p6Content: !env.isProduction ? "not_required" : p6ContentReady ? "fully_reviewed" : "managed_review"
       }
     });
   });
@@ -19609,12 +22108,14 @@ function createApiRouter(options = {}) {
       ai: getAiStatus()
     });
   });
+  router.use("/p6-review", createP6ReviewRouter({ env, auth: authMiddleware, store: options.p6ReviewStore }));
   router.use(
     "/question-bank",
     createQuestionBankRouter({
       env,
       authMiddleware,
-      store: options.questionBankStore
+      store: options.questionBankStore,
+      p6ReviewStore: options.p6ReviewStore
     })
   );
   return router;
@@ -19624,7 +22125,7 @@ function createApiRouter(options = {}) {
 function createServerApp(options = {}) {
   const env = options.env ?? loadServerEnv();
   const allowedOrigins = getAllowedOrigins(env);
-  const app = express3();
+  const app = express4();
   app.disable("x-powered-by");
   app.set("trust proxy", 1);
   app.use((_req, res, next) => {
@@ -19660,7 +22161,8 @@ function createServerApp(options = {}) {
   });
   app.use(attachRequestId);
   app.use(requestLogger);
-  app.use("/api", express3.json({ limit: "64kb" }));
+  if (env.isProduction) app.use("/api", createApiRateLimiter());
+  app.use("/api", express4.json({ limit: "64kb" }));
   app.use("/api", createApiRouter({ env, ...options.apiOptions }));
   app.use("/api", notFoundApiHandler);
   app.use(centralErrorHandler);
@@ -19670,6 +22172,10 @@ function createServerApp(options = {}) {
 // server.ts
 async function startServer() {
   const env = loadServerEnv();
+  const firebaseAdmin = getFirebaseAdminStatus(env);
+  if (env.isProduction && !firebaseAdmin.configured) {
+    throw new Error("Firebase Admin credentials must be configured and verified before production startup.");
+  }
   const app = createServerApp({ env });
   if (!env.isProduction) {
     const vite = await createViteServer({
@@ -19684,7 +22190,7 @@ async function startServer() {
     const distDir = path2.resolve(process.cwd(), "dist");
     const indexPath = path2.join(distDir, "index.html");
     if (fs3.existsSync(distDir)) {
-      app.use(express4.static(distDir, { index: false }));
+      app.use(express5.static(distDir, { index: false }));
     }
     app.get("*", (req, res, next) => {
       if (req.path.startsWith("/api")) {
@@ -19700,7 +22206,6 @@ async function startServer() {
   }
   app.use(centralErrorHandler);
   const server = app.listen(env.port, env.host, () => {
-    const firebaseAdmin = getFirebaseAdminStatus(env);
     const gemini = getGeminiFoundationStatus(env);
     logEvent("info", "Server started", {
       host: env.host,
