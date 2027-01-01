@@ -220,6 +220,9 @@ Done when: an admin fixes a question, the topic goes offline, and the new review
 Needs: TASK-019, 031, 035.
 
 ### TASK-054 - Worked examples before practice (roadmap 6)
+Agent: OpenHands
+Branch: `agent/openhands/task-054-worked-examples`
+Status: in review
 Build: serve one worked example per topic from the database and show it to the student before practice starts.
 Done when: a student opens a worked example for a topic before practising it.
 Needs: TASK-022, 032.

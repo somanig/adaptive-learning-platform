@@ -40,6 +40,14 @@ export type StudentProgress = {
   revisitPrompts: StudentProgressRevisit[];
 };
 
+// One stored worked example for a topic, read before practice starts.
+export type WorkedExample = {
+  topic: string;
+  problem: string;
+  steps: string[];
+  finalAnswer: string;
+};
+
 export type AdminOverview = {
   students: number;
   attempts: number;

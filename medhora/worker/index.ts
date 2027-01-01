@@ -14,6 +14,7 @@ import {
 } from './reviewRelease';
 import { computePoints, computeDailyStreak } from './pointsStreak';
 import { getStudentProgress } from './progress';
+import { readWorkedExample, validTopic } from './workedExamples';
 import { generateQuestion, checkAnswer } from '../shared/questionGenerator';
 import type { Question, CurriculumRow } from '../shared/questionGenerator';
 
@@ -531,6 +532,36 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         const uid = await authenticatedUid(request, env, verify);
         if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
         return handleProfile(uid, request, env);
+      }
+
+      const isWorkedExample = url.pathname === '/api/me/worked-example' && request.method === 'GET';
+      if (isWorkedExample) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const topic = validTopic(url.searchParams.get('topic'));
+        if (!topic) return jsonResponse({ error: 'Choose a topic to see its worked example.' }, 400);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          const profile = await db.execute({
+            sql: 'SELECT persona, primary_level, maths_pathway FROM medhora_profiles WHERE uid = ?',
+            args: [uid],
+          });
+          const row = profile.rows[0];
+          if (!row || String(row.persona) !== 'student') {
+            return jsonResponse({ error: 'A student profile is required to see a worked example.' }, 403);
+          }
+          // Level and pathway come from the saved profile, never from the client.
+          const level = Number(row.primary_level);
+          const pathway = level >= 5 ? String(row.maths_pathway ?? 'standard') : 'common';
+          const result = await readWorkedExample(db, topic, level, pathway);
+          if (result.kind === 'unknown-topic') return jsonResponse({ error: 'That topic is outside your saved level and pathway.' }, 403);
+          if (result.kind === 'missing') return jsonResponse({ error: 'No worked example for this topic yet.' }, 404);
+          return jsonResponse(result.example);
+        } finally {
+          db.close();
+        }
       }
 
       const isCurriculum = url.pathname === '/api/me/curriculum' && request.method === 'GET';

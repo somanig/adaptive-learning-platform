@@ -99,6 +99,38 @@ The importer reads `data/curriculum.json` and upserts rows by
 - `npm run worker:deploy` — Wrangler deploy
 - `npm run db:migrate` — apply pending migrations
 
+## Worked examples before practice (TASK-054)
+
+Before the first question of a practice session the student sees one worked
+example for the chosen topic: the problem, the worked steps and the answer. It
+comes from the stored `worked_examples` row, so every child sees the same worked
+steps for a topic, and the next button starts the questions.
+
+| Rule | How it is met |
+|---|---|
+| Where the example comes from | `worked_examples`, one row per level, pathway and topic, read by `GET /api/me/worked-example?topic=` |
+| Signed out | 401 |
+| Not a student | 403 |
+| Another level's example | Level and pathway come from the saved profile, so `level` and `pathway` in the query are ignored |
+| A topic outside the level | 403, checked against the `curriculum` table first |
+| No stored example | The route answers 404 and the screen starts practice straight away, with no error shown |
+
+Content comes from the same generator the practice screen already uses, so no
+worked example is invented for a topic. Two scripts keep this reproducible:
+
+```bash
+# Rebuild medhora/data/worked-examples.json from data/curriculum-*.json
+# Deterministic: each topic has a fixed seed, so a rebuild is identical.
+npx tsx medhora/scripts/build-worked-examples.ts --write
+
+# Load the file into Turso. Dry run by default; --execute writes.
+node medhora/scripts/import-worked-examples.mjs --execute
+```
+
+`medhora/migrations/0012_worked_examples.sql` adds the table. It has not been
+applied and the import has not been run, so a database without the rows simply
+answers 404 and practice carries on unchanged.
+
 ## Progress page and come-back prompts (TASK-037)
 
 `/progress` shows the signed-in child their mastery per objective, how many

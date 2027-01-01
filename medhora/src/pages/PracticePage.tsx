@@ -5,7 +5,8 @@ import StudentAppShell from '../components/StudentAppShell';
 import { GuardianDashboard } from '../components/GuardianDashboard';
 import { StudentConsentGate } from '../components/StudentConsentGate';
 import TopicVideo from '../components/TopicVideo';
-import { medhoraRequest, type StudentProgress, type StudentSummary } from '../lib/api';
+import WorkedExample from '../components/WorkedExample';
+import { medhoraRequest, type StudentProgress, type StudentSummary, type WorkedExample as WorkedExampleData } from '../lib/api';
 import { fetchConsentStatus, type ConsentStatus } from '../lib/guardianApi';
 import { practiceMethods, presentPracticeQuestion, type PracticeMethod } from '../lib/practiceMethods';
 import '../styles/practice-options.css';
@@ -98,6 +99,8 @@ export default function PracticePage() {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
   const [summary, setSummary] = useState<StudentSummary | null>(null);
+  const [workedExample, setWorkedExample] = useState<WorkedExampleData | null>(null);
+  const [pendingMethod, setPendingMethod] = useState<PracticeMode | null>(null);
   const [summaryError, setSummaryError] = useState<string>('');
   const [summaryLoading, setSummaryLoading] = useState<boolean>(false);
   const [progress, setProgress] = useState<StudentProgress | null>(null);
@@ -262,6 +265,8 @@ export default function PracticePage() {
 
   function clearSession() {
     setMode(null);
+    setWorkedExample(null);
+    setPendingMethod(null);
     setActiveCurriculumId('');
     setQuestion(null);
     setAttemptId('');
@@ -401,9 +406,37 @@ export default function PracticePage() {
     clearSession();
   }
 
+  async function loadWorkedExample(topic: string): Promise<WorkedExampleData | null> {
+    if (!user) return null;
+    try {
+      const data = await medhoraRequest<WorkedExampleData>(
+        user,
+        `/api/me/worked-example?topic=${encodeURIComponent(topic)}`,
+      );
+      return data && Array.isArray(data.steps) && data.steps.length > 0 ? data : null;
+    } catch {
+      // No stored example must never block practice.
+      return null;
+    }
+  }
+
   async function startSession(selected: PracticeMode) {
     if (!user || !profile || !curriculumId) return;
     clearSession();
+    setPendingMethod(selected);
+    setLoading(true);
+    const example = await loadWorkedExample(curriculumId);
+    setLoading(false);
+    if (example) {
+      setWorkedExample(example);
+      return;
+    }
+    await beginQuestions(selected);
+  }
+
+  async function beginQuestions(selected: PracticeMode) {
+    setWorkedExample(null);
+    setPendingMethod(null);
     setMode(selected);
     await fetchQuestion(curriculumId, 1, selected.id);
   }
@@ -575,7 +608,11 @@ export default function PracticePage() {
         <TopicVideo level={profile.primaryLevel} pathway={profile.mathsPathway} topic={curriculumId} />
         {error && <p className="mh-error" role="alert">{error}</p>}
 
-        {!mode && (
+        {!mode && workedExample && pendingMethod && (
+          <WorkedExample example={workedExample} onStart={() => { void beginQuestions(pendingMethod); }} />
+        )}
+
+        {!mode && !workedExample && (
           <div className="practice-options">
             <h2 className="practice-options-title">Choose how to practise</h2>
             <div className="practice-option-grid">
