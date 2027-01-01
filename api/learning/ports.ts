@@ -13,6 +13,7 @@ import type {
   StudentDeliveredQuestion,
 } from '../content/types/questionBank';
 import type { TaskPurpose } from '../content/types/domain';
+import type { StudentPathway, PathwayStepState } from './pathwayPlan';
 export type SessionKind = 'practice' | 'check' | 'diagnostic';
 export type ItemSource = 'bank' | 'generated';
 export type LearningMode = 'guided' | 'independent' | 'diagnostic' | 'transfer' | 'retention';
@@ -58,6 +59,17 @@ export interface MasteryStore {
   hasProcessedAttempt(learnerId: string, attemptId: string): Promise<boolean>;
   markAttemptProcessed(learnerId: string, attemptId: string): Promise<void>;
 }
+export type StoredPathway = {
+  pathway: StudentPathway;
+  progress: PathwayStepState[];
+};
+
+export interface PathwayStore {
+  savePathway(entry: StoredPathway): Promise<void>;
+  getPathway(learnerId: string, pathwayId: string): Promise<StoredPathway | null>;
+  listPathwaysByLearner(learnerId: string): Promise<StoredPathway[]>;
+}
+
 export interface QuestionPoolQuery {
   objectiveId?: string;
   level?: GradeLevel;
