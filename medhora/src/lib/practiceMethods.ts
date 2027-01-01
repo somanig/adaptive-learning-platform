@@ -119,7 +119,7 @@ function incorrectClaim(question: PracticeQuestion): string | null {
     ? wrong.toFixed(decimalPlaces)
     : String(Math.round(wrong));
   const withGrouping = numericText.includes(',')
-    ? Number(formatted).toLocaleString('en-US', { minimumFractionDigits: decimalPlaces, maximumFractionDigits: decimalPlaces })
+    ? formatted.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
     : formatted;
 
   return `${match[1] ?? ''}${withGrouping}${match[3] ?? ''}`;
