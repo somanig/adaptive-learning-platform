@@ -27,6 +27,14 @@ describe('topic video catalogue', () => {
       provider: 'Singapore Spontaneous Math',
       url: 'https://www.youtube.com/watch?v=dw60qbCbc7U',
     });
+    expect(getTopicVideo(1, null, 'Money')).toMatchObject({
+      provider: 'Singapore Spontaneous Math',
+      url: 'https://www.youtube.com/watch?v=FDavAug1mZA',
+    });
+    expect(getTopicVideo(2, null, 'Money')).toMatchObject({
+      provider: 'Singapore Spontaneous Math',
+      url: 'https://www.youtube.com/watch?v=geLtuQFeYU4',
+    });
     expect(getTopicVideo(2, null, 'Time')).toMatchObject({
       provider: 'Singapore Spontaneous Math',
       url: 'https://www.youtube.com/watch?v=i40MS4Vysiw',
@@ -150,6 +158,6 @@ describe('topic video catalogue', () => {
       }
     }
     expect(topicCount).toBe(85);
-    expect(availableCount).toBe(19);
+    expect(availableCount).toBe(21);
   });
 });
