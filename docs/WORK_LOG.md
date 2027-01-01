@@ -1,3 +1,10 @@
+## 2027-01-02 02:10 SGT - OpenHands - PR #326 - TASK-081 audit trail viewer
+
+- What: an admin sees who changed what and when. A "Who changed what" panel over `GET /api/admin/audit` lists role, link and release changes newest first, with a kind filter and a `before` cursor. A history row is written in the same database batch as the change it describes, so a change without its line cannot happen.
+- Files: `medhora/migrations/0014_audit_trail.sql`, `medhora/worker/auditTrail.ts`, `medhora/worker/{enrollment,guardian,index}.ts`, `medhora/src/pages/AdminPage.tsx`, `medhora/src/lib/api.ts`, `medhora/tests/{audit-trail,admin-audit-ui}.test.ts(x)`, `medhora/README.md`.
+- Checks: medhora `verify` green (177 tests, 29 files), root `npm run test` 64 checks passed, lint, drafts, build, repo safety and docs links clean, Cloud CI run 53179775451 full tier success.
+- Open: the PR conflicts with main in two files (TASK-080 #322 rewrote `AdminPage.tsx` and `api.ts`), so the pull request shows no checks; the integrator resolves it. TASK-081 was built three times in parallel (#326, #329, #332) and only one should merge. The report kind has no writer until TASK-052 lands.
+
 ## 2026-12-31 - Freebuff - TASK-011 merge rules and architecture doc
 
 - Added docs/ARCHITECTURE.md (MEDHORA Architecture Design v1.1) with Gopal-only change line. Added .github/pull_request_template.md. Updated AGENT_TASKS.md with TASK-011 and TASK-012 blocks, parallel tasks, architecture section per task, Freebuff merges by default, and safety rules S11-S15. Updated PROTOCOL.md and HANDOVER.md section 18. Made Turso the system of record in README.md, AGENT_STATE.md, HANDOVER.md. Marked PRODUCT_IMPROVEMENT_ROADMAP.md as superseded. Branch agent/freebuff/task-011-rules.
