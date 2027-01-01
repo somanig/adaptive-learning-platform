@@ -204,6 +204,12 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     provider: 'iMatter SG',
     url: 'https://www.youtube.com/watch?v=7Qe36NElx3k',
   },
+  '4|common|Four Operations': {
+    title: 'Multi-Step Word Problems Song',
+    description: 'An animated lesson on choosing addition, subtraction, multiplication or division to solve two-step problems.',
+    provider: 'NUMBEROCK',
+    url: 'https://www.youtube.com/watch?v=_Vzd16NqR_U',
+  },
   '4|common|Mixed Numbers and Improper Fractions': {
     title: 'Convert a Mixed Number to a Decimal',
     description: 'A short Primary 4 lesson showing how to convert the fractional part and combine it with the whole number.',
@@ -264,6 +270,20 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     provider: 'Singapore Spontaneous Math',
     url: 'https://www.youtube.com/watch?v=dioTFHUUOOw',
   },
+  '5|standard|Percentage': [
+    {
+      title: 'Primary 5: Convert a Fraction to a Percentage',
+      description: 'A Singapore Maths worked example showing how to express a fraction as a percentage.',
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=-TpSqEcAGHE',
+    },
+    {
+      title: 'Primary 5: Percentage Word Problem on Discounts',
+      description: 'A worked percentage problem involving money, discounts and prices.',
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=XvsVuoFWXTY',
+    },
+  ],
   '5|standard|Rate': {
     title: 'Primary 5 Math Question on Rate',
     description: 'A short Singapore Maths worked example showing how quantities are related in a rate problem.',
@@ -374,6 +394,20 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     provider: 'Home Campus',
     url: 'https://www.youtube.com/watch?v=kWkKGYWWGqQ',
   },
+  '6|foundation|Percentage': [
+    {
+      title: 'Primary 5: Convert a Fraction to a Percentage',
+      description: 'A Singapore Maths worked example showing how to express a fraction as a percentage.',
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=-TpSqEcAGHE',
+    },
+    {
+      title: 'Primary 5: Percentage Word Problem on Discounts',
+      description: 'A worked percentage problem involving money, discounts and prices.',
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=XvsVuoFWXTY',
+    },
+  ],
   '6|foundation|Pie Charts': {
     title: 'Primary 6 PSLE: Graph and Pie Chart Question',
     description: 'A worked Primary 6 example explaining how to read and analyse a pie chart.',
