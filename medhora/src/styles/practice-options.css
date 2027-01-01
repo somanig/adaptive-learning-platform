@@ -20,3 +20,16 @@
   .practice-option-grid { grid-template-columns: 1fr; }
   .practice-summary-actions > * { width: 100%; justify-content: center; }
 }
+
+.practice-visual-model { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 14px 0; padding: 16px; border: 1px solid #c9d8f5; border-radius: 16px; background: linear-gradient(135deg, #f0f7ff, #f8f4ff); }
+.practice-visual-model > div { display: grid; gap: 5px; min-width: 88px; padding: 12px; border: 1px solid #d8def0; border-radius: 12px; background: #fff; text-align: center; }
+.practice-visual-model span { color: #64748b; font-size: 10px; }
+.practice-visual-model strong { color: #312e81; font-size: 18px; }
+.practice-balance-equals { color: #7c3aed; font-size: 24px; font-weight: 800; }
+.practice-method-hint, .practice-learner-claim, .practice-second-strategy { margin: 12px 0; padding: 11px 13px; border-radius: 12px; background: #f4f0ff; color: #43356b; font-size: 12px; line-height: 1.6; }
+.practice-learner-claim { border: 1px solid #f2d5a5; background: #fff8e9; color: #75420b; }
+.practice-second-strategy { border: 1px solid #cce8dc; background: #f0fbf5; color: #24543e; }
+@media (max-width: 420px) {
+  .practice-visual-model { gap: 8px; padding: 10px; }
+  .practice-visual-model > div { min-width: 72px; padding: 9px 6px; }
+}
