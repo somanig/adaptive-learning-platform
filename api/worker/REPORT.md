@@ -224,7 +224,7 @@ migration, no new package.
 - Profile opt-in: the guardian learner profile has no `practise_as_student`
   column, so `practiseAsStudent` is true for the `student` persona and false
   for `parent` and `teacher`. Today's MEDHORA Worker also lets a parent or
-  teacher who opted in view the summary and practice. Closing that gap needs a
+  teacher who opted in view the summary and practise. Closing that gap needs a
   field on the learner profile port, outside this task's scope.
 - Production stays fail-closed: `createDepsFromEnv` still returns `null`, so
   `GET /api/health` answers 200 and other routes get a safe 503 until the
