@@ -2,7 +2,7 @@
 
 **Repository:** `somanig/adaptive-learning-platform`  
 **Canonical branch:** `main`  
-**Main HEAD at this update:** `51f3c45054d480fbb8fe3280a7a5a6de778c66de`  
+**Main HEAD at the original 30 December checkpoint:** `51f3c45054d480fbb8fe3280a7a5a6de778c66de`  
 **Release decision:** source and CI baseline is established; production release remains NO-GO.
 
 ## 1. Verified merge and CI state
@@ -79,3 +79,19 @@ The repository has a verified source and CI baseline, but this reconciliation do
 - All 150 unpublished P6 draft files (2,400 questions) now use topic-specific hint ladders and purpose-sensitive opening guidance. Draft difficulty notes explicitly state that generated numeric tiers are uncalibrated.
 - The changes remain draft-only. No review-manifest entries were created, no topic was released, and runtime coverage was not expanded by this content repair.
 - The eight existing Standard technical-preview topic banks were not edited because their content is digest-bound to existing review evidence. Any wording change to those banks requires a separate content revision and fresh independent review.
+
+
+## 8. Reconciliation update — 1 January 2027
+
+This dated addendum supersedes earlier statements in this document about the latest main commit and pending CI runs.
+
+- Latest verified canonical `main` HEAD: `cfe4f99ae0719d1651505f8c5f722abd52eb926a`.
+- The push-triggered main Cloud CI run [#53002739829](https://github.com/somanig/adaptive-learning-platform/actions/runs/53002739829) completed successfully for that exact main commit.
+- PR #92 is **closed, not merged**, and was superseded. Its older generator and configuration files were deliberately not copied over the current review-manifest-aware generator.
+- The question-volume requirement is already implemented on `main` through PR #111. The current `src/lib/questionBankVolumePolicy.ts` accepts either legacy authoring batches with 20 candidates per purpose (reduced deterministically to five per purpose) or new batches with 4–5 questions per purpose. The resulting runtime target is 16–20 questions per topic/internal level across four purposes, not 20 per purpose at runtime.
+- The current generator imports and applies that shared volume policy. The current configuration test verifies mappings for all 23 P6 Standard/Foundation topics and source discovery for Standard, legacy and Foundation draft folders.
+- PR #115 is merged and its exact-head CI passed. Its 150 draft batches / 2,400 draft questions remain unpublished and review-gated; no reviewer approvals were fabricated.
+- At this update, the open PR list contained #234 (tutor module behind a disabled flag) and #236 (live database backup/restore drill). These are separate in-flight changes and are not represented as merged. In particular, do not infer that the live D1 backup/restore gate is complete until PR #236 and the actual recovery evidence have been reviewed.
+- The current branch audit remains a historical inventory, not proof that every historical branch has no unique content. Any future branch should be checked by file/content and tests, not by ahead/behind counts alone.
+
+**Pull target for all other work locations:** `main` at or after `cfe4f99ae0719d1651505f8c5f722abd52eb926a`. Always fetch and fast-forward to the current remote `main`; do not pin a local clone to this recorded SHA if main has advanced.
