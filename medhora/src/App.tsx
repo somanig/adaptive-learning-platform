@@ -3,14 +3,15 @@ import LandingPage from './pages/LandingPage';
 import PracticePage from './pages/PracticePage';
 import AdminPage from './pages/AdminPage';
 import ReviewerPage from './pages/ReviewerPage';
-import { useAdminRedirect } from './lib/useAdminRedirect';
+import { shouldSendAdminHome, useAdminRedirect } from './lib/useAdminRedirect';
 
 export default function App() {
   const [path, setPath] = useState<string>(window.location.pathname);
-  useAdminRedirect(path === '/');
+  const [search, setSearch] = useState<string>(window.location.search);
+  useAdminRedirect(shouldSendAdminHome(path, search));
 
   useEffect(() => {
-    const onPop = () => setPath(window.location.pathname);
+    const onPop = () => { setPath(window.location.pathname); setSearch(window.location.search); };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
