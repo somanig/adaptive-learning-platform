@@ -109,7 +109,7 @@ describe('GuardianDashboard', () => {
 
     render(<GuardianDashboard user={mockUser} onSignOut={vi.fn()} />);
 
-    await waitFor(() => expect(screen.getByText(/no children linked yet/i)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/your family learning space starts here/i)).toBeTruthy());
 
     fireEvent.change(screen.getByPlaceholderText(/enter 6-character child code/i), { target: { value: 'A3K9P2' } });
     fireEvent.click(screen.getByRole('button', { name: /link child/i }));
