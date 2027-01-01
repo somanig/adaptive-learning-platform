@@ -102,7 +102,7 @@ Done on branch `agent/freebuff/task-023-api-worker-skeleton`. Added `api/worker/
 - Tests: port the existing tutor tests and add tests for the new interfaces. Cover: flag off refuses; personal data is stripped; answer leak is blocked; every call is logged once; missing provider is refused. All must pass.
 - CI: add `test:tutor` in root `package.json` and chain it into `test:unit`. If `package.json` conflicts, rebase on main and keep all scripts.
 - README: add `api/tutor/README.md` that says what the module owns, the `TutorProvider`, `TutorStore` and `FlagReader` interfaces, the off-by-default rule, and how to run its tests.
-- Size: about 2000 to 3000 lines of code, tests and docs across many small files. Rules: `docs/CODING_RULES.md`, one job per file, 500 aim, 1200 limit, tests in their own files, no padding.
+- Size: about 2000 to 3000 lines of code, tests and docs across many small files. Rules: `docs/CODING_RULES.md`, one job per file, 500 aim, 1200 limit, tests in their own files today, no padding.
 - Done when: `api/tutor/` holds the ported tutor logic behind the off flag, its tests pass locally and in CI, no Gemini or Firebase import remains, the README and a report table with line counts are there, and the CI gate is green on the pull request.
 - Checks: the new tests pass locally and in CI, the existing checks still pass, and the CI gate is green. Do not deploy.
 
@@ -192,7 +192,7 @@ Done by gpt1 on PR #227, merged by Freebuff as e1bf4b56. 32 files, 82 identity t
 - Branch: `agent/gpt6/task-016-practice-module` from main
 - Status: done
 - Objective: practice sessions and attempts now live in a new folder `api/practice/` as plain TypeScript with its tests passing. It has one store interface and no Firestore or Gemini imports. Carries out `docs/ARCHITECTURE.md` section 4.1 (the practice row), section 5.4 and Phase 3, step 2.
-- Scope: create the new folder `api/practice/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not touch `medhora/`, `api/learning/`, `api/content/`, `api/practice/` (done), `api/shared/`, `src/`, `server/`, `cloudflare/` or the existing tests.
+- Scope: create the new folder `api/practice/` only, plus the smallest change to the root test command or CI workflow needed to run its tests. Start from main. Do not touch `medhora/`, `api/learning/`, `api/practice/` (done), `api/shared/`, `src/`, `server/`, `cloudflare/` or the existing tests.
 - What to port: read the practice scoring and attempt-recording code in the repo: `medhora/worker/index.ts` (the practice answer and next handlers), `medhora/shared/questionGenerator.ts` (answer checking only), `medhora/worker/pointsStreak.ts`, and the prototype's attempt and session code in `server/` and `cloudflare/` (for example `cloudflare/database.ts` and `cloudflare/worker.ts`). Port the real logic into `api/practice/` as small files: a session starter (kind `practice`, `check` or `diagnostic`), an attempt recorder, scoring (10 points for correct, 4 for wrong, each attempt once), and session summaries. Copy the real tests that cover them. Do not write a slim new version from memory.
 - Store interface: define `PracticeStore` in `api/practice/ports.ts` with read and write methods for sessions and attempts. Add an in-memory version in `api/practice/memory.ts` for tests. Also define a small `AnswerChecker` interface so the module does not import a question generator directly.
 - Schema: add one add-only SQL file `api/practice/migrations/0001_practice.sql` with the tables from section 5.4: `sessions`, `attempts` and `misconception_events`, with the columns listed there. Do not add a `mastery` table: mastery is written only by the learning engine. Do not run the migration anywhere.
@@ -268,7 +268,7 @@ Each task was merged to main after Freebuff checked it against its scope. Full r
 
 ## Safety rules
 
-- S11. Anyone Gopal or a collaborator names may merge, whether a person or an agent. The required `CI gate` check stays on. Nobody may switch it off or bypass it to merge.
+- S11. Anyone Gopal or a collaborator names may merge, whether a person or an agent. The required `CI gate` check stays on and is never bypassed. Nobody may switch it off or bypass it to merge.
 - S12. Whoever merges notes in the pull request which instruction from Gopal they acted on.
 - S13. Freebuff checks every merge it did not make.
 - S14. Changes to the deploy workflows, migrations, sign-in and safety checks are risky changes. Freebuff merges those, unless Gopal says otherwise for that specific pull request.
