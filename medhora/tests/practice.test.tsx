@@ -165,7 +165,7 @@ describe('MEDHORA onboarding and topic picker', () => {
   it('marks the answer, shows the correct answer, and loads the next question by itself', async () => {
     vi.stubGlobal('fetch', createFetchMock());
     await openPractice();
-    fireEvent.click(screen.getByRole('button', { name: /^Quick practice/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Visual models/i }));
     expect(await screen.findByText('What is 2 + 3?')).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: '4' } });
@@ -187,7 +187,7 @@ describe('MEDHORA onboarding and topic picker', () => {
     await flush();
     fireEvent.click(screen.getByRole('button', { name: 'Practice' }));
     await flush();
-    fireEvent.click(screen.getByRole('button', { name: /^Quick practice/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Visual models/i }));
     await flush();
     expect(screen.getByText('What is 2 + 3?')).toBeInTheDocument();
 
@@ -230,7 +230,7 @@ describe('MEDHORA onboarding and topic picker', () => {
     // Choose another option returns to the option cards.
     fireEvent.click(screen.getByRole('button', { name: 'Choose another option' }));
     await flush();
-    expect(screen.getByRole('button', { name: /^Quick practice/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Visual models/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Mastery quiz/i })).toBeInTheDocument();
   });
 
