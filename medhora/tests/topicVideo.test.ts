@@ -22,6 +22,16 @@ const curriculumGroups: Array<{ rows: CurriculumRow[]; level: number; pathway: '
 ];
 
 describe('topic video catalogue', () => {
+  it('returns the matching P1 numbers and P2 time lessons', () => {
+    expect(getTopicVideo(1, null, 'Numbers up to 100')).toMatchObject({
+      provider: 'Singapore Spontaneous Math',
+      url: 'https://www.youtube.com/watch?v=dw60qbCbc7U',
+    });
+    expect(getTopicVideo(2, null, 'Time')).toMatchObject({
+      provider: 'Singapore Spontaneous Math',
+      url: 'https://www.youtube.com/watch?v=i40MS4Vysiw',
+    });
+  });
   it('returns the matching P1 addition and subtraction lesson', () => {
     expect(getTopicVideo(1, null, 'Addition and Subtraction')).toMatchObject({
       provider: 'Practicle Math',
@@ -51,7 +61,7 @@ describe('topic video catalogue', () => {
     });
   });
 
-  it('returns the matching P5 Standard rate and triangle area lessons', () => {
+  it('returns the matching P5 Standard rate, triangle area and volume lessons', () => {
     expect(getTopicVideo(5, 'standard', 'Rate')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=R-u5Kzof3hM',
@@ -60,25 +70,54 @@ describe('topic video catalogue', () => {
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=T68s40H-xig',
     });
+    expect(getTopicVideo(5, 'standard', 'Volume of Cube and Cuboid')).toMatchObject({
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=kWkKGYWWGqQ',
+    });
+    expect(getTopicVideo(5, 'foundation', 'Volume of Cube and Cuboid')).toMatchObject({
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=kWkKGYWWGqQ',
+    });
   });
 
-  it('returns the matching P6 Standard algebra and animated ratio lessons', () => {
+  it('returns the matching P6 Standard algebra, ratio, percentage and average lessons', () => {
     expect(getTopicVideo(6, 'standard', 'Algebra')).toMatchObject({
-      provider: 'Practicle Math',
-      url: 'https://www.youtube.com/watch?v=nrRW3yotQNk',
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=BzOICjzvvJk',
     });
     expect(getTopicVideo(6, 'standard', 'Ratio')).toMatchObject({
       provider: 'NUMBEROCK',
       url: 'https://www.youtube.com/watch?v=zTiw-uP8q5w',
     });
+    expect(getTopicVideo(6, 'standard', 'Percentage')).toMatchObject({
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=rO4Fv51qOX0',
+    });
+    expect(getTopicVideo(6, 'standard', 'Average of a Set of Data')).toMatchObject({
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=-UWN1jGeprk',
+    });
   });
 
-  it('does not reuse Standard lessons for Foundation or unrelated topics', () => {
+  it('provides exact P6 Foundation fraction and average lessons', () => {
+    expect(getTopicVideo(6, 'foundation', 'Fraction and Division')).toMatchObject({
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=_gA_58BVrlk',
+    });
+    expect(getTopicVideo(6, 'foundation', 'Average of a Set of Data')).toMatchObject({
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=-UWN1jGeprk',
+    });
+  });
+
+  it('shares only lessons verified for the same concept and keeps other pathways separate', () => {
     expect(getTopicVideo(5, 'foundation', 'Rate')).toBeNull();
     expect(getTopicVideo(5, 'foundation', 'Area of Triangle')).toBeNull();
     expect(getTopicVideo(6, 'foundation', 'Algebra')).toBeNull();
     expect(getTopicVideo(6, 'foundation', 'Ratio')).toBeNull();
-    expect(getTopicVideo(6, 'standard', 'Percentage')).toBeNull();
+    expect(getTopicVideo(6, 'foundation', 'Percentage')).toBeNull();
+    expect(getTopicVideo(6, 'standard', 'Fraction and Division')).toBeNull();
+    expect(getTopicVideo(5, 'standard', 'Concepts of Fractions')).toBeNull();
   });
 
   it('classifies every curriculum topic in P1–P6 and both P5/P6 pathways', () => {
