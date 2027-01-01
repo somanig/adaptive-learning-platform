@@ -174,11 +174,30 @@ export function presentPracticeQuestion(
       break;
     case 'real-world':
       methodTask = 'Name the quantities and their units. Decide which mathematical relationship represents the situation, then solve.';
-      if (/^Solve for x:/i.test(question.text)) {
-        const equation = question.text.match(/^Solve for x:\s*x\s*([+-])\s*(\d+)\s*=\s*(\d+)$/i);
-        if (equation) {
-          prompt = `A number is ${equation[1] === '+' ? 'increased' : 'reduced'} by ${equation[2]} and the result is ${equation[3]}. What was the starting number?`;
-        }
+      const addition = question.text.match(/^What is (\\d+) \\+ (\\d+)\\?$/);
+      const subtraction = question.text.match(/^What is (\\d+) - (\\d+)\\?$/);
+      const multiplication = question.text.match(/^What is (\\d+) × (\\d+)\\?$/);
+      const division = question.text.match(/^What is (\\d+) ÷ (\\d+)\\?$/);
+      const fractionOf = question.text.match(/^What is (\\d+)\\/(\\d+) of (\\d+)\\?$/);
+      const percentageOf = question.text.match(/^What is (\\d+)% of (\\d+)\\?$/);
+      const ratioShare = question.text.match(/^Divide (\\d+) in the ratio (\\d+):(\\d+)\\. What is the first part\\?$/);
+      const equation = question.text.match(/^Solve for x:\\s*x\\s*([+-])\\s*(\\d+)\\s*=\\s*(\\d+)$/i);
+      if (equation) {
+        prompt = `A number is ${equation[1] === '+' ? 'increased' : 'reduced'} by ${equation[2]} and the result is ${equation[3]}. What was the starting number?`;
+      } else if (addition) {
+        prompt = `A class has ${addition[1]} storybooks and receives ${addition[2]} more. How many storybooks are there now?`;
+      } else if (subtraction) {
+        prompt = `A library has ${subtraction[1]} books and lends out ${subtraction[2]}. How many books remain?`;
+      } else if (multiplication) {
+        prompt = `There are ${multiplication[1]} trays with ${multiplication[2]} buns on each tray. How many buns are there altogether?`;
+      } else if (division) {
+        prompt = `A teacher shares ${division[1]} cards equally among ${division[2]} groups. How many cards does each group receive?`;
+      } else if (fractionOf) {
+        prompt = `A school has ${fractionOf[3]} pupils. ${fractionOf[1]}/${fractionOf[2]} of them join a club. How many pupils join the club?`;
+      } else if (percentageOf) {
+        prompt = `A shop offers a ${percentageOf[1]}% discount on an item costing ${percentageOf[2]}. How much money is the discount?`;
+      } else if (ratioShare) {
+        prompt = `A total of ${ratioShare[1]} counters is shared between two teams in the ratio ${ratioShare[2]}:${ratioShare[3]}. How many counters does the first team receive?`;
       }
       hint = 'Draw or describe the situation, label the unknown quantity, and write a number sentence before calculating.';
       reflectionPrompt = 'Where might this same relationship appear in everyday life?';
