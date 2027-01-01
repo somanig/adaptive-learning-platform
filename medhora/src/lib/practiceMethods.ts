@@ -172,7 +172,7 @@ export function presentPracticeQuestion(
       methodTask = 'Treat the known information as clues. Work backwards or test a sensible value, then verify it.';
       reflectionPrompt = 'Which clue was most useful?';
       break;
-    case 'real-world':
+    case 'real-world': {
       methodTask = 'Name the quantities and their units. Decide which mathematical relationship represents the situation, then solve.';
       const addition = question.text.match(/^What is (\d+) \+ (\d+)\?$/);
       const subtraction = question.text.match(/^What is (\d+) - (\d+)\?$/);
@@ -202,6 +202,7 @@ export function presentPracticeQuestion(
       hint = 'Draw or describe the situation, label the unknown quantity, and write a number sentence before calculating.';
       reflectionPrompt = 'Where might this same relationship appear in everyday life?';
       break;
+    }
     case 'two-ways':
       secondStrategy = alternativeStrategy(question);
       hint = 'Solve the question once, then use the alternative strategy below to check that the result agrees.';
