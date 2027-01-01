@@ -6,10 +6,12 @@ import { healthRoutes } from './health';
 import { identityRoutes } from './identity';
 import { learningRoutes } from './learning';
 import { practiceRoutes } from './practice';
+import { publicRoutes } from './public';
 
 export function buildRoutes(): Route[] {
   return [
     ...healthRoutes,
+    ...publicRoutes,
     ...identityRoutes,
     ...practiceRoutes,
     ...guardianRoutes,
