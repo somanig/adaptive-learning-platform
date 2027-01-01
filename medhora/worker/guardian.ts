@@ -316,7 +316,7 @@ async function handleChildLearningSummary(
     }, 403);
   }
 
-  const [counts, topics, recent, activity] = await Promise.all([
+  const [counts, topics, recent, activity, logins] = await Promise.all([
     db.execute({
       sql: `SELECT COUNT(*) AS attempts,
         SUM(CASE WHEN outcome = 'correct' THEN 1 ELSE 0 END) AS correct,
@@ -358,6 +358,11 @@ async function handleChildLearningSummary(
         GROUP BY date(created_at) ORDER BY day`,
       args: [learnerId],
     }),
+    db.execute({
+      sql: `SELECT signed_in_at FROM learner_login_activity
+        WHERE learner_id = ? ORDER BY signed_in_at DESC LIMIT 10`,
+      args: [learnerId],
+    }),
   ]);
 
   const count = (counts.rows[0] ?? {}) as Record<string, unknown>;
@@ -393,6 +398,7 @@ async function handleChildLearningSummary(
       outcome: String(row.outcome),
       createdAt: String(row.created_at),
     })),
+    loginHistory: logins.rows.map((row) => String(row.signed_in_at)),
     topicWindowDays: 30,
   });
 }
