@@ -320,6 +320,12 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
       url: 'https://www.youtube.com/watch?v=XvsVuoFWXTY',
     },
   ],
+  '5|standard|Fraction and Division': {
+    title: 'How to Divide Fractions',
+    description: 'A visual explanation of fraction division, including why the reciprocal rule works.',
+    provider: 'Tambuwal Maths Class',
+    url: 'https://www.youtube.com/watch?v=KMKkRL0pq3c',
+  },
   '5|standard|Rate': {
     title: 'Primary 5 Math Question on Rate',
     description: 'A short Singapore Maths worked example showing how quantities are related in a rate problem.',
@@ -343,6 +349,12 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     description: 'Understand how the volume formula for cubes and cuboids is built and applied.',
     provider: 'Home Campus',
     url: 'https://www.youtube.com/watch?v=kWkKGYWWGqQ',
+  },
+  '5|foundation|Four Operations': {
+    title: 'Primary 5: Four Operations Word Problems',
+    description: 'A Primary 5 worked example using the four operations to solve a word problem.',
+    provider: 'Lim Yu Su',
+    url: 'https://www.youtube.com/watch?v=UjZisNqPYo4',
   },
   '5|foundation|Rate': {
     title: 'Primary 5 Math Question on Rate',
@@ -471,6 +483,18 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     description: 'Understand how the volume formula for cubes and cuboids is built and applied.',
     provider: 'Home Campus',
     url: 'https://www.youtube.com/watch?v=kWkKGYWWGqQ',
+  },
+  '6|foundation|Four Operations': {
+    title: 'Learn Order of Operations in 5 Minutes',
+    description: 'A P5/P6 lesson explaining the order of mixed operations and brackets.',
+    provider: 'Practicle Math',
+    url: 'https://www.youtube.com/watch?v=1ApORnBAPXQ',
+  },
+  '6|foundation|Multiplication and Division': {
+    title: 'Primary 6: Division of Decimals',
+    description: 'A Primary 6 worked example on dividing decimal numbers.',
+    provider: 'Singapore Math Guru',
+    url: 'https://www.youtube.com/watch?v=gYifKEbRStc',
   },
   '6|foundation|Percentage': [
     {
