@@ -416,6 +416,12 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     provider: 'Lim Yu Su',
     url: 'https://www.youtube.com/watch?v=UjZisNqPYo4',
   },
+  '5|foundation|Time': {
+    title: '5th Grade Maths: Elapsed Time',
+    description: 'A Grade 5 topic overview introducing elapsed time and calculating how long an activity lasts.',
+    provider: 'Education Galaxy',
+    url: 'https://www.youtube.com/watch?v=wwTd5qttmDg',
+  },
   '5|foundation|Rate': {
     title: 'Primary 5 Math Question on Rate',
     description: 'A worked Primary 5 example showing how quantities are related in a rate problem.',
