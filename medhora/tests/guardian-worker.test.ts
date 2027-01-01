@@ -32,6 +32,7 @@ async function applyMigrations(db: Client) {
     '0005_medhora_profiles.sql',
     '0006_guardian.sql',
     '0007_practice_questions.sql',
+    '0008_learner_login_activity.sql',
   ];
   for (const file of files) {
     const sql = readFileSync(join(process.cwd(), 'migrations', file), 'utf8');
@@ -120,6 +121,16 @@ describe('guardian worker routes', () => {
       args: [],
     });
 
+    for (let visit = 0; visit < 2; visit += 1) {
+      const profileResponse = await worker.fetch(
+        new Request('http://localhost/api/me/profile', {
+          headers: { Authorization: 'Bearer child-token' },
+        }),
+        makeEnv(dbUrl),
+      );
+      expect(profileResponse.status).toBe(200);
+    }
+
     const response = await worker.fetch(
       new Request('http://localhost/api/guardian/children/child-1/summary', {
         headers: { Authorization: 'Bearer guardian-token' },
@@ -134,6 +145,7 @@ describe('guardian worker routes', () => {
       activityDaysLast7: number;
       topicBreakdown: Array<{ topic: string; attempts: number; accuracy: number }>;
       recentActivity: Array<{ topic: string; outcome: string }>;
+      loginHistory: string[];
     };
     expect(summary.attempts).toBe(3);
     expect(summary.correct).toBe(1);
@@ -141,6 +153,7 @@ describe('guardian worker routes', () => {
     expect(summary.activityDaysLast7).toBe(2);
     expect(summary.topicBreakdown[0]).toMatchObject({ topic: 'Fractions', attempts: 3, accuracy: 33 });
     expect(summary.recentActivity).toHaveLength(3);
+    expect(summary.loginHistory).toHaveLength(2);
     expect(JSON.stringify(summary)).not.toContain('3/4');
 
     const unrelated = await worker.fetch(
