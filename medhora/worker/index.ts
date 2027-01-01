@@ -216,7 +216,7 @@ async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
   if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
   try {
     const profileResult = await db.execute({
-      sql: 'SELECT persona, primary_level, maths_pathway, practise_as_student FROM medhora_profiles WHERE uid = ?',
+      sql: 'SELECT persona, primary_level, maths_pathway FROM medhora_profiles WHERE uid = ?',
       args: [uid],
     });
     if (!profileResult.rows.length) return jsonResponse({ error: 'Complete your MEDHORA profile before practising.' }, 409);
@@ -514,7 +514,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
         try {
           if (isSummary) {
-            const profile = await db.execute({ sql: 'SELECT persona, practise_as_student FROM medhora_profiles WHERE uid = ?', args: [uid] });
+            const profile = await db.execute({ sql: 'SELECT persona FROM medhora_profiles WHERE uid = ?', args: [uid] });
             const row = profile.rows[0];
             if (!row || String(row.persona) !== 'student') {
               return jsonResponse({ error: 'A student profile is required to view this summary.' }, 403);
