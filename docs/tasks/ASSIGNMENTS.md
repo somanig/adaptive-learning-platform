@@ -53,6 +53,8 @@ Note: TASK-040 rate limits is done, merged (#311).
 19. TASK-090 student pathways: drafted, PR #340 open. Needs TASK-059 and TASK-061, both merged.
 20. TASK-093 teacher role and login: assigned 2 January, branch `agent/openhands/task-093-teacher-role` from latest main. Needs TASK-080, merged.
 21. TASK-034 reviewer screens in MEDHORA: assigned 2 January, branch `agent/openhands/task-034-reviewer-screens` from latest main. Needs TASK-027 (merged) and TASK-031 on main. TASK-031 is draft PR #338, so start when TASK-031 is merged.
+22. TASK-020 tutor module: moved from the pilot lead list, assigned 2 January, branch `agent/openhands/task-020-tutor` from latest main. Ready now; old PR #234 is closed, start fresh.
+23. TASK-033 parent and guardian screens: moved from the pilot lead list, assigned 2 January, branch `agent/openhands/task-033-guardian-portal` from latest main. Needs TASK-029 on main. TASK-029 is draft PR #335, so start when TASK-029 is merged.
 
 ## second coder
 
@@ -70,19 +72,19 @@ Note: TASK-040 rate limits is done, merged (#311).
 12. TASK-064 child data policy and retention expiry: moved to OpenHands, merged (#325).
 13. TASK-058 adaptive next question with saved reason: moved to OpenHands, PR #317. Then TASK-072 read-aloud, text size and keyboard use (needs TASK-038).
 
-Tasks moved to OpenHands from the roadmap: TASK-059, TASK-077, TASK-081 and TASK-106 (assigned 2 January 2027). Tasks 029, 031 and 036 were assigned to OpenHands on 2 January 2027. Tasks 052, 067, 090 and 093 were assigned to OpenHands on 2 January 2027. TASK-034 was assigned to OpenHands on 2 January 2027.
+Tasks moved to OpenHands from the roadmap: TASK-059, TASK-077, TASK-081 and TASK-106 (assigned 2 January 2027). Tasks 029, 031 and 036 were assigned to OpenHands on 2 January 2027. Tasks 052, 067, 090 and 093 were assigned to OpenHands on 2 January 2027. TASK-034, TASK-020 and TASK-033 were assigned to OpenHands on 2 January 2027.
 
 ## pilot lead
 
 1. TASK-021 Turso adapters for shared, identity and practice: done, merged.
 2. TASK-023 new API Worker skeleton with module routes: done, merged.
 3. TASK-024 move MEDHORA read routes onto the new Worker: done, merged.
-4. TASK-020 tutor: old PR #234 is closed, needs a fresh start. Ready now.
+4. TASK-020 tutor: moved to OpenHands.
 5. TASK-029 guardian and consent screens: moved to OpenHands.
 6. TASK-031 MEDHORA write routes on the new Worker: moved to OpenHands.
-7. TASK-033 parent and guardian screens. Needs TASK-029.
+7. TASK-033 parent and guardian screens: moved to OpenHands.
 8. TASK-034 reviewer screens: moved to OpenHands.
-9. TASK-050 tutor consent and flag wiring. Needs TASK-020 and TASK-033.
+9. TASK-050 tutor consent and flag wiring. Needs TASK-020 and TASK-033 (both moved to OpenHands).
 10. TASK-036 moved to OpenHands. TASK-038 and TASK-039 after TASK-032 and TASK-033.
 
 ## Done in Room 2 (freebuff)
