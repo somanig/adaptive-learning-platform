@@ -222,6 +222,12 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     provider: 'Practicle Math',
     url: 'https://www.youtube.com/watch?v=AGtVPsR7YJ8',
   },
+  '4|common|Decimals up to 3 decimal places': {
+    title: 'Expanded Form with Decimals',
+    description: 'A catchy lesson on tenths, hundredths, thousandths and decimal place value.',
+    provider: 'NUMBEROCK',
+    url: 'https://www.youtube.com/watch?v=GYbmY0D_N8Y',
+  },
   '4|common|Line Symmetry': {
     title: 'Symmetry Song for Kids',
     description: 'An animated lesson on identifying lines of symmetry in two-dimensional shapes.',
@@ -307,6 +313,30 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     description: 'Understand how the volume formula for cubes and cuboids is built and applied.',
     provider: 'Home Campus',
     url: 'https://www.youtube.com/watch?v=kWkKGYWWGqQ',
+  },
+  '5|foundation|Factors and Multiples': {
+    title: 'How to Find Factors of a Number',
+    description: 'A worked lesson on finding factors, one part of the factors-and-multiples topic.',
+    provider: 'Practicle Math',
+    url: 'https://www.youtube.com/watch?v=v4Yq_11Chwo',
+  },
+  '5|foundation|Concepts of Fractions': {
+    title: 'Fractions Song For Kids',
+    description: 'An animated refresher on fractions as parts of a whole.',
+    provider: 'NUMBEROCK',
+    url: 'https://www.youtube.com/watch?v=lTce7f6KGE0',
+  },
+  '5|foundation|Decimals up to 3 decimal places': {
+    title: 'Expanded Form with Decimals',
+    description: 'A catchy lesson on tenths, hundredths, thousandths and decimal place value.',
+    provider: 'NUMBEROCK',
+    url: 'https://www.youtube.com/watch?v=GYbmY0D_N8Y',
+  },
+  '5|foundation|Area and Perimeter': {
+    title: 'Primary 4 Mathematics: Area, Perimeter and Geometry Revision',
+    description: 'A revision lesson with worked examples involving area and perimeter.',
+    provider: 'iMatter SG',
+    url: 'https://www.youtube.com/watch?v=7Qe36NElx3k',
   },
   '5|foundation|Equivalent Fractions': {
     title: 'Equivalent Fractions Song',
