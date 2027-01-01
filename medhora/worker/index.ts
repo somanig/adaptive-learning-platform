@@ -127,6 +127,12 @@ async function handleProfile(uid: string, request: Request, env: Env): Promise<R
         sql: 'SELECT persona, full_name, age, primary_level, maths_pathway, practise_as_student FROM medhora_profiles WHERE uid = ?',
         args: [uid],
       });
+      if (result.rows.length) {
+        await db.execute({
+          sql: 'INSERT INTO learner_login_activity (id, learner_id) VALUES (?, ?)',
+          args: [crypto.randomUUID(), uid],
+        });
+      }
       return jsonResponse({ profile: result.rows.length ? profileFromRow(result.rows[0] as Record<string, unknown>) : null });
     } finally {
       db.close();
