@@ -144,12 +144,16 @@ export function presentPracticeQuestion(
   } else if (method === 'puzzle') {
     prompt = `Puzzle challenge: use the clues in this question to work out the missing value. ${question.text}`;
     hint = 'Try working backwards from what you know. You can use a diagram, a number sentence or a table.';
-  } else if (method === 'real-world' && algebra && equation) {
-    const match = equation.match(/^x\\s*([+-])\\s*(\\d+)\\s*=\\s*(\\d+)$/);
-    if (match) {
-      const operation = match[1] === '+' ? 'is increased by' : 'is reduced by';
-      prompt = `A number ${operation} ${match[2]} to make ${match[3]}. What was the original number?`;
-      hint = 'Let the unknown amount be x. Write a number sentence, then use the inverse operation.';
+  } else if (method === 'real-world') {
+    if (algebra && equation) {
+      const match = equation.match(/^x\\s*([+-])\\s*(\\d+)\\s*=\\s*(\\d+)$/);
+      if (match) {
+        const operation = match[1] === '+' ? 'is increased by' : 'is reduced by';
+        prompt = `A number ${operation} ${match[2]} to make ${match[3]}. What was the original number?`;
+        hint = 'Let the unknown amount be x. Write a number sentence, then use the inverse operation.';
+      }
+    } else {
+      hint = 'Think of a familiar situation where these quantities or measurements might appear. What information is important, and what are you trying to find?';
     }
   } else if (method === 'two-ways') {
     secondStrategy = algebra
