@@ -488,10 +488,13 @@ export default function PracticePage() {
     );
   }
 
+  // Parent accounts must always enter the guardian workspace. The optional
+  // practiseAsStudent preference must never replace the parent dashboard.
+  if (profile.persona === 'parent') {
+    return <GuardianDashboard user={user} onSignOut={handleSignOut} />;
+  }
+
   if (profile.persona !== 'student' && !profile.practiseAsStudent) {
-    if (profile.persona === 'parent') {
-      return <GuardianDashboard user={user} onSignOut={handleSignOut} />;
-    }
     return (
       <main className="practice-page">
         <div className="practice-account">
