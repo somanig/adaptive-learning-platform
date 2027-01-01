@@ -494,39 +494,53 @@ export async function saveQuestionSignoff(
     return { ok: false, status: 409, error: 'Question content changed. Reload and review the current text.' };
   }
   const now = new Date().toISOString();
-  const saved = await db.prepare(`INSERT INTO question_signoffs(
-      id,topic_id,question_id,review_pass,content_hash,decision,comment,reviewer_uid,created_at)
-    VALUES(?,?,?,?,?,?,?,?,?)
-    ON CONFLICT(question_id,review_pass) DO UPDATE SET
-      content_hash=excluded.content_hash,
-      decision=excluded.decision,
-      comment=excluded.comment,
-      reviewer_uid=excluded.reviewer_uid,
-      created_at=excluded.created_at
-    RETURNING question_id,topic_id,review_pass,content_hash,decision,comment,reviewer_uid,created_at`)
-    .bind(
-      crypto.randomUUID(),
-      params.topicId,
-      params.questionId,
-      row.content_review_pass,
-      contentHash,
-      decision,
-      comment,
-      params.reviewerUid,
-      now,
-    ).first<SignoffRow>();
-  if (!saved) return { ok: false, status: 503, error: 'Sign-off could not be saved.' };
-  await db.prepare(`INSERT INTO review_events(id,topic_id,question_id,uid,action,details,at)
-    VALUES(?,?,?,?,?,?,?)`).bind(
-    crypto.randomUUID(),
-    params.topicId,
-    params.questionId,
-    params.reviewerUid,
-    'signoff',
-    JSON.stringify({ decision, comment, contentHash, reviewPass: row.content_review_pass }),
-    now,
-  ).run();
-  return { ok: true, status: 200, signoff: saved, contentHash, reviewPass: row.content_review_pass };
+  const signoff: SignoffRow = {
+    question_id: params.questionId,
+    topic_id: params.topicId,
+    review_pass: row.content_review_pass,
+    content_hash: contentHash,
+    decision,
+    comment,
+    reviewer_uid: params.reviewerUid,
+    created_at: now,
+  };
+  // One transaction: the decision and its audit row succeed or fail together.
+  try {
+    await db.batch([
+      db.prepare(`INSERT INTO question_signoffs(
+          id,topic_id,question_id,review_pass,content_hash,decision,comment,reviewer_uid,created_at)
+        VALUES(?,?,?,?,?,?,?,?,?)
+        ON CONFLICT(question_id,review_pass) DO UPDATE SET
+          content_hash=excluded.content_hash,
+          decision=excluded.decision,
+          comment=excluded.comment,
+          reviewer_uid=excluded.reviewer_uid,
+          created_at=excluded.created_at`).bind(
+        crypto.randomUUID(),
+        params.topicId,
+        params.questionId,
+        row.content_review_pass,
+        contentHash,
+        decision,
+        comment,
+        params.reviewerUid,
+        now,
+      ),
+      db.prepare(`INSERT INTO review_events(id,topic_id,question_id,uid,action,details,at)
+        VALUES(?,?,?,?,?,?,?)`).bind(
+        crypto.randomUUID(),
+        params.topicId,
+        params.questionId,
+        params.reviewerUid,
+        'signoff',
+        JSON.stringify({ decision, comment, contentHash, reviewPass: row.content_review_pass }),
+        now,
+      ),
+    ]);
+  } catch {
+    return { ok: false, status: 503, error: 'Sign-off could not be saved.' };
+  }
+  return { ok: true, status: 200, signoff, contentHash, reviewPass: row.content_review_pass };
 }
 
 export interface BatchSignoffResult {
@@ -542,6 +556,9 @@ export async function signOffPassingQuestions(
   db: D1Database,
   params: { topicId: string; reviewerUid: string; comment: string },
 ): Promise<BatchSignoffResult> {
+  if (!/^[A-Za-z0-9_-]{1,128}$/.test(params.topicId) || !/^[A-Za-z0-9_-]{1,128}$/.test(params.reviewerUid)) {
+    return { ok: false, status: 400, error: 'A valid topic and reviewer are required.', approved: 0, skipped: 0 };
+  }
   const comment = params.comment.trim();
   if (!comment || comment.length > 500) {
     return { ok: false, status: 400, error: 'A short comment of 1 to 500 characters is required.', approved: 0, skipped: 0 };
@@ -554,16 +571,18 @@ export async function signOffPassingQuestions(
     return !(signed && signed.decision === 'approved' && signed.content_hash === question.contentHash);
   });
   const skipped = queue.questions.length - passing.length;
+  if (!passing.length) return { ok: true, status: 200, approved: 0, skipped };
   const now = new Date().toISOString();
-  // The Worker allows about 50 outbound queries per request, so a whole topic is
-  // written in a few multi-row statements instead of one call per question.
+  const batchId = crypto.randomUUID();
+  // One transaction in one outbound batch: every sign-off row and its audit row
+  // are written together, so an error leaves no partial batch.
   const chunkSize = 100;
+  const statements: D1Statement[] = [];
   for (let start = 0; start < passing.length; start += chunkSize) {
     const chunk = passing.slice(start, start + chunkSize);
-    const signValues = chunk.map(() => '(?,?,?,?,?,?,?,?,?)').join(',');
-    await db.prepare(`INSERT INTO question_signoffs(
+    statements.push(db.prepare(`INSERT INTO question_signoffs(
         id,topic_id,question_id,review_pass,content_hash,decision,comment,reviewer_uid,created_at)
-      VALUES ${signValues}
+      VALUES ${chunk.map(() => '(?,?,?,?,?,?,?,?,?)').join(',')}
       ON CONFLICT(question_id,review_pass) DO UPDATE SET
         content_hash=excluded.content_hash,
         decision=excluded.decision,
@@ -573,15 +592,19 @@ export async function signOffPassingQuestions(
       .bind(...chunk.flatMap((question) => [
         crypto.randomUUID(), params.topicId, question.id, question.reviewPass, question.contentHash,
         'approved', comment, params.reviewerUid, now,
-      ])).run();
-    const eventValues = chunk.map(() => '(?,?,?,?,?,?,?)').join(',');
-    await db.prepare(`INSERT INTO review_events(id,topic_id,question_id,uid,action,details,at)
-      VALUES ${eventValues}`)
+      ])));
+    statements.push(db.prepare(`INSERT INTO review_events(id,topic_id,question_id,uid,action,details,at)
+      VALUES ${chunk.map(() => '(?,?,?,?,?,?,?)').join(',')}`)
       .bind(...chunk.flatMap((question) => [
         crypto.randomUUID(), params.topicId, question.id, params.reviewerUid, 'signoff',
-        JSON.stringify({ decision: 'approved', comment, contentHash: question.contentHash, reviewPass: question.reviewPass, batch: true }),
+        JSON.stringify({ batchId, decision: 'approved', comment, contentHash: question.contentHash, reviewPass: question.reviewPass, batch: true }),
         now,
-      ])).run();
+      ])));
+  }
+  try {
+    await db.batch(statements);
+  } catch {
+    return { ok: false, status: 503, error: 'Batch sign-off could not be saved.', approved: 0, skipped };
   }
   return { ok: true, status: 200, approved: passing.length, skipped };
 }
@@ -590,55 +613,6 @@ async function actorIsAdmin(db: D1Database, actorUid: string): Promise<boolean> 
   const actor = await db.prepare('SELECT role,enabled FROM users WHERE uid=?')
     .bind(actorUid).first<{ role: string; enabled: number }>();
   return Boolean(actor && actor.role === 'admin' && actor.enabled === 1);
-}
-
-export async function listTopicReleaseGates(db: D1Database): Promise<Array<{
-  id: string;
-  title: string;
-  pathway: string;
-  questionCount: number;
-  released: boolean;
-  gate: TopicReleaseGate;
-}>> {
-  const topics = await db.prepare(`SELECT id,digest,objective_json,question_count,release_digest,
-    published_by,published_at FROM topics ORDER BY id`).all<TopicRow>();
-  const questions = await db.prepare(`SELECT id,topic_id,digest,ordinal,purpose,difficulty,public_json,
-    private_json,review_json,valid,example,content_review_pass FROM questions ORDER BY topic_id,ordinal,id`)
-    .all<QuestionRow>();
-  const signoffs = await db.prepare(`SELECT question_id,topic_id,review_pass,content_hash,decision,comment,
-    reviewer_uid,created_at FROM question_signoffs ORDER BY topic_id,question_id,review_pass DESC`)
-    .all<SignoffRow>();
-  const questionsByTopic = new Map<string, QuestionRow[]>();
-  for (const question of questions.results) {
-    const list = questionsByTopic.get(question.topic_id) ?? [];
-    list.push(question);
-    questionsByTopic.set(question.topic_id, list);
-  }
-  const signoffsByTopic = new Map<string, SignoffRow[]>();
-  for (const signoff of signoffs.results) {
-    const list = signoffsByTopic.get(signoff.topic_id) ?? [];
-    list.push(signoff);
-    signoffsByTopic.set(signoff.topic_id, list);
-  }
-  const result = [];
-  for (const topic of topics.results) {
-    const objective = parseJsonObject(topic.objective_json) ?? {};
-    const gate = await buildGate(
-      topic,
-      topic.id,
-      questionsByTopic.get(topic.id) ?? [],
-      signoffsByTopic.get(topic.id) ?? [],
-    );
-    result.push({
-      id: topic.id,
-      title: nonEmptyString(objective.title) || topic.id,
-      pathway: nonEmptyString(objective.pathway),
-      questionCount: gate.questionCount,
-      released: gate.released,
-      gate,
-    });
-  }
-  return result;
 }
 
 /** Release one topic or a set of topics atomically. Any failed gate refuses the whole batch. */

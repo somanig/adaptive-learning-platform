@@ -18,7 +18,20 @@ export interface Database {
   exec?(sql: string): Promise<void>;
 }
 
+interface StatementSpec {
+  sql: string;
+  values: unknown[];
+}
+
+function toResult<T>(result: ResultSet): DatabaseResult<T> {
+  return {
+    results: result.rows as unknown as T[],
+    meta: { changes: result.rowsAffected, rows_read: result.rows.length, rows_written: result.rowsAffected },
+  };
+}
+
 export function createDatabase(client: Client): Database {
+  const specs = new WeakMap<DatabaseStatement, StatementSpec>();
   function prepare(sql: string): DatabaseStatement {
     const values: unknown[] = [];
     const statement: DatabaseStatement = {
@@ -32,27 +45,28 @@ export function createDatabase(client: Client): Database {
       },
       async all<T = Record<string, unknown>>() {
         const result = await client.execute({ sql, args: values as never });
-        return {
-          results: result.rows as T[],
-          meta: { changes: result.rowsAffected, rows_read: result.rows.length, rows_written: result.rowsAffected },
-        };
+        return toResult<T>(result);
       },
       async run() {
         const result = await client.execute({ sql, args: values as never });
-        return {
-          results: [],
-          meta: { changes: result.rowsAffected, rows_read: 0, rows_written: result.rowsAffected },
-        };
+        return { ...toResult(result), results: [] };
       },
     };
+    specs.set(statement, { sql, values });
     return statement;
   }
   return {
     prepare,
     async batch(statements: DatabaseStatement[]) {
-      const results: DatabaseResult[] = [];
-      for (const statement of statements) results.push(await statement.run());
-      return results;
+      if (!statements.length) return [];
+      // libsql sends the whole batch in one request and runs it as one transaction,
+      // so an error rolls back every earlier statement in the batch.
+      const results = await client.batch(
+        statements.map((statement) => specs.get(statement) ?? { sql: '', values: [] })
+          .map((spec) => ({ sql: spec.sql, args: spec.values as never })),
+        'write',
+      );
+      return results.map((result) => toResult(result));
     },
     async exec(sql: string) {
       await client.executeMultiple(sql);
