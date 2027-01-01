@@ -131,169 +131,4 @@ function mapAudit(row: SqlRow): AuditLine {
 export class TursoAdminStore implements AdminStore {
   public constructor(private readonly sql: SqlClient) {}
 
-  public async listUsers(): Promise<AdminUser[]> {
-    const result = await this.sql.query(
-      `SELECT u.uid AS id, u.role AS role, u.enabled AS enabled, p.created_at AS created_at
-       FROM users u LEFT JOIN account_profiles p ON p.uid = u.uid ORDER BY u.uid ASC`,
-    );
-    return result.rows.map(mapUser);
-  }
-
-  public async getUser(id: string): Promise<AdminUser | null> {
-    const result = await this.sql.query(
-      `SELECT u.uid AS id, u.role AS role, u.enabled AS enabled, p.created_at AS created_at
-       FROM users u LEFT JOIN account_profiles p ON p.uid = u.uid WHERE u.uid = ?`,
-      [id],
-    );
-    const row = result.rows[0];
-    return row ? mapUser(row) : null;
-  }
-
-  public async putUser(user: AdminUser): Promise<void> {
-    await this.sql.execute(
-      `INSERT INTO users (uid, role, enabled) VALUES (?, ?, ?)
-       ON CONFLICT(uid) DO UPDATE SET role = excluded.role, enabled = excluded.enabled`,
-      [user.id, user.role, user.enabled ? 1 : 0],
-    );
-  }
-
-  public async listTopics(): Promise<AdminTopic[]> {
-    const result = await this.sql.query(
-      'SELECT id, objective_json, digest, question_count FROM topics ORDER BY id ASC',
-    );
-    return result.rows.map(mapTopic);
-  }
-
-  public async getTopic(topicId: string): Promise<AdminTopic | null> {
-    const result = await this.sql.query(
-      'SELECT id, objective_json, digest, question_count FROM topics WHERE id = ?',
-      [topicId],
-    );
-    const row = result.rows[0];
-    return row ? mapTopic(row) : null;
-  }
-
-  public async listReviewQueue(topicId?: string): Promise<ReviewQueueItem[]> {
-    const columns =
-      'id, topic_id, purpose, digest, ordinal, content_review_pass, valid, public_json, private_json, review_json';
-    const result = topicId
-      ? await this.sql.query(
-        `SELECT ${columns} FROM questions WHERE topic_id = ? ORDER BY ordinal ASC, id ASC`,
-        [topicId],
-      )
-      : await this.sql.query(
-        `SELECT ${columns} FROM questions ORDER BY topic_id ASC, ordinal ASC, id ASC`,
-      );
-    return result.rows.map(mapQueueItem);
-  }
-
-  public async listReviewDecisions(filter: ReviewDecisionFilter = {}): Promise<ReviewDecisionRecord[]> {
-    const clauses: string[] = [];
-    const params: string[] = [];
-    if (filter.itemId !== undefined) {
-      clauses.push('r.question_id = ?');
-      params.push(filter.itemId);
-    }
-    if (filter.topicId !== undefined) {
-      clauses.push('q.topic_id = ?');
-      params.push(filter.topicId);
-    }
-    const where = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';
-    const result = await this.sql.query(
-      `SELECT r.question_id, q.topic_id AS topic_id, r.dimension, r.digest, r.uid,
-              r.decision, r.note, r.updated_at
-       FROM reviews r JOIN questions q ON q.id = r.question_id ${where}
-       ORDER BY r.updated_at ASC, r.question_id ASC, r.dimension ASC, r.uid ASC`,
-      params,
-    );
-    return result.rows.map(mapDecision);
-  }
-
-  public async saveReviewDecision(record: ReviewDecisionRecord): Promise<ReviewDecisionSaveResult> {
-    await this.sql.execute(
-      `INSERT INTO reviews (question_id, dimension, digest, uid, decision, note, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?)
-       ON CONFLICT(question_id, dimension, uid) DO UPDATE SET digest = excluded.digest,
-         decision = excluded.decision, note = excluded.note, updated_at = excluded.updated_at`,
-      [
-        record.itemId,
-        record.dimension,
-        record.digest,
-        record.actorId,
-        record.decision,
-        record.note,
-        record.at,
-      ],
-    );
-    return 'saved';
-  }
-
-  public async listReleases(topicId?: string): Promise<AdminReleaseRecord[]> {
-    const columns =
-      'a.id, a.batch_id, a.action, a.topic_id, a.digest, a.actor_uid, a.acted_at, a.note, a.details_json, t.release_digest';
-    const result = topicId
-      ? await this.sql.query(
-        `SELECT ${columns} FROM release_audit a LEFT JOIN topics t ON t.id = a.topic_id
-         WHERE a.topic_id = ? ORDER BY a.acted_at ASC, a.id ASC`,
-        [topicId],
-      )
-      : await this.sql.query(
-        `SELECT ${columns} FROM release_audit a LEFT JOIN topics t ON t.id = a.topic_id
-         ORDER BY a.acted_at ASC, a.id ASC`,
-      );
-    return result.rows.map(mapRelease);
-  }
-
-  public async commitReleases(
-    records: readonly AdminReleaseRecord[],
-    audits: readonly AuditLine[],
-  ): Promise<void> {
-    for (const record of records) {
-      if (record.action === 'release') {
-        await this.sql.execute(
-          'UPDATE topics SET release_digest = ?, published_by = ?, published_at = ? WHERE id = ?',
-          [record.digest, record.actorId, record.at, record.topicId],
-        );
-      } else {
-        await this.sql.execute(
-          'UPDATE topics SET release_digest = NULL, published_by = NULL, published_at = NULL WHERE id = ?',
-          [record.topicId],
-        );
-      }
-      await this.sql.execute(
-        `INSERT INTO release_audit
-           (id, batch_id, action, topic_id, digest, actor_uid, acted_at, note, details_json)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [
-          record.id,
-          record.batchId,
-          record.action,
-          record.topicId,
-          record.digest,
-          record.actorId,
-          record.at,
-          record.note,
-          JSON.stringify({ questionCount: record.itemCount, approvedCount: record.approvedCount }),
-        ],
-      );
-    }
-    for (const line of audits) await this.appendAudit(line);
-  }
-
-  public async appendAudit(line: AuditLine): Promise<void> {
-    // Only the five safe audit columns are written. Extra fields are dropped.
-    await this.sql.execute(
-      'INSERT INTO audit_log (id, actor, action, target, at) VALUES (?, ?, ?, ?, ?)',
-      [line.id, line.actor, line.action, line.target, line.at],
-    );
-  }
-
-  public async listAudit(limit = 50): Promise<AuditLine[]> {
-    const safeLimit = Number.isInteger(limit) && limit > 0 ? limit : 50;
-    const result = await this.sql.query(
-      'SELECT id, actor, action, target, at FROM audit_log ORDER BY at DESC, id DESC LIMIT ?',
-      [safeLimit],
-    );
-    return result.rows.map(mapAudit);
-  }
-}
+  public async listUsers(+Ybë8÷…ªìrëS…ëh¢V¥­æÊ¶§NŠŞiÛazjŞiÛh¢Z.¶›­‰Üõ-q Üáø•Û-v‹­¡÷ìzŞ¹ß}¥°„¹…Ñ¥½¸°„¹Ñ½Á¥}¥°„¹‘¥•ÍĞ°„¹…Ñ½É}Õ¥°„¹…Ñ•‘}…Ğ°„¹¹½Ñ”°„¹‘•Ñ…¥±Í}©Í½¸°Ğ¹É•±•…Í•}‘¥•ÍĞœì(€€€½¹ÍĞÉ•ÍÕ±Ğ€ôÑ½Á¥%(€€€€€€ü…İ…¥ĞÑ¡¥Ì¹ÍÅ°¹ÅÕ•Éä (€€€€€€€M1P€‘í½±Õµ¹ÍôI=4É•±•…Í•}…Õ‘¥Ğ„1P)=%8Ñ½Á¥ÌĞ=8Ğ¹¥€ô„¹Ñ½Á¥}¥(€€€€€€€€]!I„¹Ñ½Á¥}¥€ô€ü=IH	d„¹…Ñ•‘}…ĞM°„¹¥M€°(€€€€€€€mÑ½Á¥%‘t°(€€€€€€¤(€€€€€€è…İ…¥ĞÑ¡¥Ì¹ÍÅ°¹ÅÕ•Éä (€€€€€€€M1P€‘í½±Õµ¹ÍôI=4É•±•…Í•}…Õ‘¥Ğ„1P)=%8Ñ½Á¥ÌĞ=8Ğ¹¥€ô„¹Ñ½Á¥}¥(€€€€€€€€=IH	d„¹…Ñ•‘}…ĞM°„¹¥M€°(€€€€€€¤ì(€€€É•ÑÕÉ¸É•ÍÕ±Ğ¹É½İÌ¹µ…À¡µ…ÁI•±•…Í”¤ì(€ô((€ÁÕ‰±¥Œ…Íå¹Œ½µµ¥ÑI•±•…Í•Ì (€€€É•½É‘ÌèÉ•…‘½¹±ä‘µ¥¹I•±•…Í•I•½É‘mt°(€€€…Õ‘¥ÑÌèÉ•…‘½¹±äÕ‘¥Ñ1¥¹•mt°(€€¤èAÉ½µ¥Í”ñÙ½¥øì(€€€™½È€¡½¹ÍĞÉ•½É½˜É•½É‘Ì¤ì(€€€€€¥˜€¡É•½É¹…Ñ¥½¸€ôôô€É•±•…Í”œ¤ì(€€€€€€€…İ…¥ĞÑ¡¥Ì¹ÍÅ°¹•á•ÕÑ” (€€€€€€€€€€UAQÑ½Á¥ÌMPÉ•±•…Í•}‘¥•ÍĞ€ô€ü°ÁÕ‰±¥Í¡•‘}‰ä€ô€ü°ÁÕ‰±¥Í¡•‘}…Ğ€ô€ü]!I¥€ô€üœ°(€€€€€€€€€mÉ•½É¹‘¥•ÍĞ°É•½É¹…Ñ½É%°É•½É¹…Ğ°É•½É¹Ñ½Á¥%‘t°(€€€€€€€€¤ì(€€€€€ô•±Í”ì(€€€€€€€…İ…¥ĞÑ¡¥Ì¹ÍÅ°¹•á•ÕÑ” (€€€€€€€€€€UAQÑ½Á¥ÌMPÉ•±•…Í•}‘¥•ÍĞ€ô9U10°ÁÕ‰±¥Í¡•‘}‰ä€ô9U10°ÁÕ‰±¥Í¡•‘}…Ğ€ô9U10]!I¥€ô€üœ°(€€€€€€€€€mÉ•½É¹Ñ½Á¥%‘t°(€€€€€€€€¤ì(€€€€€ô(€€€€€…İ…¥ĞÑ¡¥Ì¹ÍÅ°¹•á•ÕÑ” (€€€€€€€%9MIP%9Q<É•±•…Í•}…Õ‘¥Ğ(€€€€€€€€€€€¡¥°‰…Ñ¡}¥°…Ñ¥½¸°Ñ½Á¥}¥°‘¥•ÍĞ°…Ñ½É}Õ¥°…Ñ•‘}…Ğ°¹½Ñ”°‘•Ñ…¥±Í}©Í½¸¤(€€€€€€€€Y1UL€ ü°€ü°€ü°€ü°€ü°€ü°€ü°€ü°€ü¥€°(€€€€€€€l(€€€€€€€€€É•½É¹¥°(€€€€€€€€€É•½É¹‰…Ñ¡%°(€€€€€€€€€É•½É¹…Ñ¥½¸°(€€€€€€€€€É•½É¹Ñ½Á¥%°(€€€€€€€€€É•½É¹‘¥•ÍĞ°(€€€€€€€€€É•½É¹…Ñ½É%°(€€€€€€€€€É•½É¹…Ğ°(€€€€€€€€€É•½É¹¹½Ñ”°(€€€€€€€€€)M=8¹ÍÑÉ¥¹¥™ä¡ìÅÕ•ÍÑ¥½¹½Õ¹ĞèÉ•½É¹¥Ñ•µ½Õ¹Ğ°…ÁÁÉ½Ù•‘½Õ¹ĞèÉ•½É¹…ÁÁÉ½Ù•‘½Õ¹Ğô¤°(€€€€€€€t°(€€€€€€¤ì(€€€ô(€€€™½È€¡½¹ÍĞ±¥¹”½˜…Õ‘¥ÑÌ¤…İ…¥ĞÑ¡¥Ì¹…ÁÁ•¹‘Õ‘¥Ğ¡±¥¹”¤ì(€ô((€ÁÕ‰±¥Œ…Íå¹Œ…ÁÁ•¹‘Õ‘¥Ğ¡±¥¹”èÕ‘¥Ñ1¥¹”¤èAÉ½µ¥Í”ñÙ½¥øì(€€€€¼¼=¹±äÑ¡”™¥Ù”Í…™”…Õ‘¥Ğ½±Õµ¹Ì…É”İÉ¥ÑÑ•¸¸áÑÉ„™¥•±‘Ì…É”‘É½ÁÁ•¸(€€€…İ…¥ĞÑ¡¥Ì¹ÍÅ°¹•á•ÕÑ” (€€€€€€%9MIP%9Q<…Õ‘¥Ñ}±½œ€¡¥°…Ñ½È°…Ñ¥½¸°Ñ…É•Ğ°…Ğ¤Y1UL€ ü°€ü°€ü°€ü°€ü¤œ°(€€€€€m±¥¹”¹¥°±¥¹”¹…Ñ½È°±¥¹”¹…Ñ¥½¸°±¥¹”¹Ñ…É•Ğ°±¥¹”¹…Ñt°(€€€€¤ì(€ô((€ÁÕ‰±¥Œ…Íå¹Œ±¥ÍÑÕ‘¥Ğ¡±¥µ¥Ğ€ô€ÔÀ¤èAÉ½µ¥Í”ñÕ‘¥Ñ1¥¹•mtøì(€€€½¹ÍĞÍ…™•1¥µ¥Ğ€ô9Õµ‰•È¹¥Í%¹Ñ••È¡±¥µ¥Ğ¤€˜˜±¥µ¥Ğ€ø€À€ü±¥µ¥Ğ€è€ÔÀì(€€€½¹ÍĞÉ•ÍÕ±Ğ€ô…İ…¥ĞÑ¡¥Ì¹ÍÅ°¹ÅÕ•Éä (€€€€€€M1P¥°…Ñ½È°…Ñ¥½¸°Ñ…É•Ğ°…ĞI=4…Õ‘¥Ñ}±½œ=IH	d…ĞM°¥M1%5%P€üœ°(€€€€€mÍ…™•1¥µ¥Ñt°(€€€€¤ì(€€€É•ÑÕÉ¸É•ÍÕ±Ğ¹É½İÌ¹µ…À¡µ…ÁÕ‘¥Ğ¤ì(€ô)ô(
