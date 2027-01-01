@@ -10,7 +10,7 @@ import {
   safeErrorResponse,
 } from './errors';
 import { jsonResponse } from './http';
-import { checkRateLimit } from './rateLimit';
+import { checkRateLimit, rateLimitSubject } from './rateLimit';
 import { matchRoute, type Route, type RouteResult } from './router';
 
 export interface WorkerApp {
@@ -79,11 +79,19 @@ async function runRoute(
     if (!guarded.ok) return { response: guarded.response, actor: null };
     identity = guarded.identity;
   }
-  if (route.rateLimit) {
-    const limit = checkRateLimit(deps.rateLimiter, route.rateLimit.bucket, identity);
-    if (!limit.allowed) {
-      return { response: rateLimitedResponse(limit.retryAfterMs), actor: identity?.userId ?? null };
-    }
+  const subject = rateLimitSubject(identity, request);
+  const limit = checkRateLimit(
+    deps.rateLimiter,
+    deps.monitor,
+    route.id,
+    route.rateLimit.bucket,
+    subject,
+  );
+  if (!limit.result.allowed) {
+    return {
+      response: rateLimitedResponse(limit.result.retryAfterMs),
+      actor: identity?.userId ?? null,
+    };
   }
   const result: RouteResult = await route.handler({ request, url, params, deps, identity });
   return {

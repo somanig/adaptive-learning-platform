@@ -11,7 +11,7 @@ Shared services used by the other modules. Plain TypeScript, no Firestore or Gem
 - `rateLimiter.ts`: fixed-window limiter per key and bucket. A bucket with no rule is refused.
 - `audit.ts`: audit writer. It keeps only actor, action, target and time. Answers, names, emails and ages are never stored.
 - `flags.ts`: known flags, all off by default. Unknown flag keys are refused.
-- `monitoring.ts`: a monitor hook. The default does nothing; tests use the memory monitor.
+- `monitoring.ts`: a monitor hook, the memory monitor for tests and `recordRateLimitBlocked`, which writes a `rate_limit.blocked` event with route, bucket and key type only. A monitor failure never changes a reply.
 
 ## Run the tests
 

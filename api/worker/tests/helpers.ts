@@ -2,9 +2,9 @@ import { MemoryContentStore } from '../../content';
 import { MemoryGuardianStore } from '../../guardian';
 import { MemoryIdentityStore, type IdentityProfile, type TokenVerifier } from '../../identity';
 import { defaultAnswerChecker, MemoryPracticeStore } from '../../practice';
-import { MemorySharedStore, RateLimiter, type RateLimitRule } from '../../shared';
+import { MemoryMonitor, MemorySharedStore, RateLimiter, type RateLimitRule } from '../../shared';
 import { createApp, type WorkerApp } from '../app';
-import type { WorkerDeps } from '../deps';
+import { RATE_LIMIT_RULES, type WorkerDeps } from '../deps';
 import { buildRoutes } from '../routes';
 import { MemoryAdminReads } from './memoryAdminReads';
 
@@ -56,6 +56,7 @@ export interface TestApp {
   guardian: MemoryGuardianStore;
   adminReads: MemoryAdminReads;
   shared: MemorySharedStore;
+  monitor: MemoryMonitor;
 }
 
 export function createTestApp(options: TestAppOptions = {}): TestApp {
@@ -65,10 +66,8 @@ export function createTestApp(options: TestAppOptions = {}): TestApp {
   const guardian = new MemoryGuardianStore();
   const adminReads = new MemoryAdminReads();
   const shared = new MemorySharedStore();
-  const rules = options.rules ?? {
-    read: { limit: 100, windowMs: 60_000 },
-    write: { limit: 100, windowMs: 60_000 },
-  };
+  const monitor = new MemoryMonitor();
+  const rules = options.rules ?? RATE_LIMIT_RULES;
   const deps: WorkerDeps = {
     identityStore: identity,
     verifier: verifierFor(options.subject ?? 'student-a'),
@@ -79,10 +78,21 @@ export function createTestApp(options: TestAppOptions = {}): TestApp {
     sharedStore: shared,
     adminReads,
     rateLimiter: new RateLimiter(rules),
+    monitor,
     nowSeconds: () => NOW_SECONDS,
     ...options.overrides,
   };
-  return { app: createApp(buildRoutes(), deps), deps, identity, practice, content, guardian, adminReads, shared };
+  return {
+    app: createApp(buildRoutes(), deps),
+    deps,
+    identity,
+    practice,
+    content,
+    guardian,
+    adminReads,
+    shared,
+    monitor: (deps.monitor as MemoryMonitor | undefined) ?? monitor,
+  };
 }
 
 export function requestJson(
@@ -90,8 +100,9 @@ export function requestJson(
   method: string,
   token: string | null,
   body?: unknown,
+  extraHeaders: Readonly<Record<string, string>> = {},
 ): Request {
-  const headers: Record<string, string> = {};
+  const headers: Record<string, string> = { ...extraHeaders };
   if (token !== null) headers.Authorization = `Bearer ${token}`;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   return new Request(`https://api.test${path}`, {

@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MemoryMonitor, createMonitorEvent, noopMonitor, recordError } from '../monitoring';
+import {
+  MemoryMonitor,
+  createMonitorEvent,
+  noopMonitor,
+  recordError,
+  recordRateLimitBlocked,
+} from '../monitoring';
 
 test('creates an event with sorted fields and a time', () => {
   const event = createMonitorEvent('practice.saved', 'info', { b: 2, a: 'one' });
@@ -28,4 +34,22 @@ test('error hook picks level from status', () => {
 
 test('noop monitor accepts events', () => {
   assert.doesNotThrow(() => noopMonitor.record(createMonitorEvent('x')));
+});
+
+test('rate limit block writes a warn event with route, bucket and key type only', () => {
+  const monitor = new MemoryMonitor();
+  recordRateLimitBlocked(monitor, 'report.create', 'report', 'ip');
+  assert.equal(monitor.count('rate_limit.blocked'), 1);
+  const event = monitor.events[0];
+  assert.ok(event);
+  assert.equal(event.level, 'warn');
+  assert.deepEqual(event.fields, { bucket: 'report', keyType: 'ip', route: 'report.create' });
+});
+
+test('rate limit block swallows a monitor failure', () => {
+  const broken: MemoryMonitor = new MemoryMonitor();
+  broken.record = () => {
+    throw new Error('monitor offline');
+  };
+  assert.doesNotThrow(() => recordRateLimitBlocked(broken, 'identity.me', 'read', 'user'));
 });
