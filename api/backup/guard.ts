@@ -1,6 +1,6 @@
 import { FRESH_RESTORE_POINT_WINDOW_MS } from './ports';
 import { BackupGuardError } from './errors';
-import type { BackupClient, BackupGuardOptions, BackupGuardResult, RestorePoint } from './ports';
+import type { BackupGuardOptions, BackupGuardResult, RestorePoint } from './ports';
 
 function parseTime(value: string): number {
   const parsed = Date.parse(value);

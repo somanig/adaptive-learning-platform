@@ -335,3 +335,31 @@ which are lessons from another teacher.
 Adding a tutorial is a data change: add one entry to `tutorials` with its topic,
 level, pathway, goal and steps. No build step, upload or deployment is needed, and
 the tests will run the new entry through the same rules.
+
+## Backup and restore drill
+
+The drill proves that a backup restores. It runs the backup guard from
+`api/backup`, takes a backup, restores it into a fresh local copy, and compares
+the table list, the row counts and the rows at each end of every table (spot
+rows). It also proves the guard marker survived and that the drill refuses to
+restore into the live database.
+
+| File | What it does |
+|---|---|
+| `scripts/backup-guard-step.ts` | Runs the shared guard and records one restore point |
+| `scripts/backup-database.mjs` | Dumps every table and signs the dump, with spot-row digests in the manifest |
+| `scripts/restore-database.mjs` | Restores into a fresh copy and compares counts and spot rows |
+| `scripts/backup-restore-drill.mjs` | Guard, backup, restore, compare, refuse the live target, clean up, write the report |
+| `scripts/make-drill-fixture.mjs` | Builds a small synthetic database for a local drill |
+
+Run a local drill on made-up rows only:
+
+```bash
+npm run drill:fixture -- --out /tmp/medhora-drill/source.db
+TURSO_DATABASE_URL=file:/tmp/medhora-drill/source.db \
+  npm run backup:drill -- --out /tmp/medhora-drill/work --report /tmp/medhora-drill/report.md
+```
+
+A remote database needs `--confirm-live-guard`, because the guard writes one
+restore point row. The output never holds a row value, a token or a URL with a
+secret. See [the drill report](../docs/BACKUP_RESTORE_DRILL.md).

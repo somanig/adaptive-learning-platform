@@ -62,7 +62,9 @@ Note: TASK-040 rate limits is done, merged (#311).
 12. TASK-064 child data policy and retention expiry: moved to OpenHands.
 13. TASK-058 adaptive next question with saved reason: moved to OpenHands, draft PR #317. Then TASK-072 read-aloud, text size and keyboard use (needs TASK-038).
 
-Tasks moved to OpenHands from the roadmap: TASK-059, TASK-077, TASK-081 and TASK-106 (assigned 2 January 2027).
+Tasks moved to OpenHands from the roadmap: TASK-059, TASK-077, TASK-081, TASK-106 and TASK-067 (assigned 2 January 2027).
+
+TASK-067 backup and restore proof (OpenHands, branch `agent/openhands/task-067-backup-restore-proof`): the drill now runs the backup guard, compares spot rows as well as row counts, and writes a report. The proof run is `docs/BACKUP_RESTORE_DRILL.md`, against a synthetic local database. A drill against live Turso stays an owner-approved run of the manual workflow.
 
 ## pilot lead
 

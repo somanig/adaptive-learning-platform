@@ -1,6 +1,8 @@
 name: Database Backup and Restore Drill
 
 # Manual only. Runs a backup and restore drill against the live database.
+# The drill runs the backup guard first, which records one restore point row in
+# the restore_points table. That is backup metadata, never learner data.
 # The dump is never uploaded and never printed. Only the summary is printed.
 # The repository is public: never upload artifacts, never print rows or tokens.
 on:
@@ -38,12 +40,20 @@ jobs:
         working-directory: medhora
         run: |
           set -o pipefail
-          npm run backup:drill -- --out "$RUNNER_TEMP/medhora-backup-drill" 2>&1 | tee drill-summary.txt
+          npm run backup:drill -- \
+            --out "$RUNNER_TEMP/medhora-backup-drill" \
+            --report "$RUNNER_TEMP/medhora-backup-drill-report.md" \
+            --note "live database, manual owner-approved drill run from GitHub Actions" \
+            --confirm-live-guard 2>&1 | tee drill-summary.txt
           cat drill-summary.txt >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "$RUNNER_TEMP/medhora-backup-drill-report.md" ]; then
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            cat "$RUNNER_TEMP/medhora-backup-drill-report.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Delete temporary dump and restore copy
         if: always()
         run: |
-          rm -rf "$RUNNER_TEMP/medhora-backup-drill" medhora/drill-summary.txt
+          rm -rf "$RUNNER_TEMP/medhora-backup-drill" "$RUNNER_TEMP/medhora-backup-drill-report.md" medhora/drill-summary.txt
           rm -rf medhora/medhora-drill-* /tmp/medhora-drill-*
           echo "Temporary backup and restore files deleted."

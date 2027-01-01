@@ -285,9 +285,13 @@ Done when: the repo is private and an anonymous fetch of the repo and question d
 Needs: owner action.
 
 ### TASK-067 - Backup D1 and prove a restore (roadmap 21)
+Agent: OpenHands (2 January 2027 room)
+Branch: `agent/openhands/task-067-backup-restore-proof`
+Status: in review
 Build: run the backup guard, take a backup, restore it to a copy and check row counts and spot rows match.
 Done when: a restore on a copy works and the result is written in the report.
 Needs: TASK-041 (done), 049.
+Result: the drill now runs the guard, compares spot rows and writes a report; proof run in `docs/BACKUP_RESTORE_DRILL.md` against a synthetic local database. A live Turso drill stays an owner-approved workflow run.
 
 ### TASK-068 - Rate-limit ids unique (roadmap 22)
 Build: list every rate-limit id used in the app and the Cloudflare config, compare them, fix any clash.

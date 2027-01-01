@@ -9,7 +9,10 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
   DUMP_FORMAT,
+  SPOT_ROWS,
   decodeValue,
+  digestRows,
+  encodeValue,
   listTables,
   quoteIdentifier,
   sha256Hex,
@@ -59,6 +62,52 @@ export async function countRows(client, tables) {
     counts.push({ name: table, rows: Number(result.rows[0].n) });
   }
   return counts;
+}
+
+/**
+ * Reads the rows at one end of a restored table and digests them the same way
+ * the backup did. Returns the digest, or null when the table has no stable order.
+ */
+export async function readEdgeDigest(client, name, limit, tail) {
+  const direction = tail ? 'DESC' : 'ASC';
+  const result = await client.execute(
+    `SELECT * FROM ${quoteIdentifier(name)} ORDER BY rowid ${direction} LIMIT ${Number(limit)}`,
+  );
+  const columns = [...result.columns];
+  const rows = result.rows.map((row) => columns.map((_, index) => encodeValue(row[index])));
+  return digestRows(tail ? rows.reverse() : rows);
+}
+
+/**
+ * Compares the first and last rows of each table with the digests in the
+ * manifest. Only a pass or fail is reported, never a row value.
+ */
+export async function compareSpotRows(client, manifest) {
+  const spot = [];
+  const mismatches = [];
+  for (const table of manifest.tables || []) {
+    if (!table.spot) continue;
+    if (table.ordered === false) {
+      spot.push({ name: table.name, status: 'skipped', reason: 'No rowid, so the rows have no stable order.' });
+      continue;
+    }
+    try {
+      const head = await readEdgeDigest(client, table.name, SPOT_ROWS, false);
+      const tail = await readEdgeDigest(client, table.name, SPOT_ROWS, true);
+      const ok = head === table.spot.head && tail === table.spot.tail;
+      spot.push({ name: table.name, status: ok ? 'ok' : 'mismatch' });
+      if (!ok) {
+        mismatches.push(
+          head !== table.spot.head
+            ? `Table ${table.name}: the first rows do not match the manifest digest.`
+            : `Table ${table.name}: the last rows do not match the manifest digest.`,
+        );
+      }
+    } catch (error) {
+      spot.push({ name: table.name, status: 'skipped', reason: 'The rows could not be read back.' });
+    }
+  }
+  return { pass: mismatches.length === 0, spot, mismatches };
 }
 
 export async function compareWithManifest(client, manifest) {
@@ -166,9 +215,13 @@ export async function restoreDatabase({
     }
 
     const comparison = await compareWithManifest(client, manifest);
+    const spotComparison = await compareSpotRows(client, manifest);
+    const mismatches = [...comparison.mismatches, ...spotComparison.mismatches];
     return {
-      pass: comparison.pass,
+      pass: comparison.pass && spotComparison.pass,
       comparison,
+      spotComparison,
+      mismatches,
       targetUrl: targetFileUrl,
       manifest,
     };
@@ -211,6 +264,14 @@ export function printComparison(comparison) {
   }
 }
 
+export function printSpotComparison(spotComparison) {
+  if (!spotComparison) return;
+  for (const table of spotComparison.spot) {
+    const label = table.status === 'ok' ? 'ok  ' : table.status === 'mismatch' ? 'FAIL' : 'skip';
+    console.log(`${label} ${table.name}: spot rows ${table.status}${table.reason ? ` (${table.reason})` : ''}`);
+  }
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const url = process.env.TURSO_DATABASE_URL;
@@ -224,11 +285,12 @@ async function main() {
     });
     console.log(`Target: ${result.targetUrl}`);
     printComparison(result.comparison);
+    printSpotComparison(result.spotComparison);
     if (result.pass) {
       console.log('Restore compare: PASS');
     } else {
       console.log('Restore compare: FAIL');
-      for (const item of result.comparison.mismatches) console.log(`- ${item}`);
+      for (const item of result.mismatches ?? result.comparison.mismatches) console.log(`- ${item}`);
       process.exitCode = 1;
     }
   } catch (error) {

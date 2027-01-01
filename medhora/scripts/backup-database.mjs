@@ -39,7 +39,7 @@ export function databaseNameFromUrl(url, override) {
   }
 }
 
-function encodeValue(value) {
+export function encodeValue(value) {
   if (value === null || value === undefined) return null;
   if (typeof value === 'bigint') return { $type: 'bigint', value: value.toString() };
   if (value instanceof Uint8Array) {
@@ -63,6 +63,43 @@ export function decodeValue(value) {
 
 export function sha256Hex(text) {
   return createHash('sha256').update(text).digest('hex');
+}
+
+// How many rows at each end of a table are checked by content after a restore.
+export const SPOT_ROWS = 3;
+
+/** A stable digest of a list of encoded rows. Never holds the rows themselves. */
+export function digestRows(rows) {
+  return sha256Hex(JSON.stringify(rows));
+}
+
+/**
+ * Reads every row of a table in a stable order. Tables with a rowid are read in
+ * rowid order, so the first and last rows of the dump are the first and last
+ * rows of a restored copy. Tables without a rowid fall back to natural order.
+ */
+export async function readTableRows(client, name) {
+  const quoted = quoteIdentifier(name);
+  let result;
+  let ordered = true;
+  try {
+    result = await client.execute(`SELECT * FROM ${quoted} ORDER BY rowid`);
+  } catch {
+    ordered = false;
+    result = await client.execute(`SELECT * FROM ${quoted}`);
+  }
+  const columns = [...result.columns];
+  const rows = result.rows.map((row) => columns.map((_, index) => encodeValue(row[index])));
+  return { columns, rows, ordered };
+}
+
+/** Digests of the rows at each end of a table, for a spot-row check. */
+export function spotDigests(rows) {
+  return {
+    head: digestRows(rows.slice(0, SPOT_ROWS)),
+    tail: digestRows(rows.slice(-SPOT_ROWS)),
+    rows: rows.length,
+  };
 }
 
 export async function listTables(client) {
@@ -89,14 +126,8 @@ export async function readDump(client, { database, now = new Date() } = {}) {
     const name = String(row.name);
     const sql = String(row.sql);
     if (type === 'table') {
-      const data = await client.execute(`SELECT * FROM ${quoteIdentifier(name)}`);
-      const columns = [...data.columns];
-      const rows = data.rows.map((r) => {
-        const out = [];
-        for (let i = 0; i < columns.length; i += 1) out.push(encodeValue(r[i]));
-        return out;
-      });
-      tables.push({ name, columns, schema: sql, rows });
+      const data = await readTableRows(client, name);
+      tables.push({ name, columns: data.columns, schema: sql, rows: data.rows, ordered: data.ordered });
     } else {
       otherSchema.push({ type, name, sql });
     }
@@ -145,14 +176,20 @@ export async function dumpDatabase({ url, authToken, outDir, databaseName, now =
   writeFileSync(dumpPath, dumpText, 'utf8');
 
   const manifest = {
-    format: 'medhora-db-manifest-v1',
+    format: 'medhora-db-manifest-v2',
     date: now.toISOString(),
     sourceDatabase: dbName,
     dumpFile,
     dumpSha256: sha256Hex(dumpText),
     tableCount: dump.tables.length,
     totalRows: dump.tables.reduce((sum, table) => sum + table.rows.length, 0),
-    tables: dump.tables.map((table) => ({ name: table.name, rows: table.rows.length })),
+    spotRows: SPOT_ROWS,
+    tables: dump.tables.map((table) => ({
+      name: table.name,
+      rows: table.rows.length,
+      ordered: table.ordered !== false,
+      spot: spotDigests(table.rows),
+    })),
   };
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
 
