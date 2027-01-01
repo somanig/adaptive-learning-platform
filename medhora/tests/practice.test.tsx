@@ -164,6 +164,18 @@ describe('MEDHORA onboarding and topic picker', () => {
     expect(screen.queryByRole('button', { name: /next question/i })).not.toBeInTheDocument();
   });
 
+
+  it('shows the second strategy before the answer in Solve it two ways', async () => {
+    vi.stubGlobal('fetch', createFetchMock());
+    await openPractice();
+    fireEvent.click(screen.getByRole('button', { name: /^Solve it two ways/i }));
+
+    expect(await screen.findByText('What is 2 + 3?')).toBeInTheDocument();
+    expect(screen.getByText(/another way to solve it/i)).toBeInTheDocument();
+    expect(screen.getByText(/use compensation/i)).toBeInTheDocument();
+    expect(screen.queryByText('That is correct!')).not.toBeInTheDocument();
+  });
+
   it('marks the answer, shows the correct answer, and loads the next question by itself', async () => {
     vi.stubGlobal('fetch', createFetchMock());
     await openPractice();
