@@ -239,6 +239,10 @@ async function handleExportData(db: Client, guardianUid: string, request: Reques
     sql: 'SELECT id, scope, version, granted_at, withdrawn_at FROM consents WHERE learner_id = ? AND guardian_user_id = ?',
     args: [learnerId, guardianUid],
   });
+  const loginHistoryRes = await db.execute({
+    sql: 'SELECT signed_in_at FROM learner_login_activity WHERE learner_id = ? ORDER BY signed_in_at DESC',
+    args: [learnerId],
+  });
   await db.execute({
     sql: `UPDATE data_requests SET status = 'done', completed_at = datetime('now') WHERE id = ?`,
     args: [requestId],
@@ -251,6 +255,7 @@ async function handleExportData(db: Client, guardianUid: string, request: Reques
     attempts: attemptsRes.rows,
     links: linksRes.rows,
     consents: consentsRes.rows,
+    loginHistory: loginHistoryRes.rows,
   });
 }
 
@@ -274,6 +279,7 @@ async function handleDeleteData(db: Client, guardianUid: string, request: Reques
     args: [requestId, guardianUid],
   });
   await db.execute({ sql: 'DELETE FROM practice_attempts WHERE uid = ?', args: [learnerId] });
+  await db.execute({ sql: 'DELETE FROM learner_login_activity WHERE learner_id = ?', args: [learnerId] });
   await db.execute({ sql: 'DELETE FROM medhora_profiles WHERE uid = ?', args: [learnerId] });
   await db.execute({ sql: 'DELETE FROM student_profiles WHERE uid = ?', args: [learnerId] });
   await db.execute({ sql: 'DELETE FROM account_profiles WHERE uid = ?', args: [learnerId] });
