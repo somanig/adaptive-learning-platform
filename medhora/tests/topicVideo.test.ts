@@ -60,7 +60,11 @@ describe('topic video catalogue', () => {
     });
   });
 
-  it('returns the matching P2 numbers, addition, picture graphs, fractions and shape lessons', () => {
+  it('returns the matching P2 numbers, addition, picture graphs, fractions, measurement and shape lessons', () => {
+    expect(getTopicVideo(2, null, 'Length, Mass and Volume')).toMatchObject({
+      provider: 'Singapore Spontaneous Math',
+      url: 'https://www.youtube.com/watch?v=oGWUssbs-HI',
+    });
     expect(getTopicVideo(2, null, 'Numbers up to 1000')).toMatchObject({
       provider: 'Singapore Spontaneous Math',
       url: 'https://www.youtube.com/watch?v=uT46qzNzqdA',
@@ -140,6 +144,14 @@ describe('topic video catalogue', () => {
   });
 
   it('returns the matching P4 factors, addition/subtraction, area/perimeter and angles lessons', () => {
+    expect(getTopicVideo(4, null, 'Numbers up to 100 000')).toMatchObject({
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=Dpl9gzchhKI',
+    });
+    expect(getTopicVideo(4, null, 'Fraction of a Set')).toMatchObject({
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=Dpl9gzchhKI',
+    });
     expect(getTopicVideo(4, null, 'Addition and Subtraction')).toMatchObject({
       provider: 'Maths Made Easy',
       url: 'https://www.youtube.com/watch?v=Of5cIkKyisc',
@@ -279,6 +291,10 @@ describe('topic video catalogue', () => {
   });
 
   it('provides exact P5 Foundation fraction lessons and P6 Foundation lessons', () => {
+    expect(getTopicVideo(5, 'foundation', 'Rate')).toMatchObject({
+      provider: 'Practicle Math',
+      url: 'https://www.youtube.com/watch?v=R-u5Kzof3hM',
+    });
     expect(getTopicVideo(5, 'foundation', 'Factors and Multiples')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=v4Yq_11Chwo',
@@ -311,6 +327,10 @@ describe('topic video catalogue', () => {
     expect(getTopicVideo(6, 'foundation', 'Pie Charts')).toMatchObject({
       provider: 'Nithin Academy',
       url: 'https://www.youtube.com/watch?v=oMXKo3-ieBI',
+    });
+    expect(getTopicVideo(6, 'foundation', 'Rectangle, Square and Triangle')).toMatchObject({
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=vgvIoZ-Up-0',
     });
     expect(getTopicVideo(6, 'foundation', 'Area of Triangle')).toMatchObject({
       provider: 'Practicle Math',
@@ -362,6 +382,6 @@ describe('topic video catalogue', () => {
       }
     }
     expect(topicCount).toBe(85);
-    expect(availableCount).toBe(65);
+    expect(availableCount).toBe(70);
   });
 });
