@@ -84,6 +84,12 @@ export default function PracticePage() {
   const [profileForm, setProfileForm] = useState<ProfileForm>(blankForm);
   const [curriculumId, setCurriculumId] = useState<string>('');
   const [activeCurriculumId, setActiveCurriculumId] = useState<string>('');
+  // A step on the next steps page links here with ?topic=..., so the child lands
+  // on the topic the step named.
+  const requestedTopic = useMemo(
+    () => new URLSearchParams(window.location.search).get('topic') ?? '',
+    [],
+  );
   const [mode, setMode] = useState<PracticeMode | null>(null);
   const [question, setQuestion] = useState<Question | null>(null);
   const [attemptId, setAttemptId] = useState<string>('');
@@ -277,9 +283,9 @@ export default function PracticePage() {
 
   useEffect(() => {
     if (!profile) return;
-    setCurriculumId('');
+    setCurriculumId(requestedTopic);
     clearSession();
-  }, [profile]);
+  }, [profile, requestedTopic]);
 
   useEffect(() => {
     if (topicRows.length > 0 && !topicRows.some((row) => row.topic === curriculumId)) {

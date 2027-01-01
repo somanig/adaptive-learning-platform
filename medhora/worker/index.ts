@@ -14,6 +14,7 @@ import {
 } from './reviewRelease';
 import { computePoints, computeDailyStreak } from './pointsStreak';
 import { getStudentProgress } from './progress';
+import { getStudentNextSteps } from './nextSteps';
 import { generateQuestion, checkAnswer } from '../shared/questionGenerator';
 import type { Question, CurriculumRow } from '../shared/questionGenerator';
 
@@ -870,6 +871,32 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           }
 
           return jsonResponse({ error: 'Not found.' }, 404);
+        } finally {
+          db.close();
+        }
+      }
+
+      const isNextStepsRead = url.pathname === '/api/me/next-steps' && request.method === 'GET';
+      if (isNextStepsRead) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          const profile = await db.execute({
+            sql: 'SELECT persona, primary_level, maths_pathway FROM medhora_profiles WHERE uid = ?',
+            args: [uid],
+          });
+          const row = profile.rows[0];
+          if (!row || String(row.persona) !== 'student') {
+            return jsonResponse({ error: 'A student profile is required to see what to do next.' }, 403);
+          }
+          const level = Number(row.primary_level);
+          const pathway = level >= 5 ? String(row.maths_pathway ?? 'standard') : 'common';
+          // The learner id comes only from the verified token, so a child reads
+          // only their own saved practice.
+          return jsonResponse(await getStudentNextSteps(db, uid, level, pathway));
         } finally {
           db.close();
         }

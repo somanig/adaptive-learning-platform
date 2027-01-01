@@ -59,6 +59,19 @@ export type AdminStudent = {
   lastActive: string | null;
 };
 
+// Plain-word steps for the signed-in child (GET /api/me/next-steps).
+export type NextStep = {
+  kind: 'try-again' | 'keep-going' | 'new-topic';
+  topic: string;
+  sentence: string;
+  correct: number;
+  total: number;
+};
+
+export type NextSteps = {
+  steps: NextStep[];
+};
+
 export async function medhoraRequest<T>(user: User, path: string, init: RequestInit = {}): Promise<T> {
   const token = await user.getIdToken();
   const headers = new Headers(init.headers);
