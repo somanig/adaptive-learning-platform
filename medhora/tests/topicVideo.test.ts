@@ -61,7 +61,14 @@ describe('topic video catalogue', () => {
     });
   });
 
-  it('returns the matching P5 Standard rate, triangle area and volume lessons', () => {
+  it('returns the matching P4 factors and multiples lesson', () => {
+    expect(getTopicVideo(4, null, 'Factors and Multiples')).toMatchObject({
+      provider: 'Practicle Math',
+      url: 'https://www.youtube.com/watch?v=v4Yq_11Chwo',
+    });
+  });
+
+  it('returns the matching P5 Standard rate, triangle area, triangle properties and volume lessons', () => {
     expect(getTopicVideo(5, 'standard', 'Rate')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=R-u5Kzof3hM',
@@ -69,6 +76,10 @@ describe('topic video catalogue', () => {
     expect(getTopicVideo(5, 'standard', 'Area of Triangle')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=T68s40H-xig',
+    });
+    expect(getTopicVideo(5, 'standard', 'Triangle')).toMatchObject({
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=iFyFfdd1ZWE',
     });
     expect(getTopicVideo(5, 'standard', 'Volume of Cube and Cuboid')).toMatchObject({
       provider: 'Home Campus',
@@ -122,12 +133,14 @@ describe('topic video catalogue', () => {
 
   it('classifies every curriculum topic in P1–P6 and both P5/P6 pathways', () => {
     let topicCount = 0;
+    let availableCount = 0;
     for (const group of curriculumGroups) {
       const topics = new Set(group.rows.map((row) => row.topic));
       for (const topic of topics) {
         topicCount += 1;
         const state = getTopicVideoState(group.level, group.pathway, topic);
         if (state.status === 'available') {
+          availableCount += 1;
           expect(state.video.url).toMatch(/^https:\/\/www\.youtube\.com\/watch\?v=/);
           expect(state.video.title.length).toBeGreaterThan(0);
           expect(state.video.provider.length).toBeGreaterThan(0);
@@ -137,5 +150,6 @@ describe('topic video catalogue', () => {
       }
     }
     expect(topicCount).toBe(85);
+    expect(availableCount).toBe(19);
   });
 });
