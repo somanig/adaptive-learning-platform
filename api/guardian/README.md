@@ -11,6 +11,9 @@ The logic is ported from `medhora/worker/guardian.ts`, the guardian routes in `m
 - `consent.ts`: grant or withdraw consent for a scope (`practice`, `analytics`, `all`); active consent check; practice guard.
 - `export.ts`: build the export for a linked child from every store that keeps child data, and mark the export request done.
 - `deletion.ts`: delete a child's records in every store (practice sessions, practice attempts, misconception events, mastery, the mastery ledger, the identity row, the guardian boundary rows, consents and links), mark the request done, and keep one audit line with no child data.
+- `retentionPorts.ts`, `retentionPolicy.ts`, `retentionSafety.ts`, `retentionRun.ts`: the child
+  data retention schedule, the safety gate every run passes, and the job body. See
+  `docs/RETENTION_POLICY.md` for the schedule in plain words.
 - `roles.ts`: only the `guardian` role may use guardian operations.
 - `errors.ts`, `validation.ts`: safe errors and input checks.
 
@@ -29,6 +32,12 @@ A production Turso adapter fills the learner data methods from the identity and 
 
 `ports.ts` also defines `LearnerRecords`, the boundary for every store that keeps child data beyond the guardian tables: the child's identity row, practice sessions, practice attempts, misconception events, mastery rows and the mastery applied-attempts ledger. Export reads it and deletion clears it, so no store is missed and no module's tables are read directly. `TursoLearnerRecords` is the production adapter and `MemoryLearnerRecords` is the test adapter.
 
+`retentionPorts.ts` defines `RetentionStore`, the boundary for the scheduled retention job. Its
+target list is closed (saved answers, mistake notes, attempts, sessions, the mastery ledger, mastery
+evidence and routine request audit lines), so the job has no statement that could delete an account, a
+guardian link, a consent, a data request, a decision audit line or content. `TursoRetentionStore` is the
+production adapter and `MemoryRetentionStore` is the test adapter.
+
 Audit writes go through the small `AuditSink` interface in `ports.ts`, so the module does not import `api/shared/`. `MemoryAuditSink` is the test adapter. Audit lines hold only actor, action, target, time and counts.
 
 ## Rules
@@ -40,6 +49,9 @@ Audit writes go through the small `AuditSink` interface in `ports.ts`, so the mo
 - Only the `guardian` role may link, list, grant or withdraw consent, export or delete.
 - Export returns only that child's records, from every store, and that guardian's consents.
 - Deletion removes the child's records from every store. Each delete reports its count, a repeat delete removes nothing, and audit lines are never removed. The completed delete request keeps `learnerId = null` and the audit line keeps counts only, with no child data.
+- Retention deletes only when every safety check holds: not a dry run, production, the `retention.apply`
+  flag on, a restore point no older than 26 hours, a sane clock and a valid policy. A refused run counts
+  and stops. A run never removes a row another row still points at, and never touches a decision audit line.
 - Tests use made-up sample ids and data only.
 
 ## Running tests
@@ -56,4 +68,8 @@ or
 npx tsx --test api/guardian/tests/*.test.ts
 ```
 
-The root `test:unit` script also runs `test:guardian`.
+The root `test:unit` script also runs `test:guardian`. The retention tests on their own:
+
+```sh
+npm run test:retention
+```

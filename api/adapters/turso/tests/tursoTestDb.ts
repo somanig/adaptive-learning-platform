@@ -19,6 +19,7 @@ const MIGRATIONS = [
   'api/learning/migrations/0001_learning.sql',
   'api/identity/migrations/0001_identity.sql',
   'api/guardian/migrations/0001_guardian.sql',
+  'api/backup/migrations/0001_backup.sql',
   'api/adapters/turso/migrations/0001_domain_tables.sql',
 ];
 

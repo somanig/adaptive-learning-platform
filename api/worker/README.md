@@ -20,6 +20,8 @@ No business logic lives in this folder.
 | `audit.ts` | Request audit line and guardian audit sink over `api/shared` |
 | `requestBody.ts` | JSON object body parser |
 | `deps.ts` | `WorkerDeps` interface, rate limit rules, read clock, production store wiring |
+| `scheduled.ts` | Scheduled retention tick: mode, job call, monitor event, failure rethrow |
+| `retentionJob.ts` | Builds the Turso retention job from the environment, or null when unconfigured |
 | `reads/` | MEDHORA read adapters over module public functions and the admin read port |
 | `routes/` | One route table per module |
 
@@ -44,6 +46,24 @@ For every request the Worker does these steps in order:
 7. Map errors to a safe reply. `AppError` keeps its code and message,
    `GuardianError` keeps its safe status and code, and any other error becomes
    a generic 500 reply with no stack trace or database text.
+
+## Scheduled retention job
+
+`index.ts` also exports `scheduled`. The cron trigger in `wrangler.jsonc` runs it once a day at 17:10 UTC
+(01:10 Singapore). It runs no route and no request, and it never answers a browser.
+
+What the tick does, in order:
+
+1. Read `RETENTION_MODE`. `off` stops here; an empty value means `dry-run`; an unknown value means `off`.
+2. Build the job from `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`. Missing values mean the tick skips and
+   records `retention.skipped`.
+3. Read the `retention.apply` flag and the newest restore point, then pass both to the safety gate in
+   `api/guardian/retentionSafety.ts`. The gate also checks the environment, the clock and the policy.
+4. Run one retention pass with a row cap of `RETENTION_MAX_ROWS` (default 2000) per data type.
+5. Record one monitor event: `retention.dry_run`, `retention.applied` or `retention.failed`. A failed tick
+   rethrows, so the platform marks the invocation failed.
+
+The schedule itself, the safety checks and how to switch the job on are in `docs/RETENTION_POLICY.md`.
 
 ## Route tables
 
