@@ -1,33 +1,37 @@
 # Topic video catalogue report
 
 ## Scope
-Adds a topic-specific video card beneath the selected topic on the live MEDHORA Practice page. One or more lesson links are displayed only for an exact grade, pathway and topic key. Combined topics can show multiple subtopic lessons. Topics without a verified match remain on Coming soon. A video is shared across grades or pathways only where its underlying concept is directly relevant.
+Adds an accessible, responsive topic video card beneath the selected topic on the MEDHORA Practice page. It displays one or more lesson links for an exact grade, pathway and topic key. Combined topics can show separate subtopic lessons. All current curriculum topic/pathway combinations have a matching catalogue entry.
 
 ## Files
 | File | Change | Purpose | Lines now | Tests covering it |
 |---|---|---|---:|---|
-| `medhora/src/components/TopicVideo.tsx` | Added | Exact topic-to-video mapping and accessible video card | 357 | `medhora/tests/topicVideo.test.ts` |
-| `medhora/src/components/TopicVideo.css` | Added | Responsive video-card styling | 114 | Visual review required |
+| `medhora/src/components/TopicVideo.tsx` | Added | Exact topic-to-video mapping, multi-link lessons and accessible video card | 683 | `medhora/tests/topicVideo.test.ts` |
+| `medhora/src/components/TopicVideo.css` | Added | Responsive video-card styling and stacked lesson links | 114 | Visual review required |
 | `medhora/src/pages/PracticePage.tsx` | Changed | Mounts the topic video card below selected topic metadata | 739 | `medhora/tests/topicVideo.test.ts` |
-| `medhora/tests/topicVideo.test.ts` | Added | Verifies mappings, pathway isolation, multi-video topics and all curriculum topic states | 257 | itself |
-| `medhora/VIDEO_CATALOGUE_REPORT.md` | Added | Change and verification record | 34 | n/a |
+| `medhora/tests/topicVideo.test.ts` | Added | Verifies mappings, pathway handling, multi-video topics and all curriculum combinations | 451 | itself |
+| `medhora/VIDEO_CATALOGUE_REPORT.md` | Added | Change and verification record | 38 | n/a |
 
-## Catalogue
-41 of 85 curriculum topic/pathway combinations have verified matching videos. The remaining 44 show Coming soon. Mappings cover P1 Numbers up to 100, Addition and Subtraction, Multiplication and Division, Money and 2D Shapes; P2 Fraction of a Whole, Multiplication and Division, Money, Time and 3D Shapes; P3 Numbers up to 10 000, Multiplication and Division, Equivalent Fractions and Area and Perimeter; P4 Addition and Subtraction, Multiplication and Division, Mixed Numbers and Improper Fractions, Factors and Multiples, Area and Perimeter and Angles; P5 Standard Numbers up to 10 million, Four Operations, Rate, Triangle, Area of Triangle and Volume of Cube and Cuboid; P5 Foundation Numbers up to 10 million, Equivalent Fractions, Mixed Numbers and Improper Fractions and Volume of Cube and Cuboid; P6 Standard Four Operations, Percentage, Ratio, Algebra, Area and Circumference of Circle, Special Quadrilaterals and Average of a Set of Data; P6 Foundation Fraction and Division, Area of Triangle, Volume of Cube and Cuboid and Average of a Set of Data.
+## Catalogue coverage
+85 of 85 curriculum topic/pathway combinations now have at least one video link. There are 95 video links across those 85 entries, because combined topics can contain multiple subtopic videos. P1–P4 use the common pathway; P5 and P6 Standard/Foundation are mapped separately where the learning objectives differ. Some foundational concepts share a video across grades or pathways when the lesson directly matches both.
 
-Some lessons are shared across pathways or levels when the same concept is taught, such as whole-number place value, equivalent fractions, mixed-number conversion, triangle area, cube/cuboid volume and average. Other mappings remain pathway-specific. Multi-part topics can show separate links for their component skills.
+The catalogue includes number and operation topics, fractions, decimals, percentages, rate, time, measurement, geometry, data handling, algebra, ratio, volume, and PSLE-style worked examples. The automated test asserts 85 curriculum combinations and 85 available topic states.
 
-## Video sources
-- Practicle Math: Primary 1 number bonds and mixed operations, Primary 4 factors/mixed-number conversion/multiplication, Primary 5 place value, order of operations, rate and triangle-area problem solving.
-- NUMBEROCK: Primary 1 2D shapes; Primary 2 fractions and 3D shapes; Primary 3/P5 Foundation equivalent fractions; Primary 6 ratios.
-- Maths Made Easy: Primary 1 multiplication and division, Primary 3 numbers to 10,000 and division, Primary 4 addition/subtraction.
-- Singapore Spontaneous Math: Primary 1 numbers to 100 and money; Primary 2 money and time.
-- Home Campus: Primary 5 triangle properties and volume; Primary 6 algebra, percentage, circle area/circumference, special quadrilaterals, average and fraction division.
+## Sources
+- NUMBEROCK: animated lessons for shapes, fractions, equivalent fractions, graphs, angles, ratios and decimals.
+- Matholia: short Singapore-pedagogy videos for measurement, time, picture graphs and number concepts.
+- Singapore Spontaneous Math: Singapore Primary lessons for number, operations, measurement, geometry and data handling.
+- Home Campus: Singapore Primary lessons for algebra, percentages, geometry, measurement, fractions and averages.
+- Practicle Math and Maths Made Easy: worked Singapore Primary examples and problem-solving lessons.
+- Other topic-specific sources: iMatter SG, Education Galaxy, Tambuwal Maths Class, Lim Yu Su, Nithin Academy, SAM n Philz Club and Singapore Math Guru.
 
-## Checks
-- Automated tests now assert 41 available topic/pathway mappings and lookup coverage for all 85 curriculum topic/pathway combinations, including multiple links on combined topics. Not run locally.
-- MEDHORA lint, typecheck, Vitest and production build: not run because the GitHub connector does not provide a local Node workspace and the container could not reach GitHub to clone the repository.
-- CI gate: pending GitHub Actions.
-- No packages changed.
-- No database, migrations, production data, deployment or live service touched.
-- No merge performed. The PR branch remains two commits behind main; per repository rules, main was not merged into the task branch.
+## Important content note
+The catalogue is complete in terms of topic coverage, but the videos are from third-party educators and vary in length, animation style and teaching approach. Not every link is as short or song-based as NUMBEROCK. MEDHORA's original AI-generated animated explanations remain a separate future feature; these links are the current starter library, not AI-generated MEDHORA videos.
+
+## Checks and release status
+- Automated tests are written to assert all 85 topic/pathway combinations are available and all 95 lesson URLs are valid YouTube watch URLs. Tests have not been run locally.
+- MEDHORA lint, typecheck, Vitest and production build have not been run because the connected GitHub workspace provides repository editing but no local Node runtime; the container could not clone the repository because network DNS was unavailable.
+- No successful GitHub Actions run is visible for the latest head commit.
+- No dependencies changed.
+- No database, migrations, production data, live service or deployment touched.
+- No merge performed. The draft PR branch remains two commits behind main and has a non-mergeable status; repository instructions say not to merge main into this task branch automatically.
