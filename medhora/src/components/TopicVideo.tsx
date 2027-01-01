@@ -24,6 +24,12 @@ const topicVideos: Record<string, TopicVideoDetails> = {
     provider: 'Singapore Spontaneous Math',
     url: 'https://www.youtube.com/watch?v=dw60qbCbc7U',
   },
+  '1|common|Money': {
+    title: 'Primary 1: Money',
+    description: 'Learn to recognise Singapore currency, count coins and notes, and work with simple money amounts.',
+    provider: 'Singapore Spontaneous Math',
+    url: 'https://www.youtube.com/watch?v=FDavAug1mZA',
+  },
   '1|common|Addition and Subtraction': {
     title: 'Primary 1 Maths: Number Bonds Made Easy',
     description: 'Learn how number bonds show parts and wholes, and how they help with addition and subtraction.',
@@ -35,6 +41,12 @@ const topicVideos: Record<string, TopicVideoDetails> = {
     description: 'A short animated introduction to fractions and parts of a whole.',
     provider: 'NUMBEROCK',
     url: 'https://www.youtube.com/watch?v=lTce7f6KGE0',
+  },
+  '2|common|Money': {
+    title: 'Primary 2: Money',
+    description: 'Practise counting dollars and cents, converting amounts and comparing money values.',
+    provider: 'Singapore Spontaneous Math',
+    url: 'https://www.youtube.com/watch?v=geLtuQFeYU4',
   },
   '2|common|Time': {
     title: 'Primary 2: Time',
