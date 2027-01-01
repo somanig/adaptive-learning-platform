@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { onAuthStateChanged, type Auth, type User } from 'firebase/auth';
 import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
 import StudentAppShell from '../components/StudentAppShell';
@@ -10,6 +10,13 @@ import type { QuestionDiagram } from '../../shared/questionDiagram';
 import { medhoraRequest, type StudentProgress, type StudentSummary } from '../lib/api';
 import { fetchConsentStatus, type ConsentStatus } from '../lib/guardianApi';
 import { practiceMethods, presentPracticeQuestion, type PracticeMethod } from '../lib/practiceMethods';
+import {
+  MAX_ANSWER_DRAFT,
+  clearPracticePlace,
+  readPracticePlace,
+  savePracticePlace,
+  type PracticePlace,
+} from '../lib/practiceResume';
 import '../styles/practice-options.css';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? '';
@@ -112,6 +119,9 @@ export default function PracticePage() {
   const [progress, setProgress] = useState<StudentProgress | null>(null);
   const [progressLoading, setProgressLoading] = useState<boolean>(false);
   const [curriculumRows, setCurriculumRows] = useState<CurriculumRow[]>([]);
+  const [place, setPlace] = useState<PracticePlace | null>(null);
+  const [pauseNote, setPauseNote] = useState<string>('');
+  const placeLoaded = useRef(false);
 
   const topicRows = useMemo(() => {
     if (!profile) return [];
@@ -284,6 +294,60 @@ export default function PracticePage() {
     setError('');
   }
 
+  function resumeLesson() {
+    if (!place) return;
+    const saved = practiceMethods.find((option) => option.id === place.method);
+    if (!saved) {
+      setPlace(null);
+      return;
+    }
+    setPauseNote('');
+    setCurriculumId(place.topic);
+    setActiveCurriculumId(place.curriculumId);
+    setCurriculumTitle(place.topic);
+    setMode(saved);
+    setQuestion(place.question);
+    setAttemptId(place.attemptId);
+    setQuestionNumber(place.questionNumber);
+    setGuidedStepIndex(place.guidedStep);
+    setAnswer(place.answerDraft);
+    setResult(null);
+    setError('');
+    setSessionCorrect(0);
+    setSessionWrong(0);
+    setSessionDone(false);
+    setPlace(null);
+  }
+
+  async function pauseLesson() {
+    if (!user || !mode || !attemptId) return;
+    try {
+      const saved = await savePracticePlace(user, {
+        attemptId,
+        method: mode.id,
+        questionNumber,
+        guidedStep: guidedStepIndex,
+        answerDraft: answer.slice(0, MAX_ANSWER_DRAFT),
+      });
+      if (!saved) {
+        setPauseNote('We could not save your place yet. You can keep going here.');
+        return;
+      }
+      const stored = await readPracticePlace(user).catch(() => null);
+      clearSession();
+      setPlace(stored);
+      setPauseNote('Lesson paused. Your place is saved for later.');
+    } catch {
+      setPauseNote('We could not save your place yet. You can keep going here.');
+    }
+  }
+
+  function discardPlace() {
+    if (user) void clearPracticePlace(user).catch(() => {});
+    setPlace(null);
+    setPauseNote('');
+  }
+
   useEffect(() => {
     if (!profile) return;
     setCurriculumId(requestedTopic);
@@ -295,6 +359,41 @@ export default function PracticePage() {
       setCurriculumId(topicRows[0]!.topic);
     }
   }, [topicRows, curriculumId]);
+  // The pause and resume place is read once per visit, so a reload keeps the
+  // task the child had open, the hints shown and the answer they had typed.
+  useEffect(() => {
+    if (!user || !profile || placeLoaded.current) return;
+    placeLoaded.current = true;
+    let active = true;
+    readPracticePlace(user)
+      .then((saved) => { if (active && saved) setPlace(saved); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, [user, profile]);
+
+  // Save the place while a question is open. The timer restarts on each change,
+  // so typing does not send a request per keystroke.
+  useEffect(() => {
+    if (!user || !mode || !attemptId || result || sessionDone) return;
+    const timer = window.setTimeout(() => {
+      savePracticePlace(user, {
+        attemptId,
+        method: mode.id,
+        questionNumber,
+        guidedStep: guidedStepIndex,
+        answerDraft: answer.slice(0, MAX_ANSWER_DRAFT),
+      }).catch(() => {});
+    }, 700);
+    return () => window.clearTimeout(timer);
+  }, [user, mode, attemptId, questionNumber, guidedStepIndex, answer, result, sessionDone]);
+
+  // A finished lesson leaves nothing to resume.
+  useEffect(() => {
+    if (!user || !sessionDone) return;
+    void clearPracticePlace(user).catch(() => {});
+    setPlace(null);
+  }, [user, sessionDone]);
+
 
   const fetchQuestion = useCallback(async (topic: string, nextNumber: number, methodId: PracticeMode['id']) => {
     if (!user || !profile) return;
@@ -584,6 +683,25 @@ export default function PracticePage() {
         <TopicVideo level={profile.primaryLevel} pathway={profile.mathsPathway} topic={curriculumId} />
         {error && <p className="mh-error" role="alert">{error}</p>}
 
+        {pauseNote && <p className="practice-pause-note" role="status">{pauseNote}</p>}
+
+        {!mode && !sessionDone && place && (
+          <div className="practice-resume-card">
+            <h2 className="practice-resume-title">Pick up where you left off</h2>
+            <p className="practice-resume-place">
+              {place.topic} · Question {place.questionNumber}
+            </p>
+            {place.guidedStep > 0 && <p>Your hint steps are saved.</p>}
+            {place.answerDraft && (
+              <p className="practice-resume-draft">Your answer so far: <strong>{place.answerDraft}</strong></p>
+            )}
+            <div className="practice-resume-actions">
+              <button className="mh-button-primary" type="button" onClick={resumeLesson}>Continue lesson</button>
+              <button className="mh-outline-button" type="button" onClick={discardPlace}>Start something else</button>
+            </div>
+          </div>
+        )}
+
         {!mode && (
           <div className="practice-options">
             <h2 className="practice-options-title">Choose how to practise</h2>
@@ -720,6 +838,15 @@ export default function PracticePage() {
             )}
 
             <div className="mh-practice-actions">
+              {!result && (
+                <button
+                  className="mh-outline-button"
+                  onClick={() => { void pauseLesson(); }}
+                  disabled={loading || !attemptId}
+                >
+                  Pause lesson
+                </button>
+              )}
               <button className="mh-outline-button" onClick={clearSession}>Choose another option</button>
             </div>
           </div>

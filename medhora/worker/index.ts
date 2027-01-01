@@ -16,6 +16,7 @@ import {
 import { computePoints, computeDailyStreak } from './pointsStreak';
 import { getStudentProgress } from './progress';
 import { getStudentNextSteps } from './nextSteps';
+import { handlePracticeResumeRoute } from './resume';
 import { generateQuestion, checkAnswer } from '../shared/questionGenerator';
 import { readQuestionDiagram } from '../shared/questionDiagram';
 import type { Question, CurriculumRow } from '../shared/questionGenerator';
@@ -936,6 +937,22 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           }
 
           return jsonResponse({ error: 'Not found.' }, 404);
+        } finally {
+          db.close();
+        }
+      }
+
+      const isPracticeResume = url.pathname === '/api/me/practice-resume' &&
+        (request.method === 'GET' || request.method === 'PUT' || request.method === 'POST' || request.method === 'DELETE');
+      if (isPracticeResume) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          const res = await handlePracticeResumeRoute(db, uid, request);
+          if (res) return res;
         } finally {
           db.close();
         }

@@ -302,3 +302,35 @@ The page reads `GET /api/me/next-steps` from the MEDHORA Worker in `medhora/work
 
 The reply holds `steps[]` with `kind` (`try-again`, `keep-going` or `new-topic`),
 `topic`, `sentence`, `correct` and `total`. No new table or migration is needed.
+
+## Pause and resume a lesson
+
+A child can pause a practice lesson at any moment with **Pause lesson**, close the
+tab, and come back later to the same task. The page reads the saved place when it
+opens and shows a **Pick up where you left off** card with the topic, the question
+number, whether hint steps are saved and the answer the child had typed. **Continue
+lesson** opens that same task again, at the same hint step, with the draft in the
+answer box. **Start something else** throws the place away.
+
+The place is saved by the MEDHORA Worker in `medhora/worker/resume.ts`:
+
+| Call | What it does |
+|---|---|
+| `GET /api/me/practice-resume` | Returns `{ place }`, with the topic title and the stored question, or `{ place: null }` |
+| `PUT /api/me/practice-resume` | Saves `{ attemptId, method, questionNumber, guidedStep, answerDraft }` for the signed-in child |
+| `DELETE /api/me/practice-resume` | Clears the place when the lesson finishes or the child starts something else |
+
+| Rule | How it is met |
+|---|---|
+| Same task | The saved attempt id points at the server-stored question in `practice_questions`, so a resume shows exactly the question the child left, not a new one |
+| Same hint place | `guidedStep` counts the hint steps the child had revealed; a resume shows those steps again and leaves the next one to reveal |
+| Same answer draft | The typed answer is kept, up to 200 characters, and is trimmed before it is saved |
+| Own work only | The learner id comes from the verified token, and a place is only accepted for an attempt that is open on that account, so another child's task id returns 404 |
+| Closed tasks | A place whose task was answered or deleted is dropped on read, so the child is never offered a finished question |
+| Fail closed | 503 without sign-in configuration, 401 without a token, 403 without a student profile or active guardian consent, 400 for an unusable place |
+| No noise | The page saves at most one place every 700 ms while the child types, rather than one per keystroke |
+| Honest fallback | If the place cannot be saved the page says so and the lesson carries on |
+
+Saving needs the add-only migration `medhora/migrations/0015_practice_resume.sql`,
+one row per child. Until it runs the lesson still works: the read returns no place
+and the write reports `saved: false`, which the page turns into a plain note.
