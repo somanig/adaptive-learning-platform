@@ -107,9 +107,6 @@ export async function updateAccount(db: AccountDb, params: UpdateAccountParams):
     : target.enabled;
   const roleValue = hasRole ? String(params.role) : target.role;
 
-  if (params.targetUid === params.actorUid && hasRole) {
-    return { ok: false, status: 403, error: 'You cannot change your own role.' };
-  }
   if (params.targetUid === params.actorUid && hasEnabled && enabledValue === 0) {
     return { ok: false, status: 403, error: 'You cannot disable your own account.' };
   }
