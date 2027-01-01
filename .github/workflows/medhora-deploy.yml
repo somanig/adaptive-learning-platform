@@ -93,7 +93,9 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Install root backup-guard dependencies
-        run: npm install --no-audit --no-fund
+        # The root project has a documented optional-peer conflict between Vite 8 and esbuild 0.25.
+        # Use the repo's documented fallback; MEDHORA dependencies were installed separately above.
+        run: npm install --no-audit --no-fund --legacy-peer-deps
 
       - name: Check Turso restore point
         run: npx tsx scripts/backupGuard.ts
