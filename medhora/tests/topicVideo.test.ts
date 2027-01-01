@@ -240,8 +240,8 @@ describe('topic video catalogue', () => {
       url: 'https://www.youtube.com/watch?v=MloZcl1JJEI',
     });
     expect(getTopicVideo(5, 'standard', 'Four Operations')).toMatchObject({
-      provider: 'Practicle Math',
-      url: 'https://www.youtube.com/watch?v=1ApORnBAPXQ',
+      provider: 'YouTube',
+      url: 'https://www.youtube.com/watch?v=ZzeDWFhYv3E',
     });
     expect(getTopicVideo(5, 'standard', 'Angles')).toMatchObject({
       provider: 'Singapore Spontaneous Math',
