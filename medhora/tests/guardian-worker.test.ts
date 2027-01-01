@@ -171,6 +171,11 @@ describe('guardian worker routes', () => {
             VALUES ('link-child-1', 'guardian-1', 'child-1', 'active')`,
       args: [],
     });
+    await db.execute({
+      sql: `INSERT INTO consents (id, learner_id, guardian_user_id, scope, version)
+            VALUES ('practice-consent-1', 'child-1', 'guardian-1', 'practice', 'v1')`,
+      args: [],
+    });
     const response = await worker.fetch(
       new Request('http://localhost/api/guardian/children/child-1/summary', {
         headers: { Authorization: 'Bearer guardian-token' },
