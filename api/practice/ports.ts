@@ -1,5 +1,6 @@
 import type { EvaluatorSpec } from './evaluatorTypes';
 import type { MathEvaluationOutcome } from './mathEvaluator';
+import type { PracticeMethod } from '../content/types/domain';
 
 export type SessionKind = 'practice' | 'check' | 'diagnostic';
 
@@ -12,7 +13,7 @@ export interface PracticeAttempt {
   id: string; sessionId: string; learnerId: string;
   itemId: string | null; generatedItemId: string | null;
   response: string; correct: boolean; outcome: AttemptOutcome;
-  timeMs: number; hintsUsed: number; misconceptionCode: string | null; at: string;
+  timeMs: number; hintsUsed: number; misconceptionCode: string | null; practiceMethod?: PracticeMethod; at: string;
 }
 export interface MisconceptionEvent {
   id: string; learnerId: string; objectiveId: string; code: string; attemptId: string; at: string;
