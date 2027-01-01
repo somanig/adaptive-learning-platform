@@ -338,7 +338,7 @@ async function handleChildLearningSummary(
           AND date(p.created_at) >= date('now', '-29 days')
         GROUP BY COALESCE(c.topic, p.curriculum_id)
         ORDER BY last_attempt_at DESC, topic
-        LIMIT 12`,
+        LIMIT 50`,
       args: [learnerId],
     }),
     db.execute({
