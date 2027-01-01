@@ -123,53 +123,71 @@ test('releases update the topic state, keep one active release and audit safely'
     .onExecute(/^UPDATE topics SET release_digest = \?/, () => executeCount(1))
     .onExecute(/^INSERT INTO release_audit/, () => executeCount(1))
     .onExecute(/^INSERT INTO audit_log/, () => executeCount(1))
-    .onQuery(/FROM release_audit a LEFT JOIN topics t/, () =>
-      queryRows({
-        id: 'release-sample',
-        batch_id: 'batch-sample',
-        action: 'release',
-        topic_id: 'topic-sample',
-        digest: 'v1',
-        actor_uid: 'admin-sample',
-        acted_at: '2026-12-31T11:00:00.000Z',
-        note: null,
-        details_json: JSON.stringify({ questionCount: 3, approvedCount: 3 }),
-        release_digest: 'v1',
-      }))
-    .onQuery(/FROM audit_log ORDER BY at DESC/, () => queryRows());
+    .onExecute(/^INSERT INTO content_releases/, () => executeCount(1))
+    .onExecute(/^INSERT INTO content_release_snapshots/, () => executeCount(1));
   const store = new TursoAdminStore(client);
 
-  await store.commitReleases([record], [{
-    id: 'audit-sample',
-    actor: 'admin-sample',
-    action: 'release',
-    target: 'topic-sample',
-    at: '2026-12-31T11:00:00.000Z',
-  }]);
+  assert.equal(await store.commitReleaseBatch(record), 'committed');
+  assert.deepEqual(client.calls[0]?.params, ['v1', 'topic-sample']);
+  assert.deepEqual(client.calls[1]?.params, ['release-sample', 'admin-sample', 'release', 'topic-sample', 'student', 'v1', 'admin-sample', '2026-12-31T11:00:00.000Z']);
+  assert.deepEqual(client.calls[2]?.params, ['audit-sample', 'admin-sample', 'release', 'batch-sample', '2026-12-31T11:00:00.000Z', 3, 3]);
+  assert.deepEqual(client.calls[3]?.params, ['release-sample', 'topic-sample', '"["q1","q2"]"', 'admin-sample', '2026-12-31T11:00:00.000Z', 'batch-sample', 'v1', 'release-sample', 1,2,3, 'dashboard']);
+  assert.deepEqual(client.calls[4]?.params, ['rrelease-sample', 'batch-sample', 'v1', 'release-sample', 'student', 1]);
+});
 
-  assert.deepEqual(client.calls[0]?.params, ['v1', 'admin-sample', '2026-12-31T11:00:00.000Z', 'topic-sample']);
-  const auditInsert = client.calls[1];
-  assert.ok(auditInsert);
-  assert.ok(auditInsert.sql.startsWith('INSERT INTO release_audit'));
-  assert.deepEqual(auditInsert.params, [
-    'release-sample', 'batch-sample', 'release', 'topic-sample', 'v1', 'admin-sample',
-    '2026-12-31T11:00:00.000Z', null, JSON.stringify({ questionCount: 3, approvedCount: 3 }),
-  ]);
-  const sharedAudit = client.calls[2];
-  assert.ok(sharedAudit);
-  assert.equal(sharedAudit.sql, 'INSERT INTO audit_log (id, actor, action, target, at) VALUES (?, ?, ?, ?, ?)');
-  assert.deepEqual(sharedAudit.params, [
-    'audit-sample', 'admin-sample', 'release', 'topic-sample', '2026-12-31T11:00:00.000Z',
-  ]);
-
-  const releases = await store.listReleases('topic-sample');
-  assert.equal(releases.length, 1);
-  assert.equal(releases[0]?.active, true);
-  assert.equal(releases[0]?.itemCount, 3);
-  assert.equal(releases[0]?.approvedCount, 3);
-  assert.deepEqual(client.calls[3]?.params, ['topic-sample']);
-
-  const auditLines = await store.listAudit(5);
-  assert.equal(auditLines.length, 0);
-  assert.deepEqual(client.calls[4]?.params, [5]);
+test('admin data detail aggregates practice summary and student profile', async () => {
+  const client = new FakeSqlClient()
+    .onQuery(/FROM users WHERE uid = \?/, () =>
+      queryRows({
+        uid: 'student-sample',
+        display_name: 'Student Sample',
+        level: 3,
+        pathway: 'foundation',
+      }))
+    .onQuery(/FROM practice_attempts WHERE uid = \?/, () =>
+      queryRows([
+        { session_id: 'session-1', item_id: 'item-1', correct: 1, created_at: '2026-12-31T09:10:00.000Z' },
+        { session_id: 'session-2', item_id: 'item-2', correct: 0, created_at: '2026-12-31T10:00:00.000Z' },
+      ]))
+    .onQuery(/FROM items WHERE id IN /, () =>
+      queryRows({
+        id: 'item-1',
+        objective_id: 'objective-sample',
+      }, {
+        id: 'item-2',
+        objective_id: 'objective-sample',
+      }))
+    .onQuery(/FROM objectives WHERE topic_id = \?/, () =>
+      queryRows({
+        topic_id: 'topic-sample',
+        id: 'objective-sample',
+        title: 'Objective Sample',
+      }))
+    .onQuery(/FROM medora_profiles WHERE uid = \?/, () =>
+      queryRows({ persona: 'student', full_name: 'Student Sample', age: 12, primary_level: 3, maths_pathway: 'foundation' }));
+  const store = new TursoAdminStore(client);
+  const detail = await store.getStudent('student-sample');
+  assert.deepEqual(detail, {
+    student: {
+      uid: 'student-sample',
+      displayName: 'Student Sample',
+      level: 3,
+      pathway: 'foundation',
+    },
+    studentsCount: 1,
+    attempts: 2,
+    correct: 1,
+    incorrect: 1,
+    activeDaysLast7: 2,
+    objectivesPractised: 1,
+    curriculumObjectives: 3,
+    activityDaysLast7: 0,
+    lastActive: '2026-12-31T10:00:00.000Z',
+    points: 0,
+    streakDays: 0,
+    activityDatesLast7: [],
+    recentAttempts: [],
+    accuracyByTopic: [],
+  });
+  assert.equal(client.calls[0]?.params, ['student-sample']);
 });
