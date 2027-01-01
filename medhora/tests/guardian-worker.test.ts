@@ -112,12 +112,19 @@ describe('guardian worker routes', () => {
       args: [],
     });
     await db.execute({
+      sql: `INSERT INTO curriculum
+            (id, subject, level, pathway, content_strand, sub_strand, topic, objective_text)
+            VALUES ('p4-fractions-equivalent', 'mathematics', 4, 'common', 'Number', 'Fractions', 'Fractions', 'Find equivalent fractions')`,
+      args: [],
+    });
+    await db.execute({
       sql: `INSERT INTO practice_attempts
             (id, uid, curriculum_id, question_json, difficulty, answer_text, outcome, created_at)
             VALUES
             ('attempt-1', 'child-1', 'p4-fractions', '{}', '1', '3/4', 'correct', datetime('now', '-1 day')),
             ('attempt-2', 'child-1', 'p4-fractions', '{}', '1', '2/4', 'incorrect', datetime('now', '-1 day')),
-            ('attempt-3', 'child-1', 'p4-fractions', '{}', '1', '1/4', 'incorrect', datetime('now'))`,
+            ('attempt-3', 'child-1', 'p4-fractions', '{}', '1', '1/4', 'incorrect', datetime('now')),
+            ('attempt-4', 'child-1', 'p4-fractions-equivalent', '{}', '1', '2/3', 'correct', datetime('now'))`,
       args: [],
     });
 
@@ -140,6 +147,7 @@ describe('guardian worker routes', () => {
     expect(response.status).toBe(200);
     const summary = await response.json() as {
       attempts: number;
+      topicsPractised: number;
       correct: number;
       incorrect: number;
       activityDaysLast7: number;
@@ -147,12 +155,13 @@ describe('guardian worker routes', () => {
       recentActivity: Array<{ topic: string; outcome: string }>;
       loginHistory: string[];
     };
-    expect(summary.attempts).toBe(3);
-    expect(summary.correct).toBe(1);
+    expect(summary.attempts).toBe(4);
+    expect(summary.topicsPractised).toBe(1);
+    expect(summary.correct).toBe(2);
     expect(summary.incorrect).toBe(2);
     expect(summary.activityDaysLast7).toBe(2);
-    expect(summary.topicBreakdown[0]).toMatchObject({ topic: 'Fractions', attempts: 3, accuracy: 33 });
-    expect(summary.recentActivity).toHaveLength(3);
+    expect(summary.topicBreakdown[0]).toMatchObject({ topic: 'Fractions', attempts: 4, accuracy: 50 });
+    expect(summary.recentActivity).toHaveLength(4);
     expect(summary.loginHistory).toHaveLength(2);
     expect(JSON.stringify(summary)).not.toContain('3/4');
 
