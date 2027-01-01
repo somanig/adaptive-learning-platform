@@ -243,7 +243,7 @@ async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
     await db.execute({
       sql: `INSERT INTO practice_questions (attempt_id, uid, curriculum_id, question_json)
             VALUES (?, ?, ?, ?)`,
-      args: [attemptId, uid, curriculumRow.id, JSON.stringify(question)],
+      args: [attemptId, uid, String(curriculumRow.id), JSON.stringify(question)],
     });
     return jsonResponse({
       attemptId,
