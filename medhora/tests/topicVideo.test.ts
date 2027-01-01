@@ -203,6 +203,10 @@ describe('topic video catalogue', () => {
   });
 
   it('returns the matching P5 Standard number, operations, rate, angles, geometry and volume lessons', () => {
+    expect(getTopicVideo(5, 'standard', 'Fraction and Division')).toMatchObject({
+      provider: 'Tambuwal Maths Class',
+      url: 'https://www.youtube.com/watch?v=KMKkRL0pq3c',
+    });
     expect(getTopicVideo(5, 'standard', 'Numbers up to 10 million')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=jpl12gpy9A0',
@@ -299,6 +303,10 @@ describe('topic video catalogue', () => {
   });
 
   it('provides exact P5 Foundation fraction lessons and P6 Foundation lessons', () => {
+    expect(getTopicVideo(5, 'foundation', 'Four Operations')).toMatchObject({
+      provider: 'Lim Yu Su',
+      url: 'https://www.youtube.com/watch?v=UjZisNqPYo4',
+    });
     expect(getTopicVideo(5, 'foundation', 'Rate')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=R-u5Kzof3hM',
@@ -334,6 +342,14 @@ describe('topic video catalogue', () => {
     expect(getTopicVideo(5, 'foundation', 'Mixed Numbers and Improper Fractions')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=Z4wC3q2c5Kk',
+    });
+    expect(getTopicVideo(6, 'foundation', 'Four Operations')).toMatchObject({
+      provider: 'Practicle Math',
+      url: 'https://www.youtube.com/watch?v=1ApORnBAPXQ',
+    });
+    expect(getTopicVideo(6, 'foundation', 'Multiplication and Division')).toMatchObject({
+      provider: 'Singapore Math Guru',
+      url: 'https://www.youtube.com/watch?v=gYifKEbRStc',
     });
     const p6FoundationPercentage = getTopicVideoState(6, 'foundation', 'Percentage');
     expect(p6FoundationPercentage.status).toBe('available');
@@ -398,6 +414,6 @@ describe('topic video catalogue', () => {
       }
     }
     expect(topicCount).toBe(85);
-    expect(availableCount).toBe(74);
+    expect(availableCount).toBe(78);
   });
 });
