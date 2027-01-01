@@ -63,7 +63,6 @@ type ProfileForm = {
   age: string;
   primaryLevel: number;
   mathsPathway: 'standard' | 'foundation';
-  practiseAsStudent: boolean;
 };
 
 const rows = curriculum as CurriculumRow[];
@@ -80,7 +79,7 @@ function nextStepAdvice(mode: PracticeMode, correct: number, wrong: number): str
 
 const blankForm: ProfileForm = {
   persona: 'student', fullName: '', age: '', primaryLevel: 1,
-  mathsPathway: 'standard', practiseAsStudent: true,
+  mathsPathway: 'standard',
 };
 
 export default function PracticePage() {
@@ -176,7 +175,6 @@ export default function PracticePage() {
             age: String(saved.age),
             primaryLevel: saved.primaryLevel,
             mathsPathway: saved.mathsPathway ?? 'standard',
-            practiseAsStudent: saved.practiseAsStudent,
           });
         } else {
           setProfileForm({ ...blankForm, fullName: user.displayName ?? '' });
@@ -217,7 +215,7 @@ export default function PracticePage() {
   }, [refreshConsentStatus]);
 
   useEffect(() => {
-    if (!user || !profile || (profile.persona !== 'student' && !profile.practiseAsStudent)) {
+    if (!user || !profile || profile.persona !== 'student') {
       setSummary(null);
       setSummaryError('');
       setSummaryLoading(false);
@@ -355,7 +353,7 @@ export default function PracticePage() {
           age: Number(profileForm.age),
           primaryLevel: profileForm.primaryLevel,
           mathsPathway: profileForm.primaryLevel >= 5 ? profileForm.mathsPathway : null,
-          practiseAsStudent: profileForm.persona === 'student' || profileForm.practiseAsStudent,
+          practiseAsStudent: profileForm.persona === 'student',
         }),
       });
       const data = await response.json();
@@ -451,7 +449,7 @@ export default function PracticePage() {
             <label> I am a
               <select value={profileForm.persona} onChange={(event) => {
                 const persona = event.target.value as Persona;
-                setProfileForm((current) => ({ ...current, persona, practiseAsStudent: persona === 'student' }));
+                setProfileForm((current) => ({ ...current, persona }));
               }}>
                 <option value="student">Student</option>
                 <option value="parent">Parent</option>
@@ -477,12 +475,6 @@ export default function PracticePage() {
                 </select>
               </label>
             )}
-            {profileForm.persona !== 'student' && (
-              <label className="profile-practise-choice">
-                <input type="checkbox" checked={profileForm.practiseAsStudent} onChange={(event) => setProfileForm((current) => ({ ...current, practiseAsStudent: event.target.checked }))} />
-                I also want to practise maths as a student
-              </label>
-            )}
             {error && <p className="practice-error" role="alert">{error}</p>}
             <button type="submit" disabled={loading}>{loading ? 'Saving…' : 'Save and continue'}</button>
             {profile && <button type="button" className="profile-cancel" onClick={() => setEditingProfile(false)}>Cancel</button>}
@@ -492,10 +484,11 @@ export default function PracticePage() {
     );
   }
 
-  if (profile.persona !== 'student' && !profile.practiseAsStudent) {
-    if (profile.persona === 'parent') {
-      return <GuardianDashboard user={user} onSignOut={handleSignOut} />;
-    }
+  if (profile.persona === 'parent') {
+    return <GuardianDashboard user={user} onSignOut={handleSignOut} />;
+  }
+
+  if (profile.persona === 'teacher') {
     return (
       <main className="practice-page">
         <div className="practice-account">
@@ -505,12 +498,8 @@ export default function PracticePage() {
         </div>
         <section className="practice-auth-card">
           <p className="eyebrow">Teacher space</p>
-          <h1>Your {profile.persona} view is coming soon</h1>
-          <p>We are preparing this part of MEDHORA. You can update your profile or choose to practise maths as a student.</p>
-          <button onClick={() => {
-            setProfileForm((current) => ({ ...current, practiseAsStudent: true }));
-            setEditingProfile(true);
-          }}>Practise as a student</button>
+          <h1>Your teacher workspace is coming soon</h1>
+          <p>We are preparing the teacher workspace. You can update your profile or sign out here.</p>
         </section>
       </main>
     );
