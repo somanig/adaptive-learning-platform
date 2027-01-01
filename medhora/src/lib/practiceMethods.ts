@@ -126,6 +126,7 @@ function alternativeStrategy(question: PracticeQuestion): string {
   if (match) return 'Draw equal-sized fraction parts or use a common denominator, then add the matching parts.';
   if (/perimeter/i.test(text)) return 'Trace the outside boundary and add every side length. Check that each side is counted once.';
   if (/area/i.test(text)) return 'Count square units in rows and columns, or split the shape into smaller rectangles and combine their areas.';
+  if (/average speed|\bkm in \d+ hours/i.test(text)) return 'Use a distance-time table and check the result by multiplying speed by time to recover the distance.';
   if (/average/i.test(text)) return 'Balance the values around a central amount: the mean is the equal share each value would receive.';
   if (/ratio/i.test(text)) return 'Use a bar model: draw one equal unit for each ratio part, then scale the units to match the total.';
   if (/average speed|\bkm in \d+ hours/i.test(text)) return 'Use a distance-time table and check the result by multiplying speed by time to recover the distance.';
