@@ -58,6 +58,6 @@ describe('topic video catalogue', () => {
         }
       }
     }
-    expect(topicCount).toBe(81);
+    expect(topicCount).toBe(85);
   });
 });
