@@ -16,17 +16,17 @@ vi.mock('../src/lib/api', () => ({ medhoraRequest: vi.fn() }));
 const reviewer = { email: 'synthetic-reviewer' } as User;
 const topics = [{
   id: 'topic-a', title: 'Synthetic Topic', pathway: 'P6 Standard', questionCount: 1, released: false,
-  gate: { topicId: 'topic-a', canRelease: false, reasons: ['Question "q-1" has no sign-off.'], questionCount: 1, approvedCount: 0, released: false },
+  gate: { topicId: 'topic-a', canRelease: false, reasons: ['Question \"q-1\" has no sign-off.'], questionCount: 1, approvedCount: 0, released: false },
 }];
 const queue = {
   topic: { id: 'topic-a', title: 'Synthetic Topic', digest: 'v1', released: false },
-  gate: { topicId: 'topic-a', canRelease: false, reasons: ['Question "q-1" has no sign-off.'], questionCount: 1, approvedCount: 0, released: false },
+  gate: { topicId: 'topic-a', canRelease: false, reasons: ['Question \"q-1\" has no sign-off.'], questionCount: 1, approvedCount: 0, released: false },
   summary: { total: 1, approved: 0, rejected: 0, missing: 1 },
   questions: [{
     id: 'q-1', ordinal: 0, purpose: 'guided_practice', text: 'Synthetic prompt?', answer: '42',
     dimensions: ['curriculum', 'mathematics', 'hintSafety'],
     checks: [{ code: 'valid_answer', label: 'Answer is valid', passed: true, message: 'Passes.' }],
-    contentHash: 'synthetic-hash', reviewPass: 1, signoff: null,
+    contentHash: 'synthetic-hash', reviewPass: 1, signoff: null, flags: [], flagReasons: [],
   }],
 };
 const reviewPage = {

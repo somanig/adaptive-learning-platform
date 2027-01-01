@@ -14,7 +14,7 @@ type Check = { code: string; label: string; passed: boolean; message: string };
 type QueueQuestion = {
   id: string; ordinal: number; purpose: string; text: string; answer: string;
   dimensions: string[]; checks: Check[]; contentHash: string; reviewPass: number;
-  signoff: Signoff | null;
+  signoff: Signoff | null; flags: string[]; flagReasons: string[];
 };
 type Gate = {
   topicId: string; canRelease: boolean; reasons: string[]; questionCount: number;
@@ -194,7 +194,7 @@ export default function ReviewReleasePanel({ user, topicId, role }: {
       <h4>Checks that must pass</h4>
       <ul>{question.checks.map((check) => <li key={check.code}>{check.passed ? 'PASS' : 'FAIL'} · {check.label} — {check.message}</li>)}</ul>
       <p><strong>Current sign-off:</strong> {question.signoff
-        ? `${question.signoff.decision} by ${question.signoff.reviewer_uid} at ${question.signoff.created_at} · "${question.signoff.comment}"`
+        ? `${question.signoff.decision} by ${question.signoff.reviewer_uid} at ${question.signoff.created_at} · \"${question.signoff.comment}\"`
         : 'None for this content pass.'}</p>
       <label>Comment <textarea maxLength={500} value={comments[question.id] ?? ''} onChange={(event) => setComments({ ...comments, [question.id]: event.target.value })} /></label>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
