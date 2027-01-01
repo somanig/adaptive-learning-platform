@@ -18,6 +18,12 @@ type TopicVideoProps = {
 };
 
 const topicVideos: Record<string, TopicVideoDetails> = {
+  '1|common|Numbers up to 100': {
+    title: 'Primary 1: Numbers to 100',
+    description: 'Practise counting, place value, comparing numbers and number bonds up to 100.',
+    provider: 'Singapore Spontaneous Math',
+    url: 'https://www.youtube.com/watch?v=dw60qbCbc7U',
+  },
   '1|common|Addition and Subtraction': {
     title: 'Primary 1 Maths: Number Bonds Made Easy',
     description: 'Learn how number bonds show parts and wholes, and how they help with addition and subtraction.',
@@ -29,6 +35,12 @@ const topicVideos: Record<string, TopicVideoDetails> = {
     description: 'A short animated introduction to fractions and parts of a whole.',
     provider: 'NUMBEROCK',
     url: 'https://www.youtube.com/watch?v=lTce7f6KGE0',
+  },
+  '2|common|Time': {
+    title: 'Primary 2: Time',
+    description: 'Learn to tell time to the minute, measure duration and convert hours and minutes.',
+    provider: 'Singapore Spontaneous Math',
+    url: 'https://www.youtube.com/watch?v=i40MS4Vysiw',
   },
   '2|common|3D Shapes': {
     title: '3D Shapes Song For Kids',
@@ -54,6 +66,18 @@ const topicVideos: Record<string, TopicVideoDetails> = {
     provider: 'Practicle Math',
     url: 'https://www.youtube.com/watch?v=R-u5Kzof3hM',
   },
+  '5|standard|Volume of Cube and Cuboid': {
+    title: 'Primary 5: Volume of Cubes and Cuboids',
+    description: 'Understand how the volume formula for cubes and cuboids is built and applied.',
+    provider: 'Home Campus',
+    url: 'https://www.youtube.com/watch?v=kWkKGYWWGqQ',
+  },
+  '5|foundation|Volume of Cube and Cuboid': {
+    title: 'Primary 5: Volume of Cubes and Cuboids',
+    description: 'Understand how the volume formula for cubes and cuboids is built and applied.',
+    provider: 'Home Campus',
+    url: 'https://www.youtube.com/watch?v=kWkKGYWWGqQ',
+  },
   '5|standard|Area of Triangle': {
     title: 'Area of Triangle Question for Primary 5',
     description: 'A worked Primary 5 example applying the area of a triangle.',
@@ -61,10 +85,34 @@ const topicVideos: Record<string, TopicVideoDetails> = {
     url: 'https://www.youtube.com/watch?v=T68s40H-xig',
   },
   '6|standard|Algebra': {
-    title: 'PSLE Primary 6 Maths: Algebra Made Easy',
-    description: 'A Singapore Primary 6 introduction to algebraic expressions and equations.',
-    provider: 'Practicle Math',
-    url: 'https://www.youtube.com/watch?v=nrRW3yotQNk',
+    title: 'What Is Algebra and Algebraic Expressions?',
+    description: 'A short Primary 6 lesson introducing variables and writing algebraic expressions.',
+    provider: 'Home Campus',
+    url: 'https://www.youtube.com/watch?v=BzOICjzvvJk',
+  },
+  '6|standard|Percentage': {
+    title: 'Finding the Whole Given a Part and a Percentage',
+    description: 'A Primary 6 worked lesson on finding a whole when its part and percentage are known.',
+    provider: 'Home Campus',
+    url: 'https://www.youtube.com/watch?v=rO4Fv51qOX0',
+  },
+  '6|standard|Average of a Set of Data': {
+    title: 'What Is Average?',
+    description: 'A short visual lesson explaining what an average means and how to calculate it.',
+    provider: 'Home Campus',
+    url: 'https://www.youtube.com/watch?v=-UWN1jGeprk',
+  },
+  '6|foundation|Fraction and Division': {
+    title: 'How to Divide a Proper Fraction by a Whole Number',
+    description: 'A Primary 6 visual lesson on sharing a fraction equally and dividing fractions by whole numbers.',
+    provider: 'Home Campus',
+    url: 'https://www.youtube.com/watch?v=_gA_58BVrlk',
+  },
+  '6|foundation|Average of a Set of Data': {
+    title: 'What Is Average?',
+    description: 'A short visual lesson explaining what an average means and how to calculate it.',
+    provider: 'Home Campus',
+    url: 'https://www.youtube.com/watch?v=-UWN1jGeprk',
   },
   '6|standard|Ratio': {
     title: 'Ratios Song',
