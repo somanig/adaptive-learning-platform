@@ -58,10 +58,12 @@ describe('topic practice methods', () => {
     const fraction = presentPracticeQuestion({ ...algebraQuestion, text: 'What is 2/5 of 30?' }, 'visual', 'Fractions');
     const area = presentPracticeQuestion({ ...algebraQuestion, text: 'A rectangle has length 8 cm and width 3 cm. What is its area in cm²?' }, 'visual', 'Area and Perimeter');
     const ratio = presentPracticeQuestion({ ...algebraQuestion, text: 'Divide 24 in the ratio 1:2. What is the first part?' }, 'visual', 'Ratio');
+    const percentage = presentPracticeQuestion({ ...algebraQuestion, text: 'What is 25% of 80?' }, 'visual', 'Percentage');
     expect(multiplication.visualModel?.kind).toBe('equal-groups');
     expect(fraction.visualModel?.kind).toBe('fraction-parts');
     expect(area.visualModel?.kind).toBe('area-array');
     expect(ratio.visualModel?.kind).toBe('ratio-bars');
+    expect(percentage.visualModel?.kind).toBe('percentage-bar');
   });
 
   it('provides an actual alternate strategy for common operations', () => {
@@ -83,6 +85,11 @@ describe('topic practice methods', () => {
     const view = presentPracticeQuestion(question, 'real-world', 'Speed');
     expect(view.prompt).toBe(question.text);
     expect(view.methodTask).toMatch(/units/i);
+    const addition = presentPracticeQuestion({ ...algebraQuestion, text: 'What is 12 + 9?' }, 'real-world', 'Addition');
+    expect(addition.prompt).toMatch(/storybooks/i);
+    expect(addition.prompt).toMatch(/12/);
+    const division = presentPracticeQuestion({ ...algebraQuestion, text: 'What is 36 ÷ 4?' }, 'real-world', 'Division');
+    expect(division.prompt).toMatch(/shares 36 cards equally among 4 groups/i);
   });
 
 });
