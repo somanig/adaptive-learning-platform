@@ -1,0 +1,80 @@
+.mh-diagram {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid #eae4d8;
+  border-radius: 16px;
+  background: #fffcf6;
+}
+
+.mh-diagram-svg {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  overflow: visible;
+}
+
+.mh-diagram-row-label {
+  font-size: 9px;
+  font-weight: 600;
+  fill: #4b5b70;
+}
+
+.mh-diagram-bar {
+  stroke: #182230;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+.mh-diagram-bar.is-known {
+  fill: #bfe3fb;
+}
+
+.mh-diagram-bar.is-empty {
+  fill: #ffffff;
+}
+
+.mh-diagram-bar.is-unknown {
+  fill: #fff4d6;
+  stroke-dasharray: 4 3;
+}
+
+.mh-diagram-bar-label {
+  font-size: 10px;
+  font-weight: 700;
+  fill: #182230;
+  text-anchor: middle;
+}
+
+.mh-diagram-brace-label {
+  font-size: 10px;
+  font-weight: 700;
+  fill: #0b5582;
+  text-anchor: middle;
+}
+
+.mh-diagram-part {
+  stroke: #182230;
+  stroke-width: 0.8;
+}
+
+.mh-diagram-part.is-known {
+  fill: #bfe3fb;
+}
+
+.mh-diagram-part.is-empty {
+  fill: #ffffff;
+}
+
+.mh-diagram-shape {
+  fill: #bfe3fb;
+  stroke: #182230;
+  stroke-width: 0.8;
+}
+
+.mh-diagram-caption {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #4b5b70;
+}

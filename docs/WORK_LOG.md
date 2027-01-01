@@ -1,3 +1,26 @@
+## 2027-01-01 - OpenHands - TASK-055 bar models and pictures inside questions
+
+- What: a generated question can now carry an optional `diagram` field that is drawn from the numbers the question already uses, so the student sees a bar model or a simple picture inside the question, with no image files. Six generator templates attach one: addition (part-whole bar), subtraction (one part known), multiplication (equal groups), division (whole shared into groups), fraction addition (two bars of equal parts) and ratio (comparison bars). The Worker reads the stored diagram back as untrusted data and drops anything outside the drawing limits before it reaches the browser, and the student app draws the result as SVG with a screen-reader description.
+- Add-only: the diagram rides inside the existing `practice_questions.question_json`, so no migration was needed and no existing field changed. A question without a diagram behaves exactly as before.
+- Files: `medhora/shared/questionDiagram.ts` (new), `medhora/src/components/QuestionDiagram.tsx` (new), `medhora/src/styles/question-diagram.css` (new), `medhora/tests/question-diagram.test.ts` (new), `medhora/tests/practice-diagram.test.tsx` (new), `medhora/tests/practice-diagram-route.test.ts` (new), and small changes to `medhora/shared/questionGenerator.ts`, `medhora/worker/index.ts` and `medhora/src/pages/PracticePage.tsx`.
+- File table:
+
+| File | Change | Purpose | Lines now | Tests covering it |
+|---|---|---|---|---|
+| `medhora/shared/questionDiagram.ts` | added | diagram data types, builders from numbers, untrusted-data reader, screen-reader description | 289 | `medhora/tests/question-diagram.test.ts` |
+| `medhora/src/components/QuestionDiagram.tsx` | added | draws a diagram as SVG | 137 | `medhora/tests/practice-diagram.test.tsx` |
+| `medhora/src/styles/question-diagram.css` | added | diagram styles | 80 | none (visual only) |
+| `medhora/tests/question-diagram.test.ts` | added | builders, drawing limits, reader rejects bad data, generator round trip | 171 | this file |
+| `medhora/tests/practice-diagram.test.tsx` | added | the practice screen shows a bar model and still marks the answer | 146 | this file |
+| `medhora/tests/practice-diagram-route.test.ts` | added | the route serves a readable diagram and drops a broken one | 98 | this file |
+| `medhora/shared/questionGenerator.ts` | changed | optional `diagram` on `Question`; six templates attach one | 800 | `medhora/tests/question-diagram.test.ts`, `medhora/tests/generator.test.ts` |
+| `medhora/worker/index.ts` | changed | reads the diagram as untrusted data before serving it | 910 | `medhora/tests/practice-diagram-route.test.ts`, `medhora/tests/auth.test.ts` |
+| `medhora/src/pages/PracticePage.tsx` | changed | draws the diagram above the question text | 761 | `medhora/tests/practice-diagram.test.tsx`, `medhora/tests/practice.test.tsx` |
+
+- Checks: root `npm run lint` pass, `npm run question-bank:validate-drafts` pass, `npm run build` pass, `npm run test` 64 checks pass, `tests/*.test.ts` 174 pass. Medhora `npm run lint` pass (two existing TopicVideo warnings), `npm run typecheck` pass, `npm run test` 212 pass, `npm run build` pass.
+- Rule exceptions: F4, `medhora/shared/questionGenerator.ts` was already 789 lines and grew by 11 lines, because the diagrams belong with the numbers each template makes; `medhora/worker/index.ts` was already 907 lines and grew by 5 lines to validate the diagram at the boundary. No new package (D3 not used).
+- Branch: `agent/openhands/task-055-question-diagrams`. Not merged, not deployed.
+
 ## 2026-12-31 - Freebuff - TASK-011 merge rules and architecture doc
 
 - Added docs/ARCHITECTURE.md (MEDHORA Architecture Design v1.1) with Gopal-only change line. Added .github/pull_request_template.md. Updated AGENT_TASKS.md with TASK-011 and TASK-012 blocks, parallel tasks, architecture section per task, Freebuff merges by default, and safety rules S11-S15. Updated PROTOCOL.md and HANDOVER.md section 18. Made Turso the system of record in README.md, AGENT_STATE.md, HANDOVER.md. Marked PRODUCT_IMPROVEMENT_ROADMAP.md as superseded. Branch agent/freebuff/task-011-rules.

@@ -1,3 +1,6 @@
+import type { QuestionDiagram } from './questionDiagram';
+import { differenceBarModel, equalGroupsPicture, fractionSumBars, ratioBars, sharedIntoGroupsBarModel, sumBarModel } from './questionDiagram';
+
 export type QuestionFormat = 'numeric' | 'multiple_choice';
 
 export type Question = {
@@ -8,6 +11,8 @@ export type Question = {
   difficulty: 'easy' | 'medium' | 'hard';
   misconceptionTag: string;
   choices?: string[];
+  /** Drawn from the question's own numbers; null when the numbers do not suit a picture. */
+  diagram?: QuestionDiagram;
 };
 
 export type CurriculumRow = {
@@ -90,6 +95,7 @@ function wholeAddSub(row: CurriculumRow): Question | null {
       steps: [`Add the two numbers: ${a} + ${b}.`, `The answer is ${a + b}.`],
       difficulty: row.level <= 2 ? 'easy' : 'medium',
       misconceptionTag: 'place_value_addition',
+      diagram: sumBarModel(a, b) ?? undefined,
     });
   }
   const big = Math.max(a, b);
@@ -101,6 +107,7 @@ function wholeAddSub(row: CurriculumRow): Question | null {
     steps: [`Subtract the smaller number from the larger: ${big} - ${small}.`, `The answer is ${big - small}.`],
     difficulty: row.level <= 2 ? 'easy' : 'medium',
     misconceptionTag: 'subtraction_borrowing',
+    diagram: differenceBarModel(big, small) ?? undefined,
   });
 }
 
@@ -116,6 +123,7 @@ function wholeMulDiv(row: CurriculumRow): Question | null {
       steps: [`Multiply ${a} by ${b}.`, `The answer is ${a * b}.`],
       difficulty: 'easy',
       misconceptionTag: 'multiplication_table',
+      diagram: equalGroupsPicture(a, b) ?? undefined,
     });
   }
   const product = a * b;
@@ -126,6 +134,7 @@ function wholeMulDiv(row: CurriculumRow): Question | null {
     steps: [`Divide ${product} by ${a}.`, `${a} × ${b} = ${product}, so the answer is ${b}.`],
     difficulty: 'easy',
     misconceptionTag: 'division_inverse',
+    diagram: sharedIntoGroupsBarModel(a, product) ?? undefined,
   });
 }
 
@@ -161,6 +170,7 @@ function fractionsAddLike(row: CurriculumRow): Question | null {
     steps: [`Add the numerators: ${a} + ${b} = ${a + b}.`, `Keep the denominator ${d}.`, `Simplify if possible: ${n}/${dd}.`],
     difficulty: 'easy',
     misconceptionTag: 'fraction_add_denominator',
+    diagram: fractionSumBars(a, d, b) ?? undefined,
   });
 }
 
@@ -272,6 +282,7 @@ function ratioDivide(row: CurriculumRow): Question | null {
     steps: [`Total parts = ${a} + ${b} = ${a + b}.`, `One part = ${total} ÷ ${a + b} = ${unit}.`, `First part = ${a} × ${unit} = ${first}.`],
     difficulty: 'medium',
     misconceptionTag: 'ratio_parts',
+    diagram: ratioBars(a, b, total) ?? undefined,
   });
 }
 
