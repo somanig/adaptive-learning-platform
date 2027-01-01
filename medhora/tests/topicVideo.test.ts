@@ -22,10 +22,21 @@ const curriculumGroups: Array<{ rows: CurriculumRow[]; level: number; pathway: '
 ];
 
 describe('topic video catalogue', () => {
-  it('returns P1 numbers, money, shapes and multiple-operation lessons, plus P2 time', () => {
+  it('returns P1 numbers, money, length, time, picture graphs, shapes and operations lessons', () => {
     expect(getTopicVideo(1, null, 'Numbers up to 100')).toMatchObject({
       provider: 'Singapore Spontaneous Math',
       url: 'https://www.youtube.com/watch?v=dw60qbCbc7U',
+    });
+    expect(getTopicVideo(1, null, 'Length')).toMatchObject({
+      provider: 'Matholia',
+      url: 'https://www.youtube.com/watch?v=tuBLuIW1U70',
+    });
+    const p1Time = getTopicVideoState(1, null, 'Time');
+    expect(p1Time.status).toBe('available');
+    if (p1Time.status === 'available') expect(p1Time.videos).toHaveLength(2);
+    expect(getTopicVideo(1, null, 'Picture Graphs')).toMatchObject({
+      provider: 'Matholia',
+      url: 'https://www.youtube.com/watch?v=RQDmO1IcTdE',
     });
     expect(getTopicVideo(1, null, '2D Shapes')).toMatchObject({
       provider: 'NUMBEROCK',
@@ -150,7 +161,7 @@ describe('topic video catalogue', () => {
   it('returns the matching P4 factors, addition/subtraction, area/perimeter and angles lessons', () => {
     expect(getTopicVideo(4, null, 'Numbers up to 100 000')).toMatchObject({
       provider: 'Home Campus',
-      url: 'https://www.youtube.com/watch?v=Dpl9gzchhKI',
+      url: 'https://www.youtube.com/watch?v=kqz-8C8S-ZY',
     });
     expect(getTopicVideo(4, null, 'Fraction of a Set')).toMatchObject({
       provider: 'Home Campus',
@@ -423,6 +434,6 @@ describe('topic video catalogue', () => {
       }
     }
     expect(topicCount).toBe(85);
-    expect(availableCount).toBe(79);
+    expect(availableCount).toBe(82);
   });
 });
