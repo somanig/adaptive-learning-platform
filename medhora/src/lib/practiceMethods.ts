@@ -118,7 +118,7 @@ function incorrectClaim(question: PracticeQuestion): string | null {
   const formatted = decimalPlaces > 0
     ? wrong.toFixed(decimalPlaces)
     : String(Math.round(wrong));
-  const withGrouping = numericText.includes(',')
+  const withGrouping = match[2]!.includes(',')
     ? formatted.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
     : formatted;
 
