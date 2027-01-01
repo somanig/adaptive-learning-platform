@@ -110,6 +110,12 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     provider: 'Practicle Math',
     url: 'https://www.youtube.com/watch?v=WX3qOkMspjs',
   },
+  '3|common|Time': {
+    title: 'Telling Time to the Minute',
+    description: 'An animated lesson on reading time to the nearest minute and understanding AM and PM.',
+    provider: 'NUMBEROCK',
+    url: 'https://www.youtube.com/watch?v=zaOc-4TA4lk',
+  },
   '3|common|Angles': {
     title: 'Angles Song: Acute, Obtuse and Right Angles',
     description: 'An animated introduction to different types of angles and how to measure them.',
@@ -199,6 +205,12 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     description: 'A short Singapore Maths worked example showing how quantities are related in a rate problem.',
     provider: 'Practicle Math',
     url: 'https://www.youtube.com/watch?v=R-u5Kzof3hM',
+  },
+  '5|standard|Parallelogram, Rhombus and Trapezium': {
+    title: 'Primary 5: Parallelogram, Rhombus and Trapezium',
+    description: 'Learn the properties of these quadrilaterals and how to find unknown angles.',
+    provider: 'Singapore Spontaneous Math',
+    url: 'https://www.youtube.com/watch?v=KOlpcKR5OKU',
   },
   '5|standard|Triangle': {
     title: 'Primary 5: Different Types of Triangles',
@@ -291,6 +303,12 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     description: 'Understand how the volume formula for cubes and cuboids is built and applied.',
     provider: 'Home Campus',
     url: 'https://www.youtube.com/watch?v=kWkKGYWWGqQ',
+  },
+  '6|foundation|Pie Charts': {
+    title: 'Primary 6 PSLE: Graph and Pie Chart Question',
+    description: 'A worked Primary 6 example explaining how to read and analyse a pie chart.',
+    provider: 'Nithin Academy',
+    url: 'https://www.youtube.com/watch?v=oMXKo3-ieBI',
   },
   '6|foundation|Fraction and Division': {
     title: 'How to Divide a Proper Fraction by a Whole Number',
