@@ -57,26 +57,26 @@ export const practiceMethods: PracticeMethod[] = [
 
 function visualFor(question: PracticeQuestion, topic: string): VisualModel {
   const text = question.text;
-  let match = text.match(/^Solve for x:\\s*(x\\s*[+-]\\s*\\d+\\s*=\\s*\\d+)$/i);
+  let match = text.match(/^Solve for x:\s*(x\s*[+-]\s*\d+\s*=\s*\d+)$/i);
   if (match) {
     const [left, right] = match[1]!.split('=').map((part) => part.trim());
     return { kind: 'balance', title: 'Balanced equation', left, right, explanation: 'The two sides are equal. Keep the balance by doing the same operation to both sides.' };
   }
-  match = text.match(/^What is (\\d+) \\+ (\\d+)\\?$/);
+  match = text.match(/^What is (\d+) \+ (\d+)\?$/);
   if (match) return { kind: 'number-line', title: 'Addition jump', left: match[1]!, right: match[2]!, explanation: 'Start at the first number, then make a forward jump by the second number.' };
-  match = text.match(/^What is (\\d+) - (\\d+)\\?$/);
+  match = text.match(/^What is (\d+) - (\d+)\?$/);
   if (match) return { kind: 'number-line', title: 'Subtraction jump', left: match[1]!, right: match[2]!, explanation: 'Start at the larger number and move backwards by the amount being subtracted.' };
-  match = text.match(/^What is (\\d+) × (\\d+)\\?$/);
+  match = text.match(/^What is (\d+) × (\d+)\?$/);
   if (match) return { kind: 'equal-groups', title: 'Equal groups', left: match[1]!, right: match[2]!, explanation: 'Think of the first number as the number of equal groups and the second as the amount in each group.' };
-  match = text.match(/^What is (\\d+)\\/(\\d+) of (\\d+)\\?$/);
+  match = text.match(/^What is (\d+)\/(\d+) of (\d+)\?$/);
   if (match) return { kind: 'fraction-parts', title: 'Fraction of a set', left: `${match[1]} of ${match[2]} equal parts`, right: match[3]!, explanation: 'Split the whole into the denominator number of equal groups, then take the numerator number of groups.' };
-  match = text.match(/^What is (\\d+)\\/(\\d+) \\+ (\\d+)\\/(\\d+)\\?$/);
+  match = text.match(/^What is (\d+)\/(\d+) \+ (\d+)\/(\d+)\?$/);
   if (match) return { kind: 'fraction-parts', title: 'Fraction parts', left: `${match[1]}/${match[2]}`, right: `${match[3]}/${match[4]}`, explanation: 'The denominators show the size of the equal parts. Combine the matching parts, then simplify if needed.' };
-  match = text.match(/^A rectangle has length (\\d+) cm and width (\\d+) cm\\. What is its area/i);
+  match = text.match(/^A rectangle has length (\d+) cm and width (\d+) cm\. What is its area/i);
   if (match) return { kind: 'area-array', title: 'Rectangle array', left: `${match[1]} columns`, right: `${match[2]} rows`, explanation: 'Area counts the square units covering the inside: rows multiplied by columns.' };
-  match = text.match(/^Divide (\\d+) in the ratio (\\d+):(\\d+)\\. What is the first part\\?$/);
+  match = text.match(/^Divide (\d+) in the ratio (\d+):(\d+)\. What is the first part\?$/);
   if (match) return { kind: 'ratio-bars', title: 'Ratio parts', left: `${match[2]} equal parts`, right: `${match[3]} equal parts`, explanation: 'Add the ratio parts to find the total number of equal units, then share the total.' };
-  match = text.match(/^What is (\\d+) × (10|100|1000)\\?$/);
+  match = text.match(/^What is (\d+) × (10|100|1000)\?$/);
   if (match) return { kind: 'place-value', title: 'Place-value shift', left: match[1]!, right: `× ${match[2]}`, explanation: 'Multiplying by 10, 100 or 1,000 changes the place value of each digit.' };
   return {
     kind: 'reasoning-map',
@@ -98,13 +98,13 @@ function incorrectClaim(question: PracticeQuestion): string | null {
 
 function alternativeStrategy(question: PracticeQuestion): string {
   const text = question.text;
-  let match = text.match(/^What is (\\d+) × (\\d+)\\?$/);
+  let match = text.match(/^What is (\d+) × (\d+)\?$/);
   if (match) return `Use repeated addition: add ${match[1]} groups of ${match[2]}, then compare the total with your multiplication result.`;
-  match = text.match(/^What is (\\d+) ÷ (\\d+)\\?$/);
+  match = text.match(/^What is (\d+) ÷ (\d+)\?$/);
   if (match) return `Use the inverse operation: find the number that multiplied by ${match[2]} gives ${match[1]}.`;
-  match = text.match(/^What is (\\d+) \\+ (\\d+)\\?$/);
+  match = text.match(/^What is (\d+) \+ (\d+)\?$/);
   if (match) return `Use compensation: add ${match[2]} to ${match[1]}, or make a nearby ten/hundred first and adjust.`;
-  match = text.match(/^What is (\\d+)\\/(\\d+) of (\\d+)\\?$/);
+  match = text.match(/^What is (\d+)\/(\d+) of (\d+)\?$/);
   if (match) return `Find one equal part first by dividing ${match[3]} by ${match[2]}, then multiply that part by ${match[1]}.`;
   if (/perimeter/i.test(text)) return 'Trace the outside boundary and add every side length. Check that each side is counted once.';
   if (/area/i.test(text)) return 'Count square units in rows and columns, or split the shape into smaller rectangles and combine their areas.';
@@ -163,7 +163,7 @@ export function presentPracticeQuestion(
     case 'real-world':
       methodTask = 'Name the quantities and their units. Decide which mathematical relationship represents the situation, then solve.';
       if (/^Solve for x:/i.test(question.text)) {
-        const equation = question.text.match(/^Solve for x:\\s*x\\s*([+-])\\s*(\\d+)\\s*=\\s*(\\d+)$/i);
+        const equation = question.text.match(/^Solve for x:\s*x\s*([+-])\s*(\d+)\s*=\s*(\d+)$/i);
         if (equation) {
           prompt = `A number is ${equation[1] === '+' ? 'increased' : 'reduced'} by ${equation[2]} and the result is ${equation[3]}. What was the starting number?`;
         }
