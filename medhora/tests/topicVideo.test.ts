@@ -172,6 +172,15 @@ describe('topic video catalogue', () => {
       provider: 'NUMBEROCK',
       url: 'https://www.youtube.com/watch?v=GYbmY0D_N8Y',
     });
+    const p4Data = getTopicVideoState(4, null, 'Tables, Line Graphs and Pie Charts');
+    expect(p4Data.status).toBe('available');
+    if (p4Data.status === 'available') {
+      expect(p4Data.videos).toHaveLength(2);
+      expect(p4Data.videos.map((video) => video.url)).toEqual([
+        'https://www.youtube.com/watch?v=SjfNcQdeI7s',
+        'https://www.youtube.com/watch?v=kHj_R8MDf0c',
+      ]);
+    }
     expect(getTopicVideo(4, null, 'Rectangle and Square')).toMatchObject({
       provider: 'Singapore Spontaneous Math',
       url: 'https://www.youtube.com/watch?v=u5RqXb6mXJU',
@@ -414,6 +423,6 @@ describe('topic video catalogue', () => {
       }
     }
     expect(topicCount).toBe(85);
-    expect(availableCount).toBe(78);
+    expect(availableCount).toBe(79);
   });
 });
