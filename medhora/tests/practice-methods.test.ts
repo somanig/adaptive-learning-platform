@@ -42,7 +42,7 @@ describe('topic practice methods', () => {
   it('offers a second strategy for compare-method practice', () => {
     const view = presentPracticeQuestion(algebraQuestion, 'two-ways', 'Algebra');
     expect(view.secondStrategy).toMatch(/inverse operation|different way|representation/i);
-    expect(view.hint).toMatch(/different representation/i);
+    expect(view.hint).toMatch(/alternative strategy/i);
   });
 
   it('keeps a topic-specific reasoning hint for non-algebra visual practice', () => {
