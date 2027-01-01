@@ -485,6 +485,9 @@ Done when: a student picks a focus and gets a plan.
 Needs: TASK-058, 061.
 
 ### TASK-106 - Animated tutorials and video library (roadmap 54)
+Agent: OpenHands (2 January 2027 room)
+Branch: `agent/openhands/task-106-animated-tutorials`
+Status: in review
 Build: short animated tutorials per topic, hosted outside the repo, listed in the app.
 Done when: the first topic videos are live for students.
 Needs: TASK-032.

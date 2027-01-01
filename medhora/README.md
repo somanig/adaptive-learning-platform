@@ -302,3 +302,36 @@ The page reads `GET /api/me/next-steps` from the MEDHORA Worker in `medhora/work
 
 The reply holds `steps[]` with `kind` (`try-again`, `keep-going` or `new-topic`),
 `topic`, `sentence`, `correct` and `total`. No new table or migration is needed.
+
+## Short animated tutorials
+
+Every child has a **Videos** space with short animated tutorials, one for each
+starting topic. The tutorials are drawn by the app itself in the browser, so no
+video file, no poster image and no third-party player is stored in or loaded by
+the repository. Nothing is fetched from outside, and the tutorials work offline.
+
+| Piece | Where | What it does |
+|---|---|---|
+| Tutorial list | `medhora/src/lib/tutorials.ts` | One entry per topic: title, curriculum topic, level, pathway, one-sentence goal and four or five steps |
+| Player | `medhora/src/components/TutorialPlayer.tsx` | Step picture, caption, play, pause, previous step, next step, progress bar and a full transcript |
+| Library | `medhora/src/components/TutorialLibrary.tsx` | Level picker, one card per tutorial, the player opens inside the card |
+| Styles | `medhora/src/styles/tutorials.css` | Stage, pictures, controls and the still mode for reduced motion |
+
+| Rule | How it is met |
+|---|---|
+| Short | Each tutorial is three to eight steps, each step is at most twelve seconds, and no tutorial runs past a minute. A test holds these limits |
+| Per topic | A tutorial names a real curriculum topic at its own level and pathway; a test checks each one against the curriculum data files, so a tutorial can never drift off the syllabus |
+| Listed in the app | The **Videos** space in the student shell shows the library; the level picker follows the child's own level and pathway first |
+| Nothing in the repo | The pictures are SVG drawn from the step data, so there is no MP4, no GIF and no poster file, and no `iframe` to an outside host |
+| Plain words | Captions are full sentences without internal words: no objective codes, no mastery states, no difficulty bands, no ability labels. A test scans every caption and goal |
+| Readable without sound | Every step has a caption shown on screen and a transcript under the player, and each picture carries a text alternative |
+| Calm | The player starts paused, only moves when the child asks, respects `prefers-reduced-motion`, and keeps the controls as ordinary buttons for keyboard use |
+
+Longer lesson videos from other teachers stay where they were: under each topic on
+the Practice page, from the topic video catalogue. The library says so in one plain
+sentence, so a child knows which videos are Medhora's own short animations and
+which are lessons from another teacher.
+
+Adding a tutorial is a data change: add one entry to `tutorials` with its topic,
+level, pathway, goal and steps. No build step, upload or deployment is needed, and
+the tests will run the new entry through the same rules.

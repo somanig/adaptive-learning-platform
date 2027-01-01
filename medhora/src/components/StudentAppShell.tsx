@@ -2,6 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import type { User } from 'firebase/auth';
 import type { StudentProgress, StudentSummary } from '../lib/api';
 import MasteryProgress from './MasteryProgress';
+import TutorialLibrary from './TutorialLibrary';
 import './StudentAppShell.css';
 
 type Persona = 'student' | 'parent' | 'teacher';
@@ -44,8 +45,6 @@ const navigation = [
   ['Chill corner', '☼'], ['Stories', '▤'], ['Pet shop', '♡'], ['Study circle', '◎'],
 ] as const;
 
-const videoPlaylist = 'UUt9SZgFExNwWTH5T_JnyF-A';
-
 function initials(name: string) {
   return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase() ?? '').join('') || 'M';
 }
@@ -74,7 +73,6 @@ export default function StudentAppShell(props: Props) {
   } = props;
   const [view, setView] = useState('Home');
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [videoOpen, setVideoOpen] = useState(false);
   const [tutorOpen, setTutorOpen] = useState(false);
   const [donateOpen, setDonateOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -269,17 +267,9 @@ export default function StudentAppShell(props: Props) {
 
           {view === 'Practice' && practiceContent}
 
-          {view === 'Videos' && <>
-            <div className="mh-page-heading"><p className="mh-eyebrow">WATCH & LEARN</p><h1>Teaching videos</h1><p>Maths songs and visual explanations from Numberock.</p></div>
-            <div className="mh-video-grid">
-              {[
-                ['Place value','Ones, tens and hundreds','Understand how digits represent value.'],
-                ['Fractions','Fractions as division','Connect fractions with division.'],
-                ['Geometry','Angles and shapes','Explore common shapes and angles.'],
-              ].map(([category,title,description]) => <button className="mh-video-card" key={title} onClick={() => setVideoOpen(true)}><span className="mh-video-art">▶</span><small>{category}</small><strong>{title}</strong><p>{description}</p><em>Open Numberock videos →</em></button>)}
-            </div>
-            <p className="mh-source-note">Videos are provided by Numberock. Choose a video in the embedded channel playlist.</p>
-          </>}
+          {view === 'Videos' && (
+            <TutorialLibrary level={profile.primaryLevel} pathway={profile.mathsPathway} />
+          )}
 
           {['Chill corner','Stories','Pet shop','Study circle'].includes(view) && <section className="mh-coming-card">
             <span className="mh-coming-icon">{view === 'Chill corner' ? '☼' : view === 'Stories' ? '▤' : view === 'Pet shop' ? '♡' : '◎'}</span>
@@ -291,13 +281,6 @@ export default function StudentAppShell(props: Props) {
         </main>
       </div>
 
-      {videoOpen && <div className="mh-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setVideoOpen(false); }}>
-        <section className="mh-modal mh-video-modal" role="dialog" aria-modal="true" aria-labelledby="mh-video-title">
-          <div className="mh-modal-heading"><div><p className="mh-eyebrow">NUMBEROCK</p><h2 id="mh-video-title">Maths video library</h2></div><button aria-label="Close video" onClick={() => setVideoOpen(false)}>×</button></div>
-          <div className="mh-video-frame"><iframe title="Numberock maths videos" src={`https://www.youtube-nocookie.com/embed/videoseries?list=${videoPlaylist}`} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>
-          <div className="mh-modal-actions"><a className="mh-outline-button" href="https://www.youtube.com/@NUMBEROCKLLC" target="_blank" rel="noreferrer">Open on YouTube</a><button className="mh-button-primary" onClick={() => setVideoOpen(false)}>Done watching</button></div>
-        </section>
-      </div>}
 
       {tutorOpen && <div className="mh-drawer-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setTutorOpen(false); }}>
         <aside className="mh-tutor-drawer" role="dialog" aria-modal="true" aria-labelledby="mh-tutor-title"><div className="mh-modal-heading"><div><p className="mh-eyebrow">{levelLabel} · {pathwayLabel}</p><h2 id="mh-tutor-title">AI Tutor</h2></div><button aria-label="Close tutor" onClick={() => setTutorOpen(false)}>×</button></div><div className="mh-tutor-empty"><span>✧</span><strong>Your tutor is getting ready</strong><p>The AI Tutor is not connected yet. It will be able to give topic-matched hints and examples when it is available.</p></div><div className="mh-tutor-input"><input disabled aria-label="Tutor message" placeholder="Tutor chat coming soon" /><button disabled>Send</button></div></aside>
