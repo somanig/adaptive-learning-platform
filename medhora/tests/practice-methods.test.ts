@@ -20,14 +20,15 @@ describe('topic practice methods', () => {
 
   it('turns an algebra equation into a balanced visual model', () => {
     const view = presentPracticeQuestion(algebraQuestion, 'visual', 'Algebra');
-    expect(view.visualLeft).toBe('x + 5');
-    expect(view.visualRight).toBe('12');
-    expect(view.hint).toMatch(/balanced scale/i);
+    expect(view.visualModel).toMatchObject({ kind: 'balance', left: 'x + 5', right: '12' });
+    expect(view.hint).toMatch(/balance/i);
+    expect(view.methodTask).toMatch(/model/i);
   });
 
   it('presents an incorrect learner claim without changing the answer key', () => {
     const view = presentPracticeQuestion(algebraQuestion, 'error-detective', 'Algebra');
     expect(view.learnerClaim).not.toBe(algebraQuestion.answer);
+    expect(view.methodTask).toMatch(/detect the error/i);
     expect(view.prompt).toMatch(/check the claim/i);
     expect(algebraQuestion.answer).toBe('7');
   });
@@ -40,7 +41,7 @@ describe('topic practice methods', () => {
 
   it('offers a second strategy for compare-method practice', () => {
     const view = presentPracticeQuestion(algebraQuestion, 'two-ways', 'Algebra');
-    expect(view.secondStrategy).toMatch(/missing-number method/i);
+    expect(view.secondStrategy).toMatch(/inverse operation|different way|representation/i);
     expect(view.hint).toMatch(/different representation/i);
   });
 
@@ -49,7 +50,7 @@ describe('topic practice methods', () => {
       ...algebraQuestion,
       text: 'A rectangle is 4 cm long and 3 cm wide. Find its area.',
     }, 'visual', 'Area and Perimeter');
-    expect(view.visualLeft).toBeNull();
-    expect(view.hint).toMatch(/quick sketch or model/i);
+    expect(view.visualModel).toMatchObject({ kind: 'reasoning-map' });
+    expect(view.hint).toMatch(/organise the known information/i);
   });
 });
