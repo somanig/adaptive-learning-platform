@@ -74,7 +74,7 @@ function nextStepAdvice(mode: PracticeMode, correct: number, wrong: number): str
   if (wrong === 0) return 'Great work. Practise again, or choose another option for a different pace.';
   if (correct >= wrong) return 'Good work. Practise again to build your score, or choose another option.';
   if (mode.id === 'guided') return 'Keep going. Use the hints and worked steps, then practise again.';
-  return 'Try Step by step to see the working, then practise again.';
+  return 'Try Guided learning for hints and worked steps, then practise again.';
 }
 
 const blankForm: ProfileForm = {
