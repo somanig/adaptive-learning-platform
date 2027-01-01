@@ -74,6 +74,9 @@ jobs:
         working-directory: medhora
         run: npm install --no-audit --no-fund
 
+      - name: Install root backup-guard dependencies
+        run: npm install --no-audit --no-fund
+
       - name: Check Turso restore point
         run: npx tsx scripts/backupGuard.ts
 
