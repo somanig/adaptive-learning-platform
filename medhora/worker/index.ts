@@ -196,6 +196,10 @@ async function handleProfile(uid: string, request: Request, env: Env): Promise<R
               updated_at = datetime('now')`,
       args: [uid, profile.persona, profile.fullName, profile.age, profile.primaryLevel, profile.mathsPathway, profile.practiseAsStudent ? 1 : 0],
     });
+    await db.execute({
+      sql: 'INSERT INTO learner_login_activity (id, learner_id) VALUES (?, ?)',
+      args: [crypto.randomUUID(), uid],
+    });
     return jsonResponse({ profile });
   } finally {
     db.close();
