@@ -95,6 +95,10 @@ describe('topic video catalogue', () => {
       provider: 'NUMBEROCK',
       url: 'https://www.youtube.com/watch?v=lTce7f6KGE0',
     });
+    expect(getTopicVideo(2, null, '2D Shapes')).toMatchObject({
+      provider: 'NUMBEROCK',
+      url: 'https://www.youtube.com/watch?v=nFvBPFf9ZK0',
+    });
     expect(getTopicVideo(2, null, 'Multiplication and Division')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=BOS5VGZzucM',
@@ -323,6 +327,9 @@ describe('topic video catalogue', () => {
   });
 
   it('provides exact P5 Foundation fraction lessons and P6 Foundation lessons', () => {
+    const p5FoundationData = getTopicVideoState(5, 'foundation', 'Tables, Bar Graphs and Line Graphs');
+    expect(p5FoundationData.status).toBe('available');
+    if (p5FoundationData.status === 'available') expect(p5FoundationData.videos).toHaveLength(2);
     expect(getTopicVideo(5, 'foundation', 'Four Operations')).toMatchObject({
       provider: 'Lim Yu Su',
       url: 'https://www.youtube.com/watch?v=UjZisNqPYo4',
@@ -434,6 +441,6 @@ describe('topic video catalogue', () => {
       }
     }
     expect(topicCount).toBe(85);
-    expect(availableCount).toBe(82);
+    expect(availableCount).toBe(84);
   });
 });
