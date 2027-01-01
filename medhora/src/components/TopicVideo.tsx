@@ -18,6 +18,24 @@ type TopicVideoProps = {
 };
 
 const topicVideos: Record<string, TopicVideoDetails> = {
+  '2|common|Numbers up to 1000': {
+    title: 'Number Patterns for Grade 2',
+    description: 'A short lesson on recognising and extending number patterns.',
+    provider: 'Maths Made Easy',
+    url: 'https://www.youtube.com/watch?v=UPBj8EEBkp8',
+  },
+  '3|common|Numbers up to 10 000': {
+    title: 'Numbers to 10 000',
+    description: 'A Primary 3 lesson on numbers up to ten thousand.',
+    provider: 'Maths Made Easy',
+    url: 'https://www.youtube.com/watch?v=hkpiNB4jwKM',
+  },
+  '3|common|Area and Perimeter': {
+    title: 'Grade 3 Area and Perimeter',
+    description: 'A Primary 3 lesson introducing area and perimeter.',
+    provider: 'Maths Made Easy',
+    url: 'https://www.youtube.com/watch?v=44qCJDrmjLU',
+  },
   '6|standard|Algebra': {
     title: 'How to write basic expressions with variables',
     description: 'A short introduction to variables and writing algebraic expressions.',
