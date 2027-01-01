@@ -468,7 +468,20 @@ export interface EvaluationResult {
   createdAt: string;
 }
 
+/** The eight student-facing practice approaches supported by MEDHORA. */
+export type PracticeMethod =
+  | 'visual'
+  | 'guided'
+  | 'independent'
+  | 'error-detective'
+  | 'puzzle'
+  | 'real-world'
+  | 'two-ways'
+  | 'mastery';
+
 export interface EvidenceRecord {
+  /** The method used to present this learning activity, separate from independence mode. */
+  practiceMethod?: PracticeMethod;
   evidenceId: string;
   responseId: string;
   evaluationId: string;
@@ -544,6 +557,8 @@ export interface ObjectiveProgressRecord {
   misconceptionTags: string[]; // Internal/adult only — NEVER shown to students
   criteria: EvidenceCriteriaStatus;
   evidenceGroupIds: string[];
+  /** Distinct practice approaches observed; descriptive evidence, not a mastery shortcut. */
+  practiceMethodsUsed?: PracticeMethod[];
   hasHistoricalDemonstration: boolean;
   nextReviewDueAt?: string;
   lastObservedAt: string;
