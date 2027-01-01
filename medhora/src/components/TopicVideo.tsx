@@ -94,6 +94,12 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     provider: 'Practicle Math',
     url: 'https://www.youtube.com/watch?v=BOS5VGZzucM',
   },
+  '2|common|Length, Mass and Volume': {
+    title: 'Primary 2: Volume',
+    description: 'Learn to measure, compare and order volumes in litres, including simple volume calculations.',
+    provider: 'Singapore Spontaneous Math',
+    url: 'https://www.youtube.com/watch?v=oGWUssbs-HI',
+  },
   '2|common|Money': {
     title: 'Primary 2: Money',
     description: 'Practise counting dollars and cents, converting amounts and comparing money values.',
@@ -185,6 +191,18 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     description: 'A Primary 3 lesson introducing area and perimeter.',
     provider: 'Maths Made Easy',
     url: 'https://www.youtube.com/watch?v=44qCJDrmjLU',
+  },
+  '4|common|Numbers up to 100 000': {
+    title: 'Primary 4 Maths: What Is New After Primary 3?',
+    description: 'A short Primary 4 overview that introduces numbers up to 100,000 and rounding off, alongside other new topics.',
+    provider: 'Home Campus',
+    url: 'https://www.youtube.com/watch?v=Dpl9gzchhKI',
+  },
+  '4|common|Fraction of a Set': {
+    title: 'Primary 4 Maths: Fraction of a Set Word Problem',
+    description: 'A Primary 4 overview with a worked example involving a fraction of a set and the remaining amount.',
+    provider: 'Home Campus',
+    url: 'https://www.youtube.com/watch?v=Dpl9gzchhKI',
   },
   '4|common|Addition and Subtraction': {
     title: 'Whole Number Addition and Subtraction',
@@ -313,6 +331,12 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     description: 'Understand how the volume formula for cubes and cuboids is built and applied.',
     provider: 'Home Campus',
     url: 'https://www.youtube.com/watch?v=kWkKGYWWGqQ',
+  },
+  '5|foundation|Rate': {
+    title: 'Primary 5 Math Question on Rate',
+    description: 'A worked Primary 5 example showing how quantities are related in a rate problem.',
+    provider: 'Practicle Math',
+    url: 'https://www.youtube.com/watch?v=R-u5Kzof3hM',
   },
   '5|foundation|Factors and Multiples': {
     title: 'How to Find Factors of a Number',
@@ -443,6 +467,12 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     description: 'A worked Primary 6 example explaining how to read and analyse a pie chart.',
     provider: 'Nithin Academy',
     url: 'https://www.youtube.com/watch?v=oMXKo3-ieBI',
+  },
+  '6|foundation|Rectangle, Square and Triangle': {
+    title: 'Finding Unknown Angles in Composite Figures',
+    description: 'A Primary 6 lesson using angle properties of triangles, squares and rectangles.',
+    provider: 'Home Campus',
+    url: 'https://www.youtube.com/watch?v=vgvIoZ-Up-0',
   },
   '6|foundation|Fraction and Division': {
     title: 'How to Divide a Proper Fraction by a Whole Number',
