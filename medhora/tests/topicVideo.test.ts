@@ -152,6 +152,10 @@ describe('topic video catalogue', () => {
       provider: 'iMatter SG',
       url: 'https://www.youtube.com/watch?v=7Qe36NElx3k',
     });
+    expect(getTopicVideo(4, null, 'Decimals up to 3 decimal places')).toMatchObject({
+      provider: 'NUMBEROCK',
+      url: 'https://www.youtube.com/watch?v=GYbmY0D_N8Y',
+    });
     expect(getTopicVideo(4, null, 'Line Symmetry')).toMatchObject({
       provider: 'NUMBEROCK',
       url: 'https://www.youtube.com/watch?v=SJlhywRfvh8',
@@ -275,6 +279,22 @@ describe('topic video catalogue', () => {
   });
 
   it('provides exact P5 Foundation fraction lessons and P6 Foundation lessons', () => {
+    expect(getTopicVideo(5, 'foundation', 'Factors and Multiples')).toMatchObject({
+      provider: 'Practicle Math',
+      url: 'https://www.youtube.com/watch?v=v4Yq_11Chwo',
+    });
+    expect(getTopicVideo(5, 'foundation', 'Concepts of Fractions')).toMatchObject({
+      provider: 'NUMBEROCK',
+      url: 'https://www.youtube.com/watch?v=lTce7f6KGE0',
+    });
+    expect(getTopicVideo(5, 'foundation', 'Decimals up to 3 decimal places')).toMatchObject({
+      provider: 'NUMBEROCK',
+      url: 'https://www.youtube.com/watch?v=GYbmY0D_N8Y',
+    });
+    expect(getTopicVideo(5, 'foundation', 'Area and Perimeter')).toMatchObject({
+      provider: 'iMatter SG',
+      url: 'https://www.youtube.com/watch?v=7Qe36NElx3k',
+    });
     expect(getTopicVideo(5, 'foundation', 'Equivalent Fractions')).toMatchObject({
       provider: 'NUMBEROCK',
       url: 'https://www.youtube.com/watch?v=vKXqzpz-G0s',
@@ -342,6 +362,6 @@ describe('topic video catalogue', () => {
       }
     }
     expect(topicCount).toBe(85);
-    expect(availableCount).toBe(60);
+    expect(availableCount).toBe(65);
   });
 });
