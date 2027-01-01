@@ -939,3 +939,93 @@ export async function withdrawSingleTopic(
   await runBatch(db, statements);
   return { ok: true, status: 200 };
 }
+export interface EditQuestionResult {
+  ok: boolean;
+  status: number;
+  error?: string;
+  questionId?: string;
+  topicId?: string;
+  reviewPass?: number;
+  released?: boolean;
+}
+
+/** Admin edit of one question's text fields. Saves the row, starts a new review
+ *  pass (via the content-review trigger) and withdraws its topic, in one batch. */
+export async function editQuestion(
+  db: ContentDatabase,
+  params: {
+    questionId: string;
+    actorUid: string;
+    stem?: unknown;
+    options?: unknown;
+    correctAnswer?: unknown;
+    hint?: unknown;
+  },
+): Promise<EditQuestionResult> {
+  if (!(await actorIsAdmin(db, params.actorUid))) {
+    return { ok: false, status: 403, error: 'Administrator access required.' };
+  }
+  const row = await oneRow<QuestionRow>(db, `SELECT id,topic_id,digest,ordinal,purpose,difficulty,
+    public_json,private_json,review_json,valid,example,content_review_pass FROM questions WHERE id=?`,
+    [params.questionId]);
+  if (!row) return { ok: false, status: 404, error: 'Question not found.' };
+
+  const publicData = parseJsonObject(row.public_json) ?? {};
+  const privateData = parseJsonObject(row.private_json) ?? {};
+  const reviewData = parseJsonObject(row.review_json) ?? {};
+
+  if (params.stem !== undefined) {
+    const value = String(params.stem);
+    reviewData.prompt = value;
+    reviewData.stem = value;
+    publicData.stem = value;
+  }
+  if (Array.isArray(params.options)) {
+    reviewData.options = params.options;
+    publicData.options = params.options;
+    publicData.optionsPublic = params.options;
+  }
+  if (params.correctAnswer !== undefined) {
+    const value = String(params.correctAnswer);
+    reviewData.answer = value;
+    const evaluator = privateData.evaluator;
+    if (evaluator && typeof evaluator === 'object' && !Array.isArray(evaluator)) {
+      (evaluator as Record<string, unknown>).canonicalAnswer = value;
+    } else {
+      privateData.evaluator = { canonicalAnswer: value };
+    }
+  }
+  if (params.hint !== undefined) {
+    const value = params.hint;
+    reviewData.hints = value;
+    reviewData.hintLadder = typeof value === 'string' ? { L0: value } : value;
+    publicData.hints = value;
+    publicData.hintsSafe = typeof value === 'string' ? { L0: value } : value;
+  }
+
+  const now = new Date().toISOString();
+  try {
+    await runBatch(db, [
+      statement(`UPDATE questions SET public_json=?,private_json=?,review_json=? WHERE id=?`,
+        [JSON.stringify(publicData), JSON.stringify(privateData), JSON.stringify(reviewData), params.questionId]),
+      statement(`INSERT INTO review_events(id,topic_id,question_id,uid,action,details,at) VALUES(?,?,?,?,?,?,?)`,
+        [crypto.randomUUID(), row.topic_id, params.questionId, params.actorUid, 'admin_edit',
+          JSON.stringify({ stem: params.stem, options: params.options, correctAnswer: params.correctAnswer, hint: params.hint }), now]),
+    ]);
+  } catch {
+    return { ok: false, status: 503, error: 'Question could not be saved.' };
+  }
+
+  const updated = await oneRow<{ content_review_pass: number }>(db,
+    'SELECT content_review_pass FROM questions WHERE id=?', [params.questionId]);
+  const topic = await oneRow<{ release_digest: string | null; digest: string }>(db,
+    'SELECT release_digest,digest FROM topics WHERE id=?', [row.topic_id]);
+  return {
+    ok: true,
+    status: 200,
+    questionId: params.questionId,
+    topicId: row.topic_id,
+    reviewPass: Number(updated?.content_review_pass ?? row.content_review_pass),
+    released: Boolean(topic?.release_digest && topic.release_digest === topic.digest),
+  };
+}
