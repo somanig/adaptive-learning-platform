@@ -136,7 +136,7 @@ export class TursoMasteryStore implements MasteryStore {
        ON CONFLICT(learner_id, objective_id) DO UPDATE SET state = excluded.state,
          evidence_count = excluded.evidence_count, last_seen = excluded.last_seen,
          next_review_at = excluded.next_review_at, strength = excluded.strength,
-         progress_json = excluded.progress_json`,
+         progress_json = excluded.progress_json ,
       [
         record.learnerId,
         record.objectiveId,
