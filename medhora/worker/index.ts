@@ -239,8 +239,14 @@ async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
     }
     const question = generateQuestion(curriculumRow);
     if (!question) return jsonResponse({ error: 'No question template for this topic yet.' }, 404);
+    const attemptId = crypto.randomUUID();
+    await db.execute({
+      sql: `INSERT INTO practice_questions (attempt_id, uid, curriculum_id, question_json)
+            VALUES (?, ?, ?, ?)`,
+      args: [attemptId, uid, String(curriculumRow.id), JSON.stringify(question)],
+    });
     return jsonResponse({
-      attemptId: crypto.randomUUID(),
+      attemptId,
       curriculumTitle: curriculumRow.topic,
       curriculumId: curriculumRow.id,
       question,
@@ -252,36 +258,46 @@ async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
 
 async function handleAnswer(uid: string, request: Request, env: Env): Promise<Response> {
   let body: Record<string, unknown>;
-  try {
-    body = await request.json() as Record<string, unknown>;
-  } catch {
-    return jsonResponse({ error: 'Invalid JSON body.' }, 400);
-  }
+  try { body = await request.json() as Record<string, unknown>; }
+  catch { return jsonResponse({ error: 'Invalid JSON body.' }, 400); }
   const attemptId = body.attemptId;
-  const curriculumId = body.curriculumId;
   const answer = body.answer;
-  const question = body.question as Question | undefined;
-  if (typeof attemptId !== 'string' || !attemptId) return jsonResponse({ error: 'attemptId is required.' }, 400);
-  if (typeof curriculumId !== 'string' || !curriculumId) return jsonResponse({ error: 'curriculumId is required.' }, 400);
-  if (typeof answer !== 'string') return jsonResponse({ error: 'answer is required.' }, 400);
-  if (!question || typeof question.text !== 'string' || typeof question.answer !== 'string') {
-    return jsonResponse({ error: 'question is required.' }, 400);
-  }
+  if (typeof attemptId !== 'string' || !attemptId || attemptId.length > 128) return jsonResponse({ error: 'attemptId is required.' }, 400);
+  if (typeof answer !== 'string' || answer.length > 500) return jsonResponse({ error: 'answer is required.' }, 400);
+
   const db = getDb(env);
   if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
   try {
-    const existing = await db.execute({
-      sql: 'SELECT outcome, answer_text FROM practice_attempts WHERE id = ?',
+    const profileResult = await db.execute({
+      sql: 'SELECT persona FROM medhora_profiles WHERE uid = ?',
+      args: [uid],
+    });
+    if (!profileResult.rows.length || String(profileResult.rows[0]!.persona) !== 'student') {
+      return jsonResponse({ error: 'A student account is required to submit practice answers.' }, 403);
+    }
+    if (!(await hasActiveConsent(db, uid))) {
+      return jsonResponse({ error: 'Guardian consent is required before submitting answers.', code: 'CONSENT_REQUIRED' }, 403);
+    }
+    const stored = await db.execute({
+      sql: 'SELECT uid, curriculum_id, question_json FROM practice_questions WHERE attempt_id = ?',
       args: [attemptId],
     });
+    if (!stored.rows.length || String(stored.rows[0]!.uid) !== uid) return jsonResponse({ error: 'Practice question not found for this account.' }, 404);
+    const storedRow = stored.rows[0]!;
+    let question: Question;
+    try { question = JSON.parse(String(storedRow.question_json)) as Question; }
+    catch { return jsonResponse({ error: 'Stored practice question is invalid.' }, 500); }
+    if (!question || typeof question.text !== 'string' || typeof question.answer !== 'string' ||
+        !Array.isArray(question.steps) || typeof question.difficulty !== 'string') {
+      return jsonResponse({ error: 'Stored practice question is invalid.' }, 500);
+    }
+    const curriculumId = String(storedRow.curriculum_id);
+    const existing = await db.execute({
+      sql: 'SELECT outcome FROM practice_attempts WHERE id = ? AND uid = ?',
+      args: [attemptId, uid],
+    });
     if (existing.rows.length > 0) {
-      const row = existing.rows[0]!;
-      return jsonResponse({
-        outcome: String(row.outcome),
-        correctAnswer: question.answer,
-        steps: question.steps,
-        duplicate: true,
-      });
+      return jsonResponse({ outcome: String(existing.rows[0]!.outcome), correctAnswer: question.answer, steps: question.steps, duplicate: true });
     }
     const outcome = checkAnswer(question, answer) ? 'correct' : 'incorrect';
     await db.execute({
@@ -291,9 +307,7 @@ async function handleAnswer(uid: string, request: Request, env: Env): Promise<Re
       args: [attemptId, uid, curriculumId, JSON.stringify(question), question.difficulty, answer, outcome],
     });
     return jsonResponse({ outcome, correctAnswer: question.answer, steps: question.steps, duplicate: false });
-  } finally {
-    db.close();
-  }
+  } finally { db.close(); }
 }
 
 
