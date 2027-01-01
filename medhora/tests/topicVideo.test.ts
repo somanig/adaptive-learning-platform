@@ -244,8 +244,8 @@ describe('topic video catalogue', () => {
       url: 'https://www.youtube.com/watch?v=ZzeDWFhYv3E',
     });
     expect(getTopicVideo(5, 'standard', 'Angles')).toMatchObject({
-      provider: 'Singapore Spontaneous Math',
-      url: 'https://www.youtube.com/watch?v=dioTFHUUOOw',
+      provider: 'YouTube',
+      url: 'https://www.youtube.com/watch?v=fwbkDuBcUSU',
     });
     expect(getTopicVideo(5, 'foundation', 'Angles')).toMatchObject({
       provider: 'Singapore Spontaneous Math',
