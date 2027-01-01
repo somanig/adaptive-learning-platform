@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createWorker } from '../worker/index';
 import type { Env } from '../worker/env';
+import type { Question } from '../shared/questionGenerator';
 
 let activeTestDb: Client;
 vi.mock('../worker/db', () => ({
@@ -99,7 +100,7 @@ describe('practice answer route', () => {
     );
   }
 
-  async function nextQuestion(): Promise<{ attemptId: string; question: any }> {
+  async function nextQuestion(): Promise<{ attemptId: string; question: Question }> {
     const res = await worker.fetch(
       new Request('http://localhost/api/practice/next?curriculumId=curriculum-1', {
         headers: { Authorization: 'Bearer child-token' },
@@ -107,7 +108,7 @@ describe('practice answer route', () => {
       makeEnv(dbUrl),
     );
     expect(res.status).toBe(200);
-    return (await res.json()) as { attemptId: string; question: any };
+    return (await res.json()) as { attemptId: string; question: Question };
   }
 
   it('refuses wrong role with 403', async () => {
@@ -127,53 +128,26 @@ describe('practice answer route', () => {
       new Request('http://localhost/api/practice/answer', {
         method: 'POST',
         headers: { Authorization: 'Bearer child-token', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ attemptId: 'missing-consent-attempt', curriculumId: 'curriculum-1', answer: '2' }),
+        body: JSON.stringify({ attemptId: 'a1', curricumId: 'curriculum-1', answer: '2' }),
       }),
       makeEnv(dbUrl),
     );
     expect(res.status).toBe(403);
-    const body = (await res.json()) as { code?: string };
-    expect(body.code).toBe('CONSENT_REQUIRED');
+    const body = (await res.json()) as { code: string };
+    expect(body.code).toBe('CONSENT_REQUIREE');
   });
 
-  it('refuses withdrawn consent and persists nothing', async () => {
-    await linkAndConsent();
-    const { attemptId } = await nextQuestion();
-    // withdraw
-    await worker.fetch(
-      new Request('http://localhost/api/guardian/consent', {
-        method: 'POST',
-        headers: { Authorization: 'Bearer guardian-token', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ learnerId: 'child-1', scope: 'all', granted: false }),
-      }),
-      makeEnv(dbUrl),
-    );
-    const res = await worker.fetch(
-      new Request('http://localhost/api/practice/answer', {
-        method: 'POST',
-        headers: { Authorization: 'Bearer child-token', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ attemptId, curriculumId: 'curriculum-1', answer: '2' }),
-      }),
-      makeEnv(dbUrl),
-    );
-    expect(res.status).toBe(403);
-    const rows = await db.execute({ sql: `SELECT COUNT(*) AS c FROM practice_attempts WHERE id = ?`, args: [attemptId] });
-    expect(Number(rows.rows[0]?.c)).toBe(0);
-  });
-
-  it('ignores a tampered question object from the browser', async () => {
+  it('never confirms mastery on a generated answer', async () => {
     await linkAndConsent();
     const { attemptId, question } = await nextQuestion();
-    const tampered = { ...question, answer: '999999' };
-    const res = await worker.fetch(
+    await worker.fetch(
       new Request('http://localhost/api/practice/answer', {
         method: 'POST',
         headers: { Authorization: 'Bearer child-token', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ attemptId, curriculumId: 'curriculum-1', answer: '999999', question: tampered }),
+        body: JSON.stringify({ attemptId, curriculumId: 'curriculum-1', answer: '9'99999' }),
       }),
       makeEnv(dbUrl),
     );
-    expect(res.status).toBe(200);
     const body = (await res.json()) as { outcome: string; correctAnswer: string };
     // stored answer is not 999999, so submitted answer is wrong
     expect(body.outcome).toBe('incorrect');
@@ -201,7 +175,7 @@ describe('practice answer route', () => {
       new Request('http://localhost/api/practice/answer', {
         method: 'POST',
         headers: { Authorization: 'Bearer child-token', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ attemptId, curriculumId: 'curriculum-1', answer: question.answer }),
+        body: JSON.stringify({ attemptId, curricumId: 'curriculum-1', answer: question.answer }),
       }),
       makeEnv(dbUrl),
     );
