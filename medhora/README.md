@@ -2,7 +2,7 @@
 
 An adaptive learning platform designed to grow across subjects and school stages, from Primary through Secondary. The first available learning experience is Singapore Primary Mathematics practice.
 
-**The current MEDHORA Primary Mathematics pilot is free to use.** Broader subjects, school stages and parent/teacher experiences are not part of the available pilot.
+**The current MEDHORA Primary Mathematics pilot is free to use.** Learning now continues outside a single question loop: video lessons and worked examples, a chill corner, stories, a pet shop, a study circle of up to five friends, a guided tutor, updates and donation pledges all live in the app. Broader subjects and school stages are still not part of the available pilot.
 
 Tagline: *Every subject. Every learner. Every step forward.*
 
@@ -18,11 +18,16 @@ Tagline: *Every subject. Every learner. Every step forward.*
 ```
 .
 ├── src/                  # React web app
-│   ├── components/       # Logo, Header, Footer
-│   ├── pages/            # LandingPage
+│   ├── components/       # Logo, Header, Footer, StudentAppShell
+│   ├── features/         # Learner spaces (videos, chill, stories, pets, circle, tutor)
+│   ├── pages/            # LandingPage, PracticePage, AdminPage
 │   └── styles/           # global.css
 ├── worker/               # Cloudflare Worker entry
 │   ├── index.ts          # fetch handler / router
+│   ├── features.ts       # Lessons, stories, calm, rewards, updates, donations, tutor
+│   ├── social.ts         # Friend codes, study circle rooms
+│   ├── roles.ts          # Admin allowlist and role-switch rules
+│   ├── http.ts           # Shared JSON/id helpers
 │   ├── db.ts             # Turso helper (server-side only)
 │   └── env.ts            # Env typing
 ├── migrations/           # Numbered SQL migrations for Turso
@@ -85,6 +90,32 @@ TURSO_DATABASE_URL=libsql://... TURSO_AUTH_TOKEN=... npm run import:curriculum
 
 The importer reads `data/curriculum.json` and upserts rows by
 (subject, level, pathway, objective_code). It is safe to run more than once.
+
+## Learning spaces
+
+`migrations/0007_learning_features.sql` adds these spaces. Apply it with
+`npm run db:migrate` before deploying; the Worker returns a clear error until the
+tables exist. Content (videos, worked examples, stories, pets, starter updates) is
+seeded by that migration and can be edited directly in the `lesson_videos`,
+`worked_examples`, `stories`, `pets` and `announcements` tables.
+
+| Space | Route prefix | Notes |
+| --- | --- | --- |
+| Videos and worked examples | `GET /api/learning/materials` | Matched to the learner's saved Primary level. Video links are stable topic pages or topic searches, not fixed video IDs. |
+| Stories | `GET /api/stories`, `POST /api/stories/:id/read` | Matched to the learner's level; reads are recorded per learner. |
+| Chill corner | `POST /api/calm/complete` | One coin per completed minute, capped at ten per break. Breaks never cost points. |
+| Pet shop | `GET /api/rewards`, `POST /api/rewards/pets/:id/buy` | Pets are bought with coins; coins are earned by correct answers (+2) and calm breaks. |
+| Study circle | `GET /api/study`, `POST /api/study/...` | Learners invite friends with a six-character friend code. The server enforces five friends. Rooms are joined with a room code and messages stay inside the room. |
+| Tutor | `POST /api/tutor/ask` | Rule-based hints from the saved curriculum and worked examples. It is not a chat model and needs active guardian consent. |
+| Updates | `GET /api/updates`, `POST /api/updates` | Audience-filtered notices. Teachers and administrators can post. |
+| Donations | `GET /api/donations`, `POST /api/donations`, `POST /api/donations/:id/verify` | Demo ledger only: a pledge is recorded and an administrator verifies it. No payment provider is connected and no card details are collected. |
+| Teacher view | `GET /api/teacher/overview` | Lists the learners linked to the signed-in teacher through `guardian_links`. |
+
+### Roles
+
+- A learner account cannot change its own role; the server refuses it.
+- A parent and a teacher may switch between those two views.
+- `somanipoojasg@gmail.com` and `gksomani@gmail.com` are administrators by email, on top of any account whose `users.role` is `admin`. The email is only read from a Firebase ID token after the token signature has been verified.
 
 ## Scripts
 

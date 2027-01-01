@@ -72,9 +72,14 @@ describe('Medhora Worker Firebase authentication', () => {
     }), env);
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ outcome: 'correct', duplicate: false });
-    expect(execute).toHaveBeenCalledTimes(2);
+    expect(execute).toHaveBeenCalledTimes(3);
     expect(execute).toHaveBeenNthCalledWith(2, expect.objectContaining({
       args: expect.arrayContaining(['firebase-user-123']),
+    }));
+    // A correct answer also earns practice coins for the pet shop.
+    expect(execute).toHaveBeenNthCalledWith(3, expect.objectContaining({
+      sql: expect.stringContaining('coin_ledger'),
+      args: expect.arrayContaining(['firebase-user-123', 2, 'practice']),
     }));
   });
 

@@ -1,6 +1,16 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { User } from 'firebase/auth';
 import type { StudentSummary } from '../lib/api';
+import { featuresApi, type Access } from '../lib/featuresApi';
+import LessonsView from '../features/LessonsView';
+import ChillView from '../features/ChillView';
+import StoriesView from '../features/StoriesView';
+import PetShopView from '../features/PetShopView';
+import StudyCircleView from '../features/StudyCircleView';
+import TutorPanel from '../features/TutorPanel';
+import UpdatesPanel from '../features/UpdatesPanel';
+import DonatePanel from '../features/DonatePanel';
+import TeacherView from '../features/TeacherView';
 import './StudentAppShell.css';
 
 type Persona = 'student' | 'parent' | 'teacher';
@@ -41,6 +51,8 @@ const navigation = [
   ['Chill corner', '☼'], ['Stories', '▤'], ['Pet shop', '♡'], ['Study circle', '◎'],
 ] as const;
 
+const teacherNavigation = ['Teacher', '☰'] as const;
+
 const videoPlaylist = 'UUt9SZgFExNwWTH5T_JnyF-A';
 
 function initials(name: string) {
@@ -69,6 +81,33 @@ export default function StudentAppShell(props: Props) {
   const [pointsOpen, setPointsOpen] = useState(false);
   const [streakOpen, setStreakOpen] = useState(false);
   const [strand, setStrand] = useState('All strands');
+  const [access, setAccess] = useState<Access | null>(null);
+  const [roleNotice, setRoleNotice] = useState('');
+
+  useEffect(() => {
+    let cancelled = false;
+    featuresApi
+      .access(user)
+      .then((result) => { if (!cancelled) setAccess(result); })
+      .catch(() => { if (!cancelled) setAccess(null); });
+    return () => { cancelled = true; };
+  }, [user]);
+
+  const navItems = useMemo(() => {
+    const items: (readonly [string, string])[] = [...navigation];
+    if (access?.persona === 'teacher' || access?.isAdmin) items.splice(3, 0, teacherNavigation);
+    return items;
+  }, [access]);
+
+  async function switchRole(next: 'parent' | 'teacher') {
+    setRoleNotice('');
+    try {
+      await featuresApi.switchPersona(user, next);
+      window.location.reload();
+    } catch (problem) {
+      setRoleNotice(problem instanceof Error ? problem.message : 'Could not change your role.');
+    }
+  }
 
   const groupedTopics = useMemo(() => {
     const groups = new Map<string, CurriculumRow[]>();
@@ -97,7 +136,7 @@ export default function StudentAppShell(props: Props) {
           <button className="mh-close-drawer" aria-label="Close navigation" onClick={closeDrawer}>×</button>
         </div>
         <nav className="mh-nav">
-          {navigation.map(([name, icon]) => (
+          {navItems.map(([name, icon]) => (
             <button key={name} className={view === name ? 'active' : ''} onClick={() => navigate(name)}>
               <span aria-hidden="true">{icon}</span>{name}
             </button>
@@ -155,7 +194,7 @@ export default function StudentAppShell(props: Props) {
             </div>
             <div className="mh-popover-wrap">
               <button className="mh-icon-button" aria-label="Updates" onClick={() => setUpdatesOpen(!updatesOpen)}>♧<i /></button>
-              {updatesOpen && <div className="mh-popover"><strong>Updates</strong><p>You are all caught up. New updates will appear here.</p></div>}
+              {updatesOpen && <div className="mh-popover mh-popover-wide"><UpdatesPanel user={user} onClose={() => setUpdatesOpen(false)} /></div>}
             </div>
             <div className="mh-popover-wrap">
               <button className="mh-avatar" aria-label="Account menu" onClick={() => setMenuOpen(!menuOpen)}>{initials(profile.fullName)}</button>
@@ -164,6 +203,9 @@ export default function StudentAppShell(props: Props) {
                 <button onClick={() => { onEditProfile(); setMenuOpen(false); }}>Change level & topic</button>
                 <button onClick={() => { setMenuOpen(false); navigate('Study circle'); }}>Study circle settings</button>
                 <button onClick={() => { setMenuOpen(false); setDonateOpen(true); }}>Support Medhora</button>
+                {access?.canSwitchPersona ? <button onClick={() => void switchRole(profile.persona === 'teacher' ? 'parent' : 'teacher')}>Switch to {profile.persona === 'teacher' ? 'parent' : 'teacher'} view</button> : null}
+                {access?.isAdmin ? <button onClick={() => { window.location.href = '/admin'; }}>Open admin dashboard</button> : null}
+                {roleNotice ? <p role="alert">{roleNotice}</p> : null}
                 <button onClick={onSignOut}>Sign out</button>
               </div>}
             </div>
@@ -213,9 +255,9 @@ export default function StudentAppShell(props: Props) {
               </section>
               <section className="mh-card mh-tutor-card">
                 <div className="mh-tutor-icon">✧</div><p className="mh-eyebrow">A LITTLE HELP</p><h2>AI Tutor</h2>
-                <p>Stuck on a step? Hints and guided examples will be available here when the tutor is connected.</p>
+                <p>Stuck on a step? Ask for a worked example that matches your saved level.</p>
                 <button className="mh-outline-button" onClick={() => setTutorOpen(true)}>Open tutor <span>→</span></button>
-                <small>Coming soon · Not yet connected</small>
+                <small>Guided hints from the saved curriculum</small>
               </section>
             </div>
 
@@ -249,24 +291,15 @@ export default function StudentAppShell(props: Props) {
           {view === 'Practice' && practiceContent}
 
           {view === 'Videos' && <>
-            <div className="mh-page-heading"><p className="mh-eyebrow">WATCH & LEARN</p><h1>Teaching videos</h1><p>Maths songs and visual explanations from Numberock.</p></div>
-            <div className="mh-video-grid">
-              {[
-                ['Place value','Ones, tens and hundreds','Understand how digits represent value.'],
-                ['Fractions','Fractions as division','Connect fractions with division.'],
-                ['Geometry','Angles and shapes','Explore common shapes and angles.'],
-              ].map(([category,title,description]) => <button className="mh-video-card" key={title} onClick={() => setVideoOpen(true)}><span className="mh-video-art">▶</span><small>{category}</small><strong>{title}</strong><p>{description}</p><em>Open Numberock videos →</em></button>)}
-            </div>
-            <p className="mh-source-note">Videos are provided by Numberock. Choose a video in the embedded channel playlist.</p>
+            <LessonsView user={user} />
+            <p className="mh-source-note">Prefer a channel? <button className="mh-text-link" onClick={() => setVideoOpen(true)}>Open the Numberock playlist</button></p>
           </>}
 
-          {['Chill corner','Stories','Pet shop','Study circle'].includes(view) && <section className="mh-coming-card">
-            <span className="mh-coming-icon">{view === 'Chill corner' ? '☼' : view === 'Stories' ? '▤' : view === 'Pet shop' ? '♡' : '◎'}</span>
-            <p className="mh-eyebrow">A FUTURE MEDHORA FEATURE</p><h1>{view}</h1>
-            <p>This space is part of the Medhora learning plan, but it is not connected yet. No points, stories, pets or group rankings are being simulated.</p>
-            <span className="mh-coming-status">Coming soon · No learner data is collected here</span>
-            <button className="mh-button-primary" onClick={() => navigate('Home')}>Back to Home</button>
-          </section>}
+          {view === 'Chill corner' && <ChillView user={user} />}
+          {view === 'Stories' && <StoriesView user={user} />}
+          {view === 'Pet shop' && <PetShopView user={user} />}
+          {view === 'Study circle' && <StudyCircleView user={user} />}
+          {view === 'Teacher' && <TeacherView user={user} />}
         </main>
       </div>
 
@@ -279,11 +312,11 @@ export default function StudentAppShell(props: Props) {
       </div>}
 
       {tutorOpen && <div className="mh-drawer-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setTutorOpen(false); }}>
-        <aside className="mh-tutor-drawer" role="dialog" aria-modal="true" aria-labelledby="mh-tutor-title"><div className="mh-modal-heading"><div><p className="mh-eyebrow">{levelLabel} · {pathwayLabel}</p><h2 id="mh-tutor-title">AI Tutor</h2></div><button aria-label="Close tutor" onClick={() => setTutorOpen(false)}>×</button></div><div className="mh-tutor-empty"><span>✧</span><strong>Your tutor is getting ready</strong><p>The AI Tutor is not connected yet. It will be able to give topic-matched hints and examples when it is available.</p></div><div className="mh-tutor-input"><input disabled aria-label="Tutor message" placeholder="Tutor chat coming soon" /><button disabled>Send</button></div></aside>
+        <aside className="mh-tutor-drawer" role="dialog" aria-modal="true" aria-labelledby="mh-tutor-title"><TutorPanel user={user} onClose={() => setTutorOpen(false)} /></aside>
       </div>}
 
       {donateOpen && <div className="mh-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setDonateOpen(false); }}>
-        <section className="mh-modal" role="dialog" aria-modal="true" aria-labelledby="mh-donate-title"><p className="mh-eyebrow">KEEP LEARNING OPEN</p><h2 id="mh-donate-title">Support Medhora</h2><p>Donations are voluntary. Learning on Medhora stays free.</p><div className="mh-disabled-donation">Public PayNow donations are disabled pending verification.</div><button className="mh-button-primary" onClick={() => setDonateOpen(false)}>Return to Medhora</button></section>
+        <section className="mh-modal" role="dialog" aria-modal="true" aria-labelledby="mh-donate-title"><DonatePanel user={user} onClose={() => setDonateOpen(false)} /></section>
       </div>}
 
     </div>

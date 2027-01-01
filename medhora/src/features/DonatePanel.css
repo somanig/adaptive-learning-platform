@@ -1,0 +1,22 @@
+.mh-donate { display: grid; gap: 12px; }
+.mh-donate h2 { margin: 2px 0 0; color: #1e103c; font-family: 'Fraunces', Georgia, serif; font-size: 24px; font-weight: 600; }
+.mh-donate h3 { margin: 6px 0 0; color: #1e103c; font-family: 'Fraunces', Georgia, serif; font-size: 17px; font-weight: 600; }
+.mh-donate-intro { margin: 0; color: #6b7280; font-size: 12px; line-height: 1.6; }
+.mh-donate-notice { margin: 0; padding: 9px 12px; border: 1px solid #c7f0d8; border-radius: 11px; background: #f0fdf4; color: #166534; font-size: 12px; }
+.mh-donate-form { display: grid; gap: 12px; padding: 15px; border: 1px solid #e5e7eb; border-radius: 16px; background: #fff; }
+.mh-donate-form fieldset { margin: 0; padding: 0; border: 0; }
+.mh-donate-form legend, .mh-donate-note span { margin-bottom: 6px; color: #4b5563; font-size: 11px; font-weight: 700; }
+.mh-donate-amounts { display: flex; flex-wrap: wrap; gap: 8px; }
+.mh-donate-amount { min-height: 38px; padding: 0 16px; border: 1px solid #e5e7eb; border-radius: 999px; background: #fff; color: #4c1d95; font-size: 12px; font-weight: 700; }
+.mh-donate-amount.selected { border-color: #6d28d9; background: #f5f3ff; }
+.mh-donate-note { display: grid; }
+.mh-donate-note input { min-height: 42px; padding: 0 12px; border: 1px solid #e5e7eb; border-radius: 11px; color: #111827; background: #fff; font-size: 13px; }
+.mh-donate-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.mh-donate-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.mh-donate-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 13px; border: 1px solid #e5e7eb; border-radius: 13px; background: #fff; }
+.mh-donate-list strong { display: block; color: #1e103c; font-size: 14px; }
+.mh-donate-list small { color: #6b7280; font-size: 11px; }
+.mh-donate-list p { margin: 4px 0 0; color: #4b5563; font-size: 12px; }
+@media (max-width: 560px) {
+  .mh-donate-actions > * { width: 100%; justify-content: center; }
+}

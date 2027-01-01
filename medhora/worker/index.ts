@@ -1,8 +1,11 @@
-import { decodeProtectedHeader, importX509, jwtVerify } from 'jose';
+import { decodeJwt, decodeProtectedHeader, importX509, jwtVerify } from 'jose';
 import type { Client } from '@libsql/client/web';
 import type { Env } from './env';
 import { getDb } from './db';
 import { handleGuardianRoute, hasActiveConsent } from './guardian';
+import { awardCoins, handleLearningRoute, loadLearnerContext } from './features';
+import { handleStudyRoute } from './social';
+import { isAdminEmail } from './roles';
 import { computePoints, computeDailyStreak } from './pointsStreak';
 import { generateQuestion, checkAnswer } from '../shared/questionGenerator';
 import type { Question, CurriculumRow } from '../shared/questionGenerator';
@@ -70,6 +73,30 @@ async function authenticatedUid(request: Request, env: Env, verify: Verify): Pro
     return await verify(token, env.FIREBASE_PROJECT_ID);
   } catch {
     return null;
+  }
+}
+
+type SignedInUser = { uid: string; email: string | null };
+
+/**
+ * The Google email is only read after the token itself has been verified, so an
+ * unverified token can never claim an administrator address.
+ */
+async function authenticatedUser(
+  request: Request,
+  env: Env,
+  verify: Verify,
+): Promise<SignedInUser | null> {
+  const match = request.headers.get('Authorization')?.match(/^Bearer ([^\s]+)$/);
+  const token = match?.[1];
+  const uid = await authenticatedUid(request, env, verify);
+  if (!uid || !token) return null;
+  try {
+    const payload = decodeJwt(token);
+    const email = typeof payload.email === 'string' ? payload.email : null;
+    return { uid, email };
+  } catch {
+    return { uid, email: null };
   }
 }
 
@@ -290,6 +317,7 @@ async function handleAnswer(uid: string, request: Request, env: Env): Promise<Re
             VALUES (?, ?, ?, ?, ?, ?, ?)`,
       args: [attemptId, uid, curriculumId, JSON.stringify(question), question.difficulty, answer, outcome],
     });
+    if (outcome === 'correct') await awardCoins(db, uid, 2, 'practice');
     return jsonResponse({ outcome, correctAnswer: question.answer, steps: question.steps, duplicate: false });
   } finally {
     db.close();
@@ -369,7 +397,8 @@ export async function getStudentSummary(db: Db, uid: string) {
   };
 }
 
-async function requireAdmin(db: Db, uid: string): Promise<boolean> {
+async function requireAdmin(db: Db, uid: string, email: string | null): Promise<boolean> {
+  if (isAdminEmail(email)) return true;
   return (await getEnabledRole(db, uid)) === 'admin';
 }
 
@@ -476,8 +505,9 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
       const isAdmin = url.pathname.startsWith('/api/admin/');
       if (isSummary || isAdmin) {
         if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
-        const uid = await authenticatedUid(request, env, verify);
-        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const signedIn = await authenticatedUser(request, env, verify);
+        if (!signedIn) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const { uid } = signedIn;
         const db = getDb(env);
         if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
         try {
@@ -489,7 +519,9 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
             }
             return jsonResponse(await getStudentSummary(db, uid));
           }
-          if (!(await requireAdmin(db, uid))) return jsonResponse({ error: 'Administrator access required.' }, 403);
+          if (!(await requireAdmin(db, uid, signedIn.email))) {
+            return jsonResponse({ error: 'Administrator access required.' }, 403);
+          }
           if (url.pathname === '/api/admin/summary' && request.method === 'GET') {
             return jsonResponse(await getAdminSummary(db));
           }
@@ -541,6 +573,36 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
         if (url.pathname === '/api/practice/next') return handleNext(uid, env, url);
         return handleAnswer(uid, request, env);
+      }
+
+      const isLearningFeature =
+        url.pathname.startsWith('/api/learning/') ||
+        url.pathname.startsWith('/api/study') ||
+        url.pathname.startsWith('/api/stories') ||
+        url.pathname.startsWith('/api/calm/') ||
+        url.pathname.startsWith('/api/rewards') ||
+        url.pathname.startsWith('/api/updates') ||
+        url.pathname.startsWith('/api/donations') ||
+        url.pathname.startsWith('/api/tutor/') ||
+        url.pathname.startsWith('/api/teacher/') ||
+        url.pathname === '/api/me/access' ||
+        url.pathname === '/api/me/persona';
+      if (isLearningFeature) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const signedIn = await authenticatedUser(request, env, verify);
+        if (!signedIn) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          const learner = await loadLearnerContext(db, signedIn.uid, signedIn.email);
+          const study = await handleStudyRoute(db, learner, url, request);
+          if (study) return study;
+          const learning = await handleLearningRoute(db, learner, url, request);
+          if (learning) return learning;
+          return jsonResponse({ error: 'Not found.' }, 404);
+        } finally {
+          db.close();
+        }
       }
       return jsonResponse({ error: 'Not found.' }, 404);
     },

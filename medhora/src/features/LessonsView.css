@@ -1,0 +1,392 @@
+/* Teaching videos screen. All rules are scoped to .mh-lessons so the shared
+   shell stylesheets never need to change. */
+
+.mh-lessons {
+  --mh-lessons-ink: #111827;
+  --mh-lessons-muted: #6b7280;
+  --mh-lessons-line: #e5e7eb;
+  --mh-lessons-violet: #6d28d9;
+  --mh-lessons-bright: #7c3aed;
+  --mh-lessons-soft: #f5f3ff;
+  --mh-lessons-soft-line: #ddd6fe;
+  --mh-lessons-shadow: 0 12px 30px rgba(17, 24, 39, 0.06);
+  color: var(--mh-lessons-ink);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.mh-lessons * {
+  box-sizing: border-box;
+}
+
+.mh-lessons h1,
+.mh-lessons h2,
+.mh-lessons h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.mh-lessons h1 {
+  margin: 3px 0 7px;
+  font-size: 34px;
+}
+
+.mh-lessons h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.mh-lessons h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.mh-lessons .mh-eyebrow {
+  color: #8b5cf6;
+}
+
+.mh-lessons .mh-page-heading {
+  margin: 4px 0 22px;
+}
+
+.mh-lessons .mh-page-heading > p:last-child {
+  margin: 5px 0;
+  color: var(--mh-lessons-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.mh-lessons-status {
+  margin: 0 0 18px;
+  color: var(--mh-lessons-muted);
+  font-size: 12px;
+}
+
+.mh-lessons-error-block {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  margin: 0 0 20px;
+}
+
+.mh-lessons .mh-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mh-lessons-retry {
+  margin-left: 0;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--mh-lessons-violet);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.mh-lessons-retry:hover {
+  background: var(--mh-lessons-bright);
+}
+
+.mh-lessons-retry:focus-visible,
+.mh-lessons-video-link:focus-visible {
+  outline: 2px solid var(--mh-lessons-bright);
+  outline-offset: 2px;
+}
+
+/* Practice methods strip */
+
+.mh-lessons-methods {
+  margin: 0 0 18px;
+  padding: 20px;
+  border: 1px solid var(--mh-lessons-line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--mh-lessons-shadow);
+}
+
+.mh-lessons-methods-head {
+  margin-bottom: 14px;
+}
+
+.mh-lessons-methods-head h2 {
+  margin-top: 3px;
+}
+
+.mh-lessons-methods-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mh-lessons-method {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.mh-lessons-method-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 11px;
+  border: 1px solid var(--mh-lessons-soft-line);
+  border-radius: 999px;
+  color: var(--mh-lessons-violet);
+  background: var(--mh-lessons-soft);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.mh-lessons-method-blurb {
+  margin: 0;
+  color: var(--mh-lessons-muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+/* Sections */
+
+.mh-lessons-section {
+  margin: 0 0 18px;
+  padding: 20px;
+  border: 1px solid var(--mh-lessons-line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--mh-lessons-shadow);
+}
+
+.mh-lessons-section:last-child {
+  margin-bottom: 0;
+}
+
+.mh-lessons-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0f1f4;
+}
+
+.mh-lessons-section-head h2 {
+  margin-top: 3px;
+}
+
+.mh-lessons-count {
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: var(--mh-lessons-violet);
+  background: var(--mh-lessons-soft);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Lesson cards */
+
+.mh-lessons-video-grid {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mh-lessons-video-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--mh-lessons-line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.mh-lessons-video-title {
+  color: var(--mh-lessons-ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.mh-lessons-video-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mh-lessons-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--mh-lessons-soft-line);
+  border-radius: 999px;
+  color: var(--mh-lessons-violet);
+  background: var(--mh-lessons-soft);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.mh-lessons-minutes {
+  color: var(--mh-lessons-muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.mh-lessons-video-blurb {
+  margin: 0;
+  color: var(--mh-lessons-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.mh-lessons-video-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  margin-top: auto;
+  padding: 0 16px;
+  border: 1px solid var(--mh-lessons-soft-line);
+  border-radius: 999px;
+  color: var(--mh-lessons-violet);
+  background: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.mh-lessons-video-link span {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.mh-lessons-video-link:hover {
+  border-color: var(--mh-lessons-bright);
+  color: var(--mh-lessons-bright);
+  background: var(--mh-lessons-soft);
+}
+
+/* Worked examples */
+
+.mh-lessons-examples {
+  display: grid;
+  gap: 14px;
+}
+
+.mh-lessons-example {
+  padding: 16px;
+  border: 1px solid var(--mh-lessons-line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.mh-lessons-example-title {
+  color: var(--mh-lessons-ink);
+}
+
+.mh-lessons-prompt {
+  margin: 8px 0 0;
+  color: #374151;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.mh-lessons-steps {
+  display: grid;
+  gap: 7px;
+  margin: 12px 0 0;
+  padding-left: 20px;
+  color: var(--mh-lessons-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.mh-lessons-steps li {
+  padding-left: 4px;
+}
+
+.mh-lessons-steps li::marker {
+  color: var(--mh-lessons-bright);
+  font-weight: 800;
+}
+
+/* Shared empty state, scoped so this screen also renders outside the shell */
+
+.mh-lessons .mh-empty-inline {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 4px 0;
+  color: var(--mh-lessons-muted);
+}
+
+.mh-lessons .mh-empty-inline > span {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--mh-lessons-bright);
+  background: var(--mh-lessons-soft);
+  font-size: 19px;
+}
+
+.mh-lessons .mh-empty-inline strong {
+  display: block;
+  color: #374151;
+  font-size: 12px;
+}
+
+.mh-lessons .mh-empty-inline p {
+  margin: 4px 0 0;
+  color: #9ca3af;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Responsive */
+
+@media (min-width: 900px) {
+  .mh-lessons-methods-list {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+  }
+
+  .mh-lessons-video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .mh-lessons h1 {
+    font-size: 28px;
+  }
+
+  .mh-lessons-section,
+  .mh-lessons-methods {
+    padding: 16px;
+  }
+
+  .mh-lessons-video-link {
+    width: 100%;
+    justify-content: center;
+  }
+}

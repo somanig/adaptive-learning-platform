@@ -251,10 +251,24 @@ describe('MEDHORA onboarding and topic picker', () => {
     expect(screen.getByText('Add 2 and 3.')).toBeInTheDocument();
   });
 
-  it('renders the eight student workspaces and honest coming-soon views', async () => {
-    const fetchMock = vi.fn()
-      .mockResolvedValueOnce(response({ profile: profileData }))
-      .mockResolvedValueOnce(response(summaryData));
+  it('renders the eight student workspaces with their working views', async () => {
+    const fetchMock = vi.fn((input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes('/api/me/access')) {
+        return Promise.resolve(response({
+          isAdmin: false, persona: 'student', canSwitchPersona: false,
+          canPractise: true, consent: true, email: null, coins: 0,
+        }));
+      }
+      if (url.includes('/api/stories')) {
+        return Promise.resolve(response({
+          stories: [{ id: 'story-bar-model', title: 'The bar model bakery', summary: 'Four friends shared a tray of buns.', minutes: 3, readAt: null }],
+        }));
+      }
+      if (url.includes('/api/me/profile')) return Promise.resolve(response({ profile: profileData }));
+      if (url.includes('/api/me/summary')) return Promise.resolve(response(summaryData));
+      return Promise.resolve(response({}));
+    });
     vi.stubGlobal('fetch', fetchMock);
     render(<PracticePage />);
     const navigation = await screen.findByRole('complementary', { name: 'Main navigation' });
@@ -263,6 +277,7 @@ describe('MEDHORA onboarding and topic picker', () => {
     }
     fireEvent.click(within(navigation).getByRole('button', { name: 'Stories' }));
     expect(screen.getByRole('heading', { name: 'Stories' })).toBeInTheDocument();
-    expect(screen.getByText(/not connected yet/i)).toBeInTheDocument();
+    expect(await screen.findByText('The bar model bakery')).toBeInTheDocument();
+    expect(screen.queryByText(/not connected yet/i)).not.toBeInTheDocument();
   });
 });

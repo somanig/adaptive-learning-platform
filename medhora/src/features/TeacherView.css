@@ -1,0 +1,13 @@
+.mh-teacher-heading { margin: 0 0 12px; color: #1e103c; font-family: 'Fraunces', Georgia, serif; font-size: 19px; font-weight: 600; }
+.mh-teacher-table { display: grid; gap: 6px; }
+.mh-teacher-row { display: grid; grid-template-columns: 1.4fr .6fr .7fr .8fr .9fr; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; color: #111827; font-size: 12px; }
+.mh-teacher-row-head { border: 0; background: transparent; color: #6b7280; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.mh-teacher-post form { display: grid; gap: 11px; }
+.mh-teacher-field { display: grid; gap: 5px; }
+.mh-teacher-field span { color: #4b5563; font-size: 11px; font-weight: 700; }
+.mh-teacher-field input, .mh-teacher-field textarea, .mh-teacher-field select { padding: 9px 11px; border: 1px solid #e5e7eb; border-radius: 11px; color: #111827; background: #fff; font-size: 13px; }
+.mh-teacher-notice { margin: 0; padding: 9px 12px; border: 1px solid #c7f0d8; border-radius: 11px; background: #f0fdf4; color: #166534; font-size: 12px; }
+@media (max-width: 720px) {
+  .mh-teacher-row { grid-template-columns: 1fr 1fr; }
+  .mh-teacher-row-head { display: none; }
+}
