@@ -3,6 +3,7 @@ import type {
   HintLevel,
   LearningState,
   ObjectiveProgressRecord,
+  PracticeMethod,
 } from '../content/types/domain';
 import { EMPTY_CRITERIA, createEmptyProgress, evaluateEvidenceCriteria } from './progress';
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -20,6 +21,7 @@ export interface StateUpdateInput {
   retries?: number;
   misconceptionCode?: string;
   resolvesMisconceptionCodes?: string[];
+  practiceMethod?: PracticeMethod;
   evidenceGroupId: string;
   spacedReviewDays?: number;
   ruleVersion?: string;
@@ -36,6 +38,7 @@ export function updateObjectiveLearningState(
         ...input.existing,
         criteria: input.existing.criteria ?? { ...EMPTY_CRITERIA },
         evidenceGroupIds: [...(input.existing.evidenceGroupIds ?? [])],
+        practiceMethodsUsed: [...(input.existing.practiceMethodsUsed ?? [])],
         stateHistory: [...(input.existing.stateHistory ?? [])],
         misconceptionTags: [...(input.existing.misconceptionTags ?? [])],
         distinctEvidenceGroups:
@@ -75,6 +78,10 @@ export function updateObjectiveLearningState(
   const groupSet = new Set(prev.evidenceGroupIds);
   if (!groupSet.has(input.evidenceGroupId)) groupSet.add(input.evidenceGroupId);
   const evidenceGroupIds = Array.from(groupSet);
+  const practiceMethodsUsed = [...(prev.practiceMethodsUsed ?? [])];
+  if (input.practiceMethod && !practiceMethodsUsed.includes(input.practiceMethod)) {
+    practiceMethodsUsed.push(input.practiceMethod);
+  }
   const isGuidedOrSupported =
     input.mode === 'guided' || (input.mode !== 'diagnostic' && !isIndependentAttempt);
   const guidedTotal = prev.guidedTotal + (isGuidedOrSupported ? 1 : 0);
@@ -127,6 +134,7 @@ export function updateObjectiveLearningState(
     maxHintLevelUsed,
     misconceptionTags,
     evidenceGroupIds,
+    practiceMethodsUsed,
     lastObservedAt: nowIso,
     updatedAt: nowIso,
   };
