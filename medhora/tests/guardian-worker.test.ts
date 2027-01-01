@@ -26,6 +26,8 @@ function makeEnv(dbUrl: string): Env {
 async function applyMigrations(db: Client) {
   const files = [
     '0001_users_and_profiles.sql',
+    '0002_subjects.sql',
+    '0003_curriculum.sql',
     '0004_practice.sql',
     '0005_medhora_profiles.sql',
     '0006_guardian.sql',
@@ -88,6 +90,82 @@ describe('guardian worker routes', () => {
       makeEnv(dbUrl),
     );
     expect(res.status).toBe(403);
+  });
+
+
+  it('returns consent-scoped learning evidence only to the linked guardian', async () => {
+    await db.execute({
+      sql: `INSERT INTO guardian_links (id, guardian_user_id, learner_id, status)
+            VALUES ('link-child-1', 'guardian-1', 'child-1', 'active')`,
+      args: [],
+    });
+    await db.execute({
+      sql: `INSERT INTO consents (id, learner_id, guardian_user_id, scope, version)
+            VALUES ('analytics-consent-1', 'child-1', 'guardian-1', 'analytics', 'v1')`,
+      args: [],
+    });
+    await db.execute({
+      sql: `INSERT INTO curriculum
+            (id, subject, level, pathway, content_strand, sub_strand, topic, objective_text)
+            VALUES ('p4-fractions', 'mathematics', 4, 'common', 'Number', 'Fractions', 'Fractions', 'Compare fractions')`,
+      args: [],
+    });
+    await db.execute({
+      sql: `INSERT INTO practice_attempts
+            (id, uid, curriculum_id, question_json, difficulty, answer_text, outcome, created_at)
+            VALUES
+            ('attempt-1', 'child-1', 'p4-fractions', '{}', '1', '3/4', 'correct', datetime('now', '-1 day')),
+            ('attempt-2', 'child-1', 'p4-fractions', '{}', '1', '2/4', 'incorrect', datetime('now', '-1 day')),
+            ('attempt-3', 'child-1', 'p4-fractions', '{}', '1', '1/4', 'incorrect', datetime('now'))`,
+      args: [],
+    });
+
+    const response = await worker.fetch(
+      new Request('http://localhost/api/guardian/children/child-1/summary', {
+        headers: { Authorization: 'Bearer guardian-token' },
+      }),
+      makeEnv(dbUrl),
+    );
+    expect(response.status).toBe(200);
+    const summary = await response.json() as {
+      attempts: number;
+      correct: number;
+      incorrect: number;
+      activityDaysLast7: number;
+      topicBreakdown: Array<{ topic: string; attempts: number; accuracy: number }>;
+      recentActivity: Array<{ topic: string; outcome: string }>;
+    };
+    expect(summary.attempts).toBe(3);
+    expect(summary.correct).toBe(1);
+    expect(summary.incorrect).toBe(2);
+    expect(summary.activityDaysLast7).toBe(2);
+    expect(summary.topicBreakdown[0]).toMatchObject({ topic: 'Fractions', attempts: 3, accuracy: 33 });
+    expect(summary.recentActivity).toHaveLength(3);
+    expect(JSON.stringify(summary)).not.toContain('3/4');
+
+    const unrelated = await worker.fetch(
+      new Request('http://localhost/api/guardian/children/child-2/summary', {
+        headers: { Authorization: 'Bearer guardian-token' },
+      }),
+      makeEnv(dbUrl),
+    );
+    expect(unrelated.status).toBe(403);
+  });
+
+  it('requires analytics consent before returning child learning insights', async () => {
+    await db.execute({
+      sql: `INSERT INTO guardian_links (id, guardian_user_id, learner_id, status)
+            VALUES ('link-child-1', 'guardian-1', 'child-1', 'active')`,
+      args: [],
+    });
+    const response = await worker.fetch(
+      new Request('http://localhost/api/guardian/children/child-1/summary', {
+        headers: { Authorization: 'Bearer guardian-token' },
+      }),
+      makeEnv(dbUrl),
+    );
+    expect(response.status).toBe(403);
+    expect(await response.json()).toMatchObject({ code: 'ANALYTICS_CONSENT_REQUIRED' });
   });
 
   it('blocks unconsented student from practice and completes full guardian journey', async () => {
