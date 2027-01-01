@@ -272,16 +272,16 @@ describe('topic video catalogue', () => {
       url: 'https://www.youtube.com/watch?v=WMkY_uIku9Q',
     });
     expect(getTopicVideo(5, 'standard', 'Triangle')).toMatchObject({
-      provider: 'Home Campus',
-      url: 'https://www.youtube.com/watch?v=iFyFfdd1ZWE',
+      provider: 'YouTube',
+      url: 'https://www.youtube.com/watch?v=JQUTVgT9RXY',
     });
     expect(getTopicVideo(5, 'standard', 'Volume of Cube and Cuboid')).toMatchObject({
-      provider: 'Home Campus',
-      url: 'https://www.youtube.com/watch?v=kWkKGYWWGqQ',
+      provider: 'YouTube',
+      url: 'https://www.youtube.com/watch?v=LZxXUb9iAZc',
     });
     expect(getTopicVideo(5, 'foundation', 'Volume of Cube and Cuboid')).toMatchObject({
-      provider: 'Home Campus',
-      url: 'https://www.youtube.com/watch?v=kWkKGYWWGqQ',
+      provider: 'YouTube',
+      url: 'https://www.youtube.com/watch?v=LZxXUb9iAZc',
     });
   });
 
