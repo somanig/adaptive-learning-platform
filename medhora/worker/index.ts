@@ -6,6 +6,7 @@ import { handleGuardianRoute, hasActiveConsent } from './guardian';
 import {
   decideEnrollment, handleEnrollment, listEnrollmentRequests, validId,
 } from './enrollment';
+import { listAccounts, updateAccount } from './accounts';
 import {
   editQuestion, evaluateTopicReleaseGate, getReviewPage, getReviewQueue, getReviewerQueueStatus,
   listTopicReleaseGates, releaseSingleTopic, releaseTopics, REVIEW_DIMENSIONS,
@@ -674,6 +675,33 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
               reviewPass: r.content_review_pass,
             });
           }
+          const accountsList = url.pathname === '/api/admin/accounts' || url.pathname === '/api/admin/users';
+          if (accountsList && request.method === 'GET') {
+            return jsonResponse({ accounts: await listAccounts(db) });
+          }
+          const accountUpdate = url.pathname.match(/^\/api\/admin\/(accounts|users)\/([^/]+)$/);
+          if (accountUpdate && request.method === 'PATCH') {
+            let targetUid: string;
+            try { targetUid = decodeURIComponent(accountUpdate[2]!); } catch { return jsonResponse({ error: 'Invalid account ID.' }, 400); }
+            const body = await readJsonObject(request);
+            if (!body) return jsonResponse({ error: 'Invalid JSON body.' }, 400);
+            const role = body.role;
+            const enabled = body.enabled;
+            if (role !== undefined && (typeof role !== 'string' || !['student', 'guardian', 'admin'].includes(role))) {
+              return jsonResponse({ error: 'Role must be student, guardian or admin.' }, 400);
+            }
+            if (enabled !== undefined && typeof enabled !== 'boolean' && enabled !== 0 && enabled !== 1) {
+              return jsonResponse({ error: 'Enabled must be true or false.' }, 400);
+            }
+            const result = await updateAccount(db, {
+              targetUid,
+              actorUid: uid,
+              ...(typeof role === 'string' ? { role } : {}),
+              ...(enabled !== undefined ? { enabled: enabled === true || enabled === 1 } : {}),
+            });
+            if (!result.ok) return jsonResponse({ error: result.error ?? 'Account could not be updated.' }, result.status);
+            return jsonResponse({ updated: result.updated, account: { uid: result.uid, role: result.role, enabled: result.enabled } });
+          }
           return jsonResponse({ error: 'Not found.' }, 404);
         } finally {
           db.close();
@@ -701,9 +729,11 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         const db = getDb(env);
         if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
         try {
-          const role = await getEnabledRole(db, uid);
-          if (!role) return jsonResponse({ error: 'This account has not been enrolled.' }, 403);
-          return jsonResponse({ uid, role });
+          const account = await db.execute({ sql: 'SELECT role, enabled FROM users WHERE uid = ?', args: [uid] });
+          const row = account.rows[0] as { role?: unknown; enabled?: unknown } | undefined;
+          if (!row) return jsonResponse({ error: 'This account has not been enrolled.' }, 403);
+          if (Number(row.enabled) !== 1) return jsonResponse({ error: 'This account is disabled.' }, 403);
+          return jsonResponse({ uid, role: String(row.role) });
         } finally {
           db.close();
         }
@@ -896,7 +926,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
               const result = await withdrawSingleTopic(db, topic, body.note, uid);
               return jsonResponse({ withdrawn: true }, result.status);
             }
-            if (typeof body.digest !== 'string') return jsonResponse({ error: 'A revision is required.' }, 400);
+            if (typeof body.digest !== 'string') return jsonResponse({ error: 'A digest is required.' }, 400);
             const result = await releaseSingleTopic(db, topic, body.digest, uid);
             if (!result.ok) return jsonResponse({ error: result.error ?? 'Release failed.' }, result.status);
             return jsonResponse({ released: true });
