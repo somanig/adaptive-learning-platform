@@ -60,11 +60,23 @@ const topicVideos: Record<string, TopicVideoDetails> = {
     provider: 'Maths Made Easy',
     url: 'https://www.youtube.com/watch?v=44qCJDrmjLU',
   },
+  '4|common|Factors and Multiples': {
+    title: 'How to Find Factors of a Number',
+    description: 'A Primary 4 lesson showing how to identify the factors of a number with worked examples.',
+    provider: 'Practicle Math',
+    url: 'https://www.youtube.com/watch?v=v4Yq_11Chwo',
+  },
   '5|standard|Rate': {
     title: 'Primary 5 Math Question on Rate',
     description: 'A short Singapore Maths worked example showing how quantities are related in a rate problem.',
     provider: 'Practicle Math',
     url: 'https://www.youtube.com/watch?v=R-u5Kzof3hM',
+  },
+  '5|standard|Triangle': {
+    title: 'Primary 5: Different Types of Triangles',
+    description: 'Learn the properties of isosceles, equilateral and right-angled triangles.',
+    provider: 'Home Campus',
+    url: 'https://www.youtube.com/watch?v=iFyFfdd1ZWE',
   },
   '5|standard|Volume of Cube and Cuboid': {
     title: 'Primary 5: Volume of Cubes and Cuboids',
