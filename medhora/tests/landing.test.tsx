@@ -1,10 +1,13 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { User } from 'firebase/auth';
+import { onAuthStateChanged, type User } from 'firebase/auth';
 import { vi } from 'vitest';
 import LandingPage, { StudentHome } from '../src/pages/LandingPage';
 import { medhoraRequest } from '../src/lib/api';
+import { getFirebaseAuth } from '../src/lib/firebase';
 
 vi.mock('../src/lib/api', () => ({ medhoraRequest: vi.fn() }));
+
+vi.mock('firebase/auth', () => ({ onAuthStateChanged: vi.fn(() => () => {}) }));
 
 vi.mock('../src/lib/firebase', () => ({
   getFirebaseAuth: vi.fn(() => new Promise(() => {})),
@@ -108,5 +111,24 @@ describe('LandingPage', () => {
     expect(screen.getByText('No saved practice yet')).toBeInTheDocument();
     expect(screen.getByText('Your topic journey starts here')).toBeInTheDocument();
     expect(screen.getByText(/No practice activity has been recorded/i)).toBeInTheDocument();
+  });
+
+  it('routes a signed-in parent persona to the parent dashboard', async () => {
+    const user = { uid: 'guardian-1', displayName: 'Sample Parent' } as unknown as User;
+    vi.mocked(getFirebaseAuth).mockResolvedValue({} as never);
+    vi.mocked(onAuthStateChanged).mockImplementation(((_auth, callback) => {
+      callback(user);
+      return () => {};
+    }) as never);
+    vi.mocked(medhoraRequest)
+      .mockResolvedValueOnce({ profile: { persona: 'parent' } } as never)
+      .mockResolvedValueOnce({ children: [] } as never);
+
+    render(<LandingPage />);
+
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Parent Dashboard' })).toBeInTheDocument());
+    expect(medhoraRequest).toHaveBeenNthCalledWith(1, user, '/api/me/profile');
+    expect(medhoraRequest).toHaveBeenNthCalledWith(2, user, '/api/guardian/children');
+    expect(screen.queryByRole('heading', { name: /Welcome back/i })).not.toBeInTheDocument();
   });
 });
