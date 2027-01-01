@@ -210,7 +210,7 @@ describe('MEDHORA onboarding and topic picker', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Check my answer' }));
     await flush();
     expect(screen.getByText('That is correct!')).toBeInTheDocument();
-    await advance(1500);
+    await advance(5000);
 
     // Question 2: wrong.
     expect(screen.getByText('What is 4 + 4?')).toBeInTheDocument();
@@ -218,14 +218,14 @@ describe('MEDHORA onboarding and topic picker', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Check my answer' }));
     await flush();
     expect(screen.getByText('Correct answer: 8')).toBeInTheDocument();
-    await advance(1500);
+    await advance(5000);
 
     // Question 3: correct.
     expect(screen.getByText('What is 6 + 1?')).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: '7' } });
     fireEvent.click(screen.getByRole('button', { name: 'Check my answer' }));
     await flush();
-    await advance(1500);
+    await advance(5000);
 
     expect(screen.getByRole('heading', { name: 'Session complete' })).toBeInTheDocument();
     expect(screen.getByText('Right: 2 · Wrong: 1')).toBeInTheDocument();
@@ -246,6 +246,31 @@ describe('MEDHORA onboarding and topic picker', () => {
     await flush();
     expect(screen.getByRole('button', { name: /^Visual models/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Mastery quiz/i })).toBeInTheDocument();
+  });
+
+  it('keeps answer feedback visible long enough to read and exposes question progress accessibly', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('fetch', createFetchMock());
+    render(<PracticePage />);
+    await flush();
+    fireEvent.click(screen.getByRole('button', { name: 'Practice' }));
+    await flush();
+    fireEvent.click(screen.getByRole('button', { name: /^Visual models/i }));
+    await flush();
+
+    const progress = screen.getByRole('progressbar', { name: 'Practice progress' });
+    expect(progress).toHaveAttribute('aria-valuenow', '1');
+    expect(progress).toHaveAttribute('aria-valuetext', 'Question 1 of 3');
+
+    fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: '4' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Check my answer' }));
+    await flush();
+
+    expect(screen.getByRole('status')).toHaveTextContent('Not quite.');
+    await advance(4999);
+    expect(screen.getByText('Not quite.')).toBeInTheDocument();
+    await advance(1);
+    expect(screen.getByText('What is 4 + 4?')).toBeInTheDocument();
   });
 
   it('shows the working after every answer in Guided learning', async () => {

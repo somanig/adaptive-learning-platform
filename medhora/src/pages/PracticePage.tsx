@@ -20,8 +20,8 @@ const curriculum = [...p1, ...p2, ...p3, ...p4, ...p5s, ...p5f, ...p6];
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? '';
 
 // How long a checked answer stays on screen before the next question loads.
-const AUTO_NEXT_MS = 1500;
-const AUTO_NEXT_STEPS_MS = 4000;
+const AUTO_NEXT_MS = 5000;
+const AUTO_NEXT_STEPS_MS = 8000;
 
 type CurriculumRow = {
   id?: string;
@@ -579,8 +579,16 @@ export default function PracticePage() {
               <span>{mode.name} · {curriculumId}</span>
               <span className="mh-progress-label">Question {questionNumber} of {mode.questionCount}</span>
             </div>
-            <div className="mh-practice-progress">
-              <span style={{ width: `${(Math.max(questionNumber - 1, 0) / mode.questionCount) * 100}%` }} />
+            <div
+              className="mh-practice-progress"
+              role="progressbar"
+              aria-label="Practice progress"
+              aria-valuemin={0}
+              aria-valuemax={mode.questionCount}
+              aria-valuenow={questionNumber}
+              aria-valuetext={`Question ${questionNumber} of ${mode.questionCount}`}
+            >
+              <span style={{ width: `${(questionNumber / mode.questionCount) * 100}%` }} />
             </div>
             {question ? (
               <>
@@ -639,7 +647,7 @@ export default function PracticePage() {
                   </button>
                 )}
                 {result && (
-                  <div className={result.outcome === 'correct' ? 'mh-feedback is-correct' : 'mh-feedback is-review'}>
+                  <div role="status" aria-live="polite" className={result.outcome === 'correct' ? 'mh-feedback is-correct' : 'mh-feedback is-review'}>
                     <strong>{result.outcome === 'correct' ? 'That is correct!' : 'Not quite.'}</strong>
                     <p>Correct answer: {result.correctAnswer}</p>
                     {showStepsNow && result.steps.length > 0 && (
@@ -649,7 +657,7 @@ export default function PracticePage() {
                     )}
                     
                     {presentation?.reflectionPrompt && <p className="practice-reflection-prompt"><strong>Think back:</strong> {presentation.reflectionPrompt}</p>}
-                    <p className="practice-next-note">The next question loads by itself.</p>
+                    <p className="practice-next-note">The next question loads automatically after a short pause.</p>
                   </div>
                 )}
               </>
