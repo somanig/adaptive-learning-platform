@@ -49,6 +49,9 @@ function createFetchMock() {
   return vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
     if (url.includes('/api/me/profile')) return response({ profile: profileData });
+    if (url.includes('/api/me/consent-status')) {
+      return response({ active: true, linked: true, linkCode: null, scopes: ['all'] });
+    }
     if (url.includes('/api/me/summary')) return response(summaryData);
     if (url.includes('/api/me/curriculum')) return response({ rows: p6 });
     if (url.includes('/api/practice/next')) {
@@ -135,6 +138,43 @@ describe('MEDHORA onboarding and topic picker', () => {
     expect(await screen.findByRole('heading', { name: 'Parent Dashboard' })).toBeInTheDocument();
     expect(screen.queryByText(/I also want to practise maths as a student/i)).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Maths practice' })).not.toBeInTheDocument();
+  });
+
+  it('keeps a student without consent on the blocked screen and shows no questions', async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes('/api/me/profile')) return response({ profile: profileData });
+      if (url.includes('/api/me/consent-status')) {
+        return response({ active: false, linked: false, linkCode: 'A3K9P2', scopes: [] });
+      }
+      return response({});
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<PracticePage />);
+
+    expect(await screen.findByRole('heading', { name: /ask a parent or guardian to link your account/i })).toBeInTheDocument();
+    expect(screen.getByTestId('student-link-code').textContent).toBe('A3K9P2');
+    expect(screen.queryByLabelText('Topic')).toBeNull();
+    expect(screen.queryByText(/what is 2 \+ 3/i)).toBeNull();
+    expect(fetchMock.mock.calls.some(([input]) => String(input).includes('/api/practice/next'))).toBe(false);
+  });
+
+  it('fails closed when the consent check cannot be read', async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes('/api/me/profile')) return response({ profile: profileData });
+      if (url.includes('/api/me/consent-status')) throw new Error('consent service unavailable');
+      return response({});
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<PracticePage />);
+
+    expect(await screen.findByRole('heading', { name: /ask a parent or guardian to link your account/i })).toBeInTheDocument();
+    expect((await screen.findByTestId('consent-problem')).textContent).toMatch(/could not check the consent setting/i);
+    expect(screen.queryByLabelText('Topic')).toBeNull();
+    expect(fetchMock.mock.calls.some(([input]) => String(input).includes('/api/practice/next'))).toBe(false);
   });
 
   it('shows eight distinct practice method cards below the topic dropdown and no start or next button', async () => {
@@ -330,6 +370,9 @@ describe('MEDHORA onboarding and topic picker', () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input);
       if (url.includes('/api/me/profile')) return response({ profile: profileData });
+      if (url.includes('/api/me/consent-status')) {
+        return response({ active: true, linked: true, linkCode: null, scopes: ['all'] });
+      }
       if (url.includes('/api/me/summary')) return response(summaryData);
       if (url.includes('/api/me/curriculum')) return response({ rows: p6 });
       return response({});

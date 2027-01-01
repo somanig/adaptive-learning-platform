@@ -10,13 +10,31 @@ const mockUser = {
 } as unknown as User;
 
 describe('StudentConsentGate', () => {
-  it('renders the link code and refresh button', () => {
+  it('explains the next step, shows the link code and offers a re-check', () => {
     const onRefresh = vi.fn();
     const onSignOut = vi.fn();
     render(<StudentConsentGate linkCode="A3K9P2" checking={false} onRefresh={onRefresh} onSignOut={onSignOut} />);
+    expect(screen.getByRole('heading', { name: /ask a parent or guardian to link your account/i })).toBeInTheDocument();
+    expect(screen.getByText(/practice stays paused until a parent or guardian links to your account/i)).toBeInTheDocument();
     expect(screen.getByTestId('student-link-code').textContent).toBe('A3K9P2');
-    fireEvent.click(screen.getByRole('button', { name: /check consent status/i }));
+    expect(screen.getByRole('button', { name: /check again/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /check again/i }));
     expect(onRefresh).toHaveBeenCalledTimes(1);
+    expect(onSignOut).not.toHaveBeenCalled();
+  });
+
+  it('says so in plain words when the consent check could not be read', () => {
+    render(
+      <StudentConsentGate
+        linkCode={null}
+        checking={false}
+        problem="We could not check the consent setting just now."
+        onRefresh={vi.fn()}
+        onSignOut={vi.fn()}
+      />,
+    );
+    expect(screen.getByTestId('consent-problem').textContent).toBe('We could not check the consent setting just now.');
+    expect(screen.queryByTestId('student-link-code')).toBeNull();
   });
 });
 
@@ -116,8 +134,9 @@ describe('GuardianDashboard', () => {
 
     await waitFor(() => expect(screen.getByText('Synthetic Child')).toBeTruthy());
 
-    fireEvent.click(screen.getByRole('button', { name: /enable practice & insights/i }));
+    fireEvent.click(screen.getByRole('button', { name: /turn on practice and progress details/i }));
     await waitFor(() => expect(screen.getByRole('button', { name: /withdraw consent/i })).toBeTruthy());
+    expect(screen.getByText(/practice is on · progress details are on/i)).toBeInTheDocument();
     expect(screen.getByText('Topic understanding evidence')).toBeInTheDocument();
     expect(screen.getByText('75% correct')).toBeInTheDocument();
     expect(screen.getByText('Recent learning activity')).toBeInTheDocument();
@@ -132,5 +151,52 @@ describe('GuardianDashboard', () => {
     fireEvent.click(screen.getByRole('button', { name: /delete data/i }));
     fireEvent.click(screen.getByRole('button', { name: /confirm delete/i }));
     await waitFor(() => expect(screen.getByText(/child data deleted/i)).toBeTruthy());
+  });
+
+  it('asks before withdrawing consent and sends nothing until the parent confirms', async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, _init?: RequestInit) => {
+      const url = String(input);
+      if (url.includes('/summary')) {
+        return new Response(JSON.stringify({
+          attempts: 2, correct: 2, incorrect: 0, topicsPractised: 1, lastActive: null,
+          activityDaysLast7: 0, activityByDay: [], topicBreakdown: [], recentActivity: [],
+          loginHistory: [], topicWindowDays: 30,
+        }), { status: 200 });
+      }
+      if (url.includes('/api/guardian/children')) {
+        return new Response(JSON.stringify({
+          children: [{
+            learnerId: 'child-1',
+            fullName: 'Synthetic Child',
+            primaryLevel: 4,
+            mathsPathway: null,
+            consentActive: true,
+            scopes: ['all'],
+            linkedAt: '2026-12-31T00:00:00Z',
+          }],
+        }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ ok: true, learnerId: 'child-1', scope: 'all', granted: false }), { status: 200 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<GuardianDashboard user={mockUser} onSignOut={vi.fn()} />);
+    await waitFor(() => expect(screen.getByText('Synthetic Child')).toBeTruthy());
+
+    fireEvent.click(screen.getByRole('button', { name: /withdraw consent/i }));
+    expect(screen.getByRole('button', { name: /yes, stop practice/i })).toBeInTheDocument();
+    expect(fetchMock.mock.calls.some(([input]) => String(input).includes('/api/guardian/consent'))).toBe(false);
+
+    fireEvent.click(screen.getByRole('button', { name: /keep practice on/i }));
+    expect(screen.queryByRole('button', { name: /yes, stop practice/i })).toBeNull();
+    expect(screen.getByRole('button', { name: /withdraw consent/i })).toBeInTheDocument();
+    expect(fetchMock.mock.calls.some(([input]) => String(input).includes('/api/guardian/consent'))).toBe(false);
+
+    fireEvent.click(screen.getByRole('button', { name: /withdraw consent/i }));
+    fireEvent.click(screen.getByRole('button', { name: /yes, stop practice/i }));
+    await waitFor(() => expect(screen.getByText(/consent withdrawn/i)).toBeTruthy());
+    const consentCalls = fetchMock.mock.calls.filter(([input]) => String(input).includes('/api/guardian/consent'));
+    expect(consentCalls).toHaveLength(1);
+    expect(String(consentCalls[0]![1]?.body)).toContain('"granted":false');
   });
 });

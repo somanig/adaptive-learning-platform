@@ -194,6 +194,7 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
   const [notice, setNotice] = useState('');
   const [exportResult, setExportResult] = useState<GuardianExportResult | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [confirmWithdrawId, setConfirmWithdrawId] = useState<string | null>(null);
 
   const loadChildren = useCallback(async () => {
     setLoading(true);
@@ -261,7 +262,10 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
     try {
       const nextGranted = !hasAnalyticsConsent(child);
       await setChildConsent(user, child.learnerId, 'all', nextGranted);
-      setNotice(nextGranted ? 'Practice and learning-insight consent granted.' : 'Consent withdrawn.');
+      setConfirmWithdrawId(null);
+      setNotice(nextGranted
+        ? 'Practice and progress details are now on for this child.'
+        : 'Consent withdrawn. Practice is paused for this child until you turn it back on.');
       await loadChildren();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Could not update consent.');
@@ -338,20 +342,37 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
               <article className="guardian-child-card" key={child.learnerId}>
                 <div className="guardian-child-heading">
                   <div><span className="guardian-child-avatar" aria-hidden="true">✦</span><div><h3>{child.fullName ?? 'Student account'}</h3><p>{child.primaryLevel ? 'Primary ' + child.primaryLevel : 'Level not set'}{child.mathsPathway ? ' · ' + child.mathsPathway : ''}</p></div></div>
-                  <span className={hasAnalyticsConsent(child) ? 'guardian-consent is-active' : 'guardian-consent'}>Practice: {child.consentActive ? 'Active' : 'Off'} · Insights: {hasAnalyticsConsent(child) ? 'Active' : 'Off'}</span>
+                  <span className={hasAnalyticsConsent(child) ? 'guardian-consent is-active' : 'guardian-consent'}>Practice is {child.consentActive ? 'on' : 'paused'} · Progress details are {hasAnalyticsConsent(child) ? 'on' : 'off'}</span>
                 </div>
 
                 {hasAnalyticsConsent(child) ? (
                   summaries[child.learnerId] ? <LearningSummary summary={summaries[child.learnerId]!} learnerName={child.fullName ?? 'Learner'}/> :
                     <p className="guardian-empty-inline" role="status">{summaryErrors[child.learnerId] ?? 'Loading saved learning insights…'}</p>
                 ) : (
-                  <div className="guardian-consent-prompt"><strong>Learning insights are not enabled yet.</strong><p>Grant practice and analytics consent to see topic progress, recent activity and the weekly summary. You can withdraw consent at any time.</p></div>
+                  <div className="guardian-consent-prompt"><strong>Progress details are off for this child.</strong><p>Turn on practice and progress details to see topics practised, recent activity and the weekly summary. You can switch this off again at any time.</p></div>
                 )}
 
                 <div className="guardian-child-actions">
-                  <button type="button" className="button-primary" onClick={() => void handleToggleConsent(child)} disabled={busy}>
-                    {hasAnalyticsConsent(child) ? 'Withdraw consent' : 'Enable practice & insights'}
-                  </button>
+                  {hasAnalyticsConsent(child) ? (
+                    confirmWithdrawId === child.learnerId ? (
+                      <>
+                        <button type="button" className="button-primary" onClick={() => void handleToggleConsent(child)} disabled={busy}>
+                          Yes, stop practice
+                        </button>
+                        <button type="button" className="button-secondary" onClick={() => setConfirmWithdrawId(null)} disabled={busy}>
+                          Keep practice on
+                        </button>
+                      </>
+                    ) : (
+                      <button type="button" className="button-primary" onClick={() => setConfirmWithdrawId(child.learnerId)} disabled={busy}>
+                        Withdraw consent
+                      </button>
+                    )
+                  ) : (
+                    <button type="button" className="button-primary" onClick={() => void handleToggleConsent(child)} disabled={busy}>
+                      Turn on practice and progress details
+                    </button>
+                  )}
                   <button type="button" className="button-secondary" onClick={() => void handleExport(child.learnerId)} disabled={busy}>Export data</button>
                   {confirmDeleteId === child.learnerId ? (
                     <button type="button" className="button-secondary" onClick={() => void handleDelete(child.learnerId)} disabled={busy}>Confirm delete</button>

@@ -72,6 +72,9 @@ function createFetchMock(question: unknown) {
   return vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
     if (url.includes('/api/me/profile')) return response({ profile: profileData });
+    if (url.includes('/api/me/consent-status')) {
+      return response({ active: true, linked: true, linkCode: null, scopes: ['all'] });
+    }
     if (url.includes('/api/me/summary')) return response(summaryData);
     if (url.includes('/api/me/curriculum')) return response({ rows: p4 });
     if (url.includes('/api/practice/next')) return response({ attemptId: 'attempt-1', curriculumTitle: 'Addition and Subtraction', question });

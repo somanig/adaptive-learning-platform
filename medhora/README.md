@@ -186,7 +186,7 @@ Notes on the import:
 
 ## Open items (later phases)
 
-- Parent sign-up, guardian consent and parent/admin screens
+- Parent sign-up (the guardian link, consent, export and delete screens are built)
 - Admin authentication and role enforcement in the Worker
 - Curriculum import and editing UI
 - Student and parent dashboards
