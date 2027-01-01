@@ -64,6 +64,87 @@ export interface LearnerAttempt {
   createdAt: string | null;
 }
 
+// The child's own row in the identity store. Deletion removes it with the rest of
+// the child's records; export includes it so the download is complete.
+export interface LearnerIdentityRow {
+  id: string;
+  role: string;
+  createdAt: string;
+}
+
+// Practice evidence from the practice module: sessions, attempts and the
+// misconception events recorded against them.
+export interface LearnerSession {
+  id: string;
+  learnerId: string;
+  kind: string;
+  objectiveId: string;
+  startedAt: string;
+  endedAt: string | null;
+}
+
+export interface PracticeAttemptRecord {
+  id: string;
+  learnerId: string;
+  sessionId: string;
+  itemId: string | null;
+  generatedItemId: string | null;
+  response: string;
+  correct: boolean;
+  timeMs: number;
+  hintsUsed: number;
+  misconceptionCode: string | null;
+  practiceMethod: string | null;
+  at: string;
+}
+
+export interface MisconceptionEventRecord {
+  id: string;
+  learnerId: string;
+  objectiveId: string;
+  code: string;
+  attemptId: string;
+  at: string;
+}
+
+// Learning evidence from the learning module. The mastery ledger records which
+// attempts the engine has already applied, so it is part of the child's data.
+export interface LearnerMasteryRecord {
+  learnerId: string;
+  objectiveId: string;
+  state: string;
+  evidenceCount: number;
+  lastSeen: string;
+  nextReviewAt: string | null;
+  strength: number;
+  progressJson: string;
+}
+
+export interface MasteryAppliedAttemptRecord {
+  learnerId: string;
+  attemptId: string;
+  appliedAt: string;
+}
+
+// Every store that keeps child data, reached through one port so guardian code
+// never reads or writes another module's tables. Each delete reports the rows it
+// removed and removes nothing on a repeat call.
+export interface LearnerRecords {
+  getIdentityRow(learnerId: string): Promise<LearnerIdentityRow | null>;
+  listSessions(learnerId: string): Promise<LearnerSession[]>;
+  listPracticeAttempts(learnerId: string): Promise<PracticeAttemptRecord[]>;
+  listMisconceptionEvents(learnerId: string): Promise<MisconceptionEventRecord[]>;
+  listMastery(learnerId: string): Promise<LearnerMasteryRecord[]>;
+  listMasteryAppliedAttempts(learnerId: string): Promise<MasteryAppliedAttemptRecord[]>;
+
+  deleteIdentityRow(learnerId: string): Promise<number>;
+  deleteSessions(learnerId: string): Promise<number>;
+  deletePracticeAttempts(learnerId: string): Promise<number>;
+  deleteMisconceptionEvents(learnerId: string): Promise<number>;
+  deleteMastery(learnerId: string): Promise<number>;
+  deleteMasteryAppliedAttempts(learnerId: string): Promise<number>;
+}
+
 // Audit lines hold only actor, action, target and time. Counts may be added,
 // never child ids, names, emails, ages or learner answers.
 export interface AuditEntry {

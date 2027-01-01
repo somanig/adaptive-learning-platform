@@ -17,6 +17,8 @@ const MIGRATIONS = [
   'api/practice/migrations/0001_practice.sql',
   'api/practice/migrations/0002_practice_method.sql',
   'api/learning/migrations/0001_learning.sql',
+  'api/identity/migrations/0001_identity.sql',
+  'api/guardian/migrations/0001_guardian.sql',
   'api/adapters/turso/migrations/0001_domain_tables.sql',
 ];
 

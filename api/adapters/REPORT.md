@@ -41,7 +41,7 @@ Total lines in the changed and new files: 2,560.
 
 No port method shape was changed. Some port shapes have no matching table on main, and several pilot/module names have a different shape. The adapter migration uses clear new names instead of reusing them silently:
 
-- `guardian_family_links` instead of `guardian_links` (identity and guardian modules both define `guardian_links` with different columns).
+- ~~`guardian_family_links` instead of `guardian_links`~~ — superseded by TASK-046. The identity migration no longer defines its own `guardian_links`, so the guardian adapter and the identity reader both use the one canonical table.
 - `guardian_consent_records` instead of `consents` (guardian module and MEDHORA pilot use that name).
 - `guardian_data_requests` instead of `data_requests` (guardian module and MEDHORA pilot use that name).
 - `guardian_learner_profiles`, `guardian_learner_attempts`, `guardian_learner_accounts` for the guardian export/delete boundary. The port fields (`persona`, `fullName`, `answerText`) do not match identity or practice tables. Connecting these to real identity and practice data is left for a later task.
@@ -68,3 +68,11 @@ This sandbox has no Turso branch credentials in the environment (`TURSO_TEST_BRA
 2. Guardian export/delete boundary tables are adapter-owned for now. If identity and practice tables should be the source, a later task should map `GuardianStore` reads and deletes onto them through module ports.
 3. The content adapter commits multi-step writes (`commitReviewBatch`, `commitReleaseBatch`, `commitWithdrawalBatch`) with sequential statements because `SqlClient` has no transaction method yet. An error partway can leave part of a batch saved. This matches TASK-021's interface; adding a transaction method is a separate change.
 4. `sqlClient.ts` was not changed, so no new test wiring was needed beyond `test:adapters` picking up the new test files by glob.
+
+## TASK-046 - one canonical link table
+
+`guardian_family_links` is gone. `TursoGuardianStore` and `TursoIdentityStore` both read the canonical `guardian_links` table from `api/guardian/migrations/0001_guardian.sql`, which matches the live Turso table and `docs/ARCHITECTURE.md` section 5.3. The identity reader now filters on `status = 'active'`, so a pending or revoked link never grants access.
+
+`api/adapters/turso/learnerRecords.ts` adds `TursoLearnerRecords`, which implements the guardian module's `LearnerRecords` port over `profiles`, `sessions`, `attempts`, `misconception_events`, `mastery` and `mastery_applied_attempts`. This is adapter wiring: the guardian module never reads those tables itself. Every read and delete is scoped by learner id with bound parameters.
+
+`api/adapters/turso/tests/tursoTestDb.ts` now applies the identity and guardian migrations before the domain tables, so a future table-name or column collision fails `npm run test:adapters` instead of reaching production.

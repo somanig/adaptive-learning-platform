@@ -7,7 +7,14 @@ import type {
   GuardianLink,
   GuardianStore,
   LearnerAttempt,
+  LearnerIdentityRow,
+  LearnerMasteryRecord,
   LearnerProfile,
+  LearnerRecords,
+  LearnerSession,
+  MasteryAppliedAttemptRecord,
+  MisconceptionEventRecord,
+  PracticeAttemptRecord,
 } from './ports';
 
 function copy<T>(value: T): T {
@@ -263,5 +270,88 @@ export class MemoryAuditSink implements AuditSink {
   }
   public async list(): Promise<AuditEntry[]> {
     return this.entries.map(copy);
+  }
+}
+
+// In-memory LearnerRecords for tests. Mirrors the queries in the Turso adapter
+// and keeps every store separate so a test can prove each one is reached.
+export class MemoryLearnerRecords implements LearnerRecords {
+  private readonly identityRows = new Map<string, LearnerIdentityRow>();
+  private readonly sessions = new Map<string, LearnerSession>();
+  private readonly practiceAttempts = new Map<string, PracticeAttemptRecord>();
+  private readonly misconceptionEvents = new Map<string, MisconceptionEventRecord>();
+  private readonly mastery = new Map<string, LearnerMasteryRecord>();
+  private readonly masteryLedger = new Map<string, MasteryAppliedAttemptRecord>();
+
+  public seedIdentityRow(row: LearnerIdentityRow): void {
+    this.identityRows.set(row.id, copy(row));
+  }
+  public seedSession(session: LearnerSession): void {
+    this.sessions.set(session.id, copy(session));
+  }
+  public seedPracticeAttempt(attempt: PracticeAttemptRecord): void {
+    this.practiceAttempts.set(attempt.id, copy(attempt));
+  }
+  public seedMisconceptionEvent(event: MisconceptionEventRecord): void {
+    this.misconceptionEvents.set(event.id, copy(event));
+  }
+  public seedMastery(record: LearnerMasteryRecord): void {
+    this.mastery.set(record.learnerId + ':' + record.objectiveId, copy(record));
+  }
+  public seedMasteryAppliedAttempt(record: MasteryAppliedAttemptRecord): void {
+    this.masteryLedger.set(record.learnerId + ':' + record.attemptId, copy(record));
+  }
+
+  public async getIdentityRow(learnerId: string): Promise<LearnerIdentityRow | null> {
+    const value = this.identityRows.get(learnerId);
+    return value ? copy(value) : null;
+  }
+  public async listSessions(learnerId: string): Promise<LearnerSession[]> {
+    return this.byLearner(this.sessions, learnerId);
+  }
+  public async listPracticeAttempts(learnerId: string): Promise<PracticeAttemptRecord[]> {
+    return this.byLearner(this.practiceAttempts, learnerId);
+  }
+  public async listMisconceptionEvents(learnerId: string): Promise<MisconceptionEventRecord[]> {
+    return this.byLearner(this.misconceptionEvents, learnerId);
+  }
+  public async listMastery(learnerId: string): Promise<LearnerMasteryRecord[]> {
+    return this.byLearner(this.mastery, learnerId);
+  }
+  public async listMasteryAppliedAttempts(learnerId: string): Promise<MasteryAppliedAttemptRecord[]> {
+    return this.byLearner(this.masteryLedger, learnerId);
+  }
+
+  public async deleteIdentityRow(learnerId: string): Promise<number> {
+    return this.identityRows.delete(learnerId) ? 1 : 0;
+  }
+  public async deleteSessions(learnerId: string): Promise<number> {
+    return this.removeByLearner(this.sessions, learnerId);
+  }
+  public async deletePracticeAttempts(learnerId: string): Promise<number> {
+    return this.removeByLearner(this.practiceAttempts, learnerId);
+  }
+  public async deleteMisconceptionEvents(learnerId: string): Promise<number> {
+    return this.removeByLearner(this.misconceptionEvents, learnerId);
+  }
+  public async deleteMastery(learnerId: string): Promise<number> {
+    return this.removeByLearner(this.mastery, learnerId);
+  }
+  public async deleteMasteryAppliedAttempts(learnerId: string): Promise<number> {
+    return this.removeByLearner(this.masteryLedger, learnerId);
+  }
+
+  private byLearner<T extends { learnerId: string }>(source: Map<string, T>, learnerId: string): T[] {
+    return [...source.values()].filter((row) => row.learnerId === learnerId).map(copy);
+  }
+  private removeByLearner<T extends { learnerId: string }>(source: Map<string, T>, learnerId: string): number {
+    let deleted = 0;
+    for (const [key, row] of source.entries()) {
+      if (row.learnerId === learnerId) {
+        source.delete(key);
+        deleted += 1;
+      }
+    }
+    return deleted;
   }
 }

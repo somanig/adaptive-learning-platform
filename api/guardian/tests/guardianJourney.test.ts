@@ -5,7 +5,7 @@ import { deleteChildData } from '../deletion';
 import { isGuardianError } from '../errors';
 import { buildChildExport } from '../export';
 import { getConsentStatus, linkChildByCode, listLinkedChildren } from '../linking';
-import { MemoryAuditSink, MemoryGuardianStore } from '../memory';
+import { MemoryAuditSink, MemoryGuardianStore, MemoryLearnerRecords } from '../memory';
 import {
   CHILD_ID,
   GUARDIAN_ID,
@@ -80,7 +80,7 @@ test('guardian journey: link, consent, export, withdraw and delete', async () =>
   await requirePracticeConsent(store, CHILD_ID);
 
   // 7. Guardian exports child data; the request is marked done.
-  const exported = await buildChildExport(store, guardianActor, CHILD_ID, clock);
+  const exported = await buildChildExport(store, new MemoryLearnerRecords(), guardianActor, CHILD_ID, clock);
   assert.equal(exported.status, 'done');
   assert.equal(exported.profile?.learnerId, CHILD_ID);
   assert.equal(exported.attempts.length, 1);
@@ -106,7 +106,7 @@ test('guardian journey: link, consent, export, withdraw and delete', async () =>
   assert.equal(JSON.stringify(withdrawAudit).includes(CHILD_ID), false);
 
   // 9. Guardian deletes child data: records gone, one audit line without child data.
-  const deletion = await deleteChildData(store, audit, guardianActor, CHILD_ID, clock);
+  const deletion = await deleteChildData(store, new MemoryLearnerRecords(), audit, guardianActor, CHILD_ID, clock);
   assert.equal(deletion.status, 'done');
   assert.equal(deletion.deleted.learnerAttemptsDeleted, 1);
   assert.equal(deletion.deleted.learnerProfileDeleted, 1);
@@ -143,8 +143,8 @@ test('a student and an unknown role cannot use guardian operations', async () =>
     }),
     /Guardian access required/,
   );
-  await assert.rejects(() => buildChildExport(store, studentActor, CHILD_ID), /Guardian access required/);
-  await assert.rejects(() => deleteChildData(store, audit, studentActor, CHILD_ID), /Guardian access required/);
+  await assert.rejects(() => buildChildExport(store, new MemoryLearnerRecords(), studentActor, CHILD_ID), /Guardian access required/);
+  await assert.rejects(() => deleteChildData(store, new MemoryLearnerRecords(), audit, studentActor, CHILD_ID), /Guardian access required/);
   await assert.rejects(
     () => linkChildByCode(store, { userId: 'sample-user-y', role: 'parent' }, 'ABC234', fixedClock),
     /Guardian access required/,

@@ -9,12 +9,12 @@ The logic is ported from `medhora/worker/guardian.ts`, the guardian routes in `m
 - `migrations/0001_guardian.sql`: add-only tables `guardian_links`, `consents` and `data_requests` from section 5.3.
 - `linking.ts`: a child gets a pending link with a six-character code; a guardian links by code; guardians list only their own active children; consent status for a child.
 - `consent.ts`: grant or withdraw consent for a scope (`practice`, `analytics`, `all`); active consent check; practice guard.
-- `export.ts`: build the export for a linked child and mark the export request done.
-- `deletion.ts`: delete a child's profile, attempts, account, consents and links, mark the request done, and keep one audit line with no child data.
+- `export.ts`: build the export for a linked child from every store that keeps child data, and mark the export request done.
+- `deletion.ts`: delete a child's records in every store (practice sessions, practice attempts, misconception events, mastery, the mastery ledger, the identity row, the guardian boundary rows, consents and links), mark the request done, and keep one audit line with no child data.
 - `roles.ts`: only the `guardian` role may use guardian operations.
 - `errors.ts`, `validation.ts`: safe errors and input checks.
 
-The module does not own `profiles` or `users`; `api/identity` owns role data. Section 5.3 also lists a `guardian_links` table, so `api/identity` and `api/guardian` both define one. This overlap is noted for a later merge decision.
+The module does not own `profiles` or `users`; `api/identity` owns role data. `guardian_links` is defined only in `migrations/0001_guardian.sql`, in the shape `docs/ARCHITECTURE.md` section 5.3 lists and the live Turso table uses. `api/identity` reads that same table rather than keeping a copy, so a child has one authoritative link row.
 
 ## GuardianStore interface
 
@@ -27,6 +27,8 @@ The module does not own `profiles` or `users`; `api/identity` owns role data. Se
 
 A production Turso adapter fills the learner data methods from the identity and practice modules, so guardian code never reads their tables. `MemoryGuardianStore` in `memory.ts` is the test adapter.
 
+`ports.ts` also defines `LearnerRecords`, the boundary for every store that keeps child data beyond the guardian tables: the child's identity row, practice sessions, practice attempts, misconception events, mastery rows and the mastery applied-attempts ledger. Export reads it and deletion clears it, so no store is missed and no module's tables are read directly. `TursoLearnerRecords` is the production adapter and `MemoryLearnerRecords` is the test adapter.
+
 Audit writes go through the small `AuditSink` interface in `ports.ts`, so the module does not import `api/shared/`. `MemoryAuditSink` is the test adapter. Audit lines hold only actor, action, target, time and counts.
 
 ## Rules
@@ -36,8 +38,8 @@ Audit writes go through the small `AuditSink` interface in `ports.ts`, so the mo
 - Withdrawing consent blocks practice again. Withdrawing `all` withdraws `practice` and `analytics` too.
 - An unknown scope is refused.
 - Only the `guardian` role may link, list, grant or withdraw consent, export or delete.
-- Export returns only that child's records and that guardian's consents.
-- Deletion removes the child's profile, attempts, account, consents and links. The completed delete request keeps `learnerId = null` and the audit line keeps counts only, with no child data.
+- Export returns only that child's records, from every store, and that guardian's consents.
+- Deletion removes the child's records from every store. Each delete reports its count, a repeat delete removes nothing, and audit lines are never removed. The completed delete request keeps `learnerId = null` and the audit line keeps counts only, with no child data.
 - Tests use made-up sample ids and data only.
 
 ## Running tests

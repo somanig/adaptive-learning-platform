@@ -37,7 +37,7 @@ Existing branch files also read while fixing and extending the implementation:
 - Students can read only their own profile. Guardians can read only student profiles with an active link owned by their verified UID. Link lookup accepts the child id and optional guardian id so multiple guardians can be represented without cross-owner ambiguity.
 - Guardian consent is separate from link ownership. A practice grant must belong to the same guardian, remain unwithdrawn and have `practice` or `all` scope. Analytics-only consent does not grant practice.
 - Request guards return generic no-store 401, 403 or 503 responses. Verifier internals, stack traces and other-user details are not returned.
-- `IdentityStore` is the only persistence port. Its memory implementation supports multiple guardian links per child and defensive copies. The SQL file adds only `profiles` and `guardian_links`; consent rows are expected to be joined from the existing unified `consents` table by a future adapter.
+- `IdentityStore` is the only persistence port. Its memory implementation supports multiple guardian links per child and defensive copies. The SQL file adds only `profiles`. Guardian links come from the canonical `guardian_links` table owned by `api/guardian`, which is the shape the live Turso table uses; consent rows are expected to be joined from the unified `consents` table by a future adapter. TASK-046 removed this module's own link table, which duplicated the live name with different columns.
 
 ## Changed files and line counts
 
@@ -53,7 +53,7 @@ Existing branch files also read while fixing and extending the implementation:
 | `api/identity/roleResolution.ts` | added | Enabled server-side role resolution | 19 | roleResolution, authFlow |
 | `api/identity/guardianAccess.ts` | added | Guardian identity, owned active links and consent checks | 56 | guardianAccess, guardianAccess.contract, guardianFlow |
 | `api/identity/index.ts` | added | Public module exports | 10 | Typecheck and importing test suites |
-| `api/identity/migrations/0001_identity.sql` | added | Add-only profiles and guardian_links schema; no passwords | 18 | SQL/source review; not executed |
+| `api/identity/migrations/0001_identity.sql` | added | Add-only `profiles` schema; no passwords. Its `guardian_links` table was removed by TASK-046 in favour of the canonical table | 10 | SQL/source review; `test:adapters` applies it; not executed against Turso |
 | `api/identity/README.md` | added | Module ownership, ports, roles, consent and test command | 48 | Documentation review |
 | `api/identity/tests/roleGuard.test.ts` | added | Basic allowed and refused role cases | 21 | itself |
 | `api/identity/tests/profileLookup.test.ts` | added | Profile access and exact scoped store reads | 77 | itself |

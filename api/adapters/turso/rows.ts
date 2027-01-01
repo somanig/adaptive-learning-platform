@@ -40,3 +40,11 @@ export function readOptionalBooleanFlag(row: SqlRow, field: string): boolean | u
   if (value === null || value === undefined) return undefined;
   return readBooleanFlag(row, field);
 }
+
+export function readNumber(row: SqlRow, field: string): number {
+  const value = row[field];
+  if (typeof value === 'number' && Number.isFinite(value)) return value;
+  if (typeof value === 'bigint') return Number(value);
+  if (typeof value === 'string' && value.trim() !== '' && Number.isFinite(Number(value))) return Number(value);
+  throw new Error(`Expected a number in ${field}.`);
+}

@@ -5,18 +5,27 @@ import type {
   GuardianActor,
   GuardianClock,
   GuardianStore,
+  LearnerRecords,
 } from './ports';
 import { assertGuardianRole } from './roles';
 import { isoNow, requireText } from './validation';
 
 // Child data deletion ported from medhora/worker/guardian.ts and the pilot's
-// deletion_requests/deletion_audit flow. One audit line stays, with no child
-// data: the data request has learnerId = null and the audit entry holds counts.
+// deletion_requests/deletion_audit flow. Every store that keeps child data is
+// cleared. One audit line stays, with no child data: the data request has
+// learnerId = null and the audit entry holds counts only. Audit lines are never
+// deleted.
 
 export interface DeletionCounts {
-  learnerAttemptsDeleted: number;
   learnerProfileDeleted: number;
+  learnerAttemptsDeleted: number;
   learnerAccountDeleted: number;
+  identityRowDeleted: number;
+  sessionsDeleted: number;
+  practiceAttemptsDeleted: number;
+  misconceptionEventsDeleted: number;
+  masteryRecordsDeleted: number;
+  masteryLedgerDeleted: number;
   consentsDeleted: number;
   linksDeleted: number;
 }
@@ -30,6 +39,7 @@ export interface DeletionResult {
 
 export async function deleteChildData(
   store: GuardianStore,
+  records: LearnerRecords,
   audit: AuditSink,
   actor: GuardianActor,
   rawLearnerId: unknown,
@@ -54,10 +64,18 @@ export async function deleteChildData(
     completedAt: null,
   };
   await store.createDataRequest(request);
+  // Leaf records first so no row is left pointing at a parent that is gone:
+  // misconception events reference attempts, and attempts reference sessions.
   const deleted: DeletionCounts = {
+    misconceptionEventsDeleted: await records.deleteMisconceptionEvents(learnerId),
+    practiceAttemptsDeleted: await records.deletePracticeAttempts(learnerId),
+    sessionsDeleted: await records.deleteSessions(learnerId),
+    masteryLedgerDeleted: await records.deleteMasteryAppliedAttempts(learnerId),
+    masteryRecordsDeleted: await records.deleteMastery(learnerId),
     learnerAttemptsDeleted: await store.deleteLearnerAttempts(learnerId),
     learnerProfileDeleted: await store.deleteLearnerProfile(learnerId),
     learnerAccountDeleted: await store.deleteLearnerAccount(learnerId),
+    identityRowDeleted: await records.deleteIdentityRow(learnerId),
     consentsDeleted: await store.deleteConsentsByLearner(learnerId),
     linksDeleted: await store.deleteLinksByLearner(learnerId),
   };
