@@ -221,8 +221,8 @@ async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
     });
     if (!profileResult.rows.length) return jsonResponse({ error: 'Complete your MEDHORA profile before practising.' }, 409);
     const profile = profileResult.rows[0]!;
-    if (String(profile.persona) !== 'student' && Number(profile.practise_as_student) !== 1) {
-      return jsonResponse({ error: 'Choose student practice in your profile to continue.' }, 403);
+    if (String(profile.persona) !== 'student') {
+      return jsonResponse({ error: 'A student profile is required to start practice.' }, 403);
     }
     if (String(profile.persona) === 'student' && !(await hasActiveConsent(db, uid))) {
       return jsonResponse({ error: 'Guardian consent is required before practising.', code: 'CONSENT_REQUIRED' }, 403);
@@ -516,8 +516,8 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           if (isSummary) {
             const profile = await db.execute({ sql: 'SELECT persona, practise_as_student FROM medhora_profiles WHERE uid = ?', args: [uid] });
             const row = profile.rows[0];
-            if (!row || (String(row.persona) !== 'student' && numberValue(row.practise_as_student) !== 1)) {
-              return jsonResponse({ error: 'A student practice profile is required to view this summary.' }, 403);
+            if (!row || String(row.persona) !== 'student') {
+              return jsonResponse({ error: 'A student profile is required to view this summary.' }, 403);
             }
             return jsonResponse(await getStudentSummary(db, uid));
           }
