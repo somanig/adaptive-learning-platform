@@ -207,19 +207,29 @@ export default function PracticePage() {
 
   const [consentStatus, setConsentStatus] = useState<ConsentStatus | null>(null);
   const [consentChecking, setConsentChecking] = useState(false);
+  const [consentProblem, setConsentProblem] = useState<string | null>(null);
 
   const refreshConsentStatus = useCallback(() => {
     if (!user || !profile || profile.persona !== 'student') {
       setConsentStatus(null);
+      setConsentProblem(null);
       return;
     }
     setConsentChecking(true);
     fetchConsentStatus(user)
       .then((data) => {
-        if (typeof data?.active === 'boolean') setConsentStatus(data);
+        if (typeof data?.active === 'boolean') {
+          setConsentStatus(data);
+          setConsentProblem(null);
+          return;
+        }
+        setConsentProblem('We could not read the consent setting for this account yet.');
       })
       .catch(() => {
-        // Keep previous state if network check fails.
+        // Fail closed: an unreadable consent check never opens practice. A status
+        // already confirmed earlier in this session is kept, so a short network
+        // blip does not lock a child out.
+        setConsentProblem('We could not check the consent setting just now.');
       })
       .finally(() => setConsentChecking(false));
   }, [user, profile]);
@@ -642,11 +652,12 @@ export default function PracticePage() {
     );
   }
 
-  if (profile.persona === 'student' && consentStatus && !consentStatus.active) {
+  if (profile.persona === 'student' && consentStatus?.active !== true) {
     return (
       <StudentConsentGate
-        linkCode={consentStatus.linkCode}
+        linkCode={consentStatus?.linkCode ?? null}
         checking={consentChecking}
+        problem={consentProblem}
         onRefresh={refreshConsentStatus}
         onSignOut={handleSignOut}
       />

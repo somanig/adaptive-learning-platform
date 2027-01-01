@@ -36,6 +36,10 @@ All endpoints require a verified Firebase bearer token and an enabled guardian r
 
 The live MEDHORA app (`medhora/src/components/GuardianDashboard.tsx`) provides a child-specific parent workspace with tabs for progress, strengths, topics needing practice, weekly activity and sign-in history. Progress is based on saved attempts and topic-level answer evidence, not a global ability score. Topic signals state their thresholds and are not permanent labels. The parent can link a child, grant or withdraw practice and analytics consent, export the child's data, or request deletion. Analytics are hidden until active `analytics` or `all` consent is present. The Worker records a minimal workspace sign-in timestamp when an authenticated learner opens or saves their profile; no IP address, device fingerprint, email or token is stored. These timestamps are included in guardian export and removed on child deletion. The legacy Cloudflare pilot page (`cloudflare/web/main.tsx`) retains its guardian controls.
 
+Two actions ask before they happen. Withdrawing consent shows "Yes, stop practice" and "Keep practice on", and nothing is sent until the parent picks one. Deleting shows "Confirm delete". Turning consent on takes one click, because it removes no access.
+
+The child's practice screen fails closed. A signed-in student sees the blocked screen whenever consent is not confirmed active, including while the check is still running and when the check cannot be read. The blocked screen names the next step, shows the child's link code when there is one, and offers "Check again"; it never shows a topic list or a question. A consent status already confirmed in the same session is kept through a short network failure, so a blip does not lock a child out mid-lesson.
+
 ## Checking that a request finished
 
 Every export and delete writes one row first, so a request is never silent.
