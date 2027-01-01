@@ -34,20 +34,24 @@ Note: TASK-040 rate limits is done, merged (#311).
 
 1. TASK-037 progress screen with mastery and come back to this: done, merged (#309).
 2. TASK-061 student next steps page: done, merged (#312).
-3. TASK-054 worked examples before practice: draft PR #313.
-4. TASK-060 daily practice, streak and badges: draft PR #314.
-5. TASK-058 adaptive next question with saved reason: draft PR #317.
+3. TASK-054 worked examples before practice: PR #313 open.
+4. TASK-060 daily practice, streak and badges: PR #314 open.
+5. TASK-058 adaptive next question with saved reason: PR #317 open.
 6. TASK-057 diagnostic starting check: PR #319 open.
 7. TASK-055 bar model and picture tools in questions: running now, branch `agent/openhands/task-055-bar-model-questions`. Needs TASK-032, merged.
-8. TASK-047 monitoring dashboards and alerts: draft PR #320.
-9. TASK-064 child data policy and retention expiry: draft PR #325.
-10. TASK-059 re-check, transfer and retention in the live flow: running now, branch `agent/openhands/task-059-recheck-transfer-retention`. Needs TASK-030 and TASK-037, merged.
+8. TASK-047 monitoring dashboards and alerts: PR #320 open.
+9. TASK-064 child data policy and retention expiry: done, merged (#325).
+10. TASK-059 re-check, transfer and retention in the live flow: done, merged (#330).
 11. TASK-077 pause and resume a lesson: running now, branch `agent/openhands/task-077-pause-resume-lesson`. Needs TASK-032, merged.
-12. TASK-081 audit trail viewer: draft PR #326.
-13. TASK-106 animated tutorials and video library: draft PR #328.
+12. TASK-081 audit trail viewer: PR #329 open, draft PR #326 also open for the same task. Freebuff also has PR #332 on another branch. Keep one.
+13. TASK-106 animated tutorials and video library: PR #328 open.
 14. TASK-029 guardian and consent screens in MEDHORA: assigned 2 January, branch `agent/openhands/task-029-guardian-ui` from latest main. Needs TASK-023 and TASK-024, both merged.
 15. TASK-036 report this question button: assigned 2 January, branch `agent/openhands/task-036-report-question` from latest main. Needs TASK-028 and TASK-032, both merged.
 16. TASK-031 MEDHORA write routes on the new Worker: assigned 2 January, branch `agent/openhands/task-031-medhora-write-routes` from latest main. Needs TASK-024, merged.
+17. TASK-052 reviewer helper and queue order: assigned 2 January, branch `agent/openhands/task-052-reviewer-helper` from latest main. Needs TASK-027, merged.
+18. TASK-067 backup and prove a restore: assigned 2 January, branch `agent/openhands/task-067-restore-drill` from latest main. Needs TASK-041 and TASK-049, both merged.
+19. TASK-090 student pathways: assigned 2 January, branch `agent/openhands/task-090-student-pathways` from latest main. Needs TASK-059 and TASK-061, both merged.
+20. TASK-093 teacher role and login: assigned 2 January, branch `agent/openhands/task-093-teacher-role` from latest main. Needs TASK-080, merged.
 
 ## second coder
 
@@ -62,17 +66,17 @@ Note: TASK-040 rate limits is done, merged (#311).
 9. TASK-040 rate limits and abuse controls on every public route: done, merged (#311).
 10. TASK-068 rate-limit ids unique: running now, branch `agent/freebuff/task-068-rate-limit-ids`. Needs TASK-040, merged.
 11. TASK-047 monitoring dashboards and alerts: moved to OpenHands.
-12. TASK-064 child data policy and retention expiry: moved to OpenHands.
-13. TASK-058 adaptive next question with saved reason: moved to OpenHands, draft PR #317. Then TASK-072 read-aloud, text size and keyboard use (needs TASK-038).
+12. TASK-064 child data policy and retention expiry: moved to OpenHands, merged (#325).
+13. TASK-058 adaptive next question with saved reason: moved to OpenHands, PR #317. Then TASK-072 read-aloud, text size and keyboard use (needs TASK-038).
 
-Tasks moved to OpenHands from the roadmap: TASK-059, TASK-077, TASK-081 and TASK-106 (assigned 2 January 2027). Tasks 029, 031 and 036 were assigned to OpenHands on 2 January 2027.
+Tasks moved to OpenHands from the roadmap: TASK-059, TASK-077, TASK-081 and TASK-106 (assigned 2 January 2027). Tasks 029, 031 and 036 were assigned to OpenHands on 2 January 2027. Tasks 052, 067, 090 and 093 were assigned to OpenHands on 2 January 2027.
 
 ## pilot lead
 
 1. TASK-021 Turso adapters for shared, identity and practice: done, merged.
 2. TASK-023 new API Worker skeleton with module routes: done, merged.
 3. TASK-024 move MEDHORA read routes onto the new Worker: done, merged.
-4. TASK-020 tutor: finish the rebase on PR #234. Ready now.
+4. TASK-020 tutor: old PR #234 is closed, needs a fresh start. Ready now.
 5. TASK-029 guardian and consent screens: moved to OpenHands.
 6. TASK-031 MEDHORA write routes on the new Worker: moved to OpenHands.
 7. TASK-033 parent and guardian screens. Needs TASK-029.
