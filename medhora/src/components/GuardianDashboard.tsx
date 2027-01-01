@@ -29,7 +29,7 @@ function formatActivityDate(value: string): string {
 }
 
 function weekDays(summary: ChildLearningSummary) {
-  const counts = new Map(summary.activityByDay.map((day) => [day.day, day.attempts]));
+  const counts = new Map(summary.activityByDay.map((day) => [day.day, day.attempts] as const));
   return Array.from({ length: 7 }, (_, index) => {
     const date = new Date();
     date.setUTCHours(0, 0, 0, 0);
