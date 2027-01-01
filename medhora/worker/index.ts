@@ -1,1 +1,1 @@
-aW1wb3J0
+$(cat /tmp/worker.b64)

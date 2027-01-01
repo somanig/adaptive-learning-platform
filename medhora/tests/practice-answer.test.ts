@@ -1,1 +1,1 @@
-PLACEHOLDER
+$(cat /tmp/test.b64)
