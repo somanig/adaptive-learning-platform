@@ -8,7 +8,7 @@ Plain TypeScript module owning practice sessions, check sessions, diagnostic ses
 - Does not own or write mastery. Mastery is written only by the learning engine.
 - Contains no Firestore, Gemini, database-client or question-generator imports.
 - Each attempt references exactly one reviewed-bank `itemId` or generated `generatedItemId`.
-- Attempt response and result are persisted as the learner's practice evidence. Tests use synthetic identifiers and content only.
+- Attempt response, result and optional selected `practiceMethod` are persisted as the learner's practice evidence. `migrations/0002_practice_method.sql` adds a constrained nullable column so historical attempts remain readable. Tests use synthetic identifiers and content only.
 - `MemoryPracticeStore` is the test adapter. A production Turso adapter and route wiring are separate integration work.
 
 ## Interfaces
