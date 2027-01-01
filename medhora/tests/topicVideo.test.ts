@@ -421,7 +421,10 @@ describe('topic video catalogue', () => {
     expect(getTopicVideo(5, 'foundation', 'Area of Triangle')).toBeNull();
     expect(getTopicVideo(6, 'foundation', 'Algebra')).toBeNull();
     expect(getTopicVideo(6, 'foundation', 'Ratio')).toBeNull();
-    expect(getTopicVideo(6, 'foundation', 'Percentage')).toBeNull();
+    expect(getTopicVideo(6, 'foundation', 'Percentage')).toMatchObject({
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=-TpSqEcAGHE',
+    });
     expect(getTopicVideo(6, 'standard', 'Fraction and Division')).toBeNull();
     expect(getTopicVideo(5, 'standard', 'Concepts of Fractions')).toBeNull();
   });
