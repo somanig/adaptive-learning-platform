@@ -44,6 +44,32 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
       url: 'https://www.youtube.com/watch?v=n3h5zlHP5mQ',
     },
   ],
+  '1|common|Length': {
+    title: 'Measuring Length in Centimetres',
+    description: 'A short visual lesson on measuring and estimating lengths using centimetres.',
+    provider: 'Matholia',
+    url: 'https://www.youtube.com/watch?v=tuBLuIW1U70',
+  },
+  '1|common|Time': [
+    {
+      title: 'Telling Time: AM and PM',
+      description: 'Learn to read a clock to the hour and use AM and PM.',
+      provider: 'Matholia',
+      url: 'https://www.youtube.com/watch?v=xrwQIYmoYhs',
+    },
+    {
+      title: 'Telling Time: Past and To',
+      description: 'Practise reading half-hour times on analogue and digital clocks.',
+      provider: 'Matholia',
+      url: 'https://www.youtube.com/watch?v=f1AavpvRLvo',
+    },
+  ],
+  '1|common|Picture Graphs': {
+    title: 'Making Picture Graphs',
+    description: 'Learn how to organise information and create a simple picture graph.',
+    provider: 'Matholia',
+    url: 'https://www.youtube.com/watch?v=RQDmO1IcTdE',
+  },
   '1|common|Money': {
     title: 'Primary 1: Money',
     description: 'Learn to recognise Singapore currency, count coins and notes, and work with simple money amounts.',
@@ -199,10 +225,10 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     url: 'https://www.youtube.com/watch?v=44qCJDrmjLU',
   },
   '4|common|Numbers up to 100 000': {
-    title: 'Primary 4 Maths: What Is New After Primary 3?',
-    description: 'A short Primary 4 overview that introduces numbers up to 100,000 and rounding off, alongside other new topics.',
-    provider: 'Home Campus',
-    url: 'https://www.youtube.com/watch?v=Dpl9gzchhKI',
+    title: 'Numbers to 100 000',
+    description: 'A focused lesson on reading and understanding numbers up to one hundred thousand.',
+    provider: 'Matholia',
+    url: 'https://www.youtube.com/watch?v=kqz-8C8S-ZY',
   },
   '4|common|Fraction of a Set': {
     title: 'Primary 4 Maths: Fraction of a Set Word Problem',
