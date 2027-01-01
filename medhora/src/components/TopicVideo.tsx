@@ -252,6 +252,20 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     provider: 'NUMBEROCK',
     url: 'https://www.youtube.com/watch?v=GYbmY0D_N8Y',
   },
+  '4|common|Tables, Line Graphs and Pie Charts': [
+    {
+      title: 'Primary 4: Tables and Line Graphs',
+      description: 'Learn to complete a table from data and read information from tables and line graphs.',
+      provider: 'Singapore Spontaneous Math',
+      url: 'https://www.youtube.com/watch?v=SjfNcQdeI7s',
+    },
+    {
+      title: 'Primary 4: Pie Charts',
+      description: 'Learn to read and interpret data displayed in pie charts.',
+      provider: 'Singapore Spontaneous Math',
+      url: 'https://www.youtube.com/watch?v=kHj_R8MDf0c',
+    },
+  ],
   '4|common|Rectangle and Square': {
     title: 'Primary 4: Rectangle and Square',
     description: 'Learn the properties of squares and rectangles and how to draw them accurately.',
