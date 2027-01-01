@@ -11,7 +11,7 @@ on:
 
 permissions:
   contents: read
-  checks: read
+  actions: read
 
 concurrency:
   group: medhora-production-deploy
@@ -52,18 +52,36 @@ jobs:
           echo "Deployment commit: ${COMMIT_SHA}"
           echo "Approval reference: ${APPROVAL_REFERENCE}"
 
-      - name: Confirm Cloud CI passed on the exact commit
+      - name: Wait for Cloud CI to pass on the exact commit
         run: |
-          curl -fsSL \
-            -H "Authorization: Bearer ${GH_TOKEN}" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${GITHUB_REPOSITORY}/commits/${COMMIT_SHA}/check-runs?per_page=100" \
-            -o check-runs.json
-          if ! jq -e '.check_runs[] | select(.name == "CI gate" and .conclusion == "success")' check-runs.json > /dev/null; then
-            echo "Cloud CI has not passed on commit ${COMMIT_SHA}." >&2
-            exit 1
-          fi
-          echo "Cloud CI passed on ${COMMIT_SHA}."
+          echo "Waiting for the Cloud CI workflow on ${COMMIT_SHA}."
+          for attempt in $(seq 1 40); do
+            curl -fsSL \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${COMMIT_SHA}&event=push&per_page=100" \
+              -o workflow-runs.json
+            CI_RUN="$(jq -c --arg sha "${COMMIT_SHA}" '[.workflow_runs[] | select(.name == "Cloud CI" and .head_sha == $sha)] | sort_by(.id) | last // empty' workflow-runs.json)"
+            if [ -n "${CI_RUN}" ]; then
+              CI_STATUS="$(printf '%s' "${CI_RUN}" | jq -r '.status')"
+              CI_CONCLUSION="$(printf '%s' "${CI_RUN}" | jq -r '.conclusion // empty')"
+              CI_URL="$(printf '%s' "${CI_RUN}" | jq -r '.html_url')"
+              echo "Cloud CI: ${CI_STATUS} (${CI_CONCLUSION:-pending}) — ${CI_URL}"
+              if [ "${CI_STATUS}" = "completed" ]; then
+                if [ "${CI_CONCLUSION}" = "success" ]; then
+                  echo "Cloud CI passed on exact commit ${COMMIT_SHA}."
+                  exit 0
+                fi
+                echo "Cloud CI did not pass on ${COMMIT_SHA}." >&2
+                exit 1
+              fi
+            else
+              echo "Cloud CI run for exact commit not visible yet (attempt ${attempt}/40)."
+            fi
+            sleep 15
+          done
+          echo "Timed out waiting for Cloud CI on ${COMMIT_SHA}; deployment was not started." >&2
+          exit 1
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
