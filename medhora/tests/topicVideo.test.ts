@@ -145,7 +145,7 @@ describe('topic video catalogue', () => {
     });
   });
 
-  it('returns the matching P5 Standard number, operations, rate, geometry and volume lessons', () => {
+  it('returns the matching P5 Standard number, operations, rate, angles, geometry and volume lessons', () => {
     expect(getTopicVideo(5, 'standard', 'Numbers up to 10 million')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=jpl12gpy9A0',
@@ -157,6 +157,14 @@ describe('topic video catalogue', () => {
     expect(getTopicVideo(5, 'standard', 'Four Operations')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=1ApORnBAPXQ',
+    });
+    expect(getTopicVideo(5, 'standard', 'Angles')).toMatchObject({
+      provider: 'Singapore Spontaneous Math',
+      url: 'https://www.youtube.com/watch?v=dioTFHUUOOw',
+    });
+    expect(getTopicVideo(5, 'foundation', 'Angles')).toMatchObject({
+      provider: 'Singapore Spontaneous Math',
+      url: 'https://www.youtube.com/watch?v=dioTFHUUOOw',
     });
     expect(getTopicVideo(5, 'standard', 'Rate')).toMatchObject({
       provider: 'Practicle Math',
@@ -185,6 +193,10 @@ describe('topic video catalogue', () => {
   });
 
   it('returns the matching P6 Standard operations, circle, algebra, ratio, percentage and average lessons', () => {
+    expect(getTopicVideo(6, 'standard', 'Volume of Cube and Cuboid')).toMatchObject({
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=kWkKGYWWGqQ',
+    });
     expect(getTopicVideo(6, 'standard', 'Four Operations')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=1ApORnBAPXQ',
@@ -283,6 +295,6 @@ describe('topic video catalogue', () => {
       }
     }
     expect(topicCount).toBe(85);
-    expect(availableCount).toBe(49);
+    expect(availableCount).toBe(52);
   });
 });
