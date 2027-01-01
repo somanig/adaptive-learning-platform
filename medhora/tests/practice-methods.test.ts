@@ -50,8 +50,8 @@ describe('topic practice methods', () => {
       ...algebraQuestion,
       text: 'A rectangle is 4 cm long and 3 cm wide. Find its area.',
     }, 'visual', 'Area and Perimeter');
-    expect(view.visualModel).toMatchObject({ kind: 'reasoning-map' });
-    expect(view.hint).toMatch(/organise the known information/i);
+    expect(view.visualModel).toMatchObject({ kind: 'area-array', left: '4 columns', right: '3 rows' });
+    expect(view.hint).toMatch(/area counts the square units/i);
   });
   it('builds different visual representations for multiplication, fractions, area and ratio', () => {
     const multiplication = presentPracticeQuestion({ ...algebraQuestion, text: 'What is 6 × 4?' }, 'visual', 'Multiplication');
@@ -90,6 +90,40 @@ describe('topic practice methods', () => {
     expect(addition.prompt).toMatch(/12/);
     const division = presentPracticeQuestion({ ...algebraQuestion, text: 'What is 36 ÷ 4?' }, 'real-world', 'Division');
     expect(division.prompt).toMatch(/shares 36 cards equally among 4 groups/i);
+  });
+
+  it('recognises visual models across the main arithmetic and upper-primary topic families', () => {
+    const cases = [
+      ['What is 125 × 100?', 'place-value'],
+      ['What is 84 - 29?', 'number-line'],
+      ['What is 2/3 + 1/6?', 'fraction-parts'],
+      ['What is the average of 4, 7, 10?', 'equal-share'],
+      ['A cyclist travels 60 km in 3 hours. What is the average speed in km/h?', 'rate-table'],
+      ['A cuboid has length 4 cm, width 3 cm and height 2 cm. Find its volume.', 'volume-layer'],
+      ['Two angles lie on a straight line. One angle is 65°. Find the other angle.', 'angle-line'],
+      ['Is 6 a factor of 42?', 'factor-check'],
+    ] as const;
+    for (const [text, kind] of cases) {
+      const view = presentPracticeQuestion({ ...algebraQuestion, text }, 'visual', 'Mathematics');
+      expect(view.visualModel?.kind, text).toBe(kind);
+    }
+  });
+
+  it('provides topic-relevant second strategies beyond multiplication and fractions', () => {
+    const cases = [
+      ['What is 84 - 29?', /addition to check/i],
+      ['What is 25% of 80?', /10% first/i],
+      ['What is the average of 4, 7, 10?', /balance the values/i],
+      ['Divide 24 in the ratio 1:2. What is the first part?', /bar model/i],
+      ['A cyclist travels 60 km in 3 hours. What is the average speed in km/h?', /distance-time table/i],
+      ['A cuboid has length 4 cm, width 3 cm and height 2 cm. Find its volume.', /rectangular layer/i],
+      ['Two angles lie on a straight line. One angle is 65°. Find the other angle.', /180°/i],
+      ['Is 6 a factor of 42?', /whole number/i],
+    ] as const;
+    for (const [text, expected] of cases) {
+      const view = presentPracticeQuestion({ ...algebraQuestion, text }, 'two-ways', 'Mathematics');
+      expect(view.secondStrategy, text).toMatch(expected);
+    }
   });
 
 });

@@ -74,8 +74,8 @@ function visualFor(question: PracticeQuestion, topic: string): VisualModel {
   if (match) return { kind: 'fraction-parts', title: 'Fraction of a set', left: `${match[1]} of ${match[2]} equal parts`, right: match[3]!, explanation: 'Split the whole into the denominator number of equal groups, then take the numerator number of groups.' };
   match = text.match(/^What is (\d+)\/(\d+) \+ (\d+)\/(\d+)\?$/);
   if (match) return { kind: 'fraction-parts', title: 'Fraction parts', left: `${match[1]}/${match[2]}`, right: `${match[3]}/${match[4]}`, explanation: 'The denominators show the size of the equal parts. Combine the matching parts, then simplify if needed.' };
-  match = text.match(/^A rectangle has length (\d+) cm and width (\d+) cm\. What is its area/i);
-  if (match) return { kind: 'area-array', title: 'Rectangle array', left: `${match[1]} columns`, right: `${match[2]} rows`, explanation: 'Area counts the square units covering the inside: rows multiplied by columns.' };
+  match = text.match(/^A rectangle (?:has length (\d+) cm and width (\d+) cm\. What is its area|is (\d+) cm long and (\d+) cm wide\. (?:Find|What is) its area)/i);
+  if (match) { const length = match[1] ?? match[3]; const width = match[2] ?? match[4]; return { kind: 'area-array', title: 'Rectangle array', left: `${length} columns`, right: `${width} rows`, explanation: 'Area counts the square units covering the inside: rows multiplied by columns.' }; }
   match = text.match(/^Divide (\d+) in the ratio (\d+):(\d+)\. What is the first part\?$/);
   if (match) return { kind: 'ratio-bars', title: 'Ratio parts', left: `${match[2]} equal parts`, right: `${match[3]} equal parts`, explanation: 'Add the ratio parts to find the total number of equal units, then share the total.' };
   match = text.match(/^What is (\d+)% of (\d+)\?$/);
@@ -118,10 +118,21 @@ function alternativeStrategy(question: PracticeQuestion): string {
   if (match) return `Use compensation: add ${match[2]} to ${match[1]}, or make a nearby ten/hundred first and adjust.`;
   match = text.match(/^What is (\d+)\/(\d+) of (\d+)\?$/);
   if (match) return `Find one equal part first by dividing ${match[3]} by ${match[2]}, then multiply that part by ${match[1]}.`;
+  match = text.match(/^What is (\d+) - (\d+)\?$/);
+  if (match) return `Use addition to check: add the answer to ${match[2]} and see whether you get ${match[1]}.`;
+  match = text.match(/^What is (\d+)% of (\d+)\?$/);
+  if (match) return `Find 10% first by dividing ${match[2]} by 10, then scale that amount to ${match[1]}%.`;
+  match = text.match(/^What is (\d+)\/(\d+) \+ (\d+)\/(\d+)\?$/);
+  if (match) return 'Draw equal-sized fraction parts or use a common denominator, then add the matching parts.';
   if (/perimeter/i.test(text)) return 'Trace the outside boundary and add every side length. Check that each side is counted once.';
   if (/area/i.test(text)) return 'Count square units in rows and columns, or split the shape into smaller rectangles and combine their areas.';
+  if (/average speed|\bkm in \d+ hours/i.test(text)) return 'Use a distance-time table and check the result by multiplying speed by time to recover the distance.';
   if (/average/i.test(text)) return 'Balance the values around a central amount: the mean is the equal share each value would receive.';
   if (/ratio/i.test(text)) return 'Use a bar model: draw one equal unit for each ratio part, then scale the units to match the total.';
+  if (/average speed|\bkm in \d+ hours/i.test(text)) return 'Use a distance-time table and check the result by multiplying speed by time to recover the distance.';
+  if (/cuboid|volume/i.test(text)) return 'Find the area of one rectangular layer first, then multiply by the number of layers.';
+  if (/angle|straight line/i.test(text)) return 'Use the fact that angles on a straight line total 180°, then check by adding both angles.';
+  if (/factor/i.test(text)) return 'Use the inverse check: divide the number by the proposed factor and see whether the quotient is a whole number.';
   return 'Represent the same information in a different way, such as a labelled diagram, table, number sentence or inverse operation. Check that both methods preserve the same quantities.';
 }
 
