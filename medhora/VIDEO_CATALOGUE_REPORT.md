@@ -7,8 +7,8 @@ Adds a topic-specific video card beneath the selected topic on the live MEDHORA 
 | File | Change | Purpose | Lines now | Tests covering it |
 |---|---|---|---:|---|
 | `medhora/src/components/TopicVideo.tsx` | Added | Exact topic-to-video mapping and accessible video card | 212 | `medhora/tests/topicVideo.test.ts` |
-| `medhora/src/components/TopicVideo.css` | Added | Responsive video-card styling | 1 | Visual review required |
-| `medhora/src/pages/PracticePage.tsx` | Changed | Mounts the topic video card below selected topic metadata | 1 | `medhora/tests/topicVideo.test.ts` |
+| `medhora/src/components/TopicVideo.css` | Added | Responsive video-card styling | 110 | Visual review required |
+| `medhora/src/pages/PracticePage.tsx` | Changed | Mounts the topic video card below selected topic metadata | 739 | `medhora/tests/topicVideo.test.ts` |
 | `medhora/tests/topicVideo.test.ts` | Added | Verifies mappings, pathway isolation, intentional shared lessons and all curriculum topic states | 164 | itself |
 | `medhora/VIDEO_CATALOGUE_REPORT.md` | Added | Change and verification record | 34 | n/a |
 
@@ -21,7 +21,7 @@ The same P5 volume lesson and P6 average lesson are shared between pathways beca
 - Practicle Math: Primary 1 number bonds, Primary 4 factors, Primary 5 rate and triangle-area problem solving.
 - NUMBEROCK: Primary 2 fractions and 3D shapes; Primary 6 ratios.
 - Maths Made Easy: Primary 3 numbers to 10,000 and area/perimeter.
-- Singapore Spontaneous Math: Primary 1 numbers to 100; Primary 2 time.
+- Singapore Spontaneous Math: Primary 1 numbers to 100 and money; Primary 2 money and time.
 - Home Campus: Primary 5 triangle properties and volume; Primary 6 algebra, percentage, average and fraction division.
 
 ## Checks
