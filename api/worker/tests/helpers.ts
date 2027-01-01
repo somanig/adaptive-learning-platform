@@ -1,3 +1,4 @@
+import { MemoryContentStore } from '../../content';
 import { MemoryGuardianStore } from '../../guardian';
 import { MemoryIdentityStore, type IdentityProfile, type TokenVerifier } from '../../identity';
 import { defaultAnswerChecker, MemoryPracticeStore } from '../../practice';
@@ -5,6 +6,7 @@ import { MemorySharedStore, RateLimiter, type RateLimitRule } from '../../shared
 import { createApp, type WorkerApp } from '../app';
 import type { WorkerDeps } from '../deps';
 import { buildRoutes } from '../routes';
+import { MemoryAdminReads } from './memoryAdminReads';
 
 export const NOW_SECONDS = 1_500;
 export const VALID_TOKEN = 'header.payload.signature';
@@ -18,6 +20,17 @@ export const SAMPLE_PROFILES: readonly IdentityProfile[] = [
   { id: 'admin-a', role: 'admin' },
   { id: 'disabled-a', role: 'student', enabled: false },
 ];
+
+export const SAMPLE_LEARNER_PROFILE = {
+  learnerId: 'student-a',
+  persona: 'student',
+  fullName: 'Sample Learner A',
+  age: 10,
+  primaryLevel: 4,
+  mathsPathway: null,
+  createdAt: null,
+  updatedAt: null,
+};
 
 export function verifierFor(subject: string): TokenVerifier {
   return {
@@ -39,14 +52,18 @@ export interface TestApp {
   deps: WorkerDeps;
   identity: MemoryIdentityStore;
   practice: MemoryPracticeStore;
+  content: MemoryContentStore;
   guardian: MemoryGuardianStore;
+  adminReads: MemoryAdminReads;
   shared: MemorySharedStore;
 }
 
 export function createTestApp(options: TestAppOptions = {}): TestApp {
   const identity = new MemoryIdentityStore({ profiles: SAMPLE_PROFILES });
   const practice = new MemoryPracticeStore();
+  const content = new MemoryContentStore();
   const guardian = new MemoryGuardianStore();
+  const adminReads = new MemoryAdminReads();
   const shared = new MemorySharedStore();
   const rules = options.rules ?? {
     read: { limit: 100, windowMs: 60_000 },
@@ -56,14 +73,16 @@ export function createTestApp(options: TestAppOptions = {}): TestApp {
     identityStore: identity,
     verifier: verifierFor(options.subject ?? 'student-a'),
     practiceStore: practice,
+    contentStore: content,
     answerChecker: defaultAnswerChecker,
     guardianStore: guardian,
     sharedStore: shared,
+    adminReads,
     rateLimiter: new RateLimiter(rules),
     nowSeconds: () => NOW_SECONDS,
     ...options.overrides,
   };
-  return { app: createApp(buildRoutes(), deps), deps, identity, practice, guardian, shared };
+  return { app: createApp(buildRoutes(), deps), deps, identity, practice, content, guardian, adminReads, shared };
 }
 
 export function requestJson(
@@ -109,3 +128,48 @@ export async function seedGuardianLink(
     updatedAt: null,
   });
 }
+
+// Seeds one learner session with two attempts (one correct, one incorrect).
+export async function seedLearnerPractice(
+  practice: MemoryPracticeStore,
+  learnerId = 'student-a',
+): Promise<void> {
+  await practice.createSession({
+    id: 'session-1',
+    learnerId,
+    kind: 'practice',
+    objectiveId: 'obj-1',
+    startedAt: '2026-01-06T09:00:00.000Z',
+    endedAt: null,
+  });
+  await practice.createAttemptIfAbsent({
+    id: 'attempt-1',
+    sessionId: 'session-1',
+    learnerId,
+    itemId: null,
+    generatedItemId: 'gen-1',
+    response: '7',
+    correct: true,
+    outcome: 'correct',
+    timeMs: 1_000,
+    hintsUsed: 0,
+    misconceptionCode: null,
+    at: '2026-01-06T09:00:00.000Z',
+  });
+  await practice.createAttemptIfAbsent({
+    id: 'attempt-2',
+    sessionId: 'session-1',
+    learnerId,
+    itemId: null,
+    generatedItemId: 'gen-2',
+    response: '8',
+    correct: false,
+    outcome: 'incorrect',
+    timeMs: 1_500,
+    hintsUsed: 0,
+    misconceptionCode: null,
+    at: '2026-01-06T10:00:00.000Z',
+  });
+}
+
+export const SAMPLE_NOW = (): Date => new Date('2026-01-06T12:00:00.000Z');
