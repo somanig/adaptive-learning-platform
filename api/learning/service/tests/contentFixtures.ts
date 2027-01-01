@@ -3,7 +3,10 @@ import { MemoryContentStore } from '../../../content/memory';
 import type { ContentItem } from '../../../content/ports';
 import { releaseObjective } from '../../../content/reviewRelease';
 import { decideItemReview, submitItemForReview } from '../../../content/reviewSignoff';
-import type { CanonicalQuestionBundle } from '../../../content/types/questionBank';
+import type {
+  CanonicalQuestionBundle,
+  QuestionPurpose,
+} from '../../../content/types/questionBank';
 
 const prepared = prepareQuestionBankMigrationData({
   targetFirebaseProjectId: 'synthetic-project',
@@ -12,26 +15,56 @@ const prepared = prepareQuestionBankMigrationData({
   runId: 'learning-wire-fixture',
 });
 
-const foundTemplate = prepared.bundles.find((bundle) =>
-  bundle.validationRecord.isValid
-  && bundle.confidentialRecord.canonicalAnswer.trim().length > 0
-  && !bundle.publicRecord.requiresHumanReview
-  && bundle.publicRecord.publicationStatus === 'published',
-);
+export interface SeedBankItemOptions {
+  purpose?: QuestionPurpose;
+  misconceptionIds?: string[];
+}
 
-if (!foundTemplate) throw new Error('A valid synthetic bank fixture is required.');
-const template: CanonicalQuestionBundle = foundTemplate;
+export interface SeededBankItem {
+  item: ContentItem;
+  purpose: QuestionPurpose;
+  canonicalAnswer: string;
+}
 
-function cloneBundle(id: string, objectiveId: string): CanonicalQuestionBundle {
-  const bundle = structuredClone(template);
+const templates = new Map<QuestionPurpose, CanonicalQuestionBundle>();
+
+function templateFor(purpose: QuestionPurpose): CanonicalQuestionBundle {
+  const cached = templates.get(purpose);
+  if (cached) return cached;
+  const found = prepared.bundles.find((bundle) =>
+    bundle.publicRecord.purpose === purpose
+    && bundle.validationRecord.isValid
+    && bundle.confidentialRecord.canonicalAnswer.trim().length > 0
+    && !bundle.publicRecord.requiresHumanReview
+    && bundle.publicRecord.publicationStatus === 'published',
+  );
+  if (!found) throw new Error('A valid synthetic ' + purpose + ' bank fixture is required.');
+  const clone = structuredClone(found);
+  templates.set(purpose, clone);
+  return clone;
+}
+
+function cloneBundle(
+  id: string,
+  objectiveId: string,
+  options: SeedBankItemOptions,
+): CanonicalQuestionBundle {
+  const purpose = options.purpose ?? 'guided_practice';
+  const bundle = structuredClone(templateFor(purpose));
   bundle.publicRecord.questionId = id;
   bundle.publicRecord.legacyItemId = id;
   bundle.publicRecord.taskVersionId = id + '-version-1';
   bundle.publicRecord.objectiveId = objectiveId;
   bundle.publicRecord.objectiveTitle = 'Synthetic objective ' + objectiveId;
+  bundle.publicRecord.purpose = purpose;
+  bundle.publicRecord.isTransferVariant = purpose === 'transfer';
+  bundle.publicRecord.isRetentionVariant = purpose === 'retention_check';
   bundle.confidentialRecord.questionId = id;
   bundle.confidentialRecord.legacyItemId = id;
   bundle.confidentialRecord.objectiveId = objectiveId;
+  if (options.misconceptionIds) {
+    bundle.confidentialRecord.misconceptionIds = [...options.misconceptionIds];
+  }
   bundle.versionRecord.versionDocId = 'version-' + id;
   bundle.versionRecord.questionId = id;
   bundle.versionRecord.legacyItemId = id;
@@ -52,13 +85,14 @@ function fixedOptions(prefix: string): { now: () => Date; createId: () => string
   };
 }
 
-/** Seeds one approved and released bank item for check-session tests. */
+/** Seeds one approved and released bank item for check-session and purpose tests. */
 export async function seedReleasedBankItem(
   store: MemoryContentStore,
   id: string,
   objectiveId: string,
-): Promise<ContentItem> {
-  const bundle = cloneBundle(id, objectiveId);
+  options: SeedBankItemOptions = {},
+): Promise<SeededBankItem> {
+  const bundle = cloneBundle(id, objectiveId, options);
   await store.upsertBundlesIdempotent({
     bundles: [bundle],
     workedExamples: [],
@@ -90,5 +124,9 @@ export async function seedReleasedBankItem(
   if (!approve.ok) throw new Error(approve.error ?? 'Synthetic approval failed.');
   const release = await releaseObjective(store, objectiveId, admin, fixedOptions(id + '-release'));
   if (!release.ok) throw new Error(release.error ?? 'Synthetic release failed.');
-  return item;
+  return {
+    item,
+    purpose: bundle.publicRecord.purpose,
+    canonicalAnswer: bundle.confidentialRecord.canonicalAnswer,
+  };
 }

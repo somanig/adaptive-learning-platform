@@ -1,3 +1,56 @@
+# TASK-059 report: re-check, transfer and retention in the live flow
+
+**Branch:** `agent/openhands/task-059-recheck-transfer-retention` from `main`.
+
+## Sources read
+
+`docs/AGENT_CONTEXT.md`, `docs/CODING_RULES.md`, the TASK-059 block in `docs/tasks/ROADMAP_TASKS.md`, the learning rules in `docs/MASTER_DEVELOPMENT_ROADMAP.md`, `api/learning/service/` (TASK-030 base), the learning ports and rules (`engine.ts`, `ports.ts`, `recommendation.ts`, `rules.ts`, `stateTransitions.ts`, `progress.ts`, `masteryModel.ts`, `summary.ts`, `questionSelection.ts`), the practice session and attempt code, the content question-bank evaluator (`questionBankRepository.ts`), and the content review/release helpers used by the test fixtures.
+
+## What changed
+
+- The delivered item's purpose now sets the learning mode when the caller does not name one, so a transfer item is transfer evidence and a retention item is retention evidence in a real practice session.
+- A misconception re-check now runs inside `submitAttempt`. The candidate codes are the learner's own stored hypotheses, the content evaluator decides which of them the delivered item explicitly re-checks, and only a correct unassisted independent, transfer or retention answer clears them. Guided, supported and unrelated correct answers leave the hypothesis open.
+- The revisit prompt now covers every objective with a due `next_review_at`, preferring the objective the recommendation picked. This is how the spaced revisit rule reaches the next activity from a session on another objective.
+
+## Files added or changed
+
+| File | Change | Purpose | Lines now | Tests covering it |
+|---|---|---|---|---|
+| `api/learning/service/sessionMode.ts` | added | Item purpose to learning mode, with session-kind fallback | 32 | `recheckTransferSpacing.test.ts` |
+| `api/learning/service/misconceptionRecheck.ts` | added | Narrow question-bank port, re-check gate and index-to-code mapping | 64 | `recheckTransferSpacing.test.ts` |
+| `api/learning/service/attemptHandling.ts` | changed | Wire purpose-derived mode, misconception re-check and due revisit into `submitAttempt` | 199 | `wire.test.ts`, `recheckTransferSpacing.test.ts` |
+| `api/learning/service/revisit.ts` | changed | `pickDueRevisit` chooses the due revisit across objectives | 60 | `recheckTransferSpacing.test.ts` |
+| `api/learning/service/index.ts` | changed | Export the new modules | 6 | Typecheck |
+| `api/learning/service/tests/contentFixtures.ts` | changed | Seed released bank items by purpose and misconception map | 132 | Helper only |
+| `api/learning/service/tests/recheckTransferSpacing.test.ts` | added | Four cases: re-check clears only on a fresh unassisted independent match (guided and supported work do not), an unrelated correct answer does not clear, transfer follows independent evidence, spacing fires only when due and extends on success | 407 | Self |
+| `api/learning/service/README.md` | changed | Ownership, ports and the new rules | 42 | Documentation |
+| `api/learning/service/REPORT.md` | changed | This report | 90 | Documentation |
+
+Total for the service after the change: about 1,380 lines including tests and docs. No file over 500 lines. No new package. No migration. No Firestore, Firebase, Gemini or network import. No change to `api/learning/` engine rules or ports, `api/practice/`, `api/content/`, `medhora/`, `cloudflare/`, `src/` or `server/`.
+
+## Checks
+
+- `npx tsc --noEmit`: passed (exit 0) after installing the type-only `eslint` package that `tests/questionBankMigration.test.ts` imports; `package.json` was not changed for it.
+- `npm run test:learning-wire`: passed (9 tests, exit 0).
+- `npm run test:learning`: passed (52 tests, exit 0).
+- `npm run lint`: passed (exit 0).
+- `npm run question-bank:validate-drafts`: passed (exit 0).
+- `npm run build`: passed (exit 0).
+- `npm run test`: passed (exit 0).
+- `npx tsx --test tests/*.test.ts`: passed (exit 0).
+- `npm run test:unit`: passed (exit 0).
+- SQL migration: none added or run.
+- Merge and deploy: not performed.
+
+## Open items
+
+1. A caller can still name a learning mode explicitly. That is kept for backwards compatibility with the TASK-030 wire tests. Making the item purpose always win is a later integrity change; it would need those tests to be rewritten around purpose-specific items.
+2. A production Turso adapter for the learning, practice and content ports is separate work (TASK-021 and TASK-022).
+3. The Worker learning routes still return 501, and the practice attempt route still calls `recordAttempt` directly. Route wiring is TASK-031.
+4. No merge. No deploy.
+
+---
+
 # TASK-030 report: connect the learning engine to practice and checks
 
 **Branch:** `agent/freebuff/task-030-engine-wire` from `main`.
