@@ -232,8 +232,8 @@ describe('topic video catalogue', () => {
       url: 'https://www.youtube.com/watch?v=WV5VY76Pf5U',
     });
     expect(getTopicVideo(5, 'standard', 'Numbers up to 10 million')).toMatchObject({
-      provider: 'Practicle Math',
-      url: 'https://www.youtube.com/watch?v=jpl12gpy9A0',
+      provider: 'YouTube',
+      url: 'https://www.youtube.com/watch?v=MloZcl1JJEI',
     });
     expect(getTopicVideo(5, 'foundation', 'Numbers up to 10 million')).toMatchObject({
       provider: 'Practicle Math',
@@ -415,8 +415,8 @@ describe('topic video catalogue', () => {
 
   it('shares only lessons verified for the same concept and keeps other pathways separate', () => {
     expect(getTopicVideo(5, 'foundation', 'Rate')).toMatchObject({
-      provider: 'Practicle Math',
-      url: 'https://www.youtube.com/watch?v=R-u5Kzof3hM',
+      provider: 'YouTube',
+      url: 'https://www.youtube.com/watch?v=jC1K7fM91sE',
     });
     expect(getTopicVideo(5, 'foundation', 'Area of Triangle')).toBeNull();
     expect(getTopicVideo(6, 'foundation', 'Algebra')).toBeNull();
