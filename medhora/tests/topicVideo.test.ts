@@ -75,10 +75,14 @@ describe('topic video catalogue', () => {
     });
   });
 
-  it('returns the matching P3 numbers, multiplication/division and area/perimeter lessons', () => {
+  it('returns the matching P3 numbers, equivalent fractions, multiplication/division and area/perimeter lessons', () => {
     expect(getTopicVideo(3, null, 'Numbers up to 10 000')).toMatchObject({
       provider: 'Maths Made Easy',
       url: 'https://www.youtube.com/watch?v=hkpiNB4jwKM',
+    });
+    expect(getTopicVideo(3, null, 'Equivalent fractions')).toMatchObject({
+      provider: 'NUMBEROCK',
+      url: 'https://www.youtube.com/watch?v=vKXqzpz-G0s',
     });
     expect(getTopicVideo(3, null, 'Multiplication and Division')).toMatchObject({
       provider: 'Practicle Math',
@@ -102,6 +106,14 @@ describe('topic video catalogue', () => {
     expect(getTopicVideo(4, null, 'Angles')).toMatchObject({
       provider: 'iMatter SG',
       url: 'https://www.youtube.com/watch?v=7Qe36NElx3k',
+    });
+    expect(getTopicVideo(4, null, 'Mixed Numbers and Improper Fractions')).toMatchObject({
+      provider: 'Practicle Math',
+      url: 'https://www.youtube.com/watch?v=Z4wC3q2c5Kk',
+    });
+    expect(getTopicVideo(4, null, 'Multiplication and Division')).toMatchObject({
+      provider: 'Practicle Math',
+      url: 'https://www.youtube.com/watch?v=AGtVPsR7YJ8',
     });
     expect(getTopicVideo(4, null, 'Factors and Multiples')).toMatchObject({
       provider: 'Practicle Math',
@@ -180,7 +192,23 @@ describe('topic video catalogue', () => {
     });
   });
 
-  it('provides exact P6 Foundation fraction and average lessons', () => {
+  it('provides exact P5 Foundation fraction lessons and P6 Foundation lessons', () => {
+    expect(getTopicVideo(5, 'foundation', 'Equivalent Fractions')).toMatchObject({
+      provider: 'NUMBEROCK',
+      url: 'https://www.youtube.com/watch?v=vKXqzpz-G0s',
+    });
+    expect(getTopicVideo(5, 'foundation', 'Mixed Numbers and Improper Fractions')).toMatchObject({
+      provider: 'Practicle Math',
+      url: 'https://www.youtube.com/watch?v=Z4wC3q2c5Kk',
+    });
+    expect(getTopicVideo(6, 'foundation', 'Area of Triangle')).toMatchObject({
+      provider: 'Practicle Math',
+      url: 'https://www.youtube.com/watch?v=T68s40H-xig',
+    });
+    expect(getTopicVideo(6, 'foundation', 'Volume of Cube and Cuboid')).toMatchObject({
+      provider: 'Home Campus',
+      url: 'https://www.youtube.com/watch?v=kWkKGYWWGqQ',
+    });
     expect(getTopicVideo(6, 'foundation', 'Fraction and Division')).toMatchObject({
       provider: 'Home Campus',
       url: 'https://www.youtube.com/watch?v=_gA_58BVrlk',
@@ -223,6 +251,6 @@ describe('topic video catalogue', () => {
       }
     }
     expect(topicCount).toBe(85);
-    expect(availableCount).toBe(34);
+    expect(availableCount).toBe(41);
   });
 });
