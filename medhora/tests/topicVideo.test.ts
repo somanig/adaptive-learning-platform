@@ -22,11 +22,24 @@ const curriculumGroups: Array<{ rows: CurriculumRow[]; level: number; pathway: '
 ];
 
 describe('topic video catalogue', () => {
-  it('returns the matching P1 numbers and P2 time lessons', () => {
+  it('returns P1 numbers, money, shapes and multiple-operation lessons, plus P2 time', () => {
     expect(getTopicVideo(1, null, 'Numbers up to 100')).toMatchObject({
       provider: 'Singapore Spontaneous Math',
       url: 'https://www.youtube.com/watch?v=dw60qbCbc7U',
     });
+    expect(getTopicVideo(1, null, '2D Shapes')).toMatchObject({
+      provider: 'NUMBEROCK',
+      url: 'https://www.youtube.com/watch?v=nFvBPFf9ZK0',
+    });
+    const p1Operations = getTopicVideoState(1, null, 'Multiplication and Division');
+    expect(p1Operations.status).toBe('available');
+    if (p1Operations.status === 'available') {
+      expect(p1Operations.videos).toHaveLength(2);
+      expect(p1Operations.videos.map((video) => video.url)).toEqual([
+        'https://www.youtube.com/watch?v=k5LBo2-5DPg',
+        'https://www.youtube.com/watch?v=n3h5zlHP5mQ',
+      ]);
+    }
     expect(getTopicVideo(1, null, 'Money')).toMatchObject({
       provider: 'Singapore Spontaneous Math',
       url: 'https://www.youtube.com/watch?v=FDavAug1mZA',
@@ -47,10 +60,14 @@ describe('topic video catalogue', () => {
     });
   });
 
-  it('returns the matching P2 animated fraction and 3D shape lessons', () => {
+  it('returns the matching P2 fraction, multiplication/division and 3D shape lessons', () => {
     expect(getTopicVideo(2, null, 'Fraction of a Whole')).toMatchObject({
       provider: 'NUMBEROCK',
       url: 'https://www.youtube.com/watch?v=lTce7f6KGE0',
+    });
+    expect(getTopicVideo(2, null, 'Multiplication and Division')).toMatchObject({
+      provider: 'Practicle Math',
+      url: 'https://www.youtube.com/watch?v=BOS5VGZzucM',
     });
     expect(getTopicVideo(2, null, '3D Shapes')).toMatchObject({
       provider: 'NUMBEROCK',
@@ -58,10 +75,14 @@ describe('topic video catalogue', () => {
     });
   });
 
-  it('returns the matching P3 numbers and area/perimeter lessons', () => {
+  it('returns the matching P3 numbers, multiplication/division and area/perimeter lessons', () => {
     expect(getTopicVideo(3, null, 'Numbers up to 10 000')).toMatchObject({
       provider: 'Maths Made Easy',
       url: 'https://www.youtube.com/watch?v=hkpiNB4jwKM',
+    });
+    expect(getTopicVideo(3, null, 'Multiplication and Division')).toMatchObject({
+      provider: 'Practicle Math',
+      url: 'https://www.youtube.com/watch?v=E1Pbudqfbrg',
     });
     expect(getTopicVideo(3, null, 'Area and Perimeter')).toMatchObject({
       provider: 'Maths Made Easy',
@@ -69,14 +90,38 @@ describe('topic video catalogue', () => {
     });
   });
 
-  it('returns the matching P4 factors and multiples lesson', () => {
+  it('returns the matching P4 factors, addition/subtraction, area/perimeter and angles lessons', () => {
+    expect(getTopicVideo(4, null, 'Addition and Subtraction')).toMatchObject({
+      provider: 'Maths Made Easy',
+      url: 'https://www.youtube.com/watch?v=Of5cIkKyisc',
+    });
+    expect(getTopicVideo(4, null, 'Area and Perimeter')).toMatchObject({
+      provider: 'iMatter SG',
+      url: 'https://www.youtube.com/watch?v=7Qe36NElx3k',
+    });
+    expect(getTopicVideo(4, null, 'Angles')).toMatchObject({
+      provider: 'iMatter SG',
+      url: 'https://www.youtube.com/watch?v=7Qe36NElx3k',
+    });
     expect(getTopicVideo(4, null, 'Factors and Multiples')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=v4Yq_11Chwo',
     });
   });
 
-  it('returns the matching P5 Standard rate, triangle area, triangle properties and volume lessons', () => {
+  it('returns the matching P5 Standard number, operations, rate, geometry and volume lessons', () => {
+    expect(getTopicVideo(5, 'standard', 'Numbers up to 10 million')).toMatchObject({
+      provider: 'Practicle Math',
+      url: 'https://www.youtube.com/watch?v=jpl12gpy9A0',
+    });
+    expect(getTopicVideo(5, 'foundation', 'Numbers up to 10 million')).toMatchObject({
+      provider: 'Practicle Math',
+      url: 'https://www.youtube.com/watch?v=jpl12gpy9A0',
+    });
+    expect(getTopicVideo(5, 'standard', 'Four Operations')).toMatchObject({
+      provider: 'Practicle Math',
+      url: 'https://www.youtube.com/watch?v=1ApORnBAPXQ',
+    });
     expect(getTopicVideo(5, 'standard', 'Rate')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=R-u5Kzof3hM',
@@ -99,7 +144,20 @@ describe('topic video catalogue', () => {
     });
   });
 
-  it('returns the matching P6 Standard algebra, ratio, percentage and average lessons', () => {
+  it('returns the matching P6 Standard operations, circle, algebra, ratio, percentage and average lessons', () => {
+    expect(getTopicVideo(6, 'standard', 'Four Operations')).toMatchObject({
+      provider: 'Practicle Math',
+      url: 'https://www.youtube.com/watch?v=1ApORnBAPXQ',
+    });
+    const circleLessons = getTopicVideoState(6, 'standard', 'Area and Circumference of Circle');
+    expect(circleLessons.status).toBe('available');
+    if (circleLessons.status === 'available') {
+      expect(circleLessons.videos).toHaveLength(2);
+      expect(circleLessons.videos.map((video) => video.url)).toEqual([
+        'https://www.youtube.com/watch?v=XPihvDrsRg4',
+        'https://www.youtube.com/watch?v=wxDWyDVnp8w',
+      ]);
+    }
     expect(getTopicVideo(6, 'standard', 'Algebra')).toMatchObject({
       provider: 'Home Campus',
       url: 'https://www.youtube.com/watch?v=BzOICjzvvJk',
@@ -153,15 +211,18 @@ describe('topic video catalogue', () => {
         const state = getTopicVideoState(group.level, group.pathway, topic);
         if (state.status === 'available') {
           availableCount += 1;
-          expect(state.video.url).toMatch(/^https:\/\/www\.youtube\.com\/watch\?v=/);
-          expect(state.video.title.length).toBeGreaterThan(0);
-          expect(state.video.provider.length).toBeGreaterThan(0);
+          expect(state.videos.length).toBeGreaterThan(0);
+          for (const video of state.videos) {
+            expect(video.url).toMatch(/^https:\/\/www\.youtube\.com\/watch\?v=/);
+            expect(video.title.length).toBeGreaterThan(0);
+            expect(video.provider.length).toBeGreaterThan(0);
+          }
         } else {
           expect(state.status).toBe('coming-soon');
         }
       }
     }
     expect(topicCount).toBe(85);
-    expect(availableCount).toBe(22);
+    expect(availableCount).toBe(34);
   });
 });
