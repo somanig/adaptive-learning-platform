@@ -260,7 +260,7 @@ Each task was merged to main after Freebuff checked it against its scope. Full r
 - TASK-009 - Points and daily streak from real practice, plus fix for the flaky decimal test. Merged as 1c087b0. Deployed with TASK-012 on 2026-12-31.
 - TASK-010 - Trim PR #198 to three practice modes and complete its report (chatgpt). Merged as 2fadc68, deployed.
 - TASK-011 - Merge rules and the architecture doc (freebuff). Merged as 40bfadb.
-- TASK-012 - Guardian link, consent, export and delete for MEDHORA, plus PDF removal and repo safety CI check. Merged as 4961af4. Freebuff fixed one bug before merge: only the practice or all consent scope lets a child practise. Deployed on 2026-12-31.
+- TASK-012 - Guardian link, consent, export and delete for MEDHORA, plus PDF removal and repo safety CI check. Merged as 4961af4. Freebuff fixed one bug before merge: only the consent scope lets a child practise. Deployed on 2026-12-31.
 - TASK-015 - Shared services into api/shared: audit log, feature flags all off by default, rate limiter, safe error replies, input checks, monitoring hook and the add-only migration (freebuff). Merged as 1ade1ce. Not yet deployed.
 - TASK-016 - Practice sessions and attempts into api/practice with a store interface (chatgpt, gpt6). Merged as 132d472. Not yet deployed.
 - TASK-017 - Sign-in checks and roles into api/identity with a store interface (chatgpt, gpt1). Merged as e1bf4b56. Not yet deployed.

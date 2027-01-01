@@ -48,7 +48,7 @@
     "test:learning": "tsx --test api/learning/tests/*.test.ts",
     "test:learning-wire": "tsx --test api/learning/service/tests/*.test.ts",
     "test:admin": "tsx --test api/admin/tests/*.test.ts",
-    "test:backup": "tsx --test api/backup/tests/*.test.ts"
+    "test:backup": "tsx --test api/backup/tests/*.test.ts scripts/tests/*.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
