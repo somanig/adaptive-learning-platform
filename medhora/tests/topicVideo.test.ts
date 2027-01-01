@@ -228,8 +228,8 @@ describe('topic video catalogue', () => {
 
   it('returns the matching P5 Standard number, operations, rate, angles, geometry and volume lessons', () => {
     expect(getTopicVideo(5, 'standard', 'Fraction and Division')).toMatchObject({
-      provider: 'Tambuwal Maths Class',
-      url: 'https://www.youtube.com/watch?v=KMKkRL0pq3c',
+      provider: 'YouTube',
+      url: 'https://www.youtube.com/watch?v=WV5VY76Pf5U',
     });
     expect(getTopicVideo(5, 'standard', 'Numbers up to 10 million')).toMatchObject({
       provider: 'Practicle Math',
@@ -261,8 +261,8 @@ describe('topic video catalogue', () => {
       ]);
     }
     expect(getTopicVideo(5, 'standard', 'Rate')).toMatchObject({
-      provider: 'Practicle Math',
-      url: 'https://www.youtube.com/watch?v=R-u5Kzof3hM',
+      provider: 'YouTube',
+      url: 'https://www.youtube.com/watch?v=jC1K7fM91sE',
     });
     expect(getTopicVideo(5, 'standard', 'Area of Triangle')).toMatchObject({
       provider: 'Practicle Math',
@@ -339,8 +339,8 @@ describe('topic video catalogue', () => {
       url: 'https://www.youtube.com/watch?v=wwTd5qttmDg',
     });
     expect(getTopicVideo(5, 'foundation', 'Rate')).toMatchObject({
-      provider: 'Practicle Math',
-      url: 'https://www.youtube.com/watch?v=R-u5Kzof3hM',
+      provider: 'YouTube',
+      url: 'https://www.youtube.com/watch?v=jC1K7fM91sE',
     });
     expect(getTopicVideo(5, 'foundation', 'Perpendicular and Parallel Lines')).toMatchObject({
       provider: 'Home Campus',
