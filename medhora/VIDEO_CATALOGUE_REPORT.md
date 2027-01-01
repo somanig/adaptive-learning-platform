@@ -6,14 +6,14 @@ Adds a topic-specific video card beneath the selected topic on the live MEDHORA 
 ## Files
 | File | Change | Purpose | Lines now | Tests covering it |
 |---|---|---|---:|---|
-| `medhora/src/components/TopicVideo.tsx` | Added | Exact topic-to-video mapping and accessible video card | 200 | `medhora/tests/topicVideo.test.ts` |
+| `medhora/src/components/TopicVideo.tsx` | Added | Exact topic-to-video mapping and accessible video card | 212 | `medhora/tests/topicVideo.test.ts` |
 | `medhora/src/components/TopicVideo.css` | Added | Responsive video-card styling | 1 | Visual review required |
 | `medhora/src/pages/PracticePage.tsx` | Changed | Mounts the topic video card below selected topic metadata | 1 | `medhora/tests/topicVideo.test.ts` |
-| `medhora/tests/topicVideo.test.ts` | Added | Verifies mappings, pathway isolation, intentional shared lessons and all curriculum topic states | 156 | itself |
+| `medhora/tests/topicVideo.test.ts` | Added | Verifies mappings, pathway isolation, intentional shared lessons and all curriculum topic states | 164 | itself |
 | `medhora/VIDEO_CATALOGUE_REPORT.md` | Added | Change and verification record | 34 | n/a |
 
 ## Catalogue
-19 of 85 curriculum topic/pathway combinations have verified matching videos. The remaining 66 show Coming soon. Mappings cover P1 Numbers up to 100 and Addition and Subtraction; P2 Fraction of a Whole, Time and 3D Shapes; P3 Numbers up to 10 000 and Area and Perimeter; P4 Factors and Multiples; P5 Standard Rate, Triangle, Area of Triangle and Volume of Cube and Cuboid; P5 Foundation Volume of Cube and Cuboid; P6 Standard Algebra, Percentage, Ratio and Average of a Set of Data; P6 Foundation Fraction and Division and Average of a Set of Data.
+21 of 85 curriculum topic/pathway combinations have verified matching videos. The remaining 64 show Coming soon. Mappings cover P1 Numbers up to 100, Addition and Subtraction, and Money; P2 Fraction of a Whole, Time, Money and 3D Shapes; P3 Numbers up to 10 000 and Area and Perimeter; P4 Factors and Multiples; P5 Standard Rate, Triangle, Area of Triangle and Volume of Cube and Cuboid; P5 Foundation Volume of Cube and Cuboid; P6 Standard Algebra, Percentage, Ratio and Average of a Set of Data; P6 Foundation Fraction and Division and Average of a Set of Data.
 
 The same P5 volume lesson and P6 average lesson are shared between pathways because the underlying concepts match. Other pathway mappings remain separate. No unrelated lesson is substituted.
 
@@ -25,7 +25,7 @@ The same P5 volume lesson and P6 average lesson are shared between pathways beca
 - Home Campus: Primary 5 triangle properties and volume; Primary 6 algebra, percentage, average and fraction division.
 
 ## Checks
-- Automated tests now assert 19 available mappings and lookup coverage for all 85 curriculum topic/pathway combinations. Not run locally.
+- Automated tests now assert 21 available mappings and lookup coverage for all 85 curriculum topic/pathway combinations. Not run locally.
 - MEDHORA lint, typecheck, Vitest and production build: not run because the GitHub connector does not provide a local Node workspace and the container could not reach GitHub to clone the repository.
 - CI gate: pending GitHub Actions.
 - No packages changed.
