@@ -44,3 +44,41 @@
 .practice-visual-model > p { margin: 0; color: #514b6c; font-size: 12px; line-height: 1.55; }
 .practice-method-task, .practice-reflection-prompt { margin: 10px 0; padding: 11px 13px; border-radius: 12px; background: #f0f8ff; color: #294b69; font-size: 12px; line-height: 1.6; }
 .practice-reflection-prompt { border: 1px solid #cce8dc; background: #f0fbf5; color: #24543e; }
+
+.practice-pause-note {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  color: #065f46;
+  font-weight: 600;
+}
+
+.practice-resume-card {
+  margin: 18px 0 0;
+  padding: 18px 20px;
+  border: 1px solid #bfdbfe;
+  border-radius: 16px;
+  background: #f0f7ff;
+}
+
+.practice-resume-title {
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+
+.practice-resume-place {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+.practice-resume-draft {
+  margin: 0 0 12px;
+  color: #1e3a8a;
+}
+
+.practice-resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

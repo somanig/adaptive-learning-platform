@@ -335,6 +335,9 @@ Done when: a doubt gets a safe hint and appears in the list.
 Needs: TASK-020, 032, 052.
 
 ### TASK-077 - Pause and resume a lesson (roadmap 30)
+Agent: OpenHands (2 January 2027 room)
+Branch: `agent/openhands/task-077-pause-resume`
+Status: in review
 Build: save the place, hint and answer draft; a lesson resumes at the same task.
 Done when: a lesson resumes at the same task, hint and answer draft.
 Needs: TASK-032.
