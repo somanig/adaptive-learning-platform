@@ -273,6 +273,21 @@ describe('MEDHORA onboarding and topic picker', () => {
     expect(screen.getByText('What is 4 + 4?')).toBeInTheDocument();
   });
 
+  it('reveals guided working one step at a time before the learner answers', async () => {
+    vi.stubGlobal('fetch', createFetchMock());
+    await openPractice();
+    fireEvent.click(screen.getByRole('button', { name: /^Guided learning/i }));
+
+    expect(await screen.findByText('What is 2 + 3?')).toBeInTheDocument();
+    expect(screen.getByText('Add 2 and 3.')).toBeInTheDocument();
+    expect(screen.queryByText('The answer is 5.')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show next step (2 of 2)' }));
+    expect(screen.getByText('The answer is 5.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /show next step/i })).not.toBeInTheDocument();
+    expect(screen.queryByText('That is correct!')).not.toBeInTheDocument();
+  });
+
   it('shows the working after every answer in Guided learning', async () => {
     vi.useFakeTimers();
     vi.stubGlobal('fetch', createFetchMock());

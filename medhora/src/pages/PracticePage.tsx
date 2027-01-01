@@ -99,6 +99,7 @@ export default function PracticePage() {
   const [curriculumTitle, setCurriculumTitle] = useState<string>('');
   const [answer, setAnswer] = useState<string>('');
   const [result, setResult] = useState<{ outcome: string; correctAnswer: string; steps: string[] } | null>(null);
+  const [guidedStepIndex, setGuidedStepIndex] = useState(0);
   const [questionNumber, setQuestionNumber] = useState<number>(0);
   const [sessionCorrect, setSessionCorrect] = useState<number>(0);
   const [sessionWrong, setSessionWrong] = useState<number>(0);
@@ -239,6 +240,7 @@ export default function PracticePage() {
     setAttemptId('');
     setResult(null);
     setAnswer('');
+    setGuidedStepIndex(0);
     setQuestionNumber(0);
     setSessionCorrect(0);
     setSessionWrong(0);
@@ -275,6 +277,7 @@ export default function PracticePage() {
     setError('');
     setResult(null);
     setAnswer('');
+    setGuidedStepIndex(methodId === 'guided' ? 1 : 0);
     try {
       const token = await user.getIdToken();
       const id = curriculumRowId(row);
@@ -606,6 +609,23 @@ export default function PracticePage() {
                 )}
                 <p className="mh-question-text">{presentation?.prompt ?? question.text}</p>
                 {presentation?.hint && <p className="practice-method-hint"><strong>Try this:</strong> {presentation.hint}</p>}
+                {!result && mode.id === 'guided' && question.steps.length > 0 && (
+                  <div className="practice-guided-steps" aria-live="polite">
+                    <strong>Work through the steps</strong>
+                    <ol>
+                      {question.steps.slice(0, guidedStepIndex).map((step, index) => <li key={index}>{step}</li>)}
+                    </ol>
+                    {guidedStepIndex < question.steps.length && (
+                      <button
+                        type="button"
+                        className="mh-outline-button"
+                        onClick={() => setGuidedStepIndex((current) => Math.min(current + 1, question.steps.length))}
+                      >
+                        Show next step ({guidedStepIndex + 1} of {question.steps.length})
+                      </button>
+                    )}
+                  </div>
+                )}
                 {presentation?.methodTask && <p className="practice-method-task">{presentation.methodTask}</p>}
                 {presentation?.learnerClaim && <p className="practice-learner-claim"><strong>Learner’s claim:</strong> {presentation.learnerClaim}</p>}
                 {!result && presentation?.secondStrategy && (

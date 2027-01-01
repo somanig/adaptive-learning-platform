@@ -174,7 +174,7 @@ export function presentPracticeQuestion(
       reflectionPrompt = 'Which part of the model helped you decide what to do?';
       break;
     case 'guided':
-      hint = question.steps[0] ?? 'Identify the information given and what the question asks you to find.';
+      hint = 'Start with the first step below. Reveal each next step only when you need it.';
       methodTask = 'Guided steps: first identify the known values, next choose the operation, then calculate and check.';
       reflectionPrompt = 'Which step made the answer clear?';
       break;
