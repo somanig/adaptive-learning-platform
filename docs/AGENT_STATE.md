@@ -8,6 +8,7 @@ Last updated: 2 January 2027.
 
 - Freebuff: TASK-068 rate-limit ids unique, running on branch `agent/freebuff/task-068-rate-limit-ids`. Next in the Freebuff room list: TASK-043 waits on TASK-034.
 - OpenHands: TASK-054 (#313), TASK-060 (#314), TASK-058 (#317), TASK-057 (#319), TASK-047 (#320), TASK-106 (#328), TASK-081 (#329, draft #326 also open), TASK-029 (#335 draft), TASK-036 (#337 draft), TASK-031 (#338 draft), TASK-067 (#339 draft), TASK-090 (#340 draft). Running or queued: TASK-055, TASK-077, TASK-052, TASK-093, TASK-034, TASK-020 and TASK-033.
+- OpenHands TASK-033 parent dashboard: claimed on branch `agent/openhands/task-033-guardian-portal` from `main`. Scope is the MEDHORA parent area and its summary data call; no consent-rule or roadmap change.
 - Pilot lead (Gopal and Pushpa): TASK-038 accessibility, TASK-039 end to end tests, TASK-050 tutor consent. All wait on earlier tasks now with OpenHands.
 - Open and unassigned: none. Every open task is assigned to a lane.
 - Duplicate to check: TASK-081 has OpenHands PRs #329 open and #326 draft, and another Freebuff PR #332 on branch `agent/freebuff/task-081-audit-log`. Keep one.
