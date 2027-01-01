@@ -321,7 +321,7 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
           <div><p className="eyebrow">LINK A LEARNER</p><h2>Connect your child’s learning space</h2><p>Enter the one-time code shown in the child’s MEDHORA account.</p></div>
           <form onSubmit={handleLink}>
             <label className="sr-only" htmlFor="guardian-link-code">Child link code</label>
-            <input id="guardian-link-code" type="text" value={code} onChange={(event) => setCode(event.target.value)} placeholder="6-character child code" maxLength={12} disabled={busy}/>
+            <input id="guardian-link-code" type="text" value={code} onChange={(event) => setCode(event.target.value)} placeholder="Enter 6-character child code" maxLength={12} disabled={busy}/>
             <button type="submit" className="button-primary" disabled={busy}>{busy ? 'Please wait…' : 'Link child'}</button>
           </form>
         </section>
