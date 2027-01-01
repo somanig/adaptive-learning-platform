@@ -1,0 +1,12 @@
+.report-question { margin: 14px 0; }
+.report-question-trigger { padding: 0; border: 0; background: none; color: #6b7280; font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
+.report-question-trigger:hover { color: #4c1d95; }
+.report-question-panel { display: grid; gap: 10px; padding: 14px; border: 1px solid #e2e0f0; border-radius: 14px; background: #faf9ff; }
+.report-question-title { margin: 0; color: #1e103c; font-family: Fraunces, Georgia, serif; font-size: 16px; font-weight: 600; }
+.report-question-reasons { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+.report-question-reasons legend { margin-bottom: 6px; color: #475569; font-size: 12px; }
+.report-question-option { display: flex; align-items: flex-start; gap: 8px; color: #1f2937; font-size: 13px; line-height: 1.4; cursor: pointer; }
+.report-question-option input { margin-top: 2px; }
+.report-question-status { margin: 0; color: #24543e; font-size: 13px; }
+.report-question-error { margin: 0; color: #9b1c1c; font-size: 12px; }
+.report-question-actions { display: flex; flex-wrap: wrap; gap: 10px; }

@@ -4,6 +4,7 @@ import type {
   ContentStore,
   GeneratedItem,
   ItemReview,
+  QuestionReport,
   ReviewEvent,
   ContentReleaseAudit,
 } from './ports';
@@ -18,6 +19,7 @@ export class MemoryContentStore extends InMemoryQuestionBankStore implements Con
   private readonly reviews = new Map<string, ItemReview[]>();
   private readonly releases = new Map<string, ContentRelease>();
   private readonly generated = new Map<string, GeneratedItem>();
+  private readonly questionReports = new Map<string, QuestionReport>();
   private readonly reviewEvents: ReviewEvent[] = [];
   private readonly releaseAudits: ContentReleaseAudit[] = [];
   private writeSequence = 0;
@@ -163,6 +165,23 @@ export class MemoryContentStore extends InMemoryQuestionBankStore implements Con
 
   public async putGeneratedItem(item: GeneratedItem): Promise<void> {
     this.generated.set(item.id, clone(item));
+  }
+
+  public async putQuestionReportIfAbsent(report: QuestionReport): Promise<boolean> {
+    if (this.questionReports.has(report.id)) return false;
+    this.questionReports.set(report.id, clone(report));
+    return true;
+  }
+
+  public async getQuestionReport(id: string): Promise<QuestionReport | null> {
+    const report = this.questionReports.get(id);
+    return report ? clone(report) : null;
+  }
+
+  public async listQuestionReports(): Promise<QuestionReport[]> {
+    return [...this.questionReports.values()]
+      .sort((a, b) => b.at.localeCompare(a.at) || a.id.localeCompare(b.id))
+      .map(clone);
   }
 }
 

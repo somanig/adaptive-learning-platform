@@ -1,6 +1,13 @@
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
-import type { ContentItem, ContentRelease, ContentReleaseAudit, ItemReview, ReviewEvent } from '../../../content/ports';
+import type {
+  ContentItem,
+  ContentRelease,
+  ContentReleaseAudit,
+  ItemReview,
+  QuestionReport,
+  ReviewEvent,
+} from '../../../content/ports';
 import { TursoContentStore } from '../content';
 import { openTestDatabase, type TestDatabase } from './tursoTestDb';
 
@@ -147,4 +154,43 @@ test('generated items round-trip with boolean and parameter fields', async () =>
   assert.deepEqual(await store.getGeneratedItem('generated-synthetic-1'), generated);
   assert.equal((await store.listGeneratedItems('objective-synthetic-1')).length, 1);
   assert.equal((await store.listGeneratedItems('objective-other')).length, 0);
+});
+
+test('question reports are insert-once and read back without a learner id', async () => {
+  const report: QuestionReport = {
+    id: 'report-hash-synthetic-1',
+    itemId: 'item-synthetic-1',
+    objectiveId: 'objective-synthetic-1',
+    reason: 'wrong_answer',
+    status: 'open',
+    at: '2026-12-31T10:00:00.000Z',
+  };
+  assert.equal(await store.putQuestionReportIfAbsent(report), true);
+  assert.equal(await store.putQuestionReportIfAbsent({ ...report, reason: 'unclear_question' }), false);
+  assert.deepEqual(await store.getQuestionReport(report.id), report);
+  assert.equal(await store.getQuestionReport('report-hash-missing'), null);
+
+  const reasons: QuestionReport['reason'][] = [
+    'unclear_question',
+    'typo_or_broken',
+    'not_the_topic',
+    'unsafe_or_unkind',
+  ];
+  for (const [index, reason] of reasons.entries()) {
+    await store.putQuestionReportIfAbsent({
+      ...report,
+      id: `report-hash-${reason}`,
+      itemId: `item-synthetic-${index + 2}`,
+      reason,
+      at: '2026-12-30T10:00:00.000Z',
+    });
+  }
+  const queue = await store.listQuestionReports();
+  assert.equal(queue.length, 5);
+  assert.equal(queue[0]?.id, report.id);
+  assert.deepEqual(
+    queue.slice(1).map((entry) => entry.reason).sort(),
+    [...reasons].sort(),
+  );
+  assert.deepEqual(Object.keys(queue[0] ?? {}).sort(), ['at', 'id', 'itemId', 'objectiveId', 'reason', 'status']);
 });

@@ -1,5 +1,6 @@
 export * from './memory';
 export * from './ports';
+export * from './questionReports';
 export * from './repository';
 export * from './staticFallback';
 export * from './questionBankRepository';

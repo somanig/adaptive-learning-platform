@@ -242,3 +242,24 @@ The current GitHub pull-request diff reports 3,000 additions and 12 deletions. T
 | `api/content/REPORT.md` | changed | Record this follow-up | 247 | Documentation review |
 
 **Checks:** GitHub source inspection confirms the implementation changes are limited to `api/content/` and both test files were not edited. Local runtime tests were not run because no terminal is being used. CI gate on the current head is the required runtime verification; no pass is claimed before it completes. No new dependencies.
+
+## TASK-036 — student question reports
+
+**Status:** Implemented on the task branch. CI gate pending for the resulting head.
+
+- `questionReports.ts` owns the fixed reason list, input validation, the per-day hash id, the insert-once result and the capped reviewer queue view.
+- `ports.ts` adds `QuestionReport`, its reason/status types and three store methods. `memory.ts` and the Turso content adapter implement them.
+- `migrations/0004_content_question_reports.sql` adds the add-only `question_reports` table and a status/date index. It was not executed against a live database.
+- No review rule changed. The queue entry has no learner id, name, email, age, answer or free text.
+
+| File | Change | Purpose | Lines now | Tests covering it |
+|---|---|---|---:|---|
+| `api/content/ports.ts` | changed | Report record and store methods | 227 | `api/content/tests/questionReports.test.ts`, adapter suite |
+| `api/content/questionReports.ts` | new | Fixed reasons, validation, dedupe hash and queue view | 89 | `api/content/tests/questionReports.test.ts` |
+| `api/content/memory.ts` | changed | In-memory report store | 188 | `api/content/tests/questionReports.test.ts` |
+| `api/content/index.ts` | changed | Export the report service | 9 | Content suite |
+| `api/content/migrations/0004_content_question_reports.sql` | new | Add-only report table and index | 14 | Adapter migration run |
+| `api/content/tests/questionReports.test.ts` | new | Once-only, fixed reasons, no child data | 139 | Self |
+| `api/content/README.md`, `api/content/REPORT.md` | changed | Document the report path | — | Documentation review |
+
+**Checks:** `npm run test:content` (106 pass), `npm run test:adapters` (45 pass) and `npm run lint` are run on the task branch. No new dependency. No live migration or deployment.

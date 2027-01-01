@@ -39,9 +39,26 @@ const CASES: SampleCase[] = [
     const { app } = createTestApp();
     return app.fetch(requestJson('/api/auth/login', 'POST', null, {}));
   }),
-  sampleCase('report.create', 501, async () => {
-    const { app } = createTestApp();
-    return app.fetch(requestJson('/api/report', 'POST', null, {}));
+  sampleCase('report.create', 201, async () => {
+    const { app } = createTestApp({ subject: 'student-a' });
+    return app.fetch(
+      requestJson('/api/report', 'POST', VALID_TOKEN, {
+        itemId: 'item-synthetic-1',
+        reason: 'wrong_answer',
+      }),
+    );
+  }),
+  sampleCase('report.list', 200, async () => {
+    const { app, content } = createTestApp({ subject: 'admin-a' });
+    await content.putQuestionReportIfAbsent({
+      id: 'synthetic-report-id',
+      itemId: 'item-synthetic-1',
+      objectiveId: null,
+      reason: 'wrong_answer',
+      status: 'open',
+      at: '2026-01-01T00:00:00.000Z',
+    });
+    return app.fetch(requestJson('/api/report', 'GET', VALID_TOKEN));
   }),
   sampleCase('config.read', 200, async () => {
     const { app } = createTestApp({

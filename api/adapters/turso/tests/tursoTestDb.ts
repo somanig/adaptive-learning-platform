@@ -14,6 +14,7 @@ const MIGRATIONS = [
   'api/content/migrations/0001_content.sql',
   'api/content/migrations/0002_content_review_release.sql',
   'api/content/migrations/0003_content_review_release_audit.sql',
+  'api/content/migrations/0004_content_question_reports.sql',
   'api/practice/migrations/0001_practice.sql',
   'api/practice/migrations/0002_practice_method.sql',
   'api/learning/migrations/0001_learning.sql',

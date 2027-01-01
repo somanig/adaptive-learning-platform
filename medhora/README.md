@@ -334,3 +334,23 @@ The place is saved by the MEDHORA Worker in `medhora/worker/resume.ts`:
 Saving needs the add-only migration `medhora/migrations/0015_practice_resume.sql`,
 one row per child. Until it runs the lesson still works: the read returns no place
 and the write reports `saved: false`, which the page turns into a plain note.
+
+## Report a question (TASK-036)
+
+Every served question shows **Report this question**. It opens a short panel with
+five fixed reasons and no text box, so a child can only pick a reason. The page
+posts `{ itemId, reason }` to `POST /api/report` and shows a thank-you note; a
+second report for the same question on the same day shows "already reported".
+
+| Rule | How it is met |
+|---|---|
+| One tap to start | The link sits under every served question and is always available |
+| Fixed reasons | `src/lib/reportReasons.ts` holds the same five ids the API accepts |
+| No free text | The panel has radio buttons only; the API rejects any other body field |
+| No child data in the queue | The page sends the served attempt id as `itemId`; the API keys the report by a per-day hash and stores only item id, objective id, reason, status and time |
+| Honest failure | A failed send keeps the panel open and shows a short message; the lesson carries on |
+| No noise | One report per child per question per day; the API answers the repeat with `duplicate: true` |
+
+The route lives in the unified API Worker (`api/worker/routes/report.ts`). The
+MEDHORA Worker does not proxy it yet, so the button needs the API cutover
+(`VITE_API_BASE_URL` pointing at the unified API) before it works in the live app.

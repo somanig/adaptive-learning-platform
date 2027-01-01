@@ -84,7 +84,7 @@ fields. Samples for each route are in `api/worker/tests/samples/`.
 |---|---|---|
 | health | `GET /api/health` | wired, 200 `{ ok: true }` |
 | auth | `POST /api/auth/login` | pending 501, login bucket |
-| report | `POST /api/report` | pending 501, report bucket |
+| report | `POST /api/report`, `GET /api/report` | wired; create is student only on the report bucket, queue is admin only on the read bucket |
 | public | `GET /api/config`, `GET /api/subjects` | wired, public, MEDHORA read shapes |
 | identity | `GET /api/me`, `GET /api/me/profile` | wired, any signed-in role |
 | practice | `POST /api/practice/sessions`, `POST /api/practice/attempts`, `GET /api/me/summary` | wired; writes student only, summary needs a student profile |
