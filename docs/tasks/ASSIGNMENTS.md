@@ -20,18 +20,25 @@ Roles: Freebuff, pilot lead, second coder, OpenHands. gpt1 is out of the project
 
 ### Freebuff
 1. TASK-032 student screens on the unified API: done, merged.
-2. TASK-037 progress screen: moved to OpenHands.
-3. TASK-035 admin screens on the unified API: running now. Needs TASK-019 and TASK-031, both merged.
-4. TASK-053 admin question edit withdraws the topic. Start after TASK-035 is merged.
-5. TASK-080 account and role admin screen. Start after TASK-035 is merged.
-6. TASK-043 retire the pilot Worker and prototype folders. Needs TASK-032, TASK-034 and TASK-035.
+2. TASK-037 progress screen: moved to OpenHands. Done, merged (#309).
+3. TASK-035 admin screens on the unified API: done, merged (#307).
+4. TASK-053 admin question edit withdraws the topic: PR #310 open.
+5. TASK-080 account and role admin screen: running now in room 7c97a5c0, branch `agent/freebuff/task-080-account-role-admin`. Needs TASK-035, merged.
+6. TASK-043 retire the pilot Worker and prototype folders. Needs TASK-032, TASK-034 and TASK-035. Waits on TASK-034.
+
+Note: TASK-040 rate limits is in progress on branch `agent/freebuff/task-040-rate-limits` (Freebuff stream).
 
 ## OpenHands
 
-1. TASK-037 progress screen with mastery and come back to this. Ready now.
-2. TASK-061 student next steps page. Ready now.
-3. TASK-054 worked examples before practice. Ready now.
-4. TASK-060 daily practice, streak and badges. Ready now.
+1. TASK-037 progress screen with mastery and come back to this: done, merged (#309).
+2. TASK-061 student next steps page: PR #312 open.
+3. TASK-054 worked examples before practice: draft PR open, branch `agent/openhands/task-054-worked-examples`.
+4. TASK-060 daily practice, streak and badges: draft PR #314.
+5. TASK-058 adaptive next question with saved reason: running now, branch `agent/openhands/task-058-adaptive-next-reason`. Needs TASK-030, merged.
+6. TASK-057 diagnostic starting check: running now, branch `agent/openhands/task-057-diagnostic-check`. Needs TASK-030 and TASK-032, merged.
+7. TASK-055 bar model and picture tools in questions: running now, branch `agent/openhands/task-055-bar-model-questions`. Needs TASK-032, merged.
+8. TASK-047 monitoring dashboards and alerts: running now, branch `agent/openhands/task-047-monitoring-alerts`. Needs TASK-023, merged.
+9. TASK-064 child data policy and retention expiry: running now, branch `agent/openhands/task-064-retention-expiry`. Needs TASK-046, merged.
 
 ## second coder
 
@@ -41,13 +48,13 @@ Roles: Freebuff, pilot lead, second coder, OpenHands. gpt1 is out of the project
 4. TASK-045 child-safety and privacy review: done, merged.
 5. TASK-022 Turso adapters for content, guardian, admin and learning: done, merged.
 6. TASK-030 connect the learning engine to practice and checks: done, merged.
-7. TASK-046 export and delete across all Turso stores: done, merged.
-8. TASK-049 restore drill and rollback steps: done, merged.
-9. TASK-040 rate limits and abuse controls on every public route of the live medhora Worker: assigned 2 January 2027, ready now.
+7. TASK-046 export and delete across all Turso stores: done, merged (#305).
+8. TASK-049 restore drill and rollback steps: done, merged (#269).
+9. TASK-040 rate limits and abuse controls on every public route: moved to the Freebuff stream, in progress on branch `agent/freebuff/task-040-rate-limits`.
 10. TASK-068 rate-limit ids unique. Start after TASK-040 is merged.
-11. TASK-047 monitoring dashboards and alerts. Ready now.
-12. TASK-064 child data policy and retention expiry. Ready now.
-13. Next room: TASK-058 adaptive next question with saved reason, then TASK-072 read-aloud, text size and keyboard use (needs TASK-038).
+11. TASK-047 monitoring dashboards and alerts: moved to OpenHands.
+12. TASK-064 child data policy and retention expiry: moved to OpenHands.
+13. TASK-058 adaptive next question with saved reason: moved to OpenHands. Then TASK-072 read-aloud, text size and keyboard use (needs TASK-038).
 
 ## pilot lead
 
