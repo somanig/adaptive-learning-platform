@@ -600,6 +600,9 @@ export default function PracticePage() {
                 {presentation?.hint && <p className="practice-method-hint"><strong>Try this:</strong> {presentation.hint}</p>}
                 {presentation?.methodTask && <p className="practice-method-task">{presentation.methodTask}</p>}
                 {presentation?.learnerClaim && <p className="practice-learner-claim"><strong>Learner’s claim:</strong> {presentation.learnerClaim}</p>}
+                {!result && presentation?.secondStrategy && (
+                  <p className="practice-second-strategy"><strong>Another way to solve it:</strong> {presentation.secondStrategy}</p>
+                )}
                 {question.format === 'multiple_choice' ? (
                   <div className="mh-answer-choices">
                     {question.choices?.map((choice) => (
@@ -644,7 +647,7 @@ export default function PracticePage() {
                         {result.steps.map((step, index) => <li key={index}>{step}</li>)}
                       </ol>
                     )}
-                    {presentation?.secondStrategy && <p className="practice-second-strategy"><strong>Another way to solve it:</strong> {presentation.secondStrategy}</p>}
+                    
                     {presentation?.reflectionPrompt && <p className="practice-reflection-prompt"><strong>Think back:</strong> {presentation.reflectionPrompt}</p>}
                     <p className="practice-next-note">The next question loads by itself.</p>
                   </div>
