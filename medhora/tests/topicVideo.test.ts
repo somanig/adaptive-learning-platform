@@ -164,7 +164,7 @@ describe('topic video catalogue', () => {
 
   it('returns the matching P4 factors, addition/subtraction, area/perimeter and angles lessons', () => {
     expect(getTopicVideo(4, null, 'Numbers up to 100 000')).toMatchObject({
-      provider: 'Home Campus',
+      provider: 'Matholia',
       url: 'https://www.youtube.com/watch?v=kqz-8C8S-ZY',
     });
     expect(getTopicVideo(4, null, 'Fraction of a Set')).toMatchObject({
@@ -414,7 +414,10 @@ describe('topic video catalogue', () => {
   });
 
   it('shares only lessons verified for the same concept and keeps other pathways separate', () => {
-    expect(getTopicVideo(5, 'foundation', 'Rate')).toBeNull();
+    expect(getTopicVideo(5, 'foundation', 'Rate')).toMatchObject({
+      provider: 'Practicle Math',
+      url: 'https://www.youtube.com/watch?v=R-u5Kzof3hM',
+    });
     expect(getTopicVideo(5, 'foundation', 'Area of Triangle')).toBeNull();
     expect(getTopicVideo(6, 'foundation', 'Algebra')).toBeNull();
     expect(getTopicVideo(6, 'foundation', 'Ratio')).toBeNull();
