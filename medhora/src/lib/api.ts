@@ -59,6 +59,15 @@ export type AdminStudent = {
   lastActive: string | null;
 };
 
+export type AdminAccount = {
+  uid: string;
+  displayName: string | null;
+  role: string;
+  enabled: number;
+  primaryLevel: number | null;
+  pathway: string | null;
+};
+
 // Plain-word steps for the signed-in child (GET /api/me/next-steps).
 export type NextStep = {
   kind: 'try-again' | 'keep-going' | 'new-topic';

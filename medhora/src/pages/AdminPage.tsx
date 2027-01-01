@@ -195,7 +195,7 @@ export default function AdminPage() {
   if (error === 'Administrator access required.') return <main className="admin-shell"><section className="admin-panel admin-auth"><h1>Administrator access only</h1><p>This account does not have the administrator role. The dashboard and student records are not available.</p><button className="admin-text-button" onClick={signOut}>Sign out</button></section></main>;
 
   return <main className="admin-shell">
-    <header className="admin-header"><a href="/" className="admin-brand">MEDHORA <span>ADMIN</span></a><div><a className="admin-text-button" href="/reviewer">Content review</a><a className="admin-text-button" href="/?view=parent">Parent view</a><span>{accountFirstName(user)}</span><button className="admin-text-button" onClick={signOut}>Sign out</button></div></header>
+    <header className="admin-header"><a href="/" className="admin-brand">MEDHORA <span>ADMIN</span></a><div><a className="admin-text-button" href="/admin/accounts">Accounts</a><a className="admin-text-button" href="/reviewer">Content review</a><a className="admin-text-button" href="/?view=parent">Parent view</a><span>{accountFirstName(user)}</span><button className="admin-text-button" onClick={signOut}>Sign out</button></div></header>
     <div className="admin-heading"><div><p className="eyebrow">PLATFORM OVERVIEW</p><h1>Administrator dashboard</h1><p>Live counts from the shared learning database. This workspace is read-only except for student level and pathway.</p></div></div>
     {error && <p className="admin-error" role="alert">{error}</p>}
     {overview && <section className="admin-stats">

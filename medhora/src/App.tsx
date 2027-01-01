@@ -3,8 +3,8 @@ import LandingPage from './pages/LandingPage';
 import PracticePage from './pages/PracticePage';
 import ProgressPage from './pages/ProgressPage';
 import AdminPage from './pages/AdminPage';
+import AccountsPage from './pages/AccountsPage';
 import ReviewerPage from './pages/ReviewerPage';
-import NextStepsPage from './pages/NextStepsPage';
 import { shouldSendAdminHome, useAdminRedirect } from './lib/useAdminRedirect';
 
 export default function App() {
@@ -20,8 +20,8 @@ export default function App() {
 
   if (path === '/practice') return <PracticePage />;
   if (path === '/progress') return <ProgressPage />;
+  if (path === '/admin/accounts') return <AccountsPage />;
   if (path === '/admin' || path.startsWith('/admin/')) return <AdminPage />;
   if (path === '/reviewer' || path.startsWith('/reviewer/')) return <ReviewerPage />;
-  if (path === '/next-steps') return <NextStepsPage />;
   return <LandingPage />;
 }
