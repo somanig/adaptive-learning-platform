@@ -75,7 +75,9 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Install root backup-guard dependencies
-        run: npm install --no-audit --no-fund
+        run: |
+          npm install --no-audit --no-fund
+          npm install --no-audit --no-fund --no-save @libsql/client@^0.18.0
 
       - name: Check Turso restore point
         run: npx tsx scripts/backupGuard.ts
