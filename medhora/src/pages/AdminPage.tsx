@@ -22,6 +22,16 @@ export default function AdminPage() {
   const [enrollments, setEnrollments] = useState<EnrollmentRequest[]>([]);
   const [enrollmentRoles, setEnrollmentRoles] = useState<Record<string, ApprovableRole>>({});
   const [enrollmentMessage, setEnrollmentMessage] = useState('');
+  const [questionEditOpen, setQuestionEditOpen] = useState(false);
+  const [questionTopics, setQuestionTopics] = useState<{ id: string; title: string; released: boolean }[]>([]);
+  const [selectedTopicId, setSelectedTopicId] = useState('');
+  const [topicQuestions, setTopicQuestions] = useState<{ id: string; ordinal: number; text: string; answer: string }[]>([]);
+  const [selectedQuestionId, setSelectedQuestionId] = useState('');
+  const [questionStem, setQuestionStem] = useState('');
+  const [questionOptions, setQuestionOptions] = useState('');
+  const [questionAnswer, setQuestionAnswer] = useState('');
+  const [questionHint, setQuestionHint] = useState('');
+  const [questionMessage, setQuestionMessage] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -105,6 +115,70 @@ export default function AdminPage() {
     finally { setLoading(false); }
   }
 
+  async function openQuestionEditor() {
+    if (!user) return;
+    setQuestionEditOpen(true);
+    setLoading(true); setError(''); setQuestionMessage('');
+    try {
+      const result = await medhoraRequest<{ topics: { id: string; title: string; released: boolean }[] }>(user, '/api/release-gates');
+      const topics = result.topics ?? [];
+      setQuestionTopics(topics.map((topic) => ({ id: topic.id, title: topic.title || topic.id, released: topic.released })));
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not load topics.'); }
+    finally { setLoading(false); }
+  }
+
+  async function loadTopicQuestions(topicId: string) {
+    if (!user || !topicId) return;
+    setSelectedTopicId(topicId);
+    setSelectedQuestionId('');
+    setTopicQuestions([]);
+    setLoading(true); setError('');
+    try {
+      const queue = await medhoraRequest<{ questions: { id: string; ordinal: number; text: string; answer: string }[] }>(user, '/api/signoff-queue/' + encodeURIComponent(topicId));
+      setTopicQuestions(queue.questions.map((question) => ({ id: question.id, ordinal: question.ordinal, text: question.text, answer: question.answer })));
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not load questions.'); }
+    finally { setLoading(false); }
+  }
+
+  async function selectQuestion(questionId: string) {
+    if (!user) return;
+    setSelectedQuestionId(questionId);
+    setQuestionMessage('');
+    try {
+      const detail = await medhoraRequest<{ review?: { prompt?: string; stem?: string; options?: string[]; answer?: string; hints?: unknown; hintLadder?: { L0?: string } } }>(user, '/api/admin/questions/' + encodeURIComponent(questionId));
+      const review = detail.review ?? {};
+      setQuestionStem(review.prompt ?? review.stem ?? '');
+      setQuestionOptions(Array.isArray(review.options) ? review.options.join('\n') : '');
+      setQuestionAnswer(review.answer ?? '');
+      const hint = review.hintLadder?.L0 ?? (typeof review.hints === 'string' ? review.hints : '');
+      setQuestionHint(hint ?? '');
+    } catch {
+      const question = topicQuestions.find((item) => item.id === questionId);
+      setQuestionStem(question?.text ?? '');
+      setQuestionAnswer(question?.answer ?? '');
+    }
+  }
+
+  async function saveQuestion(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!user || !selectedQuestionId) return;
+    setLoading(true); setError(''); setQuestionMessage('');
+    try {
+      const options = questionOptions.split('\n').map((value) => value.trim()).filter(Boolean);
+      await medhoraRequest(user, '/api/admin/questions/' + encodeURIComponent(selectedQuestionId), {
+        method: 'PATCH',
+        body: JSON.stringify({ stem: questionStem, options, correctAnswer: questionAnswer, hint: questionHint }),
+      });
+      await loadTopicQuestions(selectedTopicId);
+      const result2 = await medhoraRequest<{ topics: { id: string; title: string; released: boolean }[] }>(user, '/api/release-gates');
+      const topics = result2.topics ?? [];
+      setQuestionTopics(topics.map((topic) => ({ id: topic.id, title: topic.title || topic.id, released: topic.released })));
+      const topic = topics.find((item) => item.id === selectedTopicId);
+      setQuestionMessage(topic && !topic.released ? 'Question saved. Topic is not released.' : 'Question saved.');
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not save question.'); }
+    finally { setLoading(false); }
+  }
+
   async function signIn() {
     try { const auth = await getFirebaseAuth(); await signInWithGoogle(auth); }
     catch (cause) { setError(cause instanceof Error ? cause.message : 'Google sign-in failed.'); }
@@ -164,10 +238,26 @@ export default function AdminPage() {
           <form className="admin-profile-form" onSubmit={saveProfile}><strong>Learning profile</strong><label>Primary level<select value={level} onChange={(event) => setLevel(event.target.value)}>{[1,2,3,4,5,6].map((item) => <option key={item} value={item}>Primary {item}</option>)}</select></label>{Number(level) >= 5 && <label>Mathematics pathway<select value={pathway} onChange={(event) => setPathway(event.target.value)} required><option value="">Choose pathway</option><option value="standard">Standard</option><option value="foundation">Foundation</option></select></label>}<button className="button-primary" type="submit" disabled={loading}>Save level / pathway</button></form>
           <div className="admin-detail-stats"><article><span>Attempts</span><strong>{selected.attempts}</strong></article><article><span>Correct</span><strong>{selected.correct}</strong></article><article><span>Incorrect</span><strong>{selected.incorrect}</strong></article><article><span>Last active</span><strong>{selected.lastActive ? new Date(selected.lastActive.replace(' ', 'T') + 'Z').toLocaleDateString() : '—'}</strong></article></div>
           <h3>Recent attempts</h3>{selected.recentAttempts.length ? <div className="admin-table-wrap"><table><thead><tr><th>Topic</th><th>Outcome</th><th>Time</th></tr></thead><tbody>{selected.recentAttempts.map((attempt) => <tr key={attempt.attemptId}><td>{attempt.topic}</td><td>{attempt.outcome}</td><td>{new Date(attempt.createdAt.replace(' ', 'T') + 'Z').toLocaleString()}</td></tr>)}</tbody></table></div> : <p className="admin-muted">No saved practice attempts.</p>}
-          <h3>Accuracy by topic</h3>{selected.accuracyByTopic.length ? <div className="admin-topic-list">{selected.accuracyByTopic.map((topic) => <div key={topic.topic}><span>{topic.topic}</span><strong>{topic.accuracy === null ? '—' : topic.accuracy + '%'}</strong><small>{topic.correct} correct · {topic.incorrect} incorrect</small></div>)}</div> : <p className="admin-muted">No scored topic activity yet.</p>}
+          <h3>Accuracy by topic</h3>{selected.accuracyByTopic.length ? <div className="admin-topic-list">{selected.accuracyByTopic.map((topic) => <div key={topic.id}><span>{topic.id}</span><strong>{topic.accuracy === null ? '—' : topic.accuracy + '%'}</strong><small>{topic.correct} correct · {topic.incorrect} incorrect</small></div>)}</div> : <p className="admin-muted">No scored topic activity yet.</p>}
         </>}
       </section>
     </div>
+    <section className="admin-panel" style={{ maxWidth: 1240, margin: '0 auto 22px' }}>
+      <div className="admin-panel-heading"><div><p className="eyebrow">QUESTION EDIT</p><h2>Question edit</h2></div></div>
+      {!questionEditOpen && <button className="button-primary" disabled={loading} onClick={() => void openQuestionEditor()}>Edit a question</button>}
+      {questionEditOpen && <>
+        <label>Topic<select value={selectedTopicId} onChange={(event) => void loadTopicQuestions(event.target.value)}><option value="">Choose topic</option>{questionTopics.map((topic) => <option key={topic.id} value={topic.id}>{topic.title}{topic.released ? ' (released)' : ' (not released)'}</option>)}</select></label>
+        {topicQuestions.length > 0 && <label>Question<select value={selectedQuestionId} onChange={(event) => void selectQuestion(event.target.value)}><option value="">Choose question</option>{topicQuestions.map((question) => <option key={question.id} value={question.id}>#{question.ordinal} {question.text}</option>)}</select></label>}
+        {selectedQuestionId && <form className="admin-profile-form" onSubmit={saveQuestion}>
+          <label>Stem<textarea value={questionStem} onChange={(event) => setQuestionStem(event.target.value)} required /></label>
+          <label>Option labels (one per line)<textarea value={questionOptions} onChange={(event) => setQuestionOptions(event.target.value)} /></label>
+          <label>Correct option<input value={questionAnswer} onChange={(event) => setQuestionAnswer(event.target.value)} /></label>
+          <label>Hint<textarea value={questionHint} onChange={(event) => setQuestionHint(event.target.value)} /></label>
+          <button className="button-primary" type="submit" disabled={loading}>Save question</button>
+        </form>}
+        {questionMessage && <p role="status">{questionMessage}</p>}
+      </>}
+    </section>
     <p className="admin-footnote">All figures are read from the canonical Turso database through the authenticated Cloudflare Worker. No learner data is loaded directly from the browser database.</p>
   </main>;
 }

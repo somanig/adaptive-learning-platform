@@ -7,7 +7,7 @@ import {
   decideEnrollment, handleEnrollment, listEnrollmentRequests, validId,
 } from './enrollment';
 import {
-  evaluateTopicReleaseGate, getReviewPage, getReviewQueue, getReviewerQueueStatus,
+  editQuestion, evaluateTopicReleaseGate, getReviewPage, getReviewQueue, getReviewerQueueStatus,
   listTopicReleaseGates, releaseSingleTopic, releaseTopics, REVIEW_DIMENSIONS,
   saveQuestionSignoff, saveReviewDecision, signOffPassingQuestions, withdrawSingleTopic,
   withdrawTopics, type ReviewDimension,
@@ -615,6 +615,38 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
             try { body = await request.json() as Record<string, unknown>; } catch { return jsonResponse({ error: 'Invalid JSON body.' }, 400); }
             const result = await updateStudentProfile(db, studentUid, body);
             return 'error' in result ? jsonResponse(result, 400) : jsonResponse(result);
+          }
+          const questionEdit = url.pathname.match(/^\/api\/admin\/questions\/([^/]+)$/);
+          if (questionEdit && request.method === 'PATCH') {
+            let questionId: string;
+            try { questionId = decodeURIComponent(questionEdit[1]!); } catch { return jsonResponse({ error: 'Invalid question ID.' }, 400); }
+            const body = await readJsonObject(request);
+            if (!body) return jsonResponse({ error: 'Invalid JSON body.' }, 400);
+            const result = await editQuestion(db, {
+              questionId,
+              actorUid: uid,
+              stem: body.stem ?? body.prompt ?? body.stemText ?? body.questionText,
+              options: body.options ?? body.optionLabels ?? body.labels ?? body.optionsPublic,
+              correctAnswer: body.correctAnswer ?? body.correctOption ?? body.answer ?? body.canonicalAnswer,
+              hint: body.hint ?? body.hintText ?? body.hints ?? body.hintLadder,
+            });
+            if (!result.ok) return jsonResponse({ error: result.error ?? 'Question could not be saved.' }, result.status);
+            return jsonResponse({ updated: true, questionId: result.questionId, topicId: result.topicId, reviewPass: result.reviewPass, released: result.released });
+          }
+          if (questionEdit && request.method === 'GET') {
+            let questionId: string;
+            try { questionId = decodeURIComponent(questionEdit[1]!); } catch { return jsonResponse({ error: 'Invalid question ID.' }, 400); }
+            const row = await db.execute({ sql: 'SELECT id,topic_id,public_json,private_json,review_json,content_review_pass FROM questions WHERE id=?', args: [questionId] });
+            const r = row.rows[0] as Record<string, unknown> | undefined;
+            if (!r) return jsonResponse({ error: 'Question not found.' }, 404);
+            return jsonResponse({
+              id: r.id,
+              topicId: r.topic_id,
+              public: JSON.parse(String(r.public_json)),
+              private: JSON.parse(String(r.private_json)),
+              review: JSON.parse(String(r.review_json)),
+              reviewPass: r.content_review_pass,
+            });
           }
           return jsonResponse({ error: 'Not found.' }, 404);
         } finally {
