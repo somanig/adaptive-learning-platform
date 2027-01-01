@@ -60,7 +60,19 @@ describe('topic video catalogue', () => {
     });
   });
 
-  it('returns the matching P2 fraction, multiplication/division and 3D shape lessons', () => {
+  it('returns the matching P2 numbers, addition, picture graphs, fractions and shape lessons', () => {
+    expect(getTopicVideo(2, null, 'Numbers up to 1000')).toMatchObject({
+      provider: 'Singapore Spontaneous Math',
+      url: 'https://www.youtube.com/watch?v=uT46qzNzqdA',
+    });
+    expect(getTopicVideo(2, null, 'Addition and Subtraction')).toMatchObject({
+      provider: 'Maths Made Easy',
+      url: 'https://www.youtube.com/watch?v=VWk8ygxRm54',
+    });
+    expect(getTopicVideo(2, null, 'Picture Graphs with Scales')).toMatchObject({
+      provider: 'Singapore Spontaneous Math',
+      url: 'https://www.youtube.com/watch?v=Z6IDJzxvrys',
+    });
     expect(getTopicVideo(2, null, 'Fraction of a Whole')).toMatchObject({
       provider: 'NUMBEROCK',
       url: 'https://www.youtube.com/watch?v=lTce7f6KGE0',
@@ -75,7 +87,15 @@ describe('topic video catalogue', () => {
     });
   });
 
-  it('returns the matching P3 numbers, equivalent fractions, multiplication/division and area/perimeter lessons', () => {
+  it('returns the matching P3 numbers, addition, angles, equivalent fractions, multiplication/division and area/perimeter lessons', () => {
+    expect(getTopicVideo(3, null, 'Addition and Subtraction')).toMatchObject({
+      provider: 'Practicle Math',
+      url: 'https://www.youtube.com/watch?v=WX3qOkMspjs',
+    });
+    expect(getTopicVideo(3, null, 'Angles')).toMatchObject({
+      provider: 'NUMBEROCK',
+      url: 'https://www.youtube.com/watch?v=NVuMULQjb3o',
+    });
     expect(getTopicVideo(3, null, 'Numbers up to 10 000')).toMatchObject({
       provider: 'Maths Made Easy',
       url: 'https://www.youtube.com/watch?v=hkpiNB4jwKM',
@@ -251,6 +271,6 @@ describe('topic video catalogue', () => {
       }
     }
     expect(topicCount).toBe(85);
-    expect(availableCount).toBe(41);
+    expect(availableCount).toBe(46);
   });
 });
