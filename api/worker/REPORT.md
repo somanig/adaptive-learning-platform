@@ -1,5 +1,106 @@
 # API Worker reports
 
+## TASK-040 — Rate limits and abuse controls report
+
+### Outcome and scope
+
+Every route in the new Worker now has a required rate limit bucket, a safe
+reply and a monitoring event when a limit is hit. The branch is rebased onto
+newest main, so this table covers the TASK-024 read routes as well. Limit per
+route:
+
+| Route | Bucket | Limit |
+|---|---|---|
+| `GET /api/health` | `health` | 300/min per IP |
+| `POST /api/auth/login` | `login` | 10/min per IP (tighter) |
+| `POST /api/report` | `report` | 5/min per IP (tighter) |
+| `GET /api/config` | `read` | 120/min per IP |
+| `GET /api/subjects` | `read` | 120/min per IP |
+| `GET /api/me` | `read` | 120/min per user |
+| `GET /api/me/profile` | `read` | 120/min per user |
+| `GET /api/me/summary` | `read` | 120/min per user |
+| `POST /api/practice/sessions` | `write` | 30/min per user |
+| `POST /api/practice/attempts` | `write` | 30/min per user |
+| `GET /api/guardian/children` | `read` | 120/min per user |
+| `POST /api/guardian/consent` | `write` | 30/min per user |
+| `GET /api/content/*` | `read` | 120/min per IP (pending) |
+| `POST /api/content/*` | `write` | 30/min per IP (pending) |
+| `GET /api/learning/*` | `read` | 120/min per IP (pending) |
+| `POST /api/learning/*` | `write` | 30/min per IP (pending) |
+| `GET /api/admin/summary` | `read` | 120/min per user (admin) |
+| `GET /api/admin/students` | `read` | 120/min per user (admin) |
+| `GET /api/admin/students/:uid` | `read` | 120/min per user (admin) |
+| `POST /api/admin/*` | `write` | 30/min per IP (pending) |
+| `PUT /api/admin/*` | `write` | 30/min per IP (pending) |
+| `PATCH /api/admin/*` | `write` | 30/min per IP (pending) |
+| `DELETE /api/admin/*` | `write` | 30/min per IP (pending) |
+
+`api/worker/rateLimit.ts` keys signed-in callers by verified user id and public
+callers by the `CF-Connecting-IP` header. A missing or oversized IP header
+falls into one `unknown` bucket. A limit hit gives a 429 reply with only
+`error` and `message`, `Cache-Control: no-store` and `Retry-After`, and logs one
+`rate_limit.blocked` event through `api/shared/monitoring.ts`.
+
+`POST /api/auth/login` and `POST /api/report` are added as pending 501 routes
+with their own tighter buckets. Their real handlers arrive with later tasks.
+`api/shared/monitoring.ts` adds `recordRateLimitBlocked`; a broken monitor never
+changes the reply.
+
+Scope kept to `api/worker/`, `api/shared/`, docs and tests. `medhora/`,
+`cloudflare/`, `src/`, `server/` and deploy workflows are untouched. No limit
+in the old Worker changed. No new package. No migration. No merge or deploy.
+
+### Files added and changed
+
+| File | Change | Purpose | Lines now | Tests covering it |
+|---|---|---|---:|---|
+| `api/worker/rateLimit.ts` | changed | User/IP key helper, limit check, blocked event | 48 | `tests/rateLimit*.test.ts` |
+| `api/worker/router.ts` | changed | `rateLimit` is now required on every route | 98 | `tests/rateLimit.test.ts` |
+| `api/worker/app.ts` | changed | Passes request, monitor and route id to the limit check | 102 | `tests/rateLimit*.test.ts` |
+| `api/worker/deps.ts` | changed | Adds `monitor` dep and health, login, report rules | 42 | `tests/helpers.ts`, `tests/rateLimit*.test.ts` |
+| `api/worker/routes/health.ts` | changed | Health route uses its own bucket | 11 | `tests/rateLimit.test.ts`, `tests/health.test.ts` |
+| `api/worker/routes/pending.ts` | changed | Pending routes get a default bucket or their own | 25 | `tests/pending.test.ts`, `tests/routeSamples.test.ts` |
+| `api/worker/routes/auth.ts` | added | Pending `POST /api/auth/login` with login bucket | 7 | `tests/rateLimitRoutes.test.ts`, `tests/routeSamples.test.ts` |
+| `api/worker/routes/report.ts` | added | Pending `POST /api/report` with report bucket | 7 | `tests/rateLimitRoutes.test.ts`, `tests/routeSamples.test.ts` |
+| `api/worker/routes/index.ts` | changed | Adds the auth and report route tables | 24 | all route tests |
+| `api/shared/monitoring.ts` | changed | Adds `recordRateLimitBlocked` event writer | 71 | `tests/rateLimitMonitor.test.ts`, `tests/monitoring.test.ts` |
+| `api/shared/tests/monitoring.test.ts` | changed | Covers the blocked event and its safe fields | 55 | itself |
+| `api/worker/tests/helpers.ts` | changed | Memory monitor, default rules, IP headers | 121 | shared by all worker tests |
+| `api/worker/tests/rateLimit.test.ts` | changed | 429 with no details, unknown bucket, every route has a rule | 57 | itself |
+| `api/worker/tests/rateLimitKeys.test.ts` | added | Per-user key, per-IP key, unknown IP, key separation | 72 | itself |
+| `api/worker/tests/rateLimitRoutes.test.ts` | added | Login 10/min, report 5/min, tighter than write | 66 | itself |
+| `api/worker/tests/rateLimitMonitor.test.ts` | added | Event logged, no IP or user id, broken monitor safe | 70 | itself |
+| `api/worker/tests/replyShape.ts` | added | Loads a sample file and checks reply shape | 42 | `tests/routeSamples.test.ts` |
+| `api/worker/tests/routeSamples.test.ts` | added | Checks every route reply against its sample file | 214 | itself |
+| `api/worker/tests/samples/*.json` | added | 23 sample replies (one per route), made-up data only | — | `tests/routeSamples.test.ts` |
+| `api/worker/README.md` | changed | Route limits, keys, monitor event, sample folder | 105 | Docs review |
+| `api/worker/REPORT.md` | changed | This report | — | Docs review |
+| `docs/RATE_LIMITS_PUBLIC_ROUTES.md` | added | One-page route, limit and reply field contract (23 routes) | 48 | Docs review |
+| `api/shared/README.md` | changed | Notes the blocked event helper | 22 | Docs review |
+| `docs/AGENT_TASKS.md` | changed | TASK-040 block at top of Active tasks with report | — | Docs review |
+| `docs/tasks/TASK-036-050.md` | changed | TASK-040 block removed | — | Docs review |
+
+### Checks and results
+
+- `npm run test:shared`: 33 pass, 0 fail.
+- `npm run test:worker`: 80 pass, 0 fail (on newest main; includes 23 route sample checks and all rate limit tests).
+- `npx tsc --noEmit`: exit 0 (after the eslint no-save install noted in docs/AGENT_CONTEXT.md).
+- `npm run build:worker` (wrangler dry run): exit 0, no deploy.
+- `npm run test:unit`: exit 0, all module suites pass (28 and 14 tests in the output shown).
+- `node scripts/checkRepoSafety.mjs origin/main HEAD`: passed (47 changed files scanned).
+
+### Open items and exceptions
+
+- Login and report handlers are not on main yet. The routes are pending 501
+  placeholders that carry the tighter buckets, so the future handlers inherit
+  the limits. Their keys currently fall back to IP because those routes are
+  public until wired.
+- Production `createDepsFromEnv` still returns `null`; the monitor is wired
+  when stores are wired. `noopMonitor` is the safe default choice for that
+  wiring.
+- No coding-rule exceptions. No new package. Sample data uses made-up ids
+  (`student-a`, `guardian-a`, `admin-a`, `obj-1`) only.
+
 ## TASK-023 — API Worker skeleton report
 
 ### Outcome and scope
@@ -32,7 +133,7 @@ workflows were untouched. No merge, no deployment, no migration.
 - `bun run lint` (`tsc --noEmit`): exit 0.
 - Strict typecheck of `api/worker/index.ts` and tests: exit 0.
 - `bun run build:worker` (wrangler dry run): pass, no deploy.
-- `npm run test:unit`: exit 0, all module suites pass.
+- `npm run test:unit`: exit 0, all module suites pass (28 and 14 tests in the output shown).
 - Cloud CI on PR #246: `CI gate` green. Merged as f0769a0.
 
 ## TASK-024 — MEDHORA read routes report
@@ -110,7 +211,7 @@ migration, no new package.
 - `npx tsc --noEmit` (`npm run lint`): exit 0.
 - `bun run build:worker` (wrangler dry run on `api/worker/wrangler.jsonc`):
   pass, bundle built, no deploy.
-- `npm run test:unit`: exit 0, all module suites pass.
+- `npm run test:unit`: exit 0, all module suites pass (28 and 14 tests in the output shown).
 - Cloud CI: not yet run at report time; the `CI gate` on the pull request is
   the check of record.
 - Migration: none. Deployment: none. Merge: none.
@@ -123,7 +224,7 @@ migration, no new package.
 - Profile opt-in: the guardian learner profile has no `practise_as_student`
   column, so `practiseAsStudent` is true for the `student` persona and false
   for `parent` and `teacher`. Today's MEDHORA Worker also lets a parent or
-  teacher who opted in view the summary and practise. Closing that gap needs a
+  teacher who opted in view the summary and practice. Closing that gap needs a
   field on the learner profile port, outside this task's scope.
 - Production stays fail-closed: `createDepsFromEnv` still returns `null`, so
   `GET /api/health` answers 200 and other routes get a safe 503 until the

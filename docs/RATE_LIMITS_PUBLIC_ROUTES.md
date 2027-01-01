@@ -1,0 +1,48 @@
+# Public routes, rate limits and replies
+
+One page for the new API Worker (`api/worker/`). Every route has a rate limit.
+A signed-in caller is counted by user id. A public caller is counted by client
+IP (`CF-Connecting-IP`). Limits are per bucket, per key, per minute.
+
+| Route | Caller | Limit | Reply fields |
+|---|---|---|---|
+| `GET /api/health` | public | 300/min per IP | `ok` |
+| `POST /api/auth/login` | public, wired later | 10/min per IP (tighter) | `error`, `message` (501 until wired) |
+| `POST /api/report` | public, wired later | 5/min per IP (tighter) | `error`, `message` (501 until wired) |
+| `GET /api/config` | public | 120/min per IP | `configured`, `firebase.apiKey`, `firebase.authDomain`, `firebase.projectId`, `firebase.appId` (or only `configured: false`) |
+| `GET /api/subjects` | public | 120/min per IP | `subjects` |
+| `GET /api/me` | any signed-in role | 120/min per user | `user.id`, `user.role` |
+| `GET /api/me/profile` | any signed-in role | 120/min per user | `profile.persona`, `profile.fullName`, `profile.age`, `profile.primaryLevel`, `profile.mathsPathway`, `profile.practiseAsStudent` (or `profile: null`) |
+| `GET /api/me/summary` | student practice profile | 120/min per user | `attempts`, `correct`, `incorrect`, `topicsPractised`, `activityDaysLast7`, `lastActive`, `points`, `streakDays`, `activityDatesLast7`, `recentAttempts[]` (`attemptId`, `curriculumId`, `topic`, `outcome`, `createdAt`), `accuracyByTopic[]` (`topic`, `correct`, `incorrect`, `accuracy`) |
+| `POST /api/practice/sessions` | student | 30/min per user | `session.id`, `session.learnerId`, `session.kind`, `session.objectiveId`, `session.startedAt`, `session.endedAt` |
+| `POST /api/practice/attempts` | student | 30/min per user | `outcome`, `correct`, `correctAnswer`, `steps`, `duplicate`, `attempt.id`, `attempt.sessionId`, `attempt.learnerId`, `attempt.itemId`, `attempt.generatedItemId`, `attempt.response`, `attempt.correct`, `attempt.outcome`, `attempt.timeMs`, `attempt.hintsUsed`, `attempt.misconceptionCode`, `attempt.at` |
+| `GET /api/guardian/children` | guardian | 120/min per user | `children[].learnerId`, `children[].fullName`, `children[].primaryLevel`, `children[].mathsPathway`, `children[].consentActive`, `children[].scopes`, `children[].linkedAt` |
+| `POST /api/guardian/consent` | guardian | 30/min per user | `ok`, `learnerId`, `scope`, `granted` |
+| `GET /api/content/*` | public, wired later | 120/min per IP | `error`, `message` (501 until wired) |
+| `POST /api/content/*` | public, wired later | 30/min per IP | `error`, `message` (501 until wired) |
+| `GET /api/learning/*` | public, wired later | 120/min per IP | `error`, `message` (501 until wired) |
+| `POST /api/learning/*` | public, wired later | 30/min per IP | `error`, `message` (501 until wired) |
+| `GET /api/admin/summary` | admin | 120/min per user | `students`, `attempts`, `correct`, `incorrect`, `activeDaysLast7`, `objectivesPractised`, `curriculumObjectives` |
+| `GET /api/admin/students` | admin | 120/min per user | `students[].uid`, `students[].displayName`, `students[].level`, `students[].pathway`, `students[].attempts`, `students[].lastActive` |
+| `GET /api/admin/students/:uid` | admin | 120/min per user | `student.uid`, `student.displayName`, `student.level`, `student.pathway`, plus the summary fields above |
+| `POST /api/admin/*` | public, wired later | 30/min per IP | `error`, `message` (501 until wired) |
+| `PUT /api/admin/*` | public, wired later | 30/min per IP | `error`, `message` (501 until wired) |
+| `PATCH /api/admin/*` | public, wired later | 30/min per IP | `error`, `message` (501 until wired) |
+| `DELETE /api/admin/*` | public, wired later | 30/min per IP | `error`, `message` (501 until wired) |
+
+## What happens at the limit
+
+The reply is 429 with `Cache-Control: no-store` and `Retry-After` in seconds.
+The body has two short fields and no other detail:
+`{ "error": "rate_limited", "message": "Too many requests. Please try again later." }`
+
+One monitoring event is logged per blocked request. Its name is
+`rate_limit.blocked`, its level is `warn`, and its fields are `bucket`,
+`keyType` (`user` or `ip`) and `route`. It never holds a user id, an IP address,
+a token or a request body. A broken monitor never changes the reply.
+
+## Samples
+
+Each route above has one sample reply file in `api/worker/tests/samples/`.
+The files hold made-up ids and values only. `api/worker/tests/routeSamples.test.ts`
+checks the reply shape of every route against its sample file.

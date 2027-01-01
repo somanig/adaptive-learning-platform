@@ -16,7 +16,7 @@ No business logic lives in this folder.
 | `errors.ts` | Safe error replies with no internals |
 | `http.ts` | JSON reply helper with `no-store` and `nosniff` |
 | `auth.ts` | Auth middleware over `api/identity` |
-| `rateLimit.ts` | Rate limit check over `api/shared` |
+| `rateLimit.ts` | Rate limit key (user or IP), check over `api/shared`, monitor event |
 | `audit.ts` | Request audit line and guardian audit sink over `api/shared` |
 | `requestBody.ts` | JSON object body parser |
 | `deps.ts` | `WorkerDeps` interface, rate limit rules, read clock, production store wiring |
@@ -32,8 +32,10 @@ For every request the Worker does these steps in order:
 2. Run the auth guard when the route names allowed roles. `api/identity`
    checks the Bearer token, reads the enabled profile and enforces the role.
    A missing or bad token gives 401. A wrong role gives 403.
-3. Check the route's rate limit bucket through `api/shared`. An exhausted
-   bucket, or a bucket with no rule, gives 429 with `Retry-After`.
+3. Check the route's rate limit bucket through `api/shared`. The key is the
+   verified user id for signed-in callers, or the client IP for public callers.
+   An exhausted bucket, or a bucket with no rule, gives a safe 429 with
+   `Retry-After` and logs one `rate_limit.blocked` monitoring event.
 4. Call the route handler, which calls the module's public functions.
 5. Return JSON with `Cache-Control: no-store`.
 6. Write one audit line per request through `api/shared` with the actor id,
@@ -45,9 +47,24 @@ For every request the Worker does these steps in order:
 
 ## Route tables
 
+Every route has a required `rateLimit.bucket`. `deps.ts` sets the rules:
+
+| Bucket | Limit | Used by |
+|---|---|---|
+| `health` | 300/min | `GET /api/health` |
+| `read` | 120/min | signed-in and public reads, pending GET routes |
+| `write` | 30/min | signed-in writes and pending POST/PUT/PATCH/DELETE routes |
+| `login` | 10/min | `POST /api/auth/login` |
+| `report` | 5/min | `POST /api/report` |
+
+`docs/RATE_LIMITS_PUBLIC_ROUTES.md` lists every route, its limit and its reply
+fields. Samples for each route are in `api/worker/tests/samples/`.
+
 | Module | Routes | State |
 |---|---|---|
 | health | `GET /api/health` | wired, 200 `{ ok: true }` |
+| auth | `POST /api/auth/login` | pending 501, login bucket |
+| report | `POST /api/report` | pending 501, report bucket |
 | public | `GET /api/config`, `GET /api/subjects` | wired, public, MEDHORA read shapes |
 | identity | `GET /api/me`, `GET /api/me/profile` | wired, any signed-in role |
 | practice | `POST /api/practice/sessions`, `POST /api/practice/attempts`, `GET /api/me/summary` | wired; writes student only, summary needs a student profile |
@@ -59,6 +76,7 @@ For every request the Worker does these steps in order:
 `routes/pending.ts` builds the 501 tables. To wire a module later, replace the
 `pendingRoutes(...)` call in its route file with thin handlers for the same
 paths and methods. The router, guards, rate limit and audit stay unchanged.
+Every pending route still has a rate limit bucket.
 
 The learner id on practice routes always comes from the verified token. A
 `learnerId` field in the body is ignored.
@@ -71,7 +89,8 @@ with TASK-019. While it returns `null`, the production entry fails closed:
 `GET /api/health` answers 200 and every other route gets a safe 503. When the
 stores land, build the identity, practice, content, guardian and shared stores
 and the admin read port there with `FirebaseTokenVerifier`,
-`createRateLimiter` and `readPublicWebConfig`, and the full route set turns on.
+`createRateLimiter`, a monitor and `readPublicWebConfig`, and the full route set
+turns on.
 
 ## MEDHORA read routes (TASK-024)
 
@@ -94,8 +113,8 @@ npm run test:worker
 npm run build:worker
 ```
 
-`test:worker` runs the route tests with in-memory stores and a fake token
-verifier. `build:worker` runs `wrangler deploy --dry-run` against
+`test:worker` runs the route tests with in-memory stores, a fake token
+verifier and a memory monitor. `build:worker` runs `wrangler deploy --dry-run` against
 `api/worker/wrangler.jsonc` to check the bundle. Neither command deploys.
 
 Test fixtures use made-up sample ids only. No real names, emails, ages or
