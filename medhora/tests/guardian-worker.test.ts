@@ -29,6 +29,7 @@ async function applyMigrations(db: Client) {
     '0004_practice.sql',
     '0005_medhora_profiles.sql',
     '0006_guardian.sql',
+    '0007_practice_questions.sql',
   ];
   for (const file of files) {
     const sql = readFileSync(join(process.cwd(), 'migrations', file), 'utf8');
