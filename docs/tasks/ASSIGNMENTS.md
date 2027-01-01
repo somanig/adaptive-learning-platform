@@ -6,6 +6,8 @@ Method: One Room. Each coder keeps one coding chat as a room. It keeps the clone
 
 Rule for every coder: take the next task in your list. If its prerequisite is not on `main` yet, wait until it is merged, then start. No room merges `main` itself.
 
+Claim rule, added 2 January 2027: a room claims a task before it starts. It posts a comment on issue #302 or opens a draft PR that names the task and its branch, then checks open PRs, recent branches and claims first. A task already claimed or in progress by another room is skipped and the next task in the list is taken instead. Two rooms never work the same task. A Freebuff room uses the branch names listed for that task below, and never pushes to a branch it did not create.
+
 Roles: Freebuff, pilot lead, second coder, OpenHands. gpt1 is out of the project. No task goes to gpt1.
 
 ## Room 1 (closed)
@@ -23,10 +25,10 @@ Roles: Freebuff, pilot lead, second coder, OpenHands. gpt1 is out of the project
 2. TASK-037 progress screen: moved to OpenHands. Done, merged (#309).
 3. TASK-035 admin screens on the unified API: done, merged (#307).
 4. TASK-053 admin question edit withdraws the topic: done, merged (#310).
-5. TASK-080 account and role admin screen: running now in room 7c97a5c0, branch `agent/freebuff/task-080-account-role-admin`. Needs TASK-035, merged.
+5. TASK-080 account and role admin screen: in progress on branch `task-080-account-role-admin` (other lane, routes not wired yet). Needs TASK-035, merged.
 6. TASK-043 retire the pilot Worker and prototype folders. Needs TASK-032, TASK-034 and TASK-035. Waits on TASK-034.
 
-Note: TASK-040 rate limits is in progress on branch `agent/freebuff/task-040-rate-limits`, PR #311 open (Freebuff stream).
+Note: TASK-040 rate limits is done, merged (#311).
 
 ## OpenHands
 
@@ -35,9 +37,9 @@ Note: TASK-040 rate limits is in progress on branch `agent/freebuff/task-040-rat
 3. TASK-054 worked examples before practice: draft PR #313.
 4. TASK-060 daily practice, streak and badges: draft PR #314.
 5. TASK-058 adaptive next question with saved reason: draft PR #317.
-6. TASK-057 diagnostic starting check: running now, branch `agent/openhands/task-057-diagnostic-check`. Needs TASK-030 and TASK-032, merged.
+6. TASK-057 diagnostic starting check: PR #319 open.
 7. TASK-055 bar model and picture tools in questions: running now, branch `agent/openhands/task-055-bar-model-questions`. Needs TASK-032, merged.
-8. TASK-047 monitoring dashboards and alerts: running now, branch `agent/openhands/task-047-monitoring-alerts`. Needs TASK-023, merged.
+8. TASK-047 monitoring dashboards and alerts: draft PR #320.
 9. TASK-064 child data policy and retention expiry: running now, branch `agent/openhands/task-064-retention-expiry`. Needs TASK-046, merged.
 10. TASK-059 re-check, transfer and retention in the live flow: running now, branch `agent/openhands/task-059-recheck-transfer-retention`. Needs TASK-030 and TASK-037, merged.
 11. TASK-077 pause and resume a lesson: running now, branch `agent/openhands/task-077-pause-resume-lesson`. Needs TASK-032, merged.
@@ -54,8 +56,8 @@ Note: TASK-040 rate limits is in progress on branch `agent/freebuff/task-040-rat
 6. TASK-030 connect the learning engine to practice and checks: done, merged.
 7. TASK-046 export and delete across all Turso stores: done, merged (#305).
 8. TASK-049 restore drill and rollback steps: done, merged (#269).
-9. TASK-040 rate limits and abuse controls on every public route: moved to the Freebuff stream, PR #311 open.
-10. TASK-068 rate-limit ids unique. Start after TASK-040 is merged.
+9. TASK-040 rate limits and abuse controls on every public route: done, merged (#311).
+10. TASK-068 rate-limit ids unique: running now, branch `agent/freebuff/task-068-rate-limit-ids`. Needs TASK-040, merged.
 11. TASK-047 monitoring dashboards and alerts: moved to OpenHands.
 12. TASK-064 child data policy and retention expiry: moved to OpenHands.
 13. TASK-058 adaptive next question with saved reason: moved to OpenHands, draft PR #317. Then TASK-072 read-aloud, text size and keyboard use (needs TASK-038).
