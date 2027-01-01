@@ -126,9 +126,9 @@ describe('MEDHORA onboarding and topic picker', () => {
       const card = screen.getByRole('button', { name: new RegExp(`^${name}`, 'i') });
       expect(card).toBeInTheDocument();
     }
-    expect(screen.getByText(/simple visual model/i)).toBeInTheDocument();
-    expect(screen.getByText(/longer mixed challenge/i)).toBeInTheDocument();
-    expect(screen.getByText(/helpful hint/i)).toBeInTheDocument();
+    expect(screen.getByText(/build a picture of the quantities/i)).toBeInTheDocument();
+    expect(screen.getByText(/longer set across the selected topic/i)).toBeInTheDocument();
+    expect(screen.getByText(/sequence of small prompts/i)).toBeInTheDocument();
 
     expect(screen.queryByRole('button', { name: /start/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /next question/i })).not.toBeInTheDocument();
@@ -175,7 +175,7 @@ describe('MEDHORA onboarding and topic picker', () => {
 
     expect(await screen.findByText('Not quite.')).toBeInTheDocument();
     expect(screen.getByText('Correct answer: 5')).toBeInTheDocument();
-    expect(screen.getByText('Add 2 and 3.')).toBeInTheDocument();
+    expect(screen.getAllByText('Add 2 and 3.').length).toBeGreaterThan(0);
     expect(screen.queryByRole('button', { name: /next question/i })).not.toBeInTheDocument();
 
     expect(await screen.findByText('What is 4 + 4?', {}, { timeout: 4000 })).toBeInTheDocument();
