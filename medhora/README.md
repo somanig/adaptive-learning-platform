@@ -279,3 +279,26 @@ The administrator workspace is available at `/admin`. Every `/api/admin/*` endpo
 All learner queries use the existing shared Turso database and the existing `medhora_profiles`, `practice_attempts`, `curriculum` and `users` tables. No new database or migration is introduced. Student summary queries are scoped to the verified Firebase UID. Administrator list and detail queries use saved MEDHORA student profiles; disabled platform accounts are excluded when a corresponding `users` row exists.
 
 The administrator must already have an enabled `admin` role in the canonical `users` table. Signing in does not grant administrator access.
+
+## What to do next page
+
+`/next-steps` tells the signed-in child what to do next in plain words: a topic to
+have another go at, a topic to keep going with, or a topic not tried yet. Each step
+is one sentence and one button, and the button opens `/practice?topic=<topic>` so
+the child lands on that topic. The student shell links to the page from its side
+navigation. A child with no released topics sees a short message and a link to
+`/practice`.
+
+The page reads `GET /api/me/next-steps` from the MEDHORA Worker in `medhora/worker`.
+
+| Rule | How it is met |
+|---|---|
+| Signed out | 401 and the page asks the visitor to sign in |
+| Not a student | 403 and the page says next steps are not available for the account |
+| Another learner | Ignored: the learner id comes only from the verified token, and a `learnerId` in the query string never reaches SQL |
+| Wording | One plain sentence per step: no objective codes, no mastery states, no internal words, and no weak, slow, behind or ranking words; tests fail on those words |
+| Source of steps | Saved answers in `practice_attempts`, joined to the child's level and pathway topics in `curriculum` |
+| Order | Weakest topic first, then a topic to keep going, then a topic never tried, at most three steps |
+
+The reply holds `steps[]` with `kind` (`try-again`, `keep-going` or `new-topic`),
+`topic`, `sentence`, `correct` and `total`. No new table or migration is needed.
