@@ -129,6 +129,31 @@ learning engine writes. It has not been applied to any database yet. Until it is
 the read falls back to saved practice, so the page still shows objectives and
 answer counts with no mastery label and no review prompt.
 
+## Change history for administrators (TASK-081)
+
+The administrator workspace has a "Who changed what" panel. It calls `GET /api/admin/audit` on the MEDHORA Worker, which the same enabled-`admin` check guards as the rest of `/api/admin/*`.
+
+Each row shows the time, the adult who made the change, what changed and a reference to the changed object. The panel filters by kind and pages backwards with a `before` cursor, fifty rows at a time:
+
+```
+GET /api/admin/audit?kind=role&limit=50&before=2027-01-01T09:30:00.000Z
+```
+
+| Kind | Written when | Action codes | Reference |
+|---|---|---|---|
+| `role` | An admin approves or denies an enrollment request | `role.approved`, `role.denied` | The account whose role changed |
+| `link` | A guardian links a child with a link code | `link.created` | The `guardian_links` row id |
+| `release` | A reviewer or admin releases or withdraws a topic | `release.released`, `release.withdrawn` | The topic, shown by its objective |
+| `report` | A reviewer report decision | `report.*` | The question |
+
+`role` and `link` rows live in the `audit_trail` table added by `migrations/0014_audit_trail.sql`. The row is written in the same batch as the change it describes, so a change without its history line cannot happen. Release rows are read from the existing `release_audit` ledger through a union, so one history is shown without copying rows twice. `report` is in the kind list and the viewer already renders it; the reviewer report table is TASK-052 and is not on `main` yet, so no writer exists today.
+
+### What a row never holds
+
+A row keeps the acting adult's account id (and their saved name when there is one), a short action code, a reference to the changed object and a small details object. The guardian link row names the link, not the child. Details are cleaned before they are stored: only a fixed key list is kept, a text value holding an `@`, a run of six or more digits or anything that is not a short token is dropped, and a number is kept only when it is a small whole number. A reference that looks like an email address is refused with an error.
+
+Earlier `link` rows written before this change do not exist, so the panel starts empty on the live database. Nothing is backfilled.
+
 ## Admin curriculum table plan
 
 Curriculum content is imported and edited by admins through a future admin area.

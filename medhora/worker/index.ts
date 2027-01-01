@@ -2,6 +2,7 @@ import { decodeProtectedHeader, importX509, jwtVerify } from 'jose';
 import type { Client } from '@libsql/client/web';
 import type { Env } from './env';
 import { getDb } from './db';
+import { handleAuditQuery } from './auditTrail';
 import { handleGuardianRoute, hasActiveConsent } from './guardian';
 import {
   decideEnrollment, handleEnrollment, listEnrollmentRequests, validId,
@@ -624,6 +625,10 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           }
           if (url.pathname === '/api/admin/students' && request.method === 'GET') {
             return jsonResponse({ students: await listStudents(db, url.searchParams.get('search') ?? '') });
+          }
+          if (url.pathname === '/api/admin/audit' && request.method === 'GET') {
+            const result = await handleAuditQuery(db, url);
+            return jsonResponse(result.body, result.status);
           }
           const detail = url.pathname.match(/^\/api\/admin\/students\/([^/]+)$/);
           if (detail && request.method === 'GET') {

@@ -1,5 +1,6 @@
 import type { Client } from '@libsql/client/web';
 import { decodeJwt } from 'jose';
+import { auditStatement } from './auditTrail';
 
 export type EnrollmentDatabase = Pick<Client, 'execute' | 'batch'>;
 
@@ -115,6 +116,16 @@ export async function decideEnrollment(
     return { status: 400, body: { error: 'Invalid enrollment decision.' } };
   }
   const now = new Date().toISOString();
+  // The audit row rides in the same batch as the change, so an approved or denied
+  // account cannot exist without its history line.
+  const audit = auditStatement({
+    kind: 'role',
+    action: decision === 'approve' ? 'role.approved' : 'role.denied',
+    actorUid: adminUid,
+    subjectId: uid,
+    details: { role, status: decision === 'approve' ? 'approved' : 'denied' },
+    at: now,
+  });
   const results = await db.batch([
     {
       sql: `INSERT INTO users(uid,role,enabled) SELECT uid,?,1 FROM enrollment_requests WHERE uid=? AND status='pending'
@@ -126,6 +137,7 @@ export async function decideEnrollment(
         AND EXISTS(SELECT 1 FROM users WHERE uid=? AND role='admin' AND enabled=1) RETURNING uid`,
       args: [decision === 'approve' ? 'approved' : 'denied', now, adminUid, uid, adminUid],
     },
+    { sql: audit.sql, args: audit.args },
   ] as never, 'write');
   const updateResult = results[1];
   if (!updateResult || updateResult.rows.length === 0) {

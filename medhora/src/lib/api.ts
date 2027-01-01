@@ -59,6 +59,22 @@ export type AdminStudent = {
   lastActive: string | null;
 };
 
+export type AuditKind = 'role' | 'link' | 'release' | 'report';
+
+export type AuditEntry = {
+  id: string;
+  kind: AuditKind;
+  action: string;
+  actorUid: string;
+  actorName: string | null;
+  subjectId: string | null;
+  subjectLabel: string | null;
+  details: Record<string, string | number | boolean>;
+  at: string;
+};
+
+export type AuditPage = { entries: AuditEntry[]; nextBefore: string | null };
+
 export async function medhoraRequest<T>(user: User, path: string, init: RequestInit = {}): Promise<T> {
   const token = await user.getIdToken();
   const headers = new Headers(init.headers);

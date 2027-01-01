@@ -1,12 +1,30 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
-import { medhoraRequest, type AdminOverview, type AdminStudent, type StudentSummary } from '../lib/api';
+import { medhoraRequest, type AdminOverview, type AdminStudent, type AuditEntry, type AuditKind, type AuditPage, type StudentSummary } from '../lib/api';
 import { accountFirstName } from '../lib/useAdminRedirect';
 
 type StudentDetail = StudentSummary & { student: Pick<AdminStudent, 'uid' | 'displayName' | 'level' | 'pathway'> };
 type EnrollmentRequest = { uid: string; email: string; status: string; created_at: string };
 type ApprovableRole = 'student' | 'guardian' | 'reviewer';
+type AuditFilter = 'all' | AuditKind;
+const AUDIT_FILTERS: AuditFilter[] = ['all', 'role', 'link', 'release', 'report'];
+
+function formatAuditTime(at: string): string {
+  const iso = at.includes('T') ? at : at.replace(' ', 'T') + 'Z';
+  const when = new Date(iso);
+  return Number.isNaN(when.getTime()) ? at : when.toLocaleString();
+}
+
+function auditWho(entry: AuditEntry): string {
+  if (entry.actorName) return entry.actorName;
+  return 'account ' + (entry.actorUid.length > 8 ? '…' + entry.actorUid.slice(-4) : entry.actorUid);
+}
+
+function auditWhat(entry: AuditEntry): string {
+  const detail = Object.entries(entry.details).map(([key, value]) => key + ' ' + String(value)).join(' · ');
+  return detail ? entry.action.replace(/[._]/g, ' ') + ' · ' + detail : entry.action.replace(/[._]/g, ' ');
+}
 
 export default function AdminPage() {
   const [user, setUser] = useState<User | null>(null);
@@ -22,6 +40,10 @@ export default function AdminPage() {
   const [enrollments, setEnrollments] = useState<EnrollmentRequest[]>([]);
   const [enrollmentRoles, setEnrollmentRoles] = useState<Record<string, ApprovableRole>>({});
   const [enrollmentMessage, setEnrollmentMessage] = useState('');
+  const [audit, setAudit] = useState<AuditEntry[]>([]);
+  const [auditKind, setAuditKind] = useState<AuditFilter>('all');
+  const [auditNext, setAuditNext] = useState<string | null>(null);
+  const [auditMessage, setAuditMessage] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -61,6 +83,27 @@ export default function AdminPage() {
       .catch(() => { /* admin-only endpoint; ignore when access is denied */ });
     return () => { active = false; };
   }, [user]);
+
+  useEffect(() => {
+    if (!user) { setAudit([]); return; }
+    let active = true;
+    const query = auditKind === 'all' ? '' : '?kind=' + auditKind;
+    medhoraRequest<AuditPage>(user, '/api/admin/audit' + query)
+      .then((page) => { if (active) { setAudit(page.entries ?? []); setAuditNext(page.nextBefore); setAuditMessage(''); } })
+      .catch((cause: unknown) => { if (active) setAuditMessage(cause instanceof Error ? cause.message : 'Could not load the change history.'); });
+    return () => { active = false; };
+  }, [user, auditKind]);
+
+  async function loadOlderChanges() {
+    if (!user || !auditNext) return;
+    const query = '?limit=50&before=' + encodeURIComponent(auditNext) + (auditKind === 'all' ? '' : '&kind=' + auditKind);
+    try {
+      const page = await medhoraRequest<AuditPage>(user, '/api/admin/audit' + query);
+      setAudit([...audit, ...(page.entries ?? [])]);
+      setAuditNext(page.nextBefore);
+      setAuditMessage('');
+    } catch (cause) { setAuditMessage(cause instanceof Error ? cause.message : 'Could not load older changes.'); }
+  }
 
   async function decideEnrollment(request: EnrollmentRequest, decision: 'approve' | 'deny') {
     if (!user) return;
@@ -147,6 +190,31 @@ export default function AdminPage() {
         </div>
       </div>)}
       <button className="admin-text-button" disabled={loading} onClick={() => void refreshEnrollments().catch((cause: unknown) => setError(cause instanceof Error ? cause.message : 'Could not load enrollment requests.'))}>Refresh requests</button>
+    </section>
+    <section className="admin-panel" style={{ maxWidth: 1240, margin: '0 auto 22px' }}>
+      <div className="admin-panel-heading">
+        <div><p className="eyebrow">CHANGE HISTORY</p><h2>Who changed what</h2></div>
+        <label>Show
+          <select value={auditKind} onChange={(event) => setAuditKind(event.target.value as AuditFilter)}>
+            {AUDIT_FILTERS.map((option) => <option key={option} value={option}>{option === 'all' ? 'All changes' : option}</option>)}
+          </select>
+        </label>
+      </div>
+      <p className="admin-muted">Role, link and release changes, with the adult who made them and the time. No learner details are kept here.</p>
+      {auditMessage && <p role="alert">{auditMessage}</p>}
+      {!audit.length && !auditMessage && <p className="admin-muted">No changes recorded yet.</p>}
+      {audit.length > 0 && <div className="admin-table-wrap">
+        <table>
+          <thead><tr><th>When</th><th>Who</th><th>Change</th><th>Reference</th></tr></thead>
+          <tbody>{audit.map((entry) => <tr key={entry.id}>
+            <td>{formatAuditTime(entry.at)}</td>
+            <td>{auditWho(entry)}</td>
+            <td>{auditWhat(entry)}</td>
+            <td>{entry.subjectLabel ?? entry.subjectId ?? '—'}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>}
+      {auditNext && <button className="admin-text-button" onClick={() => void loadOlderChanges()}>Load older changes</button>}
     </section>
     <div className="admin-layout">
       <section className="admin-panel admin-student-list">

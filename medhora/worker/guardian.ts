@@ -1,4 +1,5 @@
 import type { Client } from '@libsql/client/web';
+import { auditStatement } from './auditTrail';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -110,12 +111,24 @@ async function handleLinkChild(db: Client, guardianUid: string, request: Request
   if (learnerId === guardianUid) {
     return jsonResponse({ error: 'You cannot link your own account as a child.' }, 400);
   }
-  await db.execute({
-    sql: `UPDATE guardian_links
-          SET guardian_user_id = ?, status = 'active', link_code = NULL, updated_at = datetime('now')
-          WHERE id = ?`,
-    args: [guardianUid, String(row.id)],
+  // The link and its history line are written together. The row names the link,
+  // never the learner, so the change history carries no child reference.
+  const audit = auditStatement({
+    kind: 'link',
+    action: 'link.created',
+    actorUid: guardianUid,
+    subjectId: String(row.id),
+    details: { status: 'active' },
   });
+  await db.batch([
+    {
+      sql: `UPDATE guardian_links
+            SET guardian_user_id = ?, status = 'active', link_code = NULL, updated_at = datetime('now')
+            WHERE id = ?`,
+      args: [guardianUid, String(row.id)],
+    },
+    { sql: audit.sql, args: audit.args },
+  ], 'write');
   return jsonResponse({ linked: true, learnerId });
 }
 

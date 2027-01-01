@@ -52,7 +52,7 @@ async function call(path: string, bearer: string | null, body?: unknown) {
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), 'medhora-enrollment-'));
   raw = createClient({ url: 'file:' + join(dir, 'enrollment.db') });
-  for (const file of ['0001_users_and_profiles.sql', '0005_medhora_profiles.sql', '0009_content_review_release.sql']) {
+  for (const file of ['0001_users_and_profiles.sql', '0005_medhora_profiles.sql', '0009_content_review_release.sql', '0014_audit_trail.sql']) {
     await raw.executeMultiple(readFileSync(join(process.cwd(), 'migrations', file), 'utf8'));
   }
   const shim = {

@@ -358,6 +358,7 @@ Needs: TASK-035.
 Build: admin view of role, link, release and report changes.
 Done when: an admin sees the change history with actor and time.
 Needs: TASK-019, 035.
+Status: in review on `agent/openhands/task-081-audit-trail`. Built: `medhora/worker/auditTrail.ts`, `migrations/0014_audit_trail.sql`, `GET /api/admin/audit`, the "Who changed what" panel in `medhora/src/pages/AdminPage.tsx`. Role, link and release changes are shown with the acting adult and the time; the report kind is wired and waits for TASK-052's writer.
 
 ### TASK-082 - Parent onboarding guide (roadmap 35)
 Build: short guide in the app for linking a child and giving consent.

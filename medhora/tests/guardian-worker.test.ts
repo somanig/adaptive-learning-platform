@@ -10,6 +10,7 @@ let activeTestDb: Client;
 vi.mock('../worker/db', () => ({
   getDb: () => ({
     execute: (...args: Parameters<Client['execute']>) => activeTestDb.execute(...args),
+    batch: (...args: Parameters<Client['batch']>) => activeTestDb.batch(...args),
     close: () => {},
   }),
   dbHealthy: async () => true,
@@ -33,6 +34,7 @@ async function applyMigrations(db: Client) {
     '0006_guardian.sql',
     '0007_practice_questions.sql',
     '0008_learner_login_activity.sql',
+    '0014_audit_trail.sql',
   ];
   for (const file of files) {
     const sql = readFileSync(join(process.cwd(), 'migrations', file), 'utf8');
