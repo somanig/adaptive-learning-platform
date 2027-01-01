@@ -532,6 +532,50 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
         return handleProfile(uid, request, env);
       }
 
+      const isCurriculum = url.pathname === '/api/me/curriculum' && request.method === 'GET';
+      if (isCurriculum) {
+        if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
+        const uid = await authenticatedUid(request, env, verify);
+        if (!uid) return jsonResponse({ error: 'Sign in with a valid Google account.' }, 401);
+        const db = getDb(env);
+        if (!db) return jsonResponse({ error: 'Database not configured.' }, 500);
+        try {
+          const profile = await db.execute({
+            sql: 'SELECT persona, primary_level, maths_pathway FROM medhora_profiles WHERE uid = ?',
+            args: [uid],
+          });
+          const row = profile.rows[0];
+          if (!row || String(row.persona) !== 'student') {
+            return jsonResponse({ error: 'A student profile is required to view this curriculum.' }, 403);
+          }
+          const level = Number(row.primary_level);
+          const pathway = level >= 5 ? String(row.maths_pathway ?? 'standard') : 'common';
+          const result = await db.execute({
+            sql: `SELECT id, subject, level, pathway, content_strand, sub_strand, topic,
+                    objective_code, objective_text, notes
+             FROM curriculum
+             WHERE level = ? AND pathway = ? AND is_active = 1
+             ORDER BY content_strand, topic, objective_code`,
+            args: [level, pathway],
+          });
+          const rows = result.rows.map((item) => ({
+            id: String(item.id),
+            subject: String(item.subject),
+            level: Number(item.level),
+            pathway: String(item.pathway),
+            content_strand: String(item.content_strand),
+            sub_strand: item.sub_strand === null ? null : String(item.sub_strand),
+            topic: String(item.topic),
+            objective_code: item.objective_code === null ? null : String(item.objective_code),
+            objective_text: String(item.objective_text),
+            notes: item.notes === null ? null : String(item.notes),
+          }));
+          return jsonResponse({ rows });
+        } finally {
+          db.close();
+        }
+      }
+
       const isSummary = url.pathname === '/api/me/summary' && request.method === 'GET';
       const isAdmin = url.pathname.startsWith('/api/admin/');
       if (isSummary || isAdmin) {

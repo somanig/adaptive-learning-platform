@@ -9,15 +9,7 @@ import { medhoraRequest, type StudentSummary } from '../lib/api';
 import { fetchConsentStatus, type ConsentStatus } from '../lib/guardianApi';
 import { practiceMethods, presentPracticeQuestion, type PracticeMethod } from '../lib/practiceMethods';
 import '../styles/practice-options.css';
-import p1 from '../../data/curriculum-p1.json';
-import p2 from '../../data/curriculum-p2.json';
-import p3 from '../../data/curriculum-p3.json';
-import p4 from '../../data/curriculum-p4.json';
-import p5s from '../../data/curriculum-p5-standard.json';
-import p5f from '../../data/curriculum-p5-foundation.json';
-import p6 from '../../data/curriculum-p6.json';
 
-const curriculum = [...p1, ...p2, ...p3, ...p4, ...p5s, ...p5f, ...p6];
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? '';
 
 // How long a checked answer stays on screen before the next question loads.
@@ -65,7 +57,6 @@ type ProfileForm = {
   mathsPathway: 'standard' | 'foundation';
 };
 
-const rows = curriculum as CurriculumRow[];
 function curriculumRowId(row: CurriculumRow): string {
   return `${row.subject}-${row.level}-${row.pathway}-${row.objective_code}`;
 }
@@ -109,10 +100,11 @@ export default function PracticePage() {
   const [summary, setSummary] = useState<StudentSummary | null>(null);
   const [summaryError, setSummaryError] = useState<string>('');
   const [summaryLoading, setSummaryLoading] = useState<boolean>(false);
+  const [curriculumRows, setCurriculumRows] = useState<CurriculumRow[]>([]);
 
   const topicRows = useMemo(() => {
     if (!profile) return [];
-    const eligible = rows.filter((row) =>
+    const eligible = curriculumRows.filter((row) =>
       row.level === profile.primaryLevel &&
       (profile.primaryLevel < 5 || row.pathway === profile.mathsPathway)
     );
@@ -121,7 +113,7 @@ export default function PracticePage() {
       if (!unique.has(row.topic)) unique.set(row.topic, row);
     }
     return [...unique.values()].sort((a, b) => a.topic.localeCompare(b.topic));
-  }, [profile]);
+  }, [profile, curriculumRows]);
 
   useEffect(() => {
     let active = true;
@@ -232,6 +224,19 @@ export default function PracticePage() {
     return () => { active = false; };
   }, [user, profile]);
 
+  useEffect(() => {
+    if (!user || !profile || profile.persona !== 'student') {
+      setCurriculumRows([]);
+      return;
+    }
+    let active = true;
+    setCurriculumRows([]);
+    medhoraRequest<{ rows: CurriculumRow[] }>(user, '/api/me/curriculum')
+      .then((data) => { if (active) setCurriculumRows(Array.isArray(data.rows) ? data.rows : []); })
+      .catch(() => { if (active) setCurriculumRows([]); });
+    return () => { active = false; };
+  }, [user, profile]);
+
   function clearSession() {
     setMode(null);
     setActiveCurriculumId('');
@@ -261,7 +266,7 @@ export default function PracticePage() {
 
   const fetchQuestion = useCallback(async (topic: string, nextNumber: number, methodId: PracticeMode['id']) => {
     if (!user || !profile) return;
-    const matching = rows.filter((item) =>
+    const matching = curriculumRows.filter((item) =>
       item.level === profile.primaryLevel &&
       (profile.primaryLevel < 5 || item.pathway === profile.mathsPathway) &&
       item.topic === topic
@@ -295,7 +300,7 @@ export default function PracticePage() {
     } finally {
       setLoading(false);
     }
-  }, [user, profile]);
+  }, [user, profile, curriculumRows]);
 
   // Load the next question by itself after the answer is checked.
   useEffect(() => {
