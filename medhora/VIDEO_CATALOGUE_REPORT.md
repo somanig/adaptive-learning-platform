@@ -10,7 +10,7 @@ Adds a topic-specific video card beneath the selected topic on the live MEDHORA 
 | `medhora/src/components/TopicVideo.css` | Added | Responsive video-card styling | 1 | Visual review required |
 | `medhora/src/pages/PracticePage.tsx` | Changed | Mounts the topic video card below selected topic metadata | 1 | `medhora/tests/topicVideo.test.ts` |
 | `medhora/tests/topicVideo.test.ts` | Added | Verifies mappings, pathway isolation, intentional shared lessons and all curriculum topic states | 156 | itself |
-| `medhora/VIDEO_CATALOGUE_REPORT.md` | Added | Change and verification record | 32 | n/a |
+| `medhora/VIDEO_CATALOGUE_REPORT.md` | Added | Change and verification record | 34 | n/a |
 
 ## Catalogue
 19 of 85 curriculum topic/pathway combinations have verified matching videos. The remaining 66 show Coming soon. Mappings cover P1 Numbers up to 100 and Addition and Subtraction; P2 Fraction of a Whole, Time and 3D Shapes; P3 Numbers up to 10 000 and Area and Perimeter; P4 Factors and Multiples; P5 Standard Rate, Triangle, Area of Triangle and Volume of Cube and Cuboid; P5 Foundation Volume of Cube and Cuboid; P6 Standard Algebra, Percentage, Ratio and Average of a Set of Data; P6 Foundation Fraction and Division and Average of a Set of Data.
