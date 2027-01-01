@@ -15,13 +15,14 @@ export function createMonitorEvent(
   name: string,
   level: MonitorLevel = 'info',
   fields: Record<string, string | number | boolean> = {},
+  at: Date = new Date(),
 ): MonitorEvent {
   const clean: Record<string, string | number | boolean> = {};
   for (const key of Object.keys(fields).sort()) {
     const value = fields[key];
     if (value !== undefined) clean[key] = value;
   }
-  return { name, level, at: new Date().toISOString(), fields: clean };
+  return { name, level, at: at.toISOString(), fields: clean };
 }
 
 export class MemoryMonitor implements Monitor {
