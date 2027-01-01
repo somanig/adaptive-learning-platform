@@ -40,7 +40,7 @@ describe('topic practice methods', () => {
 
   it('offers a second strategy for compare-method practice', () => {
     const view = presentPracticeQuestion(algebraQuestion, 'two-ways', 'Algebra');
-    expect(view.secondStrategy).toMatch(/balance method/i);
+    expect(view.secondStrategy).toMatch(/missing-number method/i);
     expect(view.hint).toMatch(/different representation/i);
   });
 
