@@ -325,11 +325,13 @@ async function handleChildLearningSummary(
   const [counts, topics, recent, activity, logins] = await Promise.all([
     db.execute({
       sql: `SELECT COUNT(*) AS attempts,
-        SUM(CASE WHEN outcome = 'correct' THEN 1 ELSE 0 END) AS correct,
-        SUM(CASE WHEN outcome = 'incorrect' THEN 1 ELSE 0 END) AS incorrect,
-        COUNT(DISTINCT curriculum_id) AS topics_practised,
-        MAX(created_at) AS last_active
-        FROM practice_attempts WHERE uid = ?`,
+        SUM(CASE WHEN p.outcome = 'correct' THEN 1 ELSE 0 END) AS correct,
+        SUM(CASE WHEN p.outcome = 'incorrect' THEN 1 ELSE 0 END) AS incorrect,
+        COUNT(DISTINCT COALESCE(c.topic, p.curriculum_id)) AS topics_practised,
+        MAX(p.created_at) AS last_active
+        FROM practice_attempts p
+        LEFT JOIN curriculum c ON c.id = p.curriculum_id
+        WHERE p.uid = ?`,
       args: [learnerId],
     }),
     db.execute({
