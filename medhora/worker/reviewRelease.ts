@@ -1,5 +1,6 @@
 import type { Client } from '@libsql/client/web';
 import { evaluateDeterministicAnswer, type EvaluatorSpec } from './evaluator';
+import { reviewQuestion } from './reviewHelper';
 
 export type ContentDatabase = Pick<Client, 'execute' | 'batch'>;
 
@@ -80,6 +81,8 @@ export interface QueueQuestion {
   contentHash: string;
   reviewPass: number;
   signoff: SignoffRow | null;
+  flags: string[];
+  flagReasons: string[];
 }
 
 export interface ReviewQueue {
@@ -410,12 +413,15 @@ export async function getReviewQueue(db: ContentDatabase, topicId: string): Prom
       if (!signoff || signoff.content_hash !== contentHash) missing += 1;
       else if (signoff.decision === 'approved') approved += 1;
       else rejected += 1;
+      const reviewFlags = reviewQuestion(question, questions);
       queueQuestions.push({
         id: question.id, ordinal: question.ordinal, purpose: question.purpose,
         text: questionText(publicData, reviewData),
         answer: questionAnswer(reviewData, privateData),
         dimensions: REVIEW_DIMENSIONS, checks, contentHash,
         reviewPass: question.content_review_pass, signoff,
+        flags: reviewFlags.map((flag) => flag.flag),
+        flagReasons: reviewFlags.map((flag) => flag.reason),
       });
     } catch (error) {
       const message = `Question could not be loaded: ${error instanceof Error ? error.message : String(error)}.`;
@@ -424,6 +430,7 @@ export async function getReviewQueue(db: ContentDatabase, topicId: string): Prom
       if (!signoff || signoff.content_hash !== contentHash) missing += 1;
       else if (signoff.decision === 'approved') approved += 1;
       else rejected += 1;
+      const reviewFlags = reviewQuestion(question, questions);
       queueQuestions.push({
         id: question.id, ordinal: question.ordinal, purpose: question.purpose,
         text: question.id, answer: '', dimensions: REVIEW_DIMENSIONS,
@@ -433,6 +440,8 @@ export async function getReviewQueue(db: ContentDatabase, topicId: string): Prom
           passed: false, message,
         }],
         contentHash, reviewPass: question.content_review_pass, signoff,
+        flags: reviewFlags.map((flag) => flag.flag),
+        flagReasons: reviewFlags.map((flag) => flag.reason),
       });
     }
   }
@@ -445,7 +454,8 @@ export async function getReviewQueue(db: ContentDatabase, topicId: string): Prom
     },
     gate,
     summary: { total: questions.length, approved, rejected, missing },
-    questions: queueQuestions,
+    questions: queueQuestions.sort((left, right) =>
+      right.flags.length - left.flags.length || left.ordinal - right.ordinal),
   };
 }
 

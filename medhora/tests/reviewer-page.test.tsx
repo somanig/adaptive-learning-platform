@@ -26,7 +26,7 @@ const queue = {
     id: 'q-1', ordinal: 0, purpose: 'guided_practice', text: 'Synthetic prompt?', answer: '42',
     dimensions: ['curriculum', 'mathematics', 'hintSafety'],
     checks: [{ code: 'valid_answer', label: 'Answer is valid', passed: true, message: 'Passes.' }],
-    contentHash: 'synthetic-hash', reviewPass: 1, signoff: null,
+    contentHash: 'synthetic-hash', reviewPass: 1, signoff: null, flags: [], flagReasons: [],
   }],
 };
 const reviewPage = {

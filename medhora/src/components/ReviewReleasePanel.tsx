@@ -14,7 +14,7 @@ type Check = { code: string; label: string; passed: boolean; message: string };
 type QueueQuestion = {
   id: string; ordinal: number; purpose: string; text: string; answer: string;
   dimensions: string[]; checks: Check[]; contentHash: string; reviewPass: number;
-  signoff: Signoff | null;
+  signoff: Signoff | null; flags: string[]; flagReasons: string[];
 };
 type Gate = {
   topicId: string; canRelease: boolean; reasons: string[]; questionCount: number;
