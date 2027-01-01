@@ -353,6 +353,31 @@ export class TursoGuardianStore implements GuardianStore {
     return row ? mapProfile(row) : null;
   }
 
+  public async putLearnerProfile(profile: LearnerProfile): Promise<void> {
+    await this.sql.execute(
+      `INSERT INTO guardian_learner_profiles
+         (learner_id, persona, full_name, age, primary_level, maths_pathway, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(learner_id) DO UPDATE SET
+         persona = excluded.persona,
+         full_name = excluded.full_name,
+         age = excluded.age,
+         primary_level = excluded.primary_level,
+         maths_pathway = excluded.maths_pathway,
+         updated_at = excluded.updated_at`,
+      [
+        profile.learnerId,
+        profile.persona,
+        profile.fullName,
+        profile.age,
+        profile.primaryLevel,
+        profile.mathsPathway,
+        profile.createdAt,
+        profile.updatedAt,
+      ],
+    );
+  }
+
   public async listLearnerAttempts(learnerId: string): Promise<LearnerAttempt[]> {
     const result = await this.sql.query(
       `SELECT ${ATTEMPT_COLUMNS} FROM guardian_learner_attempts

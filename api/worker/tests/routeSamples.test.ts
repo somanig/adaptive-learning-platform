@@ -177,7 +177,7 @@ const CASES: SampleCase[] = [
   }),
   sampleCase('admin.pending.patch', 501, async () => {
     const { app } = createTestApp();
-    return app.fetch(requestJson('/api/admin/students/student-a/profile', 'PATCH', null, {}));
+    return app.fetch(requestJson('/api/admin/questions/q-1', 'PATCH', null, {}));
   }),
   sampleCase('admin.pending.delete', 501, async () => {
     const { app } = createTestApp();

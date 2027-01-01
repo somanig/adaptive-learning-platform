@@ -1,4 +1,4 @@
-import type { GuardedIdentity } from '../identity';
+import type { WorkerIdentity } from './auth';
 import { guardRoute } from './auth';
 import { recordRequestAudit } from './audit';
 import type { WorkerDeps } from './deps';
@@ -73,7 +73,7 @@ async function runRoute(
   url: URL,
   deps: WorkerDeps,
 ): Promise<RouteRun> {
-  let identity: GuardedIdentity | null = null;
+  let identity: WorkerIdentity | null = null;
   if (route.auth) {
     const guarded = await guardRoute(request, deps, route.auth.roles);
     if (!guarded.ok) return { response: guarded.response, actor: null };

@@ -8,7 +8,7 @@ describe('api worker pending module routes', () => {
     { module: 'content', path: '/api/content/items', method: 'POST' },
     { module: 'learning', path: '/api/learning/next', method: 'GET' },
     { module: 'learning', path: '/api/learning/mastery', method: 'POST' },
-    { module: 'admin', path: '/api/admin/students/student-a/profile', method: 'PATCH' },
+    { module: 'admin', path: '/api/admin/questions/q-1', method: 'PATCH' },
   ];
 
   for (const item of cases) {

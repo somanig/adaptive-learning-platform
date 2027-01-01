@@ -1,0 +1,49 @@
+{
+  "requestId": "export-1",
+  "status": "done",
+  "exportedAt": "2026-01-06T12:00:00.000Z",
+  "profile": {
+    "learnerId": "student-a",
+    "persona": "student",
+    "fullName": "Sample Learner A",
+    "age": 10,
+    "primaryLevel": 4,
+    "mathsPathway": null,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "attempts": [
+    {
+      "id": "attempt-1",
+      "learnerId": "student-a",
+      "curriculumId": "obj-1",
+      "difficulty": null,
+      "answerText": "7",
+      "outcome": "correct",
+      "createdAt": "2026-01-06T09:00:00.000Z"
+    }
+  ],
+  "links": [
+    {
+      "id": "link-1",
+      "guardianId": "guardian-a",
+      "learnerId": "student-a",
+      "linkCode": null,
+      "status": "active",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:01:00.000Z"
+    }
+  ],
+  "consents": [
+    {
+      "id": "consent-1",
+      "learnerId": "student-a",
+      "guardianId": "guardian-a",
+      "scope": "practice",
+      "version": "1",
+      "grantedAt": "2026-01-01T00:02:00.000Z",
+      "withdrawnAt": null
+    }
+  ],
+  "loginHistory": []
+}

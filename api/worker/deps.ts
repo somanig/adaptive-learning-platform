@@ -1,5 +1,6 @@
+import type { AdminStore } from '../admin';
 import type { ContentStore } from '../content';
-import type { GuardianStore } from '../guardian';
+import type { GuardianStore, LearnerRecords } from '../guardian';
 import type { IdentityStore, TokenVerifier } from '../identity';
 import type { AnswerChecker, PracticeStore } from '../practice';
 import { RateLimiter, type Monitor, type RateLimitRule, type SharedStore } from '../shared';
@@ -14,7 +15,9 @@ export interface WorkerDeps {
   contentStore: ContentStore;
   answerChecker: AnswerChecker;
   guardianStore: GuardianStore;
+  learnerRecords: LearnerRecords;
   sharedStore: SharedStore;
+  adminStore: AdminStore;
   adminReads: AdminReads;
   rateLimiter: RateLimiter;
   monitor: Monitor;

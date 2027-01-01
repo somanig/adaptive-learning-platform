@@ -1,5 +1,91 @@
 # API Worker reports
 
+## TASK-031 — MEDHORA write routes report
+
+### Outcome
+
+Moved every MEDHORA write family named by the task onto the new Worker with
+the old paths and reply keys:
+
+| Route | Role | Module call | Old shape source |
+|---|---|---|---|
+| `POST /api/practice/answer` | student | `api/practice` `startSession` and `recordAttempt` | `handlePracticeAnswer` in `medhora/worker/index.ts` |
+| `POST /api/guardian/link` | guardian | `linkChildByCode` | `handleLinkChild` in `medhora/worker/guardian.ts` |
+| `POST /api/guardian/consent` | guardian | `grantOrWithdrawConsent` | existing route, shape kept |
+| `POST /api/guardian/export` | guardian | `buildChildExport` | `handleExportData` in `medhora/worker/guardian.ts` |
+| `POST /api/guardian/delete` | guardian | `deleteChildData` | `handleDeleteData` in `medhora/worker/guardian.ts` |
+| `POST /api/review/:topicId/:questionId` | reviewer or admin | `api/admin` `recordReviewDecision` | `saveReviewDecision` in `medhora/worker/reviewRelease.ts` |
+| `POST /api/signoff/:topicId/:questionId` | reviewer or admin | `api/content` `decideItemReview` | `saveQuestionSignoff` in `medhora/worker/reviewRelease.ts` |
+| `POST /api/signoff-batch/:topicId` | reviewer or admin | `api/content` `signOffPassingItems` | `signOffPassingQuestions` |
+| `POST /api/release/:topicId` | admin | `api/content` `releaseObjective` | `releaseSingleTopic` |
+| `POST /api/withdraw/:topicId` | admin | `api/content` `withdrawObjective` | `withdrawSingleTopic` |
+| `POST /api/release-batch` | admin | `api/content` `releaseObjectives` | `releaseTopics` |
+| `POST /api/withdraw-batch` | admin | `api/content` `withdrawObjectives` | `withdrawTopics` |
+| `PATCH /api/admin/accounts/:uid`, `PATCH /api/admin/users/:uid` | admin | `api/admin` `setUserRole` and `setUserEnabled` | `updateAccount` in `medhora/worker/accounts.ts` |
+| `PATCH /api/admin/students/:uid/profile` | admin | `GuardianStore.putLearnerProfile` | admin profile PATCH in `medhora/worker/index.ts` |
+
+Every route parses a JSON object, gets the learner or actor id from the verified
+token, runs the role guard, checks guardian scope through the module, calls the
+module and answers no-store JSON. One `api.request` audit line goes through
+`api/shared` per request. Module decisions add their own safe audit lines.
+
+The Worker auth now accepts the legacy `reviewer` role in addition to the three
+identity roles. The role still comes only from the enabled profile. No browser
+code, old Worker code or deploy workflow changed.
+
+### Practice answer note
+
+`POST /api/practice/answer` calls `requirePracticeConsent` before it stores
+anything, so a child with no active practice or all consent gets 403, and a
+withdrawal blocks the next answer. The unified Worker has no server-side
+question table yet, so the route checks the `question` object the browser
+already sends and stores the attempt through `api/practice`. It creates or
+reuses one session per attempt id. A replay of the same attempt id returns the
+stored result with `duplicate: true`. The learner id in the body is ignored.
+
+### Files added and changed
+
+| File | Change | Purpose | Tests covering it |
+|---|---|---|---|
+| `api/worker/writes/practiceAnswer.ts` | added | Parse and save one practice answer through `api/practice` | `tests/writeRoutes.test.ts` |
+| `api/worker/routes/practice.ts` | changed | Adds `POST /api/practice/answer` | `tests/writeRoutes.test.ts` |
+| `api/worker/routes/guardian.ts` | changed | Adds link, export and delete | `tests/writeRoutes.test.ts` |
+| `api/worker/routes/adminWrites.ts` | added | User role and enabled writes, student level and pathway, legacy review decision | `tests/writeRoutes.test.ts` |
+| `api/worker/routes/review.ts` | added | Sign-off, release and withdrawal routes over `api/content` | `tests/writeRoutes.test.ts` |
+| `api/worker/routes/index.ts` | changed | Adds review and admin write tables before the 501 wildcard | all route tests |
+| `api/worker/auth.ts` | changed | Worker identity type and optional legacy reviewer role | `tests/writeRoutes.test.ts` |
+| `api/worker/router.ts`, `app.ts`, `rateLimit.ts` | changed | Use the Worker identity type | all worker tests |
+| `api/worker/deps.ts` | changed | Adds `adminStore` and `learnerRecords` | `tests/helpers.ts` |
+| `api/guardian/ports.ts`, `memory.ts` | changed | Adds `putLearnerProfile` for the admin profile write | `api/guardian/tests/*` |
+| `api/adapters/turso/guardian.ts` | changed | Upsert `guardian_learner_profiles` | `api/adapters/turso/tests/*` |
+| `api/worker/tests/helpers.ts` | changed | Seeds admin store, learner records and the reviewer profile | shared by worker tests |
+| `api/worker/tests/writeRoutes.test.ts` | added | 13 shape samples plus 401, 403, 429, audit and guardian scope cases | itself |
+| `api/worker/tests/samples/*.json` | added | 13 made-up reply samples | `tests/writeRoutes.test.ts` |
+| `api/worker/tests/pending.test.ts`, `tests/routeSamples.test.ts` | changed | Move the pending admin PATCH case to the question edit path | themselves |
+| `api/worker/README.md`, `docs/RATE_LIMITS_PUBLIC_ROUTES.md` | changed | Route tables and write route notes | documentation review |
+
+### Checks and results
+
+- `npm run test:worker`: 111 tests, 111 pass, 0 fail (was 89).
+- `npm run test:guardian`: 58 tests, 58 pass, 0 fail.
+- `npm run test:adapters`: 44 tests, 44 pass, 0 fail.
+- `npx tsc --noEmit`: only the pre-existing missing `eslint` type for
+  `tests/questionBankMigration.test.ts`; no error in a changed file.
+- No migration, no live Firestore write, no rules deploy, no hosting deploy,
+  no merge.
+
+### Open items
+
+- `PATCH /api/admin/questions/:id` and `POST /api/enrollments/:uid` still answer
+  501. `api/content` has no question edit function and `api/admin` has no
+  enrollment decision function on main.
+- `PUT /api/me/profile` stays out of this task. The learner profile port has no
+  `practiseAsStudent` field, so the old profile write shape cannot be stored yet.
+- Content sign-off and release routes use `api/content`. The legacy dimensional
+  `/api/review` route uses `api/admin` and is kept for old clients; the two
+  review systems still have separate release gates until one is retired.
+- Production stays fail-closed: `createDepsFromEnv` still returns `null`.
+
 ## TASK-040 — Rate limits and abuse controls report
 
 ### Outcome and scope

@@ -1,4 +1,4 @@
-import type { GuardedIdentity, IdentityRole } from '../identity';
+import type { WorkerIdentity, WorkerRole } from './auth';
 import type { WorkerDeps } from './deps';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
@@ -8,7 +8,7 @@ export interface RouteContext {
   url: URL;
   params: Readonly<Record<string, string>>;
   deps: WorkerDeps;
-  identity: GuardedIdentity | null;
+  identity: WorkerIdentity | null;
 }
 
 export interface RouteResult {
@@ -23,7 +23,7 @@ export interface Route {
   id: string;
   method: HttpMethod;
   path: string;
-  auth?: { roles: readonly IdentityRole[] };
+  auth?: { roles: readonly WorkerRole[] };
   // Required so a route cannot ship without a listed limit.
   rateLimit: { bucket: string };
   handler: RouteHandler;

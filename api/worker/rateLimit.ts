@@ -1,4 +1,4 @@
-import type { GuardedIdentity } from '../identity';
+import type { WorkerIdentity } from './auth';
 import type { Monitor, RateLimiter, RateLimitResult } from '../shared';
 import { recordRateLimitBlocked } from '../shared';
 
@@ -11,7 +11,7 @@ export interface RateLimitSubject {
 
 // Signed-in callers are limited by their verified user id. Public callers are
 // limited by the client IP that Cloudflare puts on the request.
-export function rateLimitSubject(identity: GuardedIdentity | null, request: Request): RateLimitSubject {
+export function rateLimitSubject(identity: WorkerIdentity | null, request: Request): RateLimitSubject {
   if (identity) return { key: `user:${identity.userId}`, keyType: 'user' };
   return { key: `ip:${clientIp(request)}`, keyType: 'ip' };
 }
