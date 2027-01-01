@@ -35,6 +35,7 @@ export function createEmptyProgress(
     misconceptionTags: [],
     criteria: { ...EMPTY_CRITERIA },
     evidenceGroupIds: [],
+    practiceMethodsUsed: [],
     hasHistoricalDemonstration: false,
     lastObservedAt: nowIso,
     stateHistory: [],
