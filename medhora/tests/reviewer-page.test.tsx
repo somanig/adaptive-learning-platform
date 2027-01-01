@@ -34,6 +34,18 @@ const reviewPage = {
   objective: { title: 'Synthetic Topic' },
   digest: 'v1', total: 1, released: false, decisions: [],
 };
+const reports = {
+  reports: [{
+    itemId: 'gen-report-1', objectiveId: 'objective-1', templateId: 'number-algebra',
+    templateVersion: '1.0.0', parameters: { a: 2, b: 3, operation: 'multiply' }, servedCount: 4, flagged: true,
+  }],
+};
+const samples = {
+  samples: [{
+    itemId: 'gen-sample-1', objectiveId: 'objective-1', templateId: 'number-algebra',
+    templateVersion: '1.0.0', parameters: { a: 5, b: 6, operation: 'divide' }, servedCount: 7, flagged: false,
+  }],
+};
 
 describe('MEDHORA reviewer workspace screen', () => {
   beforeEach(() => {
@@ -48,6 +60,8 @@ describe('MEDHORA reviewer workspace screen', () => {
       if (path === '/api/release-gates') return { topics } as never;
       if (path === '/api/signoff-queue/topic-a') return queue as never;
       if (path === '/api/review/topic-a?ordinal=0') return reviewPage as never;
+      if (path === '/api/review-reports?limit=20') return reports as never;
+      if (path === '/api/review-samples?limit=10') return samples as never;
       return {} as never;
     });
   });
@@ -57,6 +71,10 @@ describe('MEDHORA reviewer workspace screen', () => {
     expect(await screen.findByRole('heading', { name: 'Review and release workspace' })).toBeInTheDocument();
     expect(await screen.findByText('Content sign-off and release gate')).toBeInTheDocument();
     expect(await screen.findByText('Reviewer queue and review decisions')).toBeInTheDocument();
+    expect(await screen.findByText('Reported questions')).toBeInTheDocument();
+    expect(await screen.findByText('Sample served generated questions')).toBeInTheDocument();
+    expect(await screen.findByText('gen-report-1')).toBeInTheDocument();
+    expect(await screen.findByText('gen-sample-1')).toBeInTheDocument();
     expect(await screen.findByText(/PASS · Answer is valid/i)).toBeInTheDocument();
     expect(await screen.findByText('42')).toBeInTheDocument();
   });

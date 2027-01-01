@@ -68,6 +68,21 @@ export type AdminAccount = {
   pathway: string | null;
 };
 
+// One generated question log row for reviewer reports and sampling. It carries
+// template parameters only, never a child id or a learner response.
+export type GeneratedReviewItem = {
+  itemId: string;
+  objectiveId: string;
+  templateId: string;
+  templateVersion: string;
+  parameters: Record<string, string | number | boolean | null>;
+  servedCount: number;
+  flagged: boolean;
+};
+
+export type ReviewReports = { reports: GeneratedReviewItem[] };
+export type ReviewSamples = { samples: GeneratedReviewItem[] };
+
 // Plain-word steps for the signed-in child (GET /api/me/next-steps).
 export type NextStep = {
   kind: 'try-again' | 'keep-going' | 'new-topic';

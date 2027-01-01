@@ -280,6 +280,25 @@ All learner queries use the existing shared Turso database and the existing `med
 
 The administrator must already have an enabled `admin` role in the canonical `users` table. Signing in does not grant administrator access.
 
+## Reviewer workspace
+
+The reviewer workspace at `/reviewer` requires an enabled `reviewer` or `admin`
+role. Reviewers can see the topic queue, sign off one question at a time with a
+comment, inspect the reported generated questions, and sample generated questions
+that were actually served. Sign-off records the reviewer UID, decision, comment
+and time. Batch sign-off remains an existing tool and is not added by this task.
+
+| Call | What it does |
+|---|---|
+| `GET /api/review-reports?limit=20` | Returns `{ reports }` for generated items marked for review. It shows the item id, objective id, template id and version, and parameters only. |
+| `GET /api/review-samples?limit=10` | Returns `{ samples }` for generated items with a served count above zero, so only served questions are sampled. |
+
+Both calls are reviewer/admin only: a signed-out caller gets 401, another role
+gets 403, and a limit outside 1–50 gets 400. The list never joins a learner id,
+child name, account or answer. The add-only migration
+`medhora/migrations/0016_generated_items.sql` provides the shared
+`generated_items` log; it adds no child data and changes no existing table.
+
 ## What to do next page
 
 `/next-steps` tells the signed-in child what to do next in plain words: a topic to

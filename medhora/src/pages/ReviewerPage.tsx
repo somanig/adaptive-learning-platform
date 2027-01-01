@@ -4,6 +4,8 @@ import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/fireba
 import { medhoraRequest } from '../lib/api';
 import ReviewReleasePanel, { type TopicSummary } from '../components/ReviewReleasePanel';
 import ReviewerQueuePanel from '../components/ReviewerQueuePanel';
+import ReviewerReportsPanel from '../components/ReviewerReportsPanel';
+import ReviewerSamplesPanel from '../components/ReviewerSamplesPanel';
 import { accountFirstName } from '../lib/useAdminRedirect';
 
 type Identity = { uid: string; role: string };
@@ -92,6 +94,8 @@ export default function ReviewerPage() {
       </section>
       {topicId && <ReviewReleasePanel user={user} topicId={topicId} role={role} topics={topics} onReloadTopics={reloadTopics} />}
       {topicId && <ReviewerQueuePanel user={user} topicId={topicId} role={role} />}
+      <ReviewerReportsPanel user={user} />
+      <ReviewerSamplesPanel user={user} />
     </>}
   </main>;
 }
