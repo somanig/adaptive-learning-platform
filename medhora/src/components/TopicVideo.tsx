@@ -74,12 +74,20 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     provider: 'Maths Made Easy',
     url: 'https://www.youtube.com/watch?v=VWk8ygxRm54',
   },
-  '2|common|Picture Graphs with Scales': {
-    title: 'Primary 2: Picture Graphs',
-    description: 'Learn to read and interpret picture graphs that use scales.',
-    provider: 'Singapore Spontaneous Math',
-    url: 'https://www.youtube.com/watch?v=Z6IDJzxvrys',
-  },
+  '2|common|Picture Graphs with Scales': [
+    {
+      title: 'Primary 2: Picture Graphs',
+      description: 'Learn to read and interpret picture graphs that use scales.',
+      provider: 'Singapore Spontaneous Math',
+      url: 'https://www.youtube.com/watch?v=Z6IDJzxvrys',
+    },
+    {
+      title: 'Bar Graphs and Picture Graphs Song',
+      description: 'An animated lesson on reading and interpreting picture graphs and bar graphs.',
+      provider: 'NUMBEROCK',
+      url: 'https://www.youtube.com/watch?v=yZJR2MzkBrU',
+    },
+  ],
   '2|common|Multiplication and Division': {
     title: 'Primary 2 Multiplication Word Problem',
     description: 'A short worked Singapore Maths example from the multiplication part of this topic.',
@@ -109,6 +117,12 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     description: 'A Primary 3 lesson showing how to solve an addition problem with missing digits.',
     provider: 'Practicle Math',
     url: 'https://www.youtube.com/watch?v=WX3qOkMspjs',
+  },
+  '3|common|Bar Graphs': {
+    title: 'Bar Graphs and Picture Graphs Song',
+    description: 'An animated lesson on reading and interpreting bar graphs and picture graphs.',
+    provider: 'NUMBEROCK',
+    url: 'https://www.youtube.com/watch?v=yZJR2MzkBrU',
   },
   '3|common|Time': {
     title: 'Telling Time to the Minute',
