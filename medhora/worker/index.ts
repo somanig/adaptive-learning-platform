@@ -7,6 +7,7 @@ import {
   decideEnrollment, handleEnrollment, listEnrollmentRequests, validId,
 } from './enrollment';
 import { listAccounts, updateAccount } from './accounts';
+import { listAudit } from './audit';
 import {
   editQuestion, evaluateTopicReleaseGate, getReviewPage, getReviewQueue, getReviewerQueueStatus,
   listTopicReleaseGates, releaseSingleTopic, releaseTopics, REVIEW_DIMENSIONS,
@@ -285,11 +286,8 @@ async function handleNext(uid: string, env: Env, url: URL): Promise<Response> {
     }
     const generated = generateQuestion(curriculumRow);
     if (!generated) return jsonResponse({ error: 'No question template for this topic yet.' }, 404);
-    // The diagram is drawn in the browser, so it is read back as untrusted data before serving.
     const question: Question = { ...generated, diagram: readQuestionDiagram(generated.diagram) ?? undefined };
     const attemptId = crypto.randomUUID();
-    // Persist the selected learning method with the server-owned question so the
-    // completed attempt retains evidence of how the learner practised.
     const questionWithMethod = { ...question, practiceMethod: requestedMethod };
     await db.execute({
       sql: `INSERT INTO practice_questions (attempt_id, uid, curriculum_id, question_json)
@@ -602,8 +600,6 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           if (!row || String(row.persona) !== 'student') {
             return jsonResponse({ error: 'A student profile is required to view progress.' }, 403);
           }
-          // The learner id comes only from the verified token. Any learner id in
-          // the query string is ignored, so a child reads only their own progress.
           return jsonResponse(await getStudentProgress(db, uid, new Date().toISOString()));
         } finally {
           db.close();
@@ -686,6 +682,36 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           if (accountsList && request.method === 'GET') {
             return jsonResponse({ accounts: await listAccounts(db) });
           }
+          if (url.pathname === '/api/admin/audit' && request.method === 'GET') {
+            const kind = url.searchParams.get('kind') ?? undefined;
+            const actor = url.searchParams.get('actor') ?? undefined;
+            const target = url.searchParams.get('target') ?? undefined;
+            const from = url.searchParams.get('from') ?? undefined;
+            const to = url.searchParams.get('to') ?? undefined;
+            const limitRaw = url.searchParams.get('limit');
+            if (kind && !['account', 'review', 'enrollment'].includes(kind)) {
+              return jsonResponse({ error: 'kind must be account, review or enrollment.' }, 400);
+            }
+            let limit: number | undefined;
+            if (limitRaw !== null && limitRaw !== '') {
+              if (!/^-?\d+$/.test(limitRaw)) return jsonResponse({ error: 'limit must be a whole number.' }, 400);
+              limit = Number(limitRaw);
+              if (!Number.isInteger(limit) || limit < 1 || limit > 200) {
+                return jsonResponse({ error: 'limit must be between 1 and 200.' }, 400);
+              }
+            }
+            const isValidDate = (value: string | undefined) => {
+              if (!value) return true;
+              const time = Date.parse(value.length === 10 ? value + 'T00:00:00.000Z' : value);
+              return Number.isFinite(time);
+            };
+            if (!isValidDate(from) || !isValidDate(to)) {
+              return jsonResponse({ error: 'from and to must be valid dates.' }, 400);
+            }
+            const entries = await listAudit(db, { kind, actor, target, from, to, limit });
+            return jsonResponse({ entries, rows: entries, audit: entries, items: entries });
+          }
+
           const accountUpdate = url.pathname.match(/^\/api\/admin\/(accounts|users)\/([^/]+)$/);
           if (accountUpdate && request.method === 'PATCH') {
             let targetUid: string;
@@ -763,7 +789,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           const targetUid = validId(enrollmentDecision?.[1]);
           if (!targetUid) return jsonResponse({ error: 'Invalid identifier.' }, 400);
           const body = await readJsonObject(request);
-          if (!body) return jsonResponse({ error: 'Invalid request body.' }, 400);
+          if (!body) return jsonResponse({ error: 'Invalid JSON body.' }, 400);
           const result = await decideEnrollment(db, targetUid, body, uid);
           return jsonResponse(result.body, result.status);
         } finally {
@@ -833,7 +859,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
             const questionId = validId(reviewSave[2]);
             if (!topic || !questionId) return jsonResponse({ error: 'Invalid identifier.' }, 400);
             const body = await readJsonObject(request);
-            if (!body) return jsonResponse({ error: 'Invalid request body.' }, 400);
+            if (!body) return jsonResponse({ error: 'Invalid JSON body.' }, 400);
             if (!REVIEW_DIMENSIONS.includes(String(body.dimension) as ReviewDimension) ||
                 !['approve', 'changes_requested'].includes(String(body.decision)) ||
                 typeof body.note !== 'string' || body.note.length > 1000 ||
@@ -863,7 +889,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
             const questionId = validId(signoffSave[2]);
             if (!topic || !questionId) return jsonResponse({ error: 'Invalid identifier.' }, 400);
             const body = await readJsonObject(request);
-            if (!body) return jsonResponse({ error: 'Invalid request body.' }, 400);
+            if (!body) return jsonResponse({ error: 'Invalid JSON body.' }, 400);
             if (typeof body.decision !== 'string' || typeof body.comment !== 'string') {
               return jsonResponse({ error: 'A decision and a short comment are required.' }, 400);
             }
@@ -884,7 +910,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
             const topic = validId(signoffBatch[1]);
             if (!topic) return jsonResponse({ error: 'Invalid identifier.' }, 400);
             const body = await readJsonObject(request);
-            if (!body) return jsonResponse({ error: 'Invalid request body.' }, 400);
+            if (!body) return jsonResponse({ error: 'Invalid JSON body.' }, 400);
             if (typeof body.comment !== 'string') return jsonResponse({ error: 'A short comment is required.' }, 400);
             const result = await signOffPassingQuestions(db, { topicId: topic, reviewerUid: uid, comment: body.comment });
             if (!result.ok) return jsonResponse({ error: result.error ?? 'Batch sign-off failed.' }, result.status);
@@ -905,7 +931,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
 
           if (url.pathname === '/api/release-batch' && request.method === 'POST') {
             const body = await readJsonObject(request);
-            if (!body) return jsonResponse({ error: 'Invalid request body.' }, 400);
+            if (!body) return jsonResponse({ error: 'Invalid JSON body.' }, 400);
             const raw = Array.isArray(body.topicIds) ? body.topicIds : typeof body.topicId === 'string' ? [body.topicId] : [];
             if (!raw.length || raw.length > 50 || !raw.every((id) => typeof id === 'string' && contentIdPattern.test(id))) {
               return jsonResponse({ error: 'Invalid topic list.' }, 400);
@@ -939,7 +965,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
             const topic = validId(publish[2]);
             if (!topic) return jsonResponse({ error: 'Invalid identifier.' }, 400);
             const body = await readJsonObject(request);
-            if (!body) return jsonResponse({ error: 'Invalid request body.' }, 400);
+            if (!body) return jsonResponse({ error: 'Invalid JSON body.' }, 400);
             if (publish[1] === 'withdraw') {
               if (typeof body.note !== 'string' || !body.note.trim() || body.note.length > 1000) {
                 return jsonResponse({ error: 'A reason is required.' }, 400);
@@ -993,8 +1019,6 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           }
           const level = Number(row.primary_level);
           const pathway = level >= 5 ? String(row.maths_pathway ?? 'standard') : 'common';
-          // The learner id comes only from the verified token, so a child reads
-          // only their own saved practice.
           return jsonResponse(await getStudentNextSteps(db, uid, level, pathway));
         } finally {
           db.close();
