@@ -13,6 +13,9 @@ import {
   saveQuestionSignoff, saveReviewDecision, signOffPassingQuestions, withdrawSingleTopic,
   withdrawTopics, type ReviewDimension,
 } from './reviewRelease';
+import {
+  listReportedGeneratedItems, listServedGeneratedItems, parseReviewLimit,
+} from './generatedReview';
 import { computePoints, computeDailyStreak } from './pointsStreak';
 import { getStudentProgress } from './progress';
 import { getStudentNextSteps } from './nextSteps';
@@ -770,6 +773,7 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
 
       const isContentReviewRoute = url.pathname === '/api/release-gates' ||
         url.pathname === '/api/release-batch' || url.pathname === '/api/withdraw-batch' ||
+        url.pathname === '/api/review-reports' || url.pathname === '/api/review-samples' ||
         /^\/api\/(review-queue|review|signoff-queue|signoff|signoff-batch|release-gate|release|withdraw)\//.test(url.pathname);
       if (isContentReviewRoute) {
         if (!env.FIREBASE_PROJECT_ID) return jsonResponse({ error: 'Sign-in is not configured.' }, 503);
@@ -781,12 +785,25 @@ export function createWorker(verify: Verify = verifyFirebaseToken) {
           const role = await getEnabledRole(db, uid);
           if (!role) return jsonResponse({ error: 'This account has not been enrolled.' }, 403);
           const reviewerOnly = url.pathname === '/api/release-gates' ||
+            url.pathname === '/api/review-reports' || url.pathname === '/api/review-samples' ||
             /^\/api\/(review-queue|review|signoff-queue|signoff|signoff-batch|release-gate)\//.test(url.pathname);
           if (reviewerOnly && !isReviewerRole(role)) {
             return jsonResponse({ error: 'Reviewer access required.' }, 403);
           }
           if (!reviewerOnly && role !== 'admin') {
             return jsonResponse({ error: 'Administrator access required.' }, 403);
+          }
+
+          if (url.pathname === '/api/review-reports' && request.method === 'GET') {
+            const limit = parseReviewLimit(url.searchParams.get('limit'));
+            if (limit === null) return jsonResponse({ error: 'Invalid limit.' }, 400);
+            return jsonResponse({ reports: await listReportedGeneratedItems(db, limit) });
+          }
+
+          if (url.pathname === '/api/review-samples' && request.method === 'GET') {
+            const limit = parseReviewLimit(url.searchParams.get('limit'));
+            if (limit === null) return jsonResponse({ error: 'Invalid limit.' }, 400);
+            return jsonResponse({ samples: await listServedGeneratedItems(db, limit) });
           }
 
           const reviewQueue = url.pathname.match(/^\/api\/review-queue\/([A-Za-z0-9_-]+)$/);

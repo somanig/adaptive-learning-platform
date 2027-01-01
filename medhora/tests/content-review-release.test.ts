@@ -155,6 +155,8 @@ describe('MEDHORA port of pilot content review and release', () => {
     expect(saved.status).toBe(200);
     expect(saved.data.saved).toBe(true);
     expect(saved.data.signoff.reviewer_uid).toBe(reviewer);
+    expect(saved.data.signoff.comment).toBe('Synthetic approval.');
+    expect(saved.data.signoff.created_at).toEqual(expect.any(String));
     expect(saved.data.signoff.review_pass).toBe(1);
     expect(saved.data.contentHash).toBe(good.contentHash);
 

@@ -26,7 +26,7 @@ export class ContentGeneratorStore implements GeneratorStore {
       id: candidate.id,
       objectiveId: candidate.objectiveId,
       generatorVersion: candidate.templateVersion,
-      seedParams: { seed: candidate.seed, ...candidate.parameters },
+      seedParams: { seed: candidate.seed, templateId: candidate.templateId, ...candidate.parameters },
       flagged: false,
       servedCount: 0,
     });

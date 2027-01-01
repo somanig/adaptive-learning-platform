@@ -104,6 +104,7 @@ test('generated-item logs contain seed parameters only, not learner data or answ
   assert.deepEqual(Object.keys(log).sort(), [
     'flagged', 'generatorVersion', 'id', 'objectiveId', 'seedParams', 'servedCount',
   ]);
+  assert.equal(log.seedParams.templateId, result.question.templateId);
   assert.equal(result.question.masteryEligible, false);
 });
 
