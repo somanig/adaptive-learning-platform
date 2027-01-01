@@ -92,6 +92,12 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     provider: 'Practicle Math',
     url: 'https://www.youtube.com/watch?v=E1Pbudqfbrg',
   },
+  '3|common|Equivalent fractions': {
+    title: 'Equivalent Fractions Song',
+    description: 'A colourful lesson showing how different fractions can represent the same amount.',
+    provider: 'NUMBEROCK',
+    url: 'https://www.youtube.com/watch?v=vKXqzpz-G0s',
+  },
   '3|common|Numbers up to 10 000': {
     title: 'Numbers to 10 000',
     description: 'A Primary 3 lesson on numbers up to ten thousand.',
@@ -121,6 +127,18 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     description: 'A quick Primary 4 revision video that includes geometry, lines and angles.',
     provider: 'iMatter SG',
     url: 'https://www.youtube.com/watch?v=7Qe36NElx3k',
+  },
+  '4|common|Mixed Numbers and Improper Fractions': {
+    title: 'Convert a Mixed Number to a Decimal',
+    description: 'A short Primary 4 lesson showing how to convert the fractional part and combine it with the whole number.',
+    provider: 'Practicle Math',
+    url: 'https://www.youtube.com/watch?v=Z4wC3q2c5Kk',
+  },
+  '4|common|Multiplication and Division': {
+    title: 'Multiply Two-Digit Numbers by Two-Digit Numbers',
+    description: 'A Primary 4 worked lesson for the multiplication part of this topic.',
+    provider: 'Practicle Math',
+    url: 'https://www.youtube.com/watch?v=AGtVPsR7YJ8',
   },
   '4|common|Factors and Multiples': {
     title: 'How to Find Factors of a Number',
@@ -163,6 +181,18 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     description: 'Understand how the volume formula for cubes and cuboids is built and applied.',
     provider: 'Home Campus',
     url: 'https://www.youtube.com/watch?v=kWkKGYWWGqQ',
+  },
+  '5|foundation|Equivalent Fractions': {
+    title: 'Equivalent Fractions Song',
+    description: 'A colourful lesson showing how different fractions can represent the same amount.',
+    provider: 'NUMBEROCK',
+    url: 'https://www.youtube.com/watch?v=vKXqzpz-G0s',
+  },
+  '5|foundation|Mixed Numbers and Improper Fractions': {
+    title: 'Convert a Mixed Number to a Decimal',
+    description: 'A short worked lesson on converting the fractional part of a mixed number into a decimal.',
+    provider: 'Practicle Math',
+    url: 'https://www.youtube.com/watch?v=Z4wC3q2c5Kk',
   },
   '5|foundation|Volume of Cube and Cuboid': {
     title: 'Primary 5: Volume of Cubes and Cuboids',
@@ -219,6 +249,18 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     description: 'A short visual lesson explaining what an average means and how to calculate it.',
     provider: 'Home Campus',
     url: 'https://www.youtube.com/watch?v=-UWN1jGeprk',
+  },
+  '6|foundation|Area of Triangle': {
+    title: 'Area of Triangle Question for Primary 5',
+    description: 'A worked example applying the area of a triangle to a problem-solving question.',
+    provider: 'Practicle Math',
+    url: 'https://www.youtube.com/watch?v=T68s40H-xig',
+  },
+  '6|foundation|Volume of Cube and Cuboid': {
+    title: 'Primary 5: Volume of Cubes and Cuboids',
+    description: 'Understand how the volume formula for cubes and cuboids is built and applied.',
+    provider: 'Home Campus',
+    url: 'https://www.youtube.com/watch?v=kWkKGYWWGqQ',
   },
   '6|foundation|Fraction and Division': {
     title: 'How to Divide a Proper Fraction by a Whole Number',
