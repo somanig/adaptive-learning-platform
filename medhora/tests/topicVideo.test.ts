@@ -131,6 +131,14 @@ describe('topic video catalogue', () => {
       provider: 'iMatter SG',
       url: 'https://www.youtube.com/watch?v=7Qe36NElx3k',
     });
+    expect(getTopicVideo(4, null, 'Line Symmetry')).toMatchObject({
+      provider: 'NUMBEROCK',
+      url: 'https://www.youtube.com/watch?v=SJlhywRfvh8',
+    });
+    expect(getTopicVideo(4, null, 'Nets')).toMatchObject({
+      provider: 'Singapore Spontaneous Math',
+      url: 'https://www.youtube.com/watch?v=IdX3ZidXjuo',
+    });
     expect(getTopicVideo(4, null, 'Mixed Numbers and Improper Fractions')).toMatchObject({
       provider: 'Practicle Math',
       url: 'https://www.youtube.com/watch?v=Z4wC3q2c5Kk',
@@ -295,6 +303,6 @@ describe('topic video catalogue', () => {
       }
     }
     expect(topicCount).toBe(85);
-    expect(availableCount).toBe(52);
+    expect(availableCount).toBe(54);
   });
 });
