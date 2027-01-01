@@ -99,6 +99,36 @@ The importer reads `data/curriculum.json` and upserts rows by
 - `npm run worker:deploy` — Wrangler deploy
 - `npm run db:migrate` — apply pending migrations
 
+## Progress page and come-back prompts (TASK-037)
+
+`/progress` shows the signed-in child their mastery per objective, how many
+answers they have saved for it, and a "Come back to this" prompt when a review is
+due. The student shell links to the page from its side navigation, and the home
+screen card shows the first three objectives and one prompt with a link to the
+page. A new student with no saved practice sees a short message and a link to
+`/practice`.
+
+The page reads `GET /api/me/progress` from the MEDHORA Worker in `medhora/worker`.
+
+| Rule | How it is met |
+|---|---|
+| Signed out | 401 and the page asks the visitor to sign in |
+| Not a student | 403 and the page says progress is not available for the account |
+| Another learner | Ignored: the learner id comes only from the verified token, and any `learnerId` in the query string is dropped |
+| Mastery label | `studentFacingStateLabel` from `api/learning/labels.ts`, so the screen never invents a level |
+| Review prompt | `isRevisitDue` from `api/learning/masteryModel.ts`, using the saved `next_review_at` value |
+| Wording | No score, rank or ability label, and no "weak" or "slow"; tests fail on those words |
+
+The reply holds `objectives[]` (`objectiveId`, `code`, `title`, `topic`, `attempts`,
+`correct`, `mastery`, `revisitDue`, `nextReviewAt`) and `revisitPrompts[]`
+(`objectiveId`, `title`, `nextReviewAt`). Counts come from `practice_attempts`,
+joined to `curriculum`; the label and the review date come from `mastery`.
+
+`medhora/migrations/0011_mastery.sql` adds the add-only `mastery` table that the
+learning engine writes. It has not been applied to any database yet. Until it is,
+the read falls back to saved practice, so the page still shows objectives and
+answer counts with no mastery label and no review prompt.
+
 ## Admin curriculum table plan
 
 Curriculum content is imported and edited by admins through a future admin area.

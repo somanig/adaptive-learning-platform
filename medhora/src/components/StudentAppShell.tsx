@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import type { User } from 'firebase/auth';
-import type { StudentSummary } from '../lib/api';
+import type { StudentProgress, StudentSummary } from '../lib/api';
+import MasteryProgress from './MasteryProgress';
 import './StudentAppShell.css';
 
 type Persona = 'student' | 'parent' | 'teacher';
@@ -31,6 +32,8 @@ type Props = {
   summary: StudentSummary | null;
   summaryError: string;
   summaryLoading: boolean;
+  progress?: StudentProgress | null;
+  progressLoading?: boolean;
   onEditProfile: () => void;
   onSignOut: () => void;
   practiceContent: ReactNode;
@@ -67,6 +70,7 @@ export default function StudentAppShell(props: Props) {
   const {
     user, profile, topicRows, curriculumId, onTopicChange, summary,
     onEditProfile, onSignOut, summaryError, summaryLoading, practiceContent,
+    progress = null, progressLoading = false,
   } = props;
   const [view, setView] = useState('Home');
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -111,6 +115,10 @@ export default function StudentAppShell(props: Props) {
               <span aria-hidden="true">{icon}</span>{name}
             </button>
           ))}
+          {/* The progress page is its own page, so it is a link, not a view. */}
+          <a className="mh-nav-link" href="/progress" onClick={closeDrawer}>
+            <span aria-hidden="true">◎</span>Progress
+          </a>
         </nav>
         <div className="mh-sidebar-bottom">
           <div className="mh-free-pill"><span aria-hidden="true">◇</span> 100% Free</div>
@@ -211,6 +219,7 @@ export default function StudentAppShell(props: Props) {
                 <div className="mh-strand-tabs">
                   {['All strands', ...groupedTopics.map(([name]) => name)].map((name) => <button key={name} className={strand === name ? 'selected' : ''} onClick={() => setStrand(name)}>{name}</button>)}
                 </div>
+                <MasteryProgress progress={progress} loading={progressLoading} />
                 {summaryLoading ? <p className="mh-muted">Loading saved learning evidence…</p> : summaryError ? <p className="mh-error" role="alert">{summaryError}</p> : summary?.accuracyByTopic.length ? <div className="mh-progress-list">
                   {summary.accuracyByTopic.filter((item) => strand === 'All strands' || groupedTopics.some(([name, items]) => name === strand && items.some((topic) => topic.topic === item.topic))).map((item) => <div className="mh-progress-row" key={item.topic}>
                     <div><span>{item.topic}</span><strong>{item.accuracy === null ? 'Not enough data' : `${item.accuracy}%`}</strong></div>

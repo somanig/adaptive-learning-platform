@@ -16,6 +16,30 @@ export type StudentSummary = {
   accuracyByTopic: { topic: string; correct: number; incorrect: number; accuracy: number | null }[];
 };
 
+export type StudentProgressObjective = {
+  objectiveId: string;
+  code: string | null;
+  title: string;
+  topic: string;
+  attempts: number;
+  correct: number;
+  mastery: string | null;
+  revisitDue: boolean;
+  nextReviewAt: string | null;
+};
+
+export type StudentProgressRevisit = {
+  objectiveId: string;
+  title: string;
+  nextReviewAt: string;
+};
+
+// Saved practice and mastery for the signed-in child (GET /api/me/progress).
+export type StudentProgress = {
+  objectives: StudentProgressObjective[];
+  revisitPrompts: StudentProgressRevisit[];
+};
+
 export type AdminOverview = {
   students: number;
   attempts: number;

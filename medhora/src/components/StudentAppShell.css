@@ -6,3 +6,22 @@
 @media(max-width:720px){.mh-topbar{padding:10px 14px}.mh-greeting{font-size:18px}.mh-topbar-actions{gap:6px}.mh-pill{min-height:34px;padding:0 8px;font-size:9px}.mh-topbar-actions .mh-popover-wrap:nth-child(2){display:none}.mh-content{padding:24px 14px 50px}.mh-welcome-row{align-items:flex-start;flex-direction:column}.mh-welcome-row h1{font-size:27px}.mh-profile-chip{width:100%}.mh-hero{min-height:0;padding:24px;flex-direction:column;align-items:flex-start}.mh-hero h2{font-size:25px}.mh-bar-visual{width:100%;max-width:250px;align-self:center;flex-basis:auto}.mh-home-grid{grid-template-columns:1fr}.mh-card{padding:17px}.mh-card-heading{align-items:flex-start}.mh-doorways{grid-template-columns:1fr}.mh-doorway{min-height:65px}.mh-empty-inline{align-items:flex-start;flex-wrap:wrap}.mh-empty-inline .mh-button-primary{width:100%;margin-left:0}.mh-topic-cards,.mh-video-grid{grid-template-columns:1fr}.mh-topic-card{min-height:132px}.mh-coming-card{margin:20px auto;padding:27px 19px}.mh-modal{padding:20px}.mh-modal-actions{flex-direction:column}.mh-modal-actions>*{width:100%;justify-content:center}.mh-profile-chip{min-width:0}.mh-recent-card .mh-card-heading{flex-direction:column}.mh-account-menu{right:-3px}.mh-practice-card{padding:16px}.mh-practice-top{font-size:9px}.mh-practice-actions{flex-wrap:wrap}}
 @media(max-width:390px){.mh-greeting{font-size:16px}.mh-topbar-actions{gap:4px}.mh-pill{padding:0 6px;font-size:8px}.mh-icon-button,.mh-avatar{width:34px;height:34px}.mh-topbar-left{gap:7px}.mh-menu-button{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.mh-app *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* TASK-037: mastery per objective and come-back prompts in the student card. */
+.mh-mastery-list{display:grid;gap:9px;margin:15px 0 0;padding:0;list-style:none}
+.mh-mastery-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:9px 12px;border:1px solid var(--mh-line);border-radius:12px;background:#fff}
+.mh-mastery-row>div{display:grid;gap:3px;min-width:0}
+.mh-mastery-row strong{color:#1f2937;font-size:12px;font-weight:700}
+.mh-mastery-row small{color:#9ca3af;font-size:9px}
+.mh-mastery-chip{flex:0 0 auto;padding:5px 9px;border-radius:99px;color:#0f766e;background:#f0fdfa;font-size:9px;font-weight:800;white-space:nowrap}
+.mh-mastery-chip.is-revisit{color:#b45309;background:#fffbeb}
+.mh-revisit-list{display:grid;gap:8px;margin:15px 0 0}
+.mh-revisit-card{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;border:1px solid #fde68a;border-radius:13px;background:#fffbeb}
+.mh-revisit-card>span{font-size:17px;line-height:1.2}
+.mh-revisit-card strong{display:block;color:#78350f;font-size:11px}
+.mh-revisit-card p{margin:4px 0 0;color:#92400e;font-size:10px;line-height:1.5}
+.mh-nav a.mh-nav-link{min-height:46px;display:flex;align-items:center;gap:13px;padding:0 13px;border-radius:12px;color:#cbd5e1;background:transparent;text-align:left;font-weight:600}
+.mh-nav a.mh-nav-link:hover{color:#fff;background:#ffffff12}
+.mh-nav a.mh-nav-link span{width:20px;text-align:center;font-size:19px}
+.mh-revisit-line{display:flex;align-items:center;gap:7px;margin:15px 0 0;padding:10px 12px;border:1px solid #fde68a;border-radius:12px;color:#92400e;background:#fffbeb;font-size:10px;font-weight:700}
+.mh-progress-link{display:inline-block;margin-top:13px}
