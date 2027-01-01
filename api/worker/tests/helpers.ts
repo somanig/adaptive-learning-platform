@@ -1,5 +1,6 @@
+import { MemoryAdminStore, type AdminUser } from '../../admin';
 import { MemoryContentStore } from '../../content';
-import { MemoryGuardianStore } from '../../guardian';
+import { MemoryGuardianStore, MemoryLearnerRecords } from '../../guardian';
 import { MemoryIdentityStore, type IdentityProfile, type TokenVerifier } from '../../identity';
 import { defaultAnswerChecker, MemoryPracticeStore } from '../../practice';
 import { MemoryMonitor, MemorySharedStore, RateLimiter, type RateLimitRule } from '../../shared';
@@ -18,8 +19,16 @@ export const SAMPLE_PROFILES: readonly IdentityProfile[] = [
   { id: 'guardian-a', role: 'guardian' },
   { id: 'guardian-b', role: 'guardian' },
   { id: 'admin-a', role: 'admin' },
+  { id: 'reviewer-a', role: 'reviewer' },
   { id: 'disabled-a', role: 'student', enabled: false },
 ];
+
+const SAMPLE_ADMIN_USERS: readonly AdminUser[] = SAMPLE_PROFILES.map((profile) => ({
+  id: profile.id,
+  role: profile.role,
+  enabled: profile.enabled !== false,
+  createdAt: '2026-01-01T00:00:00.000Z',
+}));
 
 export const SAMPLE_LEARNER_PROFILE = {
   learnerId: 'student-a',
@@ -54,6 +63,8 @@ export interface TestApp {
   practice: MemoryPracticeStore;
   content: MemoryContentStore;
   guardian: MemoryGuardianStore;
+  learnerRecords: MemoryLearnerRecords;
+  admin: MemoryAdminStore;
   adminReads: MemoryAdminReads;
   shared: MemorySharedStore;
   monitor: MemoryMonitor;
@@ -64,6 +75,8 @@ export function createTestApp(options: TestAppOptions = {}): TestApp {
   const practice = new MemoryPracticeStore();
   const content = new MemoryContentStore();
   const guardian = new MemoryGuardianStore();
+  const learnerRecords = new MemoryLearnerRecords();
+  const admin = new MemoryAdminStore({ users: SAMPLE_ADMIN_USERS });
   const adminReads = new MemoryAdminReads();
   const shared = new MemorySharedStore();
   const monitor = new MemoryMonitor();
@@ -75,7 +88,9 @@ export function createTestApp(options: TestAppOptions = {}): TestApp {
     contentStore: content,
     answerChecker: defaultAnswerChecker,
     guardianStore: guardian,
+    learnerRecords,
     sharedStore: shared,
+    adminStore: admin,
     adminReads,
     rateLimiter: new RateLimiter(rules),
     monitor,
@@ -89,6 +104,8 @@ export function createTestApp(options: TestAppOptions = {}): TestApp {
     practice,
     content,
     guardian,
+    learnerRecords,
+    admin,
     adminReads,
     shared,
     monitor: (deps.monitor as MemoryMonitor | undefined) ?? monitor,

@@ -33,7 +33,9 @@ For every request the Worker does these steps in order:
    another method gives 405 with an `Allow` header.
 2. Run the auth guard when the route names allowed roles. `api/identity`
    checks the Bearer token, reads the enabled profile and enforces the role.
-   A missing or bad token gives 401. A wrong role gives 403.
+   A missing or bad token gives 401. A wrong role gives 403. The Worker accepts
+   the three identity roles plus the legacy `reviewer` role used by the staff
+   review screens; the role still comes only from the enabled profile.
 3. Check the route's rate limit bucket through `api/shared`. The key is the
    verified user id for signed-in callers, or the client IP for public callers.
    An exhausted bucket, or a bucket with no rule, gives a safe 429 with
@@ -87,11 +89,12 @@ fields. Samples for each route are in `api/worker/tests/samples/`.
 | report | `POST /api/report`, `GET /api/report` | wired; create is student only on the report bucket, queue is admin only on the read bucket |
 | public | `GET /api/config`, `GET /api/subjects` | wired, public, MEDHORA read shapes |
 | identity | `GET /api/me`, `GET /api/me/profile` | wired, any signed-in role |
-| practice | `POST /api/practice/sessions`, `POST /api/practice/attempts`, `GET /api/me/summary` | wired; writes student only, summary needs a student profile |
-| guardian | `GET /api/guardian/children`, `POST /api/guardian/consent` | wired, guardian only |
+| practice | `POST /api/practice/answer`, `POST /api/practice/sessions`, `POST /api/practice/attempts`, `GET /api/me/summary` | wired; writes student only, summary needs a student profile |
+| guardian | `POST /api/guardian/link`, `GET /api/guardian/children`, `POST /api/guardian/consent`, `POST /api/guardian/export`, `POST /api/guardian/delete` | wired, guardian only |
+| review | `POST /api/review/:topicId/:questionId`, `POST /api/signoff/:topicId/:questionId`, `POST /api/signoff-batch/:topicId`, `POST /api/release/:topicId`, `POST /api/withdraw/:topicId`, `POST /api/release-batch`, `POST /api/withdraw-batch` | wired; review and sign-off need reviewer or admin, release and withdraw need admin |
 | content | `/api/content/*` | not wired, 501 |
 | learning | `/api/learning/*` | not wired, 501 |
-| admin | `GET /api/admin/summary`, `GET /api/admin/students`, `GET /api/admin/students/:uid`; write methods `/api/admin/*` | reads wired, admin only; writes 501 |
+| admin | `GET /api/admin/summary`, `GET /api/admin/students`, `GET /api/admin/students/:uid`, `PATCH /api/admin/accounts/:uid`, `PATCH /api/admin/users/:uid`, `PATCH /api/admin/students/:uid/profile`; other write methods under `/api/admin/*` | reads and listed writes wired, admin only; question edits and enrollment decisions stay 501 |
 
 `routes/pending.ts` builds the 501 tables. To wire a module later, replace the
 `pendingRoutes(...)` call in its route file with thin handlers for the same
@@ -119,9 +122,40 @@ cache header. `reads/profile.ts` maps the guardian learner profile to
 `GET /api/me/profile`. `reads/summary.ts` builds `GET /api/me/summary` from the
 practice module summary and maps objective ids to topic titles through the
 content module; the admin student detail spreads the same summary.
-`reads/adminReads.ts` holds the read-only admin port (`AdminReads`): no admin
-module is on main yet, so it is wired when TASK-019 lands. The admin write
-paths stay 501 until TASK-031.
+`reads/adminReads.ts` holds the admin read port (`AdminReads`). The admin
+module is wired through `WorkerDeps.adminStore`; unmatched admin write paths
+stay 501 until a module method exists for them.
+
+## MEDHORA write routes (TASK-031)
+
+The write routes keep the MEDHORA paths and JSON keys:
+
+| Route | Role | Module call |
+|---|---|---|
+| `POST /api/practice/answer` | student | `api/practice` session start and `recordAttempt` |
+| `POST /api/guardian/link`, `POST /api/guardian/consent`, `POST /api/guardian/export`, `POST /api/guardian/delete` | guardian | `api/guardian` link, consent, export and deletion |
+| `POST /api/review/:topicId/:questionId` | reviewer or admin | `api/admin` review decision |
+| `POST /api/signoff/:topicId/:questionId`, `POST /api/signoff-batch/:topicId` | reviewer or admin | `api/content` sign-off |
+| `POST /api/release/:topicId`, `POST /api/release-batch`, `POST /api/withdraw/:topicId`, `POST /api/withdraw-batch` | admin | `api/content` release and withdrawal |
+| `PATCH /api/admin/accounts/:uid`, `PATCH /api/admin/users/:uid` | admin | `api/admin` role and enabled flags |
+| `PATCH /api/admin/students/:uid/profile` | admin | `GuardianStore.putLearnerProfile` |
+
+`POST /api/practice/answer` first calls `requirePracticeConsent`, so a child
+without an active practice or all consent gets 403 and no attempt is stored.
+It then checks the `question` object sent by the browser, because the unified
+Worker has no server-side question table yet. The attempt is stored through
+`api/practice`, and a replay of the same attempt id returns the stored result
+with `duplicate: true`. The learner id always comes from the verified token.
+
+`api/worker/routes/adminWrites.ts` holds the admin user writes and the legacy
+dimensional review route. `api/worker/routes/review.ts` holds the content
+sign-off and release routes. Both write one `api.request` audit line through
+`api/shared`; module decisions add their own safe audit lines.
+
+Admin question edits and enrollment decisions still answer 501: `api/content`
+and `api/admin` have no write function for them on main. `PUT /api/me/profile`
+also stays out of this task because the learner profile port has no
+`practiseAsStudent` field.
 
 Secrets are set with `wrangler secret put` (for example `FIREBASE_PROJECT_ID`).
 No key or value is committed.

@@ -238,6 +238,9 @@ export class MemoryGuardianStore implements GuardianStore {
     const value = this.profiles.get(learnerId);
     return value ? copy(value) : null;
   }
+  public async putLearnerProfile(profile: LearnerProfile): Promise<void> {
+    this.profiles.set(profile.learnerId, copy(profile));
+  }
   public async listLearnerAttempts(learnerId: string): Promise<LearnerAttempt[]> {
     return [...this.attempts.values()]
       .filter((attempt) => attempt.learnerId === learnerId)

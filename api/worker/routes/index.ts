@@ -1,5 +1,6 @@
 import type { Route } from '../router';
 import { adminRoutes } from './admin';
+import { adminWriteRoutes } from './adminWrites';
 import { authRoutes } from './auth';
 import { contentRoutes } from './content';
 import { guardianRoutes } from './guardian';
@@ -8,6 +9,7 @@ import { identityRoutes } from './identity';
 import { learningRoutes } from './learning';
 import { practiceRoutes } from './practice';
 import { reportRoutes } from './report';
+import { reviewRoutes } from './review';
 import { publicRoutes } from './public';
 
 export function buildRoutes(): Route[] {
@@ -21,6 +23,8 @@ export function buildRoutes(): Route[] {
     ...guardianRoutes,
     ...contentRoutes,
     ...learningRoutes,
+    ...reviewRoutes,
+    ...adminWriteRoutes,
     ...adminRoutes,
   ];
 }

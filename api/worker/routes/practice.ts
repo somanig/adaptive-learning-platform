@@ -5,9 +5,22 @@ import { readMedhoraProfile } from '../reads/profile';
 import { readMedhoraSummary } from '../reads/summary';
 import { readJsonObject } from '../requestBody';
 import type { Route } from '../router';
+import { answerPracticeQuestion } from '../writes/practiceAnswer';
 import { parseAttemptBody, parseStartSessionBody } from './practiceInput';
 
 export const practiceRoutes: Route[] = [
+  {
+    id: 'practice.answer.create',
+    method: 'POST',
+    path: '/api/practice/answer',
+    auth: { roles: ['student'] },
+    rateLimit: { bucket: 'write' },
+    handler: async ({ request, deps, identity }) => {
+      if (!identity) throw new AppError('unauthorized', 'A valid sign-in is required.');
+      const body = await readJsonObject(request);
+      return { body: await answerPracticeQuestion(deps, identity.userId, body) };
+    },
+  },
   {
     id: 'practice.sessions.create',
     method: 'POST',

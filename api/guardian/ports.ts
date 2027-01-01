@@ -198,6 +198,7 @@ export interface GuardianStore {
 
   // Learner data boundary used by export and deletion.
   getLearnerProfile(learnerId: string): Promise<LearnerProfile | null>;
+  putLearnerProfile(profile: LearnerProfile): Promise<void>;
   listLearnerAttempts(learnerId: string): Promise<LearnerAttempt[]>;
   deleteLearnerProfile(learnerId: string): Promise<number>;
   deleteLearnerAttempts(learnerId: string): Promise<number>;
