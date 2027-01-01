@@ -254,10 +254,9 @@ describe('topic video catalogue', () => {
     const p5Percentage = getTopicVideoState(5, 'standard', 'Percentage');
     expect(p5Percentage.status).toBe('available');
     if (p5Percentage.status === 'available') {
-      expect(p5Percentage.videos).toHaveLength(2);
+      expect(p5Percentage.videos).toHaveLength(1);
       expect(p5Percentage.videos.map((video) => video.url)).toEqual([
-        'https://www.youtube.com/watch?v=-TpSqEcAGHE',
-        'https://www.youtube.com/watch?v=XvsVuoFWXTY',
+        'https://www.youtube.com/watch?v=7vJUSpP74Zo',
       ]);
     }
     expect(getTopicVideo(5, 'standard', 'Rate')).toMatchObject({
