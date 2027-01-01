@@ -1,7 +1,8 @@
 import { decodeJwt, decodeProtectedHeader, importX509, jwtVerify } from 'jose';
 import { evaluateDeterministicAnswer } from '../src/lib/mathEvaluator';
 import type { EvaluatorSpec } from '../src/types/domain';
-import { evaluateTopicReleaseGate, getReviewQueue, listTopicReleaseGates, releaseTopics, saveQuestionSignoff, signOffPassingQuestions, withdrawTopics } from './reviewRelease';
+import { evaluateTopicReleaseGate, getReviewQueue, releaseTopics, saveQuestionSignoff, signOffPassingQuestions, withdrawTopics } from './reviewRelease';
+import { listTopicReleaseGates } from './releaseGateList';
 import { databaseFromEnv, type Database } from './database';
 import { chooseAdaptiveDifficulty } from './adaptiveSelection';
 export interface RateLimitBinding { limit(options: { key: string; delta?: number }): Promise<{ success: boolean }> }
