@@ -138,6 +138,12 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     provider: 'Singapore Spontaneous Math',
     url: 'https://www.youtube.com/watch?v=i40MS4Vysiw',
   },
+  '2|common|2D Shapes': {
+    title: '2D Shapes Song',
+    description: 'An animated refresher on identifying and naming common two-dimensional shapes.',
+    provider: 'NUMBEROCK',
+    url: 'https://www.youtube.com/watch?v=nFvBPFf9ZK0',
+  },
   '2|common|3D Shapes': {
     title: '3D Shapes Song For Kids',
     description: 'An animated introduction to spheres, cylinders, pyramids, cubes and cones.',
@@ -322,6 +328,20 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     provider: 'Practicle Math',
     url: 'https://www.youtube.com/watch?v=jpl12gpy9A0',
   },
+  '5|foundation|Tables, Bar Graphs and Line Graphs': [
+    {
+      title: 'Primary 4: Tables and Line Graphs',
+      description: 'Learn to complete tables from data and interpret line graphs.',
+      provider: 'Singapore Spontaneous Math',
+      url: 'https://www.youtube.com/watch?v=SjfNcQdeI7s',
+    },
+    {
+      title: 'Bar Graphs and Picture Graphs Song',
+      description: 'An animated lesson on reading and interpreting bar graphs.',
+      provider: 'NUMBEROCK',
+      url: 'https://www.youtube.com/watch?v=yZJR2MzkBrU',
+    },
+  ],
   '5|foundation|Numbers up to 10 million': {
     title: 'How to Read 7-Digit Numbers',
     description: 'A Primary 5 lesson showing how to read large whole numbers using place value.',
