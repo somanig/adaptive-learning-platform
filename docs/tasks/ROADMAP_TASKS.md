@@ -408,6 +408,7 @@ Needs: TASK-033, 062.
 Build: an app-proposed route through steps; a required step finishes only when the evidence rule is met.
 Done when: a required step finishes only when the evidence rule is met.
 Needs: TASK-059, 061.
+Status: in review on `agent/openhands/task-090-student-pathways`. Built in `api/learning/`: `pathwayPlan.ts` proposes the route, `pathwayEvidence.ts` decides whether a step's rule is met, `pathwayProgress.ts` finishes or skips a step, `PathwayStore` and `MemoryPathwayStore` hold it, `migrations/0002_learning_pathways.sql` is add-only and unrun. A required step refuses to finish on practice or generated evidence; only a released bank check counts. The HTTP route waits for TASK-030, whose `api/worker/routes/learning.ts` still answers 501.
 
 ### TASK-091 - Referral program for parents (roadmap 44)
 Build: parent referral codes; state moves pending, qualified, rewarded (extra pilot months). Teachers join later.

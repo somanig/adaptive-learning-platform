@@ -4,8 +4,10 @@ import type {
   AttemptsReader,
   MasteryRecord,
   MasteryStore,
+  PathwayStore,
   QuestionChooser,
   QuestionPoolQuery,
+  StoredPathway,
 } from './ports';
 function copy<T>(value: T): T {
   return structuredClone(value);
@@ -83,6 +85,33 @@ export class MemoryQuestionChooser implements QuestionChooser {
           (!query.objectiveId || q.objectiveId === query.objectiveId) &&
           (!query.level || q.level === query.level) &&
           (!query.pathway || q.pathway === query.pathway),
+      )
+      .map(copy);
+  }
+}
+
+export class MemoryPathwayStore implements PathwayStore {
+  private readonly pathways = new Map<string, StoredPathway>();
+  private static key(learnerId: string, pathwayId: string): string {
+    return `${learnerId}\u0000${pathwayId}`;
+  }
+  public async savePathway(entry: StoredPathway): Promise<void> {
+    this.pathways.set(
+      MemoryPathwayStore.key(entry.pathway.learnerId, entry.pathway.pathwayId),
+      copy(entry),
+    );
+  }
+  public async getPathway(learnerId: string, pathwayId: string): Promise<StoredPathway | null> {
+    const value = this.pathways.get(MemoryPathwayStore.key(learnerId, pathwayId));
+    return value ? copy(value) : null;
+  }
+  public async listPathwaysByLearner(learnerId: string): Promise<StoredPathway[]> {
+    return [...this.pathways.values()]
+      .filter((entry) => entry.pathway.learnerId === learnerId)
+      .sort(
+        (left, right) =>
+          Date.parse(right.pathway.createdAt) - Date.parse(left.pathway.createdAt) ||
+          left.pathway.pathwayId.localeCompare(right.pathway.pathwayId),
       )
       .map(copy);
   }

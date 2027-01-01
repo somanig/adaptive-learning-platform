@@ -1,3 +1,10 @@
+## 2027-01-02 03:40 SGT - OpenHands - TASK-090 student pathways
+
+- What: the app proposes a route through steps, and a required step finishes only when its evidence rule is met. A due revisit becomes one retention step. Practice answers can move a route along, but a step that claims independence needs a released bank question in a check session. `finishStep` re-reads the evidence and refuses an unmet required step instead of trusting the caller.
+- Files: `api/learning/pathwayPlan.ts`, `api/learning/pathwayEvidence.ts`, `api/learning/pathwayProgress.ts`, `api/learning/ports.ts`, `api/learning/memory.ts`, `api/learning/index.ts`, `api/learning/migrations/0002_learning_pathways.sql`, `api/learning/tests/pathway{Proposal,Evidence,Progress}.test.ts`, `api/learning/README.md`.
+- Checks: pathway suite 36 tests pass, `npm run test:learning` pass, `npm run test:unit` pass, typecheck, lint, build, drafts, docs links clean.
+- Open: the route has no HTTP endpoint yet; `api/worker/routes/learning.ts` answers 501 until TASK-030. The migration is add-only and unrun.
+
 ## 2027-01-01 - OpenHands - TASK-055 bar models and pictures inside questions
 
 - What: a generated question can now carry an optional `diagram` field that is drawn from the numbers the question already uses, so the student sees a bar model or a simple picture inside the question, with no image files. Six generator templates attach one: addition (part-whole bar), subtraction (one part known), multiplication (equal groups), division (whole shared into groups), fraction addition (two bars of equal parts) and ratio (comparison bars). The Worker reads the stored diagram back as untrusted data and drops anything outside the drawing limits before it reaches the browser, and the student app draws the result as SVG with a screen-reader description.
