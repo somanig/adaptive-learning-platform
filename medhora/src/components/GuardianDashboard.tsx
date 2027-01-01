@@ -259,7 +259,7 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
     setError('');
     setNotice('');
     try {
-      const nextGranted = !child.consentActive;
+      const nextGranted = !hasAnalyticsConsent(child);
       await setChildConsent(user, child.learnerId, 'all', nextGranted);
       setNotice(nextGranted ? 'Practice and learning-insight consent granted.' : 'Consent withdrawn.');
       await loadChildren();
@@ -338,7 +338,7 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
               <article className="guardian-child-card" key={child.learnerId}>
                 <div className="guardian-child-heading">
                   <div><span className="guardian-child-avatar" aria-hidden="true">✦</span><div><h3>{child.fullName ?? 'Student account'}</h3><p>{child.primaryLevel ? 'Primary ' + child.primaryLevel : 'Level not set'}{child.mathsPathway ? ' · ' + child.mathsPathway : ''}</p></div></div>
-                  <span className={child.consentActive ? 'guardian-consent is-active' : 'guardian-consent'}>Practice consent: {child.consentActive ? 'Active' : 'Off'}</span>
+                  <span className={hasAnalyticsConsent(child) ? 'guardian-consent is-active' : 'guardian-consent'}>Practice: {child.consentActive ? 'Active' : 'Off'} · Insights: {hasAnalyticsConsent(child) ? 'Active' : 'Off'}</span>
                 </div>
 
                 {hasAnalyticsConsent(child) ? (
@@ -350,7 +350,7 @@ export function GuardianDashboard({ user, onSignOut }: Props) {
 
                 <div className="guardian-child-actions">
                   <button type="button" className="button-primary" onClick={() => void handleToggleConsent(child)} disabled={busy}>
-                    {child.consentActive ? 'Withdraw consent' : 'Enable practice & insights'}
+                    {hasAnalyticsConsent(child) ? 'Withdraw consent' : 'Enable practice & insights'}
                   </button>
                   <button type="button" className="button-secondary" onClick={() => void handleExport(child.learnerId)} disabled={busy}>Export data</button>
                   {confirmDeleteId === child.learnerId ? (
