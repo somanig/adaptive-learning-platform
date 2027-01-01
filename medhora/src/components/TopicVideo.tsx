@@ -130,6 +130,12 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     provider: 'NUMBEROCK',
     url: 'https://www.youtube.com/watch?v=yZJR2MzkBrU',
   },
+  '3|common|Perpendicular and Parallel Lines': {
+    title: 'What Is a Rectangle? Parallel and Perpendicular Lines',
+    description: 'Learn what parallel and perpendicular lines are, and how they appear in rectangles.',
+    provider: 'Home Campus',
+    url: 'https://www.youtube.com/watch?v=O7wj6A4XL0M',
+  },
   '3|common|Time': {
     title: 'Telling Time to the Minute',
     description: 'An animated lesson on reading time to the nearest minute and understanding AM and PM.',
@@ -246,6 +252,12 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     provider: 'NUMBEROCK',
     url: 'https://www.youtube.com/watch?v=GYbmY0D_N8Y',
   },
+  '4|common|Rectangle and Square': {
+    title: 'Primary 4: Rectangle and Square',
+    description: 'Learn the properties of squares and rectangles and how to draw them accurately.',
+    provider: 'Singapore Spontaneous Math',
+    url: 'https://www.youtube.com/watch?v=u5RqXb6mXJU',
+  },
   '4|common|Line Symmetry': {
     title: 'Symmetry Song for Kids',
     description: 'An animated lesson on identifying lines of symmetry in two-dimensional shapes.',
@@ -337,6 +349,18 @@ const topicVideos: Record<string, TopicVideoDetails | TopicVideoDetails[]> = {
     description: 'A worked Primary 5 example showing how quantities are related in a rate problem.',
     provider: 'Practicle Math',
     url: 'https://www.youtube.com/watch?v=R-u5Kzof3hM',
+  },
+  '5|foundation|Perpendicular and Parallel Lines': {
+    title: 'What Is a Rectangle? Parallel and Perpendicular Lines',
+    description: 'Learn what parallel and perpendicular lines are, and how they appear in rectangles.',
+    provider: 'Home Campus',
+    url: 'https://www.youtube.com/watch?v=O7wj6A4XL0M',
+  },
+  '5|foundation|Rectangle and Square': {
+    title: 'Primary 4: Rectangle and Square',
+    description: 'Learn the properties of squares and rectangles and how to draw them accurately.',
+    provider: 'Singapore Spontaneous Math',
+    url: 'https://www.youtube.com/watch?v=u5RqXb6mXJU',
   },
   '5|foundation|Factors and Multiples': {
     title: 'How to Find Factors of a Number',
