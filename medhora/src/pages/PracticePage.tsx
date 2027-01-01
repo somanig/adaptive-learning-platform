@@ -73,7 +73,7 @@ function nextStepAdvice(mode: PracticeMode, correct: number, wrong: number): str
   if (correct + wrong === 0) return 'No answers were checked this time. Practise again when you are ready.';
   if (wrong === 0) return 'Great work. Practise again, or choose another option for a different pace.';
   if (correct >= wrong) return 'Good work. Practise again to build your score, or choose another option.';
-  if (mode.id === 'steps') return 'Keep going. Read the working in Step by step again, then practise again.';
+  if (mode.id === 'guided') return 'Keep going. Use the hints and worked steps, then practise again.';
   return 'Try Step by step to see the working, then practise again.';
 }
 
@@ -667,7 +667,7 @@ export default function PracticePage() {
             </div>
             <h2>Session complete</h2>
             <p className="practice-summary-counts">Right: {sessionCorrect} · Wrong: {sessionWrong}</p>
-            {mode.id === 'quiz' && (
+            {mode.id === 'mastery' && (
               <p>Your score: {sessionCorrect} of {sessionCorrect + sessionWrong}</p>
             )}
             <p>{nextStepAdvice(mode, sessionCorrect, sessionWrong)}</p>
