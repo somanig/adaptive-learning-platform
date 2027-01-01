@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react
 import { onAuthStateChanged, type Auth, type User } from 'firebase/auth';
 import { getFirebaseAuth, signInWithGoogle, signOutMedhora } from '../lib/firebase';
 import StudentAppShell from '../components/StudentAppShell';
+import TopicVideo from '../components/TopicVideo';
 import { GuardianDashboard } from '../components/GuardianDashboard';
 import { StudentConsentGate } from '../components/StudentConsentGate';
 import { medhoraRequest, type StudentSummary } from '../lib/api';
@@ -551,6 +552,7 @@ export default function PracticePage() {
           {topicRows.map((topic) => <option key={topic.topic} value={topic.topic}>{topic.topic}</option>)}
         </select>
         <div className="mh-practice-meta">{levelLabel} · {pathwayLabel} · {curriculumId || 'Choose a topic'}</div>
+        <TopicVideo level={profile.primaryLevel} pathway={profile.mathsPathway} topic={curriculumId} />
         {error && <p className="mh-error" role="alert">{error}</p>}
 
         {!mode && (
