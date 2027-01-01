@@ -34,6 +34,23 @@ What the agent did, files changed, check results, anything still open.
 
 ## Active tasks
 
+### TASK-020 - Port the AI tutor behind an off flag into api/tutor
+- Agent: freebuff
+- Lane: 13, Tutor
+- Branch: `agent/freebuff/task-020-tutor-fresh` from newest main
+- Status: review
+- Objective: the tutor logic lives in `api/tutor/` with one provider interface, guardrails and logging, and `tutor.enabled` stays off by default. Carries out `docs/ARCHITECTURE.md` section 4.1 (the tutor row) and section 9.
+- Scope: create `api/tutor/` only, plus test wiring in root `package.json` and CI. Do not touch other `api/` folders, `medhora/`, `src/`, `server/`, `cloudflare/` or existing tests.
+- What to port: read `src/lib/aiTutor.ts` and the tests under `tests/` that cover it. Copy the real logic as small files: one `ask(context)` entry, hints before answers, no personal data in prompts, output filtering, rate limits through a small interface, and one log line per exchange with no child data. Define `TutorProvider`, `TutorStore` and `FlagReader` in `api/tutor/ports.ts` with in-memory versions for tests. Read the flag through an injected `FlagReader`, default off. When the flag is off, every call returns a safe refusal. No Gemini, Firebase, database or network calls in `api/tutor/`. Do not write a slim new version from memory.
+- Tests: port the existing tutor tests and add tests for the new interfaces. Cover: flag off refuses; personal data is stripped; answer leak is blocked; every call is logged once; missing provider is refused. All must pass.
+- CI: add `test:tutor` in root `package.json` and chain it into `test:unit`. If `package.json` conflicts, rebase on main and keep all scripts.
+- README: add `api/tutor/README.md` that says what the module owns, the `TutorProvider`, `TutorStore` and `FlagReader` interfaces, the off-by-default rule, and how to run its tests.
+- Done when: `api/tutor/` holds the ported tutor logic behind the off flag, its tests pass locally and in CI, no Gemini or Firebase import remains, the README and a report table with line counts are there, and the CI gate is green on the pull request.
+- Checks: the new tests pass locally and in CI, the existing checks still pass, and the CI gate is green. Do not deploy.
+
+#### Agent report
+Done on branch `agent/freebuff/task-020-tutor-fresh`, cut from newest main. Built `api/tutor/` fresh from the task block and `docs/ARCHITECTURE.md` sections 4.1 and 9; PR #234 was not read or merged. Ported the real logic from `src/lib/aiTutor.ts`, `tests/tutorPromptPrivacy.test.ts` and the tutor cases in `tests/runVerification.ts` as small plain TypeScript files: one `ask(context)` entry (`service.ts`), hints before answers (a `hint` call is clamped to L3; only `explain` may use the L4 worked example), PII pre-screen and distress stop, deterministic L0-L3 answer-leak guard, prompt builder that strips personal data and never sends the canonical answer, output filter that blocks leaks, removes links and strips echoed personal data, and one fixed log line per call with no child data. `ports.ts` defines `TutorProvider`, `TutorStore`, `FlagReader` and `TutorRateLimiter`; `memory.ts` holds in-memory versions for tests. `tutor.enabled` is read through the injected `FlagReader` and is off by default; a missing or unreadable flag refuses every call. Rate limit: one bucket, 10 calls per 60 seconds per pseudonymous caller key in the in-memory default, refused safely on limit. No Gemini, Firebase, database or network calls in `api/tutor/`. Added `test:tutor` and chained it into `test:unit`; CI runs `test:unit` through `verify:fast`. Added `README.md`, `REPORT.md` with the file/line table and the rate limit, the made-up sample exchange in `tests/samples/sample-exchange.json` checked by `tests/sampleShape.test.ts`, and an add-only unrun `migrations/0001_tutor.sql`. Checks: 31 tutor tests pass, `npx tsc --noEmit` passes, `test:unit` passes and `build:worker` passes locally; CI gate result is in the PR. No deploy, no merge, no migration run. Open: the module is not wired to a Worker route, a consent check, a real provider or the app yet (TASK-050 owns app wiring).
+
 ### TASK-040 - Rate limits and abuse controls on every public route
 - Agent: freebuff
 - Lane: 31, Limits
@@ -105,24 +122,6 @@ Implemented `api/adapters/sqlClient.ts` and `api/adapters/turso/` with `TursoSha
 
 #### Agent report
 Done on branch `agent/freebuff/task-023-api-worker-skeleton`. Added `api/worker/` with one entry (`index.ts`), one router, one route table per module, and `wrangler.jsonc`. The request pipeline runs auth through `api/identity`, rate limit and audit through `api/shared`, safe error mapping, and returns JSON with `no-store`. Health answers 200, unknown routes 404, wrong method 405, missing token 401, wrong role 403, rate limit 429, and module errors give a safe reply with no internals. Content, learning and admin tables return 501 until they are wired. 37 worker tests pass with in-memory stores, `bun run lint` passes, the worker strict typecheck passes, `bun run build:worker` (wrangler dry run) passes, and the existing module suites still pass. CI gained `test:worker` (chained into `test:unit`) and `build:worker` in the risky tier, and `classifyCiChange.mjs` sends `api/worker/` changes to the risky tier. `medhora/`, `cloudflare/` and deploy workflows are untouched. No deployment, no merge. Full file table and checks: `api/worker/REPORT.md`.
-
-### TASK-020 - Port the AI tutor behind an off flag into api/tutor
-- Agent: chatgpt
-- Lane: 13, Tutor
-- Branch: `agent/gpt1/task-020-tutor-module` from main
-- Status: open
-- Objective: the tutor logic lives in `api/tutor/` with one provider interface, guardrails and logging, and `tutor.enabled` stays off by default. Carries out `docs/ARCHITECTURE.md` section 4.1 (the tutor row) and section 9.
-- Scope: create `api/tutor/` only, plus test wiring in root `package.json` and CI. Do not touch other `api/` folders, `medhora/`, `src/`, `server/`, `cloudflare/` or existing tests.
-- What to port: read `src/lib/aiTutor.ts` and the tests under `tests/` that cover it. Copy the real logic as small files: one `ask(context)` entry, hints before answers, no personal data in prompts, output filtering, rate limits through a small interface, and one log line per exchange with no child data. Define `TutorProvider` and `TutorStore` in `api/tutor/ports.ts` with in-memory versions for tests. Read the flag through an injected `FlagReader`, default off. When the flag is off, every call returns a safe refusal. No Gemini, Firebase, database or network calls in `api/tutor/`. Do not write a slim new version from memory.
-- Tests: port the existing tutor tests and add tests for the new interfaces. Cover: flag off refuses; personal data is stripped; answer leak is blocked; every call is logged once; missing provider is refused. All must pass.
-- CI: add `test:tutor` in root `package.json` and chain it into `test:unit`. If `package.json` conflicts, rebase on main and keep all scripts.
-- README: add `api/tutor/README.md` that says what the module owns, the `TutorProvider`, `TutorStore` and `FlagReader` interfaces, the off-by-default rule, and how to run its tests.
-- Size: about 2000 to 3000 lines of code, tests and docs across many small files. Rules: `docs/CODING_RULES.md`, one job per file, 500 aim, 1200 limit, tests in their own files today, no padding.
-- Done when: `api/tutor/` holds the ported tutor logic behind the off flag, its tests pass locally and in CI, no Gemini or Firebase import remains, the README and a report table with line counts are there, and the CI gate is green on the pull request.
-- Checks: the new tests pass locally and in CI, the existing checks still pass, and the CI gate is green. Do not deploy.
-
-#### Agent report
-(empty)
 
 ### TASK-019 - Port staff console logic into api/admin: releases, users, dashboards and audit views
 - Agent: to be named by Gopal
