@@ -13,6 +13,9 @@ Data adapters that implement module store ports over SQL. This folder holds the 
 - `turso/contentQuestionBank.ts`: `TursoQuestionBankStore` handles the question bank methods of `ContentStore` over the `question_bank_*` tables.
 - `turso/guardian.ts`: `TursoGuardianStore` implements `GuardianStore` over the adapter-owned guardian tables and the canonical `guardian_links` table.
 - `turso/learnerRecords.ts`: `TursoLearnerRecords` implements `LearnerRecords` across the identity, practice and learning tables for guardian export and deletion.
+- `turso/retention.ts`: `TursoRetentionStore` implements the guardian `RetentionStore` for the scheduled
+  retention job over `attempts`, `sessions`, `misconception_events`, `mastery`, `mastery_applied_attempts`,
+  `audit_log` and `restore_points`. Every statement is one fixed pair per data type and is capped by LIMIT.
 - `turso/admin.ts`: `TursoAdminStore` implements `AdminStore` over `platform_users`, `admin_topics`, `admin_review_queue_items`, `admin_review_decisions` and `admin_releases`. Audit lines use the shared `audit_log` table.
 - `turso/learning.ts`: `TursoAttemptsReader` reads attempts and sessions for the learning engine; `TursoMasteryStore` is the only writer of `mastery` and `mastery_applied_attempts`.
 - `turso/rows.ts`: small row readers that check column types.

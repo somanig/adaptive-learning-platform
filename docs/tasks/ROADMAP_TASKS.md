@@ -273,6 +273,8 @@ Needs: TASK-033.
 Build: retention schedule per data type and a scheduled job that deletes or anonymises data after its date. Safety check runs before any delete.
 Done when: old data expires on schedule and the job is tested.
 Needs: TASK-046.
+Built: schedule in `api/guardian/retentionPolicy.ts`, safety gate in `api/guardian/retentionSafety.ts`, daily
+Worker tick in `api/worker/scheduled.ts`, policy in `docs/RETENTION_POLICY.md`. Tests: `npm run test:retention`.
 
 ### TASK-065 - Incident and safeguarding runbook (roadmap 19)
 Build: written steps, contacts and who decides what for a data incident or a child-safety concern.

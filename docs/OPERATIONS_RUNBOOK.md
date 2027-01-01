@@ -143,3 +143,42 @@ Run `.github/workflows/cloudflare-turso-data-move.yml` manually. Type `MOVE_LIVE
 
 ### Rollback to the previous Worker version
 A Worker rollback changes only the running Worker code. It does not change Turso data. Follow section 2 of this runbook and use `scripts/rollback-cloudflare-worker.ts`. After rollback, check `GET /api/health`: `ok` should be `true` and `build` should match the previous commit.
+
+## 5. Child data retention job
+
+The schedule and the reasons for each period are in [Child data retention policy](RETENTION_POLICY.md). This section is the day-to-day view.
+
+### What runs, and when
+
+The unified API Worker runs one retention tick a day from the cron trigger in `api/worker/wrangler.jsonc` (17:10 UTC, 01:10 Singapore). The tick counts every data type past its keep date and deletes only when the safety gate passes.
+
+### Check that last night ran
+
+1. Read the newest audit lines with action `retention.run_dry_run`, `retention.run_refused` or `retention.run_applied` and target `retention`. The read-only inspection workflow is the safe way in.
+2. In the Worker log, find the structured event `retention.dry_run`, `retention.applied`, `retention.skipped` or `retention.failed` for that night. It carries the row count, the number of data types, the capped count and the refusal count.
+3. No line and no event for a night means the tick did not run. Check that the Worker has the cron trigger and the database values.
+
+### Turn deletion on or off
+
+- Off: set the `retention.apply` flag to false, or set `RETENTION_MODE` to `off`, and deploy. Both stop the job before any delete.
+- On: let the dry run log first, then set `retention.apply` to true and `RETENTION_MODE` to `apply`, and deploy. Deploying is a release action and needs the owner.
+- Never change the safety checks, the 30 day floor, the 26 hour restore-point window or the row cap to make a run pass. Fix the cause instead.
+
+### When a run says refused
+
+The reasons are plain sentences in the report and in the log event. The usual four:
+
+| Reason | What to do |
+|---|---|
+| `The retention flag is off.` | Expected until the owner turns deletion on. Nothing to fix. |
+| `The newest database restore point is N hours old...` | Take a backup, then wait for the next night. Deletion never runs without a recent restore point. |
+| `This is not the production environment.` | Expected on a development or staging Worker. |
+| `A dry run was asked for, so nothing is deleted.` | Expected while `RETENTION_MODE` is `dry-run`. |
+
+### When a run says capped
+
+The run stopped at the row cap for one data type (`RETENTION_MAX_ROWS`, default 2000). That is normal after a long gap. The next night clears more. Raise the cap only with the owner, and only after reading the counts.
+
+### When a run fails
+
+The tick rethrows, so the invocation shows as failed in the Worker log. Read the error, fix the cause, and do not retry by hand. The next night runs on its own.

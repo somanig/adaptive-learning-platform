@@ -48,6 +48,14 @@ Port of guardian links, consent, export and delete into `api/guardian/` as plain
 
 Total in `api/guardian/`: 1,681 lines across 20 files. No source or test file is above 267 lines.
 
+## Rule notes
+
+- F4: `docs/tasks/ROADMAP_TASKS.md` was already 604 lines and grew by 2 to record this build note, which the
+  task asks for. It is a task list, not code.
+- No new package (D3). No migration (D1, D2 untouched). No new database.
+- M1: retention lives in `api/guardian/` because `docs/ARCHITECTURE.md` section 4.1 gives that module child
+  data deletion. Its SQL lives in `api/adapters/`, so no module reads another module's tables (M3).
+
 ## Checks and results
 
 - `bun run lint`: passed.
@@ -112,3 +120,76 @@ Leaf rows first, so no row is left pointing at a parent that is gone: misconcept
 
 Recorded in the pull request. The module and adapter suites, the type check and the repository checks all pass. No migration was run and nothing was deployed.
 
+# TASK-064 - Child data retention policy and retention expiry
+
+## Outcome
+
+The plan for how long each kind of child data is kept now lives in code, and a daily job enforces it. The job deletes, or clears saved answer text, only after its safety gate passes. Every run counts and audits, so the counts exist even on a night when nothing is deleted.
+
+The policy in plain words is `docs/RETENTION_POLICY.md`. The schedule is `api/guardian/retentionPolicy.ts`. The safety gate is `api/guardian/retentionSafety.ts`. The job body is `api/guardian/retentionRun.ts`. The daily tick is `api/worker/scheduled.ts`, built from the environment by `api/worker/retentionJob.ts`, and triggered by the cron entry in `api/worker/wrangler.jsonc`.
+
+## Files
+
+| File | Change | Purpose | Lines now | Tests covering it |
+|---|---|---|---|---|
+| `api/guardian/retentionPorts.ts` | added | Closed data-type list and the `RetentionStore` boundary | 45 | `retentionRun.test.ts`, `retention.test.ts` |
+| `api/guardian/retentionPolicy.ts` | added | The retention schedule, the 30 day floor and policy validation | 137 | `retentionPolicy.test.ts` |
+| `api/guardian/retentionSafety.ts` | added | The gate: mode, environment, flag, restore point, clock, policy | 83 | `retentionSafety.test.ts` |
+| `api/guardian/retentionRun.ts` | added | One run: count or change, row cap, one audit line with counts | 91 | `retentionRun.test.ts` |
+| `api/guardian/retentionMemory.ts` | added | Test store that mirrors the SQL rules and both orphan guards | 148 | `retentionRun.test.ts`, `scheduledRetention.test.ts` |
+| `api/guardian/index.ts` | changed | Exports the retention surface | 14 | type check |
+| `api/guardian/tests/retentionPolicy.test.ts` | added | Floor, unique types, order, cut-off maths, refusals | 77 | itself |
+| `api/guardian/tests/retentionSafety.test.ts` | added | Every refusal reason, the boundary hour, the owners' manual path | 109 | itself |
+| `api/guardian/tests/retentionRun.test.ts` | added | Dry run, applied run, anonymise, cap, refused apply, audit shape | 187 | itself |
+| `api/adapters/turso/retention.ts` | added | `TursoRetentionStore`: one fixed statement pair per data type | 120 | `retention.test.ts` |
+| `api/adapters/turso/tests/retention.test.ts` | added | Real libSQL: guards, anonymise, cap, restore point, null case | 167 | itself |
+| `api/adapters/turso/tests/tursoTestDb.ts` | changed | Applies the backup migration so `restore_points` exists | 75 | `test:adapters` |
+| `api/worker/scheduled.ts` | added | Mode parsing, job call, monitor event, failure rethrow | 70 | `scheduledRetention.test.ts` |
+| `api/worker/retentionJob.ts` | added | Builds the Turso job from the environment, or null | 58 | `scheduledRetention.test.ts` |
+| `api/worker/index.ts` | changed | Adds the `scheduled` export | 44 | `scheduledRetention.test.ts` |
+| `api/worker/env.ts` | changed | Database and retention values in `WorkerEnv` | 15 | type check |
+| `api/worker/wrangler.jsonc` | changed | Daily cron trigger and `RETENTION_MODE: dry-run` | 20 | `npm run build:worker` |
+| `api/worker/tests/scheduledRetention.test.ts` | added | Mode, skip, dry run, applied, failure, end-to-end ticks | 174 | itself |
+| `api/shared/flags.ts` | changed | New `retention.apply` flag, off by default | 139 | `test:shared` |
+| `package.json` | changed | `test:retention` script | 83 | run in the PR checks |
+| `api/guardian/README.md` | changed | Retention files, port, rules and the test command | 75 | docs review |
+| `api/adapters/README.md` | changed | The new adapter line | 55 | docs review |
+| `api/worker/README.md` | changed | The scheduled job section | 122 | docs review |
+| `docs/RETENTION_POLICY.md` | added | The schedule, the gate and how to switch the job on | 103 | docs review |
+| `docs/OPERATIONS_RUNBOOK.md` | changed | Section 5: check, refusals, capped runs, failures | 184 | docs review |
+| `docs/tasks/ROADMAP_TASKS.md` | changed | The TASK-064 build note | 606 | docs review |
+
+## What one run does
+
+Each data type has one keep period and one action. `attempt_answers` is the only anonymise rule: after 90 days the typed answer and the mistake code are cleared, and the attempt, the right-or-wrong mark and the time stay. Everything else past its date is deleted.
+
+Order matters and matches the foreign keys: saved answers, mistake notes, attempts, sessions, the mastery ledger, mastery evidence, then routine request audit lines.
+
+Two guards run inside each statement:
+
+- an attempt is kept while a mistake note still points at it;
+- a session is kept while an attempt still points at it.
+
+Without them a capped run could remove a parent row that a child row still references.
+
+## Safety before any delete
+
+A run changes data only when all six hold: a dry run was not asked for, the environment is production, the `retention.apply` flag is on, a restore point exists and is no older than 26 hours, the clock is on or after 1 January 2026, and the policy is valid. Otherwise the run counts every type, writes `retention.run_refused` or `retention.run_dry_run`, and stops. The row cap (2000 per type by default) reports `capped` so a person looks before the next night.
+
+## Not done, on purpose
+
+- No migration, no schema change, no new database. The job reads and writes only tables that already exist: `attempts`, `sessions`, `misconception_events`, `mastery`, `mastery_applied_attempts`, `audit_log` and `restore_points`.
+- Nothing was deployed. The cron trigger and the flag take effect only when this Worker is deployed, which is an owner release action.
+- No new package. The job uses `@libsql/client`, `node:test` and Wrangler, which the repository already uses.
+- `docs/PRIVACY_NOTICE.md` is left to TASK-063. This policy page holds the numbers; the notice should state them in the wording a parent reads.
+
+## Checks
+
+| Check | Result |
+|---|---|
+| `npm run lint` | pass |
+| `npm run test:retention` | 44 tests pass |
+| `npm run test:unit` | pass, including the guardian, adapter and worker groups that now run the retention tests |
+| `npm run build` | pass |
+| `npm run build:worker` | pass, the cron entry is accepted by Wrangler |
+| `npm run question-bank:validate-drafts` | pass |

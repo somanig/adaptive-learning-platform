@@ -43,6 +43,7 @@ test('effective flags combine defaults with stored records', async () => {
     'reviewer.screens': false,
     'admin.screens': false,
     'generator.enabled': false,
+    'retention.apply': false,
   });
 });
 

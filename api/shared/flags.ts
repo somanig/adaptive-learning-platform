@@ -15,6 +15,8 @@ export const DEFAULT_FLAGS: Readonly<Record<string, boolean>> = {
   'reviewer.screens': false,
   'admin.screens': false,
   'generator.enabled': false,
+  // The daily retention job counts and audits with this off; it deletes only with it on.
+  'retention.apply': false,
 };
 
 export type FlagAudience = string | { role?: unknown; actor?: unknown } | null | undefined;
